@@ -9,7 +9,7 @@ A matching decompilation of *BattleTanx* for the Nintendo 64.
 <!-- progress -->
 <pre><code>all  [░░░░░░░░░░░░░░░░░░░░]   3.05% (~3.09%)  256,560 of 8,388,608 bytes</code><br><code>us   [░░░░░░░░░░░░░░░░░░░░]   3.05% (~3.09%)  256,560 of 8,388,608 bytes</code></pre>
 
-<img src="docs/overview-us.svg" width="720">
+<a href="https://itsmo.me/attic/cake-unbake/nbx/"><img src="docs/overview-us.svg" width="720"></a>
 
 | us (NUS-NBXE-0, North America). NTSC release. SHA256 `c5b7cf3523de025e3f18e2c8df2deb0eced5613e7c46cb8c6c5a4f22644ead3f` |
 |---|
