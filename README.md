@@ -30,5 +30,5 @@ For detailed instructions please see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <!-- dependencies -->
 - [GCC 2.7.2](https://github.com/decompals/mips-gcc-2.7.2)
-- [abumas](https://github.com/AbuN64/mas-n64)
+- [abumas](https://github.com/MoAttic/AbuMasN64)
 <!-- /dependencies -->
