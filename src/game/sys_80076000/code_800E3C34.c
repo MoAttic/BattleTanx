@@ -239,7 +239,7 @@ INCLUDE_ASM("span_1000", func_800E4104);
 #endif
 #include "span_1000/code_80097038.h"
 #include "shared/bt_unit.h"
-static inline s16 find_unit_member_id(CombatUnit *unit) {
+static inline s16 findUnitMemberId(CombatUnit *unit) {
     s16 i;
     s32 base;
 
@@ -251,7 +251,7 @@ static inline s16 find_unit_member_id(CombatUnit *unit) {
     }
     return 0xFF;
 }
-static inline void set_unit_mode(CombatUnit *unit, u8 mode) {
+static inline void setUnitMode(CombatUnit *unit, u8 mode) {
     Unknown800E26DC_2 context;
     s32 previous;
 
@@ -260,7 +260,7 @@ static inline void set_unit_mode(CombatUnit *unit, u8 mode) {
     if (mode == 2) {
         unit->value40A = 0x80;
         if (previous == 1 && !(unit->flags & 4)) {
-            func_800E9894(&context, find_unit_member_id(unit));
+            func_800E9894(&context, findUnitMemberId(unit));
             func_800EA1FC(&context, 0);
             func_800EA1B8(context.value10, 0xB);
         }
@@ -272,12 +272,12 @@ static inline void set_unit_mode(CombatUnit *unit, u8 mode) {
 void func_800E4344(CombatUnit *unit, s32 engaged) {
     if (unit->visible) {
         if (engaged) {
-            set_unit_mode(unit, 2);
+            setUnitMode(unit, 2);
         } else {
-            set_unit_mode(unit, 1);
+            setUnitMode(unit, 1);
         }
     } else {
-        set_unit_mode(unit, 0);
+        setUnitMode(unit, 0);
     }
 }
 #ifdef NON_MATCHING

@@ -212,7 +212,7 @@ s32 func_800DF60C(PathSearch *tree, u16 id) {
     return removed;
 }
 
-static inline void splice_right_subtree(Unknown800DF6F4_1 *tree, u16 *parentSlot, u16 right, u16 left) {
+static inline void spliceRightSubtree(Unknown800DF6F4_1 *tree, u16 *parentSlot, u16 right, u16 left) {
     if (right == 0) {
         *parentSlot = left;
     } else {
@@ -252,7 +252,7 @@ u16 func_800DF6F4(Unknown800DF6F4_1 *tree) {
         minNode = &tree->value00[index];
         right = minNode->value06;
         left = minNode->value04;
-        splice_right_subtree(tree, parentSlot, right, left);
+        spliceRightSubtree(tree, parentSlot, right, left);
         minNode->value01 = 1;
         minNode->value06 = 0;
         minNode->value04 = 0;

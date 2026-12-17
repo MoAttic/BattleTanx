@@ -13,7 +13,7 @@
 #include "game/sys_80076000.h"
 
 
-static inline void set_identity(f32 matrix[4][4]) {
+static inline void setIdentity(f32 matrix[4][4]) {
     s32 row;
     s32 column;
     for (row = 0; row < 4; row++) {
@@ -32,7 +32,7 @@ void func_800A841C(f32 src[4][4], f32 dst[4][4], u16 angle) {
     f32 s;
     s32 i;
     s32 j;
-    set_identity(rot);
+    setIdentity(rot);
     c = func_800F3B40(angle);
     s = func_800F3AE0(angle);
     rot[2][0] = s;

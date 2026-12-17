@@ -140,7 +140,7 @@ void matrixMultiply3x3(f32 first[4][4], f32 second[4][4], f32 output[4][4]) {
     }
 }
 #include "game/sys_80076000.h"
-static inline void set_identity(f32 matrix[4][4]) {
+static inline void setIdentity(f32 matrix[4][4]) {
     s32 row;
     s32 column;
     for (row = 0; row < 4; row++) {
@@ -163,7 +163,7 @@ void func_800A8034(f32 src[4][4], f32 view[4][4], f32 eye[3], f32 at[3]) {
     at[0] = eye[0] + src[2][0];
     at[1] = eye[1] + src[2][1];
     at[2] = eye[2] + src[2][2];
-    set_identity(view);
+    setIdentity(view);
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 3; j++) {
             if (i == 1) {

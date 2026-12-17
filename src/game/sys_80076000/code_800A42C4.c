@@ -124,7 +124,7 @@ INCLUDE_ASM("span_1000", func_800A4374);
 #include "shared/bt_unit.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
-static inline CombatUnit *make_unit_active(Unknown800A4500 *squad, CombatUnit *unit, s16 *slot) {
+static inline CombatUnit *makeUnitActive(Unknown800A4500 *squad, CombatUnit *unit, s16 *slot) {
     unit->primary = 1;
     unit->flags &= 0x7FFF;
     squad->value20 = *slot;
@@ -141,13 +141,13 @@ CombatUnit *func_800A4500(Unknown800A4500 *squad) {
     for (i = 0; i < 5; i++) {
         unit = unitGetRecord(squad->value00[i]);
         if (unit->visible & func_800A0218(unit)) {
-            return make_unit_active(squad, unit, &squad->value00[i]);
+            return makeUnitActive(squad, unit, &squad->value00[i]);
         }
     }
     for (i = 0; i < 5; i++) {
         unit = unitGetRecord(squad->value00[i]);
         if (unit->visible != 0 && func_800A0134(unit) > 0) {
-            return make_unit_active(squad, unit, &squad->value00[i]);
+            return makeUnitActive(squad, unit, &squad->value00[i]);
         }
     }
     return 0;

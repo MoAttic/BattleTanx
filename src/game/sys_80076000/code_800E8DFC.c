@@ -188,7 +188,6 @@ f32 func_800E90E8(void *arg0) {
 INCLUDE_ASM("span_1000", func_800E90E8);
 #endif
 
-#ifdef NON_MATCHING
 typedef struct Record800E9148A {
     u8 reserved00[0x8];
     void *value08;
@@ -212,6 +211,7 @@ typedef struct Record800E9148C {
 f32 func_800E9148(void *arg0) {
     Record800E9148A *arg0Record = arg0;
     f32 var_f2;
+    s32 start;
     s32 temp_a2;
     s32 temp_a3;
     s32 temp_v0;
@@ -219,9 +219,10 @@ f32 func_800E9148(void *arg0) {
     Record800E9148C *temp_v0_2;
 
     temp_a1 = arg0Record->value08;
+    start = temp_a1->value35C;
     temp_v0 = temp_a1->value1C;
     temp_a2 = temp_a1->value20;
-    temp_a3 = temp_v0 - temp_a1->value35C;
+    temp_a3 = temp_v0 - start;
     if (temp_a2 < temp_v0) {
         temp_a1->value1C = temp_a2;
     }
@@ -233,9 +234,6 @@ f32 func_800E9148(void *arg0) {
     }
     return D_80074840 - var_f2;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E9148);
-#endif
 
 typedef struct Record800E91ACA {
     u8 reserved00[0x8];

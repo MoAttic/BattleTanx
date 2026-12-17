@@ -268,7 +268,7 @@ INCLUDE_ASM("span_1000", func_800E5AB0);
 
 
 
-static inline void clear_unit_pairing(UnitPairing *p) {
+static inline void clearUnitPairing(UnitPairing *p) {
     p->flags[0] = 0;
     p->flags[1] = 0;
     p->flags[2] = 0;
@@ -276,7 +276,7 @@ static inline void clear_unit_pairing(UnitPairing *p) {
     p->value = 0;
     p->state = 0;
 }
-static inline void restart_paired_unit(CombatUnit *unit) {
+static inline void restartPairedUnit(CombatUnit *unit) {
     func_800E986C(unit, 0x1002, 1.0f);
     unit->startTick = func_8007B1DC();
 }
@@ -313,17 +313,17 @@ void func_800E5BA0(s32 arg0, s32 arg1) {
                 CombatUnit *a = unitGetRecord(p->first);
                 CombatUnit *b = unitGetRecord(p->second);
                 if (a->visible == 0) {
-                    clear_unit_pairing(p);
+                    clearUnitPairing(p);
                 } else if (((a->flags & 4) && (b->flags & 4)) ||
                            (func_800E3470(a) != 0 && func_800E3470(b) != 0)) {
-                    clear_unit_pairing(p);
+                    clearUnitPairing(p);
                     p->flags[0] = 1;
                     p->flags[3] = 1;
                 } else {
                     func_800E56B0(p);
                     if (p->flags[1] != 0) {
-                        restart_paired_unit(a);
-                        restart_paired_unit(b);
+                        restartPairedUnit(a);
+                        restartPairedUnit(b);
                     }
                 }
             }

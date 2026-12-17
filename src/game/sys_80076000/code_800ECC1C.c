@@ -490,7 +490,7 @@ void func_800ED8C0(Unknown800ED8C0 *position, s32 variant) {
 
 
 
-static inline s32 script_has_step(EffectScriptStep *script, s32 step) {
+static inline s32 scriptHasStep(EffectScriptStep *script, s32 step) {
     EffectScriptStep *entry = &script[step];
 
     return entry->handler != 0;
@@ -507,7 +507,7 @@ void func_800ED994(ScriptedEffect *effect, s32 *status) {
     step = effect->step;
     effect->now = now;
     effect->elapsed = now - effect->startTime;
-    if (script_has_step(script, step)) {
+    if (scriptHasStep(script, step)) {
         do {
             cur = &script[(u8)step];
             if (cur->handler(effect, cur->a, cur->b) == 0) {
@@ -516,8 +516,8 @@ void func_800ED994(ScriptedEffect *effect, s32 *status) {
             next = effect->step + 1;
             effect->step = next;
             step = next;
-        } while (script_has_step(script, (u8)next));
-        if (script_has_step(script, effect->step)) {
+        } while (scriptHasStep(script, (u8)next));
+        if (scriptHasStep(script, effect->step)) {
             return;
         }
     }

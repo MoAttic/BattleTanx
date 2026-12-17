@@ -1402,7 +1402,7 @@ INCLUDE_ASM("span_1000", func_800C83D4);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
-static inline void draw_frame(f32 *value)
+static inline void drawFrame(f32 *value)
 {
     Gfx *dl;
     Gfx *cmd;
@@ -1432,10 +1432,10 @@ s32 func_800CA398(void) {
         func_800A8ECC();
         func_800A8EE0();
         result = func_800CA5BC();
-        draw_frame(&D_80073700);
+        drawFrame(&D_80073700);
     } while (result == 0);
     for (i = 0; i < 3; i++) {
-        draw_frame(&D_80073704);
+        drawFrame(&D_80073704);
     }
     if (result == 2) {
         return 7;

@@ -3,7 +3,7 @@
 #include "game/sys_80076000.h"
 #include "span_1000/code_80077930.h"
 #include <ultra64.h>
-static inline AudioFrameInfo *audio_message_frame(void *received)
+static inline AudioFrameInfo *audioMessageFrame(void *received)
 {
     AudioDoneMessage *message = received;
     return message->frame;
@@ -21,8 +21,8 @@ void func_8007A470(void *arg)
         case 1:
             if (func_8007A5A4(D_801B4A48[(u32)D_80125768 % 3], previous) != 0) {
                 osRecvMesg(&D_801B4A28, &received, 1);
-                func_8007A758(audio_message_frame(received));
-                previous = audio_message_frame(received);
+                func_8007A758(audioMessageFrame(received));
+                previous = audioMessageFrame(received);
             }
             break;
         case 10:

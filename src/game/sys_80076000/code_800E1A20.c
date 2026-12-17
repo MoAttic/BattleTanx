@@ -549,7 +549,7 @@ s32 func_800E2640(Unknown800E2640 *unit) {
     }
     return 0xFF;
 }
-static inline s16 find_unit_member_id(CombatUnit *unit) {
+static inline s16 findUnitMemberId(CombatUnit *unit) {
     s16 i;
 
     s32 base;
@@ -572,7 +572,7 @@ void func_800E26DC(CombatUnit *unit, u8 mode) {
     if (mode == 2) {
         unit->value40A = 0x80;
         if (previous == 1 && !(unit->flags & 4)) {
-            func_800E9894(&context, find_unit_member_id(unit));
+            func_800E9894(&context, findUnitMemberId(unit));
             func_800EA1FC(&context, 0);
             func_800EA1B8(context.value10, 0xB);
         }

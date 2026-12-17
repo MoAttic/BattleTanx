@@ -69,7 +69,7 @@ s32 func_800942A8(f32 (*points)[2], s32 count, SceneView *view)
     return 1;
 }
 
-static inline s32 classify_view_sector(f32 x, f32 y, SceneView *c) {
+static inline s32 classifyViewSector(f32 x, f32 y, SceneView *c) {
     f32 dx;
     f32 dy;
     f32 a;
@@ -106,7 +106,7 @@ s32 func_8009453C(f32 *point, f32 *screen, s32 index) {
     if (record->viewport == 0) {
         return -1;
     }
-    result = classify_view_sector(point[0], point[2], &func_800821C0()->views[index]);
+    result = classifyViewSector(point[0], point[2], &func_800821C0()->views[index]);
     if (result != 0) {
         return result;
     }

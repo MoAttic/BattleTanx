@@ -1,10 +1,7 @@
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include "sdk/device_state.h"
 
 void osSetThreadPri(OSThread *thread, OSPri priority) {
-    u32 mask = __osDisableInt();
+    register u32 mask = __osDisableInt();
 
     if (!thread) {
         thread = D_80146100;
@@ -22,6 +19,3 @@ void osSetThreadPri(OSThread *thread, OSPri priority) {
     }
     __osRestoreInt(mask);
 }
-#else
-INCLUDE_ASM("span_1000", osSetThreadPri);
-#endif

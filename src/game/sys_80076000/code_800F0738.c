@@ -14,7 +14,7 @@
 #include "shared/bt_unit.h"
 #include "span_1000/code_8008F4EC.h"
 #include "shared/bt_span_1000_code_8010BFDC.h"
-static inline void release_gate(EffectKind21 *effect)
+static inline void releaseGate(EffectKind21 *effect)
 {
     SceneObject *object = &func_800821C0()->objects[effect->slot];
     if ((object->flags & 15) == 15) object->flags &= 240;
@@ -33,7 +33,7 @@ void func_800F0738(EffectKind21 *effect, void *sender, void *input, void *output
     case 34:
         if (effect->flags & 4) break;
         effect->flags |= 2;
-        release_gate(effect);
+        releaseGate(effect);
         *result = 0;
         break;
     case 0:
@@ -48,7 +48,7 @@ void func_800F0738(EffectKind21 *effect, void *sender, void *input, void *output
             break;
         }
         if (effect->count == 0) {
-            release_gate(effect);
+            releaseGate(effect);
             effect->flags |= 4;
             func_800821C0()->objects[effect->slot].flags &= 15;
             now = D_801B4AA8;

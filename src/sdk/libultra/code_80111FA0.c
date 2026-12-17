@@ -1,21 +1,25 @@
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include "sdk/device_state.h"
 
 void osDestroyThread(OSThread *thread) {
-    u32 mask = __osDisableInt();
-    OSThread **link;
+    register u32 mask = __osDisableInt();
+    register OSThread *previous;
+    register OSThread *next;
 
     if (!thread) {
         thread = D_80146100;
     } else if (thread->state != OS_STATE_STOPPED) {
         __osDequeueThread(thread->queue, thread);
     }
-    for (link = &D_auto_801460FC; *link; link = &(*link)->tlnext) {
-        if (*link == thread) {
-            *link = thread->tlnext;
-            break;
+    if (D_auto_801460FC == thread) {
+        D_auto_801460FC = D_auto_801460FC->tlnext;
+    } else {
+        previous = D_auto_801460FC;
+        while ((next = previous->tlnext) != NULL) {
+            if (next == thread) {
+                previous->tlnext = thread->tlnext;
+                break;
+            }
+            previous = next;
         }
     }
     if (thread == D_80146100) {
@@ -23,6 +27,3 @@ void osDestroyThread(OSThread *thread) {
     }
     __osRestoreInt(mask);
 }
-#else
-INCLUDE_ASM("span_1000", osDestroyThread);
-#endif

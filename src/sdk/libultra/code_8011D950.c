@@ -1,17 +1,11 @@
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include "sdk/audio_filters.h"
+#include "sdk/voice_lists.h"
 
-void func_8011D950(void *context, AudioParameter *parameter, s16 value) {
+void func_8011D950(void *context, AudioParameter *parameter, u16 value) {
     parameter->value = value;
 }
-#else
-INCLUDE_ASM("span_1000", func_8011D950);
-#endif
 
-#ifdef NON_MATCHING
-#include "game/mapped_calls.h"
+s32 audioDurationToSamples(void *clock, s32 duration);
 
 void audioScheduleVolume(AudioClock *clock, AudioParameter *parameter, s16 value, s32 duration) {
     AudioUpdate *update;
@@ -31,6 +25,3 @@ void audioScheduleVolume(AudioClock *clock, AudioParameter *parameter, s16 value
         filter->setParameter(filter, 3, update);
     }
 }
-#else
-INCLUDE_ASM("span_1000", audioScheduleVolume);
-#endif

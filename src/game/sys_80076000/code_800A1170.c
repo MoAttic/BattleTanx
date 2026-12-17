@@ -108,7 +108,7 @@ s32 func_800A12E4(f32 x, f32 y, s32 sizeIndex)
 
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
-static inline void build_box(AreaBox *box, f32 x, f32 y, f32 half)
+static inline void buildBox(AreaBox *box, f32 x, f32 y, f32 half)
 {
     func_80109268(box, x, y, -half, half, -half, half, 0);
 }
@@ -121,7 +121,7 @@ s32 func_800A137C(f32 x, f32 y, s32 unused2, s32 unused3, s32 sizeIndex)
     f32 half;
 
     half = D_80126038[sizeIndex] * D_80072C84;
-    build_box(&box, x, y, half);
+    buildBox(&box, x, y, half);
     return !func_80107A14(&box, 16, results, &count);
 }
 #ifdef NON_MATCHING

@@ -865,17 +865,14 @@ s32 func_800EC390(void) {
     return 0;
 }
 
-#ifdef NON_MATCHING
 #include "game/sys_80076000.h"
 int func_800EC3D0(void) {
-    s32 var_v0;
+    u32 mode = D_80137904;
 
-    var_v0 = 0;
-    if ((u32) D_80137904 < 0xBU) {
-        var_v0 = D_80137904 != 0;
+    if (mode < 11) {
+        if (mode != 0) {
+            return 1;
+        }
     }
-    return var_v0;
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800EC3D0);
-#endif

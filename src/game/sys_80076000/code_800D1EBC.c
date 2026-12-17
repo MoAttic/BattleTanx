@@ -31,7 +31,7 @@ void func_800D1EBC(u32 kind) {
 INCLUDE_RODATA("span_1000", D_80073D34);
 INCLUDE_DATA("span_1000", D_80073D44);
 #include "game/sys_80076000.h"
-static inline s32 row_section(s32 row, s32 first, s32 header, s32 base, s32 *isFirst, s32 *offset, s32 section) {
+static inline s32 rowSection(s32 row, s32 first, s32 header, s32 base, s32 *isFirst, s32 *offset, s32 section) {
     *isFirst = row == first;
     *offset = row - header - base;
     return section;
@@ -47,44 +47,44 @@ s32 func_800D1F20(s32 row, s32 count1, s32 count2, s32 count3, s32 count4, s32 *
     s32 end8;
     s32 size;
     if (row < 10) {
-        return row_section(row, 0, 0, 0, isFirst, offset, 0);
+        return rowSection(row, 0, 0, 0, isFirst, offset, 0);
     }
     if (row < 40) {
-        return row_section(row, 10, 10, 0, isFirst, offset, 1);
+        return rowSection(row, 10, 10, 0, isFirst, offset, 1);
     }
     if (row < 70) {
-        return row_section(row, 40, 40, 0, isFirst, offset, 2);
+        return rowSection(row, 40, 40, 0, isFirst, offset, 2);
     }
     if (row < 100) {
-        return row_section(row, 70, 70, 0, isFirst, offset, 3);
+        return rowSection(row, 70, 70, 0, isFirst, offset, 3);
     }
     if (row < 130) {
-        return row_section(row, 100, 100, 0, isFirst, offset, 4);
+        return rowSection(row, 100, 100, 0, isFirst, offset, 4);
     }
     base6 = count3 / 200 * 2;
     end5 = base6 + 145;
     if (row < end5) {
-        return row_section(row, 130, 130, 0, isFirst, offset, 5);
+        return rowSection(row, 130, 130, 0, isFirst, offset, 5);
     }
     size = count1 * 6 + 145;
     base7 = base6 + size;
     end6 = base7 + 15;
     if (row < end6) {
-        return row_section(row, end5, 145, base6, isFirst, offset, 6);
+        return rowSection(row, end5, 145, base6, isFirst, offset, 6);
     }
     size = count2 * 40 + 15;
     base8 = base7 + size;
     end7 = base8 + 30;
     if (row < end7) {
-        return row_section(row, end6, 15, base7, isFirst, offset, 7);
+        return rowSection(row, end6, 15, base7, isFirst, offset, 7);
     }
     size = count4 * 40 + 30;
     base9 = base8 + size;
     end8 = base9 + 30;
     if (row < end8) {
-        return row_section(row, end7, 30, base8, isFirst, offset, 8);
+        return rowSection(row, end7, 30, base8, isFirst, offset, 8);
     }
-    return row_section(row, end8, 30, base9, isFirst, offset, 9);
+    return rowSection(row, end8, 30, base9, isFirst, offset, 9);
 }
 
 #ifdef NON_MATCHING
@@ -1247,7 +1247,7 @@ s32 func_800D6060(void) {
 INCLUDE_ASM("span_1000", func_800D6060);
 #endif
 #include "game/sys_80076000.h"
-static inline u8 find_slot(s32 player, s32 n) {
+static inline u8 findSlot(s32 player, s32 n) {
     u8 i;
     for (i = 0; i < 17; i++) {
         if (D_803282A8[player][i] <= 0xFFFFF) {
@@ -1260,13 +1260,13 @@ static inline u8 find_slot(s32 player, s32 n) {
 }
 void func_800D6274(s32 player, s32 n, u32 value) {
     s32 ok = 1;
-    u8 slot = find_slot(player, n);
+    u8 slot = findSlot(player, n);
     s32 other = -1;
     u32 old = D_803282A8[player][slot];
     s32 i;
     for (i = 0; i < D_80135034[D_803283B8[player]]; i++) {
-        if (D_803282A8[player][find_slot(player, i)] == value) {
-            other = find_slot(player, i);
+        if (D_803282A8[player][findSlot(player, i)] == value) {
+            other = findSlot(player, i);
             break;
         }
     }

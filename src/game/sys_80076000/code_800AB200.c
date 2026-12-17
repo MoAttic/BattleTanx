@@ -82,7 +82,6 @@ void func_800AB24C(void *arg0, void *arg1, void *arg2, f32 arg3) {
 INCLUDE_ASM("span_1000", func_800AB24C);
 #endif
 
-#ifdef NON_MATCHING
 typedef struct Record800AB3C4A {
     u8 reserved00[0x4];
     void *value04;
@@ -107,7 +106,7 @@ void func_800AB3C4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 
     ((Record800AB3C4B *)temp_a0)->value04 = (s32) (arg7 | ((arg4 << 0x18) | (arg5 << 0x10) | (arg6 << 8)));
     temp_a0_2 = temp_v0->value04;
     temp_v0->value04 = (void *) (temp_a0_2 + 8);
-    ((Record800AB3C4B *)temp_a0_2)->value00 = (s32) (((((arg0 + arg2) * 4) & 0xFFF) << 0xC) | ((((arg1 + arg3) * 4) & 0xFFF) | 0xE4000000));
+    ((Record800AB3C4B *)temp_a0_2)->value00 = (s32) (0xE4000000 | ((((arg0 + arg2) * 4) & 0xFFF) << 0xC) | (((arg1 + arg3) * 4) & 0xFFF));
     ((Record800AB3C4B *)temp_a0_2)->value04 = (s32) ((((arg0 * 4) & 0xFFF) << 0xC) | ((arg1 * 4) & 0xFFF));
     temp_a0_3 = temp_v0->value04;
     temp_v0->value04 = (void *) (temp_a0_3 + 8);
@@ -118,6 +117,3 @@ void func_800AB3C4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 
     ((Record800AB3C4B *)temp_a0_4)->value00 = 0xB3000000;
     ((Record800AB3C4B *)temp_a0_4)->value04 = 0x04000400;
 }
-#else
-INCLUDE_ASM("span_1000", func_800AB3C4);
-#endif

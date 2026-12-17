@@ -319,3 +319,139 @@ toolchain = "ido-7.1"
 toolchain = "ido-7.1"
 cflags = ["-O1"]
 omit = ["-O2"]
+
+[file."src/game/sys_80076000/ai_status.c"]
+toolchain = "gcc-2.7.2-kmc"
+
+[file."src/game/sys_80076000/effect_contact.c"]
+toolchain = "gcc-2.7.2-kmc"
+
+[file."src/sdk/libultra/code_801131A0.c"]
+toolchain = "ido-7.1"
+cflags = ["-mips3", "-32", "-O1"]
+omit = ["-mips2", "-O2"]
+
+[file."src/sdk/libultra/signed_arithmetic.c"]
+toolchain = "ido-7.1"
+cflags = ["-mips3", "-32", "-O1"]
+omit = ["-mips2", "-O2"]
+
+[file."src/sdk/libultra/code_80110D50.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011C080.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011CFD0.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011D950.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/filter_input.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80119240.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_801193E0.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80119380.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011BA90.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011BA10.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011BB90.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_801219B0.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80122050.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_801220C0.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80124300.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80111FA0.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_801120A0.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_801186E0.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/leo_resume.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011D1A0.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/copy_bytes.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_80121B60.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/timer_queue.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80120360.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/voice_lists.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/aux_source.c"]
+toolchain = "ido-7.1"

@@ -3,7 +3,7 @@
 #include "shared/bt_span_1000_code_80091A60.h"
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-static inline s32 intersect_segments_2d(struct PolygonPoint a, struct PolygonPoint b, struct PolygonPoint c, struct PolygonPoint d, struct PolygonPoint *out) {
+static inline s32 intersectSegments2d(struct PolygonPoint a, struct PolygonPoint b, struct PolygonPoint c, struct PolygonPoint d, struct PolygonPoint *out) {
     f64 bay = b.x - a.x;
     f64 bax = b.y - a.y;
     f64 dcy = d.x - c.x;
@@ -33,7 +33,7 @@ static inline s32 intersect_segments_2d(struct PolygonPoint a, struct PolygonPoi
 }
 s32 func_8010AA6C(struct PolygonPoint a, struct PolygonPoint b, struct PolygonPoint c, struct PolygonPoint d, struct PolygonPoint *delta, struct PolygonPoint *hit) {
     struct PolygonPoint point;
-    if (intersect_segments_2d(a, b, c, d, &point) == 1) {
+    if (intersectSegments2d(a, b, c, d, &point) == 1) {
         delta->x = d.x - point.x;
         delta->y = d.y - point.y;
         hit->x = point.x;

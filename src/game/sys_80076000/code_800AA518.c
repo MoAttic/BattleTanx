@@ -43,7 +43,7 @@ void func_800AA518(u32 table, u16 index)
     }
 }
 
-static inline void load_tile_4b(RenderFrame *frame, TextureInfo *info, void *texture, s32 tmem, s32 rtile)
+static inline void loadTile4b(RenderFrame *frame, TextureInfo *info, void *texture, s32 tmem, s32 rtile)
 {
     gDPSetTextureImage(frame->overlay++, info->fmt, G_IM_SIZ_8b, info->width >> 1, texture);
     gDPSetTile(frame->overlay++, info->fmt, G_IM_SIZ_8b, (((info->width >> 1) + 7) >> 3), tmem,
@@ -56,7 +56,7 @@ static inline void load_tile_4b(RenderFrame *frame, TextureInfo *info, void *tex
     gDPSetTileSize(frame->overlay++, rtile, 0, 0, (info->width - 1) << 2, (info->height - 1) << 2);
 }
 
-static inline void load_tile_8b(RenderFrame *frame, TextureInfo *info, void *texture, s32 tmem, s32 rtile)
+static inline void loadTile8b(RenderFrame *frame, TextureInfo *info, void *texture, s32 tmem, s32 rtile)
 {
     gDPSetTextureImage(frame->overlay++, info->fmt, G_IM_SIZ_8b, info->width, texture);
     gDPSetTile(frame->overlay++, info->fmt, G_IM_SIZ_8b, ((info->width + 7) >> 3), tmem,
@@ -81,9 +81,9 @@ void func_800AACCC(u32 table, u16 index, s32 tile)
         frame->texture = info;
         if ((u16)tile < 2) {
             if (info->siz == 0) {
-                load_tile_4b(frame, info, texture, (s16)tile * 256, (s16)tile);
+                loadTile4b(frame, info, texture, (s16)tile * 256, (s16)tile);
             } else if (info->siz == 1) {
-                load_tile_8b(frame, info, texture, (s16)tile * 256, (s16)tile);
+                loadTile8b(frame, info, texture, (s16)tile * 256, (s16)tile);
             }
         }
     } else {

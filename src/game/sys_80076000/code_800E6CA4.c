@@ -62,8 +62,6 @@ INCLUDE_RODATA("span_1000", D_800746E8);
 INCLUDE_DATA("span_1000", D_800746EC);
 INCLUDE_RODATA("span_1000", D_800746F0);
 INCLUDE_RODATA("span_1000", D_800746FC);
-INCLUDE_RODATA("span_1000", D_80074704);
-INCLUDE_RODATA("span_1000", D_8007470C);
 #ifdef NON_MATCHING
 s32 func_800E6D58(void *arg0) {
     struct {
@@ -440,32 +438,4 @@ s32 aiSetMaxHealthThreshold(struct ResetState *context) {
 }
 #else
 INCLUDE_ASM("span_1000", aiSetMaxHealthThreshold);
-#endif
-
-#ifdef NON_MATCHING
-s32 func_800E75D4(struct ResetState *context) {
-    CombatUnit *unit;
-
-    unit = context->unit;
-    unit->status = (u16)(context->params[0] * 1800.0f);
-    return -1;
-}
-#else
-INCLUDE_ASM("span_1000", func_800E75D4);
-#endif
-
-#ifdef NON_MATCHING
-s32 func_800E7628(struct ResetState *context) {
-    CombatUnit *unit;
-
-    f32 low = context->params[0];
-    f32 range = context->params[1] - low;
-    f32 factor = low + range * (1.0f - aiEvaluateScore(context, 0x1000));
-
-    unit = context->unit;
-    unit->status = (u16)(factor * 1800.0f);
-    return -1;
-}
-#else
-INCLUDE_ASM("span_1000", func_800E7628);
 #endif

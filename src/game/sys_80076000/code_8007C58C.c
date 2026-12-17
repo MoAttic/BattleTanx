@@ -71,23 +71,18 @@ void func_8007C6C4(void) {
     D_80125780 = 1;
 }
 
-#ifdef NON_MATCHING
 #include "game/sys_80076000.h"
 #include "span_1000/code_8007A470.h"
 s32 func_8007C6D8(void) {
-    s32 var_v0;
-    u32 temp_a0;
+    u32 mode = D_801B4ABC->unk0;
 
-    temp_a0 = D_801B4ABC->unk0;
-    var_v0 = 0;
-    if (temp_a0 < 7U) {
-        var_v0 = temp_a0 >= 3U;
+    if (mode < 7) {
+        if (mode >= 3) {
+            return 1;
+        }
     }
-    return var_v0;
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_8007C6D8);
-#endif
 #include "span_1000/code_8007A470.h"
 #include "span_1000/code_800A51E8.h"
 s32 func_8007C700(void)

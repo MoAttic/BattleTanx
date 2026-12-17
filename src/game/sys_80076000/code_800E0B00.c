@@ -104,7 +104,7 @@ f32 func_800E0C44(f32 *offset) {
     return sqrtf(offset[1] * offset[1] + offset[0] * offset[0]);
 }
 #include "game/sys_80076000.h"
-static inline f32 approx_horizontal_length(f32 *v) {
+static inline f32 approxHorizontalLength(f32 *v) {
     f32 a = v[1];
     f32 b;
     if (!(a > 0.0f)) {
@@ -133,7 +133,7 @@ f32 func_800E0C8C(f32 *a, f32 *b) {
         dx = -dx;
     }
     offset[0] = dx;
-    return approx_horizontal_length(offset);
+    return approxHorizontalLength(offset);
 }
 
 #ifdef NON_MATCHING
@@ -631,7 +631,7 @@ INCLUDE_ASM("span_1000", func_800E1818);
 
 
 
-static inline struct PolygonPoint *mesh_vertex(u16 *index)
+static inline struct PolygonPoint *meshVertex(u16 *index)
 {
     if (*index >= D_80135834->vertexCount) {
         return 0;
@@ -652,8 +652,8 @@ void func_800E18B0(u16 corner, struct PolygonPoint **start, struct PolygonPoint 
     next = (offset + 1) % 3 + (corner - offset);
     first = D_80135834->corners[corner].vertex;
     second = D_80135834->corners[next].vertex;
-    *start = mesh_vertex(&first);
-    *end = mesh_vertex(&second);
+    *start = meshVertex(&first);
+    *end = meshVertex(&second);
 }
 
 void meshDisableKind(u8 kind) {

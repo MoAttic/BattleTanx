@@ -25,22 +25,16 @@ void func_8007E140(void *arg0) {
 
 #include "game/frame_lists.h"
 
-#ifdef NON_MATCHING
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 
 u16 *func_8007E150(s16 index) {
-    u16 *pixels = NULL;
-
     if (index != -1) {
         FrameLists *frame = D_801257D0;
-        pixels = frame->pixels + index * frame->stride;
+        return frame->pixels + index * frame->stride;
     }
-    return pixels;
+    return NULL;
 }
-#else
-INCLUDE_ASM("span_1000", func_8007E150);
-#endif
 
 #ifdef NON_MATCHING
 s16 frameFindPixelBuffer(u16 *pixels) {

@@ -1,0 +1,71 @@
+#include "include_asm.h"
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "span_1000/code_8008F4EC.h"
+#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_800F29F0.h"
+typedef struct ImpactMarker {
+    u8 prefix[12];
+    s32 x, z;
+    u8 reserved[8];
+    u8 active, flags;
+    s16 angle;
+} ImpactMarker;
+
+void func_80090BE0(ImpactMarker *marker, s32 *sender, u32 event, f32 *point, s32 *reply) {
+    f32 dx, dz, length;
+    s16 angle;
+
+    switch (event) {
+    case 0:
+        switch (sender[2]) {
+        case 34:
+            if ((marker->flags & 4) && !((u8 *)point)[0x18]) {
+                break;
+            }
+        case 2:
+        case 12:
+        case 22:
+            func_8008B89C(marker);
+            *reply = 0;
+            break;
+        case 0:
+            func_80099CD8((struct CombatUnit *)sender[3], 0x23);
+            marker->active = 1;
+            marker->angle = ((u16 *)point)[6];
+            func_8008B89C(marker);
+            *reply = 4;
+            break;
+        }
+        break;
+    case 2:
+        *reply = 1;
+        ((f32 *)reply)[2] = marker->x;
+        ((f32 *)reply)[1] = marker->z;
+        break;
+    case 3:
+    case 7:
+        dx = point[1] - marker->x;
+        dz = point[0] - marker->z;
+        if (dx != 0.0f || dz != 0.0f) {
+            marker->active = 1;
+            length = sqrtf(dx * dx + dz * dz);
+            angle = func_800F3BE4(-dz / length);
+            marker->angle = dx > 0.0f ? -angle : angle;
+        }
+        if (event == 3) {
+            marker->flags |= 8;
+        }
+    case 5:
+    case 18:
+        func_8008B89C(marker);
+        break;
+    }
+}
+#else
+INCLUDE_ASM("span_1000", func_80090BE0);
+#endif

@@ -520,7 +520,7 @@ void func_800A5AA4(u16 id, s32 amount)
 #include "shared/bt_player.h"
 #include "span_1000/code_8007EBA0.h"
 #include "shared/bt_span_1000_code_8010BFDC.h"
-static inline void show_entity_message(PlayerRecord *entity, char *text0, char *text1) {
+static inline void showEntityMessage(PlayerRecord *entity, char *text0, char *text1) {
     if (entity->isAi == 0) {
         entity->messageColor = 0x27;
         entity->messageExpireTick = D_801B4AA8 + 0x5A;
@@ -567,7 +567,7 @@ void func_800A5B6C(u16 index, s32 delta) {
     }
     formatString(line0, D_80072DFC, count, (count != 1) ? 'S' : ' ');
     line1[0] = 0;
-    show_entity_message(entity, line0, line1);
+    showEntityMessage(entity, line0, line1);
 }
 
 #include "span_1000/code_80097038.h"
@@ -604,7 +604,7 @@ s32 func_800A5D5C(void)
 #include "game/sys_80076000.h"
 #include "span_1000/code_800A51E8.h"
 #include "shared/bt_span_1000_code_8010BFDC.h"
-static inline void set_notice_lines(PlayerRecord *entity, char *text0, char *text1, s32 ticks) {
+static inline void setNoticeLines(PlayerRecord *entity, char *text0, char *text1, s32 ticks) {
     if (entity->isAi == 0) {
         entity->messageColor = 0x27;
         entity->messageExpireTick = D_801B4AA8 + ticks;
@@ -629,7 +629,7 @@ void func_800A5DD8(PlayerRecord *entity, s32 threshold) {
 
     formatString(killText, D_80072E08, threshold);
     formatString(pointsText, D_80072E14);
-    set_notice_lines(entity, killText, pointsText, 90);
+    setNoticeLines(entity, killText, pointsText, 90);
 }
 
 #ifdef NON_MATCHING

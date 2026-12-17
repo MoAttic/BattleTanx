@@ -3,7 +3,7 @@
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
 #include "span_1000/code_8007EBA0.h"
-static inline PlayerRecord *barrage_player(u16 index) {
+static inline PlayerRecord *barragePlayer(u16 index) {
     PlayerRecord *player = playerGetRecord(index);
     return player;
 }
@@ -18,7 +18,7 @@ void func_8010DF90(void *arg, s32 *state) {
             barrage->side.z * ((f32)barrage->column - 2.0f) + func_800F3880(60.0f) - 30.0f;
     if (barrage->useEntity) {
         if ((barrage->column + barrage->row) % 3 == 0) {
-            func_800A1408(barrage_player(barrage->target)->team, barrage->target, 1, barrage->value30,
+            func_800A1408(barragePlayer(barrage->target)->team, barrage->target, 1, barrage->value30,
                           &pos, &pos, 0, 0, 0);
         }
     } else if (func_8010DAA0(&pos, barrage->target) >= 0) {

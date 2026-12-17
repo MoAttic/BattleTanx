@@ -1,4 +1,3 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -6,10 +5,8 @@
 #include "span_1000/code_800E9538.h"
 #include "shared/bt_span_1000_code_8011D1A0.h"
 #include "game/cart_boot.h"
-#endif
 #include "include_asm.h"
 
-#ifdef NON_MATCHING
 void func_800D9080(void) {
     s32 var_v1;
     u32 temp_s0;
@@ -28,9 +25,6 @@ void func_800D9080(void) {
     }
     D_80328410 = var_v1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800D9080);
-#endif
 #ifdef NON_MATCHING
 #include "game/results_display.h"
 
@@ -1181,7 +1175,7 @@ INCLUDE_ASM("span_1000", func_800DAE30);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
-static inline s32 load_rom_span(u8 *start, u8 *end, u8 *dst) {
+static inline s32 loadRomSpan(u8 *start, u8 *end, u8 *dst) {
     s32 size = end - start;
 
     cartDmaRead(start, dst, size);
@@ -1191,7 +1185,7 @@ s32 func_800DC93C(void) {
     s32 size;
     u8 done;
 
-    size = load_rom_span(D_B04AC150, D_B04AD7E0, D_803DA800);
+    size = loadRomSpan(D_B04AC150, D_B04AD7E0, D_803DA800);
     func_800F4F60(size, D_803DA800, 0x25800, D_803275F4);
     func_801053B0(1);
     do {
@@ -1540,7 +1534,7 @@ INCLUDE_ASM("span_1000", func_800DD310);
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8011D1A0.h"
 
-static inline s32 decode_password(unsigned char *password, u32 *outValue)
+static inline s32 decodePassword(unsigned char *password, u32 *outValue)
 {
     s32 value = 0;
     s32 check = 0;
@@ -1578,7 +1572,7 @@ static inline s32 decode_password(unsigned char *password, u32 *outValue)
     *outValue = value ^ 0xEFF8DF2B;
     return 0;
 }
-static inline u32 unpropagate_bit_stride_table(u32 value)
+static inline u32 unpropagateBitStrideTable(u32 value)
 {
     u32 one = 1;
     s32 offset;
@@ -1603,10 +1597,10 @@ s32 func_800DD544(unsigned char *code, s32 *level, s32 *stage, s32 *score, s32 *
     u32 value;
     s32 n;
 
-    if (decode_password(code, &value) < 0) {
+    if (decodePassword(code, &value) < 0) {
         goto fail;
     }
-    value = unpropagate_bit_stride_table(value);
+    value = unpropagateBitStrideTable(value);
     n = value & 0x1F;
     *level = n;
     if (n >= 18) {

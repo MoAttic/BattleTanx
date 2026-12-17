@@ -14,7 +14,7 @@
 #include "shared/bt_span_1000_code_800F29F0.h"
 #include "span_1000/code_8008F4EC.h"
 
-static inline s32 spawn_effect_kind_08(Vec3f *position, Vec3f *direction, s16 arg2, s16 arg3, u16 arg4, f32 scale, s32 arg6,
+static inline s32 spawnEffectKind08(Vec3f *position, Vec3f *direction, s16 arg2, s16 arg3, u16 arg4, f32 scale, s32 arg6,
                          u8 arg7, f32 arg8, s32 arg9)
 {
     EffectKind08 *effect;
@@ -58,7 +58,7 @@ void func_8008F040(Vec3f *position, s32 count, f32 scale, s32 arg3) {
         rx = func_800F38F4() % 0xFFFF;
         ry = func_800F38F4() % 0xFFFF;
         rz = func_800F38F4() % 0xFFFF;
-        spawn_effect_kind_08(position, &dir, rx, ry, rz, scale, arg3, 0, 1.0f, 0);
+        spawnEffectKind08(position, &dir, rx, ry, rz, scale, arg3, 0, 1.0f, 0);
     }
 }
 
@@ -632,98 +632,3 @@ void func_80090A0C(Unknown80090A0C *mover, s32 unused, Unknown80090A0C_1 *point)
     }
     func_8008B89C(mover);
 }
-#ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_8008B1F0.h"
-
-void func_80090B1C(u8 *effect, EffectContact *sender, u8 *hit, s32 *result) {
-    switch (sender->header.kind) {
-    case 34:
-        if ((effect[0x1D] & 4) && !hit[0x18]) {
-            break;
-        }
-        /* fall through */
-    case 2:
-    case 12:
-    case 22:
-        func_8008B89C(effect);
-        *result = 0;
-        break;
-    case 0:
-        func_80099CD8(sender->unit, 0x23);
-        effect[0x1C] = 1;
-        *(u16 *)(effect + 0x1E) = *(u16 *)(hit + 0xC);
-        func_8008B89C(effect);
-        *result = 4;
-        break;
-    case 5:
-    case 18:
-        func_8008B89C(effect);
-        break;
-    }
-}
-#else
-INCLUDE_ASM("span_1000", func_80090B1C);
-#endif
-
-#ifdef NON_MATCHING
-typedef struct ImpactMarker {
-    u8 prefix[12];
-    s32 x, z;
-    u8 reserved[8];
-    u8 active, flags;
-    s16 angle;
-} ImpactMarker;
-
-void func_80090BE0(ImpactMarker *marker, s32 *sender, u32 event, f32 *point, s32 *reply) {
-    f32 dx, dz, length;
-    s16 angle;
-
-    switch (event) {
-    case 0:
-        switch (sender[2]) {
-        case 34:
-            if ((marker->flags & 4) && !((u8 *)point)[0x18]) {
-                break;
-            }
-        case 2:
-        case 12:
-        case 22:
-            func_8008B89C(marker);
-            *reply = 0;
-            break;
-        case 0:
-            func_80099CD8((struct CombatUnit *)sender[3], 0x23);
-            marker->active = 1;
-            marker->angle = ((u16 *)point)[6];
-            func_8008B89C(marker);
-            *reply = 4;
-            break;
-        }
-        break;
-    case 2:
-        *reply = 1;
-        ((f32 *)reply)[2] = marker->x;
-        ((f32 *)reply)[1] = marker->z;
-        break;
-    case 3:
-    case 7:
-        dx = point[1] - marker->x;
-        dz = point[0] - marker->z;
-        if (dx != 0.0f || dz != 0.0f) {
-            marker->active = 1;
-            length = sqrtf(dx * dx + dz * dz);
-            angle = func_800F3BE4(-dz / length);
-            marker->angle = dx > 0.0f ? -angle : angle;
-        }
-        if (event == 3) {
-            marker->flags |= 8;
-        }
-    case 5:
-    case 18:
-        func_8008B89C(marker);
-        break;
-    }
-}
-#else
-INCLUDE_ASM("span_1000", func_80090BE0);
-#endif

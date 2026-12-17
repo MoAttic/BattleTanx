@@ -721,7 +721,7 @@ s32 func_80088280(Unknown80088280_2 *src, Unknown80088280_3 *dst, s32 index)
     }
     return slot;
 }
-static inline s32 copy_group(Unknown80088280_2 *src, Unknown80088280_3 *dst, s32 index)
+static inline s32 copyGroup(Unknown80088280_2 *src, Unknown80088280_3 *dst, s32 index)
 {
     s32 slot;
     Unknown80088280 *in;
@@ -754,9 +754,9 @@ s32 func_80088360(Unknown80088280_2 *src, Unknown80088280_3 *dst, s32 index)
     out->value08 = in->value08;
     out->value0A = in->value0A;
     out->value00 = in->value00;
-    out->value02 = copy_group(src, dst, in->value02);
+    out->value02 = copyGroup(src, dst, in->value02);
     for (i = 1; i < out->value00; i++) {
-        copy_group(src, dst, in->value02 + i);
+        copyGroup(src, dst, in->value02 + i);
     }
     return slot;
 }

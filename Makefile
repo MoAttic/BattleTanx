@@ -57,6 +57,7 @@ $(Q)$(PPUNIT) $@ $(call shq,$(PP_FLAGS)) $(HDRKEY) $(STAMPREC) $(CPP) $(CPPFLAGS
 endef
 COMPILE_ido_7_1 = @compile $(CC_ido_7_1) -Wab,-r4300_mul $(CFLAGS) -c $(@:.o=.i) -o $@
 # The [file] rows of config.toml.
+FILE.src/game/sys_80076000/ai_status.c := gcc_2_7_2_kmc
 FILE.src/game/sys_80076000/code_800768E4.c := gcc_2_7_2_kmc
 FILE.src/game/sys_80076000/code_80078F60.c := gcc_2_7_2_kmc
 FILE.src/game/sys_80076000/code_8007AD2C.c := gcc_2_7_2_kmc
@@ -113,9 +114,11 @@ FILE.src/game/sys_80076000/code_8010BC08.c := gcc_2_7_2_kmc
 FILE.src/game/sys_80076000/code_8010BDA0.c := gcc_2_7_2_kmc
 FILE.src/game/sys_80076000/code_8010BEFC.c := gcc_2_7_2_kmc
 FILE.src/game/sys_80076000/code_8010DF90.c := gcc_2_7_2_kmc
+FILE.src/game/sys_80076000/effect_contact.c := gcc_2_7_2_kmc
 FILE.src/sdk/libm/code_8011D190.c := gcc_2_7_2_kmc
 CFLAGS.src/sdk/libm/code_8011D190.c := -ffast-math
 FILE.src/sdk/libultra/audio_save_stereo.c := ido_7_1
+FILE.src/sdk/libultra/aux_source.c := ido_7_1
 FILE.src/sdk/libultra/code_80110480.c := ido_7_1
 FILE.src/sdk/libultra/code_80110CA0.c := ido_7_1
 CFLAGS.src/sdk/libultra/code_80110CA0.c := -O1
@@ -123,9 +126,21 @@ OMIT.src/sdk/libultra/code_80110CA0.c := -O2
 FILE.src/sdk/libultra/code_80110CA0_80110D24.c := ido_7_1
 CFLAGS.src/sdk/libultra/code_80110CA0_80110D24.c := -O1
 OMIT.src/sdk/libultra/code_80110CA0_80110D24.c := -O2
+FILE.src/sdk/libultra/code_80110D50.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_80110D50.c := -O1
+OMIT.src/sdk/libultra/code_80110D50.c := -O2
 FILE.src/sdk/libultra/code_80111510.c := ido_7_1
 CFLAGS.src/sdk/libultra/code_80111510.c := -O1
 OMIT.src/sdk/libultra/code_80111510.c := -O2
+FILE.src/sdk/libultra/code_80111FA0.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_80111FA0.c := -O1
+OMIT.src/sdk/libultra/code_80111FA0.c := -O2
+FILE.src/sdk/libultra/code_801120A0.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_801120A0.c := -O1
+OMIT.src/sdk/libultra/code_801120A0.c := -O2
+FILE.src/sdk/libultra/code_801131A0.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_801131A0.c := -mips3 -32 -O1
+OMIT.src/sdk/libultra/code_801131A0.c := -mips2 -O2
 FILE.src/sdk/libultra/code_80114520_801145D0.c := ido_7_1
 CFLAGS.src/sdk/libultra/code_80114520_801145D0.c := -O1
 OMIT.src/sdk/libultra/code_80114520_801145D0.c := -O2
@@ -139,8 +154,20 @@ OMIT.src/sdk/libultra/code_801153B0_80115C80.c := -O2
 FILE.src/sdk/libultra/code_80116C70.c := ido_7_1
 CFLAGS.src/sdk/libultra/code_80116C70.c := -O1
 OMIT.src/sdk/libultra/code_80116C70.c := -O2
+FILE.src/sdk/libultra/code_801186E0.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_801186E0.c := -O1
+OMIT.src/sdk/libultra/code_801186E0.c := -O2
 FILE.src/sdk/libultra/code_80119020.c := ido_7_1
 FILE.src/sdk/libultra/code_80119040.c := ido_7_1
+FILE.src/sdk/libultra/code_80119240.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_80119240.c := -O1
+OMIT.src/sdk/libultra/code_80119240.c := -O2
+FILE.src/sdk/libultra/code_80119380.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_80119380.c := -O1
+OMIT.src/sdk/libultra/code_80119380.c := -O2
+FILE.src/sdk/libultra/code_801193E0.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_801193E0.c := -O1
+OMIT.src/sdk/libultra/code_801193E0.c := -O2
 FILE.src/sdk/libultra/code_80119530.c := ido_7_1
 FILE.src/sdk/libultra/code_80119530_8011954C.c := ido_7_1
 FILE.src/sdk/libultra/code_80119B60.c := ido_7_1
@@ -150,8 +177,20 @@ FILE.src/sdk/libultra/code_80119B60_8011A134.c := ido_7_1
 FILE.src/sdk/libultra/code_8011B4A0_8011B7BC.c := ido_7_1
 FILE.src/sdk/libultra/code_8011B8F0.c := ido_7_1
 FILE.src/sdk/libultra/code_8011B9E0.c := ido_7_1
+FILE.src/sdk/libultra/code_8011BA10.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_8011BA10.c := -O1
+OMIT.src/sdk/libultra/code_8011BA10.c := -O2
+FILE.src/sdk/libultra/code_8011BA90.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_8011BA90.c := -O1
+OMIT.src/sdk/libultra/code_8011BA90.c := -O2
+FILE.src/sdk/libultra/code_8011BB90.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_8011BB90.c := -O1
+OMIT.src/sdk/libultra/code_8011BB90.c := -O2
 FILE.src/sdk/libultra/code_8011BD50.c := ido_7_1
 FILE.src/sdk/libultra/code_8011BDE4.c := ido_7_1
+FILE.src/sdk/libultra/code_8011C080.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_8011C080.c := -O1
+OMIT.src/sdk/libultra/code_8011C080.c := -O2
 FILE.src/sdk/libultra/code_8011C0B0.c := ido_7_1
 CFLAGS.src/sdk/libultra/code_8011C0B0.c := -O1
 OMIT.src/sdk/libultra/code_8011C0B0.c := -O2
@@ -162,6 +201,9 @@ FILE.src/sdk/libultra/code_8011CC60.c := ido_7_1
 FILE.src/sdk/libultra/code_8011CCE0.c := ido_7_1
 CFLAGS.src/sdk/libultra/code_8011CCE0.c := -O1
 OMIT.src/sdk/libultra/code_8011CCE0.c := -O2
+FILE.src/sdk/libultra/code_8011CFD0.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_8011CFD0.c := -O1
+OMIT.src/sdk/libultra/code_8011CFD0.c := -O2
 FILE.src/sdk/libultra/code_8011D000.c := ido_7_1
 CFLAGS.src/sdk/libultra/code_8011D000.c := -O1
 OMIT.src/sdk/libultra/code_8011D000.c := -O2
@@ -170,32 +212,66 @@ FILE.src/sdk/libultra/code_8011D0D0_8011D0E0.c := ido_7_1
 CFLAGS.src/sdk/libultra/code_8011D0D0_8011D0E0.c := -O1
 OMIT.src/sdk/libultra/code_8011D0D0_8011D0E0.c := -O2
 FILE.src/sdk/libultra/code_8011D0D0_8011D180.c := ido_7_1
+FILE.src/sdk/libultra/code_8011D1A0.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_8011D1A0.c := -O1
+OMIT.src/sdk/libultra/code_8011D1A0.c := -O2
 FILE.src/sdk/libultra/code_8011D1A0_8011D3DC.c := ido_7_1
+FILE.src/sdk/libultra/code_8011D950.c := ido_7_1
 FILE.src/sdk/libultra/code_8011E3F0.c := ido_7_1
 FILE.src/sdk/libultra/code_8011E3F0_8011E564.c := ido_7_1
 FILE.src/sdk/libultra/code_8011EB90.c := ido_7_1
 FILE.src/sdk/libultra/code_8011EBB8.c := ido_7_1
 FILE.src/sdk/libultra/code_8011ECA4.c := ido_7_1
 FILE.src/sdk/libultra/code_8011F7F0.c := ido_7_1
+FILE.src/sdk/libultra/code_80120360.c := ido_7_1
+FILE.src/sdk/libultra/code_801219B0.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_801219B0.c := -O1
+OMIT.src/sdk/libultra/code_801219B0.c := -O2
+FILE.src/sdk/libultra/code_80121B60.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_80121B60.c := -O1
+OMIT.src/sdk/libultra/code_80121B60.c := -O2
 FILE.src/sdk/libultra/code_80121F00.c := ido_7_1
 FILE.src/sdk/libultra/code_80121F10.c := ido_7_1
 CFLAGS.src/sdk/libultra/code_80121F10.c := -O1
 OMIT.src/sdk/libultra/code_80121F10.c := -O2
+FILE.src/sdk/libultra/code_80122050.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_80122050.c := -O1
+OMIT.src/sdk/libultra/code_80122050.c := -O2
+FILE.src/sdk/libultra/code_801220C0.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_801220C0.c := -O1
+OMIT.src/sdk/libultra/code_801220C0.c := -O2
 FILE.src/sdk/libultra/code_801222F0.c := ido_7_1
 CFLAGS.src/sdk/libultra/code_801222F0.c := -O1
 OMIT.src/sdk/libultra/code_801222F0.c := -O2
+FILE.src/sdk/libultra/code_80124300.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_80124300.c := -O1
+OMIT.src/sdk/libultra/code_80124300.c := -O2
+FILE.src/sdk/libultra/copy_bytes.c := ido_7_1
+FILE.src/sdk/libultra/filter_input.c := ido_7_1
+CFLAGS.src/sdk/libultra/filter_input.c := -O1
+OMIT.src/sdk/libultra/filter_input.c := -O2
+FILE.src/sdk/libultra/leo_resume.c := ido_7_1
+CFLAGS.src/sdk/libultra/leo_resume.c := -O1
+OMIT.src/sdk/libultra/leo_resume.c := -O2
 FILE.src/sdk/libultra/sequence_division.c := ido_7_1
 FILE.src/sdk/libultra/sequence_seconds.c := ido_7_1
 FILE.src/sdk/libultra/set_timer.c := ido_7_1
 CFLAGS.src/sdk/libultra/set_timer.c := -O1
 OMIT.src/sdk/libultra/set_timer.c := -O2
+FILE.src/sdk/libultra/signed_arithmetic.c := ido_7_1
+CFLAGS.src/sdk/libultra/signed_arithmetic.c := -mips3 -32 -O1
+OMIT.src/sdk/libultra/signed_arithmetic.c := -mips2 -O2
 FILE.src/sdk/libultra/sp_task_start.c := ido_7_1
 FILE.src/sdk/libultra/timer_interrupt.c := ido_7_1
 CFLAGS.src/sdk/libultra/timer_interrupt.c := -O1
 OMIT.src/sdk/libultra/timer_interrupt.c := -O2
+FILE.src/sdk/libultra/timer_queue.c := ido_7_1
+CFLAGS.src/sdk/libultra/timer_queue.c := -O1
+OMIT.src/sdk/libultra/timer_queue.c := -O2
 FILE.src/sdk/libultra/vi_init.c := ido_7_1
 CFLAGS.src/sdk/libultra/vi_init.c := -O1
 OMIT.src/sdk/libultra/vi_init.c := -O2
+FILE.src/sdk/libultra/voice_lists.c := ido_7_1
 tools/abumas/.stamp:
 	$(Q)mkdir -p tools/abumas && curl -fsSL https://github.com/MoAttic/AbuMasN64/releases/download/v0.5.0/abumas-v0.5.0-linux-x86_64.tar.gz -o tools/abumas.tar.gz && echo '9173e4f2f3bad16d94eaf149cbe09e5363060dcdf72fa64f6f66fc7b7bdb9e03  tools/abumas.tar.gz' | sha256sum -c - >/dev/null && tar -xzf tools/abumas.tar.gz -C tools/abumas --strip-components=1 abumas-v0.5.0-linux-x86_64/abumas && rm -f tools/abumas.tar.gz && cd tools/abumas && printf '%s\n' '0fe945e19ccfb49b2b6cebd42d93de6de52c9bd811a8f4b0275c074050f6d418  abumas' | sha256sum -c - >/dev/null && touch .stamp
 
@@ -430,8 +506,10 @@ $(foreach v,$(VERSIONS),$(eval build/$(v)/undefined_syms.ld: $(OBJS_$(v))))
 # splat writes these while it extracts the version.
 build/%/undefined_syms_auto.txt build/%/undefined_funcs_auto.txt: | asm/%/.extracted
 	$(Q)test -f $@ || { echo "$@ is missing: run make extract-$*" >&2; exit 1; }
+# IDO marks the 64 bit arithmetic helpers as MIPS III without tagging the
+# 32 bit ABI. GNU ld otherwise rejects them alongside the O32 game objects.
 build/%/$(NAME).elf: $$(OBJS_$$*) build/%/link.ld build/%/undefined_syms.ld
-	$(Q)cd build/$* && $(LD) -T link.ld -o $(NAME).elf
+	$(Q)cd build/$* && $(LD) --no-warn-mismatch -T link.ld -o $(NAME).elf
 build/%/$(NAME).bin: build/%/$(NAME).elf
 	$(Q)$(OBJCOPY) $(ROM_SECTIONS_$*) -O binary --gap-fill 0 $< $@
 build/%/$(NAME).z64: build/%/$(NAME).bin roms/baserom.%.z64
@@ -482,8 +560,8 @@ $(VERSIONS:%=build/nm/%/undefined_syms.ld): build/nm/%/undefined_syms.ld: build/
 # A draft may define a name that this version's ROM keeps as data, or the other way round: the first definition in link
 # order wins and link.err lists every such name; any other link error stops the build.
 $(VERSIONS:%=build/nm/%/$(NAME).elf): build/nm/%/$(NAME).elf: $$(OBJS_nm_$$*) build/nm/%/link.ld build/nm/%/undefined_syms.ld
-	$(Q)cd build/nm/$* && { $(LD) -T link.ld -o $(NAME).elf 2> link.err \
-	|| $(LD) -T link.ld --allow-multiple-definition -o $(NAME).elf 2>> link.err; } \
+	$(Q)cd build/nm/$* && { $(LD) --no-warn-mismatch -T link.ld -o $(NAME).elf 2> link.err \
+	|| $(LD) --no-warn-mismatch -T link.ld --allow-multiple-definition -o $(NAME).elf 2>> link.err; } \
 	|| { cat build/nm/$*/link.err >&2; exit 1; }
 $(VERSIONS:%=build/nm/%/$(NAME).bin): build/nm/%/$(NAME).bin: build/nm/%/$(NAME).elf
 	$(Q)$(OBJCOPY) $(ROM_SECTIONS_$*) -O binary --gap-fill 0 $< $@

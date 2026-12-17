@@ -20,7 +20,7 @@
 #include "shared/bt_span_1000_code_8007A470.h"
 
 
-static inline void draw_scene_object(Scene *scene, SceneObject *object, s32 view)
+static inline void drawSceneObject(Scene *scene, SceneObject *object, s32 view)
 {
     switch (object->kind) {
     case 0:
@@ -150,7 +150,7 @@ collected:
                 if (!((object->flags >> (view + 4)) & 1)) continue;
                 if (func_800962B4(rectangle[0], rectangle[1], rectangle[2], rectangle[3],
                     object->mode & ~128, view, D_80125858, D_801C9174))
-                    draw_scene_object(scene, object, view);
+                    drawSceneObject(scene, object, view);
                 break;
             case 2:
                 if (limits[view][1] < key) {
@@ -162,7 +162,7 @@ collected:
                 if (!((object->flags >> (view + 4)) & 1)) continue;
                 if (func_800962B4(rectangle[0], rectangle[1], rectangle[2], rectangle[3],
                     object->mode & ~128, view, D_80125858, D_801C9174))
-                    draw_scene_object(scene, object, view);
+                    drawSceneObject(scene, object, view);
                 break;
             }
         }
@@ -194,7 +194,7 @@ unsorted:
                 if (!((object->flags >> (view + 4)) & 1)) continue;
                 if (func_800962B4(rectangle[0], rectangle[1], rectangle[2], rectangle[3],
                     object->mode & 127, view, D_80125858, D_801C9174))
-                    draw_scene_object(scene, object, view);
+                    drawSceneObject(scene, object, view);
                 break;
             }
         }
@@ -212,7 +212,7 @@ INCLUDE_DATA("span_1000", D_800714E8);
 
 
 
-static inline void submit_level_object(Scene *level, SceneObject *obj, s32 view)
+static inline void submitLevelObject(Scene *level, SceneObject *obj, s32 view)
 {
     switch (obj->kind) {
     case 0:
@@ -299,14 +299,14 @@ void func_80083F04(Scene *level)
                 flags = obj->mode;
                 if (!(flags & 0x80) && ((obj->flags >> (i + 4)) & 1)) {
                     if (func_80095F30(rect[0], rect[1], rect[2], rect[3], flags & ~0x80, i)) {
-                        submit_level_object(level, obj, i);
+                        submitLevelObject(level, obj, i);
                     }
                 }
             } else {
                 flags = obj->mode;
                 if ((!(flags & 0x80) || (flags & ~0x80) == 1) && ((obj->flags >> (i + 4)) & 1)) {
                     if (func_80095F30(rect[0], rect[1], rect[2], rect[3], flags & ~0x80, i)) {
-                        submit_level_object(level, obj, i);
+                        submitLevelObject(level, obj, i);
                     }
                 }
             }
@@ -324,7 +324,7 @@ void func_80083F04(Scene *level)
                 continue;
             }
             if (func_80095F30(rect[0], rect[1], rect[2], rect[3], obj->mode & 0x7F, i)) {
-                submit_level_object(level, obj, i);
+                submitLevelObject(level, obj, i);
             }
         }
     }
@@ -394,7 +394,7 @@ INCLUDE_ASM("span_1000", func_8008463C);
 #endif
 
 #include "game/sys_80076000.h"
-static inline s32 within_radius(f32 px, f32 py, f32 x, f32 y) {
+static inline s32 withinRadius(f32 px, f32 py, f32 x, f32 y) {
     f32 dy = y - py;
     f32 dx = x - px;
     s32 inside = 0;
@@ -412,7 +412,7 @@ s32 func_80084778(Scene *scene, f32 (*quad)[2])
         j = 0;
         view = &scene->views[i];
         for (; j < 4; j++) {
-            if (within_radius(quad[j][0], quad[j][1], view->z, view->x)) {
+            if (withinRadius(quad[j][0], quad[j][1], view->z, view->x)) {
                 if (func_800942A8(quad, 4, view) == 0) mask |= 1 << i;
                 break;
             }
@@ -571,7 +571,7 @@ INCLUDE_ASM("span_1000", func_80084B90);
 #endif
 
 #include "game/sys_80076000.h"
-static inline s32 level_point_in_radius(f32 y, f32 x, SceneView *view) {
+static inline s32 levelPointInRadius(f32 y, f32 x, SceneView *view) {
     f32 dy = view->x - y;
     f32 dx = view->z - x;
     if (dy * dy + dx * dx < (f32)D_801C9174) return 1;
@@ -586,7 +586,7 @@ void func_80084CC4(Scene *scene, s32 model, void *matrix, void *anchor, s32 laye
     for (i = 0; i < count; i++) {
         y = pos[1];
         view = &scene->views[i];
-        if (level_point_in_radius(y, pos[0], view) && func_800941E0(pos[1], pos[0], radius, view) == 0) {
+        if (levelPointInRadius(y, pos[0], view) && func_800941E0(pos[1], pos[0], radius, view) == 0) {
             func_800824E4(scene, model, matrix, anchor, layer, phase, i);
         }
     }
