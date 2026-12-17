@@ -10,9 +10,8 @@ extern int func_80106D18(int, int, int, int, int, int, int, int, int);
 extern unsigned char D_802D5BA0[];
 extern unsigned char D_802D5BB7;
 
-s32 func_8008B89C();
 u8 func_8009FBE4(struct CombatUnit *unit);
-s32 func_8008B89C();
+void func_8008B89C(void *slot);
 u8 func_8009FBE4(struct CombatUnit *unit);
 extern s32 func_800E3460(const struct CombatUnit *unit);
 

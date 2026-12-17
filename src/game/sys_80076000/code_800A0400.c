@@ -11,7 +11,35 @@
 #endif
 #include "include_asm.h"
 
+#ifdef NON_MATCHING
+#include "shared/bt_player.h"
+#include "shared/bt_span_1000_code_8008B1F0.h"
+
+s32 func_800A0400(u32 kind, f32 *position, u16 volume, s8 player, s32 motion, u8 alternate) {
+    ShotEffect *shot = func_8008AD10(0, 0x1A, sizeof(ShotEffect));
+
+    if (shot == NULL) {
+        return -1;
+    }
+    shot->kind = kind;
+    shot->position[0] = position[0];
+    shot->position[1] = position[1];
+    shot->volume = volume;
+    shot->alternate = alternate;
+    shot->state = player;
+    shot->position[2] = position[2];
+    shot->soundClass = playerGetRecord((u8)player)->soundClass;
+    shot->motion = motion;
+    D_803B8248[motion].owner = (s32)shot;
+    if (alternate) {
+        func_80106CCC(motion, 0x94);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A0400);
+#endif
+
 #include "game/sys_80076000.h"
 #include <ultra64.h>
 void func_800A04F0(Obj80137A3C *arg0, s32 *arg1) {
@@ -89,7 +117,52 @@ void func_800A05A0(void *arg0) {
 #else
 INCLUDE_ASM("span_1000", func_800A05A0);
 #endif
+#ifdef NON_MATCHING
+static void shotRelease(ShotEffect *shot) {
+    func_800905D8((s16)func_800A052C(shot), shot->position, 0, shot->volume, 0, shot->soundClass, 0);
+    func_8008B89C(shot);
+}
+
+void func_800A06F8(ShotEffect *shot, s32 source, s32 unused, PositionReport *report) {
+    EffectContact *sender = (EffectContact *)source;
+    s32 *result = (s32 *)report;
+
+    switch (sender->header.kind) {
+    case 2:
+    case 12:
+    case 22:
+    case 34:
+    case 44:
+        if (shot->alternate) {
+            *result = 1;
+        } else {
+            shotRelease(shot);
+            *result = 0;
+        }
+        return;
+    case 0:
+        if (shot->alternate) {
+            *result = 4;
+            return;
+        }
+        if (!func_800E3470(sender->unit) || sender->unit->kind != 1) {
+            shotRelease(shot);
+            *result = 5;
+        }
+        if (shot->kind == 1 && sender->unit->kind == 2) {
+            shot->alternate = 1;
+            func_80106CCC(shot->motion, 0x14);
+            *result = 5;
+            return;
+        }
+        break;
+    }
+    *result = 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A06F8);
+#endif
+
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
@@ -117,7 +190,7 @@ void func_800A0930(ShotEffect *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 temp_v1;
 
     if (arg0->alternate == 0) {
-        func_8008B89C();
+        func_8008B89C(arg0);
         temp_f4 = (*(f32 *)((u8 *)(arg2) + 4)) - arg0->position[0];
         var_v0 = 1;
         temp_f12 = (*(f32 *)((u8 *)(arg2) + 0)) - arg0->position[2];

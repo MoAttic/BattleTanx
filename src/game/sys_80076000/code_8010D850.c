@@ -86,7 +86,34 @@ void func_8010D9A0(void) {
     D_803C4D70 = 0;
 }
 
+#ifdef NON_MATCHING
+#include "shared/bt_externs.h"
+#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_8010BFDC.h"
+
+
+void func_8010D9B0(EffectKind1D *effect) {
+    s32 transform[17];
+    s32 i;
+    union {
+        PointZX point;
+        s32 words[2];
+    } position;
+
+    for (i = 0; i < 17; i++) {
+        transform[i] = D_auto_800755D0[i];
+    }
+    if (effect->startTick == 0) {
+        position.point = effect->center;
+        func_800A7744(transform, position.words[1], 0, position.words[0], 0);
+        func_80084CC4(func_800821C0(), D_auto_802D5ACA, transform, NULL, 3,
+                      (D_801B4AA8 / 8) % 2, &effect->center.z, D_80075614);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8010D9B0);
+#endif
+
 #include "span_1000/code_8008F4EC.h"
 #include "shared/bt_span_1000_code_80107168.h"
 #include "shared/bt_span_1000_code_8010BFDC.h"
@@ -228,16 +255,35 @@ void func_8010DD78(Unknown8010DD78 *effect, void *unused1, void *unused2,
 }
 #include "span_1000/code_8008F4EC.h"
 
-void func_8010DD94(void) {
-    func_8008B89C();
+void func_8010DD94(void *effect) {
+    func_8008B89C(effect);
 }
 
 #include "span_1000/code_8008F4EC.h"
-void func_8010DDB4(void) {
-    func_8008B89C();
+void func_8010DDB4(void *effect) {
+    func_8008B89C(effect);
 }
 
+#ifdef NON_MATCHING
+void func_8010DDD4(EffectKind1D *effect, HandlerSender *sender, u32 action,
+                   void *unused, EffectMessage *result) {
+    switch (action) {
+    case 0:
+        func_8010DCD0(effect, sender, action, result);
+        break;
+    case 2:
+        func_8010DD78((Unknown8010DD78 *)effect, sender, unused, (Unknown8010DD78_1 *)result);
+        break;
+    case 3:
+    case 7:
+        func_8008B89C(effect);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8010DDD4);
+#endif
+
 void func_8010DED4(Unknown80094704 *a, Unknown80094704 *b, Unknown80094704 *c, s32 param, u16 value30, u8 value32) {
     Unknown8010DED4 *e = func_8008AD10(1, 0x1E, 0x34);
 

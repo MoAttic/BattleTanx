@@ -86,7 +86,93 @@ INCLUDE_ASM("span_1000", func_80097C64);
 #endif
 
 INCLUDE_ASM("span_1000", func_80097DD0);
+#ifdef NON_MATCHING
+#include "span_1000/code_8008F4EC.h"
+#include "shared/bt_span_1000_code_8010BFDC.h"
+
+typedef struct DamageShield {
+    EffectHeader header;
+    u8 reserved[12];
+    s32 remaining;
+} DamageShield;
+
+
+static s32 unitImpactStrength(s32 damage) {
+    s32 strength = damage / 3 + 20;
+
+    return strength > 40 ? 40 : strength;
+}
+
+s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
+    PlayerRecord *player;
+    DamageShield *shield;
+    s32 damage;
+    u8 defender;
+
+    if (D_80135762 || (D_80135763 && !func_800E3460(unit)) || !unit->visible ||
+        (unit->flags & 0x8001)) {
+        return 0;
+    }
+    if (unit->flags & 2) {
+        func_8009EDD0(unit);
+        func_80097DD0(unit, entityId, 0);
+        return 1;
+    }
+    if (amount == 0) {
+        return 0;
+    }
+    defender = (unit->flags & 0x100) && func_8007C6D8() ? 1 : unit->player;
+    damage = amount * (playerGetRecord(defender)->defense / D_8007222C);
+    if ((u32)entityId < 4) {
+        damage = damage / (playerGetRecord(entityId)->offense / D_8007222C);
+    }
+    player = playerGetRecord(unit->player);
+    if (damage == 0) {
+        damage = 1;
+    }
+    if (!func_800E3460(unit)) {
+        func_800A8EF8(unit->player, unitImpactStrength(damage), 6, 4);
+    }
+    shield = (DamageShield *)unit->value4FC;
+    if (shield && unit->shieldSerial == shield->header.serial) {
+        if (shield->remaining < damage) {
+            damage -= shield->remaining;
+            shield->remaining = 0;
+        } else {
+            shield->remaining -= damage;
+            damage = 0;
+        }
+    }
+    if (entityId == unit->player && friendly) {
+        playerShowTimedMessage(playerGetRecord(entityId), 10, 3.0f);
+    } else if (unit->kind == 2 && player->camera.anchor != unit->effect) {
+        playerShowTimedMessage(player, 2, 3.0f);
+    }
+    unit->health -= damage;
+    if (unit->primary && unit->health < unit->maxHealth / 2) {
+        playerShowTimedMessage(player, 0x21, 3.0f);
+    }
+    if (unit->value10 == 0) {
+        unit->value08 = 240;
+    }
+    unit->value4B8 = D_801B4AA8;
+    if (unit->health <= 0) {
+        if (!func_800E3460(unit)) {
+            func_800A8EF8(unit->player, (u32)(unitImpactStrength(damage) * D_auto_80072230), 2, 1);
+        }
+        unit->health = 0;
+        func_80097DD0(unit, entityId, 1);
+        return 1;
+    }
+    if (!func_800E3460(unit)) {
+        func_800A8EF8(unit->player, unitImpactStrength(damage), 6, 4);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800983E0);
+#endif
+
 void func_80098780(void *arg0) {
     s32 temp_v0;
 

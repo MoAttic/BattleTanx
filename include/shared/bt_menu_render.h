@@ -28,7 +28,7 @@ void func_800B0D1C(void);
 void func_800B1264(void);
 s32 func_800B9C0C(const u8 *text);
 int func_800B9C34(int, s16);
-int func_800F4DFC(Gfx **, int, int, int, int, int, int, int, int);
+void func_800F4DFC(Gfx **, int, int, int, int, int, int, int, int);
 void func_801054E0(s32);
 void func_8010552C(int, int);
 void func_8010555C(int, int, int, int);

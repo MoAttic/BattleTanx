@@ -10,6 +10,7 @@ typedef struct EffectProfile {
     s16 initialSize;
     s16 finalSize;
     u16 flags;
+    u8 envStart, envEnd, primStart, primEnd;
 } EffectProfile;
 
 extern EffectProfile *D_auto_80137940[];

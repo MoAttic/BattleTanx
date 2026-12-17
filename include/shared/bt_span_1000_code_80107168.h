@@ -14,7 +14,7 @@ extern s32 func_80107168(void);
 extern void func_8010BC08();
 
 
-extern float func_8010A474(void * arg0, void * arg1);
+extern void func_8010A474(void * arg0, void * arg1);
 
 
 extern void func_80107704(void);

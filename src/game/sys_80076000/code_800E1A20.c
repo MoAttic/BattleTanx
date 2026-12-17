@@ -24,8 +24,76 @@ f32 unitDistanceToPoint(CombatUnit *unit, f32 *point) {
 #else
 INCLUDE_ASM("span_1000", unitDistanceToPoint);
 #endif
+#ifdef NON_MATCHING
+#include "span_1000/code_800DDA08.h"
+
+typedef struct NavigationItem {
+    EffectHeader header;
+    PointZX point;
+    s32 value14, state, value1C;
+    u8 disabled;
+} NavigationItem;
+
+
+NavigationItem *func_800E1A84(CombatUnit *unit) {
+    union {
+        InlineBuffer header;
+        u8 storage[0x200];
+    } buffer;
+    NavigationItem *best = NULL;
+    NavigationItem *item;
+    f32 distance = D_800744D0;
+    f32 current;
+    f32 point[2];
+    s16 id;
+    u16 cell;
+
+    func_800DDCA4(&buffer.header);
+    point[1] = unit->position[0];
+    point[0] = unit->position[2];
+    for (id = D_803B8240; id != -1; id = D_803B8248[id].next) {
+        item = (NavigationItem *)D_803B8248[id].owner;
+        if (item && item->header.kind == 3 && !item->state && !item->disabled) {
+            current = func_800E0C8C(point, &item->point.z);
+            if (current < distance) {
+                cell = func_800DE3EC(&buffer.header, &item->point);
+                if (cell && !(u8)func_800E1A08(meshCellEnabled(cell), 3)) {
+                    best = item;
+                    distance = current;
+                }
+            }
+        }
+    }
+    return best;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E1A84);
+#endif
+
+#ifdef NON_MATCHING
+void *func_800E1C00(CombatUnit *unit) {
+    ShotEffect *nearest = NULL;
+    ShotEffect *shot;
+    f32 best = D_800744D4;
+    f32 distance;
+    s16 id;
+
+    for (id = D_803B8240; id != -1; id = D_803B8248[id].next) {
+        shot = (ShotEffect *)D_803B8248[id].owner;
+        if (shot && shot->header.kind == 0x1A && !shot->alternate) {
+            distance = func_800E0D54(unit->position, shot->position);
+            if (distance < D_auto_800744D8 && distance < best) {
+                nearest = shot;
+                best = distance;
+            }
+        }
+    }
+    return nearest;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E1C00);
+#endif
+
 INCLUDE_ASM("span_1000", func_800E1D34);
 
 #ifdef NON_MATCHING

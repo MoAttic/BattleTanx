@@ -234,10 +234,10 @@ void func_800D44CC(void) {
     temp_s0 = &D_auto_B04B1300 - D_B04AD7E0;
     cartDmaRead(D_B04AD7E0, D_803DA800, temp_s0);
     func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
-    D_auto_8032829C = 0xA;
-    D_auto_80328298 = 0xA;
-    D_auto_80328294 = 0xA;
-    D_auto_80328290 = 0xA;
+    D_auto_80328290[3] = 0xA;
+    D_auto_80328290[2] = 0xA;
+    D_auto_80328290[1] = 0xA;
+    D_auto_80328290[0] = 0xA;
 }
 INCLUDE_ASM("span_1000", func_800D455C);
 #ifdef NON_MATCHING
@@ -253,10 +253,10 @@ s32 func_800D6060(void) {
     temp_s0 = &D_auto_B04B1300 - D_B04AD7E0;
     cartDmaRead(D_B04AD7E0, D_803DA800, temp_s0);
     func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
-    D_auto_8032829C = 0xA;
-    D_auto_80328298 = 0xA;
-    D_auto_80328294 = 0xA;
-    D_auto_80328290 = 0xA;
+    D_auto_80328290[3] = 0xA;
+    D_auto_80328290[2] = 0xA;
+    D_auto_80328290[1] = 0xA;
+    D_auto_80328290[0] = 0xA;
     do {
         func_800A8ECC();
         func_800A8EE0();
@@ -341,7 +341,92 @@ void func_800D6274(s32 player, s32 n, u32 value) {
     }
 }
 
+#ifdef NON_MATCHING
+#include "span_1000/code_800ABFD0.h"
+#include "shared/bt_span_1000_code_80094704.h"
+
+static void controllerApplyPreset(s32 player, s32 step) {
+    u32 *preset;
+    s32 i;
+
+    if (player == 0) {
+        D_8012579D = 1;
+    }
+    D_803282A0[player] = (D_803282A0[player] + step) % 4;
+    D_803283B8[player] = D_803282A0[player];
+    preset = controllerGetPreset(D_803283B8[player]);
+    for (i = 0; i < 17; i++) {
+        D_803282A8[player][i] = preset[i];
+    }
+}
+
+s32 func_800D64CC(void) {
+    s32 player, buttons, move;
+    s32 *cursor;
+    u32 pressed;
+    u8 combined = 0;
+    u8 ready = 1;
+
+    if (D_80327614) {
+        D_80327614 ^= func_80096920(0, 0) & 0x80;
+        return 0;
+    }
+    for (player = 0; player < D_80126714; player++) {
+        cursor = &D_auto_80328290[player];
+        if (*cursor < D_80135034[D_803283B8[player]]) {
+            pressed = controllerReadRaw(player)->pressed & 0xE03F;
+            if (pressed) {
+                func_800D6274(player, *cursor, pressed & (0U - pressed));
+                if (player == 0) {
+                    D_8012579D = 1;
+                }
+            }
+        }
+        buttons = func_80096920(player, 1);
+        combined |= buttons;
+        if (*cursor >= 8) {
+            D_80327614 ^= buttons & 0x80;
+        }
+        if (*cursor == 9) {
+            if (buttons & 4) {
+                controllerApplyPreset(player, 1);
+            }
+            if (buttons & 2) {
+                controllerApplyPreset(player, 3);
+            }
+            if (buttons & 0x10) {
+                controllerApplyPreset(player, 0);
+            }
+        }
+        move = 0;
+        if (buttons & 1) {
+            move--;
+            func_800ABF40();
+        }
+        if (buttons & 8) {
+            move++;
+            func_800ABF40();
+        }
+        *cursor += move;
+        if (*cursor < 0) {
+            *cursor = 0;
+        }
+        if (*cursor > 10) {
+            *cursor = 10;
+        }
+        if (*cursor != 10) {
+            ready = 0;
+        }
+        if (*cursor != 9) {
+            D_803282A0[player] = D_803283B8[player];
+        }
+    }
+    return ready && (combined & 0x30);
+}
+#else
 INCLUDE_ASM("span_1000", func_800D64CC);
+#endif
+
 INCLUDE_ASM("span_1000", func_800D68C8);
 #include "game/sys_80076000.h"
 

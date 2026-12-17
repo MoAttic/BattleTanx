@@ -1112,7 +1112,37 @@ s32 func_800821D0(struct PolygonPoint *a, struct PolygonPoint *b, s32 mode)
     }
 }
 
+#ifdef NON_MATCHING
+void func_8008228C(Scene *scene) {
+    s32 count = func_8007AAA0();
+    s32 i;
+    SceneView *view;
+    AttachedCamera *camera;
+    f32 dx, dy, dz, distance, scale;
+
+    for (i = 0; i < count; i++) {
+        camera = func_800A424C(playerGetRecord(i));
+        view = &scene->views[i];
+        view->x = camera->eye.x;
+        view->z = camera->eye.z;
+        dx = camera->at.x - camera->eye.x;
+        dz = camera->at.z - camera->eye.z;
+        distance = sqrtf(dx * dx + dz * dz);
+        dy = camera->at.y - camera->eye.y;
+        if (distance < (dy < 0.0f ? -dy : dy)) {
+            view->disableCulling = 1;
+        } else {
+            scale = count == 3 && i == 0 ? D_800714AC : D_auto_8012585C;
+            func_80094060((ViewCone *)view, camera->eye.x, camera->eye.z,
+                          dz / distance, dx / distance, scale, i);
+        }
+        view->mode = D_auto_800714B0 < camera->eye.y;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8008228C);
+#endif
+
 #include "game/sys_80076000.h"
 s32 func_80082458(SceneModelPart *owner, s32 index) {
     if (index >= 0) {

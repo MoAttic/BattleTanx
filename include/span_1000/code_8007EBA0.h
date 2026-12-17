@@ -3,7 +3,7 @@
 #include <ultra64.h>
 #pragma once
 
-s32 func_8008228C();
+void func_8008228C();
 void func_80083394(Scene *scene);
 void func_80083F04(Scene *scene);
 #include "shared/bt_player.h"

@@ -89,7 +89,27 @@ void historyCheckBlocked(U16HistoryQueue *queue) {
 INCLUDE_ASM("span_1000", historyCheckBlocked);
 #endif
 
+#ifdef NON_MATCHING
+s32 func_800DDE88(U16HistoryQueue *queue, s32 amount) {
+    u16 skip = amount;
+
+    if (queue->count < 2) {
+        historyCheckBlocked(queue);
+        return 0;
+    }
+    if (skip >= queue->count) {
+        skip = queue->count - 1;
+    }
+    queue->count -= skip;
+    queue->historyCount += skip;
+    queue->readIndex = (queue->readIndex + skip) % queue->capacity;
+    historyCheckBlocked(queue);
+    return 1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800DDE88);
+#endif
+
 
 void func_800DE098(U16HistoryQueue *queue) {
     func_800DDE88(queue, (u16)(queue->count - 1));
@@ -143,8 +163,41 @@ u16 func_800DE280(U16HistoryQueue *queue) {
     return value;
 }
 
+#ifdef NON_MATCHING
+#include "shared/bt_navigation_mesh.h"
+
+s32 func_800DE2FC(struct PolygonPoint *point, u16 id) {
+    MeshCorner *cell = (MeshCorner *)func_800E09B0(id);
+    struct PolygonPoint *vertices;
+    s32 outside = 0;
+    u16 i;
+
+    if (cell == NULL) {
+        return 0;
+    }
+    for (i = 0; i < 3; i++) {
+        vertices = D_80135834->vertices;
+        if (!func_800E0EA8(&vertices[cell[i].vertex], &vertices[cell[(i + 1) % 3].vertex], point)) {
+            outside = 1;
+        }
+    }
+    return !outside;
+}
+#else
 INCLUDE_ASM("span_1000", func_800DE2FC);
+#endif
+
+#ifdef NON_MATCHING
+s16 func_800DE3EC(U16HistoryQueue *queue, struct PolygonPoint *point) {
+    historyTruncate(queue, 0);
+    func_800DE1B4(queue, (u16)D_80135838 * 3);
+    func_800DE664(queue, &D_80328450, point, 0, 1);
+    return historyPeekLast(queue) / 3;
+}
+#else
 INCLUDE_ASM("span_1000", func_800DE3EC);
+#endif
+
 INCLUDE_ASM("span_1000", func_800DE664);
 #include "game/sys_80076000.h"
 #include "shared/bt_ai_team.h"

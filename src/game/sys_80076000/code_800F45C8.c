@@ -55,7 +55,7 @@ typedef struct Record800F4DFCC {
     s32 value04;
 } Record800F4DFCC;
 
-void func_800F4DFC(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
+void func_800F4DFC(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     void *temp_t1;
     void *temp_t1_2;
     void *temp_t1_3;
@@ -91,4 +91,61 @@ void func_800F4DFC(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
 INCLUDE_ASM("span_1000", func_800F4DFC);
 #endif
 
+#ifdef NON_MATCHING
+#include "game/frame_state.h"
+#include "game/mapped_data.h"
+#include "shared/bt_span_1000_code_800F45C8.h"
+
+
+s32 func_800F4F60(u32 sourceSize, u8 *source, u32 destinationSize, u8 *destination) {
+    s32 i, symbol, offset, length;
+    s32 cursor;
+    u32 written;
+    u8 value;
+
+    D_auto_8035CD1C = 0;
+    D_auto_8035CD20 = 0x20000;
+    D_8035CD24 = 0;
+    D_80362104 = 0;
+    D_80362108 = 0;
+    D_auto_803620F4 = sourceSize;
+    D_803620FC = source;
+    D_auto_803620F8 = destinationSize;
+    D_auto_80362100 = destination;
+    D_auto_8035BCD0 = ((u32)source[0] << 24) | ((u32)source[1] << 16) |
+                     ((u32)source[2] << 8) | source[3];
+    D_803620FC += 4;
+    if (D_auto_8035BCD0 == 0 || destinationSize < D_auto_8035BCD0) {
+        return -1;
+    }
+    func_800F5128();
+    func_800F5178();
+    for (i = 4096 - 60 - 1; i >= 0; i--) {
+        D_auto_8035BCE0[i] = ' ';
+    }
+    cursor = 4096 - 60;
+    written = 0;
+    while (written < D_auto_8035BCD0) {
+        symbol = func_800F53B8();
+        if (symbol < 256) {
+            *D_auto_80362100++ = symbol;
+            D_auto_8035BCE0[cursor] = symbol;
+            cursor = (cursor + 1) & 0xFFF;
+            written++;
+        } else {
+            offset = (cursor - func_800F5610() - 1) & 0xFFF;
+            length = symbol - 253;
+            for (i = 0; i < length; i++) {
+                value = D_auto_8035BCE0[(offset + i) & 0xFFF];
+                *D_auto_80362100++ = value;
+                D_auto_8035BCE0[cursor] = value;
+                cursor = (cursor + 1) & 0xFFF;
+                written++;
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800F4F60);
+#endif

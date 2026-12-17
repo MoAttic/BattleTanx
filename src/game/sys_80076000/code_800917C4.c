@@ -362,7 +362,7 @@ void func_80093338(void *arg0, s32 unused1, s32 unused2, void *arg3) {
 void func_800933B8(SequenceEffect *effect)
 {
     if (effect->step < effect->stepCount - 1) {
-        func_8008B89C();
+        func_8008B89C(effect);
         func_80093F3C(effect);
         effect->flags |= 0x10;
     }
@@ -371,7 +371,7 @@ void func_800933B8(SequenceEffect *effect)
 void func_80093410(SequenceEffect *effect)
 {
     if (effect->step < effect->stepCount - 1) {
-        func_8008B89C();
+        func_8008B89C(effect);
         func_80093F3C(effect);
     }
 }
@@ -411,7 +411,72 @@ void func_8009345C(void *arg0, s32 unused1, u32 arg2, s32 arg3, void *arg4) {
 #else
 INCLUDE_ASM("span_1000", func_8009345C);
 #endif
+#ifdef NON_MATCHING
+#include "shared/bt_unit.h"
+
+typedef struct SequenceContact {
+    SequenceEffect sequence;
+    s32 value10, motion;
+    s32 tick;
+    s16 cycles;
+} SequenceContact;
+
+
+void func_80093590(SequenceContact *contact, EffectContact *sender, void *unused, s32 *result) {
+    SequenceEffect *effect = &contact->sequence;
+    CombatUnit *unit;
+
+    switch (sender->header.kind) {
+    case 2:
+    case 12:
+    case 22:
+    case 34:
+    case 44:
+        if (effect->step != effect->stepCount - ((effect->flags & 1) ? 2 : 1)) {
+            if (effect->flags & 1) {
+                if (!(effect->flags & 4)) {
+                    effect->flags |= 2;
+                }
+            } else {
+                effect->flags |= 4;
+            }
+            func_8008B89C(effect);
+            *result = 0;
+            return;
+        }
+        break;
+    case 0:
+        if (contact->cycles) {
+            unit = sender->unit;
+            unit->value3D0 -= D_80072008;
+            if (contact->cycles & 1) {
+                unit->value3D4 -= D_auto_80072010;
+            } else {
+                unit->value3D4 += D_auto_80072014;
+            }
+            if (--contact->cycles == 0) {
+                func_80106CCC(contact->motion, 0x10);
+            }
+            *result = 0;
+            return;
+        }
+        if (effect->step == 0) {
+            func_8008B89C(effect);
+            effect->flags |= 4;
+        }
+        if (contact->tick + 10 < (s32)D_801B4AA0) {
+            *result = effect->step == 0 ? 5 : 4;
+            contact->tick = D_801B4AA0;
+            return;
+        }
+        break;
+    }
+    *result = 1;
+}
+#else
 INCLUDE_ASM("span_1000", func_80093590);
+#endif
+
 void func_80093744(void *arg0, s32 unused1, s32 unused2, void *arg3) {
     void *temp_v0;
 

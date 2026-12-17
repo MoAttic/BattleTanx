@@ -139,7 +139,7 @@ void func_800F09D0(EffectKind21 *effect, void *sender, void *input, void *output
         if ((temp_a0 & 0xF) == 0xF) {
             *temp_a1 = temp_a0 & 0xF0;
         }
-        func_8008B89C(effect, temp_a1);
+        func_8008B89C(effect);
     }
 }
 #else
@@ -199,7 +199,7 @@ void func_800F0B60(EffectKind21 *effect, void *sender, void *input) {
         if ((temp_a0 & 0xF) == 0xF) {
             *temp_a1 = temp_a0 & 0xF0;
         }
-        func_8008B89C(effect, temp_a1);
+        func_8008B89C(effect);
     }
 }
 #else

@@ -2,11 +2,11 @@
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
-#include "game/mapped_data.h"
 #include "span_1000/code_800E9538.h"
 #include "shared/bt_navigation_mesh.h"
 #endif
 #include "include_asm.h"
+#include "game/mapped_data.h"
 
 #include "game/sys_80076000.h"
 #include "shared/bt_navigation_mesh.h"
@@ -45,8 +45,58 @@ INCLUDE_RODATA("span_1000", D_800743FC);
 INCLUDE_RODATA("span_1000", D_80074404);
 INCLUDE_RODATA("span_1000", D_80074414);
 INCLUDE_RODATA("span_1000", D_8007441C);
-INCLUDE_ASM("span_1000", func_800DF2DC);
+#include "shared/bt_path_search.h"
+#include "shared/bt_span_1000_code_800E0B00.h"
+#include "shared/bt_span_1000_code_800D1AD0.h"
+
+typedef struct PathWork {
+    PathSearchNode nodes[3000];
+    f32 target[2];
+    U16HistoryQueue *queue;
+    u8 *weights;
+    u8 reserved[6];
+    u16 goal;
+    u16 root;
+} PathWork;
+
+
+f32 func_800DF2DC(PathWork *work, PathSearchNode *next, u16 id) {
+    PathSearchNode *node = &work->nodes[id];
+    s32 kind = func_800DF214(id);
+    f32 penalty = work->weights[id] * D_800743F4 + D_auto_800743F8 + D_80135840[kind];
+
+    return node->cost + func_800E0C8C(node->position, next->position) + penalty;
+}
+
+#ifdef NON_MATCHING
+void func_800DF3A0(PathWork *work, u16 id, u16 parent) {
+    PathSearchNode *node = &work->nodes[id];
+    PathSearchNode *prev;
+    f32 remaining;
+    f32 penalty;
+    s32 kind;
+
+    meshCellCentroid((MeshCorner *)func_800E09B0(id), (struct PolygonPoint *)node->position);
+    node->active = 1;
+    node->closed = 1;
+    node->parent = parent;
+    node->left = 0;
+    node->right = 0;
+    remaining = func_800E0C8C(node->position, work->target);
+    if (parent == 0) {
+        node->cost = 0.0f;
+    } else {
+        prev = &work->nodes[parent];
+        kind = func_800DF214(parent);
+        penalty = work->weights[parent] * D_800743FC + D_auto_80074400 + D_80135840[kind];
+        node->cost = prev->cost + func_800E0C8C(prev->position, node->position) + penalty;
+    }
+    node->total = node->cost + remaining;
+}
+#else
 INCLUDE_ASM("span_1000", func_800DF3A0);
+#endif
+
 #ifdef NON_MATCHING
 void func_800DF4E8(void *arg0, u16 arg1) {
     s32 var_v0;
@@ -213,10 +263,119 @@ u16 func_800DF6F4(Unknown800DF6F4_1 *tree) {
     }
     return index;
 }
+#ifdef NON_MATCHING
+void func_800DF7D0(PathWork *work) {
+    U16HistoryQueue *queue = work->queue;
+    u16 id = work->goal;
+    u16 parent;
+    MeshCorner *cell;
+    u16 edge;
+    u16 i;
+
+    historyTruncate(queue, 0);
+    while ((parent = work->nodes[id].parent) != 0) {
+        cell = (MeshCorner *)func_800E09B0(id);
+        edge = 0;
+        for (i = 0; i < 3; i++) {
+            if (cell[i].neighbor / 3 == parent) {
+                edge = id * 3 + i;
+                break;
+            }
+        }
+        if (!func_800DE1B4(queue, edge)) {
+            break;
+        }
+        id = parent;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800DF7D0);
+#endif
+
 INCLUDE_ASM("span_1000", func_800DFA68);
+#ifdef NON_MATCHING
+typedef struct PathEdge {
+    u16 id, neighbor;
+    s32 open;
+    struct PolygonPoint point;
+    f32 distance;
+    u8 reserved[4];
+} PathEdge;
+
+
+s32 func_800E004C(u16 id, f32 *point, s32 checkFirst, s32 checkSecond, u16 *first, u16 *second) {
+    PathEdge edges[3];
+    MeshCorner *cell = (MeshCorner *)func_800E09B0(id);
+    f32 a = D_80074414;
+    f32 b = D_auto_80074418;
+    u16 i, left = 0, right = 0, other;
+    s32 found = 0;
+
+    *first = 0;
+    *second = 0;
+    if (cell == NULL) {
+        return 0;
+    }
+    for (i = 0; i < 3; i++) {
+        PathEdge *edge = &edges[i];
+
+        edge->id = id * 3 + i;
+        edge->neighbor = cell[i].neighbor;
+        edge->open = edge->neighbor != 0 && !meshCellEnabled(edge->neighbor / 3);
+        func_800E0B00(edge->id, &edge->point);
+        edge->distance = func_800E0C8C((f32 *)&edge->point, point);
+        if (a < edge->distance) {
+            a = edge->distance;
+            left = i;
+        }
+        if (b < edge->distance) {
+            b = edge->distance;
+            right = i;
+        }
+    }
+    if (left == right) {
+        right = (left + 1) % 3;
+    }
+    other = 3 - left - right;
+    if (!checkFirst || edges[left].open) {
+        *first = edges[left].id;
+        found = 1;
+    } else if (edges[other].open) {
+        *first = edges[other].id;
+        found = 1;
+    }
+    if (!checkSecond || edges[right].open) {
+        *second = edges[right].id;
+    } else if (edges[other].open) {
+        *second = edges[other].id;
+    } else {
+        return 0;
+    }
+    return found;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E004C);
+#endif
+
+#ifdef NON_MATCHING
+s32 func_800E031C(U16HistoryQueue *queue, f32 *start, f32 *target) {
+    u16 cell = func_800DE3EC(queue, start);
+    u16 first, second, i;
+
+    historyTruncate(queue, 0);
+    for (i = 0; i < 3; i++) {
+        if (!func_800E004C(cell, target, 0, 1, &first, &second)) {
+            return 0;
+        }
+        func_800DE1B4(queue, second);
+        cell = second / 3;
+    }
+    return cell;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E031C);
+#endif
+
 #include "game/sys_80076000.h"
 
 void func_800E055C(s16 arg0) {
@@ -228,7 +387,40 @@ void func_800E055C(s16 arg0) {
     meshCellCentroid((const struct MeshCorner *)temp_v0, &D_80328450);
 }
 
+#ifdef NON_MATCHING
+s32 func_800E05A4(f32 *point) {
+    u16 best = 16000;
+    u16 result = 0;
+    u16 id, i;
+    f32 center[2];
+    f32 distance;
+    MeshCorner *cell;
+    struct PolygonPoint *vertex;
+
+    for (id = 1; id < D_80135834->cellCount; id++) {
+        if (!meshCellEnabled(id)) {
+            cell = (MeshCorner *)func_800E09B0(id);
+            center[0] = center[1] = 0.0f;
+            for (i = 0; i < 3; i++) {
+                vertex = &D_80135834->vertices[cell[i].vertex];
+                center[1] += vertex->x;
+                center[0] += vertex->y;
+            }
+            center[1] /= D_8007441C;
+            center[0] /= D_8007441C;
+            distance = func_800E0C8C(point, center);
+            if (distance < best) {
+                best = (u16)distance;
+                result = id;
+            }
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E05A4);
+#endif
+
 
 #ifdef NON_MATCHING
 #include "game/mapped_calls.h"

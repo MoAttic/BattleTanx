@@ -92,7 +92,20 @@ void func_800769B0(void) {
 }
 
 INCLUDE_DATA("span_1000", D_80071068);
-INCLUDE_ASM("span_1000", func_80076BF0);
+s32 func_80076BF0(s32 command, s32 first, s32 second, s32 third) {
+    cartWriteWord(0xB1FFFFE4U, first);
+    cartWriteWord(0xB1FFFFE8U, second);
+    cartWriteWord(0xB1FFFFECU, third);
+    cartWriteWord(0xB1FFFFE0U, command);
+    do {
+        cartDelay(1000);
+        if (cartReadWord((void *)0xB1FFFFF0) != 0) {
+            __asm__ volatile("break 1");
+        }
+    } while (cartReadWord((void *)0xB1FFFFE0) != 0);
+    return cartReadWord((void *)0xB1FFFFDC);
+}
+
 #ifdef NON_MATCHING
 int func_80076CA8(u8 *arg0) {
     u8 *var_v1;

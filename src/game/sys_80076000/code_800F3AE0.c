@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#include "game/mapped_data.h"
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
@@ -33,7 +34,30 @@ s32 func_800F3BA8(f32 arg0) {
 INCLUDE_ASM("span_1000", func_800F3BA8);
 #endif
 
+#ifdef NON_MATCHING
+u16 func_800F3BE4(f32 radians) {
+    u32 index = 0;
+    u32 step;
+    f32 base;
+    f64 fraction;
+
+    if (radians == D_80074F58) {
+        index = 128;
+    } else {
+        for (step = 64; step && radians < D_80139720[index + 1]; step >>= 1) {
+            if (D_80139720[index + step] >= radians) {
+                index += step;
+            }
+        }
+    }
+    base = D_80139720[index];
+    fraction = (base - radians) * D_80074F60 / (base - D_80139720[index + 1]);
+    return (index << 8) + (u32)fraction;
+}
+#else
 INCLUDE_ASM("span_1000", func_800F3BE4);
+#endif
+
 #include "game/ai_commands.h"
 
 u16 angleDistance(u16 a, u16 b) {

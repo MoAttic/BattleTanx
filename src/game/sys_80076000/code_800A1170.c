@@ -133,9 +133,88 @@ void func_800A2A28(Unknown800A2A28 *object, s32 arg1, s32 arg2, Unknown800A2A28_
     report->value08 = object->value20;
     report->value04 = object->value1C;
 }
+#ifdef NON_MATCHING
+#include "shared/bt_span_1000_code_800F29F0.h"
+
+
+typedef struct EffectImpact {
+    PointZX point;
+    s32 amount;
+} EffectImpact;
+
+static void effectPlayImpact(EffectKind1B *effect, f32 dx, f32 dz) {
+    f32 position[3];
+    u16 angle = 0;
+
+    if (dx != 0.0f || dz != 0.0f) {
+        angle = func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+        if (dx > 0.0f) {
+            angle = -angle;
+        }
+    }
+    position[0] = effect->point.x;
+    position[1] = 0.0f;
+    position[2] = effect->point.z;
+    func_80090428(D_auto_802D5A30[D_80125FB0[effect->value14]], position, 0,
+                  effect->value18, 0, angle, playerGetRecord(effect->value12)->soundClass);
+}
+
+void func_800A2A44(EffectKind1B *effect, s32 unused, s32 input, s32 flags) {
+    PointZX *point = (PointZX *)input;
+    f32 dx = point->x - effect->point.x;
+    f32 dz = point->z - effect->point.z;
+    f32 distance = sqrtf(dx * dx + dz * dz);
+    s32 damage = 50;
+
+    if (distance <= D_80072D88) {
+        damage += (s32)((D_auto_80072D8C - distance / D_80072D88) * D_auto_80072D90);
+    }
+    effect->remaining -= damage;
+    if (effect->remaining <= 0) {
+        effect->remaining = 0;
+        effectPlayImpact(effect, dx, dz);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800A2A44);
+#endif
+
+#ifdef NON_MATCHING
+void func_800A2C38(EffectKind1B *effect, s32 unused, s32 input) {
+    EffectImpact *impact = (EffectImpact *)input;
+
+    effect->remaining -= impact->amount;
+    if (effect->remaining <= 0) {
+        effect->remaining = 0;
+        effectPlayImpact(effect, impact->point.x - effect->point.x, impact->point.z - effect->point.z);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800A2C38);
+#endif
+
+#ifdef NON_MATCHING
+void func_800A2DC0(EffectKind1B *effect) {
+    s32 vector[3];
+    f32 position[3];
+
+    vector[0] = D_80072CCC[0];
+    vector[1] = D_80072CCC[1];
+    vector[2] = D_80072CCC[2];
+    effect->remaining = 0;
+    position[1] = 0.0f;
+    position[0] = effect->point.x;
+    position[2] = effect->point.z;
+    func_800ED8C0((Unknown800ED8C0 *)position, 5);
+    func_8008EF1C(position, vector, 0, effect->value18, 0, D_80072D94,
+                  D_80125FB0[effect->value14], 1, D_80126038[effect->value14],
+                  playerGetRecord(effect->value12)->soundClass);
+    effect->state |= 0x11;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A2DC0);
+#endif
+
 #include "shared/bt_span_1000_code_800A27D0.h"
 
 

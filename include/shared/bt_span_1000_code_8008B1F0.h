@@ -14,6 +14,12 @@ typedef struct EffectHeader {
     u32 serial;
     u32 kind;
 } EffectHeader;
+
+typedef struct EffectContact {
+    EffectHeader header;
+    struct CombatUnit *unit;
+} EffectContact;
+
 typedef struct GrenadeEffect {
     EffectHeader header;
     f32 x;
@@ -328,6 +334,7 @@ typedef struct EffectKind15 {
     s32 deadline;
     s32 value28;
     struct EffectKind15 *next;
+    struct EffectKind15 *allNext;
 } EffectKind15;
 /* Kind 0x1B: reports the point at 0x1C. */
 typedef struct EffectKind1B {
@@ -342,6 +349,8 @@ typedef struct EffectKind1B {
     u16 value18;
     u16 reserved1A;
     PointZX point;
+    u8 reserved24[8];
+    s16 remaining;
 } EffectKind1B;
 /* The three-word message an effect event writes back: a code, a kind and the owner. */
 typedef struct EffectMessage {
@@ -349,4 +358,13 @@ typedef struct EffectMessage {
     s32 kind;
     s32 owner;
 } EffectMessage;
+
+typedef struct EffectSortEntry {
+    EffectSlot *slot;
+    u32 serial;
+    s32 key;
+} EffectSortEntry;
+extern EffectSortEntry D_auto_802C13F8[768];
+extern PointZX D_auto_801266D0[];
+
 #endif

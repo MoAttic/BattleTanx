@@ -20,7 +20,9 @@ typedef struct ButtonState {
     u8 channel;
     u8 reserved2[2];
     s32 buttons;
+    u32 pressed, released;
 } ButtonState;
+ButtonState *controllerReadRaw(s32 player);
 extern ButtonState *controllerReadMirrored(s32 arg0);
 
 

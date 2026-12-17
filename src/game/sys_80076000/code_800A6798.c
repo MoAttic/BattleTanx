@@ -110,9 +110,120 @@ int func_800A6900(EffectKind15 *arg0, s32 *arg1)
   }
 }
 
+#ifdef NON_MATCHING
+EffectKind15 *func_800A6958(s32 player, PointZX *point) {
+    EffectKind15 *node;
+
+    if (D_801266F4 == 0) {
+        D_801266F4 = 1;
+    }
+    node = func_8008AD10(0, 0x15, sizeof(EffectKind15));
+    if (node == NULL) {
+        return NULL;
+    }
+    node->player = player;
+    node->value0D = player;
+    node->state = 0;
+    node->value14 = player;
+    node->next = NULL;
+    node->value18 = func_80106D18((s32)node, point->x, point->z, -20, 20, -20, 20, 2, 0);
+    node->point.x = point->x;
+    node->allNext = (EffectKind15 *)D_802DF350;
+    D_802DF350 = (s32)node;
+    node->point.z = point->z;
+    return node;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A6958);
+#endif
+
+#ifdef NON_MATCHING
+typedef struct PlayerStation {
+    EffectKind14 effect;
+    EffectKind15 *head;
+    void *source;
+    s32 value18;
+    Unknown80108E74_1 corners[2];
+} PlayerStation;
+
+s32 func_800A6AB4(s32 player, PointZX *point, void *unused, u8 *source) {
+    PlayerStation *station = func_8008AD10(0, 0x14, sizeof(PlayerStation));
+    Unknown80108E74_1 corners[4];
+    s32 index;
+
+    if (station == NULL) {
+        return 0;
+    }
+    station->effect.player = player;
+    index = func_80106D18((s32)station, point->x, point->z, -195, 195, -195, 195, 2,
+                          *(u16 *)(source + 0x50));
+    if (func_8007AAF4()->unk0 == 6 && !(u8)player) {
+        station->head = NULL;
+    } else {
+        station->head = func_800A6958((u8)player, point);
+        station->head->value28 = (s32)station;
+    }
+    station->source = source;
+    station->value18 = 0;
+    func_80108E74(index, corners);
+    station->corners[0] = corners[2];
+    station->corners[1] = corners[3];
+    return (s32)station;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A6AB4);
+#endif
+
+#ifdef NON_MATCHING
+#include "shared/bt_span_1000_code_8008011C.h"
+
+
+void func_800A6BE0(EffectKind15 *node) {
+    s32 transform[17];
+    union {
+        f32 coords[3];
+        s32 words[3];
+    } position;
+    Scene *scene;
+    s32 sprite;
+    s32 i;
+    EffectContact *sender;
+
+    switch (node->state) {
+    case 0:
+    case 2:
+        position.coords[0] = node->point.x;
+        position.coords[1] = 0.0f;
+        position.coords[2] = node->point.z;
+        scene = func_800821C0();
+        sprite = 95 - playerGetRecord(node->value0D)->team;
+        if (func_8007AAF4()->unk4 == 16 && node->value0D != 0) {
+            sprite = 179;
+        }
+        if (D_auto_80135776) {
+            for (i = 0; i < 17; i++) {
+                transform[i] = D_80073054[i];
+            }
+            func_800A7744(transform, position.words[0], 0, position.words[2], (D_801B4AA0 % 30) * 0x888);
+            func_800A823C((f32 (*)[4])transform, D_80073098, D_80073098, D_80073098);
+            func_80084CC4(scene, D_auto_802D5A60, transform, NULL, 2, 0, &node->point.z, D_auto_8007309C);
+        } else {
+            func_80084F90(scene, D_auto_802D5A30[sprite], position.coords, 0,
+                          D_auto_800730A0, D_auto_800730A0, 0, NULL, 0, D_auto_800730A4);
+        }
+        break;
+    case 1:
+        sender = (EffectContact *)node->value28;
+        if (sender->header.kind == 0 && !*((u8 *)sender->unit + 1)) {
+            func_800A70BC(node);
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800A6BE0);
+#endif
+
 #include "shared/bt_span_1000_code_800A6864.h"
 #include "span_1000/code_800A6864.h"
 
@@ -138,8 +249,60 @@ int func_800A6E10(L *arg0) {
     return count;
 }
 
+#ifdef NON_MATCHING
+static void effectPlaceNode(EffectKind15 *node, f32 x, f32 z, s32 index) {
+    PointZX *offset = &D_auto_801266D0[index];
+
+    node->value18 = func_80106D18((s32)node, x + offset->x, z + offset->z, -20, 20, -20, 20, 2, 0);
+    node->point.x = x + offset->x;
+    node->point.z = z + offset->z;
+}
+
+void func_800A6E30(EffectKind15 *node, u8 player) {
+    PlayerRecord *record;
+    L *station;
+
+    node->state = 0;
+    node->value14 = player;
+    node->next = NULL;
+    if (node->value18 != -1) {
+        func_80107170(node->value18);
+        node->value18 = -1;
+    }
+    record = playerGetRecord(player);
+    station = (L *)record->pointId;
+    effectPlaceNode(node, record->points[0].x, record->points[0].z, func_800A6E10(station));
+    node->next = station->head;
+    station->head = node;
+    func_800A6864(record->team);
+    if (playerGetRecord(node->player)->team != record->team) {
+        func_800A59E8(record, 5000);
+    }
+    playerShowTimedMessage(record, 0x26, 3.0f);
+    if (D_auto_801266F0) {
+        node->player = player;
+    }
+    node->value28 = (s32)station;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A6E30);
+#endif
+
+#ifdef NON_MATCHING
+void func_800A6FC0(EffectKind15 *node, f32 x, f32 z, s32 index) {
+    node->state = 2;
+    node->next = NULL;
+    if (node->value18 == -1) {
+        effectPlaceNode(node, x, z, index);
+        node->deadline = D_801B4AA8 + 120;
+        func_8008B89C(node);
+        node->value28 = 0;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800A6FC0);
+#endif
+
 #include "game/sys_80076000.h"
 #include "span_1000/code_800A6864.h"
 int func_800A70BC(EffectKind15 *arg0) {

@@ -105,7 +105,35 @@ void func_800ABFD0(void) {
     func_80105A50(&D_803276D4, &D_800731B0, 0, 0x140);
 }
 
+#ifdef NON_MATCHING
+s32 func_800AC070(void) {
+    u64 next = 0;
+    u64 now;
+
+    func_801053B0(1);
+    do {
+        do {
+            func_8007D850();
+            D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
+            func_800ABFD0();
+            gSPEndDisplayList(D_803276D4++);
+            func_8007EEF8(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
+            if (++D_803276D8 >= 3) {
+                D_803276D8 = 0;
+            }
+            func_8007968C();
+            func_8007D998();
+            now = osGetTime() * 1000000ULL / D_80145DA0;
+        } while (now <= next);
+        func_800A90E0();
+        next = now + 500000;
+    } while (D_80126714 == 0);
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800AC070);
+#endif
+
 INCLUDE_ASM("span_1000", func_800AC2C8);
 #include "shared/audio_callbacks.h"
 #include "shared/bt_span_1000_code_800ABFD0.h"

@@ -84,4 +84,21 @@ extern u8 D_auto_B07B0F40[];
 extern u8 D_auto_B07B4508[];
 extern u8 D_auto_B07B69A0[];
 
+extern u8 D_auto_B0308290[];
+extern u8 D_auto_B030BFE0[];
+extern u8 D_auto_B03102D0[];
+extern u8 D_auto_B0312D90[];
+extern u8 D_auto_B0316C60[];
+
+typedef struct MenuImage {
+    u8 *start, *end;
+    u8 reserved[8];
+} MenuImage;
+extern MenuImage D_auto_80141768[];
+typedef struct MenuIcon {
+    u8 *start, *end;
+    u8 reserved[32];
+} MenuIcon;
+extern MenuIcon D_auto_80141308[];
+
 #endif

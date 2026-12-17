@@ -253,7 +253,61 @@ s32 func_80107168(void) {
     return -1;
 }
 
+#ifdef NON_MATCHING
+void func_80107170(s32 index) {
+    s16 id = index;
+    SpatialRecord *record;
+    s16 *link;
+    s32 x, z;
+    u32 i;
+    s32 removed = 0;
+
+    if (id == -1) {
+        return;
+    }
+    record = &D_803B8248[id];
+    if (record->prev != -1) {
+        D_803B8248[record->prev].next = record->next;
+    } else {
+        D_803B8240 = record->next;
+    }
+    if (record->next != -1) {
+        D_803B8248[record->next].prev = record->prev;
+    }
+    record->prev = -1;
+    record->next = D_803B8234;
+    if (D_803B8234 != -1) {
+        D_803B8248[D_803B8234].prev = id;
+    }
+    D_803B8234 = id;
+    for (i = 0; i < 4; i++) {
+        x = record->body.values[1] + D_803B8238 + D_80142B50[i];
+        z = record->body.values[2] + D_803B823C + D_80142B60[i];
+        link = &D_803B75B0[i][(u32)x >> 11][(u32)z >> 11];
+        while (*link != -1 && *link != id) {
+            link = &D_803B8248[*link].cellLinks[i];
+        }
+        if (*link == id) {
+            *link = record->cellLinks[i];
+            removed = 1;
+        }
+        if (removed) {
+            record->cellLinks[i] = -1;
+        }
+    }
+    link = &D_803B8230;
+    while (*link != -1 && *link != id) {
+        link = &D_803B8248[*link].cellLinks[0];
+    }
+    if (*link == id) {
+        *link = record->cellLinks[0];
+        record->cellLinks[0] = -1;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80107170);
+#endif
+
 #ifdef NON_MATCHING
 void func_801074AC(s32 motion, s32 x, s32 z, u16 value) {
     u16 sp16;
@@ -409,7 +463,29 @@ void func_80107754(s32 arg0, void *arg1) {
 #else
 INCLUDE_ASM("span_1000", func_80107754);
 #endif
+#ifdef NON_MATCHING
+u8 func_80107A14(QueryBox *box, s32 mask, struct QueryResult **results, s32 *count) {
+    f32 normal[2];
+    s16 id;
+    SpatialRecord *record;
+    s32 found = 0;
+
+    for (id = D_803B8240; id != -1; id = record->next) {
+        record = &D_803B8248[id];
+        if ((record->mode & mask) && (u8)func_8010A8A8(box, &record->body, normal)) {
+            results[found++] = (struct QueryResult *)record->owner;
+            if (found == 32) {
+                break;
+            }
+        }
+    }
+    *count = found;
+    return found;
+}
+#else
 INCLUDE_ASM("span_1000", func_80107A14);
+#endif
+
 INCLUDE_ASM("span_1000", func_80107B44);
 s32 func_80107F14(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *owner)
 {
@@ -488,7 +564,51 @@ s32 func_80107F14(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *
     return 0;
 }
 INCLUDE_ASM("span_1000", func_8010823C);
+#ifdef NON_MATCHING
+typedef struct SpatialHit {
+    s32 owner;
+    f32 x, y, z;
+    f32 normal[2];
+} SpatialHit;
+
+
+s32 func_80108538(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
+    s32 dx = end[1] - start[1];
+    s32 dz = end[0] - start[0];
+    f32 point[2], normal[2];
+    f32 best, distance;
+    s16 id;
+    SpatialRecord *record;
+    s32 found = 0;
+
+    if (!func_80109094(dx * dx + dz * dz)) {
+        return 0;
+    }
+    best = D_80075490;
+    for (id = D_803B8240; id != -1; id = record->next) {
+        record = &D_803B8248[id];
+        if ((record->mode & mask) && record->owner != ignore &&
+            (u8)func_801095D0(start, end, &record->body, point, normal)) {
+            dx = start[1] - point[1];
+            dz = start[0] - point[0];
+            distance = dx * dx + dz * dz;
+            found = 1;
+            if (distance < best) {
+                hit->owner = record->owner;
+                hit->x = point[1];
+                hit->z = point[0];
+                hit->normal[1] = normal[1];
+                hit->normal[0] = normal[0];
+                best = distance;
+            }
+        }
+    }
+    return found;
+}
+#else
 INCLUDE_ASM("span_1000", func_80108538);
+#endif
+
 INCLUDE_ASM("span_1000", func_8010874C);
 #include "shared/bt_span_1000_code_80091A60.h"
 #include "game/sys_80076000.h"
@@ -754,9 +874,49 @@ void func_80109364(QueryRecord *record, s32 minZ, s32 maxZ, s32 minX, s32 maxX)
     record->box.values[0] &= 0xFFF0;
 }
 
+#ifdef NON_MATCHING
+s32 func_80109498(s16 x, s16 z, QueryBox *box) {
+    f32 dx = x - box->values[1];
+    f32 dz = z - box->values[2];
+    f32 localX, localZ, sine, cosine;
+
+    if (box->values[0] & 1) {
+        localX = dx;
+        localZ = dz;
+    } else {
+        sine = func_800F3AE0(box->values[8]);
+        cosine = func_800F3B40(box->values[8]);
+        localZ = sine * dx + cosine * dz;
+        localX = cosine * dx - sine * dz;
+    }
+    return !(localX < box->values[3] || box->values[4] < localX ||
+             localZ < box->values[5] || box->values[6] < localZ);
+}
+#else
 INCLUDE_ASM("span_1000", func_80109498);
+#endif
+
 INCLUDE_ASM("span_1000", func_801095D0);
+#ifdef NON_MATCHING
+void func_8010A474(void *source, void *output) {
+    QueryBox *box = source;
+    Unknown80108E74_1 *points = output;
+    f32 sine = -func_800F3AE0(box->values[8]);
+    f32 cosine = func_800F3B40(box->values[8]);
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        f32 x = box->values[i == 1 || i == 2 ? 4 : 3];
+        f32 z = box->values[i < 2 ? 5 : 6];
+
+        points[i].value04 = cosine * x - sine * z + box->values[1];
+        points[i].value00 = sine * x + cosine * z + box->values[2];
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8010A474);
+#endif
+
 #include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_span_1000_code_80107168.h"
 #include "shared/bt_span_1000_code_800F29F0.h"

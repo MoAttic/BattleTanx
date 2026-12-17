@@ -29,7 +29,39 @@ s32 func_8008ADE0(s32 arg0) {
 }
 
 INCLUDE_DATA("span_1000", D_800719E4);
+#ifdef NON_MATCHING
+void *func_8008AE18(s32 group, s32 kind, s32 size) {
+    s16 index = D_802C13E0;
+    EffectSlot *slot;
+
+    if (index != -1) {
+        slot = &D_802C3A30[index];
+        D_802C13E0 = slot->header.next;
+        if ((u8)group == 1) {
+            slot->header.next = D_802C13E2;
+            D_802C13E2 = index;
+        } else {
+            slot->header.next = D_802C13F6;
+            D_802C13F6 = index;
+        }
+    } else {
+        index = (u8)group ? D_802C13F4 : D_802C3A28;
+        while (index != -1 && func_8008ADE0(D_802C3A30[index].header.kind)) {
+            index = D_802C3A30[index].header.next;
+        }
+        if (index == -1) {
+            return NULL;
+        }
+        slot = &D_802C3A30[index];
+    }
+    slot->header.kind = kind;
+    slot->header.serial = D_80125C40++;
+    return slot;
+}
+#else
 INCLUDE_ASM("span_1000", func_8008AE18);
+#endif
+
 #ifdef NON_MATCHING
 void *effectTakeFreeSlot(void) {
     EffectSlot *slot;
@@ -109,7 +141,48 @@ void func_8008B1F0(void) {
     }
 }
 
+#ifdef NON_MATCHING
+void func_8008B2C8(s32 mode) {
+    s16 *link;
+    s16 id;
+    EffectSlot *slot;
+    s32 action;
+
+    func_8008B1F0();
+    link = &D_802C13F4;
+    while (*link != -1) {
+        slot = &D_802C3A30[*link];
+        action = 0;
+        if (!D_80125C44[mode][slot->header.kind]) {
+            link = &slot->header.next;
+            continue;
+        }
+        D_802C3800[slot->header.kind].update(slot, &action);
+        id = *link;
+        slot = &D_802C3A30[id];
+        switch (action) {
+        case 2:
+            slot->header.serial = 0;
+            *link = slot->header.next;
+            slot->header.next = D_802C13E0;
+            D_802C13E0 = id;
+            break;
+        case 1:
+            *link = slot->header.next;
+            slot->header.next = D_802C3A28;
+            D_802C3A28 = id;
+            break;
+        case 0:
+            link = &slot->header.next;
+            break;
+        }
+    }
+    func_8008B1F0();
+}
+#else
 INCLUDE_ASM("span_1000", func_8008B2C8);
+#endif
+
 #include "shared/bt_span_1000_code_8008B1F0.h"
 #include "game/sys_80076000.h"
 
@@ -146,10 +219,102 @@ void func_8008B48C(void)
     }
 }
 
+#ifdef NON_MATCHING
+static void effectNotifyList(s16 id) {
+    EffectSlot *slot;
+    QueryCallback callback;
+
+    while (id != -1) {
+        slot = &D_802C3A30[id];
+        callback = D_802C3804[slot->header.kind].callback;
+        if (callback) {
+            callback((struct QueryResult *)slot, NULL, 4, NULL, NULL);
+        }
+        id = slot->header.next;
+    }
+}
+
+void func_8008B66C(void) {
+    effectNotifyList(D_802C13F4);
+    effectNotifyList(D_802C3A28);
+    effectNotifyList(D_802C13E2);
+    effectNotifyList(D_802C13F6);
+}
+#else
 INCLUDE_ASM("span_1000", func_8008B66C);
+#endif
+
+#ifdef NON_MATCHING
+void func_8008B89C(void *object) {
+    EffectSlot *slot = object;
+    s16 index = slot - D_802C3A30;
+    s16 *link = &D_802C3A28;
+    s16 next;
+
+    while (*link != index && *link != -1) {
+        link = &D_802C3A30[*link].header.next;
+    }
+    if (*link == -1) {
+        link = &D_802C13F6;
+        while (*link != index && *link != -1) {
+            link = &D_802C3A30[*link].header.next;
+        }
+    }
+    if (*link != -1) {
+        next = D_802C3A30[*link].header.next;
+        D_802C3A30[*link].header.next = D_802C13E2;
+        D_802C13E2 = *link;
+        *link = next;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8008B89C);
+#endif
+
 INCLUDE_ASM("span_1000", func_8008B9E8);
+#ifdef NON_MATCHING
+void func_8008C09C(EffectSortEntry *entries, s32 count) {
+    EffectSortEntry temp;
+    s32 pivot;
+    s32 left = 1;
+    s32 right = count - 1;
+
+    if (count < 2) {
+        return;
+    }
+    if (count == 2) {
+        if (entries[1].key < entries[0].key) {
+            temp = entries[0];
+            entries[0] = entries[1];
+            entries[1] = temp;
+        }
+        return;
+    }
+    pivot = entries[0].key;
+    while (left < right) {
+        if (entries[left].key <= pivot) {
+            left++;
+        } else if (entries[right].key >= pivot) {
+            right--;
+        } else {
+            temp = entries[left];
+            entries[left] = entries[right];
+            entries[right] = temp;
+        }
+    }
+    if (entries[left].key >= pivot) {
+        left--;
+    }
+    temp = entries[left];
+    entries[left] = entries[0];
+    entries[0] = temp;
+    func_8008C09C(entries, left);
+    func_8008C09C(entries + left + 1, count - left - 1);
+}
+#else
 INCLUDE_ASM("span_1000", func_8008C09C);
+#endif
+
 #include "shared/bt_span_1000_code_8008B1F0.h"
 #include "shared/audio_callbacks.h"
 #include "span_1000/code_8008B48C.h"
@@ -163,8 +328,107 @@ void func_8008C2DC(s32 arg0) {
     D_802C13F0 = arg0;
 }
 
+#ifdef NON_MATCHING
+#include "shared/bt_span_1000_code_800F29F0.h"
+
+
+static void effectCollectList(s16 id) {
+    EffectSlot *slot;
+    EffectSortEntry *entry;
+    QueryCallback callback;
+    PositionReport report;
+    s32 dx, dz;
+
+    while (id != -1) {
+        slot = &D_802C3A30[id];
+        report.valid = 0;
+        callback = D_802C3804[slot->header.kind].callback;
+        if (callback) {
+            callback((struct QueryResult *)slot, NULL, 2, NULL, &report);
+        }
+        if (report.valid && D_auto_802C37FC != 768) {
+            entry = &D_auto_802C13F8[D_auto_802C37FC++];
+            entry->slot = slot;
+            entry->serial = slot->header.serial;
+            if (report.valid == 2) {
+                entry->key = -1;
+            } else {
+                dx = D_auto_802C13EC - report.x;
+                dz = D_auto_802C13E8 - report.z;
+                entry->key = dx * dx + dz * dz;
+            }
+        }
+        id = slot->header.next;
+    }
+}
+
+void func_8008C2EC(void *position, s32 radius) {
+    Vec3f *origin = position;
+    u8 *color;
+
+    D_auto_802C13EC = origin->x;
+    D_auto_802C37FC = 0;
+    D_auto_802C37F8 = 0;
+    D_auto_802C13E8 = origin->z;
+    effectCollectList(D_802C13F4);
+    effectCollectList(D_802C3A28);
+    func_8008C09C(D_auto_802C13F8, D_auto_802C37FC);
+    D_auto_802C13E4 = 0;
+    while (D_auto_802C13E4 < D_auto_802C37FC && D_auto_802C13F8[D_auto_802C13E4].key == -1) {
+        D_auto_802C13E4++;
+    }
+    if (radius > 2000) {
+        func_800F2E50(-1, -1, -1, 12, -1);
+        if (!func_800EC644()) {
+            color = D_auto_801259DC[func_8007AAF4()->unk4];
+            func_800F3014(-30, -38, 0, color[0], color[1], color[2], 240, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8008C2EC);
+#endif
+
+#ifdef NON_MATCHING
+typedef struct EffectRadius {
+    PointZX origin;
+    s32 squared;
+    s32 value0C;
+} EffectRadius;
+
+static void effectNotifyRadius(EffectSortEntry *entry, EffectRadius *area) {
+    EffectSlot *slot = entry->slot;
+    QueryCallback callback;
+
+    if (slot->header.serial == entry->serial) {
+        callback = D_802C3804[slot->header.kind].callback;
+        if (callback) {
+            callback((struct QueryResult *)slot, NULL, 3, area, NULL);
+        }
+    }
+}
+
+void func_8008C6F0(s32 radius) {
+    EffectRadius area;
+    s32 i;
+    s32 squared = radius * radius;
+
+    area.origin.x = D_auto_802C13EC;
+    area.origin.z = D_auto_802C13E8;
+    area.squared = squared;
+    area.value0C = D_802C13F0;
+    for (i = 0; i < D_auto_802C37FC && D_auto_802C13F8[i].key == -1; i++) {
+        effectNotifyRadius(&D_auto_802C13F8[i], &area);
+    }
+    while (D_auto_802C13E4 < D_auto_802C37FC && D_auto_802C13F8[D_auto_802C13E4].key <= squared) {
+        effectNotifyRadius(&D_auto_802C13F8[D_auto_802C13E4], &area);
+        D_auto_802C13E4++;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8008C6F0);
+#endif
+
 #ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_800F29F0.h"
 #include "shared/bt_span_1000_code_8010527C.h"
@@ -195,7 +459,6 @@ INCLUDE_ASM("span_1000", func_8008C8D0);
 #endif
 
 #ifdef NON_MATCHING
-
 void func_8008C9E4(void *arg0, s32 *arg1) {
     f32 corners[8];
     f32 childCorners[8];
@@ -560,7 +823,58 @@ void func_8008E228(Unknown8008E1BC *record, s32 unused, s32 enabled,
         func_800A841C(&matrix, target, record->value1C);
     }
 }
+#ifdef NON_MATCHING
+typedef struct RayEffect {
+    EffectHeader header;
+    f32 position[3], velocity[3];
+    s32 age;
+    f32 distance;
+    s32 owner;
+    s16 angle, value32;
+    u8 value34, value35, enabled, value37, value38;
+} RayEffect;
+
+
+s32 func_8008E29C(f32 *origin, f32 *velocity, f32 speed, s16 angle, u8 value38,
+                  u8 value37, u16 value34, u16 value35, s32 owner, u8 enabled) {
+    RayEffect *effect = func_8008AD10(1, 0x22, sizeof(RayEffect));
+    f32 start[2], end[2], hit[6];
+    f32 dx, dz;
+
+    if (effect == NULL) {
+        return -1;
+    }
+    effect->enabled = enabled != 0;
+    effect->value34 = value34;
+    effect->value35 = value35;
+    effect->position[0] = origin[0];
+    effect->position[1] = origin[1];
+    effect->position[2] = origin[2];
+    effect->velocity[1] = velocity[1];
+    effect->velocity[2] = speed;
+    effect->value37 = value37;
+    effect->angle = angle;
+    effect->value32 = 0x70;
+    effect->value38 = value38;
+    effect->owner = owner;
+    effect->age = 0;
+    effect->distance = D_80071BB4;
+    effect->velocity[0] = velocity[0];
+    start[1] = origin[0];
+    start[0] = origin[2];
+    end[1] = origin[0] + func_800F3AE0(angle) * D_auto_80071BB8;
+    end[0] = origin[2] + func_800F3B40(angle) * D_auto_80071BB8;
+    if (func_8010874C(start, end, 4, hit, effect->owner)) {
+        dx = hit[1] - start[1];
+        dz = hit[3] - start[0];
+        effect->distance = sqrtf(dx * dx + dz * dz);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_8008E29C);
+#endif
+
 INCLUDE_ASM("span_1000", func_8008E480);
 #ifdef NON_MATCHING
 void func_8008EBA0(void *arg0) {

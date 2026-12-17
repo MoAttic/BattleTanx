@@ -124,7 +124,7 @@ typedef struct CombatUnit {
     s32 value4F4;
     u8 reserved4F8[0x4];
     s32 value4FC;
-    u8 reserved500[0x4];
+    u32 shieldSerial;
     void *effect;
 } CombatUnit;
 extern CombatUnit D_802D8180[20];

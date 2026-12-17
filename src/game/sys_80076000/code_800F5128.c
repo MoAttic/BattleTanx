@@ -257,9 +257,100 @@ int func_800F58F0(void) {
 INCLUDE_ASM("span_1000", func_800F58F0);
 #endif
 INCLUDE_ASM("span_1000", func_800F5954);
+#ifdef NON_MATCHING
+#include "game/cart_boot.h"
+#include "shared/bt_rom_assets.h"
+#include "span_1000/code_8007A470.h"
+
+
+void func_800F5960(void) {
+    S *settings = func_8007AAF4();
+    u8 *start;
+    u32 size;
+    s32 index;
+
+    D_auto_8037FD78 = 0;
+    D_auto_8037A170 = 128;
+    D_auto_8037A160 = settings->unk4;
+    func_800F45C8();
+    if (func_8007C6D8()) {
+        D_auto_8037A168 = D_auto_801427C8[settings->unk8];
+        D_auto_8037A16C = D_auto_80142894[settings->unk8];
+    }
+    size = D_B0319B30 - D_auto_B0316C60;
+    if (size > 0x3000) {
+        return;
+    }
+    cartDmaRead((s32)D_auto_B0316C60, (s32)&D_auto_8037FD80, size);
+    if (D_80134E58 > 0 && D_80134E58 < 5) {
+        if (D_80134E58 < 3) {
+            start = D_auto_B0308290;
+            size = D_auto_B030BFE0 - start;
+        } else {
+            start = D_auto_B03102D0;
+            size = D_auto_B0312D90 - start;
+        }
+        if (size > 0x5000) {
+            return;
+        }
+        cartDmaRead((s32)start, (s32)D_auto_8037AD78, size);
+    }
+    index = D_801416F8[D_auto_8037A160];
+    D_auto_8037A164 = -1;
+    if (index != -1) {
+        D_auto_8037A164 = index;
+        start = D_auto_80141768[index].start;
+        size = D_auto_80141768[index].end - start;
+        if (size > 0x5000) {
+            return;
+        }
+        if (size != 0) {
+            cartDmaRead((s32)start, (s32)&D_auto_80382D80, size);
+        }
+    }
+    index = D_auto_80141560[D_auto_8037A160];
+    if (index != 0) {
+        start = D_auto_80141308[index].start;
+        size = D_auto_80141308[index].end - start;
+        if (size != 0 && size <= 0xC00) {
+            cartDmaRead((s32)start, (s32)D_auto_8037A178, size);
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800F5960);
+#endif
+
 INCLUDE_ASM("span_1000", func_800F5B6C);
+#ifdef NON_MATCHING
+#include "shared/bt_menu_render.h"
+
+void func_800F66F0(void) {
+    s32 players = D_auto_8037A140;
+
+    if (players < 2 || players > 4) {
+        return;
+    }
+    if (D_8012578C == 4) {
+        func_800AB3C4(0, 119, 320, 2, 0, 0, 0, 255);
+        if (players == 3) {
+            func_800AB3C4(159, 120, 2, 120, 0, 0, 0, 255);
+        } else if (players == 4) {
+            func_800AB3C4(159, 0, 2, 240, 0, 0, 0, 255);
+        }
+    } else {
+        func_800F4DFC(&D_8037A174, 0, 119, 320, 2, 0, 0, 0, 255);
+        if (players == 3) {
+            func_800F4DFC(&D_8037A174, 159, 120, 2, 120, 0, 0, 0, 255);
+        } else if (players == 4) {
+            func_800F4DFC(&D_8037A174, 159, 0, 2, 240, 0, 0, 0, 255);
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800F66F0);
+#endif
+
 INCLUDE_ASM("span_1000", func_800F6934);
 INCLUDE_ASM("span_1000", func_800F8120);
 INCLUDE_ASM("span_1000", func_800F9F34);
@@ -1084,7 +1175,6 @@ INCLUDE_ASM("span_1000", func_80103E50);
 #endif
 
 #ifdef NON_MATCHING
-
 void func_8010435C(void) {
     s32 sp44;
     s32 sp4C;
@@ -1259,7 +1349,6 @@ INCLUDE_ASM("span_1000", func_8010435C);
 #endif
 
 #ifdef NON_MATCHING
-
 void func_80104CD8(void) {
     s32 sp44;
     f32 temp_f20;

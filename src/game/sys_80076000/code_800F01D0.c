@@ -34,7 +34,38 @@ void func_800F0234(EffectKind21 *effect)
     }
 }
 
+#ifdef NON_MATCHING
+#include "shared/bt_externs.h"
+
+
+void func_800F0294(EffectKind21 *effect) {
+    s32 transform[17];
+    s32 i;
+    Scene *scene;
+    union {
+        f32 value;
+        s32 word;
+    } x, z;
+
+    for (i = 0; i < 17; i++) {
+        transform[i] = D_auto_80074C30[i];
+    }
+    if (effect->flags & 4) {
+        transform[16] = 0;
+        x.value = effect->x;
+        z.value = effect->z;
+        func_800A7744(transform, x.word, 0, z.word, effect->angle);
+        func_800A823C((f32 (*)[4])transform, D_auto_80074C78,
+                      (17 - effect->count) / D_80074C74, D_auto_80074C78);
+        scene = func_800821C0();
+        func_80084A74((s32)scene, effect->model, (s32)transform, 3,
+                      scene->objects[effect->slot].flags & 15, &effect->z);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800F0294);
+#endif
+
 #ifdef NON_MATCHING
 void func_800F03B4(void *arg0, s32 *arg1) {
     struct {

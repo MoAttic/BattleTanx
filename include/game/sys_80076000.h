@@ -544,7 +544,7 @@ void func_8007EEF8(Gfx *displayList);
 
 s32 func_800E3980(void *, s16, u16, s32);
 
-s32 func_80107170(s32);
+void func_80107170(s32);
 
 f32 func_8007B208(s32 *r, s32 value);
 
@@ -1466,6 +1466,8 @@ extern const char D_80072DE8[];
 extern const char D_80072E08[];
 extern const char D_80072E14[];
 
+void func_8009EDD0(void *unit);
+void func_80094060(ViewCone *, f32, f32, f32, f32, f32, s32);
 extern s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 arg3);
 
 extern int func_80077E94(void *camera);

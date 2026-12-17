@@ -553,7 +553,57 @@ void func_800E35F0(TargetSelection *selection, s32 unused, f32 x, f32 z) {
     selection->point.z = z;
     selection->mode = 9;
 }
+#ifdef NON_MATCHING
+typedef struct FollowSelection {
+    s32 mode;
+    f32 *target;
+    PointZX point;
+    u8 index;
+    u8 reserved[3];
+    CombatUnit *source;
+} FollowSelection;
+
+void func_800E360C(void *data) {
+    FollowSelection *selection = data;
+    CombatUnit *source = selection->source;
+    CombatUnit *unit = (CombatUnit *)unitGetRecord(selection->index);
+
+    if (!source->visible) {
+        selection->mode = 0;
+        selection->target = NULL;
+        return;
+    }
+    if (!source->value344) {
+        selection->target = &selection->point.z;
+        selection->mode = 9;
+        selection->point.x = unit->position[0];
+        selection->point.z = unit->position[2];
+    }
+    switch (source->state) {
+    case 5:
+        if (source->leader->visible) {
+            selection->point.x = source->leader->position[0];
+            selection->point.z = source->leader->position[2];
+            return;
+        }
+        break;
+    case 6:
+    case 7:
+    case 8:
+        selection->point.x = source->targetPoint[1];
+        selection->point.z = source->targetPoint[0];
+        return;
+    }
+    unit->state = 0;
+    unit->target = NULL;
+    unit->value344 = 0;
+    unit->value34A = 0;
+    unit->value348 = 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E360C);
+#endif
+
 
 #ifdef NON_MATCHING
 typedef struct Record800E36FCA {

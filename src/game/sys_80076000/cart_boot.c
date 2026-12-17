@@ -1,10 +1,43 @@
 #include "include_asm.h"
 
 INCLUDE_ASM("span_1000", func_80077110);
+#ifdef NON_MATCHING
+#include <ultra64.h>
+
+void cartFlushDataCache(void) {
+    u32 line;
+
+    for (line = 0x80000000U; line < 0x80002000U; line += 16) {
+        __asm__ volatile("cache 1, 0(%0)" : : "r"(line) : "memory");
+    }
+}
+#else
 INCLUDE_ASM("span_1000", cartFlushDataCache);
+#endif
+
+#ifdef NON_MATCHING
+void cartInvalidateInstructionCache(void) {
+    u32 line;
+
+    for (line = 0x80000000U; line < 0x80004000U; line += 32) {
+        __asm__ volatile("cache 0, 0(%0)" : : "r"(line) : "memory");
+    }
+}
+#else
 INCLUDE_ASM("span_1000", cartInvalidateInstructionCache);
-INCLUDE_ASM("span_1000", cartReadStatus);
-INCLUDE_ASM("span_1000", cartWriteStatus);
+#endif
+
+int cartReadStatus(void) {
+    int status;
+
+    __asm__ volatile("mfc0 %0, $12" : "=r"(status));
+    return status;
+}
+
+void cartWriteStatus(int status) {
+    __asm__ volatile("mtc0 %0, $12" : : "r"(status) : "memory");
+}
+
 INCLUDE_ASM("span_1000", func_8007720C);
 INCLUDE_ASM("span_1000", func_80077620);
 INCLUDE_ASM("span_1000", func_80077924);
