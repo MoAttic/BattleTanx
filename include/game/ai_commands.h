@@ -1,0 +1,48 @@
+#ifndef GAME_AI_COMMANDS_H
+#define GAME_AI_COMMANDS_H
+
+#include "shared/bt_ai_team.h"
+
+typedef struct SelectionState {
+    u8 reserved[24];
+    s32 command[2];
+} SelectionState;
+
+typedef struct ScoreLink {
+    u8 reserved[44];
+    struct ScoreLink *next;
+} ScoreLink;
+
+typedef struct SearchResult {
+    PlayerPoint point;
+    f32 distance;
+    s32 value;
+    s16 first;
+    s16 second;
+    u8 flags;
+    u8 kind;
+    u8 active;
+} SearchResult;
+
+typedef struct UnitReference {
+    u8 reserved[12];
+    CombatUnit *unit;
+} UnitReference;
+
+extern PlayerRecord D_auto_802DE620[];
+extern const f32 D_800744E8;
+extern const f32 D_80074778;
+extern const f32 D_80074808;
+extern const f32 D_8007480C;
+extern const f32 D_80074888;
+extern const f32 D_800748E4;
+extern const f32 D_80074948;
+extern const f32 D_8007494C;
+extern const f32 D_80074838;
+extern const f32 D_8007483C;
+extern const f32 D_80074850;
+extern const f32 D_80074854;
+extern const f32 D_80074858;
+extern const f32 D_auto_8007485C;
+
+#endif

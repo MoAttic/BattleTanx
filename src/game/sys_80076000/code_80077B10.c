@@ -3,7 +3,12 @@
 INCLUDE_ASM("span_1000", func_80077B10);
 INCLUDE_ASM("span_1000", func_80077C78);
 INCLUDE_ASM("span_1000", func_80077E94);
-INCLUDE_ASM("span_1000", func_80078634);
+#include "game/sys_80076000.h"
+
+s32 cameraSetAnchor(AttachedCamera *camera, EffectHeader *anchor) {
+    camera->anchor = anchor;
+    return func_80077E94(camera);
+}
 #include "game/sys_80076000.h"
 #include "shared/bt_camera.h"
 void func_80078654(AttachedCamera *camera, Vec3f *offset) {
@@ -25,7 +30,10 @@ void func_80078680(AttachedCamera *camera, Vec3f *offset) {
 #include "shared/bt_externs.h"
 
 void func_800786B0(Unknown800786B0 *record, s32 value) { record->value10 = value; record->value14 = 0; func_80077E94(record); }
-INCLUDE_ASM("span_1000", func_800786D4);
+void cameraSetAnchorMode(AttachedCamera *camera, s32 mode) {
+    camera->anchorArg = mode;
+    func_80077E94(camera);
+}
 void func_800786F4(Unknown800786F4_raw2 *arg0, Unknown800786F4_raw1 *arg1, f32 arg2, f32 arg3, Unknown800786F4_raw0 *arg4) {
     (arg4->value00) = (f32) ((arg1->value00) + (arg2 * (arg0->value48)) + (arg3 * (arg0->value4C)));
     (arg4->value04) = (f32) ((arg1->value04) + (arg2 * (arg0->value58)) + (arg3 * (arg0->value5C)));

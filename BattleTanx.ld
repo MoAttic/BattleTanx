@@ -1225,14 +1225,8 @@ SECTIONS
         src/game/sys_80076000/code_800E76D0.c.o(.rodata.D_800747A4 .rdata.D_800747A4);
         . = MAX(., 0x37AC);
         src/game/sys_80076000/code_800E867C.c.o(.rodata .rdata);
-        . = MAX(., 0x37B0);
-        src/game/sys_80076000/code_800E867C.c.o(.rodata.D_800747B0 .rdata.D_800747B0);
         . = MAX(., 0x37B4);
         src/game/sys_80076000/code_800E86C8.c.o(.rodata .rdata);
-        . = MAX(., 0x37B8);
-        src/game/sys_80076000/code_800E86C8.c.o(.rodata.D_800747B8 .rdata.D_800747B8);
-        . = MAX(., 0x37BC);
-        src/game/sys_80076000/code_800E86C8.c.o(.rodata.D_800747BC .rdata.D_800747BC);
         . = MAX(., 0x37C0);
         . = ALIGN(8) /* src/game/sys_80076000/code_800E8740.c.o */;
         src/game/sys_80076000/code_800E8740.c.o(.rodata .rdata);
@@ -1744,10 +1738,10 @@ SECTIONS
         . = MAX(., 0x60F0);
         src/span_1000/80077098.c.o(.data.D_800770F0);
         . = MAX(., 0x6110);
-        src/game/sys_80076000/code_80077110.c.o(.text);
-        src/game/sys_80076000/code_80077110.c.o(.rodata .rdata);
+        src/game/sys_80076000/cart_boot.c.o(.text);
+        src/game/sys_80076000/cart_boot.c.o(.rodata .rdata);
         . = MAX(., 0x6B08);
-        src/game/sys_80076000/code_80077110.c.o(.data.D_80077B08);
+        src/game/sys_80076000/cart_boot.c.o(.data.D_80077B08);
         . = MAX(., 0x6B10);
         src/game/sys_80076000/code_80077B10.c.o(.text);
         src/game/sys_80076000/code_80077B10.c.o(.rodata .rdata);
@@ -3654,7 +3648,7 @@ SECTIONS
         src/span_1000/80075FF8.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/cart_transfer.c.o(.bss .sbss COMMON);
         src/span_1000/80077098.c.o(.bss .sbss COMMON);
-        src/game/sys_80076000/code_80077110.c.o(.bss .sbss COMMON);
+        src/game/sys_80076000/cart_boot.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/code_80077B10.c.o(.bss .sbss COMMON);
         src/span_1000/800795A8.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/code_800795B0.c.o(.bss .sbss COMMON);

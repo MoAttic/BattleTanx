@@ -24,7 +24,6 @@ void func_800768E4(void) {
     cartRestoreInterrupts(saved);
 }
 
-void cartTransferRanges(u32 mode);
 void func_800769B0(void) {
     u32 command;
     s32 keep;
@@ -124,14 +123,14 @@ int func_80076CC8(void) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-s32 func_80076D14(s32 arg0, s32 arg1) {
+s32 func_80076D14(u8 *arg0, s32 arg1) {
     s32 temp_s2;
     s32 temp_v0;
     s32 var_s0;
 
     temp_s2 = cartDisableInterrupts();
     temp_v0 = func_80076CA8(arg0);
-    cartWriteBlock(0xB1FF0000, (u8 *)arg0, temp_v0);
+    cartWriteBlock(0xB1FF0000, arg0, temp_v0);
     var_s0 = func_80076BF0(0x202, temp_v0, arg1, 0);
     if (var_s0 & 0x8000) {
         var_s0 |= 0xFFFF0000;
@@ -139,14 +138,14 @@ s32 func_80076D14(s32 arg0, s32 arg1) {
     cartRestoreInterrupts(temp_s2);
     return var_s0;
 }
-s32 func_80076DA4(s32 arg0, s32 arg1) {
+s32 func_80076DA4(u8 *arg0, s32 arg1) {
     s32 temp_s2;
     s32 temp_v0;
     s32 var_s0;
 
     temp_s2 = cartDisableInterrupts();
     temp_v0 = func_80076CA8(arg0);
-    cartWriteBlock(0xB1FF0000, (u8 *)arg0, temp_v0);
+    cartWriteBlock(0xB1FF0000, arg0, temp_v0);
     var_s0 = func_80076BF0(0x303, temp_v0, arg1, 0);
     if (var_s0 & 0x8000) {
         var_s0 |= 0xFFFF0000;

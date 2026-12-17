@@ -129,7 +129,7 @@ extern s32 func_800E6C80(struct ResetState *);
 extern s32 func_800E6FD8(struct ResetState *);
 
 extern void func_800E9A00(Unknown800E9A00 *context, f32 value);
-extern s32 func_800E7064(s32);
+extern s32 func_800E7064(struct ResetState *);
 
 extern s32 func_800E70C4(struct ResetState *context);
 
@@ -141,7 +141,7 @@ extern s8 D_8032900F;
 
 s32 func_800E7168(struct ResetState *context, s32 action);
 
-extern s32 func_800E6BF0(s32);
+extern s32 func_800E6BF0(struct ResetState *);
 
 extern s32 func_800E70B0(struct ResetState *context);
 
@@ -538,7 +538,7 @@ void func_800E986C(void *store, u32 key, f32 value);
 
 s32 func_800E3554(s32, s16);
 
-int func_8007EEF8(Gfx *arg0);
+void func_8007EEF8(Gfx *displayList);
 
 s32 func_800E3980(void *, s16, u16, s32);
 
@@ -1417,7 +1417,7 @@ extern s32 func_801181B0(OSPfs *pfs);
 extern DrawGroup *D_801C0840[][32];
 extern s32 func_8007E8EC(void *view, s32 perspNorm);
 extern void func_8007EB64(u32 address, s32 params);
-extern void func_8007EF64(s32 count, Gfx *src);
+extern void func_8007EF64(u32 count, const Gfx *commands);
 void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms);
 
 void func_8008F040(Vec3f *position, s32 count, f32 scale, s32 arg3);
@@ -1485,7 +1485,7 @@ extern void func_800F0738(EffectKind21 *effect, void *sender, void *input, void 
 extern void func_800F09D0(EffectKind21 *effect, void *sender, void *input, void *output);
 extern void func_800F0B60(EffectKind21 *effect, void *sender, void *input);
 
-extern void *func_80106CCC(s32 index, s32 flags);
+extern void func_80106CCC(s32 index, s32 flags);
 
 extern void func_800E5FA8(CombatUnit *unit, void *command, f32 *point, s32 *flags, f32 *a, f32 *b);
 

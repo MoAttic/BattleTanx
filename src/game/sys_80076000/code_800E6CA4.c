@@ -81,7 +81,25 @@ s32 func_800E6FD8(struct ResetState *context) {
 }
 
 INCLUDE_ASM("span_1000", func_800E6FF8);
+#ifdef NON_MATCHING
+#include "shared/bt_player.h"
+
+s32 func_800E7064(struct ResetState *context) {
+    PlayerRecord *player = context->owner;
+
+    switch (context->field40) {
+    case 0:
+        player->railSpeed = player->railSpeedTuning;
+        break;
+    case 1:
+        player->railSpeed = context->params[0] * 100.0f;
+        break;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E7064);
+#endif
 
 s32 func_800E70B0(struct ResetState *context) {
     u8 *owner = context->owner;

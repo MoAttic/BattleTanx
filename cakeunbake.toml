@@ -1,0 +1,35 @@
+[project]
+name = "BattleTanx"
+plugin = "n64"
+
+[scheme]
+functions = "camelCase"
+files = "snake_case"
+types = "PascalCase"
+
+[guard.budget]
+func_ = 3658
+D_ = 4595
+INCLUDE_ASM = 2074
+unk = 341
+code_ = 0
+sub_ = 0
+LAB_ = 0
+
+[[version]]
+name = "us"
+dump = "roms/baserom.us.z64"
+hash = "535860d941738ac1210c20a9b80114fea0e0ff17"
+
+[[version.segment]]
+name = "main"
+rom = 0x6000
+end = 0xb5550
+vram = 0x80076000
+
+[[version.segment]]
+name = "data"
+rom = 0xb5550
+end = 0xd7040
+vram = 0x80125550
+code = false

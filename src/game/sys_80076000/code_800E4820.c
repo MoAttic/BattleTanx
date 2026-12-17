@@ -9,7 +9,7 @@
 
 void func_800E4820(u16 slot)
 {
-    s16 *members = func_800A6688(slot);
+    s16 *members = playerGetRecord(slot);
     Unknown800E4820 query;
     Unknown800A5CD0 *unit;
     s16 id;
@@ -69,7 +69,7 @@ void func_800E4D44(Unknown800E4D44 *lists, s16 id)
     s32 i;
     s32 index;
 
-    linkedIds = func_800A6688(id & 0xFFFF);
+    linkedIds = playerGetRecord(id & 0xFFFF);
     lists->value00[lists->value06] = id;
     lists->value06++;
     for (i = 0; (u32)(i & 0xFFFF) < 5U; i++) {
@@ -104,7 +104,7 @@ void func_800E51B8(void) {
 
 void func_800E51C0(void)
 {
-    PlayerRecord *player = func_800A6688(0);
+    PlayerRecord *player = playerGetRecord(0);
     void *own;
     s32 fallback;
     CombatUnit *unit;

@@ -5,7 +5,6 @@
 #include "shared/bt_span_1000_code_8008011C.h"
 
 
-s32 func_80094C58(s32 a, s32 b, s32 c, s32 d, s32 view, s32 *x0, s32 *d0, s32 *x1, s32 *d1);
 s32 func_80094C58(s32 a, s32 b, s32 c, s32 d, s32 view, s32 *x0, s32 *d0, s32 *x1, s32 *d1) {
     Scene *scene = func_800821C0();
     SceneView *v = &scene->views[view];

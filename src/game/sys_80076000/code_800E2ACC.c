@@ -136,8 +136,8 @@ INCLUDE_ASM("span_1000", func_800E30F8);
 
               /* size 0x0 */
 
-s32 func_800E3460(const u8 *arg0) {
-    return arg0[0x350] == 2;
+s32 func_800E3460(const CombatUnit *unit) {
+    return unit->value350 == 2;
 }
 
 int func_800E3470(CombatUnit *unit) {
@@ -220,8 +220,20 @@ void func_800E34B4(TargetSelection *arg0, s16 arg1, s16 arg2) {
     arg0->target = 0;
 }
 INCLUDE_ASM("span_1000", func_800E3554);
-INCLUDE_ASM("span_1000", func_800E35CC);
-INCLUDE_ASM("span_1000", func_800E35F0);
+void func_800E35CC(TargetSelection *selection) {
+    selection->value14 = -1;
+    selection->unit = NULL;
+    selection->point.x = 0.0f;
+    selection->point.z = 0.0f;
+    selection->target = NULL;
+    selection->mode = 11;
+}
+void func_800E35F0(TargetSelection *selection, s32 unused, f32 x, f32 z) {
+    selection->target = &selection->point.z;
+    selection->point.x = x;
+    selection->point.z = z;
+    selection->mode = 9;
+}
 INCLUDE_ASM("span_1000", func_800E360C);
 INCLUDE_ASM("span_1000", func_800E36FC);
 INCLUDE_ASM("span_1000", func_800E377C);

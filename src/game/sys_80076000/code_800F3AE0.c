@@ -19,6 +19,15 @@ f32 func_800F3B40(u32 angle) {
 
 INCLUDE_ASM("span_1000", func_800F3BA8);
 INCLUDE_ASM("span_1000", func_800F3BE4);
-INCLUDE_ASM("span_1000", func_800F3D0C);
+#include "game/ai_commands.h"
+
+u16 angleDistance(u16 a, u16 b) {
+    u16 distance = a > b ? a - b : b - a;
+
+    if (distance > 0x8000) {
+        distance = (u16)~distance;
+    }
+    return distance;
+}
 INCLUDE_ASM("span_1000", func_800F3D40);
 INCLUDE_ASM("span_1000", func_800F41C0);

@@ -2,6 +2,7 @@
 #define SHARED_BT_SPAN_1000_CODE_800824E4_H
 #include <ultra64.h>
 #include "shared/bt_gfx.h"
+s32 func_80094C58(s32 a, s32 b, s32 c, s32 d, s32 view, s32 *x0, s32 *d0, s32 *x1, s32 *d1);
 extern void func_80085468(void);
 
 

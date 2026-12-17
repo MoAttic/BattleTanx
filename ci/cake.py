@@ -1,0 +1,115 @@
+"""Feed the mixed compiler US link and mapped source forms to CakeUnbake."""
+import csv
+import re
+import subprocess
+from itertools import groupby
+from pathlib import Path
+
+from cakeunbake import plugin, project, tsv
+from cakeunbake.binary.elf import Elf
+from cakeunbake.binary.mips import mask_relocated, similarity
+from cakeunbake.phase1.build import FUNCTION_COLUMNS
+from cakeunbake.phase1.link import link_object
+from cakeunbake.phase1.load import load_program
+from cakeunbake.phase1.model import Symbol, Unit, write_symbols, write_units
+
+BUILD = Path("build/us")
+VERSION = Path("versions/us")
+
+
+def draft_scores(rows, addresses):
+    """Compare guarded objects at their mapped addresses, without linking them into the ROM."""
+    config = project.load(Path.cwd())
+    program = load_program(plugin.load(config.plugin), config.versions[0])
+    drafts = {row["module"] for row in rows if row["body"] == "draft"}
+    objects = {path: Path("build/nmraw/us") / (path + ".o") for path in sorted(drafts)}
+    if objects:
+        subprocess.run(["make", "NM_DEFINE=NON_MATCHING", "TEXTSIZE=", *objects.values()], check=True)
+    scores = {}
+    for path, obj in objects.items():
+        placed = link_object(Elf.parse(obj.read_bytes()), addresses, program)
+        for row in rows:
+            if row["module"] != path or row["body"] != "draft":
+                continue
+            name = row["symbol"]
+            fn = placed.functions[name]
+            original = program.read(int(row["vram"], 16), int(row["bytes"]))
+            actual = fn.data
+            if fn.unresolved:
+                actual = mask_relocated(actual, fn.relocated, program.little)
+                original = mask_relocated(original, fn.relocated, program.little)
+            if not fn.unresolved and actual == original:
+                print("Promotion candidate", name, flush=True)
+            scores[name] = min(0.999, similarity(actual, original, program.little))
+    return scores
+
+
+def classify(row, text, addresses, scores):
+    name, form = row["symbol"], row["body"]
+    if addresses.get(name) != int(row["vram"], 16):
+        raise ValueError(f"{name} does not link at {row['vram']}")
+    included = re.search(r'INCLUDE_ASM\([^,]+,\s*' + re.escape(name) + r'\s*\)', text)
+    if bool(included) != (form in ("asm", "draft")):
+        raise ValueError(f"{name} disagrees with MODULES.tsv")
+    if form == "draft":
+        if not re.search(r'\b' + re.escape(name) + r'\s*\(', text):
+            raise ValueError(f"missing draft for {name}")
+        return "fuzzy", scores[name]
+    if form == "asm":
+        return "unmatched", 0
+    if form not in ("C", "sdk"):
+        raise ValueError(f"unknown source form {form}")
+    return "exact", 1
+
+
+def read_map():
+    with Path("docs/MODULES.tsv").open() as source:
+        rows = list(csv.DictReader(source, delimiter="\t"))
+    linked = Elf.parse((BUILD / "BattleTanx.elf").read_bytes())
+    addresses = {s.name: s.value for s in linked.symbols() if s.shndx and s.name}
+    scores = draft_scores(rows, addresses)
+    units, symbols, functions = [], [], []
+    for module, group in groupby(rows, key=lambda row: row["module"]):
+        text = Path(module).read_text()
+        path = module.removeprefix("src/")
+        members = list(group)
+        start = int(members[0]["vram"], 16)
+        for row in members:
+            address = int(row["vram"], 16)
+            size = int(row["bytes"])
+            name, form = row["symbol"], row["body"]
+            if address != int(row["rom"], 16) + 0x80070000:
+                raise ValueError(name)
+            if form == "fragment":
+                continue
+            symbols.append(Symbol(name, address, size, "func", path))
+            state, score = classify(row, text, addresses, scores)
+            functions.append((name, row["vram"], size, path, state, score, module, form))
+        units.append(Unit(path, "main", start, address + size, "code"))
+    if len(symbols) != 1736 or len(set(s.address for s in symbols)) != 1736:
+        raise ValueError("unexpected US function boundaries")
+    write_units(VERSION, units)
+    write_symbols(VERSION, symbols)
+    tsv.write(BUILD / "functions.tsv", FUNCTION_COLUMNS, functions)
+    # The matching link does not establish individual data object provenance.
+    (BUILD / "data-exact.json").write_text("[]\n")
+
+
+def main():
+    subprocess.run(["make", "check"], check=True)
+    image = BUILD / "us.z64"
+    if image.is_symlink() or image.exists():
+        if not image.samefile(BUILD / "BattleTanx.z64"):
+            raise ValueError(f"{image} is not the matching link")
+    else:
+        image.symlink_to("BattleTanx.z64")
+    for args in [("verify",), ("dig",)]:
+        subprocess.run(["cakeunbake", *args], check=True)
+    read_map()
+    for args in [("recipe", "status"), ("report",), ("phase",)]:
+        subprocess.run(["cakeunbake", *args], check=True)
+    raise SystemExit(subprocess.call(["cakeunbake", "lint"]))
+
+
+if __name__ == "__main__":
+    main()

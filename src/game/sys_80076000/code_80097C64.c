@@ -106,7 +106,7 @@ void func_8009BB5C(Unknown8009BB5C *unit)
         func_800798C0(unit->value45C);
         unit->value45C = -1;
     }
-    func_800A51E8(func_800A6688(unit->value04), 0x24, 3.0f);
+    func_800A51E8(playerGetRecord(unit->value04), 0x24, 3.0f);
 }
 INCLUDE_ASM("span_1000", func_8009BBC0);
 INCLUDE_ASM("span_1000", func_8009C8C8);

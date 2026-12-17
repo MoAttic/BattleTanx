@@ -98,7 +98,7 @@ static inline s32 classify_view_sector(f32 x, f32 y, SceneView *c) {
 }
 
 s32 func_8009453C(f32 *point, f32 *screen, s32 index) {
-    PlayerRecord *record = func_800A6688(index);
+    PlayerRecord *record = playerGetRecord(index);
     s32 result;
     f32 matrix[4][4];
     FrameViewport *viewport;

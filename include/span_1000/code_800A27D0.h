@@ -26,6 +26,5 @@ struct Unknown800A4D1C {
     int countdown;
 };
 
-s32 func_80078634();
 void func_80078680(AttachedCamera *camera, Vec3f *offset);
 

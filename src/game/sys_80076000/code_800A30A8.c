@@ -77,7 +77,7 @@ void func_800A3D30(PlayerRecord *player) {
             offsets = (var_v0 >= 3) ? D_80126128[1] : D_80126128[0];
         }
         func_80078680(&player->camera, offsets[unit->kind]);
-        func_80078634(&player->camera, unit->effect);
+        cameraSetAnchor(&player->camera, unit->effect);
     }
 }
 INCLUDE_ASM("span_1000", func_800A3DE0);

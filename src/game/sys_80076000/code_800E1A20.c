@@ -13,7 +13,19 @@ f32 func_800E1ED0(void) {
     return D_800744E4;
 }
 
-INCLUDE_ASM("span_1000", func_800E1EE0);
+#include "game/ai_commands.h"
+
+void func_800E1EE0(SearchResult *result) {
+    result->value = 0;
+    result->point.x = 0.0f;
+    result->point.z = 0.0f;
+    result->first = 0;
+    result->second = 0;
+    result->flags = 0;
+    result->kind = 0;
+    result->active = 1;
+    result->distance = D_800744E8;
+}
 INCLUDE_ASM("span_1000", func_800E1F14);
 #include "shared/bt_span_1000_code_800E0B00.h"
 #include "shared/bt_records.h"

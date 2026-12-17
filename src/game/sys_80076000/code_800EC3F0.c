@@ -8,7 +8,7 @@ s32 func_800EC3F0(void) {
     return D_8013790C[D_80137904];
 }
 
-void func_80077930(s32 arg0, s32 arg1, s32 arg2);
+#include "game/cart_boot.h"
 s32 func_800EC410(void) {
     u32 rom;
     s32 i;
@@ -50,13 +50,13 @@ s32 func_800EC410(void) {
         rom = (u32)D_B0319B30;
         break;
     }
-    func_80077930(rom, &D_8033B600, sizeof(DemoHeader));
+    cartDmaRead(rom, &D_8033B600, sizeof(DemoHeader));
     D_8033B5F4 = D_8033B600.objectCount * 12 + 0x30;
     D_8033B618 = func_80081A78(D_8033B5F4 * D_8033B600.frameCount + D_8033B600.trailerCount * 12);
     if (D_8033B618 == 0) {
         return -1;
     }
-    func_80077930(rom + sizeof(DemoHeader), D_8033B618,
+    cartDmaRead(rom + sizeof(DemoHeader), D_8033B618,
                  D_8033B5F4 * D_8033B600.frameCount + D_8033B600.trailerCount * 12);
     D_8033B5F0 = 0;
     D_8033B624 = 0;

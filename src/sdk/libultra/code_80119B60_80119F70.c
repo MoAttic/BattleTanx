@@ -28,7 +28,8 @@ void func_80119F70(struct Heap *heap, void *payload) {
 
     previous = 0;
     block = heap->used;
-    target = (struct ChainNode *)((unsigned char *)payload - 4);
+    target = payload;
+    target--;
     while (block != 0) {
         if (block == target) {
             if (previous != 0) {

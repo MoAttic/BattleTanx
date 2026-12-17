@@ -466,46 +466,41 @@ void func_800852E0(Gfx *commands, s32 count, s32 offset) {
 /* unable to generate initializer: unknown type */
 
 /* Rewrites matching display-list entries using the paired lookup tables. */
-void func_80085330(void *arg0, s32 arg1) {
-    s32 *var_a1;
-    s32 *var_a2;
-    s32 temp_t1;
-    s32 var_t0;
-    Gfx *var_a0;
-    Gfx *var_a3;
-    Gfx *base_a1;
-    Gfx *base_a2;
-    s32 magic;
-    s32 replacement0;
-    s32 replacement4;
+void func_80085330(void *list, s32 count) {
+    const Gfx *pattern;
+    const Gfx *replacement;
+    s32 end;
+    s32 index;
+    Gfx *command = list;
+    Gfx *entry;
 
-    var_a0 = arg0;
-    if (arg1 > 0) {
-        /* FAKEMATCH: copy the command constant to steer its load before the loop bound. */
-        magic = (u32)G_ENDDL << 24;
-        base_a1 = (Gfx *)&D_80125860;
-        base_a2 = (Gfx *)&D_801258D8;
-        temp_t1 = (s32)((arg1 << 3) + (u32)var_a0);
-loop_2:
-        if (var_a0->words.w0 != magic) {
-            var_t0 = 0;
-            var_a3 = var_a0;
-            var_a2 = (s32 *)base_a2;
-            var_a1 = (s32 *)base_a1;
+    if (count > 0) {
+        u32 endCommand = (u32)G_ENDDL << 24;
+        const Gfx *patterns = D_80125860;
+        const Gfx *replacements = D_801258D8;
+
+        end = (count << 3) + (u32)command;
+nextCommand:
+        if (command->words.w0 != endCommand) {
+            index = 0;
+            entry = command;
+            replacement = replacements;
+            pattern = patterns;
             do {
-                if (((((Gfx *)(var_a1))->words.w0) == var_a3->words.w0) && ((((Gfx *)(var_a1))->words.w1) == var_a3->words.w1)) {
-                    replacement0 = ((Gfx *)var_a2)->words.w0;
-                    replacement4 = ((Gfx *)var_a2)->words.w1;
-                    var_a3->words.w0 = replacement0; /* GBI_RAW: computed opcode; operand can spill across parameter boundaries; runtime lookup packet copy. */
-                    var_a3->words.w1 = replacement4; /* GBI_RAW: computed opcode; operand can spill across parameter boundaries; runtime lookup packet copy. */
+                if (pattern->words.w0 == entry->words.w0 && pattern->words.w1 == entry->words.w1) {
+                    u32 first = replacement->words.w0;
+                    u32 second = replacement->words.w1;
+
+                    entry->words.w0 = first;
+                    entry->words.w1 = second;
                 }
-                var_a2 = (s32 *)((Gfx *)var_a2 + 1);
-                var_t0 += 1;
-                var_a1 = (s32 *)((Gfx *)var_a1 + 1);
-            } while (var_t0 < 0xF);
-            var_a0 = var_a0 + 1;
-            if ((s32) var_a0 < temp_t1) {
-                goto loop_2;
+                replacement++;
+                index++;
+                pattern++;
+            } while (index < 15);
+            command++;
+            if ((s32)command < end) {
+                goto nextCommand;
             }
         }
     }

@@ -29,7 +29,7 @@ s32 func_8009FB8C(CombatUnit *unit) {
 }
 
 u8 func_8009FBE4(CombatUnit *unit) {
-    PlayerRecord *player = func_800A6688(unit->player);
+    PlayerRecord *player = playerGetRecord(unit->player);
     return player->team;
 }
 

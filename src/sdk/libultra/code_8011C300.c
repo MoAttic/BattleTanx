@@ -4,27 +4,10 @@
 #include <ultra64.h>
 #include "game/sys_8011C210.h"
 
-struct SlotTable;
-
-struct Slot;
-
-
-
-
-
-
-/* Returns the word at offset 0x28 of the 48-byte slot the owner's current
-   index names. The index scaled by 48 fixed the slot size, and the addu with
-   the scaled offset as its first operand fixed the access as offset-plus-base
-   pointer arithmetic. */
-
-
-
-
 int func_8011C300(SlotTable *owner) {
     Slot *slots;
 
     slots = owner->slots;
-    return ((Slot *)(owner->current * sizeof(Slot) + (char *)slots))->unk28;
+    return (owner->current + slots)->unk28;
 }
 

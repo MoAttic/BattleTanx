@@ -1,1 +1,39 @@
-{"carts": [{"blobs": {"decoded": 90016, "total": 90016}, "code": {"asm": 3468, "matched": 160996, "total": 706352}, "data": {"matched": 2108, "total": 170256}, "functions": {"asm": 17, "matched": 842, "total": 1736}, "header": {"bytes": 4096, "clock_rate": 15, "country": "North America", "crc1": 1789189607, "crc2": 3823301863, "entry_point": 2147946496, "game_id": "NBXE", "name": "BATTLETANX", "pi": {"latency": 64, "page_size": 7, "pulse_width": 18, "release": 3}, "release": "2.0D", "version": 0}, "id": "NUS-NBXE-0", "rom_size": 8388608, "version": "us"}], "schema": 2}
+{
+ "plugin": "n64",
+ "project": "BattleTanx",
+ "schema": 3,
+ "versions": [
+  {
+   "code": {
+    "exact": 160392,
+    "fuzzy": 6260,
+    "total": 718160,
+    "unmatched": 538784
+   },
+   "data": {
+    "exact": 0,
+    "total": 142064
+   },
+   "functions": {
+    "exact": 874,
+    "fuzzy": 84,
+    "total": 1736,
+    "unmatched": 778
+   },
+   "hash": {
+    "algorithm": "sha1",
+    "built": "535860d941738ac1210c20a9b80114fea0e0ff17",
+    "expected": "535860d941738ac1210c20a9b80114fea0e0ff17",
+    "match": true
+   },
+   "image": "us.z64",
+   "plugin": "n64",
+   "size": 8388608,
+   "units": {
+    "total": 332,
+    "unmapped": 0
+   },
+   "version": "us"
+  }
+ ]
+}

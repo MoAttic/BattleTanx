@@ -18,7 +18,7 @@ void func_800A42D0(PlayerRecord *player, s32 unused, CombatUnit *unit)
         table = D_80126128[func_8007AAA0() >= 3];
     }
     func_80078654(&player->camera, table[unit->kind]);
-    func_800786D4(&player->camera, 2);
+    cameraSetAnchorMode(&player->camera, 2);
 }
 
 #include "shared/bt_span_1000_code_800A27D0.h"
@@ -78,7 +78,7 @@ void func_800A4A64(s32 arg0, f32 *arg1, s32 arg2, s32 arg3) {
     s32 id;
 
     if (arg0 < func_8007AAB0()) {
-        player = func_800A6688(arg0 & 0xFFFF);
+        player = playerGetRecord(arg0 & 0xFFFF);
         if (player->pointCount != 1) {
             player->points[player->pointCount].x = arg1[1];
             player->points[player->pointCount].z = arg1[0];

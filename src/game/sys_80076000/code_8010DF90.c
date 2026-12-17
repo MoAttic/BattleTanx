@@ -4,7 +4,7 @@
 #include "shared/bt_player.h"
 #include "span_1000/code_8007EBA0.h"
 static inline PlayerRecord *barrage_player(u16 index) {
-    PlayerRecord *player = func_800A6688(index);
+    PlayerRecord *player = playerGetRecord(index);
     return player;
 }
 void func_8010DF90(void *arg, s32 *state) {

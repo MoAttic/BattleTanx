@@ -12,10 +12,9 @@ extern unsigned char D_802D5BB7;
 
 s32 func_8008B89C();
 u8 func_8009FBE4(struct CombatUnit *unit);
-s32 func_800E3460();
 s32 func_8008B89C();
 u8 func_8009FBE4(struct CombatUnit *unit);
-extern s32 func_800E3460(const u8 *arg0);
+extern s32 func_800E3460(const struct CombatUnit *unit);
 
 typedef struct Unknown800917C4 Unknown800917C4;
 struct Unknown800917C4 {

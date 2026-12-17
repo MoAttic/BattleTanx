@@ -6,7 +6,7 @@
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800A4D34(Unknown800A4D34 *entity, s32 value) { entity->valueF0 = 0; func_80078634(entity->value48, value); }
+void func_800A4D34(Unknown800A4D34 *entity, s32 value) { entity->valueF0 = 0; cameraSetAnchor(entity->value48, value); }
 INCLUDE_ASM("span_1000", func_800A4D58);
 INCLUDE_ASM("span_1000", func_800A4E40);
 INCLUDE_ASM("span_1000", func_800A4F44);
@@ -68,7 +68,7 @@ void func_800A5AA4(u16 id, s32 amount)
     s32 previousThreshold;
     s32 newThreshold;
 
-    entity = func_800A6688(id);
+    entity = playerGetRecord(id);
     progress = entity->value210 + amount;
     newThreshold = progress / 50000;
     previousThreshold = entity->value210 / 50000;
@@ -98,7 +98,7 @@ void func_800A5B6C(u16 index, s32 delta) {
     s32 i;
     s32 count;
 
-    entity = func_800A6688(index);
+    entity = playerGetRecord(index);
     entity->counter += delta;
     if (entity->counter < 0) {
         entity->counter = 0;
@@ -110,7 +110,7 @@ void func_800A5B6C(u16 index, s32 delta) {
         if (i == entity->type) {
             continue;
         }
-        other = func_800A6688(i);
+        other = playerGetRecord(i);
         if (other->team != entity->team) {
             continue;
         }
@@ -154,7 +154,7 @@ s32 func_800A5D5C(void)
     u16 i;
 
     for (i = 1; i < count; i++) {
-        Unknown800A5D5C *record = func_800A6688(i);
+        Unknown800A5D5C *record = playerGetRecord(i);
 
         total += record->value22;
         total += record->value208;

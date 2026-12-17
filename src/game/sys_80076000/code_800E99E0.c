@@ -29,7 +29,27 @@ s32 func_800E9A28(void) {
     return 0;
 }
 
-INCLUDE_ASM("span_1000", func_800E9A30);
+#include "game/ai_commands.h"
+
+f32 func_800E9A30(AiScoreContext *context) {
+    f32 score = D_800748E4;
+
+    if (context->memberPlay != context->slotPlay) {
+        score = 0.0f;
+    }
+    return score;
+}
+#ifdef NON_MATCHING
+#include "shared/bt_ai_team.h"
+
+f32 func_800E9A54(AiScoreContext *context) {
+    if (context->memberPlay == context->slotPlay) {
+        return 1.0f;
+    }
+    return context->unit->flags & 4 ? 1.0f : 0.0f;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E9A54);
+#endif
 INCLUDE_ASM("span_1000", func_800E9A9C);
 INCLUDE_ASM("span_1000", func_800E9B24);

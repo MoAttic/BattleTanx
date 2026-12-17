@@ -203,5 +203,20 @@ s32 func_800E6B14(struct ResetState *arg0) {
 }
 
 INCLUDE_ASM("span_1000", func_800E6B3C);
-INCLUDE_ASM("span_1000", func_800E6BBC);
-INCLUDE_ASM("span_1000", func_800E6BF0);
+#include "game/ai_commands.h"
+
+s32 func_800E6BBC(struct ResetState *context) {
+    PlayerRecord *player = context->owner;
+    SelectionState *selection = context->unkC;
+
+    func_800E3980(selection->command, context->unk18, player->objectiveId, 0);
+    return -1;
+}
+#include "shared/bt_span_1000_code_800E21E4.h"
+
+s32 func_800E6BF0(struct ResetState *context) {
+    SelectionState *selection = context->unkC;
+
+    func_800E3480(selection->command);
+    return -1;
+}

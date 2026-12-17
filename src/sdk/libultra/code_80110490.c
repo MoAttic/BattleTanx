@@ -7,7 +7,7 @@ extern s32 D_A4500008;
 extern s32 D_A4500010;
 extern s32 D_A4500014;
 
-int osAiSetFrequency(s32 arg0) {
+s32 osAiSetFrequency(u32 arg0) {
     s32 var_a2;
     u32 temp_a1;
 

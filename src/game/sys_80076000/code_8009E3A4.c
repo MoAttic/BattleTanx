@@ -40,7 +40,17 @@ void func_8009F544(Unknown8009F544 *contact)
         unit->value4F0 = -1;
     }
 }
+#ifdef NON_MATCHING
+#include "game/ai_commands.h"
+
+void func_8009F5BC(UnitReference *reference, f32 position[3]) {
+    position[0] = reference->unit->position[0];
+    position[1] = reference->unit->position[1];
+    position[2] = reference->unit->position[2];
+}
+#else
 INCLUDE_ASM("span_1000", func_8009F5BC);
+#endif
 INCLUDE_ASM("span_1000", func_8009F5E0);
 
 void func_8009F8EC(Unknown8009F100 *t, f32 x, f32 y)

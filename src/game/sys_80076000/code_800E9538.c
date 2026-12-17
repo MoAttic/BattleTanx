@@ -18,4 +18,8 @@ INCLUDE_DATA("span_1000", D_80074898);
 INCLUDE_RODATA("span_1000", D_8007489C);
 INCLUDE_RODATA("span_1000", D_800748A4);
 INCLUDE_DATA("span_1000", D_800748AC);
-INCLUDE_ASM("span_1000", func_800E9570);
+#include "game/ai_commands.h"
+
+f32 func_800E9570(struct ResetState *context) {
+    return func_800E2D40(context->unk8) ? 0.0f : D_80074888;
+}

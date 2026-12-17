@@ -37,7 +37,41 @@ INCLUDE_ASM("span_1000", func_800E8AE4);
 INCLUDE_ASM("span_1000", func_800E8B6C);
 INCLUDE_ASM("span_1000", func_800E8BFC);
 INCLUDE_ASM("span_1000", func_800E8C84);
-INCLUDE_ASM("span_1000", func_800E8D14);
-INCLUDE_ASM("span_1000", func_800E8D3C);
-INCLUDE_ASM("span_1000", func_800E8D64);
+#include "game/ai_commands.h"
+
+f32 func_800E8D14(AiUnitContext *context) {
+    return context->unit->kind != 2 ? D_80074808 : 0.0f;
+}
+f32 func_800E8D3C(AiUnitContext *context) {
+    f32 score = D_8007480C;
+
+    if (!(context->unit->flags & 4)) {
+        score = 0.0f;
+    }
+    return score;
+}
+#ifdef NON_MATCHING
+f32 aiRailProgress(AiUnitContext *context) {
+    CombatUnit *unit = context->unit;
+    f32 progress = unit->railPos / unit->railLength;
+
+    return context->player->value1A5 ? 1.0f - progress : progress;
+}
+#else
+INCLUDE_ASM("span_1000", aiRailProgress);
+#endif
+#ifdef NON_MATCHING
+#include "shared/bt_ai_team.h"
+
+f32 func_800E8DAC(AiUnitContext *context) {
+    CombatUnit *unit = context->unit;
+    f32 progress = unit->railPos / unit->railLength;
+
+    if (context->player->value1A5) {
+        progress = 1.0f - progress;
+    }
+    return 1.0f - progress;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E8DAC);
+#endif

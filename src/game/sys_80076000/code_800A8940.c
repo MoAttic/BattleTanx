@@ -270,7 +270,17 @@ s32 func_800A9AB0(s32 channel)
     return status;
 }
 
-INCLUDE_ASM("span_1000", func_800A9B44);
+#include "game/ai_commands.h"
+
+s32 pagePayloadChecksum(const u8 *page) {
+    s32 sum = 0;
+    s32 i;
+
+    for (i = 4; i < 256; i++) {
+        sum += page[i];
+    }
+    return sum;
+}
 s32 func_800A9B70(s32 channel, s32 *freeBytes)
 {
     s32 status;

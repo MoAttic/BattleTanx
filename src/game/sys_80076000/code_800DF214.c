@@ -193,7 +193,18 @@ void func_800E055C(s16 arg0) {
 INCLUDE_ASM("span_1000", func_800E05A4);
 INCLUDE_ASM("span_1000", func_800E0790);
 INCLUDE_ASM("span_1000", func_800E0870);
+#ifdef NON_MATCHING
+#include "game/ai_commands.h"
+
+void func_800E0954(u32 size) {
+    u8 *cursor = D_80135834->section04;
+
+    cursor += (u32)cursor & 7;
+    D_80135834->section04 = cursor + (size & 7) + size;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E0954);
+#endif
 #include "span_1000/code_800E0B00.h"
 #include "game/sys_80076000.h"
 void func_800E097C(s32 arg0) {

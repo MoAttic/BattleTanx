@@ -6,7 +6,7 @@
 
 
 
-void func_80077930(s32 arg0, s32 arg1, s32 arg2);
+#include "game/cart_boot.h"
 
 
 void func_801053B0(u8 font)
@@ -26,9 +26,9 @@ void func_801053B0(u8 font)
     D_803AAD90 = D_80075420;
     D_803AAD94 = D_80075420;
     if (font == 1) {
-        func_80077930((u32)D_B02CB230, D_803AADA0, D_B02D2790 - D_B02CB230);
+        cartDmaRead((u32)D_B02CB230, D_803AADA0, D_B02D2790 - D_B02CB230);
     } else if (font == 0) {
-        func_80077930((u32)D_B02C3E50, D_803AADA0, D_B02CB230 - D_B02C3E50);
+        cartDmaRead((u32)D_B02C3E50, D_803AADA0, D_B02CB230 - D_B02C3E50);
     }
     table = (FontTable *)D_803AADA0;
     D_803AAD9C = table;

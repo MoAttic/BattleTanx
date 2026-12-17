@@ -12,7 +12,21 @@ void func_8007E140(void *arg0) {
     D_801257D0 = arg0;
 }
 
+#include "game/frame_lists.h"
+
+#ifdef NON_MATCHING
+u16 *func_8007E150(s16 index) {
+    u16 *pixels = NULL;
+
+    if (index != -1) {
+        FrameLists *frame = D_801257D0;
+        pixels = frame->pixels + index * frame->stride;
+    }
+    return pixels;
+}
+#else
 INCLUDE_ASM("span_1000", func_8007E150);
+#endif
 INCLUDE_ASM("span_1000", func_8007E18C);
 INCLUDE_ASM("span_1000", func_8007E1E4);
 INCLUDE_ASM("span_1000", func_8007E248);
@@ -157,8 +171,20 @@ void func_8007E9C8(Unknown8007E9C8_1 *proj, u16 perspNorm) {
 }
 INCLUDE_ASM("span_1000", func_8007EAA4);
 INCLUDE_ASM("span_1000", func_8007EB04);
-INCLUDE_ASM("span_1000", func_8007EB64);
-INCLUDE_ASM("span_1000", func_8007EBA0);
+void func_8007EB64(u32 address, s32 params) {
+    FrameLists *frame = D_801257D0;
+    Gfx *command = frame->lists[0]++;
+
+    command->words.w0 = 0x01000040U | ((u32)(u8)params << 16);
+    command->words.w1 = address - 0x80000000U;
+}
+void func_8007EBA0(u32 address, s32 params) {
+    FrameLists *frame = D_801257D0;
+    Gfx *command = frame->lists[0]++;
+
+    command->words.w0 = 0x01000040U | ((u32)(u8)params << 16);
+    command->words.w1 = address - 0x80000000U;
+}
 void func_8007EBDC(u32 matrix, u8 flags, u16 perspNorm)
 {
     Unknown8007EBDC *state = D_801257D0;
@@ -204,7 +230,7 @@ u32 func_8007ECE8(s32 source, s32 flags)
     state = D_801257D0;
     do {
         cursor = state->valueE8;
-        if (cursor >= (u32)(((Unknown8007E41C *)((state->valueD0 * sizeof(Unknown8007E41C)) + (u32)state + 0x90))->value14 + 0xC000)) {
+        if (cursor >= (state->valueD0 + state->value90)->value14 + 0xC000) {
             break;
         }
         func_801146A0(source, cursor);
@@ -227,7 +253,7 @@ u32 func_8007ED98(s32 source, s32 flags)
     state = D_801257D0;
     do {
         cursor = state->valueE8;
-        if (cursor >= (u32)(((Unknown8007E41C *)((state->valueD0 * sizeof(Unknown8007E41C)) + (u32)state + 0x90))->value14 + 0xC000)) {
+        if (cursor >= (state->valueD0 + state->value90)->value14 + 0xC000) {
             break;
         }
         func_801146A0(source, cursor);
@@ -260,12 +286,46 @@ u32 func_8007EE48(u32 source, u8 flags) {
     }
     return matrix;
 }
-INCLUDE_ASM("span_1000", func_8007EEF8);
-INCLUDE_ASM("span_1000", func_8007EF1C);
-INCLUDE_ASM("span_1000", func_8007EF40);
+void func_8007EEF8(Gfx *displayList) {
+    FrameLists *frame = D_801257D0;
+    Gfx *command = frame->lists[0]++;
+
+    command->words.w0 = 0x06000000U;
+    command->words.w1 = (u32)displayList;
+}
+void func_8007EF1C(void *displayList) {
+    FrameLists *frame = D_801257D0;
+    Gfx *command = frame->lists[1]++;
+
+    command->words.w0 = 0x06000000U;
+    command->words.w1 = (u32)displayList;
+}
+void func_8007EF40(void *displayList) {
+    FrameLists *frame = D_801257D0;
+    Gfx *command = frame->lists[2]++;
+
+    command->words.w0 = 0x06000000U;
+    command->words.w1 = (u32)displayList;
+}
+#ifdef NON_MATCHING
+#include "game/frame_lists.h"
+
+void func_8007EF64(u32 count, const Gfx *commands) {
+    FrameLists *frame = D_801257D0;
+
+    while (count--) {
+        *frame->lists[0]++ = *commands++;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8007EF64);
+#endif
 INCLUDE_ASM("span_1000", func_8007EFB8);
-INCLUDE_ASM("span_1000", func_8007F00C);
+FrameSlot *func_8007F00C(void) {
+    FrameLists *frame = D_801257D0;
+
+    return &frame->slots[frame->index];
+}
 #include "shared/audio_callbacks.h"
 #include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_span_1000_code_8007EBA0.h"
@@ -278,7 +338,14 @@ void *func_8007F030(void) {
     return D_801257D0 + 0xD8;
 }
 
-INCLUDE_ASM("span_1000", func_8007F040);
+s32 func_8007F040(void) {
+    FrameLists *frame = D_801257D0;
+    s32 count = frame->count;
+
+    frame->count = 0;
+    frame->index ^= 1;
+    return count;
+}
 #include "shared/audio_callbacks.h"
 #include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_span_1000_code_8007EBA0.h"
@@ -329,7 +396,7 @@ void func_8007FF68(void) {
     var_s1 = 0;
     if (temp_v0 > 0) {
         do {
-            player = func_800A6688(var_s1 & 0xFFFF);
+            player = playerGetRecord(var_s1 & 0xFFFF);
             camera = func_800A424C(player);
             var_s1 += 1;
             camera->view.fixed = 0;
@@ -515,7 +582,7 @@ void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms)
             for (player = 0; player < playerCount; player++) {
                 for (item = group->perPlayer[player]; item != 0; item = item->next) {
                     if (player != lastPlayer) {
-                        func_8007EEF8(func_800A42A4(func_800A6688((u16)player)));
+                        func_8007EEF8(func_800A42A4(playerGetRecord((u16)player)));
                         lastPlayer = player;
                         func_8007E8EC(&views[player], perspNorms[player]);
                     }
@@ -545,7 +612,7 @@ void func_80081934(void)
     s32 count = func_8007AAA0();
     u16 i;
     for (i = 0; i < count; i++) {
-        PlayerRecord *player = func_800A6688(i);
+        PlayerRecord *player = playerGetRecord(i);
         func_800A424C(player);
         memcpy(D_801C9058[i].matrix, player->matrix.matrix, sizeof(player->matrix.matrix));
         D_801C9058[i].fixed = 0;

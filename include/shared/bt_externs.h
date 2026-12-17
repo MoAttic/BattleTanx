@@ -2,7 +2,7 @@
 #define SHARED_BT_EXTERNS_H
 #include <ultra64.h>
 #include "shared/bt_records.h"
-s32 func_80076CA8(s32);
+s32 func_80076CA8(u8 *);
 extern void func_80113460(f32 mf[4][4], f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ,
                            f32 upX, f32 upY, f32 upZ);
 extern f32 D_800710B4;

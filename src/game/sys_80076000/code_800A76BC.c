@@ -2,7 +2,17 @@
 
 INCLUDE_ASM("span_1000", func_800A76BC);
 INCLUDE_ASM("span_1000", func_800A7744);
-INCLUDE_ASM("span_1000", func_800A77D4);
+#include "game/ai_commands.h"
+
+void func_800A77D4(f32 matrix[4][4], f32 x, f32 y, f32 z, f32 sine, f32 cosine) {
+    matrix[3][0] = x;
+    matrix[3][1] = y;
+    matrix[3][2] = z;
+    matrix[2][0] = sine;
+    matrix[0][0] = cosine;
+    matrix[2][2] = cosine;
+    matrix[0][2] = -sine;
+}
 #include "shared/bt_span_1000_code_800F29F0.h"
 #include <ultra64.h>
 

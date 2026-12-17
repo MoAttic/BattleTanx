@@ -17,5 +17,7 @@ typedef struct AttachedCamera {
 } AttachedCamera;
 extern Vec3f *D_80126128[2][3];
 extern Vec3f *D_80126140[2][3];
-extern void func_800786D4(AttachedCamera *camera, s32 mode);
+extern void cameraSetAnchorMode(AttachedCamera *camera, s32 mode);
+s32 cameraSetAnchor(AttachedCamera *camera, EffectHeader *anchor);
+void func_80078654(AttachedCamera *camera, Vec3f *offset);
 #endif

@@ -4,10 +4,6 @@
 #include "shared/bt_span_1000_code_800824E4.h"
 #include "shared/bt_span_1000_code_8008011C.h"
 
-extern s32 func_80094C58(s32 x0, s32 z0, s32 x1, s32 z1, s32 key,
-                         s32 *out0, s32 *out1, s32 *out2, s32 *out3);
-
-
 void func_800953AC(s32 x0, s32 z0, s32 x1, s32 z1, s32 arg4, s32 arg5, s32 key) {
     SceneView *zone;
     s32 cx;

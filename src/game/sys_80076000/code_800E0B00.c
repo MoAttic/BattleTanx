@@ -136,7 +136,11 @@ u16 func_800E0E1C(u16 index) {
     return (slot + 2) % 3 + group * 3;
 }
 
-INCLUDE_ASM("span_1000", func_800E0E84);
+#include "game/ai_commands.h"
+
+u16 meshCornerNeighbor(u16 index) {
+    return D_80135834->corners[index].neighbor;
+}
 #include "shared/bt_span_1000_code_80091A60.h"
 #include "game/sys_80076000.h"
 
@@ -174,7 +178,14 @@ void func_800E10D0(f32 *source, f32 *target)
 
 INCLUDE_ASM("span_1000", func_800E1118);
 INCLUDE_ASM("span_1000", func_800E1648);
-INCLUDE_ASM("span_1000", func_800E16DC);
+#ifdef NON_MATCHING
+void meshMidpoint(const PlayerPoint *a, const PlayerPoint *b, PlayerPoint *middle) {
+    middle->x = (a->x + b->x) / 2.0f;
+    middle->z = (a->z + b->z) / 2.0f;
+}
+#else
+INCLUDE_ASM("span_1000", meshMidpoint);
+#endif
 INCLUDE_ASM("span_1000", func_800E1710);
 INCLUDE_ASM("span_1000", func_800E1818);
 #include "game/sys_80076000.h"
@@ -208,8 +219,14 @@ void func_800E18B0(u16 corner, struct PolygonPoint **start, struct PolygonPoint 
     *end = mesh_vertex(&second);
 }
 
-INCLUDE_ASM("span_1000", func_800E19B8);
-INCLUDE_ASM("span_1000", func_800E19DC);
+void meshDisableKind(u8 kind) {
+    if (D_80135834) {
+        D_80135834->enabled[kind] = 0;
+    }
+}
+u8 meshCellEnabled(u16 cell) {
+    return D_80135834->enabled[D_80135834->kinds[cell]];
+}
 #include "shared/audio_callbacks.h"
 #include "shared/bt_span_1000_code_800E0B00.h"
 

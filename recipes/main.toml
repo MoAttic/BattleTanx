@@ -1,0 +1,79 @@
+[[step]]
+op = "name"
+from = "func_80077930"
+to = "cartDmaRead"
+
+[[step]]
+op = "name"
+from = "func_800779CC"
+to = "bootStartIdleThread"
+
+[[step]]
+op = "name"
+from = "func_80077A38"
+to = "bootIdleThread"
+
+[[step]]
+op = "move"
+from = "game/sys_80076000/code_80077110.c"
+to = "game/sys_80076000/cart_boot.c"
+
+[[step]]
+op = "name"
+from = "func_800771BC"
+to = "cartFlushDataCache"
+
+[[step]]
+op = "name"
+from = "func_800771D8"
+to = "cartInvalidateInstructionCache"
+
+[[step]]
+op = "name"
+from = "func_80078634"
+to = "cameraSetAnchor"
+
+[[step]]
+op = "name"
+from = "func_800786D4"
+to = "cameraSetAnchorMode"
+
+[[step]]
+op = "name"
+from = "func_800A6688"
+to = "playerGetRecord"
+
+[[step]]
+op = "name"
+from = "func_800A9B44"
+to = "pagePayloadChecksum"
+
+[[step]]
+op = "name"
+from = "func_800E19DC"
+to = "meshCellEnabled"
+
+[[step]]
+op = "name"
+from = "func_800E19B8"
+to = "meshDisableKind"
+
+[[step]]
+op = "name"
+from = "func_800E0E84"
+to = "meshCornerNeighbor"
+
+[[step]]
+op = "name"
+from = "func_800F3D0C"
+to = "angleDistance"
+
+[[step]]
+op = "name"
+from = "func_800E16DC"
+to = "meshMidpoint"
+
+[[step]]
+op = "name"
+from = "func_800E8D64"
+to = "aiRailProgress"

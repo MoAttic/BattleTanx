@@ -25,7 +25,7 @@ extern Gfx *D_801B6C00;
 
 
 
-extern int func_8007EF40(void *);
+extern void func_8007EF40(void *);
 
 
 

@@ -1,6 +1,8 @@
 #ifndef SHARED_BT_SPAN_1000_CODE_80076068_H
 #define SHARED_BT_SPAN_1000_CODE_80076068_H
 #include <ultra64.h>
+void cartTransferRanges(u32 mode);
+extern volatile s32 D_80147040;
 
 
 extern void cartReadBlockAsWords(unsigned int src, unsigned int dst, unsigned int n);

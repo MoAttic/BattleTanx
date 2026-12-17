@@ -6,8 +6,6 @@
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-extern volatile s32 D_80147040;
-
 int cartDisableInterrupts(void) {
     s32 status = cartReadStatus();
 

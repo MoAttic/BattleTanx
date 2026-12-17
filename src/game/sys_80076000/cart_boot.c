@@ -1,8 +1,8 @@
 #include "include_asm.h"
 
 INCLUDE_ASM("span_1000", func_80077110);
-INCLUDE_ASM("span_1000", func_800771BC);
-INCLUDE_ASM("span_1000", func_800771D8);
+INCLUDE_ASM("span_1000", cartFlushDataCache);
+INCLUDE_ASM("span_1000", cartInvalidateInstructionCache);
 INCLUDE_ASM("span_1000", cartReadStatus);
 INCLUDE_ASM("span_1000", cartWriteStatus);
 INCLUDE_ASM("span_1000", func_8007720C);
@@ -20,8 +20,8 @@ struct InitArgs;
 #include "game/sys_80076000.h"
 
 
-/* Initializes the shared game data after preparing its startup arguments. */
-void func_80077930(s32 arg0, s32 arg1, s32 arg2) {
+/* Wait for PI DMA completion before returning the buffer to the caller. */
+void cartDmaRead(s32 arg0, s32 arg1, s32 arg2) {
     InitArgs args;
     s32 temp;
 
@@ -34,9 +34,9 @@ void func_80077930(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void func_800779CC(s32 arg0) {
+void bootStartIdleThread(s32 arg0) {
     osInitialize();
-    osCreateThread(&D_8014B9F0, 1, func_80077A38, arg0, &D_801499F0, 0xF);
+    osCreateThread(&D_8014B9F0, 1, bootIdleThread, arg0, &D_801499F0, 0xF);
     osStartThread(&D_8014B9F0);
 }
 
@@ -50,8 +50,8 @@ void func_800779CC(s32 arg0) {
                    /* extern */
 
 
-/* Configures the title screen callbacks and waits for the screen transition. */
-void func_80077A38(s32 arg0) {
+/* Start the PI manager and main thread, then yield to runnable threads. */
+void bootIdleThread(s32 arg0) {
     osCreatePiManager(0x96, &D_8014C070, &D_8014BD50, 0xC8);
     osCreateThread(&D_8014BBA0, 2, &func_80077AD0, arg0, &D_8014B9F0, 0xA);
     osStartThread(&D_8014BBA0);

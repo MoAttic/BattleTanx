@@ -1,16 +1,31 @@
 #include "include_asm.h"
 
-INCLUDE_ASM("span_1000", __osPiCreateAccessQueue);
-INCLUDE_ASM("span_1000", __osPiGetAccess);
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_80091A60.h"
-#include <ultra64.h>
-#include "game/sys_8011C210.h"
-#include "game/sys_801121E0.h"
-extern u8 D_803C7528;
+#include "sdk/device_state.h"
 
-__osPiRelAccess(void) {
-    osSendMesg(&D_803C7528, 0, 0);
+void __osPiCreateAccessQueue(void) {
+    D_80145DF0 = 1;
+    osCreateMesgQueue(&D_803C7528, &D_auto_803C7520, 1);
+    osSendMesg(&D_803C7528, NULL, OS_MESG_NOBLOCK);
+}
+#else
+INCLUDE_ASM("span_1000", __osPiCreateAccessQueue);
+#endif
+#ifdef NON_MATCHING
+void __osPiGetAccess(void) {
+    OSMesg token;
+
+    if (!D_80145DF0) {
+        __osPiCreateAccessQueue();
+    }
+    osRecvMesg(&D_803C7528, &token, OS_MESG_BLOCK);
+}
+#else
+INCLUDE_ASM("span_1000", __osPiGetAccess);
+#endif
+#ifdef NON_MATCHING
+void __osPiRelAccess(void) {
+    osSendMesg(&D_803C7528, NULL, OS_MESG_NOBLOCK);
 }
 #else
 INCLUDE_ASM("span_1000", __osPiRelAccess);

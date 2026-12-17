@@ -55,7 +55,7 @@ s32 func_800C7FC0(void)
     return result;
 }
 
-void func_80077930(s32 arg0, s32 arg1, s32 arg2);
+#include "game/cart_boot.h"
 
 
 
@@ -74,7 +74,7 @@ void func_800C80E0(void) {
         bundle = D_80134010[D_80327EE8];
         size = D_80134080[bundle] - D_80134058[bundle];
         romStart = D_80134058[bundle];
-        func_80077930(romStart, D_803DA800, size);
+        cartDmaRead(romStart, D_803DA800, size);
         func_800F4F60(size, D_803DA800, 0x25800, D_803275F4);
         func_800AB95C(previousMode);
         D_80133FE0 = 0x40;
@@ -135,7 +135,6 @@ INCLUDE_ASM("span_1000", func_800CA5BC);
 INCLUDE_ASM("span_1000", func_800CA8C0);
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
-void func_80077930(s32 arg0, s32 arg1, s32 arg2);
 
 
  
@@ -146,7 +145,7 @@ void func_800CA980(void)
     u32 size = D_B049DCD0 - D_B049C740;
 
     if (size <= 0x3A980) {
-        func_80077930((u32)D_B049C740, D_803275F4, size);
+        cartDmaRead((u32)D_B049C740, D_803275F4, size);
         func_801053B0(1);
         D_80327F40 = 0;
         D_80327F44 = 1;

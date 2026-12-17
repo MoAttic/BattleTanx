@@ -8,7 +8,13 @@ f32 func_800E86C8(struct ResetState *context) {
     return owner->objectiveId == 2 ? 1.0f : 0.0f;
 }
 
-INCLUDE_RODATA("span_1000", D_800747B8);
-INCLUDE_RODATA("span_1000", D_800747BC);
-INCLUDE_ASM("span_1000", func_800E86F0);
-INCLUDE_ASM("span_1000", func_800E8718);
+#include "game/ai_commands.h"
+
+f32 func_800E86F0(AiUnitContext *context) {
+    return context->player->objectiveId == 3 ? 1.0f : 0.0f;
+}
+#include "game/sys_80076000.h"
+
+f32 func_800E8718(struct ResetState *context) {
+    return 1.0f - func_800E9720(context, 8192);
+}

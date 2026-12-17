@@ -139,7 +139,16 @@ INCLUDE_ASM("span_1000", func_800E8148);
 INCLUDE_ASM("span_1000", func_800E8204);
 INCLUDE_ASM("span_1000", func_800E82C0);
 INCLUDE_ASM("span_1000", func_800E831C);
-INCLUDE_ASM("span_1000", func_800E837C);
+#include "game/ai_commands.h"
+
+f32 func_800E837C(AiUnitContext *context, u16 id) {
+    f32 score = D_80074778;
+
+    if (context->player->objectiveId != id) {
+        score = 0.0f;
+    }
+    return score;
+}
 INCLUDE_ASM("span_1000", func_800E83A4);
 INCLUDE_ASM("span_1000", func_800E83F8);
 INCLUDE_ASM("span_1000", func_800E8450);

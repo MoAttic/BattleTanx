@@ -1,7 +1,7 @@
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_8011BD50.h"
-#include "game/sys_8011C210.h"
+#include "sdk/device_state.h"
 #include "game/sys_801121E0.h"
 /* __osSiRelAccess -- a wrapper that takes no arguments and calls osSendMesg with
  * the address of D_803C75C8 and two zeros. The lui/addiu pair builds the address of
@@ -11,6 +11,6 @@
  */
 
 void __osSiRelAccess(void) {
-    osSendMesg(D_803C75C8, 0, 0);
+    osSendMesg(&D_803C75C8, NULL, OS_MESG_NOBLOCK);
 }
 

@@ -63,7 +63,7 @@ void func_800DAD60(void) {
     }
 }
 
-void func_80077930(s32 arg0, s32 arg1, s32 arg2);
+#include "game/cart_boot.h"
 
 
 
@@ -72,7 +72,7 @@ void func_800DADBC(void)
 {
     u32 size = D_B04AD7E0 - D_B04AC150;
 
-    func_80077930((u32)D_B04AC150, D_803DA800, size);
+    cartDmaRead((u32)D_B04AC150, D_803DA800, size);
     func_800F4F60(size, D_803DA800, 0x25800, D_803275F4);
     func_801053B0(1);
 }
@@ -80,11 +80,10 @@ void func_800DADBC(void)
 INCLUDE_ASM("span_1000", func_800DAE30);
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
-void func_80077930(s32 arg0, s32 arg1, s32 arg2);
 static inline s32 load_rom_span(u8 *start, u8 *end, u8 *dst) {
     s32 size = end - start;
 
-    func_80077930(start, dst, size);
+    cartDmaRead(start, dst, size);
     return size;
 }
 s32 func_800DC93C(void) {

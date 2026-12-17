@@ -4,7 +4,7 @@
 #include <ultra64.h>
 extern s32 D_A4500004;
 
-int osAiGetLength(void) {
+u32 osAiGetLength(void) {
     return D_A4500004;
 }
 #else

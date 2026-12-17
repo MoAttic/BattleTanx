@@ -61,7 +61,7 @@ void func_800E9894(AiUnitContext *arg0, s16 arg1) {
     temp_v0 = func_800A03B8(arg1, temp_a1);
     arg0->unit = temp_v0;
     arg0->playerId = (s16) temp_v0->player;
-    player = func_800A6688(arg0->unit->player);
+    player = playerGetRecord(arg0->unit->player);
     arg0->player = player;
     temp_v1 = player->team;
     temp_a0 = arg0->unit;

@@ -35,8 +35,14 @@ void func_80106B60(s32 width, s32 height)
     D_803B8230 = -1;
 }
 
-INCLUDE_ASM("span_1000", func_80106C9C);
-INCLUDE_ASM("span_1000", func_80106CCC);
+#include "game/sys_80076000.h"
+
+void func_80106C9C(s32 index, u16 flags) {
+    D_803B8248[index].mode |= flags;
+}
+void func_80106CCC(s32 index, s32 flags) {
+    D_803B8248[index].mode &= ~flags;
+}
 #include "shared/bt_span_1000_code_8010527C.h"
 #include <ultra64.h>
 

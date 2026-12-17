@@ -62,7 +62,17 @@ void func_800E4344(CombatUnit *unit, s32 engaged) {
         set_unit_mode(unit, 0);
     }
 }
+#ifdef NON_MATCHING
+#include "shared/bt_externs.h"
+
+void func_800E445C(CombatUnit *unit) {
+    func_800E4344(unit, 0);
+    unit->value350 = 0;
+    unit->value40A = 16;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E445C);
+#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
 #include "shared/bt_unit.h"
@@ -73,7 +83,7 @@ void func_800E4494(CombatUnit *unit)
     u16 count;
 
     func_800983E0(unit, 10000, unit->player, 0);
-    entity = func_800A6688(unit->player);
+    entity = playerGetRecord(unit->player);
     count = entity->killCount;
     if (count < 10000) {
         entity->killCount = count + 1;
@@ -94,7 +104,7 @@ void func_800E44EC(Unknown800E44EC_raw0 *arg0, Unknown800E44EC_raw1 *arg1) {
         func_800983E0(arg0, 0x2710, (arg0->value04), 0);
         var_a0 = (arg0->value04);
 block_4:
-        temp_v0 = func_800A6688(var_a0);
+        temp_v0 = playerGetRecord(var_a0);
         temp_v1 = (temp_v0->value1AC);
         if (temp_v1 < 0x2710U) {
             (temp_v0->value1AC) = (u16) (temp_v1 + 1);
@@ -123,7 +133,7 @@ void func_800E4584(Unknown800E4584_1 *first, Unknown800E4584_1 *second)
         return;
     }
 
-    record = func_800A6688(entityId);
+    record = playerGetRecord(entityId);
     if (record->value1AC < 10000) {
         record->value1AC++;
     }

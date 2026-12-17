@@ -7,11 +7,12 @@
 /* Canonical first argument is the O32 source-address word. Fast paths use
  * measured byte/halfword/word buffer elements only after alignment checks;
  * these are memory-copy arrays, not views of an unknown object layout. */
-void *bcopy(s32 source_word, void *destination, s32 length)
+void bcopy(const void *source, void *destination, int length)
 {
-    s8 *src = (s8 *)source_word;
+    u32 source_word = (u32)source;
+    const s8 *src = source;
     s8 *dst = (s8 *)destination;
-    s8 *end;
+    const s8 *end;
     s32 alignment;
     s32 *words;
     s16 *halfwords;
@@ -19,9 +20,9 @@ void *bcopy(s32 source_word, void *destination, s32 length)
     s16 half;
     s32 w0, w1, w2, w3, w4, w5, w6, w7;
 
-    if (length == 0 || source_word == (s32)destination) return destination;
-    if ((s32)destination < source_word ||
-        (s32)destination >= source_word + length) {
+    if (length == 0 || source == destination) return;
+    if ((u32)destination < source_word ||
+        (u32)destination >= source_word + length) {
         if (length < 16 || ((u32)src & 3) != ((u32)dst & 3))
             goto forward_bytes;
         alignment = (u32)src & 3;
@@ -90,7 +91,7 @@ forward_bytes:
                 dst[-1] = byte;
             } while (src != end);
         }
-        return destination;
+        return;
     }
 
     src += length;
@@ -161,7 +162,6 @@ backward_bytes:
             dst[1] = byte;
         } while (src != end);
     }
-    return destination;
 }
 #else
 #endif

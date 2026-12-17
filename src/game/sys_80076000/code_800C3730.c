@@ -80,11 +80,11 @@ void func_800C3EF0(void) {
     D_80327E50 = 0;
 }
 
-void func_80077930(s32 arg0, s32 arg1, s32 arg2);
+#include "game/cart_boot.h"
 void func_800C3F00(void) {
     s32 size;
     size = D_B05A1110 - D_B0596EA0;
-    func_80077930(D_B0596EA0, D_803DA800, size);
+    cartDmaRead(D_B0596EA0, D_803DA800, size);
     func_800F4F60(size, D_803DA800, 0x25800, D_803275F4);
     func_801053B0(1);
     D_80327EB2 = 0;

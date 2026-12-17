@@ -5,7 +5,6 @@
 #include "game/sys_8011C210.h"
 #include "shared/bt_menu_render.h"
 #include "span_1000/code_8007963C.h"
-int func_8011C300(SlotTable *owner);
 s32 func_800798C0(s32 id)
 {
     if (id != -1) {
@@ -17,7 +16,6 @@ s32 func_800798C0(s32 id)
     return -1;
 }
 
-int func_8011C300(SlotTable *owner);
 void func_80079948(void)
 {
     s32 id;

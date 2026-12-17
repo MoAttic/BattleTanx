@@ -23,7 +23,7 @@ struct CommandQueueOwner {
 
 #pragma once
 
-extern unsigned char D_803C75C8[];
+void func_8011B9E0(CommandQueueOwner *owner);
 
 #pragma once
 
@@ -35,11 +35,15 @@ struct SlotTable {
     struct Slot *slots;
 };
 struct Slot {
-    char pad0[0x28];
+    char pad0[0x1C];
+    void *sound;
+    short value;
+    char pad22[6];
     int unk28;
     char pad2C[0x4];
 };
 
+int func_8011C300(SlotTable *owner);
 #include "sdk/libultra.h"
 #pragma once
 

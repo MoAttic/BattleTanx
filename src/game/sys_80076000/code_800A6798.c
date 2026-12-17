@@ -176,8 +176,8 @@ void func_800A74AC(EffectKind14 *arg0, HandlerSender *arg1, s32 arg2) {
 
     if ((arg2 == 0) && (arg1->unk8 == 0)) {
         unit = arg1->unit;
-        player = func_800A6688(unit->player);
-        if (player->team == func_800A6688(arg0->player)->team) {
+        player = playerGetRecord(unit->player);
+        if (player->team == playerGetRecord(arg0->player)->team) {
             var_a0 = unit->value98;
             if (var_a0 != ((void *)0)) {
                 do {
