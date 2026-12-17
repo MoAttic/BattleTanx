@@ -468,7 +468,7 @@ extern s8 D_80327D2D;
 
 extern s8 D_80327C10;
 
-s32 func_800E9E5C();
+void func_800E9E5C(struct ResetState *context);
 
 extern s32 D_801C9188;
 extern u8 *D_801C918C;
@@ -1548,6 +1548,8 @@ s32 func_8009453C(f32 *point, f32 *screen, s32 index);
 
 void func_8008011C(u8 red, u8 green, u8 blue, u8 alpha, s32 viewport);
 
+extern EffectMatrix16 D_80074B70;
+extern EffectMatrix16 D_80074D28, D_auto_80074D68;
 #endif
 
 extern Gfx *D_803276D0;

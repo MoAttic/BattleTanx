@@ -378,7 +378,8 @@ typedef struct Unknown800874F4 {
 typedef struct Unknown800874F4_1 {
     u8 reserved00[0x14];
     struct Unknown80087798 *value14;
-    u8 reserved18[0x10];
+    struct ModelSource *models;
+    u8 reserved1C[12];
     struct Unknown800874F4 *value28;
 } Unknown800874F4_1;
 
@@ -509,7 +510,8 @@ typedef struct Unknown80088280_2 {
     struct Unknown80088360 *value0C;
     u8 reserved10[0x4];
     struct Unknown80088280 *value14;
-    u8 reserved18[0x10];
+    struct ModelSource *models;
+    u8 reserved1C[12];
     struct Unknown80088280_1 *value28;
 } Unknown80088280_2;
 
@@ -517,6 +519,9 @@ typedef struct Unknown80088280_3 {
     u8 reserved00[0x570];
     struct Unknown80088360 *value570;
     struct Unknown80088280 *value574;
+    struct ModelList *lists;
+    u32 reserved57C;
+    Gfx *commands;
 } Unknown80088280_3;
 
 typedef struct Unknown80088360 {

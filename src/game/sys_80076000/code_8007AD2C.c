@@ -74,7 +74,87 @@ u64 func_8007B268(void) {
 
 INCLUDE_ASM("span_1000", func_8007B280);
 INCLUDE_ASM("span_1000", func_8007B590);
+#ifdef NON_MATCHING
+#include "shared/bt_player.h"
+#include "game/mapped_data.h"
+
+typedef struct ScreenshotLayer {
+    s32 x, y;
+    u8 reserved08[12];
+    u8 width, height;
+    u8 reserved16[14];
+} ScreenshotLayer;
+
+typedef struct ScreenshotState {
+    s32 mode;
+    u8 reserved04[0x20];
+    ScreenshotLayer layers[3][4];
+    u8 reserved1D4[16];
+    s32 frame;
+    u8 reserved1E8[32];
+    s32 scale;
+    s16 score;
+    u8 reserved20E[9];
+    u8 group;
+} ScreenshotState;
+
+typedef struct ScreenshotRequest {
+    s32 frame, active;
+    s16 score;
+} ScreenshotRequest;
+
+void debugHandleScreenshot(ScreenshotState *, ScreenshotRequest *);
+
+void func_8007B9E4(ScreenshotState *state, ScreenshotRequest *request) {
+    ScreenshotLayer *layers;
+    f32 width[3], height[3], x[3], y[3], scale;
+    f64 delta, divisor;
+    s32 i, score;
+
+    if (state->mode != 7) {
+        debugHandleScreenshot(state, request);
+        return;
+    }
+    scale = state->scale;
+    layers = &state->layers[state->group][1];
+    D_auto_801B4AE4 = 0;
+    for (i = 0; i < 3; i++) {
+        width[i] = layers[i].width;
+        height[i] = layers[i].height;
+        x[i] = layers[i].x;
+        y[i] = layers[i].y;
+    }
+    D_8012578C = 10;
+    D_auto_801B4AD4 = 1;
+    score = D_auto_801B4AD8 = state->score;
+    debugHandleScreenshot(state, request);
+    func_80079064();
+    D_auto_801B4AE4 += playerGetRecord(0)->kills;
+    score += playerGetRecord(0)->kills;
+    while (request->active) {
+        state->scale += 3;
+        delta = (f32)state->scale - scale;
+        divisor = delta * D_auto_80071148 / scale + D_auto_80071140;
+        for (i = 0; i < 3; i++) {
+            layers[i].width = width[i] + delta / scale;
+            layers[i].height = height[i] / (delta / scale + D_auto_80071140);
+            layers[i].x = x[i] / divisor;
+            layers[i].y = y[i] / divisor;
+        }
+        state->frame = request->frame;
+        func_80079064();
+        D_8012578C = 10;
+        D_auto_801B4AD4 = 1;
+        debugHandleScreenshot(state, request);
+        func_80079064();
+        score += playerGetRecord(0)->kills;
+        D_auto_801B4AE4 += playerGetRecord(0)->kills;
+    }
+    request->score = score;
+}
+#else
 INCLUDE_ASM("span_1000", func_8007B9E4);
+#endif
 INCLUDE_ASM("span_1000", debugHandleScreenshot);
 #include "shared/bt_span_1000_code_8007A470.h"
 /* func_8007C298 -- does nothing.

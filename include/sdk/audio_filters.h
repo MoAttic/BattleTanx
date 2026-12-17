@@ -88,4 +88,5 @@ void func_8011E750(FilterState *filter, void *config, void *heap);
 s32 func_80120360(AudioBufferList *list, s32 parameter, void *buffer);
 s32 func_801210A4(FilterState *filter, s32 parameter, void *value);
 
+extern f64 D_auto_80075E90;
 #endif

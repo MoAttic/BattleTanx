@@ -234,7 +234,64 @@ s32 func_800DC93C(void) {
     return 2;
 }
 
+#ifdef NON_MATCHING
+typedef struct PasswordProgress {
+    u8 reserved00[8];
+    u8 level;
+    s32 score, lives;
+    s16 stage;
+    u8 mode;
+} PasswordProgress;
+
+
+void func_800DCA7C(void) {
+    s32 level, stage, score, lives, mode, i, j;
+    PasswordProgress *progress;
+
+    if (func_800DD544(D_80328430, &level, &stage, &score, &lives, &mode)) {
+        D_8032843A = 1;
+        D_80328440 = 14;
+        progress = D_80134E78;
+        progress->level = level;
+        progress->mode = mode;
+        progress->score = score;
+        progress->stage = stage;
+        progress->lives = lives;
+        D_auto_80135774 = 1;
+        return;
+    }
+    for (i = 0; i < 14; i++) {
+        for (j = 0; j < 10; j++) {
+            if (D_80135698[i][j] != D_80328430[j]) break;
+        }
+        if (j != 10) continue;
+        D_8032843A = 1;
+        switch (i) {
+        case 0: D_80135760 = 1; break;
+        case 1: D_auto_80135765 = 1; break;
+        case 2: D_80135763 = 1; break;
+        case 3:
+            D_80135760 = D_80135763 = D_auto_80135767 = D_auto_80135761 = 1;
+            break;
+        case 4: D_auto_8013576A = 1; break;
+        case 5: D_auto_8013576B = 1; break;
+        case 6: D_auto_8012579A = D_80135773 = 1; break;
+        case 7: D_80135770 = 1; break;
+        case 8: D_auto_80135771 = 1; break;
+        case 9: D_auto_80135772 = 1; break;
+        case 10: D_auto_8012579A = 1; break;
+        case 11: D_auto_80135775 = 1; break;
+        case 12: D_auto_80135776 = 1; break;
+        default: D_8032843A = 0; break;
+        }
+        D_80328440 = i + 1;
+        return;
+    }
+    D_80328440 = 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800DCA7C);
+#endif
 #include "game/sys_80076000.h"
 #include "span_1000/code_800ABFD0.h"
 s32 func_800DCCC0(void) {

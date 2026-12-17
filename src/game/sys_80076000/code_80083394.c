@@ -1008,7 +1008,20 @@ void func_80085DE4(s32 arg0) {
 #else
 INCLUDE_ASM("span_1000", func_80085DE4);
 #endif
+#ifdef NON_MATCHING
+void func_80085E18(void) {
+    s32 i;
+
+    for (i = 0; i < 36; i++) {
+        if (i < 4 || (i >= 6 && i < 10) || i == 14 ||
+            (i >= 16 && i < 24) || i >= 28) {
+            func_80085DE4(D_auto_802D5A46[i]);
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80085E18);
+#endif
 #include "game/sys_80076000.h"
 void func_800862B4(void)
 {

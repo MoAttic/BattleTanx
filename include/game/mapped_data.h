@@ -620,4 +620,25 @@ extern s32 D_auto_800755D0[17];
 extern s16 D_auto_802D5ACA;
 extern f32 D_80075614;
 
+extern s32 D_80071074[4];
+extern f32 D_80071084, D_auto_80071088;
+extern f64 D_auto_80071140, D_auto_80071148;
+extern s32 D_auto_801B4AD8, D_auto_801B4AE4;
+extern s16 D_auto_802D5A46[];
+extern f32 D_auto_80125C30;
+extern f32 D_80072C88, D_auto_80072C8C, D_auto_80072C90;
+extern u8 D_8012607C;
+extern s16 D_auto_80126010[];
+extern u8 D_80135698[][10];
+extern u8 D_80135760, D_auto_80135761, D_auto_80135765;
+extern u8 D_auto_8013576A, D_auto_8013576B, D_80135770;
+extern u8 D_auto_80135771, D_auto_80135772, D_80135773, D_auto_80135775;
+extern f32 D_8007495C;
+extern f32 D_auto_80074BC0;
+extern s16 D_auto_802D5ABE;
+extern f32 D_auto_80074BD8, D_auto_80074BDC;
+extern s16 D_auto_802D5A44;
+extern f32 D_80074DC4, D_auto_80074DD8;
+extern f64 D_auto_80074DC8, D_auto_80074DD0;
+extern s32 D_80125808;
 #endif

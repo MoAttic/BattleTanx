@@ -659,7 +659,80 @@ s32 func_800D89F4(void) {
 #else
 INCLUDE_ASM("span_1000", func_800D89F4);
 #endif
+#ifdef NON_MATCHING
+#include "span_1000/code_800ABFD0.h"
+
+s32 func_800D8C20(void) {
+    s32 buttons = func_80096920(0, 0);
+    s32 player, slot, step, previous, ready;
+
+    D_80327614 ^= buttons & 0x80;
+    if (D_80327614) {
+        return 0;
+    }
+    for (player = 0; player < D_80134E58; player++) {
+        if (player) {
+            buttons = func_80096920(player, 0);
+        }
+        if (buttons & 0x10) {
+            D_803283C8[player] = !D_803283C8[player];
+        }
+        if (!player && (buttons & 0x20)) {
+            return 2;
+        }
+        if (D_803283C8[player]) {
+            continue;
+        }
+        slot = player;
+        if (!player) {
+            if (buttons & 0x100) D_803283E8--;
+            if (buttons & 0x200) D_803283E8++;
+            if (D_803283E8 < -2) D_803283E8 = 3;
+            if (D_803283E8 == -1) D_803283E8 = D_80134E58;
+            if (D_803283E8 < D_80134E58 || D_803283E8 == 4) D_803283E8 = -2;
+            if (D_803283E8 != -2) slot = D_803283E8;
+        }
+        if (D_803283D8[slot] != 2) {
+            if (buttons & 1) D_803283F0[slot]--;
+            if (buttons & 8) D_803283F0[slot]++;
+            D_803283F0[slot] &= 1;
+        }
+        step = ((buttons & 2) != 0) - ((buttons & 4) != 0);
+        if (!step) continue;
+        if (D_803283F0[slot]) {
+            do {
+                D_80328400[slot] = (D_80328400[slot] + step) & 3;
+            } while (func_800D9024() == 1);
+        } else if (slot < D_80134E58) {
+            D_801262C0[slot] += step;
+            if (D_801262C0[slot] >= 3) D_801262C0[slot] = 0;
+            if (D_801262C0[slot] < 0) D_801262C0[slot] = 2;
+        } else if (D_803283D8[slot] == 2) {
+            D_803283D8[slot] = 1;
+            D_80328400[slot] = 0;
+            D_801262C0[slot] = 3;
+            D_803283C4++;
+        } else if (D_803283C4 >= 3) {
+            previous = D_80328400[slot];
+            D_80328400[slot] = 4;
+            if (func_800D9024() < 2) {
+                D_80328400[slot] = previous;
+            } else {
+                D_803283D8[slot] = 2;
+                D_801262C0[slot] = 4;
+                D_803283C4--;
+            }
+        }
+    }
+    ready = 0;
+    for (player = 0; player < D_80134E58; player++) {
+        ready += D_803283C8[player] != 0;
+    }
+    return ready == D_80134E58;
+}
+#else
 INCLUDE_ASM("span_1000", func_800D8C20);
+#endif
 #include "game/sys_80076000.h"
 
 

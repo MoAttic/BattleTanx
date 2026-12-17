@@ -244,7 +244,76 @@ block_10:
 #else
 INCLUDE_ASM("span_1000", func_80087054);
 #endif
+#ifdef NON_MATCHING
+typedef struct ModelSource {
+    s32 vertexKey;
+    u16 flags, vertexSize;
+    s32 listKey, listSize;
+} ModelSource;
+
+typedef struct ModelRange {
+    s32 key, size, offset, references;
+} ModelRange;
+
+typedef struct ModelCache {
+    u8 reserved00[0x22F0];
+    s32 slots[7199];
+    s32 vertexCount;
+    ModelRange vertices[256];
+    s32 reservedA370;
+    s32 listCount;
+    ModelRange lists[1800];
+    u8 reserved113F8[0x10];
+    s32 loaded, bytes;
+} ModelCache;
+
+static s32 modelAddRange(ModelRange *ranges, s32 *count, s32 limit,
+                         s32 key, s32 size, s32 hold) {
+    s32 i;
+
+    for (i = 0; i < *count; i++) {
+        if (ranges[i].key == key) {
+            if (hold) {
+                ranges[i].references++;
+            }
+            return 0;
+        }
+    }
+    if (*count == limit) {
+        return -1;
+    }
+    ranges[i].references = hold ? 2 : 1;
+    ranges[i].key = key;
+    ranges[i].size = size;
+    (*count)++;
+    return 0;
+}
+
+s32 func_8008716C(Unknown800874F4_1 *bank, s32 index, s32 hold) {
+    ModelCache *cache = (ModelCache *)bank->value28;
+    ModelSource *source;
+
+    if (index >= 3600) {
+        return -1;
+    }
+    source = &bank->models[index];
+    if (!cache->slots[index * 2]) {
+        cache->slots[index * 2] = hold ? 2 : 1;
+        if (modelAddRange(cache->vertices, &cache->vertexCount, 256,
+                          source->vertexKey, source->vertexSize, 0) < 0) {
+            return -1;
+        }
+    } else if (hold) {
+        cache->slots[index * 2]++;
+    } else {
+        return 0;
+    }
+    return modelAddRange(cache->lists, &cache->listCount, 1800,
+                         source->listKey, source->listSize, hold);
+}
+#else
 INCLUDE_ASM("span_1000", func_8008716C);
+#endif
 s32 func_800874F4(Unknown800874F4_1 *bank, s32 group, s32 hold)
 {
     Unknown800874F4 *state = bank->value28;
@@ -406,7 +475,43 @@ s32 func_8008805C(Unknown8008805C_2 *handle, s32 key) {
     }
     return 0;
 }
+#ifdef NON_MATCHING
+#include "game/cart_boot.h"
+
+typedef struct ModelList {
+    s32 vertices, commands;
+    u16 flags, reserved;
+} ModelList;
+
+s16 func_800880B4(Unknown80088280_2 *src, Unknown80088280_3 *dst, s32 index) {
+    ModelCache *cache = (ModelCache *)src->value28;
+    ModelSource *source = &src->models[index];
+    s32 slot = cache->loaded++;
+    ModelList *list = &dst->lists[slot];
+    Gfx *commands;
+    s32 i;
+
+    list->flags = ((u32)(source->flags & 0x7FF) >> 3) | (source->flags & 0xF800);
+    for (i = 0; i < cache->vertexCount; i++) {
+        if (cache->vertices[i].key == source->vertexKey) {
+            break;
+        }
+    }
+    if (i >= cache->vertexCount) {
+        i = 0;
+    }
+    list->vertices = cache->vertices[i].offset / 8;
+    list->commands = cache->bytes / 8;
+    cache->bytes += (source->listSize + 7) & ~7;
+    commands = &dst->commands[list->commands];
+    cartDmaRead((s32)&D_auto_B03EA970 + source->listKey, (s32)commands, source->listSize);
+    func_80085290(commands, source->listSize / 8, (s32)commands);
+    func_80086DC0((s32 *)commands, D_auto_80125C30);
+    return slot;
+}
+#else
 INCLUDE_ASM("span_1000", func_800880B4);
+#endif
 s32 func_80088280(Unknown80088280_2 *src, Unknown80088280_3 *dst, s32 index)
 {
     s32 slot;

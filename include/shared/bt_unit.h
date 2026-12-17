@@ -37,7 +37,9 @@ typedef struct CombatUnit {
     struct CombatUnit *secondaryTarget;
     u8 reserved0C8[0x4];
     u32 callbackQueue;
-    u8 reserved0D0[0x3C];
+    u32 reserved0D0;
+    s32 firstAction;
+    u8 reserved0D8[0x34];
     f32 aiParams[10];
     u8 reserved134[0x210];
     s16 value344;

@@ -144,7 +144,7 @@ s16 func_800E3CF0();
 s32 func_800E4AA4();
 void func_800E5DE4(s32 id);
 void func_800E63F4(s32 unused0, s32 unused1, s32 *arg2);
-s32 func_800EA478();
+void func_800EA478(void *data);
 void func_800EA828(s32 arg0, void *arg1, s8 arg2, s32 arg3);
 void func_800F1E74();
 void *func_800F2044(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);

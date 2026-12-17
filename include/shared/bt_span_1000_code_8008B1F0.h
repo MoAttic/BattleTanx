@@ -349,8 +349,10 @@ typedef struct EffectKind1B {
     u16 value18;
     u16 reserved1A;
     PointZX point;
-    u8 reserved24[8];
+    s32 spatialHandle;
+    s32 value28;
     s16 remaining;
+    s16 value2E;
 } EffectKind1B;
 /* The three-word message an effect event writes back: a code, a kind and the owner. */
 typedef struct EffectMessage {

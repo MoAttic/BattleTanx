@@ -12,6 +12,7 @@ typedef struct AiGroup {
 typedef struct AiTeam { AiGroup own, allies; u8 active; } AiTeam;
 typedef struct AiScoreContext {
     u16 unitId;
+    u16 playerId;
     CombatUnit *unit;
     PlayerRecord *player;
     void *target;
@@ -36,4 +37,5 @@ typedef struct AiUnitContext {
     s32 value40;
     s32 value44;
 } AiUnitContext;
+extern struct AiPlay *D_auto_80135CF8[];
 #endif

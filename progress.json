@@ -6,9 +6,9 @@
   {
    "code": {
     "exact": 167848,
-    "fuzzy": 223592,
+    "fuzzy": 237712,
     "total": 718160,
-    "unmatched": 313996
+    "unmatched": 299876
    },
    "data": {
     "exact": 0,
@@ -16,9 +16,9 @@
    },
    "functions": {
     "exact": 929,
-    "fuzzy": 634,
+    "fuzzy": 655,
     "total": 1736,
-    "unmatched": 173
+    "unmatched": 152
    },
    "hash": {
     "algorithm": "sha1",

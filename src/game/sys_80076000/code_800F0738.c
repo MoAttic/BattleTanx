@@ -249,7 +249,37 @@ void func_800F0DE0(EffectKind0C *effect, s32 *state)
     }
 }
 
+#ifdef NON_MATCHING
+typedef struct BeamSegment {
+    EffectHeader header;
+    Vec3f position;
+    u16 angle;
+    f32 length;
+} BeamSegment;
+
+void func_8008463C(s32, s32, s32, s32, s32, void *, s32);
+
+void func_800F0E4C(BeamSegment *effect) {
+    EffectMatrix16 matrix = D_80074D28;
+    EffectMatrix16 rotated = D_auto_80074D68;
+    f32 corners[4][2];
+    Scene *scene;
+
+    matrix.m[2][2] = effect->length;
+    func_800A841C(matrix.m, rotated.m, effect->angle);
+    rotated.m[3][0] = effect->position.x;
+    rotated.m[3][1] = effect->position.y;
+    rotated.m[3][2] = effect->position.z;
+    scene = func_800821C0();
+    corners[0][0] = corners[3][0] = effect->position.z;
+    corners[0][1] = corners[1][1] = effect->position.x;
+    corners[2][1] = corners[3][1] = effect->position.x + func_800F3AE0(effect->angle) * effect->length;
+    corners[1][0] = corners[2][0] = effect->position.z + func_800F3B40(effect->angle) * effect->length;
+    func_8008463C((s32)scene, D_auto_802D5A44, (s32)&rotated, 3, 0, corners, 4);
+}
+#else
 INCLUDE_ASM("span_1000", func_800F0E4C);
+#endif
 INCLUDE_ASM("span_1000", func_800F0FD8);
 #include "shared/bt_span_1000_code_8008B1F0.h"
 #include "game/sys_80076000.h"
@@ -303,7 +333,50 @@ void func_800F16E4(EffectKind23 *effect, s32 *state)
     }
 }
 
+#ifdef NON_MATCHING
+u8 func_8008488C(Unknown8008488C_1 *, f32, f32, f32);
+void func_80082AA8(Scene *, s16, void *, s32, s32, s32, void *, s32, void *);
+
+void func_800F1708(EffectKind23 *effect) {
+    EffectMatrix16 matrix = D_auto_80074D68;
+    f32 width = D_80074DC4;
+    f32 length = width;
+    s32 half, i;
+    Scene *scene;
+    u32 color[2];
+    u8 region;
+
+    if (effect->mode == 0) {
+        half = (u32)effect->life >> 1;
+        if (effect->age < half) {
+            return;
+        }
+        width = (f32)effect->age / effect->life * D_auto_80074DC8 + D_auto_80074DD0;
+        length = (f32)(effect->life - effect->age) / half;
+    } else if (effect->mode == 1) {
+        length = D_auto_80074DD8;
+        width = (f32)effect->age / effect->life;
+    }
+    for (i = 0; i < 3; i++) {
+        matrix.m[0][i] = effect->axisA[i] * width;
+        matrix.m[1][i] = effect->axisB[i] * width;
+    }
+    matrix.m[2][0] = length * (effect->end.x - effect->position.x);
+    matrix.m[2][1] = length * (effect->end.y - effect->position.y);
+    matrix.m[2][2] = length * (effect->end.z - effect->position.z);
+    matrix.m[3][0] = effect->position.x;
+    matrix.m[3][1] = effect->position.y;
+    matrix.m[3][2] = effect->position.z;
+    scene = func_800821C0();
+    color[0] = 0xFA000000;
+    color[1] = ((u32)effect->red << 24) | ((u32)effect->green << 16) |
+               ((u32)effect->blue << 8) | 255;
+    region = func_8008488C((Unknown8008488C_1 *)scene, effect->position.x, effect->position.z, 1.0f);
+    func_80082AA8(scene, D_auto_802D5A44, &matrix, 3, 0, region, color, 1, &D_80125808);
+}
+#else
 INCLUDE_ASM("span_1000", func_800F1708);
+#endif
 #ifdef NON_MATCHING
 void func_800F195C(f32 *origin, f32 *position, s32 arg2, s32 arg3, u8 byte0, u8 byte1, u8 byte2) {
     f32 sp10;

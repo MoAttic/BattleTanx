@@ -124,7 +124,64 @@ s32 func_800A137C(f32 x, f32 y, s32 unused2, s32 unused3, s32 sizeIndex)
     build_box(&box, x, y, half);
     return !func_80107A14(&box, 16, results, &count);
 }
+#ifdef NON_MATCHING
+#include "span_1000/code_8008F4EC.h"
+
+
+typedef struct PlacedEffect {
+    EffectKind1B base;
+    s8 value30;
+    u8 sequence, value32, value33;
+    s32 value34;
+} PlacedEffect;
+
+s32 func_800A1408(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from,
+                  PointZX *to, s32 check, s32 flags, s32 variant) {
+    struct QueryResult *results[16];
+    AreaBox box;
+    s32 i, count, low, high;
+    PlacedEffect *effect;
+    EffectKind1B *base;
+    f32 size;
+
+    if (check) {
+        for (i = 0; i < 2; i++) {
+            size = D_80126038[sizeIndex] * D_80072C88;
+            func_80109268(&box, from->x, from->z, -size, size, -size, size, 0);
+            if (func_80107A14((struct QueryBox *)&box, 16, results, &count)) return -1;
+        }
+    }
+    effect = func_8008AD10(1, 0x1B, 0x3C);
+    if (!effect) return -1;
+    base = &effect->base;
+    effect->sequence = D_8012607C;
+    D_8012607C = (D_8012607C + 1) % 16;
+    effect->value32 = 0;
+    base->value0D = owner;
+    base->value10 = (u32)id >> 16;
+    base->value12 = id;
+    base->value14 = sizeIndex;
+    base->point = *from;
+    base->value18 = angle;
+    base->value28 = 0;
+    base->state = 0;
+    effect->value33 = variant;
+    effect->value30 = -1;
+    base->remaining = D_auto_80126010[sizeIndex];
+    func_800A1170(base);
+    size = D_80126038[sizeIndex];
+    low = size * D_auto_80072C8C;
+    high = size * D_auto_80072C90;
+    base->spatialHandle = func_80106D18((s32)base, base->point.x, base->point.z,
+                                        low, high, low, high, 0xD6, 0);
+    if ((u8)flags) base->state |= 4;
+    effect->value34 = -1;
+    base->value0E = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A1408);
+#endif
 INCLUDE_ASM("span_1000", func_800A16C0);
 INCLUDE_ASM("span_1000", func_800A27D0);
 void func_800A2A28(Unknown800A2A28 *object, s32 arg1, s32 arg2, Unknown800A2A28_1 *report)

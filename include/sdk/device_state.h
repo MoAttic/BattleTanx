@@ -101,4 +101,5 @@ void __osEnqueueAndYield(OSThread **queue);
 #include "shared/bt_span_1000_code_8011D0D0.h"
 u8 *func_8011D3B0(u8 *destination, const u8 *source, u32 size);
 
+extern OSPiHandle *D_803C6044;
 #endif

@@ -46,7 +46,51 @@ void func_80077B10(QueryObject *arg0, s32 arg1, QueryResult *arg2, s32 arg3) {
 #else
 INCLUDE_ASM("span_1000", func_80077B10);
 #endif
+#ifdef NON_MATCHING
+void func_80077C78(void *sender, Vec3f *target, Vec3f *result, f32 *start, f32 *fraction) {
+    struct {
+        u32 owner;
+        Vec3f position;
+        f32 normal[2];
+    } hit;
+    f32 end[2], dx, dz;
+    s32 input[8], response[4];
+    EffectHeader *object;
+    EffectKind *kind;
+    s32 i, blocked = 0;
+
+    end[0] = target->z;
+    end[1] = target->x;
+    if (func_8010874C(start, end, 1, &hit, -1)) {
+        if (hit.owner < 4) {
+            blocked = 1;
+        } else {
+            object = (EffectHeader *)hit.owner;
+            kind = &D_802C3800[object->kind];
+            for (i = 0; i < 4; i++) response[i] = D_80071074[i];
+            if (kind->event) kind->event(object, sender, 0, input, response);
+            blocked = response[0] == 0;
+        }
+    }
+    if (!blocked) {
+        *result = *target;
+        *fraction = D_auto_80071088;
+        return;
+    }
+    result->x = hit.position.x;
+    result->z = hit.position.z;
+    dx = target->x - start[1];
+    dz = target->z - start[0];
+    if ((dz < 0 ? -dz : dz) < (dx < 0 ? -dx : dx)) {
+        *fraction = (result->x - start[1]) / dx;
+    } else {
+        *fraction = (result->z - start[0]) / dz;
+    }
+    result->y = (target->y - D_80071084) * *fraction + D_80071084;
+}
+#else
 INCLUDE_ASM("span_1000", func_80077C78);
+#endif
 INCLUDE_ASM("span_1000", func_80077E94);
 #include "game/sys_80076000.h"
 

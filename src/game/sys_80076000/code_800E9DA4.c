@@ -39,7 +39,95 @@ INCLUDE_RODATA("span_1000", D_800749A0);
 INCLUDE_DATA("span_1000", D_800749A4);
 INCLUDE_RODATA("span_1000", D_800749A8);
 INCLUDE_DATA("span_1000", D_800749AC);
+#ifdef NON_MATCHING
+#include "shared/bt_span_1000_code_800E9B9C.h"
+
+typedef struct AiPlay {
+    s32 action;
+    f32 (*evaluate)(AiScoreContext *);
+} AiPlay;
+
+typedef struct AiCandidate {
+    u16 id;
+    CombatUnit *unit;
+    s32 action;
+} AiCandidate;
+
+void func_800EA1FC(AiUnitContext *, u32);
+void func_800EA1B8(Unknown800E26DC_1 *, s32);
+
+void func_800E9E5C(struct ResetState *context) {
+    PlayerRecord *player = context->owner;
+    AiCandidate candidates[5], *best;
+    AiScoreContext score;
+    AiUnitContext member;
+    CombatUnit *unit;
+    AiPlay *play;
+    f32 highest, value;
+    s32 i, remaining = 0;
+
+    if (!player->active) return;
+    score.playerId = context->unk1A;
+    score.player = player;
+    score.target = &D_8033A980[player->team];
+    for (i = 0; i < 5; i++) {
+        unit = unitGetRecord(player->unitIds[i]);
+        candidates[i].unit = NULL;
+        if (unit->visible && unit->value357 != 0x42 && unit->state != 8) {
+            candidates[i].id = player->unitIds[i];
+            candidates[i].unit = unit;
+            candidates[i].action = unit->callbackQueue ? unit->firstAction : 0;
+            remaining++;
+        }
+    }
+    play = D_auto_80135CF8[player->value14C];
+    while (remaining) {
+        score.slotPlay = play->action;
+        best = NULL;
+        highest = 0.0f;
+        for (i = 0; i < 5; i++) {
+            unit = candidates[i].unit;
+            if (!unit) continue;
+            score.unitId = candidates[i].id;
+            score.unit = unit;
+            score.memberPlay = unit->callbackQueue ? unit->firstAction : 0;
+            if (!play->evaluate) {
+                best = &candidates[i];
+                break;
+            }
+            if (unit->value357 == 0x42) continue;
+            value = play->evaluate(&score);
+            if (value > highest) {
+                highest = value;
+                best = &candidates[i];
+                if (highest >= D_8007495C) break;
+            }
+        }
+        if (best) {
+            if (best->action != play->action) {
+                unit = unitGetRecord((s16)best->id);
+                member.mode = 2;
+                member.unitId = (u8)best->id;
+                member.unit = unit;
+                member.playerId = unit->player;
+                member.player = playerGetRecord(unit->player);
+                member.teamId = member.player->team;
+                member.team = &D_8033A980[member.teamId];
+                member.selection = &unit->state;
+                member.queue = &unit->callbackQueue;
+                member.value40 = member.value44 = 0;
+                func_800EA1FC(&member, 0);
+                func_800EA1B8((Unknown800E26DC_1 *)member.queue, play->action);
+            }
+            best->unit = NULL;
+            remaining--;
+        }
+        if (play[1].action) play++;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800E9E5C);
+#endif
 INCLUDE_ASM("span_1000", func_800EA1AC);
 #include "shared/bt_span_1000_code_800E9B9C.h"
 /* func_800EA1B0 -- clears the word the argument points at.
@@ -164,7 +252,74 @@ void aiPushAction(AiUnitContext *context) {
 #else
 INCLUDE_ASM("span_1000", aiPushAction);
 #endif
+#ifdef NON_MATCHING
+void func_800EA478(void *data) {
+    AiUnitContext *context = data;
+    struct CallbackQueueSlot *slots = (struct CallbackQueueSlot *)context->queue;
+    struct CallbackQueueSlot *slot;
+    struct CallbackDescriptor *table, *state;
+    u32 count = (u16)*context->queue;
+    u32 i, next;
+    s32 result;
+
+    if (!count || !slots[count].kind) {
+        aiPushAction(context);
+    }
+    count = (u16)(*context->queue - 1);
+    for (i = 0; i < count; i++) {
+        slots = (struct CallbackQueueSlot *)context->queue;
+        slot = &slots[i + 1];
+        state = &D_80137888[slot->kind][slot->payload];
+        if (!state->callback) continue;
+        result = state->callback(context);
+        if (result == -1 || result == slot->payload) continue;
+        while (*context->queue > i + 1) {
+            slots = (struct CallbackQueueSlot *)context->queue;
+            table = D_80137888[slots[*context->queue].kind];
+            if (table->callback) table->callback(context);
+            (*context->queue)--;
+        }
+        slot->payload = result;
+        break;
+    }
+    slots = (struct CallbackQueueSlot *)context->queue;
+    slot = &slots[i + 1];
+    table = D_80137888[slot->kind];
+    if (slot->payload == (u32)-2) {
+        if (table->callback) table->callback(context);
+        (*context->queue)--;
+        slots = (struct CallbackQueueSlot *)context->queue;
+        slot = &slots[i];
+        next = D_80137888[slot->kind][slot->payload].payload;
+        if (next != (u32)-1) slot->payload = next;
+        return;
+    }
+    state = &table[slot->payload];
+    result = state->enter ? state->enter(context) : -1;
+    if (result != -1 && result != slot->payload) {
+        slot->payload = result;
+        return;
+    }
+    if (state->nextKind) {
+        slots = (struct CallbackQueueSlot *)context->queue;
+        slot = &slots[++*context->queue];
+        slot->kind = state->nextKind;
+        table = D_80137888[slot->kind];
+        slot->payload = table->payload;
+        if (table->enter) {
+            result = table->enter(context);
+            if (result != -1) {
+                slots = (struct CallbackQueueSlot *)context->queue;
+                slots[*context->queue + 1].payload = result;
+            }
+        }
+    } else if (result == -1 && state->payload != (u32)-1) {
+        slot->payload = state->payload;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800EA478);
+#endif
 void func_800EA828(s32 arg0, void *arg1, s8 arg2, s32 arg3) {
     struct {
         s32 sp10;
@@ -227,10 +382,64 @@ void func_800EA89C(s16 arg0) {
         local.sp50 = 0;
         local.sp54 = 0;
         local.sp10 = &D_8033A980[temp_v0->team];
-        func_800EA478(&local.sp10, temp_v0);
+        func_800EA478(&local.sp10);
     }
 }
 #else
 INCLUDE_ASM("span_1000", func_800EA89C);
 #endif
+#ifdef NON_MATCHING
+typedef struct RuleTerm {
+    s32 key;
+    f32 value;
+} RuleTerm;
+
+struct Rule {
+    s32 action;
+    RuleTerm *thresholds;
+    RuleTerm *weights;
+};
+
+s32 func_800EA93C(void *context, struct Rule *rules) {
+    s32 eligible[5];
+    s32 i, j, last = 0, count = 0, best = -1;
+    RuleTerm *terms;
+    f32 score, highest = 0.0f;
+
+    for (i = 0; i < 5 && rules[i].action; i++) {
+        terms = rules[i].thresholds;
+        eligible[i] = 0;
+        for (j = 0; j < 88; j++) {
+            if (!terms || !terms[j].key) {
+                eligible[i] = 1;
+                count++;
+                last = i;
+                break;
+            }
+            if (aiEvaluateScore(context, terms[j].key) < terms[j].value) {
+                break;
+            }
+        }
+    }
+    if (!count) return -1;
+    if (count == 1) return rules[last].action;
+    for (i = 0; i < last; i++) {
+        if (!eligible[i]) continue;
+        terms = rules[i].weights;
+        score = 0.0f;
+        for (j = 0; j < 88; j++) {
+            if (!terms || !terms[j].key) {
+                if (best < 0 || highest < score) {
+                    best = i;
+                    highest = score;
+                }
+                break;
+            }
+            score += aiEvaluateScore(context, terms[j].key) * terms[j].value;
+        }
+    }
+    return best < 0 ? -1 : rules[best].action;
+}
+#else
 INCLUDE_ASM("span_1000", func_800EA93C);
+#endif
