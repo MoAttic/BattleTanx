@@ -44,8 +44,8 @@ f32 func_800E9318(struct ResetState *context) {
         target = unit->targetPoint;
         local.start[0] = ((CombatUnit *)context->unit)->position[2];
         distance = func_800E0C8C(local.start, target);
-        if (!(func_800DDC68() < distance)) {
-            func_800DDCA4((struct InlineBuffer *)local.path);
+        if (!(historyDistanceLimit() < distance)) {
+            historyInitBuffer((struct InlineBuffer *)local.path);
             path = local.path;
             end = target;
             start = local.start;
@@ -61,7 +61,7 @@ checkPath:
         local.alternateStart[1] = unit->position[0];
         local.alternateStart[0] = ((CombatUnit *)context->unit)->position[2];
         point = unit->targetPoint;
-        func_800DDCA4((struct InlineBuffer *)local.alternatePath);
+        historyInitBuffer((struct InlineBuffer *)local.alternatePath);
         path = local.alternatePath;
         end = point;
         start = local.alternateStart;

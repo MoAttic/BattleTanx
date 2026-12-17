@@ -1,7 +1,8 @@
+#include "sdk/insert_timer.h"
 #include "sdk/device_state.h"
 
-OSTime __osInsertTimer(OSTimer *timer) {
-    OSTimer *next;
+OSTime __osInsertTimer(OsTimer *timer) {
+    OsTimer *next;
     OSTime remaining;
     u32 mask;
 

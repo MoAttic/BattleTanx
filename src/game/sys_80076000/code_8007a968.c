@@ -27,9 +27,9 @@ void func_8007A968(void) {
             if (D_80152F84.firstUsed == buffer) {
                 D_80152F84.firstUsed = next;
             }
-            func_8011C150(&buffer->link);
+            audioUnlinkNode(&buffer->link);
             if (D_80152F84.firstFree != 0) {
-                func_8011C180(&buffer->link, &D_80152F84.firstFree->link);
+                audioLinkNode(&buffer->link, &D_80152F84.firstFree->link);
             } else {
                 D_80152F84.firstFree = buffer;
                 buffer->link.prev = 0;

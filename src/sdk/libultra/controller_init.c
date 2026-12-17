@@ -1,3 +1,4 @@
+#include "sdk/controller_init.h"
 #include "sdk/controller_io.h"
 #include "sdk/device_state.h"
 #include "game/sys_80076000.h"
@@ -6,7 +7,7 @@ s32 osContInit(OSMesgQueue *queue, u8 *pattern, OSContStatus *status) {
     OSMesg message;
     s32 result = 0;
     OSTime now;
-    OSTimer timer;
+    OsTimer timer;
     OSMesgQueue delay;
 
     if (D_auto_80145D70) {

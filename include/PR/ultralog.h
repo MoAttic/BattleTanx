@@ -46,23 +46,23 @@ typedef struct {
     u32 *base;          /* starting addr array                  */
     s32 startCount;     /* read offset from dataBase            */
     s32 writeOffset;    /* write offset from dataBase           */
-} OSLog;
+} OsLog;
 
 typedef struct {
     u32 magic;
     u32 timeStamp;
     u16 argCount;
     u16 eventID;
-} OSLogItem;
+} OsLogItem;
 
 typedef struct {
     u32 magic;          /* log identifier */
     u32 version;        /* 1 */
-} OSLogFileHdr;
+} OsLogFileHdr;
 
-void    osCreateLog(OSLog *log, u32 *base, s32 len);
-void    osLogEvent(OSLog *log, s16 code, s16 numArgs, ...);
-void    osFlushLog(OSLog *log);
+void    osCreateLog(OsLog *log, u32 *base, s32 len);
+void    osLogEvent(OsLog *log, s16 code, s16 numArgs, ...);
+void    osFlushLog(OsLog *log);
 u32	osLogFloat(f32);
 
 extern void osDelay(int count);

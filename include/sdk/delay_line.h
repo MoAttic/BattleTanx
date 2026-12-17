@@ -1,10 +1,9 @@
 #ifndef SDK_DELAY_LINE_H
 #define SDK_DELAY_LINE_H
 
-#include "sdk/audio_filters.h"
+#include "sdk/filter_taps.h"
 
 f32 func_801207B0(void *tap, s32 count);
-void func_8011E6B0(void *filter);
 
 typedef struct DelayResampler {
     u8 reserved00[0x14];
@@ -20,7 +19,7 @@ typedef struct DelayTap {
     f32 rate, phase;
     s32 offset;
     f32 depth;
-    s16 *filter;
+    DelayFilter *filter;
     DelayResampler *resampler;
 } DelayTap;
 

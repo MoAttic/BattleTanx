@@ -1,11 +1,10 @@
-#include "sdk/audio_filters.h"
+#include "sdk/voice_volume.h"
 #include "sdk/voice_lists.h"
+#include "game/mapped_calls.h"
 
-void func_8011D950(void *context, AudioParameter *parameter, u16 value) {
+void audioSetPriority(void *context, AudioParameter *parameter, u16 value) {
     parameter->value = value;
 }
-
-s32 audioDurationToSamples(void *clock, s32 duration);
 
 void audioScheduleVolume(AudioClock *clock, AudioParameter *parameter, s16 value, s32 duration) {
     AudioUpdate *update;
@@ -14,7 +13,7 @@ void audioScheduleVolume(AudioClock *clock, AudioParameter *parameter, s16 value
     if (!parameter->voice) {
         return;
     }
-    update = (AudioUpdate *)func_8011DD10();
+    update = (AudioUpdate *)audioAllocateUpdate();
     if (update) {
         update->time = clock->time + parameter->voice->offset;
         update->type = 11;

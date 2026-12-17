@@ -1,7 +1,8 @@
+#include "sdk/sound_slot.h"
 #include <ultra64.h>
 
 typedef struct {
-    ALVoice voice;
+    AlVoice voice;
     ALSound *sound;
     s16 state;
     f32 pitch;
@@ -10,7 +11,7 @@ typedef struct {
     u8 pan, mix;
 } SoundSlot;
 
-s16 func_8011C210(ALSndPlayer *player, ALSound *sound) {
+s16 soundAllocateSlot(ALSndPlayer *player, ALSound *sound) {
     SoundSlot *slots = player->sndState;
     s16 i;
 

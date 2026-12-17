@@ -8,5 +8,5 @@ void func_8011B8B0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     event.payload.words[0] = arg1;
     event.payload.words[1] = arg2;
     event.payload.words[2] = arg3;
-    func_8011B60C(arg0 + 0x48, &event.type, 0);
+    audioPostEvent(arg0 + 0x48, &event.type, 0);
 }

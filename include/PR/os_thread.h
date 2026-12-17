@@ -49,7 +49,7 @@ typedef union {
         f32 f_even;
     } f;
     f64 d;
-} __OSfp;
+} OsFloatRegisters;
 
 typedef struct {
     u64 at, v0, v1, a0, a1, a2, a3;
@@ -60,15 +60,15 @@ typedef struct {
     u64 lo, hi;
     u32 sr, pc, cause, badvaddr, rcp;
     u32 fpcsr;
-    __OSfp  fp0,  fp2,  fp4,  fp6,  fp8, fp10, fp12, fp14;
-    __OSfp fp16, fp18, fp20, fp22, fp24, fp26, fp28, fp30;
-} __OSThreadContext;
+    OsFloatRegisters  fp0,  fp2,  fp4,  fp6,  fp8, fp10, fp12, fp14;
+    OsFloatRegisters fp16, fp18, fp20, fp22, fp24, fp26, fp28, fp30;
+} OsThreadContext;
 
 typedef struct {
     u32 flag;
     u32 count;
     u64 time;
-} __OSThreadprofile_s;
+} OsThreadProfile;
 
 typedef struct OSThread_s {
     struct OSThread_s    *next;       /* run/mesg queue link */
@@ -79,8 +79,8 @@ typedef struct OSThread_s {
     u16                   flags;      /* flags for rmon */
     OSId                  id;         /* id for debugging */
     int                   fp;         /* thread has used fp unit */
-    __OSThreadprofile_s  *thprof;     /* workarea for thread profiler */
-    __OSThreadContext     context;    /* register/interrupt mask */
+    OsThreadProfile  *thprof;     /* workarea for thread profiler */
+    OsThreadContext     context;    /* register/interrupt mask */
 } OSThread;
 
 

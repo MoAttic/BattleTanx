@@ -59,10 +59,10 @@ void func_80083394(Scene *scene)
 
     finished = 0;
     minimum = 1000000;
-    if (D_801C9178 != D_80125858) {
-        D_801C9178 = D_80125858;
-        D_801C9174 = D_80125858 * D_80125858;
-        func_800A5EB0(D_80125858);
+    if (D_801C9178 != viewDistance) {
+        D_801C9178 = viewDistance;
+        D_801C9174 = viewDistance * viewDistance;
+        func_800A5EB0(viewDistance);
     }
     view = 0;
     func_8009491C();
@@ -74,8 +74,8 @@ void func_80083394(Scene *scene)
     for (view = 0; view < views; view++) {
         positions[view][0] = scene->views[view].x;
         positions[view][1] = scene->views[view].z;
-        limits[view][0] = positions[view][0] - D_80125858 - 450;
-        limits[view][1] = positions[view][0] + D_80125858 + 450;
+        limits[view][0] = positions[view][0] - viewDistance - 450;
+        limits[view][1] = positions[view][0] + viewDistance + 450;
         if (limits[view][0] < minimum) minimum = limits[view][0];
         modes[view] = scene->views[view].mode;
     }
@@ -97,7 +97,7 @@ void func_80083394(Scene *scene)
                 if (!(object->mode & 128)) continue;
                 if (!((object->flags >> (view + 4)) & 1)) continue;
             func_80095768(bound->rectangle[0], bound->rectangle[1], bound->rectangle[2], bound->rectangle[3],
-                object->mode & ~128, bound->object, view, D_80125858, D_801C9174);
+                object->mode & ~128, bound->object, view, viewDistance, D_801C9174);
                 break;
             case 2:
                 if (limits[view][1] < key) {
@@ -109,7 +109,7 @@ void func_80083394(Scene *scene)
                 if ((object->mode & ~128) < 2) continue;
                 if (!((object->flags >> (view + 4)) & 1)) continue;
             func_80095768(bound->rectangle[0], bound->rectangle[1], bound->rectangle[2], bound->rectangle[3],
-                object->mode & ~128, bound->object, view, D_80125858, D_801C9174);
+                object->mode & ~128, bound->object, view, viewDistance, D_801C9174);
                 break;
             default:
                 continue;
@@ -149,7 +149,7 @@ collected:
                 if (object->mode & 128) continue;
                 if (!((object->flags >> (view + 4)) & 1)) continue;
                 if (func_800962B4(rectangle[0], rectangle[1], rectangle[2], rectangle[3],
-                    object->mode & ~128, view, D_80125858, D_801C9174))
+                    object->mode & ~128, view, viewDistance, D_801C9174))
                     drawSceneObject(scene, object, view);
                 break;
             case 2:
@@ -161,7 +161,7 @@ collected:
                 if ((object->mode & 128) && (object->mode & ~128) != 1) continue;
                 if (!((object->flags >> (view + 4)) & 1)) continue;
                 if (func_800962B4(rectangle[0], rectangle[1], rectangle[2], rectangle[3],
-                    object->mode & ~128, view, D_80125858, D_801C9174))
+                    object->mode & ~128, view, viewDistance, D_801C9174))
                     drawSceneObject(scene, object, view);
                 break;
             }
@@ -193,7 +193,7 @@ unsorted:
                 }
                 if (!((object->flags >> (view + 4)) & 1)) continue;
                 if (func_800962B4(rectangle[0], rectangle[1], rectangle[2], rectangle[3],
-                    object->mode & 127, view, D_80125858, D_801C9174))
+                    object->mode & 127, view, viewDistance, D_801C9174))
                     drawSceneObject(scene, object, view);
                 break;
             }
@@ -1046,16 +1046,16 @@ INCLUDE_ASM("span_1000", func_80085E18);
 #include "game/sys_80076000.h"
 void func_800862B4(void)
 {
-    s32 value = D_80125858;
+    s32 value = viewDistance;
     if (value >= 1801) {
-        D_80125858 = value - 100;
+        viewDistance = value - 100;
         D_801C9174 = (value - 100) * (value - 100);
     }
 }
 
 void func_800862E8(void) {
-    if (D_80125858 < func_80086AE8()) {
-        D_80125858 += 50;
-        D_801C9174 = D_80125858 * D_80125858;
+    if (viewDistance < func_80086AE8()) {
+        viewDistance += 50;
+        D_801C9174 = viewDistance * viewDistance;
     }
 }

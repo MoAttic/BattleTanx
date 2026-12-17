@@ -59,7 +59,7 @@ typedef struct {
     u32	hStart;
     u32	xScale;
     u32	vCurrent;
-} OSViCommonRegs;
+} OsViCommonRegs;
 
 
 /*
@@ -71,7 +71,7 @@ typedef struct {
     u32	vStart;	
     u32	vBurst;
     u32	vIntr;
-} OSViFieldRegs;
+} OsViFieldRegs;
 
 
 /*
@@ -79,8 +79,8 @@ typedef struct {
  */
 typedef struct {
     u8			type;		/* Mode type */
-    OSViCommonRegs	comRegs;	/* Common registers for both fields */
-    OSViFieldRegs	fldRegs[2];	/* Registers for Field 1  & 2 */
+    OsViCommonRegs	comRegs;	/* Common registers for both fields */
+    OsViFieldRegs	fldRegs[2];	/* Registers for Field 1  & 2 */
 } OSViMode;
 
 

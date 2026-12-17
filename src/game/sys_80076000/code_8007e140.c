@@ -16,70 +16,7 @@
 #include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_span_1000_code_8007c700.h"
 
-
-
-              /* size 0x0 */
-
-void func_8007E140(void *arg0) {
-    D_801257D0 = arg0;
-}
-
-#include "game/frame_lists.h"
-
-#include <ultra64.h>
-#include "game/sys_80076000.h"
-
-u16 *func_8007E150(s16 index) {
-    if (index != -1) {
-        FrameLists *frame = D_801257D0;
-        return frame->pixels + index * frame->stride;
-    }
-    return NULL;
-}
-
-s16 frameFindPixelBuffer(u16 *pixels) {
-    FrameLists *frame;
-    u16 *current;
-    s16 i;
-
-    if (pixels == NULL) {
-        return -1;
-    }
-    frame = D_801257D0;
-    current = frame->pixels;
-    for (i = 0; i < 3; i++) {
-        if (current == pixels) {
-            break;
-        }
-        current += ((FrameLists *)D_801257D0)->stride;
-    }
-    return i;
-}
-
-s32 frameFindFreeBuffer(void) {
-    FrameLists *frame = D_801257D0;
-    s16 i;
-    s16 displayed;
-
-    i = 0;
-    displayed = *(s16 *)&frame->displayed;
-    for (; i < 3; i++) {
-        if (i != displayed && i != *(s16 *)&frame->queued && i != *(s16 *)&frame->rendering) {
-            return i;
-        }
-    }
-    return -1;
-}
-
 #ifdef NON_MATCHING
-void frameAcquireBuffer(void) {
-    FrameLists *frame = D_801257D0;
-
-    while (frame->available != -1 || frameFindFreeBuffer() == -1) {
-    }
-    frame->available = frameFindFreeBuffer();
-}
-
 void *func_8007E320(s32 *arg0, void *arg1) {
     s16 temp_a0;
     s32 var_v1;
@@ -92,24 +29,23 @@ void *func_8007E320(s32 *arg0, void *arg1) {
     (*(s32 *)((u8 *)(arg1) + 4)) = 0;
     (*(s32 *)((u8 *)(arg1) + 8)) = 0xB8000000;
     (*(s32 *)((u8 *)(temp_s2_2) + 4)) = 0;
-    temp_s0 = D_801257D0 + ((*(u16 *)((u8 *)(D_801257D0) + 0xD0)) * 0x48);
+    temp_s0 = activeFrameLists + ((*(u16 *)((u8 *)(activeFrameLists) + 0xD0)) * 0x48);
     osWritebackDCacheAll();
     (*(s32 *)((u8 *)(temp_s0) + 0x30)) = (s32) *arg0;
     temp_s2 = temp_s2_2 + 8;
     (*(s32 *)((u8 *)(temp_s0) + 0x34)) = (s32) (((s32) (temp_s2 - *arg0) >> 3) * 8);
-    temp_a0 = (*(s16 *)((u8 *)(D_801257D0) + 0xC0));
-    (*(void **)((u8 *)(D_801257D0) + 0xD4)) = temp_s0;
+    temp_a0 = (*(s16 *)((u8 *)(activeFrameLists) + 0xC0));
+    (*(void **)((u8 *)(activeFrameLists) + 0xD4)) = temp_s0;
     if (temp_a0 != -1) {
-        var_v1 = (*(s32 *)((u8 *)(D_801257D0) + 0xCC)) + (temp_a0 * (*(s32 *)((u8 *)(D_801257D0) + 0xC8)) * 2);
+        var_v1 = (*(s32 *)((u8 *)(activeFrameLists) + 0xCC)) + (temp_a0 * (*(s32 *)((u8 *)(activeFrameLists) + 0xC8)) * 2);
     } else {
         var_v1 = 0;
     }
-    (*(s32 *)((u8 *)((*(void **)((u8 *)(D_801257D0) + 0xD4))) + 0x40)) = var_v1;
+    (*(s32 *)((u8 *)((*(void **)((u8 *)(activeFrameLists) + 0xD4))) + 0x40)) = var_v1;
     osSendMesg(func_80078F60(), (void *)0x29D, 1);
     return temp_s2;
 }
 #else
-INCLUDE_ASM("span_1000", frameAcquireBuffer);
 INCLUDE_ASM("span_1000", func_8007E320);
 #endif
 #include <ultra64.h>
@@ -118,7 +54,7 @@ INCLUDE_ASM("span_1000", func_8007E320);
 #include "shared/bt_externs.h"
 
 u32 func_8007E41C(s32 source, u8 flags, u16 perspNorm) {
-    Unknown8007E41CPart1 *state = D_801257D0;
+    Unknown8007E41CPart1 *state = activeFrameLists;
     u32 matrix;
 
     matrix = 0;
@@ -142,7 +78,7 @@ u32 func_8007E41C(s32 source, u8 flags, u16 perspNorm) {
 }
 u32 func_8007E4F4(u32 source, u8 flags, u16 perspNorm)
 {
-    Unknown8007E41CPart1 *state = D_801257D0;
+    Unknown8007E41CPart1 *state = activeFrameLists;
     u32 matrix = 0;
 
     if (state->valueE8 < ((Unknown8007E41C *)(state->valueD0 * sizeof(Unknown8007E41C) + (u8 *)state->valueA0))->value04 + 0xC000) {
@@ -164,7 +100,7 @@ u32 func_8007E4F4(u32 source, u8 flags, u16 perspNorm)
     return matrix;
 }
 void func_8007E5CC(Unknown8007E75CPart1 *source, u8 flags) {
-    Unknown8007E75C *state = D_801257D0;
+    Unknown8007E75C *state = activeFrameLists;
     Unknown8007E41C *bank = &state->value90[state->valueD0];
     u32 matrix = source->value40;
     u32 *cmd;
@@ -184,7 +120,7 @@ void func_8007E5CC(Unknown8007E75CPart1 *source, u8 flags) {
     cmd[1] = matrix - 0x80000000;
 }
 void func_8007E694(Unknown8007E694Part1 *matrix, u8 params) {
-    Unknown8007E694 *ctx = D_801257D0;
+    Unknown8007E694 *ctx = activeFrameLists;
     Unknown8007E41C *bank = &ctx->value90[ctx->valueD0];
     u32 addr = matrix->value40;
     u32 *cmd;
@@ -204,7 +140,7 @@ void func_8007E694(Unknown8007E694Part1 *matrix, u8 params) {
     cmd[1] = addr - 0x80000000;
 }
 void func_8007E75C(Unknown8007E75CPart1 *source, u8 flags) {
-    Unknown8007E75C *state = D_801257D0;
+    Unknown8007E75C *state = activeFrameLists;
     Unknown8007E41C *bank = &state->value90[state->valueD0];
     u32 matrix = source->value40;
     u32 *cmd;
@@ -225,7 +161,7 @@ void func_8007E75C(Unknown8007E75CPart1 *source, u8 flags) {
 }
 void func_8007E824(Unknown8007E694Part1 *matrix, u8 params) {
     u32 addr = matrix->value40;
-    Unknown8007E694 *ctx = D_801257D0;
+    Unknown8007E694 *ctx = activeFrameLists;
     Unknown8007E41C *bank = &ctx->value90[ctx->valueD0];
     u32 *cmd;
 
@@ -245,7 +181,7 @@ void func_8007E824(Unknown8007E694Part1 *matrix, u8 params) {
 }
 void func_8007E8EC(void *view, u16 perspNorm) {
     Unknown8007E75CPart1 *proj = view;
-    Unknown8007E75C *state = D_801257D0;
+    Unknown8007E75C *state = activeFrameLists;
     Unknown8007E41C *bank = &state->value90[state->valueD0];
     u32 matrix = proj->value40;
     u32 *cmd;
@@ -270,7 +206,7 @@ void func_8007E8EC(void *view, u16 perspNorm) {
     cmd2[1] = matrix - 0x80000000;
 }
 void func_8007E9C8(Unknown8007E9C8Part1 *proj, u16 perspNorm) {
-    Unknown8007E9C8 *state = D_801257D0;
+    Unknown8007E9C8 *state = activeFrameLists;
     Unknown8007E41C *bank = &state->value90[state->valueD0];
     u32 matrix = proj->value40;
     u32 *cmd;
@@ -296,7 +232,7 @@ void func_8007E9C8(Unknown8007E9C8Part1 *proj, u16 perspNorm) {
 }
 
 s32 func_8007EAA4(s32 params) {
-    FrameLists *frame = D_801257D0;
+    FrameLists *frame = activeFrameLists;
     Gfx *command = frame->lists[0]++;
     FrameSlot *slot = &frame->slots[frame->index];
 
@@ -306,7 +242,7 @@ s32 func_8007EAA4(s32 params) {
 }
 
 s32 func_8007EB04(s32 params) {
-    FrameLists *frame = D_801257D0;
+    FrameLists *frame = activeFrameLists;
     Gfx *command = frame->lists[1]++;
     FrameSlot *slot = &frame->slots[frame->index];
 
@@ -316,14 +252,14 @@ s32 func_8007EB04(s32 params) {
 }
 
 void func_8007EB64(u32 address, s32 params) {
-    FrameLists *frame = D_801257D0;
+    FrameLists *frame = activeFrameLists;
     Gfx *command = frame->lists[0]++;
 
     command->words.w0 = 0x01000040U | ((u32)(u8)params << 16);
     command->words.w1 = address - 0x80000000U;
 }
 void func_8007EBA0(u32 address, s32 params) {
-    FrameLists *frame = D_801257D0;
+    FrameLists *frame = activeFrameLists;
     Gfx *command = frame->lists[0]++;
 
     command->words.w0 = 0x01000040U | ((u32)(u8)params << 16);
@@ -331,7 +267,7 @@ void func_8007EBA0(u32 address, s32 params) {
 }
 void func_8007EBDC(u32 matrix, u8 flags, u16 perspNorm)
 {
-    Unknown8007EBDC *state = D_801257D0;
+    Unknown8007EBDC *state = activeFrameLists;
     u32 *cmd;
     u32 *cmd2;
 
@@ -345,7 +281,7 @@ void func_8007EBDC(u32 matrix, u8 flags, u16 perspNorm)
     cmd2[1] = matrix - 0x80000000;
 }
 u32 func_8007EC38(u32 source, u8 flags) {
-    Unknown8007E41CPart1 *state = D_801257D0;
+    Unknown8007E41CPart1 *state = activeFrameLists;
     u32 matrix;
     u32 cursor;
 
@@ -371,7 +307,7 @@ u32 func_8007ECE8(s32 source, s32 flags)
     u32 *command;
     Unknown8007ECE8 *state;
 
-    state = D_801257D0;
+    state = activeFrameLists;
     do {
         cursor = state->valueE8;
         if (cursor >= (state->valueD0 + state->value90)->value14 + 0xC000) {
@@ -394,7 +330,7 @@ u32 func_8007ED98(s32 source, s32 flags)
     u32 *command;
     Unknown8007ECE8 *state;
 
-    state = D_801257D0;
+    state = activeFrameLists;
     do {
         cursor = state->valueE8;
         if (cursor >= (state->valueD0 + state->value90)->value14 + 0xC000) {
@@ -411,7 +347,7 @@ u32 func_8007ED98(s32 source, s32 flags)
     return matrix;
 }
 u32 func_8007EE48(u32 source, u8 flags) {
-    Unknown8007E41CPart1 *state = D_801257D0;
+    Unknown8007E41CPart1 *state = activeFrameLists;
     u32 matrix;
     u32 cursor;
 
@@ -431,21 +367,21 @@ u32 func_8007EE48(u32 source, u8 flags) {
     return matrix;
 }
 void func_8007EEF8(Gfx *displayList) {
-    FrameLists *frame = D_801257D0;
+    FrameLists *frame = activeFrameLists;
     Gfx *command = frame->lists[0]++;
 
     command->words.w0 = 0x06000000U;
     command->words.w1 = (u32)displayList;
 }
 void func_8007EF1C(void *displayList) {
-    FrameLists *frame = D_801257D0;
+    FrameLists *frame = activeFrameLists;
     Gfx *command = frame->lists[1]++;
 
     command->words.w0 = 0x06000000U;
     command->words.w1 = (u32)displayList;
 }
 void func_8007EF40(void *displayList) {
-    FrameLists *frame = D_801257D0;
+    FrameLists *frame = activeFrameLists;
     Gfx *command = frame->lists[2]++;
 
     command->words.w0 = 0x06000000U;
@@ -454,7 +390,7 @@ void func_8007EF40(void *displayList) {
 #include "game/frame_lists.h"
 
 void func_8007EF64(u32 count, const Gfx *commands) {
-    FrameLists *frame = D_801257D0;
+    FrameLists *frame = activeFrameLists;
     Gfx **lists = frame->lists;
 
     while ((s32)count-- != 0) {
@@ -463,7 +399,7 @@ void func_8007EF64(u32 count, const Gfx *commands) {
 }
 
 void frameAppendCommands(s32 count, Gfx *commands) {
-    FrameLists *frame = D_801257D0;
+    FrameLists *frame = activeFrameLists;
     Gfx **lists = frame->lists;
 
     while (count-- != 0) {
@@ -472,7 +408,7 @@ void frameAppendCommands(s32 count, Gfx *commands) {
 }
 
 FrameSlot *func_8007F00C(void) {
-    FrameLists *frame = D_801257D0;
+    FrameLists *frame = activeFrameLists;
 
     return &frame->slots[frame->index];
 }
@@ -485,11 +421,11 @@ FrameSlot *func_8007F00C(void) {
               /* size 0x0 */
 
 void *func_8007F030(void) {
-    return D_801257D0 + 0xD8;
+    return activeFrameLists + 0xD8;
 }
 
 s32 func_8007F040(void) {
-    FrameLists *frame = D_801257D0;
+    FrameLists *frame = activeFrameLists;
     s32 count = frame->count;
 
     frame->count = 0;
@@ -501,12 +437,12 @@ s32 func_8007F040(void) {
 #include "shared/bt_span_1000_code_8007eba0.h"
 
 void *frameGetState(void) {
-    return D_801257D0 + 0xD8;
+    return activeFrameLists + 0xD8;
 }
 
 #ifdef NON_MATCHING
 void frameSetBuffer(s32 slot, void *pixels) {
-    FrameLists *frame = D_801257D0;
+    volatile FrameLists *frame = activeFrameLists;
 
     switch (slot) {
     case 0:
@@ -533,16 +469,16 @@ void *frameGetBuffer(s32 slot) {
     s32 index;
 
     if (slot == 0) {
-        frame = D_801257D0;
+        frame = activeFrameLists;
         index = *(s16 *)&frame->displayed;
     } else if (slot == 1) {
-        frame = D_801257D0;
+        frame = activeFrameLists;
         index = *(s16 *)&frame->queued;
     } else if (slot == 2) {
-        frame = D_801257D0;
+        frame = activeFrameLists;
         index = *(s16 *)&frame->rendering;
     } else if (slot == 3) {
-        frame = D_801257D0;
+        frame = activeFrameLists;
         index = *(s16 *)&frame->available;
     } else {
         goto done;
@@ -2264,7 +2200,7 @@ loop_24:
             D_801C918C = &D_801C918C[temp_v0_5];
             D_801C9188 -= temp_v0_5;
             temp_v0_6 = func_80086AE8();
-            D_80125858 = (s32) temp_v0_6;
+            viewDistance = (s32) temp_v0_6;
             D_801C9178 = (s32) temp_v0_6;
             D_801C9174 = temp_v0_6 * temp_v0_6;
             if (D_auto_80135775 != 0) {

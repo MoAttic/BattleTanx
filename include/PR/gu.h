@@ -254,9 +254,9 @@ typedef struct {
     int    dlType;
     int    flags;
     u32    paddr;
-} guDLPrintCB;
+} GuDisplayListCallback;
 
-void guSprite2DInit(uSprite *SpritePointer,   
+void guSprite2DInit(SpriteDescriptor *SpritePointer,
 		    void *SourceImagePointer,
 		    void *TlutPointer,
 		    int Stride,

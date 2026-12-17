@@ -142,10 +142,10 @@ void func_800E56B0(void *pairing) {
     distance = func_800E0C8C(a, b);
     pair->value = distance;
     pair->flags[0] = 1;
-    pair->flags[2] = distance < func_800DDC68();
+    pair->flags[2] = distance < historyDistanceLimit();
     if (!pair->flags[2]) return;
     if (!pair->connected) {
-        func_800DDCA4((struct InlineBuffer *)path);
+        historyInitBuffer((struct InlineBuffer *)path);
         pair->flags[1] = (u16)func_800DE664(path, a, b, 1, 0) != 0;
         return;
     }

@@ -11,5 +11,5 @@ void func_8011B9A0(void *seqp, s16 volume) {
 
     event.type = 0xA;
     event.payload.volume = volume;
-    func_8011B60C((u8 *)seqp + 0x48, &event.type, 0);
+    audioPostEvent((u8 *)seqp + 0x48, &event.type, 0);
 }

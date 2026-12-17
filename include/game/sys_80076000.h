@@ -456,10 +456,10 @@ extern u8 D_80152F90;
 extern void *D_80152A10;
 extern u8 D_801B4A28;
 
-extern f32 D_80074390;
-extern f32 D_80074394;
-extern f32 D_80074398;
-extern s32 D_80125858;
+extern f32 historyDistanceThreshold;
+extern f32 historyDefaultDistance;
+extern f32 historyDistanceScale;
+extern s32 viewDistance;
 
 int cartDisableInterrupts(void);
 int func_80076BF0(int arg0, int arg1, int arg2, int arg3);
@@ -1168,7 +1168,6 @@ void func_80084F4C(void *table, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
 extern Quad2f D_80071E64;
 void func_80091108(struct PolygonPoint *origin, struct PolygonPoint *out);
 
-u16 func_800DDCCC(U16HistoryQueue *ring, u16 index);
 
 u32 func_800DD2A8(u32 value);
 

@@ -13,5 +13,5 @@ void func_8011CBB0(void *sound, s16 volume) {
     event.type = 3;
     event.payload.sound.slot = ((*(s32 *)((u8 *)(sound) + 0x3C)) * 0x30) + (s32)slots;
     event.payload.sound.value.volume = volume;
-    func_8011B60C((u8 *)sound + 0x14, &event.type, 0);
+    audioPostEvent((u8 *)sound + 0x14, &event.type, 0);
 }

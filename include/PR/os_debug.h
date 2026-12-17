@@ -52,7 +52,7 @@ typedef struct {
 	u32	histo_size;		/* histogram size */
 	u32	*text_start;		/* start of text segment */
 	u32	*text_end;		/* end of text segment */
-} OSProf;
+} OsProf;
 
 
 #endif /* defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS) */
@@ -93,7 +93,7 @@ typedef struct {
 
 /* Profiler Interface */
 
-extern void		osProfileInit(OSProf *, u32 profcnt);
+extern void		osProfileInit(OsProf *, u32 profcnt);
 extern void		osProfileStart(u32);
 extern void		osProfileFlush(void);
 extern void		osProfileStop(void);

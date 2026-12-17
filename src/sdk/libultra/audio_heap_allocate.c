@@ -1,6 +1,7 @@
+#include "sdk/audio_heap_allocate.h"
 #include <ultra64.h>
 
-void *audioHeapAllocate(const char *file, s32 line, ALHeap *heap, s32 count, s32 size) {
+void *audioHeapAllocate(const char *file, s32 line, AlHeap *heap, s32 count, s32 size) {
     s32 bytes = count * size;
     u8 *result = NULL;
 

@@ -29,6 +29,6 @@ void func_8011B9E0(CommandQueueOwner *owner) {
     Command command;
 
     command.type = 0x11;
-    func_8011B60C(&owner->queue, &command, 0);
+    audioPostEvent(&owner->queue, &command, 0);
 }
 

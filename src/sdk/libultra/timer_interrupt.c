@@ -1,7 +1,8 @@
+#include "sdk/timer_interrupt.h"
 #include "sdk/device_state.h"
 
 void __osTimerInterrupt(void) {
-    OSTimer *timer;
+    OsTimer *timer;
     u32 now;
     u32 elapsed;
 

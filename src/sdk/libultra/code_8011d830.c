@@ -9,7 +9,7 @@ void func_8011D830(AudioClock *clock, AudioParameter *parameter, u8 value) {
     if (!parameter->voice) {
         return;
     }
-    update = (AudioUpdate *)func_8011DD10();
+    update = (AudioUpdate *)audioAllocateUpdate();
     if (update) {
         update->time = clock->time + parameter->voice->offset;
         update->type = 12;

@@ -2,42 +2,32 @@
 #include "sdk/libultra.h"
 #include "sdk/voice_lists.h"
 
-typedef struct VoiceLists {
-    s32 reserved;
-    struct ListNode free;
-    struct ListNode active;
-    struct ListNode *retired;
-} VoiceLists;
-
 void func_8011DC60(s32 base, struct ListNode *entry) {
-    func_8011C150(entry);
-    func_8011C180(entry, (struct ListNode *)(base + 0x14));
+    AlSynth *synth = (AlSynth *)base;
+
+    audioUnlinkNode(entry);
+    audioLinkNode(entry, (ListNode *)&synth->pLameList);
 }
 
 void func_8011DC98(void *driver) {
-    VoiceLists *voices = driver;
+    AlSynth *synth = driver;
     struct ListNode *entry;
 
-    while ((entry = voices->retired) != NULL) {
-        func_8011C150(entry);
-        func_8011C180(entry, &voices->free);
+    while ((entry = (ListNode *)synth->pLameList.next) != NULL) {
+        audioUnlinkNode(entry);
+        audioLinkNode(entry, (ListNode *)&synth->pFreeList);
     }
 }
 
-typedef struct UpdatePool {
-    u8 reserved[0x2C];
-    s32 *free;
-} UpdatePool;
-
 void func_8011DCF8(s32 *entry) {
-    UpdatePool *pool = (UpdatePool *)D_80145E10;
+    UpdatePool *pool = (UpdatePool *)audioSynthDriver;
 
     *entry = (s32)pool->free;
     pool->free = entry;
 }
 
-s32 *func_8011DD10(void) {
-    UpdatePool *pool = (UpdatePool *)D_80145E10;
+s32 *audioAllocateUpdate(void) {
+    UpdatePool *pool = (UpdatePool *)audioSynthDriver;
     s32 *result = NULL;
     s32 *entry = pool->free;
 

@@ -1,12 +1,13 @@
+#include "sdk/sequence_next_event.h"
 #include "sdk/sequence_events.h"
 #include "game/mapped_calls.h"
 #include "game/sys_8011C210.h"
 #include "shared/bt_span_1000_code_80119530.h"
 
-void func_80119FE0(ALSeqPlayer *player) {
-    ALEvent event;
+void sequencePostNextEvent(ALSeqPlayer *player) {
+    AlEvent event;
     s32 delta;
-    ALSeq *sequence = player->target;
+    AlSeq *sequence = player->target;
 
     if (player->state == 1 && sequence) {
         if (sequencePeekDelta(sequence, &delta)) {
@@ -17,7 +18,7 @@ void func_80119FE0(ALSeqPlayer *player) {
                 }
             }
             event.type = 0;
-            func_8011B60C((u8 *)&player->evtq, &event.type, player->uspt * delta);
+            audioPostEvent((u8 *)&player->evtq, &event.type, player->uspt * delta);
         }
     }
 }

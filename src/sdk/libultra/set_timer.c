@@ -1,6 +1,7 @@
+#include "sdk/set_timer.h"
 #include "sdk/device_state.h"
 
-s32 osSetTimer(OSTimer *timer, OSTime delay, OSTime interval, OSMesgQueue *queue, OSMesg msg) {
+s32 osSetTimer(OsTimer *timer, OSTime delay, OSTime interval, OSMesgQueue *queue, OSMesg msg) {
     OSTime remaining;
 
     timer->next = NULL;

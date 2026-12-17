@@ -3,12 +3,12 @@
 
 typedef struct InlineBuffer InlineBuffer;
 struct InlineBuffer {
-    void *unk0;
-    short unk4;
-    short unk6;
-    short unk8;
-    short unkA;
-    short unkC;
+    void *entries;
+    short readIndex;
+    short oldestIndex;
+    short count;
+    short historyCount;
+    short capacity;
     short reserved_E;
     char data[1];
 };

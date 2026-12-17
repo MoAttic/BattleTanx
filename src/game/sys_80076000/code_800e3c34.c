@@ -35,7 +35,7 @@ s32 func_800E3C34(CombatUnit *unit, void *object, u32 serial) {
     }
     origin.x = unit->position[0];
     origin.z = unit->position[2];
-    func_800DDCA4((struct InlineBuffer *)storage);
+    historyInitBuffer((struct InlineBuffer *)storage);
     func_800DE1B4((U16HistoryQueue *)storage, unit->slot * 3);
     return (u16)func_800DE664(storage, &origin, &target->point, 1, 0) != 0;
 }
@@ -184,7 +184,7 @@ void func_800E4104(s16 arg0, s32 arg1, s8 arg2) {
     (*(f32 *)((u8 *)(temp_s1) + 0x70)) = (f32) ((temp_f24 * temp_f20) + (func_800F3940() * temp_f22));
     temp_f24_2 = temp_s3->intelligence;
     (*(f32 *)((u8 *)(temp_s1) + 0x74)) = (f32) ((temp_f24_2 * temp_f20) + (func_800F3940() * temp_f22));
-    func_800DDCA4(temp_s0_2);
+    historyInitBuffer(temp_s0_2);
     func_800E1EE0(temp_s1 + 0x298);
     local.sp1C = temp_v0->position[0];
     local.sp18 = temp_v0->position[0];

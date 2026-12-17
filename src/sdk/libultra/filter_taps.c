@@ -1,3 +1,4 @@
+#include "sdk/filter_taps.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -6,37 +7,24 @@
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
-void func_8011E6B0(void *arg0) {
-    f64 temp_f2;
-    f64 var_f0;
-    s32 temp_v1;
-    s32 var_a1;
-    s32 var_a1_2;
-    void *var_a2;
-    void *var_a2_2;
+void audioSetFilterTaps(DelayFilter *filter) {
+    s16 cutoff = filter->cutoff;
+    s32 scaled = cutoff * 16384;
+    s16 pole = scaled >> 15;
+    s32 i;
+    f64 ratio, power;
 
-    temp_v1 = (s32) ((*(s16 *)((u8 *)(arg0) + 0)) << 0xE) >> 0xF;
-    (*(s16 *)((u8 *)(arg0) + 2)) = (s16) (0x4000 - (s16) temp_v1);
-    (*(s32 *)((u8 *)(arg0) + 0x2C)) = 1;
-    var_a1 = 0;
-    var_a2 = arg0;
-    do {
-        var_a1 += 1;
-        var_a2 += 2;
-        (*(s16 *)((u8 *)(var_a2) + 6)) = 0;
-    } while (var_a1 < 8);
-    var_a1_2 = var_a1 + 1;
-    (*(s16 *)((u8 *)(var_a2) + 8)) = (s16) temp_v1;
-    temp_f2 = (f64) (s16) temp_v1 / 16384.0;
-    var_a2_2 = var_a2 + 2;
-    var_f0 = temp_f2;
-    if (var_a1_2 < 0x10) {
-        do {
-            var_f0 *= temp_f2;
-            var_a1_2 += 1;
-            var_a2_2 += 2;
-            (*(s16 *)((u8 *)(var_a2_2) + 6)) = (s16) (s32) (var_f0 * 16384.0);
-        } while (var_a1_2 < 0x10);
+    filter->gain = 0x4000 - pole;
+    filter->flags = 1;
+    for (i = 0; i < 8; i++) {
+        filter->coefficients[i] = 0;
+    }
+    filter->coefficients[i++] = pole;
+    ratio = pole / 16384.0;
+    power = ratio;
+    for (; i < 16; i++) {
+        power *= ratio;
+        filter->coefficients[i] = (s32)(power * 16384.0);
     }
 }
 
@@ -49,18 +37,19 @@ void func_8011E750(FilterState *filter, void *config, void *heap) {
     s32 *preset;
     s16 *samples;
     u32 i;
-    s32 sampleRate = *(s32 *)((u8 *)config + 0x18);
+    AlSynConfig *settings = config;
+    s32 sampleRate = settings->outputRate;
 
     func_8011F7F0((struct CallbackRecord *)filter, NULL, func_801210A4, 5);
     line->pull = func_801210BC;
     line->setParameter = func_80120E48;
-    switch (*((u8 *)config + 0x1C)) {
+    switch (settings->fxType) {
     case 1: preset = D_80145E20; break;
     case 2: preset = D_auto_80145E88; break;
     case 3: preset = D_auto_80145F38; break;
     case 4: preset = D_auto_80145F60; break;
     case 5: preset = D_auto_80145F10; break;
-    case 6: preset = *(s32 **)((u8 *)config + 0x20); break;
+    case 6: preset = settings->params; break;
     default: preset = D_auto_80145F88; break;
     }
 
@@ -97,16 +86,16 @@ void func_8011E750(FilterState *filter, void *config, void *heap) {
             tap->resampler = NULL;
         }
         if (cutoff) {
-            tap->filter = (s16 *)audioHeapAllocate(0, 0, heap, 1, 0x30);
-            *(void **)(tap->filter + 20) = (void *)audioHeapAllocate(0, 0, heap, 1, 8);
-            tap->filter[0] = cutoff;
-            func_8011E6B0(tap->filter);
+            tap->filter = (DelayFilter *)audioHeapAllocate(0, 0, heap, 1, sizeof(DelayFilter));
+            tap->filter->state = (void *)audioHeapAllocate(0, 0, heap, 1, 8);
+            tap->filter->cutoff = cutoff;
+            audioSetFilterTaps(tap->filter);
         } else {
             tap->filter = NULL;
         }
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8011E6B0);
+INCLUDE_ASM("span_1000", audioSetFilterTaps);
 INCLUDE_ASM("span_1000", func_8011E750);
 #endif

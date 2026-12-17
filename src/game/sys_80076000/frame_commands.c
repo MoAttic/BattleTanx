@@ -41,7 +41,7 @@ void *func_8007DC5C(s32 frame, u32 *cmd) {
     *cmd++ = 0xE7000000;
     *cmd++ = 0;
     *cmd++ = 0xFF10013F;
-    *cmd++ = (u32)func_8007E150(*(s16 *)((u8 *)D_801257C8 + 0xC0)) + 0x80000000;
+    *cmd++ = (u32)frameBufferPixels(((FrameLists *)D_801257C8)->available) + 0x80000000;
     *cmd++ = 0xF7000000;
     color = ((D_801257C4 << 8) & 0xF800) | ((D_801257C5 << 3) & 0x7C0) |
             ((D_801257C6 >> 2) & 0x3E) | 1;

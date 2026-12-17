@@ -19,8 +19,8 @@ void func_8011B59C(void *arg0) {
     if (node != NULL) {
         do {
             previous = node->prev;
-            func_8011C150(node);
-            func_8011C180(node, arg0);
+            audioUnlinkNode(node);
+            audioLinkNode(node, arg0);
             node = previous;
         } while (previous != NULL);
     }

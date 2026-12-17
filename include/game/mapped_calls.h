@@ -2,6 +2,9 @@
 #define GAME_MAPPED_CALLS_H
 
 #include <ultra64.h>
+#include "game/history_queue.h"
+#include "sdk/pak_file_state.h"
+#include "sdk/sound_slot.h"
 #include "sdk/voice_lists.h"
 
 void func_800A9564(u8 *name, u8 *entry);
@@ -74,7 +77,7 @@ void func_800F3D40(void *list, void *texture, s32 format, s32 size, s32 width, s
 void func_80119B60();
 void func_80119BB4();
 void func_8011B2A4(void *player);
-void func_8011B830();
+#include "sdk/audio_copy.h"
 int func_8011ECA4();
 int func_8011F29C();
 u8 meshCellEnabled(u16 cell);
@@ -87,7 +90,6 @@ struct Vec3f;
 
 s32 func_8007B1EC(f32 arg0);
 void *func_8007DC5C();
-u16 *func_8007E150(s16 index);
 void *func_8007E320(s32 *arg0, void *arg1);
 void func_8008054C(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);
 void func_80080580(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4);
@@ -134,7 +136,6 @@ void func_800D6A54(void);
 s32 func_800D6BC0(s32 unused);
 s32 func_800D8C20(void);
 s32 func_800D9134();
-float func_800DDC68();
 s32 func_800DE1B4(struct U16HistoryQueue *queue, u16 value);
 s16 func_800DE3EC();
 s32 func_800DE664();
@@ -165,25 +166,20 @@ void func_80109354();
 void func_80110AB4(ALBankFile *, u8 *);
 void func_801121A0();
 s32 func_80114C00(OSPfs *, u16, u32, u8 *, u8 *, s32, s32 *);
-s32 func_80116720();
 s32 func_80117DAC();
 void sequenceRestorePosition();
 s32 sequencePeekDelta();
 s32 func_8011B730(void *arg0, s16 *arg1);
 void func_8011B7BC();
 void func_8011C1DC(s32 arg0, s32 arg1);
-s16 func_8011C210(void *arg0, void *arg1);
 void func_8011C2B0();
 void func_8011CA30(void *arg0);
 void func_8011CB60();
 void func_8011D450(void *arg0, void *arg1);
-s32 func_8011D4A0(void *arg0, struct ListNode **arg1, s16 arg2);
-void func_8011D950();
+#include "sdk/voice_volume.h"
 struct AudioClock;
 struct AudioParameter;
-void audioScheduleVolume(struct AudioClock *clock, struct AudioParameter *parameter, s16 value, s32 duration);
-s32 audioDurationToSamples(void *arg0, s32 arg1);
+s32 audioDurationToSamples(void *clock, s32 duration);
 struct InlineBuffer;
-struct InlineBuffer *func_800DDCA4(struct InlineBuffer *buffer);
 
 #endif

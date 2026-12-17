@@ -572,3 +572,163 @@ to = "pakVerifyId"
 op = "name"
 from = "func_8011588C"
 to = "pakRestoreId"
+
+[[step]]
+op = "name"
+from = "func_80119D14"
+to = "sequenceVoiceGain"
+
+[[step]]
+op = "name"
+from = "func_80119D9C"
+to = "sequenceReleaseVoice"
+
+[[step]]
+op = "name"
+from = "func_80119EC8"
+to = "sequenceCheckRelease"
+
+[[step]]
+op = "name"
+from = "func_80119FE0"
+to = "sequencePostNextEvent"
+
+[[step]]
+op = "name"
+from = "func_8011A17C"
+to = "sequenceFindVoice"
+
+[[step]]
+op = "name"
+from = "func_8011A1F0"
+to = "sequenceAllocateVoice"
+
+[[step]]
+op = "name"
+from = "func_8011B1A0"
+to = "sequenceStopOscillator"
+
+[[step]]
+op = "name"
+from = "func_8011B60C"
+to = "audioPostEvent"
+
+[[step]]
+op = "name"
+from = "func_8011B830"
+to = "audioCopyBytes"
+
+[[step]]
+op = "name"
+from = "func_8011C150"
+to = "audioUnlinkNode"
+
+[[step]]
+op = "name"
+from = "func_8011C180"
+to = "audioLinkNode"
+
+[[step]]
+op = "name"
+from = "func_8011C210"
+to = "soundAllocateSlot"
+
+[[step]]
+op = "name"
+from = "func_8011D4A0"
+to = "audioSelectVoice"
+
+[[step]]
+op = "name"
+from = "func_8011D588"
+to = "audioAllocateVoice"
+
+[[step]]
+op = "name"
+from = "func_8011D950"
+to = "audioSetPriority"
+
+[[step]]
+op = "name"
+from = "func_8011DA90"
+to = "audioStartVoice"
+
+[[step]]
+op = "name"
+from = "func_8011DD10"
+to = "audioAllocateUpdate"
+
+[[step]]
+op = "name"
+from = "func_8011E6B0"
+to = "audioSetFilterTaps"
+
+[[step]]
+op = "name"
+from = "func_80116720"
+to = "pakGetFileState"
+
+[[step]]
+op = "name"
+from = "D_80145DE0"
+to = "piDomainHandles"
+
+[[step]]
+op = "name"
+from = "D_80145E10"
+to = "audioSynthDriver"
+
+[[step]]
+op = "name"
+from = "D_801257D0"
+to = "activeFrameLists"
+
+[[step]]
+op = "name"
+from = "func_8007E140"
+to = "frameSetLists"
+
+[[step]]
+op = "name"
+from = "func_8007E150"
+to = "frameBufferPixels"
+
+[[step]]
+op = "name"
+from = "func_800DDC60"
+to = "historyInit"
+
+[[step]]
+op = "name"
+from = "func_800DDC68"
+to = "historyDistanceLimit"
+
+[[step]]
+op = "name"
+from = "func_800DDCA4"
+to = "historyInitBuffer"
+
+[[step]]
+op = "name"
+from = "func_800DDCCC"
+to = "historyAt"
+
+[[step]]
+op = "name"
+from = "D_80125858"
+to = "viewDistance"
+
+[[step]]
+op = "name"
+from = "D_80074390"
+to = "historyDistanceThreshold"
+
+[[step]]
+op = "name"
+from = "D_80074394"
+to = "historyDefaultDistance"
+
+[[step]]
+op = "name"
+from = "D_80074398"
+to = "historyDistanceScale"

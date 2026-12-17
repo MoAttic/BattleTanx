@@ -262,7 +262,7 @@ loop_1:
                 break;
             case 0:
                 (*(s32 *)((u8 *)((*(s32 *)((u8 *)(temp_v1) + 0xC))) + 0xD8)) = 0;
-                func_8011DC60(D_80145E10, *(struct ListNode **)((u8 *)temp_v1 + 0xC));
+                func_8011DC60(audioSynthDriver, *(struct ListNode **)((u8 *)temp_v1 + 0xC));
                 break;
             default:
                 spA4 = func_8011EF54(arg0, &sp8E, &sp9E, sp60, arg3, spA4);

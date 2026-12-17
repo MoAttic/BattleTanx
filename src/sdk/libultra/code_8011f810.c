@@ -3,7 +3,7 @@
 #ifdef NON_MATCHING
 #include "sdk/decoder.h"
 
-void func_8011B830(void *, void *, s32);
+void audioCopyBytes(void *, void *, s32);
 Acmd *func_8011FEBC(AudioSource *, s32, s32, s32, Acmd *);
 Acmd *func_8011F9E4(AudioSource *, s32, s32, s32, Acmd *);
 
@@ -31,7 +31,7 @@ void func_8011F810(Decoder *decoder, s32 parameter, ALWaveTable *wave) {
             decoder->end = loop->end;
             decoder->count = loop->count;
             if (wave->type == 0) {
-                func_8011B830((u8 *)loop->state, decoder->history, 32);
+                audioCopyBytes((u8 *)loop->state, decoder->history, 32);
             }
         } else {
             decoder->start = decoder->end = decoder->count = 0;

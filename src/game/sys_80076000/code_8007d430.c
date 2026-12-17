@@ -24,7 +24,7 @@ void func_8007D4E8(void) {
     bzero(D_auto_80000400, 0x70800);
     D_auto_801B4BF9 = 1;
     D_801257C8 = &D_auto_801B4AF0;
-    func_8007E140(frame);
+    frameSetLists(frame);
     index = 0;
 loop_1:
     if (index < 2U) {

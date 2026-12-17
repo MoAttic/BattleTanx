@@ -17,7 +17,7 @@ extern s32 D_auto_80145F10[];
 extern s32 D_auto_80145F38[];
 extern s32 D_auto_80145F60[];
 extern s32 D_auto_80145F88[];
-extern s32 D_80145E10;
+extern s32 audioSynthDriver;
 extern s32 D_auto_80145FB0;
 extern s32 D_auto_801460AE;
 

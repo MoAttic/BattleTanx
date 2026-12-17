@@ -61,7 +61,7 @@ typedef struct OSTimer_s {
 						/* timer fires           */
 	OSMesgQueue		*mq;		/* Message Queue */
 	OSMesg			msg;		/* Message to send */
-} OSTimer;
+} OsTimer;
 
 
 #endif /* defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS) */
@@ -99,9 +99,8 @@ typedef struct OSTimer_s {
 
 extern OSTime		osGetTime(void);
 extern void		osSetTime(OSTime);
-extern int		osSetTimer(OSTimer *, OSTime, OSTime,
-				   OSMesgQueue *, OSMesg);
-extern int		osStopTimer(OSTimer *);
+#include "sdk/set_timer.h"
+extern int		osStopTimer(OsTimer *);
 
 
 #endif  /* defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS) */

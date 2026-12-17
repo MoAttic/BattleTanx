@@ -62,7 +62,7 @@ typedef struct {
     u32      sectorSize;        /* size of transfering sector */
     u32      C1ErrNum;          /* total # of C1 errors */
     u32      C1ErrSector[4];    /* error sectors */
-} __OSBlockInfo;
+} OsBlockInfo;
 
 typedef struct {
     u32             cmdType;        /* for disk only */
@@ -72,7 +72,7 @@ typedef struct {
     u32             devAddr;        /* Device buffer address */
     u32             bmCtlShadow;    /* asic bm_ctl(510) register shadow ram */
     u32             seqCtlShadow;   /* asic seq_ctl(518) register shadow ram */
-    __OSBlockInfo   block[2];       /* bolck transfer info */
+    OsBlockInfo   block[2];       /* bolck transfer info */
 } __OSTranxInfo;
 
 
@@ -93,7 +93,7 @@ typedef struct OSPiHandle_s {
 typedef struct {
     u8  type;
     u32 address;
-} OSPiInfo;
+} OsPiInfo;
 
 /*
  * Structure for I/O message block
@@ -103,10 +103,10 @@ typedef struct {
     u8           pri;       /* Message priority (High or Normal) */
     u8           status;    /* Return status */
     OSMesgQueue *retQueue;  /* Return message queue to notify I/O completion */
-} OSIoMesgHdr;
+} OsIoMesgHdr;
 
 typedef struct {
-    OSIoMesgHdr  hdr;       /* Message header */
+    OsIoMesgHdr  hdr;       /* Message header */
     void        *dramAddr;  /* RDRAM buffer address (DMA) */
     u32          devAddr;   /* Device buffer address (DMA) */
     u32          size;      /* DMA transfer size in bytes */
@@ -204,7 +204,7 @@ extern OSPiHandle *osCartRomInit(void);
 extern OSPiHandle *osLeoDiskInit(void);
 extern OSPiHandle *osDriveRomInit(void);
 
-extern s32 osEPiDeviceType(OSPiHandle *, OSPiInfo *);
+extern s32 osEPiDeviceType(OSPiHandle *, OsPiInfo *);
 extern s32 osEPiWriteIo(OSPiHandle *, u32 , u32 );
 extern s32 osEPiReadIo(OSPiHandle *, u32 , u32 *);
 extern s32 osEPiStartDma(OSPiHandle *, OSIoMesg *, s32);

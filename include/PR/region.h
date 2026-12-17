@@ -93,7 +93,7 @@ typedef struct _Region_s {
 	u16 	r_freeList;		/* point to array index of first 
 					   available memory buffer */
 	u16 	r_alignSize;		/* alignment size (# of bytes) */
-} OSRegion;
+} OsRegion;
 
 /*
  * Macro to simplify accessing region header structure

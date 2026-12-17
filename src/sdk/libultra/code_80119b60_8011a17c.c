@@ -36,8 +36,8 @@ ALSound *func_8011A260(ALSeqPlayer *player, u8 key, u8 velocity, u8 channel) {
 #include "sdk/sequence_events.h"
 
 f32 func_8011B4A0(s16);
-s32 func_8011D588(s32, void *, s16 *);
-s32 func_8011DA90(s32, void *, s32, f32, s32, s32, s32, s32);
+s32 audioAllocateVoice(s32, void *, s16 *);
+s32 audioStartVoice(s32, void *, s32, f32, s32, s32, s32, s32);
 
 void func_8011A35C(void *arg0, void *player) {
     struct {
@@ -118,11 +118,11 @@ void func_8011A35C(void *arg0, void *player) {
                         local.sp9E = 0;
                         local.spA0 = 0;
                         local.sp9C = (s16) (*(u8 *)((u8 *)(((*(s32 *)((u8 *)(player) + 0x60)) + temp_fp)) + 8));
-                        temp_v0_2 = func_8011A1F0(player, temp_s3 & 0xFF, temp_s4 & 0xFF, temp_t6 & 0xFF);
+                        temp_v0_2 = sequenceAllocateVoice(player, temp_s3 & 0xFF, temp_s4 & 0xFF, temp_t6 & 0xFF);
                         if (temp_v0_2 != NULL) {
                             temp_a1 = temp_v0_2 + 4;
                             local.sp34 = temp_a1;
-                            func_8011D588((*(s32 *)((u8 *)(player) + 0x14)), temp_a1, &local.sp9C);
+                            audioAllocateVoice((*(s32 *)((u8 *)(player) + 0x14)), temp_a1, &local.sp9C);
                             (*(void **)((u8 *)(temp_v0_2) + 0x20)) = temp_v0;
                             (*(s8 *)((u8 *)(temp_v0_2) + 0x34)) = 0;
                             if ((s32) (*(u8 *)((u8 *)(((*(s32 *)((u8 *)(player) + 0x60)) + temp_fp)) + 0xB)) >= 0x40) {
@@ -146,7 +146,7 @@ void func_8011A35C(void *arg0, void *player) {
                                         local.spB4 = 0x16;
                                         local.spB8 = temp_v0_2;
                                         local.spBC = local.sp84;
-                                        func_8011B60C(player + 0x48, &local.spB4, temp_v0_5);
+                                        audioPostEvent(player + 0x48, &local.spB4, temp_v0_5);
                                         (*(u8 *)((u8 *)(temp_v0_2) + 0x37)) = (u8) ((*(u8 *)((u8 *)(temp_v0_2) + 0x37)) | 1);
                                     }
                                 }
@@ -164,7 +164,7 @@ void func_8011A35C(void *arg0, void *player) {
                                         local.spB8 = temp_v0_2;
                                         local.spC0 = temp_t6;
                                         local.spBC = local.sp84;
-                                        func_8011B60C(temp_s5, &local.spB4, temp_v0_7);
+                                        audioPostEvent(temp_s5, &local.spB4, temp_v0_7);
                                         (*(u8 *)((u8 *)(temp_v0_2) + 0x37)) = (u8) ((*(u8 *)((u8 *)(temp_v0_2) + 0x37)) | 2);
                                     }
                                 }
@@ -174,36 +174,36 @@ void func_8011A35C(void *arg0, void *player) {
                             temp_s2_2 = (*(u8 *)((u8 *)(temp_v0_8) + 0xA));
                             temp_f20 = (*(f32 *)((u8 *)(temp_v0_8) + 0xC)) * (*(f32 *)((u8 *)(temp_v0_2) + 0x28)) * (*(f32 *)((u8 *)(temp_v0_2) + 0x2C));
                             temp_s4_2 = func_8011A134((void *)temp_v0_2, (void *)player) & 0xFF;
-                            func_8011DA90((*(s32 *)((u8 *)(player) + 0x14)), local.sp34, (*(s32 *)((u8 *)(temp_v0) + 8)), temp_f20, func_80119D14(temp_v0_2, player), temp_s4_2, (s32) temp_s2_2, (*(s32 *)((u8 *)((*(void **)((u8 *)(temp_v0) + 0))) + 0)));
+                            audioStartVoice((*(s32 *)((u8 *)(player) + 0x14)), local.sp34, (*(s32 *)((u8 *)(temp_v0) + 8)), temp_f20, sequenceVoiceGain(temp_v0_2, player), temp_s4_2, (s32) temp_s2_2, (*(s32 *)((u8 *)((*(void **)((u8 *)(temp_v0) + 0))) + 0)));
                             local.spB4 = 6;
                             local.spB8 = local.sp34;
                             local.spC0 = (*(u8 *)((u8 *)((*(void **)((u8 *)(temp_v0) + 0))) + 0xD));
                             local.spBC = (*(s32 *)((u8 *)((*(void **)((u8 *)(temp_v0) + 0))) + 4));
-                            func_8011B60C(temp_s5, &local.spB4, (*(s32 *)((u8 *)((*(void **)((u8 *)(temp_v0) + 0))) + 0)));
+                            audioPostEvent(temp_s5, &local.spB4, (*(s32 *)((u8 *)((*(void **)((u8 *)(temp_v0) + 0))) + 0)));
                             return;
                         }
                     }
                 }
             } else {
             case 0x80:
-                temp_v0_9 = func_8011A17C(player, temp_s3 & 0xFF, temp_t6 & 0xFF);
+                temp_v0_9 = sequenceFindVoice(player, temp_s3 & 0xFF, temp_t6 & 0xFF);
                 if (temp_v0_9 != NULL) {
                     if ((*(u8 *)((u8 *)(temp_v0_9) + 0x35)) == 2) {
                         (*(u8 *)((u8 *)(temp_v0_9) + 0x35)) = 4U;
                         return;
                     }
                     (*(u8 *)((u8 *)(temp_v0_9) + 0x35)) = 3U;
-                    func_80119D9C(player, temp_v0_9 + 4, (*(s32 *)((u8 *)(*(*(void ***)((u8 *)(temp_v0_9) + 0x20))) + 8)));
+                    sequenceReleaseVoice(player, temp_v0_9 + 4, (*(s32 *)((u8 *)(*(*(void ***)((u8 *)(temp_v0_9) + 0x20))) + 8)));
                     return;
                 }
             }
             break;
         case 0xA0:
-            temp_v0_10 = func_8011A17C(player, temp_s3 & 0xFF, temp_t6 & 0xFF);
+            temp_v0_10 = sequenceFindVoice(player, temp_s3 & 0xFF, temp_t6 & 0xFF);
             if (temp_v0_10 != NULL) {
                 (*(u8 *)((u8 *)(temp_v0_10) + 0x33)) = temp_s4;
                 temp_a0 = (*(s32 *)((u8 *)(temp_v0_10) + 0x24)) - (*(s32 *)((u8 *)(player) + 0x1C));
-                temp_a2_3 = func_80119D14(temp_v0_10, player);
+                temp_a2_3 = sequenceVoiceGain(temp_v0_10, player);
                 if (temp_a0 >= 0) {
                     var_v0 = temp_a0;
                 } else {
@@ -220,7 +220,7 @@ void func_8011A35C(void *arg0, void *player) {
                     if (temp_t6 == (*(u8 *)((u8 *)(var_s0) + 0x31))) {
                         (*(u8 *)((u8 *)(var_s0) + 0x33)) = temp_s3;
                         temp_a0_2 = (*(s32 *)((u8 *)(var_s0) + 0x24)) - (*(s32 *)((u8 *)(player) + 0x1C));
-                        temp_a2_4 = func_80119D14(var_s0, player);
+                        temp_a2_4 = sequenceVoiceGain(var_s0, player);
                         if (temp_a0_2 >= 0) {
                             var_v0_2 = temp_a0_2;
                         } else {
@@ -257,7 +257,7 @@ void func_8011A35C(void *arg0, void *player) {
                     do {
                         if ((temp_t6 == (*(u8 *)((u8 *)(var_s0_3) + 0x31))) && ((*(u8 *)((u8 *)(var_s0_3) + 0x34)) != 3)) {
                             temp_a0_3 = (*(s32 *)((u8 *)(var_s0_3) + 0x24)) - (*(s32 *)((u8 *)(player) + 0x1C));
-                            temp_a2_5 = func_80119D14(var_s0_3, player);
+                            temp_a2_5 = sequenceVoiceGain(var_s0_3, player);
                             if (temp_a0_3 >= 0) {
                                 var_v0_3 = temp_a0_3;
                             } else {
@@ -290,7 +290,7 @@ void func_8011A35C(void *arg0, void *player) {
                                     (*(u8 *)((u8 *)(var_s0_4) + 0x35)) = 0U;
                                 } else if (temp_v0_11 == 4) {
                                     (*(u8 *)((u8 *)(var_s0_4) + 0x35)) = 3U;
-                                    func_80119D9C(player, var_s0_4 + 4, (*(s32 *)((u8 *)(*(*(void ***)((u8 *)(var_s0_4) + 0x20))) + 8)));
+                                    sequenceReleaseVoice(player, var_s0_4 + 4, (*(s32 *)((u8 *)(*(*(void ***)((u8 *)(var_s0_4) + 0x20))) + 8)));
                                 }
                             }
                         }
@@ -353,7 +353,7 @@ void func_8011AB74(void) {
 #ifdef NON_MATCHING
 s32 func_8011A0BC(s16 *, void *);
 s32 func_8011B4F0(s32, s32);
-s32 func_8011B60C(s32, s16 *, s32);
+s32 audioPostEvent(s32, s16 *, s32);
 s32 func_8011D6E0(s32, s32 *);
 #include "sdk/audio_data.h"
 
@@ -418,23 +418,23 @@ ALMicroTime func_8011AB7C(void *arg0) {
                     local.sp4C = var_s5;
                     func_8011A35C(&local.sp88, arg0);
                     var_s5 = local.sp4C;
-                    func_80119FE0(arg0);
+                    sequencePostNextEvent(arg0);
                     break;
                 case 3:
                     func_8011A0BC(&local.sp88, arg0);
-                    func_80119FE0(arg0);
+                    sequencePostNextEvent(arg0);
                     break;
                 case 4:
                     (*(s32 *)((u8 *)(arg0) + 0x2C)) = 2;
                     local.sp88 = 0x10;
-                    func_8011B60C(var_s5, &local.sp88, 0x7FFFFFFF);
+                    audioPostEvent(var_s5, &local.sp88, 0x7FFFFFFF);
                     break;
                 }
             }
             break;
         case 9:
             local.spBC = 9;
-            func_8011B60C(var_s5, &local.spBC, (*(s32 *)((u8 *)(arg0) + 0x5C)));
+            audioPostEvent(var_s5, &local.spBC, (*(s32 *)((u8 *)(arg0) + 0x5C)));
             break;
         case 5:
             temp_s0 = (*(s32 **)((u8 *)(arg0) + 0x3C));
@@ -442,7 +442,7 @@ ALMicroTime func_8011AB7C(void *arg0) {
             func_8011D6E0((*(s32 *)((u8 *)(arg0) + 0x14)), temp_s0);
             temp_s1 = (*(s32 **)((u8 *)(temp_s0) + 0x10));
             if ((*(u8 *)((u8 *)(temp_s1) + 0x37)) != 0) {
-                func_8011B1A0(arg0, temp_s1);
+                sequenceStopOscillator(arg0, temp_s1);
             }
             func_80119F70(arg0, temp_s0);
             break;
@@ -455,7 +455,7 @@ ALMicroTime func_8011AB7C(void *arg0) {
             temp_s3 = (*(s32 *)((u8 *)(arg0) + 0x40));
             (*(u8 *)((u8 *)(temp_s1_2) + 0x30)) = (u8) (*(u8 *)((u8 *)(arg0) + 0x44));
             (*(s32 *)((u8 *)(temp_s1_2) + 0x24)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x1C)) + temp_s3);
-            audioScheduleVolume((*(s32 *)((u8 *)(arg0) + 0x14)), temp_s0_2, func_80119D14(temp_s1_2, arg0), temp_s3);
+            audioScheduleVolume((*(s32 *)((u8 *)(arg0) + 0x14)), temp_s0_2, sequenceVoiceGain(temp_s1_2, arg0), temp_s3);
             break;
         case 22:
             temp_s4 = (*(s32 *)((u8 *)(arg0) + 0x40));
@@ -463,7 +463,7 @@ ALMicroTime func_8011AB7C(void *arg0) {
             temp_s3_2 = (*(s32 (**)())((u8 *)arg0 + 0x74))(temp_s4, &local.spA8);
             (*(s8 *)((u8 *)(temp_s1_3) + 0x36)) = (s8) (u32) local.spA8;
             temp_a0_2 = (*(s32 *)((u8 *)(temp_s1_3) + 0x24)) - (*(s32 *)((u8 *)(arg0) + 0x1C));
-            temp_a2 = func_80119D14(temp_s1_3, arg0);
+            temp_a2 = sequenceVoiceGain(temp_s1_3, arg0);
             if (temp_a0_2 >= 0) {
                 var_v0 = temp_a0_2;
             } else {
@@ -473,7 +473,7 @@ ALMicroTime func_8011AB7C(void *arg0) {
             local.spBC = 0x16;
             local.spC0 = temp_s1_3;
             local.spC4 = temp_s4;
-            func_8011B60C(var_s5, &local.spBC, temp_s3_2);
+            audioPostEvent(var_s5, &local.spBC, temp_s3_2);
             break;
         case 23:
             temp_s4_2 = (*(s32 *)((u8 *)(arg0) + 0x40));
@@ -486,7 +486,7 @@ ALMicroTime func_8011AB7C(void *arg0) {
             local.spC0 = temp_s1_4;
             local.spC4 = temp_s4_2;
             local.spC8 = temp_s0_3;
-            func_8011B60C(var_s5, &local.spBC, temp_v0_2);
+            audioPostEvent(var_s5, &local.spBC, temp_v0_2);
             break;
         case 2:
             local.sp4C = var_s5;
@@ -498,7 +498,7 @@ ALMicroTime func_8011AB7C(void *arg0) {
         case 15:
             if ((*(s32 *)((u8 *)(arg0) + 0x2C)) != 1) {
                 (*(s32 *)((u8 *)(arg0) + 0x2C)) = 1;
-                func_80119FE0(arg0);
+                sequencePostNextEvent(arg0);
             }
             break;
         case 16:
@@ -509,7 +509,7 @@ ALMicroTime func_8011AB7C(void *arg0) {
                         func_8011DB80((*(s32 *)((u8 *)(arg0) + 0x14)), temp_s0_4);
                         func_8011D6E0((*(s32 *)((u8 *)(arg0) + 0x14)), temp_s0_4);
                         if ((*(u8 *)((u8 *)((*(s32 **)((u8 *)(arg0) + 0x64))) + 0x37)) != 0) {
-                            func_8011B1A0(arg0, (*(s32 **)((u8 *)(arg0) + 0x64)));
+                            sequenceStopOscillator(arg0, (*(s32 **)((u8 *)(arg0) + 0x64)));
                         }
                         func_80119F70(arg0, temp_s0_4);
                     } while ((*(s32 **)((u8 *)(arg0) + 0x64)) != NULL);
@@ -526,15 +526,15 @@ ALMicroTime func_8011AB7C(void *arg0) {
                 if (var_s1 != NULL) {
                     do {
                         temp_s0_5 = var_s1 + 4;
-                        if (func_80119EC8(arg0, temp_s0_5, 0xC350) != 0) {
-                            func_80119D9C(arg0, temp_s0_5, 0xC350);
+                        if (sequenceCheckRelease(arg0, temp_s0_5, 0xC350) != 0) {
+                            sequenceReleaseVoice(arg0, temp_s0_5, 0xC350);
                         }
                         var_s1 = *var_s1;
                     } while (var_s1 != NULL);
                 }
                 (*(s32 *)((u8 *)(arg0) + 0x2C)) = 2;
                 local.spBC = 0x10;
-                func_8011B60C(var_s5, &local.spBC, 0x7FFFFFFF);
+                audioPostEvent(var_s5, &local.spBC, 0x7FFFFFFF);
             }
             break;
         case 10:
@@ -543,7 +543,7 @@ ALMicroTime func_8011AB7C(void *arg0) {
             if (var_s1_2 != NULL) {
                 do {
                     temp_a0_3 = (*(s32 *)((u8 *)(var_s1_2) + 0x24)) - (*(s32 *)((u8 *)(arg0) + 0x1C));
-                    temp_a2_2 = func_80119D14(var_s1_2, arg0);
+                    temp_a2_2 = sequenceVoiceGain(var_s1_2, arg0);
                     if (temp_a0_3 >= 0) {
                         var_v0_2 = temp_a0_3;
                     } else {

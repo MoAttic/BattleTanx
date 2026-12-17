@@ -95,10 +95,10 @@ typedef struct {
 	u64	*yield_data_ptr;
 	u32	yield_data_size;
 
-} OSTask_t;
+} OsTaskData;
 
 typedef union {
-    OSTask_t		t;
+    OsTaskData		t;
     long long int	force_structure_alignment;
 } OSTask;
 

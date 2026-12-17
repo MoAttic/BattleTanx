@@ -189,15 +189,15 @@ s32 func_80120E48(DelayLine *line, s32 parameter, s32 *value) {
     case 4: tap->gain = *value; break;
     case 5:
         frequency = (f32)*value / 1000.0f;
-        tap->rate = (2.0 * frequency) / *(s32 *)(D_80145E10 + 0x44);
+        tap->rate = (2.0 * frequency) / ((AlSynth *)audioSynthDriver)->outputRate;
         break;
     case 6:
         tap->depth = (u32)(tap->output - tap->input) * ((f32)*value / D_auto_80075E90);
         break;
     case 7:
         if (tap->filter) {
-            tap->filter[0] = *value;
-            func_8011E6B0(tap->filter);
+            tap->filter->cutoff = *value;
+            audioSetFilterTaps(tap->filter);
         }
         break;
     }

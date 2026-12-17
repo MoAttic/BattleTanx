@@ -1,3 +1,4 @@
+#include "game/history_queue.h"
 #include "game/world_calls.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
@@ -12,84 +13,9 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-
-
-void func_800DDC60(void) {
-
-}
-
-float func_800DDC68(void) {
-    f32 temp_fv1;
-    f32 var_fv0;
-
-    temp_fv1 = (f32) D_80125858;
-    var_fv0 = D_80074394;
-    if (D_80074390 < temp_fv1) {
-        var_fv0 = temp_fv1 * D_80074398;
-    }
-    return var_fv0;
-}
-
 #include "shared/bt_span_1000_code_800dad5c.h"
-#include "span_1000/code_800dda08.h"
-#include "shared/bt_span_1000_code_800d1ad0.h"
-#include "game/sys_80076000.h"
-
-struct InlineBuffer;
-
-
-
-
-/* func_800DDCA4 -- initialises a header in place: its data pointer to just past the header, four halfwords to zero and the last to 0xF8; returns the header. */
-
-
-InlineBuffer *func_800DDCA4(InlineBuffer *arg0) {
-    arg0->unk0 = arg0->data;
-    arg0->unk4 = 0;
-    arg0->unk6 = 0;
-    arg0->unk8 = 0;
-    arg0->unkA = 0;
-    arg0->unkC = 0xF8;
-    return arg0;
-}
-
-u16 func_800DDCCC(U16HistoryQueue *ring, u16 index) {
-    if (index < ring->count) {
-        return ring->data[(ring->readIndex + index) % ring->capacity];
-    }
-    return 0;
-}
-
-u16 historyPeekLast(U16HistoryQueue *queue) {
-    u16 index;
-    u16 result;
-
-    if (!queue->count) {
-        return 0;
-    }
-    index = queue->count - 1;
-    if (index < queue->count) {
-        result = queue->data[(queue->readIndex + index) % queue->capacity];
-    } else {
-        result = 0;
-    }
-    return result;
-}
 
 #ifdef NON_MATCHING
-void historyCheckBlocked(U16HistoryQueue *queue) {
-    u16 i;
-    u16 edge;
-
-    queue->blocked = 1;
-    for (i = 0; i < queue->count; i++) {
-        edge = queue->data[(queue->readIndex + i) % queue->capacity];
-        if (meshCellEnabled(edge / 3)) {
-            queue->blocked = 0;
-        }
-    }
-}
-
 s32 func_800DDE88(U16HistoryQueue *queue, s32 amount) {
     u16 skip = amount;
 
@@ -107,7 +33,6 @@ s32 func_800DDE88(U16HistoryQueue *queue, s32 amount) {
     return 1;
 }
 #else
-INCLUDE_ASM("span_1000", historyCheckBlocked);
 INCLUDE_ASM("span_1000", func_800DDE88);
 #endif
 

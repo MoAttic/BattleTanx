@@ -2,6 +2,7 @@
 #define SDK_PAK_DIRECTORY_H
 
 #include "sdk/controller_io.h"
+#include "sdk/pak_select_bank.h"
 
 typedef union {
     u16 value;
@@ -31,7 +32,6 @@ s32 func_80115A24(OSPfs *);
 s32 pakFollowPage(OSPfs *, u8 *, u16 *, u16 *);
 s32 func_801175A4(OSPfs *, PakReferenceMap *);
 s32 func_80117758(OSPfs *, PakPage, PakReferenceMap *);
-s32 pakSelectBank(OSPfs *);
 s32 func_80118410(OSPfs *, u16, u32, u8 *, u8 *, s32 *);
 s32 func_801163F0(OSPfs *, u16 *, u8, u16 *, u8, u16 *, s32);
 s32 pakSumPage(OSPfs *, u8, u16 *, u8);

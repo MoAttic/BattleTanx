@@ -24,7 +24,7 @@ u16 *func_8007D998(void) {
     void *temp_v1_4;
 
     frameAcquireBuffer();
-    framebuffer = func_8007E150((*(s16 *)((u8 *)(D_801257C8) + 0xC0)));
+    framebuffer = frameBufferPixels(((FrameLists *)D_801257C8)->available);
     temp_v1 = D_801257C8 + (((*(u16 *)((u8 *)(D_801257C8) + 0xD0)) * 0x18) + 0x90);
     sp10 = temp_v1;
     sp14 = D_801257C8 + 0xD8;

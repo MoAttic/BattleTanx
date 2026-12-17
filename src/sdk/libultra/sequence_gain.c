@@ -1,6 +1,7 @@
+#include "sdk/sequence_gain.h"
 #include "sdk/sequence_events.h"
 
-s16 func_80119D14(ALVoiceState *voice, ALSeqPlayer *player) {
+s16 sequenceVoiceGain(AlVoiceState *voice, ALSeqPlayer *player) {
     s32 gain, volume;
 
     gain = voice->tremelo * voice->velocity * voice->envGain;

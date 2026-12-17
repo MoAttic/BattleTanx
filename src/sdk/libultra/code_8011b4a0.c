@@ -60,8 +60,8 @@ void func_8011B4F0(void *arg0, s16 arg1) {
                 if (next != NULL) {
                     next->value08 = (s32) (next->value08 + event->value08);
                 }
-                func_8011C150(event);
-                func_8011C180(event, arg0);
+                audioUnlinkNode(event);
+                audioLinkNode(event, arg0);
             }
             event = next;
         } while (next != NULL);

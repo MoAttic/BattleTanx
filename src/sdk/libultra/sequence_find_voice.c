@@ -1,7 +1,8 @@
+#include "sdk/sequence_find_voice.h"
 #include "sdk/sequence_events.h"
 
-ALVoiceState *func_8011A17C(ALSeqPlayer *player, u8 key, u8 channel) {
-    ALVoiceState *voice;
+AlVoiceState *sequenceFindVoice(ALSeqPlayer *player, u8 key, u8 channel) {
+    AlVoiceState *voice;
 
     for (voice = player->vAllocHead; voice; voice = voice->next) {
         if (voice->key == key && voice->channel == channel) {

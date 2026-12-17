@@ -11,7 +11,8 @@ typedef struct AudioSource {
 } AudioSource;
 
 typedef struct AudioVoice {
-    u8 reserved00[12];
+    AlLink node;
+    AlVoice *owner;
     AudioSource *filter;
     u8 reserved10[0xC8];
     s32 offset;

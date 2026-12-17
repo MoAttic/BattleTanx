@@ -338,7 +338,7 @@ s32 func_800A95C0(s32 arg0, void *arg1, s32 *arg2) {
     var_s2 = 0;
     *arg2 = 0;
 loop_1:
-    var_s0 = func_80116720(&D_802DF3A0[arg0 - 1], var_s2, var_s1);
+    var_s0 = pakGetFileState(&D_802DF3A0[arg0 - 1], var_s2, var_s1);
     if (var_s0 == 0) {
         *arg2 += 1;
         goto block_5;

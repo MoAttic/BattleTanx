@@ -6,5 +6,5 @@ void func_8011B920(u8 *arg0, s32 arg1) {
 
     event.type = 0xE;
     event.payload.words[0] = arg1;
-    func_8011B60C(arg0 + 0x48, &event.type, 0);
+    audioPostEvent(arg0 + 0x48, &event.type, 0);
 }

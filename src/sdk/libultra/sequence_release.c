@@ -1,24 +1,25 @@
+#include "sdk/sequence_release.h"
 #include "sdk/voice_lists.h"
 #include "sdk/libultra.h"
 #include "sdk/sequence_events.h"
 #include "game/mapped_calls.h"
 #include "game/sys_8011C210.h"
 
-void func_80119D9C(ALSeqPlayer *player, ALVoice *voice, s32 delta) {
-    ALEvent event;
+void sequenceReleaseVoice(ALSeqPlayer *player, AlVoice *voice, s32 delta) {
+    AlEvent event;
     s32 reserved;
-    ALVoiceState *state = voice->clientPrivate;
-    ALEventListItem *item, *next;
+    AlVoiceState *state = voice->clientPrivate;
+    AlEventListItem *item, *next;
 
     if (!state->envPhase) {
-        for (item = (ALEventListItem *)player->evtq.allocList.next; item; item = next) {
-            next = (ALEventListItem *)item->node.next;
+        for (item = (AlEventListItem *)player->evtq.allocList.next; item; item = next) {
+            next = (AlEventListItem *)item->node.next;
             if (item->evt.type == 6 && item->evt.msg.vol.voice == voice) {
                 if (next) {
                     next->delta += item->delta;
                 }
-                func_8011C150((struct ListNode *)&item->node);
-                func_8011C180((struct ListNode *)&item->node, (struct ListNode *)&player->evtq.freeList);
+                audioUnlinkNode((struct ListNode *)&item->node);
+                audioLinkNode((struct ListNode *)&item->node, (struct ListNode *)&player->evtq.freeList);
             }
         }
     }
@@ -26,9 +27,9 @@ void func_80119D9C(ALSeqPlayer *player, ALVoice *voice, s32 delta) {
     state->envPhase = 3;
     state->envGain = 0;
     state->envEndTime = player->curTime + delta;
-    func_8011D950(player->drvr, voice, 0);
+    audioSetPriority(player->drvr, (AudioParameter *)voice, 0);
     audioScheduleVolume((struct AudioClock *)player->drvr, (struct AudioParameter *)voice, 0, delta);
     event.type = 5;
     event.msg.note.voice = voice;
-    func_8011B60C((u8 *)&player->evtq, &event.type, delta);
+    audioPostEvent((u8 *)&player->evtq, &event.type, delta);
 }

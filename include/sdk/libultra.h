@@ -3,6 +3,7 @@
 void func_8011C1A4(int arg0);
 
 #include "shared/audio_callbacks.h"
+#include "sdk/pak_select_bank.h"
 #include "shared/bt_span_1000_code_80091a60.h"
 #pragma once
 
@@ -24,10 +25,7 @@ struct Header {
     unsigned short unk_1E;
 };
 
-extern int pakSelectBank(OSPfs *ctx);
-
 extern int pakChecksumId(Header *h, unsigned short *a, unsigned short *b);
-
 
 #pragma once
 
@@ -108,7 +106,6 @@ struct ChainNode {
     struct ChainNode *next;
 };
 
-
 struct B {
     char pad0[0x60];
     struct Elem *unk60;
@@ -166,22 +163,12 @@ extern void func_8011F7F0(struct CallbackRecord *arg0, int (*arg1)(), int (*arg2
 
 Acmd *audioMixSources(AudioBufferList *list, s32 offset, s32 samples, s32 time, Acmd *commands);
 
-
 #include <ultra64.h>
 #pragma once
 
-typedef struct ListNode ListNode;
-
 #include "sdk/voice_lists.h"
 
-struct ListNode {
-    struct ListNode *prev;
-    struct ListNode *next;
-};
-
-struct ListNode;
-
-extern s32 D_80145E10;
+extern s32 audioSynthDriver;
 
 extern void func_8011DFE0(void *, void *);
 

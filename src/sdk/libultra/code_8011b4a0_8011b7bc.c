@@ -12,7 +12,7 @@ struct Shape_func_8011B7BC;
 
 
 /* func_8011B7BC -- clears the five words at the head of the accumulator, then walks `count`
- * consecutive 0x1C-byte entries and hands each one, with the accumulator, to func_8011C180. The
+ * consecutive 0x1C-byte entries and hands each one, with the accumulator, to audioLinkNode. The
  * five sw of $zero fix the head as five words; the 0x1C add per iteration fixes the entry stride.
  */
 
@@ -34,7 +34,7 @@ void func_8011B7BC(struct Accum *accum, struct Shape_func_8011B7BC *entries, int
     if (count > 0) {
         entry = entries;
         do {
-            func_8011C180(entry, accum);
+            audioLinkNode(entry, accum);
             i++;
             entry++;
         } while (i < count);

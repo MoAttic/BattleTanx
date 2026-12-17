@@ -23,9 +23,9 @@ s32 func_8011B730(void *arg0, s16 *arg1) {
     mask = osSetIntMask(1);
     node = arg0Record->value08;
     if (node != NULL) {
-        func_8011C150((ListNode *)node);
-        func_8011B830(node + 0xC, arg1, 0x10);
-        func_8011C180((ListNode *)node, arg0);
+        audioUnlinkNode((ListNode *)node);
+        audioCopyBytes(node + 0xC, arg1, 0x10);
+        audioLinkNode((ListNode *)node, arg0);
         delta = ((Record8011B730B *)node)->value08;
     } else {
         *arg1 = -1;

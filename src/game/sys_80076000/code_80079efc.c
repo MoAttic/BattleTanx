@@ -104,7 +104,7 @@ s32 func_8007A178(void) {
     *head = 0;
     D_80150398 = 0;
     do {
-        func_8011C180(&next->link, &curr->link);
+        audioLinkNode(&next->link, &curr->link);
         *(s32 *)(D_801503A8 + offset) = audioHeapAllocate(0, 0, &D_80150340, 1, size);
         curr++;
         next++;

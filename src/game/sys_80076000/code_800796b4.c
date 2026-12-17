@@ -23,7 +23,7 @@ s32 func_800796F0(s32 arg0, s32 arg1) {
     u16 var_a1;
 
     temp_s1 = arg0 * 4;
-    var_s3 = func_8011C210(D_80150380, (*(s32 *)((u8 *)((temp_s1 + D_auto_80150390)) + 0x10)));
+    var_s3 = soundAllocateSlot(D_80150380, (*(s32 *)((u8 *)((temp_s1 + D_auto_80150390)) + 0x10)));
     var_s0 = 0;
     if (var_s3 == -1) {
         var_s2 = D_801B4A58;
@@ -42,7 +42,7 @@ block_9:
             }
         } else {
             func_8011C2B0(D_80150380, var_s0);
-            var_s3 = func_8011C210(D_80150380, (*(s32 *)((u8 *)((temp_s1 + D_auto_80150390)) + 0x10)));
+            var_s3 = soundAllocateSlot(D_80150380, (*(s32 *)((u8 *)((temp_s1 + D_auto_80150390)) + 0x10)));
         }
         var_v0 = var_s3 << 0x10;
         if (var_s3 != -1) {

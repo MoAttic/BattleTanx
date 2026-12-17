@@ -35,9 +35,9 @@ u32 func_8007A7E0(u32 address, u32 length) {
 
     buffer = D_80152F84.firstFree;
     D_80152F84.firstFree = (AudioDmaBuffer *)buffer->link.prev;
-    func_8011C150(&buffer->link);
+    audioUnlinkNode(&buffer->link);
     if (before) {
-        func_8011C180(&buffer->link, &before->link);
+        audioLinkNode(&buffer->link, &before->link);
     } else {
         buffer->link.prev = (ListNode *)D_80152F84.firstUsed;
         buffer->link.next = NULL;

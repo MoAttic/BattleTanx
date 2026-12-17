@@ -9,7 +9,7 @@ void func_8011DA00(AudioClock *clock, AudioParameter *parameter, s32 value) {
     if (!parameter->voice) {
         return;
     }
-    update = (AudioUpdate *)func_8011DD10();
+    update = (AudioUpdate *)audioAllocateUpdate();
     if (update) {
         update->time = clock->time + parameter->voice->offset;
         update->type = 14;

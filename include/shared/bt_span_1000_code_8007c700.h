@@ -1,7 +1,6 @@
 #ifndef SHARED_BT_SPAN_1000_CODE_8007C700_H
 #define SHARED_BT_SPAN_1000_CODE_8007C700_H
 #include <ultra64.h>
-extern void func_8007E140(void *arg0);
 
 
 

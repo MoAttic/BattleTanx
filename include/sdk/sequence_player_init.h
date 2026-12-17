@@ -1,0 +1,12 @@
+#ifndef SDK_SEQUENCE_PLAYER_INIT_H
+#define SDK_SEQUENCE_PLAYER_INIT_H
+
+#include <ultra64.h>
+
+enum {
+    SEQUENCE_DEFAULT_TICK_US = 488,
+    SEQUENCE_FRAME_US = 16000,
+    SEQUENCE_MAX_VOLUME = 0x7FFF
+};
+
+#endif

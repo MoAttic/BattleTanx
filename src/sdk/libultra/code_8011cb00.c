@@ -7,5 +7,5 @@ void soundPlayerSetPitch(SlotTable *player, f32 arg1) {
     event.type = 4;
     event.payload.sound.slot = (s32)&slots[player->current];
     event.payload.sound.value.pitch = arg1;
-    func_8011B60C((u8 *)player + 0x14, &event.type, 0);
+    audioPostEvent((u8 *)player + 0x14, &event.type, 0);
 }

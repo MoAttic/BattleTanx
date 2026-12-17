@@ -32,7 +32,7 @@ typedef struct SynthDriver {
 } SynthDriver;
 
 u64 *func_8011DD48(u64 *commandList, s32 *commandCount, u32 outputBuffer, s16 samples) {
-    SynthDriver *driver = (SynthDriver *)D_80145E10;
+    SynthDriver *driver = (SynthDriver *)audioSynthDriver;
     SynthClient *client, *next;
     AudioSource *output;
     Acmd *cmd = (Acmd *)commandList;
@@ -133,7 +133,7 @@ void func_8011DFE0(void *arg0, void *arg1) {
         var_s3 = temp_v0_2 + 0x10 / sizeof(s32);
         sp48 = arg0 + 4;
         do {
-            func_8011C180(var_s0, sp48);
+            audioLinkNode(var_s0, sp48);
             (*(s32 *)((u8 *)(var_s0) + 8)) = 0;
             func_8011E564((void *)var_s3, *(s32 (**)(void *))((u8 *)arg0 + 0x24), temp_s7);
             func_8011F810(var_s3, 1, 0);

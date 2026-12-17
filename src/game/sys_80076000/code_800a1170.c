@@ -83,7 +83,7 @@ void func_800A1170(void *arg0) {
             var_s3 += 1;
         } while ((var_s3 & 0xFFFF) < temp_v0);
     }
-    if ((f32) (s32) ((f32) (D_80125858 * D_80125858) * 0.92f) < var_f20) {
+    if ((f32) (s32) ((f32) (viewDistance * viewDistance) * 0.92f) < var_f20) {
         arg0Record->value2E = 0xFF;
         return;
     }

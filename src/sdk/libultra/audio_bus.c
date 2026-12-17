@@ -1,17 +1,6 @@
+#include "sdk/audio_bus.h"
 #include "sdk/voice_commands.h"
-#include "sdk/audio_filters.h"
-
-typedef struct AudioBus {
-    u8 reserved00[0x20];
-    FilterState filter;
-    u8 reserved38[0x14];
-} AudioBus;
-
-typedef struct AudioBusOwner {
-    u8 reserved00[0x30];
-    AudioBufferList *list;
-    AudioBus *buses;
-} AudioBusOwner;
+#include "sdk/filter_taps.h"
 
 FilterState *func_801214C0(AudioBusOwner *owner, s16 index, void *config, void *heap) {
     func_8011E750(&owner->buses[index].filter, config, heap);

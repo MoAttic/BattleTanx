@@ -1,6 +1,7 @@
+#include "sdk/pak_file_state.h"
 #include "sdk/pak_directory.h"
 
-s32 func_80116720(OSPfs *pak, s32 index, OSPfsState *state) {
+s32 pakGetFileState(OSPfs *pak, s32 index, OsPfsState *state) {
     s32 result, pages;
     PakPage inode[128];
     PakEntry entry;

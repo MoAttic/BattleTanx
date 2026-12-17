@@ -1,18 +1,21 @@
+#include "sdk/vi_manager_main.h"
+#include "sdk/device_state.h"
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
-#include "sdk/device_state.h"
-
 void viMgrMain(void *argument) {
-    OSDevMgr *manager = argument;
-    VideoContext *current = __osViGetCurrentContext();
+    VideoContext *current;
+    OSDevMgr *manager;
     OSMesg message = NULL;
-    u32 previous;
+    s32 resetClock = 0;
+    u32 count;
 
+    current = __osViGetCurrentContext();
     D_auto_803C8870 = current->retraceCount;
     if (!D_auto_803C8870) {
         D_auto_803C8870 = 1;
     }
+    manager = argument;
     for (;;) {
         osRecvMesg(manager->evtQueue, &message, OS_MESG_BLOCK);
         switch (((OSIoMesg *)message)->hdr.type) {
@@ -26,9 +29,15 @@ void viMgrMain(void *argument) {
                 D_auto_803C8870 = current->retraceCount;
             }
             D_auto_803C764C++;
-            previous = D_auto_803C7648;
+            if (resetClock) {
+                count = osGetCount();
+                D_auto_803C7640 = count;
+                resetClock = 0;
+            }
+            count = D_auto_803C7648;
             D_auto_803C7648 = osGetCount();
-            D_auto_803C7640 += D_auto_803C7648 - previous;
+            count = D_auto_803C7648 - count;
+            D_auto_803C7640 += count;
             break;
         case OS_MESG_TYPE_COUNTER:
             __osTimerInterrupt();

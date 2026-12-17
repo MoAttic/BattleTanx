@@ -13,6 +13,6 @@ void func_8011CA30(void *arg0) {
     if ((*(s32 *)((u8 *)((((*(s32 *)((u8 *)(arg0) + 0x3C)) * 0x30) + temp_v0)) + 0x28)) == 0) {
         event.type = 0;
         event.payload.sound.slot = ((*(s32 *)((u8 *)(arg0) + 0x3C)) * 0x30) + temp_v0;
-        func_8011B60C((u8 *)arg0 + 0x14, &event.type, 0);
+        audioPostEvent((u8 *)arg0 + 0x14, &event.type, 0);
     }
 }

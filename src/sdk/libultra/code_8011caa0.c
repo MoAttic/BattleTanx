@@ -7,5 +7,5 @@ void func_8011CAA0(SlotTable *player, u8 arg1) {
     event.type = 8;
     event.payload.sound.slot = (s32)&slots[player->current];
     event.payload.sound.value.pan = arg1;
-    func_8011B60C((u8 *)player + 0x14, &event.type, 0);
+    audioPostEvent((u8 *)player + 0x14, &event.type, 0);
 }

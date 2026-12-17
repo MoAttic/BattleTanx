@@ -71,7 +71,7 @@ typedef struct {
   	u16 	company_code;
   	char  	ext_name[4];
   	char 	game_name[16];
-} OSPfsState;
+} OsPfsState;
 
 
 #endif /* defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS) */
@@ -183,7 +183,7 @@ extern s32 osPfsAllocateFile(OSPfs *, u16, u32, u8 *, u8 *, int, s32 *);
 extern s32 osPfsFindFile(OSPfs *, u16, u32, u8 *, u8 *, s32 *);
 extern s32 osPfsDeleteFile(OSPfs *, u16, u32, u8 *, u8 *);
 extern s32 osPfsReadWriteFile(OSPfs *, s32, u8, int, int, u8 *);
-extern s32 osPfsFileState(OSPfs *, s32, OSPfsState *);
+extern s32 osPfsFileState(OSPfs *, s32, OsPfsState *);
 extern s32 osPfsGetLabel(OSPfs *, u8 *, int *);
 extern s32 osPfsSetLabel(OSPfs *, u8 *);
 extern s32 osPfsIsPlug(OSMesgQueue *, u8 *);

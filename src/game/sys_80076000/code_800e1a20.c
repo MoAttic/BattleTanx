@@ -49,7 +49,7 @@ NavigationItem *func_800E1A84(CombatUnit *unit) {
     s16 id;
     u16 cell;
 
-    func_800DDCA4(&buffer.header);
+    historyInitBuffer(&buffer.header);
     point[1] = unit->position[0];
     point[0] = unit->position[2];
     for (id = D_803B8240; id != -1; id = D_803B8248[id].next) {
@@ -174,7 +174,7 @@ block_16:
             ((Record800E1D40C *)temp_s1)->value15 = 0;
             ((Record800E1D40C *)temp_s1)->value10 = 0;
             if ((var_a2 == 0) || (func_800DDE88(temp_s0, 1) != 0)) {
-                temp_v0 = func_800DDCCC(temp_s0, 0);
+                temp_v0 = historyAt(temp_s0, 0);
                 temp_s0_2 = temp_v0 & 0xFFFF;
                 if (temp_s0_2 != 0) {
                     func_800E0B00(temp_s0_2, temp_s1);

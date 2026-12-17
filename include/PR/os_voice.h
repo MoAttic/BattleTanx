@@ -29,7 +29,7 @@ typedef struct {		/* Voice Recognition System */
   int		__channel;	/* Controller Port # */
   s32		__mode;
   u8		cmd_status;	/* Command Status */
-} OSVoiceHandle;
+} OsVoiceHandle;
 
 typedef struct {		/* Voice Recognition System */
   u16	warning;
@@ -39,7 +39,7 @@ typedef struct {		/* Voice Recognition System */
   u16	voice_time;
   u16	answer[5];
   u16	distance[5];
-} OSVoiceData;
+} OsVoiceData;
 	
 
 #endif /* defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS) */
@@ -87,15 +87,15 @@ typedef struct {		/* Voice Recognition System */
  */
 
 /* Voice Recognition System */
-extern s32 osVoiceInit(OSMesgQueue *, OSVoiceHandle *, int);
+extern s32 osVoiceInit(OSMesgQueue *, OsVoiceHandle *, int);
 extern s32 osVoiceCheckWord(u8 *data);
-extern s32 osVoiceClearDictionary(OSVoiceHandle *, u8);
-extern s32 osVoiceControlGain(OSVoiceHandle *, s32, s32);
-extern s32 osVoiceSetWord(OSVoiceHandle *, u8 *);
-extern s32 osVoiceStartReadData(OSVoiceHandle *);
-extern s32 osVoiceStopReadData(OSVoiceHandle *);
-extern s32 osVoiceGetReadData(OSVoiceHandle *, OSVoiceData *);
-extern s32 osVoiceMaskDictionary(OSVoiceHandle *, u8 *, int);
+extern s32 osVoiceClearDictionary(OsVoiceHandle *, u8);
+extern s32 osVoiceControlGain(OsVoiceHandle *, s32, s32);
+extern s32 osVoiceSetWord(OsVoiceHandle *, u8 *);
+extern s32 osVoiceStartReadData(OsVoiceHandle *);
+extern s32 osVoiceStopReadData(OsVoiceHandle *);
+extern s32 osVoiceGetReadData(OsVoiceHandle *, OsVoiceData *);
+extern s32 osVoiceMaskDictionary(OsVoiceHandle *, u8 *, int);
 extern void osVoiceCountSyllables(u8 *, u32 *);
 
 

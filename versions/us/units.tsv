@@ -34,7 +34,8 @@ game/sys_80076000/frame_setup.c	main	0x8007d850	0x8007d998	code
 game/sys_80076000/frame_submit.c	main	0x8007d998	0x8007dbc4	code
 game/sys_80076000/frame_limit.c	main	0x8007dbc4	0x8007dc5c	code
 game/sys_80076000/frame_commands.c	main	0x8007dc5c	0x8007e138	code
-game/sys_80076000/code_8007e140.c	main	0x8007e140	0x80083394	code
+game/sys_80076000/frame_lists.c	main	0x8007e140	0x8007e320	code
+game/sys_80076000/code_8007e140.c	main	0x8007e320	0x80083394	code
 game/sys_80076000/code_80083394.c	main	0x80083394	0x8008633c	code
 game/sys_80076000/code_80086378.c	main	0x80086378	0x800863f4	code
 game/sys_80076000/code_800863f4.c	main	0x800863f4	0x80086b48	code
@@ -118,7 +119,8 @@ game/sys_80076000/code_800d1ebc.c	main	0x800d1ebc	0x800d3d10	code
 game/sys_80076000/code_800d3d10.c	main	0x800d3d10	0x800d9074	code
 game/sys_80076000/code_800d9080.c	main	0x800d9080	0x800dd798	code
 game/sys_80076000/code_800dd970.c	main	0x800dd970	0x800ddc5c	code
-game/sys_80076000/code_800ddc60.c	main	0x800ddc60	0x800df214	code
+game/sys_80076000/history_queue.c	main	0x800ddc60	0x800dde88	code
+game/sys_80076000/code_800ddc60.c	main	0x800dde88	0x800df214	code
 game/sys_80076000/code_800df214.c	main	0x800df214	0x800e0b00	code
 game/sys_80076000/code_800e0b00.c	main	0x800e0b00	0x800e16dc	code
 game/sys_80076000/mesh_midpoint.c	main	0x800e16dc	0x800e1710	code
@@ -211,7 +213,7 @@ sdk/libultra/thread_queue.s	main	0x80111dbc	0x80111fa0	code
 sdk/libultra/code_80111fa0.c	main	0x80111fa0	0x801120a0	code
 sdk/libultra/code_801120a0.c	main	0x801120a0	0x80112130	code
 sdk/libgultra/osGetCount.s	main	0x80112130	0x80112140	code
-sdk/libultra/code_80112140.c	main	0x80112140	0x801121a0	code
+sdk/libultra/audio_heap_allocate.c	main	0x80112140	0x801121a0	code
 sdk/libultra/code_801121a0.c	main	0x801121a0	0x801121e0	code
 sdk/libultra/code_801121e0.c	main	0x801121e0	0x80112470	code
 sdk/libgultra/__osGetSR.s	main	0x80112470	0x80112480	code
@@ -221,7 +223,7 @@ sdk/libultra/osInvalDCache.s	main	0x801124c0	0x80112570	code
 sdk/libultra/osInvalICache.s	main	0x80112570	0x801125f0	code
 sdk/libultra/code_801125f0.c	main	0x801125f0	0x80112d7c	code
 sdk/libultra/leo_resume.c	main	0x80112d7c	0x80112e70	code
-sdk/libultra/code_80112e70.c	main	0x80112e70	0x801130a0	code
+sdk/libultra/epi_raw.c	main	0x80112e70	0x801130a0	code
 sdk/libultra/code_801130a0.c	main	0x801130a0	0x801131a0	code
 sdk/libultra/code_801131a0.c	main	0x801131a0	0x80113338	code
 sdk/libultra/divide_short.c	main	0x80113338	0x80113398	code
@@ -248,7 +250,7 @@ sdk/libultra/code_801153b0_80115d7c.c	main	0x80115d7c	0x8011609c	code
 sdk/libultra/pak_select_bank.c	main	0x8011609c	0x80116110	code
 sdk/libultra/code_80116110.c	main	0x80116110	0x80116628	code
 sdk/libultra/pak_sum_page.c	main	0x80116628	0x80116720	code
-sdk/libultra/code_80116720.c	main	0x80116720	0x80116a10	code
+sdk/libultra/pak_file_state.c	main	0x80116720	0x80116a10	code
 sdk/libultra/pak_free_space.c	main	0x80116a10	0x80116b60	code
 sdk/libultra/code_80116b60.c	main	0x80116b60	0x80116c70	code
 sdk/libultra/code_80116c70.c	main	0x80116c70	0x80116ee0	code
@@ -283,7 +285,7 @@ sdk/libultra/sequence_division.c	main	0x80119b50	0x80119b60	code
 sdk/libultra/code_80119b60.c	main	0x80119b60	0x80119c34	code
 sdk/libultra/code_80119b60_80119c34.c	main	0x80119c34	0x80119ce8	code
 sdk/libultra/code_80119b60_80119ce8.c	main	0x80119ce8	0x80119d14	code
-sdk/libultra/code_80119b60_80119d14.c	main	0x80119d14	0x80119d9c	code
+sdk/libultra/sequence_gain.c	main	0x80119d14	0x80119d9c	code
 sdk/libultra/sequence_release.c	main	0x80119d9c	0x80119ec8	code
 sdk/libultra/sequence_release_check.c	main	0x80119ec8	0x80119f70	code
 sdk/libultra/code_80119b60_80119f70.c	main	0x80119f70	0x80119fe0	code
@@ -321,8 +323,9 @@ sdk/libultra/code_8011be10.c	main	0x8011be10	0x8011bfd0	code
 sdk/libultra/si_raw_dma.c	main	0x8011bfd0	0x8011c07c	code
 sdk/libultra/code_8011c080.c	main	0x8011c080	0x8011c0b0	code
 sdk/libultra/code_8011c0b0.c	main	0x8011c0b0	0x8011c150	code
-sdk/libultra/code_8011c150.c	main	0x8011c150	0x8011c210	code
-sdk/libultra/code_8011c210.c	main	0x8011c210	0x8011c2b0	code
+sdk/libultra/audio_links.c	main	0x8011c150	0x8011c1a4	code
+sdk/libultra/code_8011c150.c	main	0x8011c1a4	0x8011c210	code
+sdk/libultra/sound_slot.c	main	0x8011c210	0x8011c2b0	code
 sdk/libultra/code_8011c2b0.c	main	0x8011c2b0	0x8011c300	code
 sdk/libultra/code_8011c300.c	main	0x8011c300	0x8011c320	code
 sdk/libultra/code_8011c320.c	main	0x8011c320	0x8011ca30	code
@@ -348,15 +351,16 @@ sdk/libultra/copy_bytes.c	main	0x8011d3b0	0x8011d3dc	code
 sdk/libultra/code_8011d1a0_8011d3dc.c	main	0x8011d3dc	0x8011d404	code
 sdk/libultra/code_8011d1a0_8011d404.c	main	0x8011d404	0x8011d450	code
 sdk/libultra/code_8011d450.c	main	0x8011d450	0x8011d4a0	code
-sdk/libultra/voice_pool.c	main	0x8011d4a0	0x8011d6d0	code
+sdk/libultra/voice_pool.c	main	0x8011d4a0	0x8011d588	code
+sdk/libultra/voice_allocate.c	main	0x8011d588	0x8011d6d0	code
 sdk/libultra/code_8011d6d0.c	main	0x8011d6d0	0x8011d6d8	code
 sdk/libultra/code_8011d6e0.c	main	0x8011d6e0	0x8011d790	code
 sdk/libultra/voice_priority.c	main	0x8011d790	0x8011d830	code
 sdk/libultra/code_8011d830.c	main	0x8011d830	0x8011d8c0	code
 sdk/libultra/code_8011d8c0.c	main	0x8011d8c0	0x8011d950	code
-sdk/libultra/code_8011d950.c	main	0x8011d950	0x8011da00	code
+sdk/libultra/voice_volume.c	main	0x8011d950	0x8011da00	code
 sdk/libultra/code_8011da00.c	main	0x8011da00	0x8011da90	code
-sdk/libultra/code_8011da90.c	main	0x8011da90	0x8011db80	code
+sdk/libultra/voice_start.c	main	0x8011da90	0x8011db80	code
 sdk/libultra/code_8011db80.c	main	0x8011db80	0x8011dc00	code
 sdk/libultra/code_8011dc00.c	main	0x8011dc00	0x8011dc60	code
 sdk/libultra/voice_lists.c	main	0x8011dc60	0x8011dd40	code

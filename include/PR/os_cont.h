@@ -68,7 +68,7 @@ typedef struct {
         u8      addressCrc;             /* CRC code for address */
 	u8      dataCrc;                /* CRC code for data */
 	u8	errno;
-} OSContRamIo;
+} OsContRamIo;
 
 
 #endif /* defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS) */
@@ -187,7 +187,7 @@ typedef struct {
 
 /* Controller interface */
 
-extern s32		osContInit(OSMesgQueue *, u8 *, OSContStatus *);
+#include "sdk/controller_init.h"
 extern s32		osContReset(OSMesgQueue *, OSContStatus *);
 extern s32		osContStartQuery(OSMesgQueue *);
 extern s32		osContStartReadData(OSMesgQueue *);

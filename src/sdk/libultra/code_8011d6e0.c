@@ -13,7 +13,7 @@ void func_8011D6E0(void *arg0, void *arg1) {
     temp_a2 = (*(void **)((u8 *)(arg1) + 8));
     if (temp_a2 != NULL) {
         if ((*(s32 *)((u8 *)(temp_a2) + 0xD8)) != 0) {
-            temp_v0 = func_8011DD10();
+            temp_v0 = audioAllocateUpdate();
             if (temp_v0 != NULL) {
                 (*(s32 *)((u8 *)(temp_v0) + 4)) = (s32) ((*(s32 *)((u8 *)((*(void **)((u8 *)(arg1) + 8))) + 0xD8)) + (*(s32 *)((u8 *)(arg0) + 0x1C)));
                 (*(s16 *)((u8 *)(temp_v0) + 8)) = 0;

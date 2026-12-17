@@ -1072,7 +1072,7 @@ typedef struct {
 	unsigned short	flag;
 	short		tc[2];	/* texture coord */
 	unsigned char	cn[4];	/* color & alpha */
-} Vtx_t;
+} VertexColorData;
 
 /*
  * Vertex (set up for use with normals)
@@ -1083,11 +1083,11 @@ typedef struct {
 	short		tc[2];	/* texture coord */
 	signed char	n[3];	/* normal */
 	unsigned char   a;      /* alpha  */
-} Vtx_tn;
+} VertexNormalData;
 
 typedef union {
-    Vtx_t		v;  /* Use this one for colors  */
-    Vtx_tn              n;  /* Use this one for normals */
+    VertexColorData		v;  /* Use this one for colors  */
+    VertexNormalData              n;  /* Use this one for normals */
     long long int	force_structure_alignment;
 } Vtx;
 
@@ -1110,14 +1110,14 @@ typedef struct {
   /* padding to bring structure size to 64 bit allignment */
   char dummy[4]; 
 
-} uSprite_t;
+} SpriteData;
 
 typedef union {	
-  uSprite_t  s;
+  SpriteData  s;
 
   /* Need to make sure this is 64 bit aligned */   
   long long int         force_structure_allignment[3];
-} uSprite;
+} SpriteDescriptor;
 
 /*
  * Triangle face
@@ -1177,10 +1177,10 @@ typedef struct {
 	short	vscale[4];  /* scale, 2 bits fraction */
 	short	vtrans[4];  /* translate, 2 bits fraction */
 	/* both the above arrays are padded to 64-bit boundary */
-} Vp_t;
+} ViewportData;
 
 typedef union {
-    Vp_t		vp;
+    ViewportData		vp;
     long long int	force_structure_alignment;
 } Vp;
 
@@ -1346,26 +1346,26 @@ typedef struct {
   char 		pad2;
   signed char	dir[3];		/* direction of light (normalized) */
   char 		pad3;
-} Light_t;
+} LightData;
 
 typedef struct {
   unsigned char	col[3];		/* ambient light value (rgba) */
   char 		pad1;
   unsigned char	colc[3];	/* copy of ambient light value (rgba) */
   char 		pad2;
-} Ambient_t;
+} AmbientData;
 
 typedef struct {
   int		x1,y1,x2,y2;	/* texture offsets for highlight 1/2 */
-} Hilite_t;
+} HiliteData;
 
 typedef union {
-    Light_t	l;
+    LightData	l;
     long long int	force_structure_alignment[2];
 } Light;
 
 typedef union {
-    Ambient_t	l;
+    AmbientData	l;
     long long int	force_structure_alignment[1];
 } Ambient;
 
@@ -1419,7 +1419,7 @@ typedef struct {
 } LookAt;
 
 typedef union {
-    Hilite_t	h;
+    HiliteData	h;
     long int	force_structure_alignment[4];
 } Hilite;
 
@@ -1822,8 +1822,8 @@ typedef union {
 #define	gSPBranchList(pkt,dl)	gDma1p(pkt,G_DL,dl,0,G_DL_NOPUSH)
 #define	gsSPBranchList(   dl)	gsDma1p(   G_DL,dl,0,G_DL_NOPUSH)
 
-#define	gSPSprite2DBase(pkt, s)	gDma1p(pkt, G_SPRITE2D_BASE, s, sizeof(uSprite), 0)
-#define	gsSPSprite2DBase(s)	gsDma1p(G_SPRITE2D_BASE, s, sizeof(uSprite), 0)
+#define	gSPSprite2DBase(pkt, s)	gDma1p(pkt, G_SPRITE2D_BASE, s, sizeof(SpriteDescriptor), 0)
+#define	gsSPSprite2DBase(s)	gsDma1p(G_SPRITE2D_BASE, s, sizeof(SpriteDescriptor), 0)
 
 /*
  * RSP short command (no DMA required) macros

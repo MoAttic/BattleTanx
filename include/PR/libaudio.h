@@ -113,10 +113,10 @@ typedef u8      ALPan;
 typedef struct ALLink_s {
     struct ALLink_s      *next;
     struct ALLink_s      *prev;
-} ALLink;
+} AlLink;
 
-void    alUnlink(ALLink *element);
-void    alLink(ALLink *element, ALLink *after);
+void    alUnlink(AlLink *element);
+void    alLink(AlLink *element, AlLink *after);
 
 typedef s32 (*ALDMAproc)(s32 addr, s32 len, void *state);
 typedef ALDMAproc (*ALDMANew)(void *state);
@@ -128,15 +128,15 @@ typedef struct {
     u8          *cur;
     s32         len;
     s32         count;
-} ALHeap;
+} AlHeap;
 
 #define AL_HEAP_DEBUG   1
 #define AL_HEAP_MAGIC   0x20736a73
 #define AL_HEAP_INIT    0
 
-void    alHeapInit(ALHeap *hp, u8 *base, s32 len);
-void    *alHeapDBAlloc(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size);
-s32     alHeapCheck(ALHeap *hp);
+void    alHeapInit(AlHeap *hp, u8 *base, s32 len);
+void    *alHeapDBAlloc(u8 *file, s32 line, AlHeap *hp, s32 num, s32 size);
+s32     alHeapCheck(AlHeap *hp);
 
 #ifdef _DEBUG
 #define alHeapAlloc(hp, elem ,size) alHeapDBAlloc((u8 *) __FILE__,__LINE__,(hp),(elem),(size))
@@ -207,11 +207,11 @@ typedef struct {
 typedef struct {
     ALADPCMloop *loop;
     ALADPCMBook *book;
-} ALADPCMWaveInfo;
+} AlADPCMWaveInfo;
 
 typedef struct {
     ALRawLoop *loop;
-} ALRAWWaveInfo;
+} AlRAWWaveInfo;
 
 typedef struct ALWaveTable_s {
     u8          *base;          /* ptr to start of wave data    */
@@ -219,8 +219,8 @@ typedef struct ALWaveTable_s {
     u8          type;           /* compression type             */
     u8          flags;          /* offset/address flags         */
     union {
-        ALADPCMWaveInfo adpcmWave;
-        ALRAWWaveInfo   rawWave;
+        AlADPCMWaveInfo adpcmWave;
+        AlRAWWaveInfo   rawWave;
     } waveInfo;
 } ALWaveTable;
 
@@ -276,15 +276,15 @@ void    alBnkfNew(ALBankFile *f, u8 *table);
 typedef struct {
     u8          *offset;
     s32         len;
-} ALSeqData;
+} AlSeqData;
 
 typedef struct {                /* Note: sizeof won't be correct        */
     s16         revision;       /* format revision of this file         */
     s16         seqCount;       /* number of sequences                  */
-    ALSeqData   seqArray[1];    /* ARRAY of sequence info               */
-} ALSeqFile;
+    AlSeqData   seqArray[1];    /* ARRAY of sequence info               */
+} AlSeqFile;
 
-void    alSeqFileNew(ALSeqFile *f, u8 *base);
+void    alSeqFileNew(AlSeqFile *f, u8 *base);
 
 /***********************************************************************
  * Synthesis driver stuff
@@ -297,11 +297,11 @@ typedef struct {
     s32                 maxUpdates;
     s32                 maxFXbusses;
     void                *dmaproc;
-    ALHeap              *heap;
+    AlHeap              *heap;
     s32                 outputRate;     /* output sample rate */
     ALFxId              fxType;
     s32                 *params;
-} ALSynConfig;
+} AlSynConfig;
 
 typedef struct ALPlayer_s {
     struct ALPlayer_s   *next;
@@ -309,18 +309,18 @@ typedef struct ALPlayer_s {
     ALVoiceHandler      handler;        /* voice handler for player     */
     ALMicroTime         callTime;       /* usec requested callback      */
     s32                 samplesLeft;    /* usec remaining to callback   */
-} ALPlayer;
+} AlPlayer;
 
 typedef struct ALVoice_s {
-    ALLink              node;
-    struct PVoice_s     *pvoice;
+    AlLink              node;
+    struct AudioVoice   *pvoice;
     ALWaveTable         *table;
     void                *clientPrivate;
     s16                 state;
     s16                 priority;
     s16                 fxBus;
     s16                 unityPitch;
-} ALVoice;
+} AlVoice;
 
 typedef struct ALVoiceConfig_s {
     s16                 priority;       /* voice priority               */
@@ -329,14 +329,14 @@ typedef struct ALVoiceConfig_s {
 } ALVoiceConfig;
 
 typedef struct {
-    ALPlayer    *head;          /* client list head                     */
-    ALLink      pFreeList;      /* list of free physical voices         */
-    ALLink      pAllocList;     /* list of allocated physical voices    */
-    ALLink      pLameList;      /* list of voices ready to be freed     */
+    AlPlayer    *head;          /* client list head                     */
+    AlLink      pFreeList;      /* list of free physical voices         */
+    AlLink      pAllocList;     /* list of allocated physical voices    */
+    AlLink      pLameList;      /* list of voices ready to be freed     */
     s32         paramSamples;
     s32         curSamples;     /* samples from start of game           */
     ALDMANew    dma;
-    ALHeap      *heap;
+    AlHeap      *heap;
     
     struct ALParam_s    *paramList;
     
@@ -349,46 +349,46 @@ typedef struct {
     s32                 outputRate;     /* output sample rate */
     s32                 maxOutSamples;  /* Maximum samples rsp can generate
                                            at one time at output rate */
-} ALSynth;
+} AlSynth;
 
-void    alSynNew(ALSynth *s, ALSynConfig *config);
-void    alSynDelete(ALSynth *s);
+void    alSynNew(AlSynth *s, AlSynConfig *config);
+void    alSynDelete(AlSynth *s);
 
-void    alSynAddPlayer(ALSynth *s, ALPlayer *client);
-void    alSynRemovePlayer(ALSynth *s, ALPlayer *client);
+void    alSynAddPlayer(AlSynth *s, AlPlayer *client);
+void    alSynRemovePlayer(AlSynth *s, AlPlayer *client);
 
-s32     alSynAllocVoice(ALSynth *s, ALVoice *v, ALVoiceConfig *vc);
-void    alSynFreeVoice(ALSynth *s, ALVoice *voice);
+s32     alSynAllocVoice(AlSynth *s, AlVoice *v, ALVoiceConfig *vc);
+void    alSynFreeVoice(AlSynth *s, AlVoice *voice);
 
-void    alSynStartVoice(ALSynth *s, ALVoice *voice, ALWaveTable *w);
-void    alSynStartVoiceParams(ALSynth *s, ALVoice *voice, ALWaveTable *w,
+void    alSynStartVoice(AlSynth *s, AlVoice *voice, ALWaveTable *w);
+void    alSynStartVoiceParams(AlSynth *s, AlVoice *voice, ALWaveTable *w,
                               f32 pitch, s16 vol, ALPan pan, u8 fxmix,
                               ALMicroTime t);
-void    alSynStopVoice(ALSynth *s, ALVoice *voice);
+void    alSynStopVoice(AlSynth *s, AlVoice *voice);
 
-void    alSynSetVol(ALSynth *s, ALVoice *v, s16 vol, ALMicroTime delta);
-void    alSynSetPitch(ALSynth *s, ALVoice *voice, f32 ratio);
-void    alSynSetPan(ALSynth *s, ALVoice *voice, ALPan pan);
-void    alSynSetFXMix(ALSynth *s, ALVoice *voice, u8 fxmix);
-void    alSynSetPriority(ALSynth *s, ALVoice *voice, s16 priority);
-s16     alSynGetPriority(ALSynth *s, ALVoice *voice);
+void    alSynSetVol(AlSynth *s, AlVoice *v, s16 vol, ALMicroTime delta);
+void    alSynSetPitch(AlSynth *s, AlVoice *voice, f32 ratio);
+void    alSynSetPan(AlSynth *s, AlVoice *voice, ALPan pan);
+void    alSynSetFXMix(AlSynth *s, AlVoice *voice, u8 fxmix);
+void    alSynSetPriority(AlSynth *s, AlVoice *voice, s16 priority);
+s16     alSynGetPriority(AlSynth *s, AlVoice *voice);
 
-ALFxRef *alSynAllocFX(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);
-ALFxRef alSynGetFXRef(ALSynth *s, s16 bus, s16 index);
-void    alSynFreeFX(ALSynth *s, ALFxRef *fx);
-void    alSynSetFXParam(ALSynth *s, ALFxRef fx, s16 paramID, void *param);
+ALFxRef *alSynAllocFX(AlSynth *s, s16 bus, AlSynConfig *c, AlHeap *hp);
+ALFxRef alSynGetFXRef(AlSynth *s, s16 bus, s16 index);
+void    alSynFreeFX(AlSynth *s, ALFxRef *fx);
+void    alSynSetFXParam(AlSynth *s, ALFxRef fx, s16 paramID, void *param);
 
 /***********************************************************************
  * Audio Library (AL) stuff
  ***********************************************************************/
 typedef struct {
-    ALSynth     drvr;
-} ALGlobals;
+    AlSynth     drvr;
+} AlGlobals;
 
-extern ALGlobals *alGlobals;
+extern AlGlobals *alGlobals;
 
-void    alInit(ALGlobals *glob, ALSynConfig *c);
-void    alClose(ALGlobals *glob);
+void    alInit(AlGlobals *glob, AlSynConfig *c);
+void    alClose(AlGlobals *glob);
 
 Acmd    *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen);
 
@@ -522,7 +522,7 @@ typedef struct {
     s32         lastTicks;              /* sequence clock ticks (used by alSeqSetLoc) */
     s32	       	curTicks;		/* sequence clock ticks of next event (used by loop end test) */
     s16         lastStatus;             /* the last status msg */
-} ALSeqMarker;
+} AlSeqMarker;
 
 typedef struct {
     s32         ticks;    /* MIDI, Tempo and End events must start with ticks */
@@ -530,7 +530,7 @@ typedef struct {
     u8          byte1; 
     u8          byte2;
     u32         duration;
-} ALMIDIEvent;
+} AlMIDIEvent;
 
 typedef struct {
     s32         ticks;
@@ -540,90 +540,90 @@ typedef struct {
     u8          byte1;
     u8          byte2;
     u8          byte3;
-} ALTempoEvent;
+} AlTempoEvent;
 
 typedef struct {
     s32         ticks;
     u8          status;
     u8          type;
     u8          len;
-} ALEndEvent;
+} AlEndEvent;
 
 typedef struct {
     struct ALVoice_s    *voice;
-} ALNoteEvent;
+} AlNoteEvent;
 
 typedef struct {
     struct ALVoice_s    *voice;
     ALMicroTime         delta;
     u8                  vol;
-} ALVolumeEvent;
+} AlVolumeEvent;
 
 typedef struct {
     s16                 vol;
-} ALSeqpVolEvent;
+} AlSeqpVolEvent;
 
 typedef struct {
-    ALSeqMarker         *start;
-    ALSeqMarker         *end;
+    AlSeqMarker         *start;
+    AlSeqMarker         *end;
     s32                 count;
-} ALSeqpLoopEvent;
+} AlSeqpLoopEvent;
 
 typedef struct {
     u8			chan;
     u8			priority;
-} ALSeqpPriorityEvent;
+} AlSeqpPriorityEvent;
 
 typedef struct {
-    void		*seq;	/* pointer to a seq (could be an ALSeq or an ALCSeq). */
-} ALSeqpSeqEvent;
+    void		*seq;	/* pointer to a seq (could be an AlSeq or an AlCSeq). */
+} AlSeqpSeqEvent;
 
 typedef struct {
     ALBank		*bank;
-} ALSeqpBankEvent;
+} AlSeqpBankEvent;
 
 typedef struct {
     struct ALVoiceState_s      *vs;
     void                       *oscState;
     u8                         chan;
-} ALOscEvent;
+} AlOscEvent;
 
 typedef struct {
     s16                 	type;
     union {
-        ALMIDIEvent     	midi;
-        ALTempoEvent    	tempo;
-        ALEndEvent      	end;
-        ALNoteEvent     	note;
-        ALVolumeEvent   	vol;
-        ALSeqpLoopEvent 	loop;
-        ALSeqpVolEvent  	spvol;
-	ALSeqpPriorityEvent	sppriority;
-	ALSeqpSeqEvent		spseq;
-	ALSeqpBankEvent		spbank;
-        ALOscEvent      	osc;
+        AlMIDIEvent     	midi;
+        AlTempoEvent    	tempo;
+        AlEndEvent      	end;
+        AlNoteEvent     	note;
+        AlVolumeEvent   	vol;
+        AlSeqpLoopEvent 	loop;
+        AlSeqpVolEvent  	spvol;
+	AlSeqpPriorityEvent	sppriority;
+	AlSeqpSeqEvent		spseq;
+	AlSeqpBankEvent		spbank;
+        AlOscEvent      	osc;
     } msg;
-} ALEvent;
+} AlEvent;
 
 typedef struct {
-    ALLink      node;
+    AlLink      node;
     ALMicroTime delta;
-    ALEvent     evt;
-} ALEventListItem;
+    AlEvent     evt;
+} AlEventListItem;
 
 typedef struct {
-    ALLink      freeList;
-    ALLink      allocList;
+    AlLink      freeList;
+    AlLink      allocList;
     s32         eventCount;
-} ALEventQueue;
+} AlEventQueue;
 
-void            alEvtqNew(ALEventQueue *evtq, ALEventListItem *items,
+void            alEvtqNew(AlEventQueue *evtq, AlEventListItem *items,
                           s32 itemCount);
-ALMicroTime     alEvtqNextEvent(ALEventQueue *evtq, ALEvent *evt);
-void            alEvtqPostEvent(ALEventQueue *evtq, ALEvent *evt,
+ALMicroTime     alEvtqNextEvent(AlEventQueue *evtq, AlEvent *evt);
+void            alEvtqPostEvent(AlEventQueue *evtq, AlEvent *evt,
                                 ALMicroTime delta);
-void        	alEvtqFlush(ALEventQueue *evtq);
-void        	alEvtqFlushType(ALEventQueue *evtq, s16 type);
+void        	alEvtqFlush(AlEventQueue *evtq);
+void        	alEvtqFlushType(AlEventQueue *evtq, s16 type);
 
 
 #define AL_PHASE_ATTACK         0
@@ -635,7 +635,7 @@ void        	alEvtqFlushType(ALEventQueue *evtq, s16 type);
 
 typedef struct ALVoiceState_s {
     struct ALVoiceState_s *next;/* MUST be first                */
-    ALVoice     voice;
+    AlVoice     voice;
     ALSound     *sound;
     ALMicroTime envEndTime;     /* time of envelope segment end */
     f32         pitch;          /* currect pitch ratio          */
@@ -649,7 +649,7 @@ typedef struct ALVoiceState_s {
     u8          tremelo;        /* current value of the tremelo */
     u8          flags;          /* bit 0 tremelo flag
                                    bit 1 vibrato flag           */
-} ALVoiceState;
+} AlVoiceState;
 
 typedef struct {
     ALInstrument        *instrument;    /* instrument assigned to this chan */
@@ -661,7 +661,7 @@ typedef struct {
     u8                  fxmix;          /* current fx mix for this chan     */
     u8                  sustain;        /* current sustain pedal state      */
     f32                 pitchBend;      /* current pitch bend val in cents  */
-} ALChanState;
+} AlChanState;
 
 typedef struct ALSeq_s {
     u8          *base;                  /* ptr to start of sequence file   */
@@ -672,15 +672,15 @@ typedef struct ALSeq_s {
     f32         qnpt;                   /* qrter notes / tick (1/division) */
     s16         division;               /* ticks per quarter note          */
     s16         lastStatus;             /* for running status              */
-} ALSeq;
+} AlSeq;
 
 typedef struct {
     u32      trackOffset[16];
     u32      division;
-} ALCMidiHdr;
+} AlCMidiHdr;
 
 typedef struct ALCSeq_s {
-    ALCMidiHdr    *base;             /* ptr to start of sequence file         */
+    AlCMidiHdr    *base;             /* ptr to start of sequence file         */
     u32           validTracks;       /* set of flags, showing valid tracks    */
     f32           qnpt;              /* qrter notes / tick (1/division)       */
     u32           lastTicks;         /* keep track of ticks incase app wants  */
@@ -693,7 +693,7 @@ typedef struct ALCSeq_s {
     u8            curBULen[16];      /* if > 0, then in backup mode           */
     u8            lastStatus[16];    /* for running status                    */
     u32           evtDeltaTicks[16]; /* delta time to next event              */
-} ALCSeq;
+} AlCSeq;
 
 typedef struct {
     u32         validTracks;
@@ -704,7 +704,7 @@ typedef struct {
     u8          curBULen[16];
     u8          lastStatus[16];
     u32         evtDeltaTicks[16];
-} ALCSeqMarker;
+} AlCSeqMarker;
 
 #define NO_SOUND_ERR_MASK          0x01
 #define NOTE_OFF_ERR_MASK          0x02
@@ -715,11 +715,11 @@ typedef struct {
     s32         maxEvents;         /* max internal events to support   */
     u8          maxChannels;       /* max MIDI channels to support (16)*/
     u8          debugFlags;        /* control which error get reported */
-    ALHeap      *heap;             /* ptr to initialized heap          */
+    AlHeap      *heap;             /* ptr to initialized heap          */
     void        *initOsc;
     void        *updateOsc;
     void        *stopOsc;
-} ALSeqpConfig;
+} AlSeqpConfig;
 
 typedef ALMicroTime   (*ALOscInit)(void **oscState,f32 *initVal, u8 oscType,
                                    u8 oscRate, u8 oscDepth, u8 oscDelay);
@@ -727,9 +727,9 @@ typedef ALMicroTime   (*ALOscUpdate)(void *oscState, f32 *updateVal);
 typedef void          (*ALOscStop)(void *oscState);
 
 typedef struct {
-    ALPlayer            node;           /* note: must be first in structure */
-    ALSynth             *drvr;          /* reference to the client driver   */
-    ALSeq               *target;        /* current sequence                 */
+    AlPlayer            node;           /* note: must be first in structure */
+    AlSynth             *drvr;          /* reference to the client driver   */
+    AlSeq               *target;        /* current sequence                 */
     ALMicroTime         curTime;
     ALBank              *bank;          /* current ALBank                   */
     s32                 uspt;           /* microseconds per tick            */
@@ -739,25 +739,25 @@ typedef struct {
     s16                 vol;            /* overall sequence volume          */
     u8                  maxChannels;    /* number of MIDI channels          */
     u8                  debugFlags;     /* control which error get reported */
-    ALEvent             nextEvent;
-    ALEventQueue        evtq;
+    AlEvent             nextEvent;
+    AlEventQueue        evtq;
     ALMicroTime         frameTime;
-    ALChanState         *chanState;     /* 16 channels for MIDI             */
-    ALVoiceState        *vAllocHead;    /* list head for allocated voices   */
-    ALVoiceState        *vAllocTail;    /* list tail for allocated voices   */
-    ALVoiceState        *vFreeList;     /* list of free voice state structs */
+    AlChanState         *chanState;     /* 16 channels for MIDI             */
+    AlVoiceState        *vAllocHead;    /* list head for allocated voices   */
+    AlVoiceState        *vAllocTail;    /* list tail for allocated voices   */
+    AlVoiceState        *vFreeList;     /* list of free voice state structs */
     ALOscInit           initOsc;
     ALOscUpdate         updateOsc;
     ALOscStop           stopOsc;
-    ALSeqMarker         *loopStart;
-    ALSeqMarker         *loopEnd;
+    AlSeqMarker         *loopStart;
+    AlSeqMarker         *loopEnd;
     s32                 loopCount;      /* -1 = loop forever, 0 = no loop   */
 } ALSeqPlayer;
 
 typedef struct {
-    ALPlayer            node;           /* note: must be first in structure */
-    ALSynth             *drvr;          /* reference to the client driver   */
-    ALCSeq              *target;        /* current sequence                 */
+    AlPlayer            node;           /* note: must be first in structure */
+    AlSynth             *drvr;          /* reference to the client driver   */
+    AlCSeq              *target;        /* current sequence                 */
     ALMicroTime         curTime;
     ALBank              *bank;          /* current ALBank                   */
     s32                 uspt;           /* microseconds per tick            */
@@ -767,50 +767,50 @@ typedef struct {
     s16                 vol;            /* overall sequence volume          */
     u8                  maxChannels;    /* number of MIDI channels          */
     u8                  debugFlags;     /* control which error get reported */
-    ALEvent             nextEvent;
-    ALEventQueue        evtq;
+    AlEvent             nextEvent;
+    AlEventQueue        evtq;
     ALMicroTime         frameTime;
-    ALChanState         *chanState;     /* 16 channels for MIDI             */
-    ALVoiceState        *vAllocHead;    /* list head for allocated voices   */
-    ALVoiceState        *vAllocTail;    /* list tail for allocated voices   */
-    ALVoiceState        *vFreeList;     /* list of free voice state structs */
+    AlChanState         *chanState;     /* 16 channels for MIDI             */
+    AlVoiceState        *vAllocHead;    /* list head for allocated voices   */
+    AlVoiceState        *vAllocTail;    /* list tail for allocated voices   */
+    AlVoiceState        *vFreeList;     /* list of free voice state structs */
     ALOscInit           initOsc;
     ALOscUpdate         updateOsc;
     ALOscStop           stopOsc;
-} ALCSPlayer;
+} AlCSPlayer;
 
 /*
  * Sequence data representation routines
  */
-void    alSeqNew(ALSeq *seq, u8 *ptr, s32 len);
-void    alSeqNextEvent(ALSeq *seq, ALEvent *event);
-s32     alSeqGetTicks(ALSeq *seq);
-f32     alSeqTicksToSec(ALSeq *seq, s32 ticks, u32 tempo);
-u32     alSeqSecToTicks(ALSeq *seq, f32 sec, u32 tempo);
-void    alSeqNewMarker(ALSeq *seq, ALSeqMarker *m, u32 ticks);
-void    alSeqSetLoc(ALSeq *seq, ALSeqMarker *marker);
-void    alSeqGetLoc(ALSeq *seq, ALSeqMarker *marker);
+void    alSeqNew(AlSeq *seq, u8 *ptr, s32 len);
+void    alSeqNextEvent(AlSeq *seq, AlEvent *event);
+s32     alSeqGetTicks(AlSeq *seq);
+f32     alSeqTicksToSec(AlSeq *seq, s32 ticks, u32 tempo);
+u32     alSeqSecToTicks(AlSeq *seq, f32 sec, u32 tempo);
+void    alSeqNewMarker(AlSeq *seq, AlSeqMarker *m, u32 ticks);
+void    alSeqSetLoc(AlSeq *seq, AlSeqMarker *marker);
+void    alSeqGetLoc(AlSeq *seq, AlSeqMarker *marker);
 /*
  * Compact Sequence data representation routines
  */
-void    alCSeqNew(ALCSeq *seq, u8 *ptr);
-void    alCSeqNextEvent(ALCSeq *seq,ALEvent *evt);
-s32     alCSeqGetTicks(ALCSeq *seq);
-f32     alCSeqTicksToSec(ALCSeq *seq, s32 ticks, u32 tempo);
-u32     alCSeqSecToTicks(ALCSeq *seq, f32 sec, u32 tempo);
-void    alCSeqNewMarker(ALCSeq *seq, ALCSeqMarker *m, u32 ticks);
-void    alCSeqSetLoc(ALCSeq *seq, ALCSeqMarker *marker);
-void    alCSeqGetLoc(ALCSeq *seq, ALCSeqMarker *marker); 
+void    alCSeqNew(AlCSeq *seq, u8 *ptr);
+void    alCSeqNextEvent(AlCSeq *seq,AlEvent *evt);
+s32     alCSeqGetTicks(AlCSeq *seq);
+f32     alCSeqTicksToSec(AlCSeq *seq, s32 ticks, u32 tempo);
+u32     alCSeqSecToTicks(AlCSeq *seq, f32 sec, u32 tempo);
+void    alCSeqNewMarker(AlCSeq *seq, AlCSeqMarker *m, u32 ticks);
+void    alCSeqSetLoc(AlCSeq *seq, AlCSeqMarker *marker);
+void    alCSeqGetLoc(AlCSeq *seq, AlCSeqMarker *marker);
 
 /*
  * Sequence Player routines
  */
 f32     alCents2Ratio(s32 cents);
 
-void    alSeqpNew(ALSeqPlayer *seqp, ALSeqpConfig *config);
+void    alSeqpNew(ALSeqPlayer *seqp, AlSeqpConfig *config);
 void    alSeqpDelete(ALSeqPlayer *seqp);
-void    alSeqpSetSeq(ALSeqPlayer *seqp, ALSeq *seq);
-ALSeq   *alSeqpGetSeq(ALSeqPlayer *seqp);
+void    alSeqpSetSeq(ALSeqPlayer *seqp, AlSeq *seq);
+AlSeq   *alSeqpGetSeq(ALSeqPlayer *seqp);
 void    alSeqpPlay(ALSeqPlayer *seqp);
 void    alSeqpStop(ALSeqPlayer *seqp);
 s32	alSeqpGetState(ALSeqPlayer *seqp);
@@ -819,7 +819,7 @@ void    alSeqpSetTempo(ALSeqPlayer *seqp, s32 tempo);
 s32     alSeqpGetTempo(ALSeqPlayer *seqp);
 s16     alSeqpGetVol(ALSeqPlayer *seqp);		/* Master volume control */
 void    alSeqpSetVol(ALSeqPlayer *seqp, s16 vol);
-void    alSeqpLoop(ALSeqPlayer *seqp, ALSeqMarker *start, ALSeqMarker *end, s32 count);
+void    alSeqpLoop(ALSeqPlayer *seqp, AlSeqMarker *start, AlSeqMarker *end, s32 count);
 
 void    alSeqpSetChlProgram(ALSeqPlayer *seqp, u8 chan, u8 prog);
 s32     alSeqpGetChlProgram(ALSeqPlayer *seqp, u8 chan);
@@ -849,30 +849,30 @@ void    alSeqpSendMidi(ALSeqPlayer *seqp, s32 ticks, u8 status, u8 byte1, u8 byt
 /*
  * Compressed Sequence Player routines
  */
-void    alCSPNew(ALCSPlayer *seqp, ALSeqpConfig *config);
-void    alCSPDelete(ALCSPlayer *seqp);
-void    alCSPSetSeq(ALCSPlayer *seqp, ALCSeq *seq);
-ALCSeq  *alCSPGetSeq(ALCSPlayer *seqp);
-void    alCSPPlay(ALCSPlayer *seqp);
-void    alCSPStop(ALCSPlayer *seqp);
-s32	alCSPGetState(ALCSPlayer *seqp);
-void    alCSPSetBank(ALCSPlayer *seqp, ALBank *b);
-void    alCSPSetTempo(ALCSPlayer *seqp, s32 tempo);
-s32     alCSPGetTempo(ALCSPlayer *seqp);
-s16     alCSPGetVol(ALCSPlayer *seqp);
-void    alCSPSetVol(ALCSPlayer *seqp, s16 vol);
+void    alCSPNew(AlCSPlayer *seqp, AlSeqpConfig *config);
+void    alCSPDelete(AlCSPlayer *seqp);
+void    alCSPSetSeq(AlCSPlayer *seqp, AlCSeq *seq);
+AlCSeq  *alCSPGetSeq(AlCSPlayer *seqp);
+void    alCSPPlay(AlCSPlayer *seqp);
+void    alCSPStop(AlCSPlayer *seqp);
+s32	alCSPGetState(AlCSPlayer *seqp);
+void    alCSPSetBank(AlCSPlayer *seqp, ALBank *b);
+void    alCSPSetTempo(AlCSPlayer *seqp, s32 tempo);
+s32     alCSPGetTempo(AlCSPlayer *seqp);
+s16     alCSPGetVol(AlCSPlayer *seqp);
+void    alCSPSetVol(AlCSPlayer *seqp, s16 vol);
 
-void    alCSPSetChlProgram(ALCSPlayer *seqp, u8 chan, u8 prog);
-s32     alCSPGetChlProgram(ALCSPlayer *seqp, u8 chan);
-void    alCSPSetChlFXMix(ALCSPlayer *seqp, u8 chan, u8 fxmix);
-u8      alCSPGetChlFXMix(ALCSPlayer *seqp, u8 chan);
-void    alCSPSetChlPan(ALCSPlayer *seqp, u8 chan, ALPan pan);
-ALPan   alCSPGetChlPan(ALCSPlayer *seqp, u8 chan);
-void	alCSPSetChlVol(ALCSPlayer *seqp, u8 chan, u8 vol);
-u8	alCSPGetChlVol(ALCSPlayer *seqp, u8 chan);
-void    alCSPSetChlPriority(ALCSPlayer *seqp, u8 chan, u8 priority);
-u8      alCSPGetChlPriority(ALCSPlayer *seqp, u8 chan);
-void    alCSPSendMidi(ALCSPlayer *seqp, s32 ticks, u8 status,
+void    alCSPSetChlProgram(AlCSPlayer *seqp, u8 chan, u8 prog);
+s32     alCSPGetChlProgram(AlCSPlayer *seqp, u8 chan);
+void    alCSPSetChlFXMix(AlCSPlayer *seqp, u8 chan, u8 fxmix);
+u8      alCSPGetChlFXMix(AlCSPlayer *seqp, u8 chan);
+void    alCSPSetChlPan(AlCSPlayer *seqp, u8 chan, ALPan pan);
+ALPan   alCSPGetChlPan(AlCSPlayer *seqp, u8 chan);
+void	alCSPSetChlVol(AlCSPlayer *seqp, u8 chan, u8 vol);
+u8	alCSPGetChlVol(AlCSPlayer *seqp, u8 chan);
+void    alCSPSetChlPriority(AlCSPlayer *seqp, u8 chan, u8 priority);
+u8      alCSPGetChlPriority(AlCSPlayer *seqp, u8 chan);
+void    alCSPSendMidi(AlCSPlayer *seqp, s32 ticks, u8 status,
                        u8 byte1, u8 byte2);
 
 
@@ -895,14 +895,14 @@ void    alCSPSendMidi(ALCSPlayer *seqp, s32 ticks, u8 status,
 typedef struct {
     s32         maxSounds;
     s32         maxEvents;
-    ALHeap      *heap;
-} ALSndpConfig;
+    AlHeap      *heap;
+} AlSndpConfig;
 
 typedef struct {
-    ALPlayer            node;           /* note: must be first in structure */
-    ALEventQueue        evtq;
-    ALEvent             nextEvent;
-    ALSynth             *drvr;          /* reference to the client driver   */
+    AlPlayer            node;           /* note: must be first in structure */
+    AlEventQueue        evtq;
+    AlEvent             nextEvent;
+    AlSynth             *drvr;          /* reference to the client driver   */
     s32                 target;
     void                *sndState;
     s32                 maxSounds;
@@ -913,7 +913,7 @@ typedef struct {
 
 typedef s16   ALSndId;
     
-void            alSndpNew(ALSndPlayer *sndp, ALSndpConfig *c);
+void            alSndpNew(ALSndPlayer *sndp, AlSndpConfig *c);
 void            alSndpDelete(ALSndPlayer *sndp);
 
 ALSndId         alSndpAllocate(ALSndPlayer *sndp, ALSound *sound);

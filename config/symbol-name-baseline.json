@@ -2,7 +2,7 @@
   "schema": 1,
   "revision": "6b945db370d68a04efa94386ac78ea6757bf06d9",
   "files": {
-    "include/PR/R4300.h": [
+    "include/PR/r4300.h": [
       {
         "reason": "__R4300_H__: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
         "lines": [

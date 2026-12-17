@@ -10,10 +10,10 @@ typedef struct FrameSlot {
 typedef struct FrameLists {
     u8 reserved00[0x90];
     FrameSlot slots[2];
-    volatile s16 available;
-    volatile s16 rendering;
-    volatile s16 queued;
-    volatile s16 displayed;
+    s16 available;
+    s16 rendering;
+    s16 queued;
+    s16 displayed;
     s32 stride;
     u16 *pixels;
     u16 index;
@@ -22,6 +22,12 @@ typedef struct FrameLists {
     Gfx *lists[3];
 } FrameLists;
 
+extern void *activeFrameLists;
+
+void frameSetLists(void *lists);
+u16 *frameBufferPixels(s16 index);
+s16 frameFindPixelBuffer(u16 *pixels);
+s32 frameFindFreeBuffer(void);
 void frameAcquireBuffer(void);
 
 #endif
