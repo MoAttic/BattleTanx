@@ -8,20 +8,22 @@
 #include "span_1000/code_8008F4EC.h"
 #include "include_asm.h"
 
-#ifdef NON_MATCHING
 f32 unitDistanceToPoint(CombatUnit *unit, f32 *point) {
     f32 offset[2];
     f32 x = unit->position[0] - point[1];
     f32 z;
 
-    offset[1] = x > 0.0f ? x : -x;
+    if (!(x > 0.0f)) {
+        x = -x;
+    }
+    offset[1] = x;
     z = unit->position[2] - point[0];
-    offset[0] = z > 0.0f ? z : -z;
+    if (!(z > 0.0f)) {
+        z = -z;
+    }
+    offset[0] = z;
     return func_800E0BC4(offset);
 }
-#else
-INCLUDE_ASM("span_1000", unitDistanceToPoint);
-#endif
 #include "span_1000/code_800DDA08.h"
 
 typedef struct NavigationItem {

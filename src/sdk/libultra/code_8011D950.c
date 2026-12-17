@@ -18,7 +18,7 @@ void audioScheduleVolume(AudioClock *clock, AudioParameter *parameter, s16 value
     if (update) {
         update->time = clock->time + parameter->voice->offset;
         update->type = 11;
-        update->value = value;
+        update->data.value = value;
         update->duration = audioDurationToSamples(clock, duration);
         update->next = NULL;
         filter = parameter->voice->filter;

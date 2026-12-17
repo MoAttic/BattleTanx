@@ -348,7 +348,6 @@ void func_800EA828(s32 arg0, void *arg1, s8 arg2, s32 arg3) {
     local.sp54 = 0;
     func_800EA478(&local.sp10);
 }
-#ifdef NON_MATCHING
 void func_800EA89C(s16 arg0) {
     struct {
         AiTeam *sp10;
@@ -372,19 +371,16 @@ void func_800EA89C(s16 arg0) {
         local.sp24 = 1;
         local.sp2A = arg0;
         local.sp2C = temp_v0->team;
+        local.sp10 = &D_8033A980[temp_v0->team];
         local.sp20 = temp_v0->transform[0];
         local.sp28 = 0xFF;
         local.sp18 = 0;
         local.sp1C = 0;
         local.sp50 = 0;
         local.sp54 = 0;
-        local.sp10 = &D_8033A980[temp_v0->team];
         func_800EA478(&local.sp10);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800EA89C);
-#endif
 #ifdef NON_MATCHING
 typedef struct RuleTerm {
     s32 key;

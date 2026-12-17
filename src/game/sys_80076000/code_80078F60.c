@@ -293,7 +293,6 @@ void schedulerStartGraphics(void *state) {
     scheduler->flags = 1;
 }
 
-#ifdef NON_MATCHING
 void schedulerSwapBuffer(void *state) {
     Scheduler *scheduler = state;
     SchedulerTask *temp_v0;
@@ -306,10 +305,7 @@ void schedulerSwapBuffer(void *state) {
                 scheduler->value1F2 = 0U;
             }
             osViSwapBuffer(temp_v0);
-            scheduler->value1F0 = 0U;
+            ((Scheduler *)state)->value1F0 = 0U;
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", schedulerSwapBuffer);
-#endif

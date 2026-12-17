@@ -106,7 +106,6 @@ f32 func_800E9A9C(void *arg0) {
 INCLUDE_ASM("span_1000", func_800E9A9C);
 #endif
 
-#ifdef NON_MATCHING
 typedef struct Record800E9B24A {
     u8 reserved00[0x4];
     void *value04;
@@ -131,26 +130,23 @@ f32 func_800E9B24(void *arg0) {
     if (arg0Record->value10 != arg0Record->value14) {
         temp_a0 = arg0Record->value04;
         temp_v1 = temp_a0->value18;
-        switch (temp_v1) {
-        case 2:
-            var_f0 = D_80074904;
-            if (temp_a0->value14 & 4) {
-                goto block_5;
-            }
-            return var_f0;
-        case 0:
-            return 0.7f;
-        default:
-        case 1:
-            var_f0 = 0.1f;
-
+        if (temp_v1 == 1) {
+            goto other;
+        }
+        if (temp_v1 == 0) {
+            goto zero;
+        }
+        if (temp_v1 != 2) {
+            goto other;
+        }
+        var_f0 = D_80074904;
+        if (!(temp_a0->value14 & 4)) {
             return var_f0;
         }
-    } else {
-block_5:
-        return 1.0f;
     }
+    return D_auto_80074908;
+zero:
+    return D_auto_8007490C;
+other:
+    return D_auto_80074910;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E9B24);
-#endif

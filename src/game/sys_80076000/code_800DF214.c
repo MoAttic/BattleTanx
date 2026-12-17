@@ -91,37 +91,32 @@ void func_800DF3A0(PathWork *work, u16 id, u16 parent) {
     node->total = node->cost + remaining;
 }
 
-#ifdef NON_MATCHING
-void func_800DF4E8(void *arg0, u16 arg1) {
-    s32 var_v0;
-    u16 *var_a2;
-    u16 var_v1;
-    void *temp_v0;
-    void *temp_v0_2;
+void func_800DF4E8(void *tree, u16 item) {
+    f32 key;
+    u16 *link;
+    u16 index;
+    void *node;
+    void *parent;
 
-    var_a2 = arg0 + 0x11958;
-    temp_v0 = arg0 + ((arg1 & 0xFFFF) * 0x18);
-    (*(s8 *)((u8 *)(temp_v0) + 1)) = 0;
-    (*(s16 *)((u8 *)(temp_v0) + 4)) = 0;
-    (*(s16 *)((u8 *)(temp_v0) + 6)) = 0;
-    var_v1 = (*(u16 *)((u8 *)(arg0) + 0x11958));
-    var_v0 = var_v1 * 2;
-    if (var_v1 != 0) {
+    link = tree + 0x11958;
+    node = tree + ((item & 0xFFFF) * 0x18);
+    (*(s8 *)((u8 *)(node) + 1)) = 0;
+    (*(s16 *)((u8 *)(node) + 4)) = 0;
+    (*(s16 *)((u8 *)(node) + 6)) = 0;
+    index = *link;
+    key = (*(f32 *)((u8 *)(node) + 0xC));
+    if (index != 0) {
         do {
-            temp_v0_2 = arg0 + ((var_v0 + var_v1) * 8);
-            var_a2 = temp_v0_2 + 4;
-            if (!((*(f32 *)((u8 *)(temp_v0) + 0xC)) <= (*(f32 *)((u8 *)(temp_v0_2) + 0xC)))) {
-                var_a2 = temp_v0_2 + 6;
+            parent = tree + (index * 24);
+            link = parent + 4;
+            if (!(key <= (*(f32 *)((u8 *)(parent) + 0xC)))) {
+                link = parent + 6;
             }
-            var_v1 = *var_a2;
-            var_v0 = var_v1 * 2;
-        } while (var_v1 != 0);
+            index = *link;
+        } while (index != 0);
     }
-    *var_a2 = arg1;
+    *link = item;
 }
-#else
-INCLUDE_ASM("span_1000", func_800DF4E8);
-#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_path_search.h"
 
@@ -713,18 +708,15 @@ loop_1:
 INCLUDE_ASM("span_1000", func_800E0870);
 #endif
 
-#ifdef NON_MATCHING
 #include "game/ai_commands.h"
 
-void func_800E0954(u32 size) {
+u8 *func_800E0954(u32 size) {
     u8 *cursor = D_80135834->section04;
 
     cursor += (u32)cursor & 7;
-    D_80135834->section04 = cursor + (size & 7) + size;
+    D_80135834->section04 = cursor + ((size & 7) + size);
+    return cursor;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E0954);
-#endif
 #include "span_1000/code_800E0B00.h"
 #include "game/sys_80076000.h"
 void func_800E097C(s32 arg0) {

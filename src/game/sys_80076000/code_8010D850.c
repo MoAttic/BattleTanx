@@ -3,7 +3,6 @@
 #include "shared/bt_span_1000_code_8008B1F0.h"
 #include "shared/bt_span_1000_code_8008F248.h"
 
-#ifdef NON_MATCHING
 #include <ultra64.h>
 #include "game/mapped_data.h"
 #include "game/sys_80076000.h"
@@ -25,7 +24,7 @@ void func_8010D850(void) {
     f32 temp_f6;
     f32 temp_f6_2;
     s32 var_s0;
-    s32 var_s1;
+    u16 var_s1;
     s32 var_s2;
     Record8010D850A *temp_v0;
 
@@ -39,9 +38,9 @@ void func_8010D850(void) {
     var_s1 = 0;
     if (var_s2 != 0) {
         temp_f22 = D_800755C0;
-        temp_f20 = 1e+01f;
-        var_s0 = 0 & 0xFFFF;
+        temp_f20 = D_auto_800755C4;
         do {
+            var_s0 = var_s1 & 0xFFFF;
             temp_v0 = playerGetRecord(var_s0);
             if (var_s0 == 0) {
                 temp_f4 = temp_v0->value310;
@@ -66,13 +65,9 @@ void func_8010D850(void) {
 block_13:
                 var_s1 += 1;
             }
-            var_s0 = var_s1 & 0xFFFF;
         } while ((u32) (var_s1 & 0xFFFF) < 4U);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8010D850);
-#endif
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"

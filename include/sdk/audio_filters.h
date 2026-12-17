@@ -21,7 +21,11 @@ typedef struct AudioUpdate {
     struct AudioUpdate *next;
     s32 time;
     s16 type;
-    s32 value;
+    s16 parameter;
+    union {
+        s32 value;
+        f32 pitch;
+    } data;
     s32 duration;
 } AudioUpdate;
 
@@ -42,6 +46,8 @@ typedef struct AudioParameter {
     AudioVoice *voice;
     u8 reserved0C[10];
     s16 value;
+    u8 reserved18[2];
+    s16 parameter;
 } AudioParameter;
 
 typedef struct FilterState {

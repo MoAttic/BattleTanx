@@ -359,44 +359,29 @@ block_5:
     return D_80328160;
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "shared/bt_span_1000_code_8007A470.h"
 
 #include "game/sys_80076000.h"
 s32 func_800CF454(void) {
-    s32 var_a0;
-    s32 var_a2;
-    s32 var_v0;
-    u8 *var_a1;
+    s32 i;
+    s32 j;
+    u8 *name;
 
-    var_a2 = 0;
-    var_v0 = 0 << 5;
-loop_1:
-    var_a1 = &D_80327F5E[var_v0];
-    var_a0 = 0;
-loop_2:
-    var_a1 += 1;
-    if (*var_a1 == D_80126718[var_a0]) {
-        var_a0 += 1;
-        if (var_a0 < 0x10) {
-            goto loop_2;
+    for (i = 0; i < 15; i++) {
+        name = &D_80327F5E[i * 32];
+        for (j = 0; j < 16; j++) {
+            if (*name++ != D_80126718[j]) {
+                break;
+            }
+        }
+        if (j == 16) {
+            return i;
         }
     }
-    if (var_a0 != 0x10) {
-        var_a2 += 1;
-        var_v0 = var_a2 << 5;
-        if (var_a2 >= 0xF) {
-            return -1;
-        }
-        goto loop_1;
-    }
-    return var_a2;
+    return -1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800CF454);
-#endif
 #ifdef NON_MATCHING
 s32 func_800A96CC(s32, s32 *);
 s32 func_800A979C(s32, void *);

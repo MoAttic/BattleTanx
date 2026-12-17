@@ -3,6 +3,9 @@
 
 #include "sdk/audio_filters.h"
 
+f32 func_801207B0(void *tap, s32 count);
+void func_8011E6B0(void *filter);
+
 typedef struct DelayResampler {
     u8 reserved00[0x14];
     void *state;

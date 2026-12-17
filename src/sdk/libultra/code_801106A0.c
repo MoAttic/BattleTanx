@@ -1,10 +1,8 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800E9538.h"
-#endif
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
@@ -270,24 +268,4 @@ void func_80110AB4(ALBankFile *file, u8 *table) {
 }
 #else
 INCLUDE_ASM("span_1000", func_80110AB4);
-#endif
-#ifdef NON_MATCHING
-void func_80110BB8(void *arg0, s32 arg1) {
-    s32 temp_t7;
-    s32 var_v0;
-    void *var_v1;
-
-    var_v0 = 0;
-    var_v1 = arg0;
-    if ((*(s16 *)((u8 *)(arg0) + 2)) > 0) {
-        do {
-            temp_t7 = (*(s32 *)((u8 *)(var_v1) + 4));
-            var_v0 += 1;
-            var_v1 += 8;
-            (*(s32 *)((u8 *)(var_v1) + -4)) = (s32) (temp_t7 + arg1);
-        } while (var_v0 < (*(s16 *)((u8 *)(arg0) + 2)));
-    }
-}
-#else
-INCLUDE_ASM("span_1000", func_80110BB8);
 #endif

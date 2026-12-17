@@ -83,16 +83,13 @@ f32 func_800E885C(AiUnitContext *context) {
 INCLUDE_ASM("span_1000", func_800E885C);
 #endif
 
-#ifdef NON_MATCHING
 f32 func_800E8934(void *arg0) {
-    f32 var_f0;
     f32 var_f20;
     void *temp_v1;
     void *var_a0;
 
-    var_a0 = func_800A68F0();
     var_f20 = 0.0f;
-    var_f0 = 0.0f;
+    var_a0 = func_800A68F0();
     if (var_a0 != NULL) {
         do {
             temp_v1 = (*(void **)((u8 *)(var_a0) + 0x28));
@@ -101,17 +98,11 @@ f32 func_800E8934(void *arg0) {
             }
             var_a0 = (*(void **)((u8 *)(var_a0) + 0x30));
         } while (var_a0 != NULL);
-        var_f0 = var_f20;
     }
-    return var_f0;
+    return var_f20;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E8934);
-#endif
-#ifdef NON_MATCHING
 f32 func_800E89B8(void *arg0) {
     PlayerRecord *temp_v0;
-    f32 var_f0;
     f32 var_f20;
     s32 temp_v0_2;
     u16 temp_s0;
@@ -119,10 +110,8 @@ f32 func_800E89B8(void *arg0) {
 
     temp_s0 = (*(u16 *)((u8 *)((*(void **)((u8 *)(arg0) + 4))) + 0x1A8));
     var_f20 = 0.0f;
-    var_f0 = 0.0f;
     if ((s32) temp_s0 < playerGetCount()) {
         temp_v0 = playerGetRecord(temp_s0);
-        var_f0 = 0.0f;
         if (temp_v0->pointCount != 0) {
             temp_v0_2 = temp_v0->pointId;
             if (temp_v0_2 != 0) {
@@ -132,50 +121,42 @@ f32 func_800E89B8(void *arg0) {
                         var_v0 = (*(void **)((u8 *)(var_v0) + 0x2C));
                         var_f20 += D_800747D4;
                     } while (var_v0 != NULL);
-                    var_f0 = var_f20;
                 }
             }
         }
     }
-    return var_f0;
+    return var_f20;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E89B8);
-#endif
-#ifdef NON_MATCHING
 f32 func_800E8A48(void *arg0) {
-    PlayerRecord *temp_v0;
-    f32 var_f20;
-    f32 var_f2;
-    s32 temp_v0_2;
-    u16 temp_s0;
-    void *var_v0;
+    PlayerRecord *player;
+    f32 score;
+    f32 total;
+    s32 point;
+    u16 index;
+    void *node;
 
-    temp_s0 = (*(u16 *)((u8 *)((*(void **)((u8 *)(arg0) + 4))) + 0x1A8));
-    var_f20 = 0.0f;
-    var_f2 = 0.0f;
-    if ((s32) temp_s0 < playerGetCount()) {
-        temp_v0 = playerGetRecord(temp_s0);
-        var_f2 = 0.0f;
-        if (temp_v0->pointCount != 0) {
-            temp_v0_2 = temp_v0->pointId;
-            if (temp_v0_2 != 0) {
-                var_v0 = (*(void **)((u8 *)(temp_v0_2) + 0x10));
-                if (var_v0 != NULL) {
+    index = (*(u16 *)((u8 *)((*(void **)((u8 *)(arg0) + 4))) + 0x1A8));
+    score = 0.0f;
+    if ((s32) index < playerGetCount()) {
+        player = playerGetRecord(index);
+        if (player->pointCount != 0) {
+            point = player->pointId;
+            if (point != 0) {
+                node = (*(void **)((u8 *)(point) + 0x10));
+                if (node != NULL) {
                     do {
-                        var_v0 = (*(void **)((u8 *)(var_v0) + 0x2C));
-                        var_f20 += D_800747D8;
-                    } while (var_v0 != NULL);
-                    var_f2 = var_f20;
+                        node = (*(void **)((u8 *)(node) + 0x2C));
+                        score += D_800747D8;
+                    } while (node != NULL);
                 }
             }
         }
+        total = score;
+    } else {
+        total = score;
     }
-    return D_auto_800747DC - var_f2;
+    return D_auto_800747DC - total;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E8A48);
-#endif
 f32 func_800E8AE4(void *arg0) {
     PlayerRecord *temp_v0;
     s32 temp_v1;
@@ -193,7 +174,6 @@ f32 func_800E8AE4(void *arg0) {
     }
     return 0.0f;
 }
-#ifdef NON_MATCHING
 f32 func_800E8B6C(void *arg0) {
     PlayerRecord *temp_v0;
     f32 var_f2;
@@ -210,15 +190,15 @@ f32 func_800E8B6C(void *arg0) {
         case 1:
             var_f2 = D_auto_800747EC;
             break;
+        default:
+            var_f2 = 0.0f;
+            break;
         }
     } else {
         var_f2 = 0.0f;
     }
     return D_auto_800747F0 - var_f2;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E8B6C);
-#endif
 f32 func_800E8BFC(void *arg0) {
     PlayerRecord *temp_v0;
     s32 temp_v1;
@@ -236,7 +216,6 @@ f32 func_800E8BFC(void *arg0) {
     }
     return 0.0f;
 }
-#ifdef NON_MATCHING
 f32 func_800E8C84(void *arg0) {
     PlayerRecord *temp_v0;
     f32 var_f2;
@@ -253,15 +232,15 @@ f32 func_800E8C84(void *arg0) {
         case 1:
             var_f2 = D_auto_80074800;
             break;
+        default:
+            var_f2 = 0.0f;
+            break;
         }
     } else {
         var_f2 = 0.0f;
     }
     return D_auto_80074804 - var_f2;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E8C84);
-#endif
 #include "game/ai_commands.h"
 
 f32 func_800E8D14(AiUnitContext *context) {

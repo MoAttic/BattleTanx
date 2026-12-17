@@ -6,8 +6,9 @@
 extern u8 D_801257C4;
 extern u8 D_801257C5;
 extern u8 D_801257C6;
+extern u8 D_auto_801257C7;
 
-void videoSetFadeColor(s32 red, s32 green, s32 blue);
+void videoSetFadeColor(u8 red, u8 green, u8 blue);
 void videoGetFadeColor(u8 *red, u8 *green, u8 *blue);
 
 #endif

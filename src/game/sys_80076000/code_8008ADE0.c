@@ -62,20 +62,18 @@ void *func_8008AE18(s32 group, s32 kind, s32 size) {
 INCLUDE_ASM("span_1000", func_8008AE18);
 #endif
 
-#ifdef NON_MATCHING
 void *effectTakeFreeSlot(void) {
+    s16 index = D_802C13E0;
     EffectSlot *slot;
 
-    if (D_802C13E0 == -1) {
-        return NULL;
+    if (index != -1) {
+        D_802C13E0 = D_802C3A30[index].header.next;
+        slot = &D_802C3A30[index];
+    } else {
+        slot = NULL;
     }
-    slot = &D_802C3A30[D_802C13E0];
-    D_802C13E0 = slot->header.next;
     return slot;
 }
-#else
-INCLUDE_ASM("span_1000", effectTakeFreeSlot);
-#endif
 #include "shared/bt_span_1000_code_8008B1F0.h"
 #include "game/sys_80076000.h"
 
@@ -271,7 +269,6 @@ void func_8008B89C(void *object) {
 INCLUDE_ASM("span_1000", func_8008B89C);
 #endif
 
-#ifdef NON_MATCHING
 #include "game/effect_callbacks.h"
 
 void func_8008B9E8(void) {
@@ -307,10 +304,10 @@ void func_8008B9E8(void) {
     D_802C3800[32].draw = (EffectDraw)videoInterpolateFadeColor;
     D_802C3800[38].update = (EffectUpdate)func_800ED994;
     D_802C3800[28].update = (EffectUpdate)func_8010D59C;
+    D_802C3800[39].update = (EffectUpdate)func_800EDC64;
     D_802C3800[39].draw = (EffectDraw)func_800EDE64;
     D_802C3800[42].draw = (EffectDraw)func_800EEE58;
     D_802C3800[40].update = (EffectUpdate)func_800EE164;
-    D_802C3800[39].update = (EffectUpdate)func_800EDC64;
     D_802C3800[42].update = (EffectUpdate)func_800EDC64;
     D_802C3800[40].draw = (EffectDraw)func_800EE28C;
     D_802C3800[41].update = (EffectUpdate)func_800EE75C;
@@ -369,15 +366,15 @@ void func_8008B9E8(void) {
     D_802C3800[21].update = (EffectUpdate)func_800A6900;
     D_802C3800[31].event = (EffectEvent)func_800A7614;
     D_802C3800[31].update = (EffectUpdate)func_800A7548;
+    D_802C3800[11].draw = NULL;
+    D_802C3800[11].event = NULL;
     D_802C3800[43].update = (EffectUpdate)func_8010BEFC;
     D_802C3800[43].draw = (EffectDraw)func_8010CAE8;
     D_802C3800[45].update = (EffectUpdate)func_8010CC44;
-    D_802C3800[45].draw = (EffectDraw)func_8010D388;
-
-    D_802C3800[11].draw = NULL;
-    D_802C3800[11].event = NULL;
     D_802C3800[44].update = NULL;
     D_802C3800[44].draw = NULL;
+    D_802C3800[45].draw = (EffectDraw)func_8010D388;
+
     func_80093D30();
     func_800A68E0();
     func_800EE4BC();
@@ -392,9 +389,6 @@ void func_8008B9E8(void) {
     D_802C13E0 = 0;
     D_80125C40 = 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_8008B9E8);
-#endif
 #ifdef NON_MATCHING
 void func_8008C09C(EffectSortEntry *entries, s32 count) {
     EffectSortEntry temp;

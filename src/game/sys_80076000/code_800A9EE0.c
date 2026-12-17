@@ -13,15 +13,11 @@ void frameSetOverlayEnvColor(u8 color[4])
 }
 
 
-#ifdef NON_MATCHING
 void frameSetVertexColor(const u8 color[4]) {
     FrameState *frame = frameGetState();
-    s32 i;
+    typedef struct Color {
+        u8 rgba[4];
+    } Color;
 
-    for (i = 0; i < 4; i++) {
-        frame->color[i] = color[i];
-    }
+    *(Color *)frame->color = *(const Color *)color;
 }
-#else
-INCLUDE_ASM("span_1000", frameSetVertexColor);
-#endif

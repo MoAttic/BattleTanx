@@ -1,10 +1,8 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800E9538.h"
-#endif
 #include <ultra64.h>
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
@@ -1137,15 +1135,14 @@ s32 func_80085D84(f32 arg0, f32 arg1) {
     return var_v0;
 }
 
-#ifdef NON_MATCHING
 void func_80085DE4(s32 arg0) {
+    u8 *ref;
+
     if (arg0 != -1) {
-        *(s32 *)((*(s32 *)((u8 *)(D_801C9170) + 0x570)) + (arg0 * 0xC)) = 1;
+        ref = (u8 *)D_801C9170->modelRefs + arg0 * 12;
+        *ref = 1;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80085DE4);
-#endif
 #ifdef NON_MATCHING
 void func_80085E18(void) {
     s32 i;

@@ -34,40 +34,39 @@ u16 *func_8007E150(s16 index) {
     return NULL;
 }
 
-#ifdef NON_MATCHING
 s16 frameFindPixelBuffer(u16 *pixels) {
-    FrameLists *frame = D_801257D0;
+    FrameLists *frame;
+    u16 *current;
     s16 i;
 
     if (pixels == NULL) {
         return -1;
     }
+    frame = D_801257D0;
+    current = frame->pixels;
     for (i = 0; i < 3; i++) {
-        if (frame->pixels + i * frame->stride == pixels) {
+        if (current == pixels) {
             break;
         }
+        current += ((FrameLists *)D_801257D0)->stride;
     }
     return i;
 }
-#else
-INCLUDE_ASM("span_1000", frameFindPixelBuffer);
-#endif
 
-#ifdef NON_MATCHING
 s32 frameFindFreeBuffer(void) {
     FrameLists *frame = D_801257D0;
     s16 i;
+    s16 displayed;
 
-    for (i = 0; i < 3; i++) {
-        if (i != frame->displayed && i != frame->queued && i != frame->rendering) {
+    i = 0;
+    displayed = *(s16 *)&frame->displayed;
+    for (; i < 3; i++) {
+        if (i != displayed && i != *(s16 *)&frame->queued && i != *(s16 *)&frame->rendering) {
             return i;
         }
     }
     return -1;
 }
-#else
-INCLUDE_ASM("span_1000", frameFindFreeBuffer);
-#endif
 
 #ifdef NON_MATCHING
 void frameAcquireBuffer(void) {
@@ -317,33 +316,25 @@ void func_8007E9C8(Unknown8007E9C8_1 *proj, u16 perspNorm) {
     cmd2[1] = matrix - 0x80000000;
 }
 
-#ifdef NON_MATCHING
 s32 func_8007EAA4(s32 params) {
     FrameLists *frame = D_801257D0;
     Gfx *command = frame->lists[0]++;
-    u32 address = frame->slots[frame->index].words[5];
+    FrameSlot *slot = &frame->slots[frame->index];
 
-    command->words.w0 = 0x01000040U | ((u32)(u8)params << 16);
-    command->words.w1 = address - 0x80000000U;
-    return address;
+    command->words.w0 = ((u32)(u8)params << 16) | 0x01000040U;
+    command->words.w1 = slot->words[5] - 0x80000000U;
+    return slot->words[5];
 }
-#else
-INCLUDE_ASM("span_1000", func_8007EAA4);
-#endif
 
-#ifdef NON_MATCHING
 s32 func_8007EB04(s32 params) {
     FrameLists *frame = D_801257D0;
     Gfx *command = frame->lists[1]++;
-    u32 address = frame->slots[frame->index].words[5];
+    FrameSlot *slot = &frame->slots[frame->index];
 
-    command->words.w0 = 0x01000040U | ((u32)(u8)params << 16);
-    command->words.w1 = address - 0x80000000U;
-    return address;
+    command->words.w0 = ((u32)(u8)params << 16) | 0x01000040U;
+    command->words.w1 = slot->words[5] - 0x80000000U;
+    return slot->words[5];
 }
-#else
-INCLUDE_ASM("span_1000", func_8007EB04);
-#endif
 
 void func_8007EB64(u32 address, s32 params) {
     FrameLists *frame = D_801257D0;
@@ -481,31 +472,25 @@ void func_8007EF40(void *displayList) {
     command->words.w0 = 0x06000000U;
     command->words.w1 = (u32)displayList;
 }
-#ifdef NON_MATCHING
 #include "game/frame_lists.h"
 
 void func_8007EF64(u32 count, const Gfx *commands) {
     FrameLists *frame = D_801257D0;
+    Gfx **lists = frame->lists;
 
-    while (count--) {
-        *frame->lists[0]++ = *commands++;
+    while ((s32)count-- != 0) {
+        *lists[0]++ = *commands++;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8007EF64);
-#endif
 
-#ifdef NON_MATCHING
 void frameAppendCommands(s32 count, Gfx *commands) {
     FrameLists *frame = D_801257D0;
+    Gfx **lists = frame->lists;
 
     while (count-- != 0) {
-        *frame->lists[1]++ = *commands++;
+        *lists[1]++ = *commands++;
     }
 }
-#else
-INCLUDE_ASM("span_1000", frameAppendCommands);
-#endif
 
 FrameSlot *func_8007F00C(void) {
     FrameLists *frame = D_801257D0;

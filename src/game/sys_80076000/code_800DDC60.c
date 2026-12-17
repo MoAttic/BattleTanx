@@ -1,10 +1,8 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800E9538.h"
-#endif
 #include <ultra64.h>
 #include "game/mapped_calls.h"
 #include "shared/bt_span_1000_code_800D1AD0.h"
@@ -61,16 +59,21 @@ u16 func_800DDCCC(U16HistoryQueue *ring, u16 index) {
     return 0;
 }
 
-#ifdef NON_MATCHING
 u16 historyPeekLast(U16HistoryQueue *queue) {
-    if (queue->count == 0) {
+    u16 index;
+    u16 result;
+
+    if (!queue->count) {
         return 0;
     }
-    return queue->data[(queue->readIndex + queue->count - 1) % queue->capacity];
+    index = queue->count - 1;
+    if (index < queue->count) {
+        result = queue->data[(queue->readIndex + index) % queue->capacity];
+    } else {
+        result = 0;
+    }
+    return result;
 }
-#else
-INCLUDE_ASM("span_1000", historyPeekLast);
-#endif
 
 #ifdef NON_MATCHING
 void historyCheckBlocked(U16HistoryQueue *queue) {

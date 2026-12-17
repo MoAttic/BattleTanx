@@ -309,35 +309,22 @@ s32 func_800A9484(s32 channel)
     return status;
 }
 
-#ifdef NON_MATCHING
-void func_800A9564(u8 *arg0, u8 *arg1) {
-    u8 *var_a0;
-    u8 *var_a1;
-    u8 var_a2;
-    u8 var_v1;
+void func_800A9564(u8 *name, u8 *entry) {
+    u8 ch;
+    u8 out;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    var_v1 = *var_a1;
-    if (var_v1 != 0) {
-        do {
-            var_a1 += 1;
-            var_a2 = 0x20;
-            if ((u32) (var_v1 - 0x42) < 0x53U) {
-                var_a2 = 0x2A;
-            } else if ((u32) (var_v1 - 0x10) < 0x33U) {
-                var_a2 = *(&D_auto_80126724 + (var_v1 & 0xFF));
-            }
-            *var_a0 = var_a2;
-            var_v1 = *var_a1;
-            var_a0 += 1;
-        } while (var_v1 != 0);
+    while ((ch = *entry) != 0) {
+        entry++;
+        out = ' ';
+        if (ch >= 0x42 && ch < 0x95) {
+            out = '*';
+        } else if (ch >= 0x10 && ch <= 0x42) {
+            out = D_auto_80126724[ch];
+        }
+        *name++ = out;
     }
-    *var_a0 = 0;
+    *name = 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800A9564);
-#endif
 #ifdef NON_MATCHING
 s32 func_800A95C0(s32 arg0, void *arg1, s32 *arg2) {
     s32 var_s0;
@@ -401,39 +388,30 @@ s32 func_800A9850(s32 channel, s32 fileNumber, s32 *page) {
     osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
     return status;
 }
-#ifdef NON_MATCHING
 s32 func_800A9920(s32 arg0, s32 arg1, s32 *arg2) {
-    s32 temp_s0;
-    s32 temp_v0;
-    s32 var_s0;
-    s32 var_v0;
+    s32 checksum;
+    s32 status;
 
     osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
-    temp_v0 = pagePayloadChecksum(arg2);
-    *arg2 = temp_v0;
-    temp_s0 = func_80117DAC((arg0 * 0x68) + &D_auto_802DF338, arg1, 1, 0, 0x100, arg2);
+    checksum = pagePayloadChecksum(arg2);
+    *arg2 = checksum;
+    status = func_80117DAC((arg0 * 0x68) + &D_auto_802DF338, arg1, 1, 0, 0x100, arg2);
     osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
-    var_v0 = temp_s0;
-    if (temp_s0 == 0) {
+    if (status == 0) {
         osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
-        var_s0 = func_80117DAC(((arg0 - 1) * 0x68) + (&D_auto_802DF338 + 0x68), arg1, 0, 0, 0x100, arg2);
-        if ((var_s0 == 0) && (pagePayloadChecksum(arg2) != *arg2)) {
-            var_s0 = -0x45;
+        status = func_80117DAC(((arg0 - 1) * 0x68) + (&D_auto_802DF338 + 0x68), arg1, 0, 0, 0x100, arg2);
+        if ((status == 0) && (pagePayloadChecksum(arg2) != *arg2)) {
+            status = -0x45;
         }
         osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
-        var_v0 = var_s0;
-        if (var_s0 == 0) {
-            if (pagePayloadChecksum(arg2) != temp_v0) {
-                var_s0 = -0x63;
+        if (status == 0) {
+            if (pagePayloadChecksum(arg2) != checksum) {
+                status = -0x63;
             }
-            var_v0 = var_s0;
         }
     }
-    return var_v0;
+    return status;
 }
-#else
-INCLUDE_ASM("span_1000", func_800A9920);
-#endif
 #include "game/sys_80076000.h"
 #include "game/sys_801121E0.h"
 #include "span_1000/code_80077930.h"

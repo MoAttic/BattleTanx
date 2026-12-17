@@ -1,4 +1,3 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -7,7 +6,6 @@
 #include "game/ai_commands.h"
 #include "shared/bt_span_1000_code_800E0B00.h"
 #include "span_1000/code_800E21E4.h"
-#endif
 #include "game/mapped_calls.h"
 #include "include_asm.h"
 
@@ -846,7 +844,6 @@ void func_800E3B38(void *arg0, s16 arg1, s16 arg2) {
 INCLUDE_ASM("span_1000", func_800E3B38);
 #endif
 
-#ifdef NON_MATCHING
 typedef struct Record800E3BC0A {
     u8 reserved00[0x9C];
     s32 value9C;
@@ -859,17 +856,20 @@ s32 func_800E3BC0(void *arg0) {
     u32 temp_v1;
 
     temp_v1 = arg0Record->valueB4;
-    if (temp_v1 != 2) {
-        if (temp_v1 < 3U) {
-            if (temp_v1 != 1) {
-                return 0;
-            }
-            return arg0Record->value9C == 5;
-        }
-        return 0;
+    if (temp_v1 == 2) {
+        goto second;
     }
+    if (temp_v1 >= 3) {
+        goto other;
+    }
+    if (temp_v1 == 1) {
+        goto first;
+    }
+    return 0;
+second:
     return arg0Record->value9C == 6;
+first:
+    return arg0Record->value9C == 5;
+other:
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E3BC0);
-#endif

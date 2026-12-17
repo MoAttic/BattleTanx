@@ -1,10 +1,8 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800E9538.h"
-#endif
 #include "include_asm.h"
 #include "shared/bt_unit.h"
 
@@ -25,25 +23,19 @@ void func_80096E80(f32 x, f32 y, u16 flags, u32 shape, AreaBox *box, f32 scale)
     }
 }
 
-#ifdef NON_MATCHING
 s32 func_80096FC8(void *arg0, s32 arg1) {
-    s32 var_v0;
+    u8 index = D_801260A0[*(u16 *)((u8 *)arg0 + 0x16)];
 
-    var_v0 = 0;
-    if ((*(u8 *)((u8 *)((arg1 + (D_801260A0[(*(u16 *)((u8 *)(arg0) + 0x16))] * 0x14))) + 0xC8)) != 0) {
-        var_v0 = 0;
-        if (!((*(u8 *)((u8 *)(arg0) + 0x23)) & 2)) {
-            var_v0 = 1;
-            if (func_8007AAF4()->unk0 == 9U) {
-                var_v0 = 0;
+    arg1 += index * 20;
+    if (*(u8 *)(arg1 + 0xC8)) {
+        if (!(*(u8 *)((u8 *)arg0 + 0x23) & 2)) {
+            if (func_8007AAF4()->unk0 != 9U) {
+                return 1;
             }
         }
     }
-    return var_v0;
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_80096FC8);
-#endif
 #ifdef NON_MATCHING
 #include "game/vehicle_data.h"
 s32 func_800821C0();
@@ -449,4 +441,3 @@ void func_80097B7C(void) {
         var_s1 += 1;
     } while (var_s1 < 0x14);
 }
-

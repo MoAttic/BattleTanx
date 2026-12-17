@@ -72,6 +72,7 @@ void func_800F3D40(void *list, void *texture, s32 format, s32 size, s32 width, s
                    s32 offsetX, s32 offsetY, f32 scaleX, f32 scaleY);
 void func_80119B60();
 void func_80119BB4();
+void func_8011B2A4(void *player);
 void func_8011B830();
 int func_8011ECA4();
 int func_8011F29C();
