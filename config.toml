@@ -587,3 +587,150 @@ omit = ["-O2"]
 
 [file."src/sdk/libultra/audio_copy.c"]
 toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_8011B4A0.c"]
+toolchain = "ido-5.3"
+
+[file."src/sdk/libultra/code_8011B9A0.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011CB60.c"]
+toolchain = "ido-5.3"
+
+[file."src/sdk/libultra/code_8011D1A0_8011D404.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011DC00.c"]
+toolchain = "ido-5.3"
+
+[file."src/sdk/libultra/audio_bus.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80123ED0.c"]
+toolchain = "ido-5.3"
+
+[file."src/sdk/libultra/code_80114520.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011D6E0.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011C2B0.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/controller_init.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/controller_start_read.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/ai_next_buffer.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/pak_select_bank.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/resampler_parameter.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/sequence_ticks.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/controller_read.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80110FE0.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/sp_task_load.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_801185D0.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80116B60.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/pi_raw.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/pak_fill_page.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/pak_free_space.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/pak_decode_status.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/pak_status_request.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011CBB0.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80110490.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80122130.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/vi_swap_context.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/si_raw_dma.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]

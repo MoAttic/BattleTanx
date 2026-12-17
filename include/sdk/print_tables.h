@@ -7,6 +7,6 @@ extern const s32 D_80075EAC[];
 extern const u8 D_80075EA4[], D_auto_80075EA0[];
 extern const u8 D_80146FC0[], D_80146FE4[];
 
-const u8 *func_8011D404(const u8 *, u8);
+const u8 *func_8011D404(const u8 *, s32);
 
 #endif

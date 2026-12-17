@@ -55,19 +55,3 @@ s32 pakTransferInode(OSPfs *pak, u16 *inode, u8 direction, u8 bank) {
 #else
 INCLUDE_ASM("span_1000", pakTransferInode);
 #endif
-
-#ifdef NON_MATCHING
-#include "sdk/libultra.h"
-
-int pakSelectBank(OSPfs *ctx) {
-    unsigned char block[32];
-    int i;
-
-    for (i = 0; i < 32; i++) {
-        block[i] = ctx->activebank;
-    }
-    return pakWritePage(ctx->queue, ctx->channel, 1024, block, 0);
-}
-#else
-INCLUDE_ASM("span_1000", pakSelectBank);
-#endif

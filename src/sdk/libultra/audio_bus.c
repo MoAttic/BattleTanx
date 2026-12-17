@@ -1,6 +1,3 @@
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include "sdk/audio_filters.h"
 
 typedef struct AudioBus {
@@ -21,6 +18,3 @@ FilterState *func_801214C0(AudioBusOwner *owner, s16 index, void *config, void *
     func_80120360(owner->list, 2, &owner->buses[index].filter);
     return &owner->buses[index].filter;
 }
-#else
-INCLUDE_ASM("span_1000", func_801214C0);
-#endif

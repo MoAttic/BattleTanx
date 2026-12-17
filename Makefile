@@ -32,6 +32,9 @@ TOOLCHAIN_gcc_2_7_2_kmc ?= tools/gcc-2.7.2-kmc/.stamp
 CC_gcc_2_8_1_sn64 ?= tools/gcc-2.8.1-sn64/cc1
 AS_gcc_2_8_1_sn64 ?= $(AS)
 TOOLCHAIN_gcc_2_8_1_sn64 ?= tools/gcc-2.8.1-sn64/.stamp
+CC_ido_5_3 ?= tools/ido-5.3/cc
+AS_ido_5_3 ?= tools/ido-5.3/as1
+TOOLCHAIN_ido_5_3 ?= tools/ido-5.3/.stamp
 CC_ido_7_1 ?= tools/ido-7.1/cc
 AS_ido_7_1 ?= tools/ido-7.1/as1
 TOOLCHAIN_ido_7_1 ?= tools/ido-7.1/.stamp
@@ -39,9 +42,11 @@ CPPFLAGS_gcc_2_7_2_kmc := -P -undef -nostdinc -D_LANGUAGE_C -D__GNUC__=2 -D__STD
 CFLAGS_gcc_2_7_2_kmc := -G0 -mips3 -mgp32 -mfp32 -O2
 CPPFLAGS_gcc_2_8_1_sn64 := -P -undef -nostdinc -D_LANGUAGE_C -D__GNUC__=2 -D__STDARG_GCC -D_LANGUAGE_C -DF3DEX_GBI
 CFLAGS_gcc_2_8_1_sn64 := -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mgp32 -mfp64 -mno-fix4300
+CPPFLAGS_ido_5_3 := -D__STDARG_IDO -D_LANGUAGE_C -DF3DEX_GBI
+CFLAGS_ido_5_3 := -c -G0 -non_shared -mips2 -O2
 CPPFLAGS_ido_7_1 := -D__STDARG_IDO -D_LANGUAGE_C -DF3DEX_GBI
 CFLAGS_ido_7_1 := -c -G0 -non_shared -mips2 -O2
-STAMPS := tools/abumas/.stamp $(TOOLCHAIN_gcc_2_7_2_kmc) $(TOOLCHAIN_gcc_2_8_1_sn64) $(TOOLCHAIN_ido_7_1)
+STAMPS := tools/abumas/.stamp $(TOOLCHAIN_gcc_2_7_2_kmc) $(TOOLCHAIN_gcc_2_8_1_sn64) $(TOOLCHAIN_ido_5_3) $(TOOLCHAIN_ido_7_1)
 # The program of each toolchain in use (PASS runs a helper of MKTOOLS).
 PASS = python3 -I $(MKTOOLS)/
 define PREPROCESS_gcc_2_7_2_kmc
@@ -52,6 +57,12 @@ define PREPROCESS_gcc_2_8_1_sn64
 $(Q)$(PPUNIT) $@ $(call shq,$(PP_FLAGS)) $(HDRKEY) $(STAMPREC) $(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.i.ok=.d) -MT $@ $(DEFINES) $(INCLUDES) $<
 endef
 COMPILE_gcc_2_8_1_sn64 = @rotate $(@:.o=.s) $(@:.o=.s.prev) '&&' @compile $(CC_gcc_2_8_1_sn64) -quiet $(CFLAGS) $(if $(FSPLIT),-ffunction-sections) $(@:.o=.i) -o $(@:.o=.s) '&&' @nonempty $(@:.o=.s) $(if $(NOALIGN),'&&' $(PASS)strip_align.py $(@:.o=.s) $(NOALIGN)) $(if $(HILO),'&&' $(PASS)hilo_hazard.py $(@:.o=.s)) '&&' @jumptable $(@:.o=.s) 80000000 '&&' @settle $(@:.o=.s) $(@:.o=.s.prev) '&&' $(if $(FSPLIT),@out $(@:.o=.n.s) $(ABUMAS) asn64 $(@:.o=.s) '&&' $(PASS)fsplit_pass.py $(@:.o=.n.s) $(@:.o=.f.s) '&&' $(AS_gcc_2_8_1_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.f.s) -o $@,$(ABUMAS) asn64 --as $(AS_gcc_2_8_1_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.s) -o $@) '&&' $(OBJCOPY) --set-section-flags .rdata=alloc,load,readonly,data,contents $@ $(if $(UNRELOC),'&&' $(PASS)unreloc_pass.py $@) $(if $(TEXTCUT),'&&' $(PASS)textcut_pass.py $@ $(TEXTCUT))
+define PREPROCESS_ido_5_3
+$(Q)$(PPUNIT) $@ $(call shq,$(PP_FLAGS)) $(HDRKEY) $(STAMPREC) $(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.i.ok=.d) -MT $@ $(DEFINES) $(INCLUDES) $<
+endef
+COMPILE_ido_5_3 = @compile $(CC_ido_5_3) -Wab,-r4300_mul $(CFLAGS) -c $(@:.o=.i) -o $@ $(if $(RODATA_SIZE),'&&' python3 -I ci/trim_rodata.py $@ $(RODATA_SIZE))
+build/us/src/sdk/libultra/resampler_parameter.c.o: RODATA_SIZE := 0x24
+build/us/src/sdk/libultra/resampler_parameter.c.o: ci/trim_rodata.py
 define PREPROCESS_ido_7_1
 $(Q)$(PPUNIT) $@ $(call shq,$(PP_FLAGS)) $(HDRKEY) $(STAMPREC) $(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.i.ok=.d) -MT $@ $(DEFINES) $(INCLUDES) $<
 endef
@@ -338,6 +349,91 @@ CFLAGS.src/sdk/libultra/vi_init.c := -O1
 OMIT.src/sdk/libultra/vi_init.c := -O2
 FILE.src/sdk/libultra/voice_lists.c := ido_7_1
 FILE.src/sdk/libultra/voice_priority.c := ido_7_1
+FILE.src/sdk/libultra/code_8011B4A0.c := ido_5_3
+FILE.src/sdk/libultra/code_8011B9A0.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_8011B9A0.c := -O3
+OMIT.src/sdk/libultra/code_8011B9A0.c := -O2
+FILE.src/sdk/libultra/code_8011CB60.c := ido_5_3
+FILE.src/sdk/libultra/code_8011D1A0_8011D404.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_8011D1A0_8011D404.c := -O3
+OMIT.src/sdk/libultra/code_8011D1A0_8011D404.c := -O2
+FILE.src/sdk/libultra/code_8011DC00.c := ido_5_3
+FILE.src/sdk/libultra/audio_bus.c := ido_5_3
+CFLAGS.src/sdk/libultra/audio_bus.c := -O3
+OMIT.src/sdk/libultra/audio_bus.c := -O2
+FILE.src/sdk/libultra/code_80123ED0.c := ido_5_3
+FILE.src/sdk/libultra/code_80114520.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_80114520.c := -O1
+OMIT.src/sdk/libultra/code_80114520.c := -O2
+FILE.src/sdk/libultra/code_8011D6E0.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_8011D6E0.c := -O3
+OMIT.src/sdk/libultra/code_8011D6E0.c := -O2
+FILE.src/sdk/libultra/code_8011C2B0.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_8011C2B0.c := -O3
+OMIT.src/sdk/libultra/code_8011C2B0.c := -O2
+FILE.src/sdk/libultra/controller_init.c := ido_5_3
+CFLAGS.src/sdk/libultra/controller_init.c := -O1
+OMIT.src/sdk/libultra/controller_init.c := -O2
+FILE.src/sdk/libultra/controller_start_read.c := ido_5_3
+CFLAGS.src/sdk/libultra/controller_start_read.c := -O1
+OMIT.src/sdk/libultra/controller_start_read.c := -O2
+FILE.src/sdk/libultra/ai_next_buffer.c := ido_5_3
+CFLAGS.src/sdk/libultra/ai_next_buffer.c := -O1
+OMIT.src/sdk/libultra/ai_next_buffer.c := -O2
+FILE.src/sdk/libultra/pak_select_bank.c := ido_5_3
+CFLAGS.src/sdk/libultra/pak_select_bank.c := -O1
+OMIT.src/sdk/libultra/pak_select_bank.c := -O2
+FILE.src/sdk/libultra/resampler_parameter.c := ido_5_3
+CFLAGS.src/sdk/libultra/resampler_parameter.c := -O3
+OMIT.src/sdk/libultra/resampler_parameter.c := -O2
+FILE.src/sdk/libultra/sequence_ticks.c := ido_5_3
+CFLAGS.src/sdk/libultra/sequence_ticks.c := -O3
+OMIT.src/sdk/libultra/sequence_ticks.c := -O2
+FILE.src/sdk/libultra/controller_read.c := ido_5_3
+CFLAGS.src/sdk/libultra/controller_read.c := -O1
+OMIT.src/sdk/libultra/controller_read.c := -O2
+FILE.src/sdk/libultra/code_80110FE0.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_80110FE0.c := -O1
+OMIT.src/sdk/libultra/code_80110FE0.c := -O2
+FILE.src/sdk/libultra/sp_task_load.c := ido_5_3
+CFLAGS.src/sdk/libultra/sp_task_load.c := -O1
+OMIT.src/sdk/libultra/sp_task_load.c := -O2
+FILE.src/sdk/libultra/code_801185D0.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_801185D0.c := -O1
+OMIT.src/sdk/libultra/code_801185D0.c := -O2
+FILE.src/sdk/libultra/code_80116B60.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_80116B60.c := -O1
+OMIT.src/sdk/libultra/code_80116B60.c := -O2
+FILE.src/sdk/libultra/pi_raw.c := ido_5_3
+CFLAGS.src/sdk/libultra/pi_raw.c := -O1
+OMIT.src/sdk/libultra/pi_raw.c := -O2
+FILE.src/sdk/libultra/pak_fill_page.c := ido_5_3
+CFLAGS.src/sdk/libultra/pak_fill_page.c := -O1
+OMIT.src/sdk/libultra/pak_fill_page.c := -O2
+FILE.src/sdk/libultra/pak_free_space.c := ido_5_3
+CFLAGS.src/sdk/libultra/pak_free_space.c := -O1
+OMIT.src/sdk/libultra/pak_free_space.c := -O2
+FILE.src/sdk/libultra/pak_decode_status.c := ido_5_3
+CFLAGS.src/sdk/libultra/pak_decode_status.c := -O1
+OMIT.src/sdk/libultra/pak_decode_status.c := -O2
+FILE.src/sdk/libultra/pak_status_request.c := ido_5_3
+CFLAGS.src/sdk/libultra/pak_status_request.c := -O1
+OMIT.src/sdk/libultra/pak_status_request.c := -O2
+FILE.src/sdk/libultra/code_8011CBB0.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_8011CBB0.c := -O3
+OMIT.src/sdk/libultra/code_8011CBB0.c := -O2
+FILE.src/sdk/libultra/code_80110490.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_80110490.c := -O1
+OMIT.src/sdk/libultra/code_80110490.c := -O2
+FILE.src/sdk/libultra/code_80122130.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_80122130.c := -O1
+OMIT.src/sdk/libultra/code_80122130.c := -O2
+FILE.src/sdk/libultra/vi_swap_context.c := ido_5_3
+CFLAGS.src/sdk/libultra/vi_swap_context.c := -O1
+OMIT.src/sdk/libultra/vi_swap_context.c := -O2
+FILE.src/sdk/libultra/si_raw_dma.c := ido_5_3
+CFLAGS.src/sdk/libultra/si_raw_dma.c := -O1
+OMIT.src/sdk/libultra/si_raw_dma.c := -O2
 tools/abumas/.stamp:
 	$(Q)mkdir -p tools/abumas && curl -fsSL https://github.com/MoAttic/AbuMasN64/releases/download/v0.5.0/abumas-v0.5.0-linux-x86_64.tar.gz -o tools/abumas.tar.gz && echo '9173e4f2f3bad16d94eaf149cbe09e5363060dcdf72fa64f6f66fc7b7bdb9e03  tools/abumas.tar.gz' | sha256sum -c - >/dev/null && tar -xzf tools/abumas.tar.gz -C tools/abumas --strip-components=1 abumas-v0.5.0-linux-x86_64/abumas && rm -f tools/abumas.tar.gz && cd tools/abumas && printf '%s\n' '0fe945e19ccfb49b2b6cebd42d93de6de52c9bd811a8f4b0275c074050f6d418  abumas' | sha256sum -c - >/dev/null && touch .stamp
 
@@ -346,6 +442,13 @@ tools/gcc-2.7.2-kmc/.stamp:
 
 tools/gcc-2.8.1-sn64/.stamp:
 	$(Q)mkdir -p tools/gcc-2.8.1-sn64 && curl -fsSL https://github.com/pmret/gcc-papermario/releases/download/master/linux.tar.gz -o tools/gcc-2.8.1-sn64.tar.gz && echo '1156cf0d6a88a64c20e2a10fc9445d99cb9a38518f432b1669528dfa82ebb45f  tools/gcc-2.8.1-sn64.tar.gz' | sha256sum -c - >/dev/null && tar -xzf tools/gcc-2.8.1-sn64.tar.gz -C tools/gcc-2.8.1-sn64 cc1 && rm -f tools/gcc-2.8.1-sn64.tar.gz && cd tools/gcc-2.8.1-sn64 && printf '%s\n' 'd1ddfe21dfa61840a83f833c8bd45ed7e2f606c3d9c351d2ec732fb6e4f97c89  cc1' | sha256sum -c - >/dev/null && touch .stamp
+
+tools/ido-5.3/.stamp:
+	$(Q)mkdir -p tools/ido-5.3
+	$(Q)curl -fsSL https://github.com/decompals/ido-static-recomp/releases/download/v1.2/ido-5.3-recomp-linux.tar.gz -o tools/ido-5.3.tar.gz
+	$(Q)echo 'ab5c741561f80913d58c8b074771f23941a3edd312505a8ebed6d1dfeb65e506  tools/ido-5.3.tar.gz' | sha256sum -c - >/dev/null
+	$(Q)tar -xzf tools/ido-5.3.tar.gz -C tools/ido-5.3 acpp as0 as1 c++filt cc cfe copt crt1.o crtn.o err.english.cc ld libc.so libc.so.1 libexc.so libgen.so libm.so strip ugen ujoin uld umerge uopt upas usplit
+	$(Q)cd tools/ido-5.3 && printf '%s\n' '7bfdf2f79010eb95bd47e165036cac04a69e5f1290fde11736e5f6934f3e9189  acpp' '72670d53952459fe5ac463e8844182cf4df9f6ccf469826c82ca858fdd665564  as0' '39c9750c189df37d4df0f33e5eddec9d4e743cbecad0326af3dda437826dc695  as1' '60791cf1d07ba780a4e8aa25d53c741d4b7d5427f891f7287b1bed0b6ba3e665  c++filt' '76d796c9591c9f5504949f85b29c32a6039a663791afe2f36f34ca18425b64d0  cc' '7033dfb267f39a6e5381c0769f4fc46bbde193cfec771314429d8367ace898f2  cfe' 'e62a2a7276d2f9fa7f5daac25e01abe92cf4765173391cb0b616434c9c8122b3  copt' '95bd24880e95e102bbdf2a1cfa2e10d391cb57784a42db19afd609c0904aee28  crt1.o' '62197e97a5e56e21c6a4e76ffe9f634cf90b47046ebe4841086108101ce496eb  crtn.o' '6f2d777730f0a70328bb932c116c1c195da765cb9bbdee8c6d3eaf7d6ad77e78  err.english.cc' '266c5a22192ce532a6dcdb7127c1da72faa37e7e71d44677ab91d723b8ed2113  ld' '803f8b127194a79d92c5caea62fd39097be16d3fcd9870b4470123cebd5d27fe  libc.so' '803f8b127194a79d92c5caea62fd39097be16d3fcd9870b4470123cebd5d27fe  libc.so.1' 'b59bf75bcbff1526ad4e3b2b49b313788a6e4c97df5b69b4bc2ddbd6726c5864  libexc.so' 'bb66dea1242000f648e890252cbe47037310559cc0ecda8ed212c0e545bf8063  libgen.so' '8acc66c2d1315b90f38a280fe04a26d0e61b5ca377976ed5d7f88bb064bd2e35  libm.so' 'bf39eca7d4357b699d59077078c657c5af428b0e57d5dd7835c3d0f915e801bf  strip' '1734564701d39db213d6fe9c8f2cff16b82b28939fb1418348de479b41b7ac72  ugen' '34a6fff6e693f8c9505777d2860b4795fe97a01e89ce8616f4a5b624b11c451d  ujoin' 'bc85b7963ac978af5a8c5902d1c3b868c01b09839c4f7e5c36a77960cbf61744  uld' '96ea21c084f4d4765562cd030ba2c9f314f5aefdd180b82d22e1ab5126fca913  umerge' '4e11956bdce9cac4c2934320cb29c55d1f3d3a0281ee594fafa5ebec88df4dd5  uopt' '7fa9be3c14bfe854bb539312af5f4f40c29b975996bdd6868f489f82fb427d5b  upas' 'f539dced35b1cfb8385a1431d7a7e0bc5a3223ea4c8347c884a9de850d89ab3b  usplit' | sha256sum -c - >/dev/null && touch .stamp
 
 tools/ido-7.1/.stamp:
 	$(Q)mkdir -p tools/ido-7.1 && curl -fsSL https://github.com/decompals/ido-static-recomp/releases/download/v1.2/ido-7.1-recomp-linux.tar.gz -o tools/ido-7.1.tar.gz && echo '0d411696e178fcca34c31c3bf02011b928d7fd9c1fa7f8bf45070e0781b58e15  tools/ido-7.1.tar.gz' | sha256sum -c - >/dev/null && tar -xzf tools/ido-7.1.tar.gz -C tools/ido-7.1 NCC acpp as0 as1 cc cfe edgcpfe err.english.cc ugen ujoin uld umerge uopt upas usplit && rm -f tools/ido-7.1.tar.gz && cd tools/ido-7.1 && printf '%s\n' 'd886205c468987e49d1b294cc01c3d6bc886a879f4babb2f5035728d1df6029b  NCC' 'fad6d749179e4c037ebdca99687fed6d759d37ab070a419a3362daabd9e82d79  acpp' '6734d45b9b92de4766dda32b9da88148e5445f3c1a7ea4862b2cd3dec9991b9c  as0' '52160d61a732d209eed15e0ce6736eee23118e1c34ca5b9ec61474fe1a4011e3  as1' 'd886205c468987e49d1b294cc01c3d6bc886a879f4babb2f5035728d1df6029b  cc' 'c264f0c1f3ece0d15c2cd2ff73fff20381e98ed09f630c8087e24010e2a5ce1a  cfe' 'a2505f76d1e225fc6173459214ba5a200ae45dbbfd58c68930570dadaa853806  edgcpfe' '1baa78a42fe732318b907b39e54ba602d7733b179995ba25f02a800d73638fea  err.english.cc' 'a8bcc5d4dad3b67428cde0dac6002c1e1ef3f98ea69746ff05300cdab913d227  ugen' '208bc5c76b64774ec2cfb29780f78cb3a4ecfbb143a74ca2c6c776a9f2c23e95  ujoin' 'c3386ae712ae203e1aafb0a1f042f098a2a5e4c8336b213329c525dd4ec43036  uld' 'c2700570d04abd42634e567573d5a6ca983c27bb85ca965c845eb3b9cc6a3761  umerge' 'b21294d653fa414ba97413dc2e17c17bb417f7699166b330ed00a6a3723f03a5  uopt' 'bfac232de2073a72e93d2836eea2c41e52f99252f973af4f94bc675088929495  upas' '83f0f4d50162e4f70503c2589cb3290b8ea252fa072ce7684e659dc061a0208e  usplit' | sha256sum -c - >/dev/null && touch .stamp

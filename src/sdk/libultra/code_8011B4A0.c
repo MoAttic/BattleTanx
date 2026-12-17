@@ -1,6 +1,3 @@
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include <ultra64.h>
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
@@ -8,36 +5,26 @@
 #include "sdk/libultra.h"
 
 f32 func_8011B4A0(s32 arg0) {
-    f32 var_f0;
-    f32 var_f2;
-    s32 temp_t7;
-    s32 var_a0;
+    f32 factor;
+    f32 result;
 
-    var_a0 = arg0;
-    var_f2 = 1.0f;
-    if (var_a0 >= 0) {
-        var_f0 = D_80075C80;
+    result = 1.0f;
+    if (arg0 >= 0) {
+        factor = D_80075C80;
     } else {
-        var_f0 = D_80075C84;
-        var_a0 = -var_a0;
+        factor = D_80075C84;
+        arg0 = -arg0;
     }
-    if (var_a0 != 0) {
-        do {
-            temp_t7 = var_a0 >> 1;
-            if (var_a0 & 1) {
-                var_f2 *= var_f0;
-            }
-            var_f0 *= var_f0;
-            var_a0 = temp_t7;
-        } while (temp_t7 != 0);
+    while (arg0 != 0) {
+        if (arg0 & 1) {
+            result *= factor;
+        }
+        factor *= factor;
+        arg0 >>= 1;
     }
-    return var_f2;
+    return result;
 }
-#else
-INCLUDE_ASM("span_1000", func_8011B4A0);
-#endif
 
-#ifdef NON_MATCHING
 typedef struct Record8011B4F0A {
     u8 reserved00[0x8];
     void *value08;
@@ -57,27 +44,26 @@ typedef struct Record8011B4F0C {
 
 void func_8011B4F0(void *arg0, s16 arg1) {
     Record8011B4F0A *arg0Record = arg0;
-    s32 sp2C;
-    Record8011B4F0C *temp_s1;
-    Record8011B4F0B *var_s0;
+    u8 reserved[12];
+    s32 mask;
+    u8 tail[4];
+    Record8011B4F0C *next;
+    Record8011B4F0B *event;
 
-    sp2C = osSetIntMask(1);
-    var_s0 = arg0Record->value08;
-    if (var_s0 != NULL) {
+    mask = osSetIntMask(1);
+    event = arg0Record->value08;
+    if (event != NULL) {
         do {
-            temp_s1 = var_s0->value00;
-            if (arg1 == var_s0->value0C) {
-                if (temp_s1 != NULL) {
-                    temp_s1->value08 = (s32) (temp_s1->value08 + var_s0->value08);
+            next = event->value00;
+            if (arg1 == event->value0C) {
+                if (next != NULL) {
+                    next->value08 = (s32) (next->value08 + event->value08);
                 }
-                func_8011C150(var_s0);
-                func_8011C180(var_s0, arg0);
+                func_8011C150(event);
+                func_8011C180(event, arg0);
             }
-            var_s0 = temp_s1;
-        } while (temp_s1 != NULL);
+            event = next;
+        } while (next != NULL);
     }
-    osSetIntMask(sp2C);
+    osSetIntMask(mask);
 }
-#else
-INCLUDE_ASM("span_1000", func_8011B4F0);
-#endif

@@ -1,6 +1,3 @@
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include <ultra64.h>
 
 typedef struct {
@@ -19,10 +16,6 @@ Division64 divideWithRemainder64(s64 numerator, s64 denominator) {
     }
     return result;
 }
-#else
-INCLUDE_ASM("span_1000", divideWithRemainder64);
-#endif
-#ifdef NON_MATCHING
 typedef struct {
     s32 quotient;
     s32 remainder;
@@ -39,6 +32,3 @@ Division32 divideWithRemainder32(s32 numerator, s32 denominator) {
     }
     return result;
 }
-#else
-INCLUDE_ASM("span_1000", divideWithRemainder32);
-#endif

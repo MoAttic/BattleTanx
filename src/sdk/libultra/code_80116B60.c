@@ -1,16 +1,13 @@
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include "sdk/controller_io.h"
 
 s32 pakCheckStatus(OSMesgQueue *queue, s32 channel) {
-    OSContStatus status[4];
-    u8 pattern;
+    s32 result = 0;
     OSMesg reply;
-    s32 result;
+    u8 pattern;
+    OSContStatus status[4];
 
     pakPackStatusRequest(0);
-    __osSiRawStartDma(OS_WRITE, D_auto_803C6290);
+    result = __osSiRawStartDma(OS_WRITE, D_auto_803C6290);
     osRecvMesg(queue, &reply, OS_MESG_BLOCK);
     result = __osSiRawStartDma(OS_READ, D_auto_803C6290);
     osRecvMesg(queue, &reply, OS_MESG_BLOCK);
@@ -26,6 +23,3 @@ s32 pakCheckStatus(OSMesgQueue *queue, s32 channel) {
     }
     return result;
 }
-#else
-INCLUDE_ASM("span_1000", pakCheckStatus);
-#endif

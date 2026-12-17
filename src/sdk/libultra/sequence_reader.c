@@ -2,28 +2,8 @@
 
 #ifdef NON_MATCHING
 #include "sdk/audio_filters.h"
-
 #include "game/mapped_data.h"
-
 u32 sequenceReadVarLen(SequenceCursor *sequence);
-
-typedef struct Record8011994CA {
-    u8 reserved00[0x18];
-    s16 value18;
-} Record8011994CA;
-
-f32 func_8011994C(void *arg0, s32 arg1, s32 arg2) {
-    Record8011994CA *arg0Record = arg0;
-    f32 var_f10;
-
-    var_f10 = (f32) arg2;
-    if (arg2 < 0) {
-        var_f10 += 4294967296.0f;
-    }
-    return (f32) ((f64) ((f32) arg1 * var_f10) / ((f64) (f32) arg0Record->value18 * D_80075A38));
-}
-#else
-INCLUDE_ASM("span_1000", func_8011994C);
 #endif
 
 #ifdef NON_MATCHING

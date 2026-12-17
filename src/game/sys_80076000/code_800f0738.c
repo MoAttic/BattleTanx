@@ -626,33 +626,23 @@ void func_800F1BB4(f32 *origin, u8 byte0, u8 byte1, u8 byte2) {
     }
 }
 
-#ifdef NON_MATCHING
-void func_800F1CA0(void *arg0, s32 *arg1) {
-    struct {
-        f32 sp20;
-        f32 sp24;
-        f32 sp28;
-    } local;
-    f32 temp_f20;
-    f32 temp_f22;
+void func_800F1CA0(void *arg0, s32 *result) {
+    Unknown800F1DC4Part1 *effect = arg0;
+    Unknown800F1DC4 position;
+    f32 offset;
+    f32 range = D_auto_80074DEC;
 
-    temp_f22 = D_auto_80074DEC;
-    (*(f32 *)((u8 *)(arg0) + 0x1C)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x1C)) - D_80074DE8);
-    temp_f20 = D_auto_80074DF0;
-    local.sp20 = ((*(f32 *)((u8 *)(arg0) + 0xC)) + (*(f32 *)((u8 *)(arg0) + 0x18)) + func_800F3880(temp_f22)) - temp_f20;
-    local.sp24 = ((*(f32 *)((u8 *)(arg0) + 0x10)) + (*(f32 *)((u8 *)(arg0) + 0x1C)) + func_800F3880(temp_f22)) - temp_f20;
-    local.sp28 = ((*(f32 *)((u8 *)(arg0) + 0x14)) + (*(f32 *)((u8 *)(arg0) + 0x20)) + func_800F3880(temp_f22)) - temp_f20;
-    func_800F195C(arg0 + 0xC, &local.sp20, 0xC, 1, (u8) (s32) (*(u8 *)((u8 *)(arg0) + 0x24)), (u8) (s32) (*(u8 *)((u8 *)(arg0) + 0x25)), (u8) (s32) (*(u8 *)((u8 *)(arg0) + 0x26)));
-    (*(f32 *)((u8 *)(arg0) + 0xC)) = local.sp20;
-    (*(f32 *)((u8 *)(arg0) + 0x10)) = local.sp24;
-    (*(f32 *)((u8 *)(arg0) + 0x14)) = local.sp28;
-    if ((*(f32 *)((u8 *)(arg0) + 0x10)) < 0.0f) {
-        *arg1 = 2;
+    effect->value18.value04 -= D_80074DE8;
+    position.value00 = effect->value0C.value00 + effect->value18.value00 + func_800F3880(range) - (offset = D_auto_80074DF0);
+    position.value04 = effect->value0C.value04 + effect->value18.value04 + func_800F3880(range) - offset;
+    position.value08 = effect->value0C.value08 + effect->value18.value08 + func_800F3880(range) - offset;
+    func_800F195C(&effect->value0C.value00, &position.value00, sizeof(position), 1,
+                  effect->value24, effect->value25, effect->value26);
+    effect->value0C = position;
+    if (effect->value0C.value04 < 0.0f) {
+        *result = 2;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800F1CA0);
-#endif
 s32 func_800F1DC4(Unknown800F1DC4 *a, Unknown800F1DC4 *b, s32 arg2, s32 arg3, u8 arg4)
 {
     Unknown800F1DC4Part1 *effect = func_8008AD10(1, 0x24, 0x28);

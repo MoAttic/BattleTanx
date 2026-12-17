@@ -11,6 +11,20 @@ extern u8 D_auto_803C6270[];
 extern u8 D_803C4DC0;
 extern u8 D_auto_803C4DC1;
 extern s32 D_803C4D80[];
+extern s32 D_auto_803C4DBC;
+extern s32 D_auto_803C62CC;
+
+typedef struct {
+    u8 dummy, tx, rx, command;
+    u16 buttons;
+    s8 x, y;
+} ReadPacket;
+
+typedef struct {
+    u8 dummy, tx, rx, command;
+    u8 typeLow, typeHigh, status, end;
+} StatusPacket;
+
 extern s32 D_auto_803C6290[];
 extern s32 D_auto_80145D70;
 extern OSMesgQueue D_auto_803C4DE8;

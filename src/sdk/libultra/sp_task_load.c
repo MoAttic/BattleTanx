@@ -1,6 +1,3 @@
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include "sdk/device_state.h"
 
 OSTask *_VirtualToPhysicalTask(OSTask *source);
@@ -13,9 +10,7 @@ void osSpTaskLoad(OSTask *source) {
         task->t.ucode_data_size = task->t.yield_data_size;
         source->t.flags &= ~OS_TASK_YIELDED;
         if (task->t.flags & OS_TASK_LOADABLE) {
-            u32 *words = (u32 *)source->t.yield_data_ptr;
-
-            task->t.ucode = (u64 *)IO_READ(&words[OS_YIELD_DATA_SIZE / sizeof(u32) - 1]);
+            task->t.ucode = (u64 *)IO_READ(&((u32 *)source->t.yield_data_ptr)[OS_YIELD_DATA_SIZE / sizeof(u32) - 1]);
         }
     }
     osWritebackDCache(task, sizeof(*task));
@@ -29,6 +24,3 @@ void osSpTaskLoad(OSTask *source) {
     while (__osSpRawStartDma(OS_WRITE, SP_IMEM_START, task->t.ucode_boot, task->t.ucode_boot_size) == -1) {
     }
 }
-#else
-INCLUDE_ASM("span_1000", osSpTaskLoad);
-#endif
