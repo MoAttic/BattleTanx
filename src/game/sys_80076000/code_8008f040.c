@@ -197,10 +197,7 @@ void func_8008F5D4(void *arg0, void *arg1, void *arg2) {
     (*(f32 *)((u8 *)(arg2) + 4)) = (f32) ((local.sp14 + local.sp24) / D_80071C7C);
     (*(f32 *)((u8 *)(arg2) + 8)) = (f32) ((local.sp18 + local.sp28) / D_80071C7C);
 }
-#else
-INCLUDE_ASM("span_1000", func_8008F5D4);
-#endif
-#ifdef NON_MATCHING
+
 #include "game/effect_drawing.h"
 
 void func_8008F6F4(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angleY, s32 angleZ, s32 arg7, s32 arg8, s32 arg9, f32 arg10, void *part, s32 arg12, s32 arg13) {
@@ -340,6 +337,7 @@ void func_8008F6F4(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angl
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_8008F5D4);
 INCLUDE_ASM("span_1000", func_8008F6F4);
 #endif
 #include <ultra64.h>
@@ -513,10 +511,7 @@ void func_80090428(s32 arg0, f32 *arg1, u16 arg2, s32 arg3, u16 arg4, u16 arg5, 
         } while (var_s2 < (s32) (*(u8 *)((u8 *)(temp_s3) + 0)));
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80090428);
-#endif
-#ifdef NON_MATCHING
+
 void func_800905D8(s32 sound, f32 *position, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     f32 *sp3C;
     u16 sp46;
@@ -559,6 +554,7 @@ void func_800905D8(s32 sound, f32 *position, s32 arg2, s32 arg3, s32 arg4, s32 a
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_80090428);
 INCLUDE_ASM("span_1000", func_800905D8);
 #endif
 #include "shared/bt_span_1000_code_8008f248.h"

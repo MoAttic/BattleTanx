@@ -100,10 +100,7 @@ void func_800F3D40(void *list, void *texture, s32 format, s32 size, s32 width, s
     }
     *(Gfx **)list = cmd;
 }
-#else
-INCLUDE_ASM("span_1000", func_800F3D40);
-#endif
-#ifdef NON_MATCHING
+
 #include "game/effect_drawing.h"
 
 void func_800F41C0(void *list, void *texture, s32 format, s32 width, s32 height,
@@ -138,5 +135,6 @@ void func_800F41C0(void *list, void *texture, s32 format, s32 width, s32 height,
     *(Gfx **)list = cmd;
 }
 #else
+INCLUDE_ASM("span_1000", func_800F3D40);
 INCLUDE_ASM("span_1000", func_800F41C0);
 #endif

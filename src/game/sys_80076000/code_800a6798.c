@@ -11,43 +11,29 @@
 #include "shared/bt_unit.h"
 #include "shared/bt_player.h"
 
-#ifdef NON_MATCHING
 s32 func_800A6798(void) {
-    s32 temp_v0;
-    s32 var_a1;
-    s32 var_s0;
-    s32 var_v0;
-    void *temp_v1;
+    s32 slot;
+    u16 i;
+    s32 count;
+    PlayerRecord *player, *record;
 
-    var_s0 = 0;
-loop_1:
-    if (D_802DF344[var_s0] != D_auto_802DF340) {
-        var_s0 += 1;
-        if (var_s0 >= 4) {
-            return -1;
-        }
-        goto loop_1;
-    }
-    temp_v0 = playerGetCount();
-    var_a1 = 0;
-    if (temp_v0 > 0) {
-        var_v0 = 0 & 0xFFFF;
-        do {
-            temp_v1 = (var_v0 * 0x348) + (u8 *)D_auto_802DE620;
-            if ((*(u8 *)((u8 *)(temp_v1) + 0x1AE)) == var_s0) {
-                (*(s32 *)((u8 *)(temp_v1) + 0x10)) = 2;
-            } else {
-                (*(s32 *)((u8 *)(temp_v1) + 0x10)) = 0;
+    for (slot = 0; slot < 4; ++slot) {
+        if (D_802DF344[slot] == D_auto_802DF340) {
+            count = playerGetCount();
+            for (i = 0; i < count; ++i) {
+                player = &D_auto_802DE620[i];
+                record = player;
+                if (player->team == slot) {
+                    player->state = 2;
+                } else {
+                    record->state = 0;
+                }
             }
-            var_a1 += 1;
-            var_v0 = var_a1 & 0xFFFF;
-        } while ((var_a1 & 0xFFFF) < temp_v0);
+            return slot;
+        }
     }
-    return var_s0;
+    return -1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800A6798);
-#endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 
@@ -290,11 +276,7 @@ void func_800A6E30(EffectKind15 *node, u8 player) {
     }
     node->value28 = (s32)station;
 }
-#else
-INCLUDE_ASM("span_1000", func_800A6E30);
-#endif
 
-#ifdef NON_MATCHING
 void func_800A6FC0(EffectKind15 *node, f32 x, f32 z, s32 index) {
     node->state = 2;
     node->next = NULL;
@@ -306,6 +288,7 @@ void func_800A6FC0(EffectKind15 *node, f32 x, f32 z, s32 index) {
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_800A6E30);
 INCLUDE_ASM("span_1000", func_800A6FC0);
 #endif
 

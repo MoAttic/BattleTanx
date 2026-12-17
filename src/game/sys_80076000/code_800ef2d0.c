@@ -250,10 +250,7 @@ block_23:
         *temp_v0_5 |= 0xF0;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800EF440);
-#endif
-#ifdef NON_MATCHING
+
 s32 func_800EF984(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, s32 arg5) {
     s32 temp_a0;
     s32 temp_v1;
@@ -283,10 +280,7 @@ s32 func_800EF984(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, s32 arg5) {
     (*(s32 *)((u8 *)(temp_v0) + 0x1C)) = func_80106D18(temp_v0, (s32) arg0, (s32) arg1, 0xA, -0xA, 0xA, -0xA, 0x52, 0);
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800EF984);
-#endif
-#ifdef NON_MATCHING
+
 void func_800EFAD8(void *arg0, void *arg1, void *arg2, s32 *arg3) {
     struct {
         f32 sp20;
@@ -349,6 +343,8 @@ block_15:
     *arg3 = var_v0;
 }
 #else
+INCLUDE_ASM("span_1000", func_800EF440);
+INCLUDE_ASM("span_1000", func_800EF984);
 INCLUDE_ASM("span_1000", func_800EFAD8);
 #endif
 #include <ultra64.h>

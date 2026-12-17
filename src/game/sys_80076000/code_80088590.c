@@ -248,10 +248,7 @@ loop_55:
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80088670);
-#endif
-#ifdef NON_MATCHING
+
 #include "game/object_tables.h"
 #include "game/cart_boot.h"
 s32 matrixPackFixed(f32 *, s32);
@@ -1037,5 +1034,6 @@ block_10:
     return -1;
 }
 #else
+INCLUDE_ASM("span_1000", func_80088670);
 INCLUDE_ASM("span_1000", func_80088CF0);
 #endif

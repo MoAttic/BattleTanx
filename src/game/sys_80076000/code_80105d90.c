@@ -91,10 +91,7 @@ loop_10:
         goto loop_10;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80105F24);
-#endif
-#ifdef NON_MATCHING
+
 #include "game/world_data.h"
 
 static void emitFontTile(void **list, u8 *glyph, f64 scaleS, f64 scaleT, f32 stepS, f32 stepT) {
@@ -147,10 +144,7 @@ void func_80106010(void *context, u8 ch) {
         D_803AAD88 += (s32)((glyph[2] * D_803B75A0) * D_803AAD90);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80106010);
-#endif
-#ifdef NON_MATCHING
+
 
 void func_8010647C(void **displayList, u8 ch) {
     u8 index, *glyph;
@@ -175,6 +169,8 @@ void func_8010647C(void **displayList, u8 ch) {
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_80105F24);
+INCLUDE_ASM("span_1000", func_80106010);
 INCLUDE_ASM("span_1000", func_8010647C);
 #endif
 #include "shared/bt_menu_render.h"

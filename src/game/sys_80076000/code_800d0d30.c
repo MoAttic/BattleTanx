@@ -86,11 +86,7 @@ void func_800D0DAC(void) {
     func_8010552C(0x1E, 0xC7);
     func_80105A50(&D_803276D4, &D_80134F9C, 0, 0x140);
 }
-#else
-INCLUDE_ASM("span_1000", func_800D0DAC);
-#endif
 
-#ifdef NON_MATCHING
 s32 func_800D11B0(void) {
     u64 start = osGetTime();
     u64 elapsed;
@@ -116,6 +112,7 @@ s32 func_800D11B0(void) {
     return 1;
 }
 #else
+INCLUDE_ASM("span_1000", func_800D0DAC);
 INCLUDE_ASM("span_1000", func_800D11B0);
 #endif
 INCLUDE_DATA("span_1000", D_800D1404);

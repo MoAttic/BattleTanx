@@ -40,7 +40,7 @@ void func_800865E0();
 void func_8008C2EC(void *position, s32 radius);
 void func_8008C6F0(s32 radius);
 void *func_8008AE18(s32 group, s32 kind, s32 size);
-s32 func_8008EF1C(void *, void *, s16, s16, u16, f32, s32, u8, f32, s32);
+s32 func_8008EF1C(void *, void *, s16, u16, u16, f32, s32, u8, f32, s32);
 struct CombatUnit;
 void func_80099CD8(struct CombatUnit *unit, s32 sound);
 s32 func_800940AC(f32 arg0, f32 arg1, void *arg2);
@@ -111,6 +111,8 @@ void func_8009FA70(s16 arg0, u16 arg1, void *arg2, s32 arg3, u8 arg4, u8 arg5, u
 s32 func_800A4610(s16 *arg0);
 s32 func_800A47AC();
 void func_800A59E8();
+struct L;
+int func_800A6E10(struct L *list);
 void func_800A6888(s32 arg0);
 void func_800A70E0(void *arg0, void *arg1);
 void func_800A76BC(void *arg0, s32 arg1, s32 arg2, s32 arg3);

@@ -5,8 +5,10 @@
 
 typedef struct EffectProfile {
     u8 reserved[4];
-    u16 duration;
-    u16 reserved06;
+    union {
+        u16 duration;
+        u32 period;
+    } timing;
     s16 initialSize;
     s16 finalSize;
     u16 flags;
@@ -25,7 +27,7 @@ typedef struct OffsetEffect {
     s32 size;
     Vec3f position;
     u16 angle;
-    s16 spin;
+    u16 spin;
     Vec3f velocity;
     f32 gravity;
     u8 *owner;

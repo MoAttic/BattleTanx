@@ -1,0 +1,120 @@
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800e9538.h"
+#include "include_asm.h"
+
+#include "shared/bt_span_1000_code_8008b1f0.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
+
+#include "game/offset_effect.h"
+
+#include "shared/bt_span_1000_code_8008011c.h"
+
+void func_800EEE58(OffsetEffect *effect) {
+    OffsetEffect *item = effect;
+    EffectProfile *profile = D_auto_80137940[effect->index];
+    u32 duration = profile->timing.duration;
+    f32 fraction = (f32)effect->elapsed / duration;
+    u8 env[4], prim[4];
+    void **colors = D_80139048;
+    Scene *scene;
+    CombatUnit *unit;
+    PointZX position;
+    u32 commands[4];
+    s16 model;
+
+    func_800AB24C(env, colors[profile->envStart], colors[profile->envEnd], fraction);
+    func_800AB24C(prim, colors[profile->primStart], colors[profile->primEnd], fraction);
+    commands[0] = 0xFA000000;
+    commands[1] = ((u32)prim[0] << 24) | ((u32)prim[1] << 16) | ((u32)prim[2] << 8) | prim[3];
+    commands[2] = 0xFB000000;
+    commands[3] = ((u32)env[0] << 24) | ((u32)env[1] << 16) | ((u32)env[2] << 8) | env[3];
+
+    scene = func_800821C0();
+    unit = (CombatUnit *)item->owner;
+    position.x = unit->position[0];
+    position.z = unit->position[2];
+    func_8009D4B4(unit);
+    model = D_auto_802D5A30[unit->kind == 0 ? 69 : 70];
+    func_80084DF4((s32)scene, model, (s32)((u8 *)unit + 0x40C), 0, 4, 0,
+                  (s32)commands, 2, &position, 150.0f);
+}
+
+s32 func_800EF020(Vec3f *position, Vec3f *velocity) {
+    OffsetEffect *effect = func_8008AD10(1, 39, 64);
+
+    if (!effect) {
+        return 1;
+    }
+    effect->index = 0;
+    effect->velocity.x = velocity->x;
+    effect->velocity.y = velocity->y < 0.0f ? -velocity->y : velocity->y;
+    effect->velocity.z = velocity->z;
+    effect->gravity = 0.0f;
+    effect->state[0] = 0;
+    effect->state[1] = 1;
+    effect->size = D_auto_80137940[effect->index]->initialSize;
+    effect->timer = effect->start = (u32)func_8007B268() >> 16;
+    effect->elapsed = 0;
+    effect->position.x = position->x;
+    effect->position.y = position->y;
+    effect->position.z = position->z;
+    effect->angle = func_800F38F4();
+    if (effect->angle & 1) {
+        effect->spin = -100;
+    } else {
+        effect->spin = 100;
+    }
+    return 1;
+}
+
+#include "game/sys_80076000.h"
+
+s32 func_800EF11C(s32 arg0) {
+    func_800EF16C(arg0 + 0x18, 0x23, 2);
+    return 1;
+}
+
+s32 func_800EF144(s32 arg0) {
+    func_800EF16C(arg0 + 0x18, 0x20, 0);
+    return 1;
+}
+
+s32 func_800EF16C(s32 position, s32 index, s32 stage) {
+    OffsetEffect *effect = func_8008AD10(1, 39, 64);
+    f32 speed;
+
+    if (!effect) {
+        return 1;
+    }
+    speed = D_80074BF4;
+    effect->index = index;
+    effect->velocity.x = func_800F3880(speed);
+    if (func_800F38F4() & 1) {
+        effect->velocity.x = -effect->velocity.x;
+    }
+    effect->velocity.y = func_800F3880(D_auto_80074BF8) + D_auto_80074BFC;
+    effect->velocity.z = func_800F3880(speed);
+    if (func_800F38F4() & 1) {
+        effect->velocity.z = -effect->velocity.z;
+    }
+    effect->gravity = D_auto_80074C00;
+    effect->state[0] = stage;
+    effect->state[1] = 0;
+    effect->size = D_auto_80137940[effect->index]->initialSize;
+    effect->timer = effect->start = (u32)func_8007B268() >> 16;
+    effect->elapsed = 0;
+    effect->position.x = ((Vec3f *)position)->x;
+    effect->position.y = ((Vec3f *)position)->y;
+    effect->position.z = ((Vec3f *)position)->z;
+    effect->angle = func_800F38F4();
+    if (effect->angle & 1) {
+        effect->spin = -2000;
+    } else {
+        effect->spin = 2000;
+    }
+    return 1;
+}

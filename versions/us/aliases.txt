@@ -42,6 +42,7 @@ literals_func_8010BC08 = 0x80075500; // rom:0x5500
 literals_func_8010BDA0 = 0x80075514; // rom:0x5514
 literals_func_8010BEFC = 0x8007551C; // rom:0x551C
 literals_func_8010DF90 = 0x80075618; // rom:0x5618
+audioBankEnd = 0xB0217EC0; // absolute:True
 asset5End = 0xB0756FA0; // absolute:True
 asset9End = 0xB0771EA8; // absolute:True
 asset17End = 0xB07A8868; // absolute:True

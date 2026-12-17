@@ -199,11 +199,7 @@ block_34:
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80095768);
-#endif
 
-#ifdef NON_MATCHING
 s32 sceneCollectUniqueIds(s32 *ids, s32 view) {
     s32 count = 0;
     s32 group;
@@ -229,10 +225,7 @@ s32 sceneCollectUniqueIds(s32 *ids, s32 view) {
     }
     return count;
 }
-#else
-INCLUDE_ASM("span_1000", sceneCollectUniqueIds);
-#endif
-#ifdef NON_MATCHING
+
 s32 func_80095CDC(s32 x0, s32 y0, s32 x1, s32 y1, s32 group, s32 view) {
     DepthSample *entries = D_802D5BC0[view][group - 1];
     s32 width = x1 - x0;
@@ -258,5 +251,7 @@ s32 func_80095CDC(s32 x0, s32 y0, s32 x1, s32 y1, s32 group, s32 view) {
     return 0;
 }
 #else
+INCLUDE_ASM("span_1000", func_80095768);
+INCLUDE_ASM("span_1000", sceneCollectUniqueIds);
 INCLUDE_ASM("span_1000", func_80095CDC);
 #endif

@@ -436,10 +436,7 @@ void func_8009EDD0(void *arg0) {
     func_800905D8((s32) var_s0, arg0 + 0x24, 0, var_a3 & 0xFFFF, 0, (s32) temp_v1_2, 0);
     (*(s32 *)((u8 *)(arg0) + 0x1C)) = -1;
 }
-#else
-INCLUDE_ASM("span_1000", func_8009EDD0);
-#endif
-#ifdef NON_MATCHING
+
 #include "game/contact_data.h"
 
 void func_8009EEC0(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg2, u32 *arg3) {
@@ -528,6 +525,7 @@ void func_8009EEC0(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg2, u32 *ar
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_8009EDD0);
 INCLUDE_ASM("span_1000", func_8009EEC0);
 #endif
 

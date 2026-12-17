@@ -147,11 +147,7 @@ u16 func_8009FD94(void *arg0, void *arg1) {
     }
     return var_v0;
 }
-#else
-INCLUDE_ASM("span_1000", func_8009FD94);
-#endif
 
-#ifdef NON_MATCHING
 #include "game/vehicle_data.h"
 #include "shared/bt_span_1000_code_80107168.h"
 
@@ -199,6 +195,7 @@ s32 func_8009FEE0(Unknown800A75EC *entity, s32 a, s32 b, u16 angle) {
     return 1;
 }
 #else
+INCLUDE_ASM("span_1000", func_8009FD94);
 INCLUDE_ASM("span_1000", func_8009FEE0);
 #endif
 #include "shared/bt_span_1000_code_8007a470.h"

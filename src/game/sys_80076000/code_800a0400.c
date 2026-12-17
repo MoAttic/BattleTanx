@@ -108,10 +108,7 @@ void func_800A05A0(void *arg0) {
     func_800A7744(&local.sp28, (*(s32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0x14)), (*(f32 *)((u8 *)(arg0) + 0x18)), (s32) (*(u16 *)((u8 *)(arg0) + 0x1C)));
     func_80084CC4(func_800821C0(), (s32) var_s2, &local.sp28, NULL, 3, (s32) (*(u8 *)((u8 *)(arg0) + 0x26)), &local.sp20, D_80072B24);
 }
-#else
-INCLUDE_ASM("span_1000", func_800A05A0);
-#endif
-#ifdef NON_MATCHING
+
 static void shotRelease(ShotEffect *shot) {
     func_800905D8((s16)func_800A052C(shot), shot->position, 0, shot->volume, 0, shot->soundClass, 0);
     func_8008B89C(shot);
@@ -154,6 +151,7 @@ void func_800A06F8(ShotEffect *shot, s32 source, s32 unused, PositionReport *rep
     *result = 0;
 }
 #else
+INCLUDE_ASM("span_1000", func_800A05A0);
 INCLUDE_ASM("span_1000", func_800A06F8);
 #endif
 

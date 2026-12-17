@@ -568,7 +568,7 @@ SECTIONS
         . = MAX(., 0x20E0);
         src/span_1000/data_800730e0.c.o(.rodata.D_800730E0 .rdata.D_800730E0);
         . = MAX(., 0x20FC);
-        src/span_1000/data_800730e0.c.o(.rodata.D_800730FC .rdata.D_800730FC);
+        src/game/sys_80076000/code_800ab200.c.o(.rodata .rdata);
         . = MAX(., 0x210C);
         src/span_1000/data_800730e0.c.o(.data.D_8007310C);
         . = MAX(., 0x2110);
@@ -577,7 +577,7 @@ SECTIONS
         . = MAX(., 0x2124);
         src/game/sys_80076000/code_800ab91c.c.o(.data.D_80073124);
         . = MAX(., 0x2128);
-        src/span_1000/data_80073128.c.o(.rodata.D_80073128 .rdata.D_80073128);
+        src/game/sys_80076000/code_800ab9fc.c.o(.rodata .rdata);
         . = MAX(., 0x2150);
         src/span_1000/data_80073128.c.o(.rodata.D_80073150 .rdata.D_80073150);
         . = MAX(., 0x2164);
@@ -923,7 +923,7 @@ SECTIONS
         . = MAX(., 0x2EF4);
         src/span_1000/data_80073d48.c.o(.data.D_80073EF4);
         . = MAX(., 0x2EF8);
-        src/span_1000/data_80073ef8.c.o(.rodata.D_80073EF8 .rdata.D_80073EF8);
+        src/game/sys_80076000/code_800d3d10.c.o(.rodata .rdata);
         . = MAX(., 0x2F30);
         src/span_1000/data_80073ef8.c.o(.rodata.D_80073F30 .rdata.D_80073F30);
         . = MAX(., 0x2F50);
@@ -1085,7 +1085,7 @@ SECTIONS
         . = MAX(., 0x34D0);
         src/span_1000/data_800744d0.c.o(.rodata.D_800744D0 .rdata.D_800744D0);
         . = MAX(., 0x34D4);
-        src/span_1000/data_800744d0.c.o(.rodata.D_800744D4 .rdata.D_800744D4);
+        src/game/sys_80076000/code_800e1a20.c.o(.rodata .rdata);
         . = MAX(., 0x34DC);
         src/span_1000/data_800744d0.c.o(.data.D_800744DC);
         . = MAX(., 0x34E0);
@@ -1105,7 +1105,7 @@ SECTIONS
         . = MAX(., 0x3504);
         src/span_1000/data_80074500.c.o(.rodata.D_80074504 .rdata.D_80074504);
         . = MAX(., 0x359C);
-        src/span_1000/data_80074500.c.o(.rodata.D_8007459C .rdata.D_8007459C);
+        src/game/sys_80076000/code_800e28dc.c.o(.rodata .rdata);
         . = MAX(., 0x35B0);
         . = ALIGN(8) /* src/game/sys_80076000/code_800e2acc.c.o */;
         src/game/sys_80076000/code_800e2acc.c.o(.rodata .rdata);
@@ -1374,15 +1374,15 @@ SECTIONS
         . = MAX(., 0x3B34);
         src/span_1000/data_80074b30.c.o(.data.D_80074B34);
         . = MAX(., 0x3B40);
-        src/span_1000/data_80074b40.c.o(.rodata.D_80074B40 .rdata.D_80074B40);
+        src/game/sys_80076000/code_800edb20.c.o(.rodata .rdata);
         . = MAX(., 0x3B54);
         src/span_1000/data_80074b40.c.o(.data.D_80074B54);
         . = MAX(., 0x3B58);
-        src/span_1000/data_80074b58.c.o(.rodata.D_80074B58 .rdata.D_80074B58);
+        src/game/sys_80076000/code_800ede64.c.o(.rodata .rdata);
         . = MAX(., 0x3B64);
         src/span_1000/data_80074b58.c.o(.data.D_80074B64);
         . = MAX(., 0x3B68);
-        src/span_1000/data_80074b68.c.o(.rodata.D_80074B68 .rdata.D_80074B68);
+        src/game/sys_80076000/code_800ee000.c.o(.rodata .rdata);
         . = MAX(., 0x3B70);
         src/span_1000/data_80074b68.c.o(.data.D_80074B70);
         . = MAX(., 0x3BB8);
@@ -1390,13 +1390,13 @@ SECTIONS
         . = MAX(., 0x3BC4);
         src/span_1000/data_80074bb8.c.o(.data.D_80074BC4);
         . = MAX(., 0x3BC8);
-        src/span_1000/data_80074bc8.c.o(.rodata.D_80074BC8 .rdata.D_80074BC8);
+        src/game/sys_80076000/code_800ee4d4.c.o(.rodata .rdata);
         . = MAX(., 0x3BD0);
         src/span_1000/data_80074bc8.c.o(.rodata.D_80074BD0 .rdata.D_80074BD0);
         . = MAX(., 0x3BE0);
         src/span_1000/data_80074bc8.c.o(.rodata.D_80074BE0 .rdata.D_80074BE0);
         . = MAX(., 0x3BE8);
-        src/span_1000/data_80074bc8.c.o(.rodata.D_80074BE8 .rdata.D_80074BE8);
+        src/game/sys_80076000/code_800eee58.c.o(.rodata .rdata);
         . = MAX(., 0x3BF4);
         src/span_1000/data_80074bc8.c.o(.rodata.D_80074BF4 .rdata.D_80074BF4);
         . = MAX(., 0x3C04);
@@ -2020,7 +2020,6 @@ SECTIONS
         src/game/sys_80076000/code_800aa518.c.o(.rodata .rdata);
         . = MAX(., 0x3A200);
         src/game/sys_80076000/code_800ab200.c.o(.text);
-        src/game/sys_80076000/code_800ab200.c.o(.rodata .rdata);
         . = MAX(., 0x3A520);
         src/game/sys_80076000/code_800ab520.c.o(.text);
         src/game/sys_80076000/code_800ab520.c.o(.rodata .rdata);
@@ -2032,6 +2031,8 @@ SECTIONS
         src/game/sys_80076000/code_800ab65c.c.o(.rodata .rdata);
         . = MAX(., 0x3A91C);
         src/game/sys_80076000/code_800ab91c.c.o(.text);
+        . = MAX(., 0x3A9FC);
+        src/game/sys_80076000/code_800ab9fc.c.o(.text);
         src/game/sys_80076000/menu_scenes.c.o(.text);
         . = MAX(., 0x40520);
         src/game/sys_80076000/code_800b1520.c.o(.text);
@@ -2081,6 +2082,8 @@ SECTIONS
         src/game/sys_80076000/code_800d153c.c.o(.rodata .rdata);
         . = MAX(., 0x60EBC);
         src/game/sys_80076000/code_800d1ebc.c.o(.text);
+        . = MAX(., 0x62D10);
+        src/game/sys_80076000/code_800d3d10.c.o(.text);
         . = MAX(., 0x68074);
         src/span_1000/data_800d9074.c.o(.data.D_800D9074);
         . = MAX(., 0x68080);
@@ -2106,7 +2109,8 @@ SECTIONS
         src/span_1000/data_800e1a14.c.o(.data.D_800E1A14);
         . = MAX(., 0x70A20);
         src/game/sys_80076000/code_800e1a20.c.o(.text);
-        src/game/sys_80076000/code_800e1a20.c.o(.rodata .rdata);
+        . = MAX(., 0x718DC);
+        src/game/sys_80076000/code_800e28dc.c.o(.text);
         . = MAX(., 0x71ACC);
         src/game/sys_80076000/code_800e2acc.c.o(.text);
         . = MAX(., 0x72C18);
@@ -2189,7 +2193,14 @@ SECTIONS
         src/game/sys_80076000/code_800ecc1c.c.o(.rodata .rdata);
         . = MAX(., 0x7CB20);
         src/game/sys_80076000/code_800edb20.c.o(.text);
-        src/game/sys_80076000/code_800edb20.c.o(.rodata .rdata);
+        . = MAX(., 0x7CE64);
+        src/game/sys_80076000/code_800ede64.c.o(.text);
+        . = MAX(., 0x7D000);
+        src/game/sys_80076000/code_800ee000.c.o(.text);
+        . = MAX(., 0x7D4D4);
+        src/game/sys_80076000/code_800ee4d4.c.o(.text);
+        . = MAX(., 0x7DE58);
+        src/game/sys_80076000/code_800eee58.c.o(.text);
         . = MAX(., 0x7E2D0);
         src/game/sys_80076000/code_800ef2d0.c.o(.text);
         src/game/sys_80076000/code_800ef2d0.c.o(.rodata .rdata);
@@ -3707,6 +3718,7 @@ SECTIONS
         src/span_1000/data_800730b0.c.o(.bss .sbss COMMON);
         src/span_1000/data_800730e0.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/code_800ab91c.c.o(.bss .sbss COMMON);
+        src/game/sys_80076000/code_800ab9fc.c.o(.bss .sbss COMMON);
         src/span_1000/data_80073128.c.o(.bss .sbss COMMON);
         src/span_1000/data_80073168.c.o(.bss .sbss COMMON);
         src/span_1000/data_80073180.c.o(.bss .sbss COMMON);
@@ -3733,6 +3745,7 @@ SECTIONS
         src/span_1000/data_80073c70.c.o(.bss .sbss COMMON);
         src/span_1000/data_80073c80.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/code_800d1ebc.c.o(.bss .sbss COMMON);
+        src/game/sys_80076000/code_800d3d10.c.o(.bss .sbss COMMON);
         src/span_1000/data_80073d48.c.o(.bss .sbss COMMON);
         src/span_1000/data_80073ef8.c.o(.bss .sbss COMMON);
         src/span_1000/data_800740ac.c.o(.bss .sbss COMMON);
@@ -3921,6 +3934,7 @@ SECTIONS
         src/game/sys_80076000/code_800ddc60.c.o(.bss .sbss COMMON);
         src/span_1000/data_800e1a14.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/code_800e1a20.c.o(.bss .sbss COMMON);
+        src/game/sys_80076000/code_800e28dc.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/code_800e3c18.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/code_800e3c34.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/code_800e4820.c.o(.bss .sbss COMMON);
@@ -3938,6 +3952,10 @@ SECTIONS
         src/span_1000/data_800ecc04.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/code_800ecc1c.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/code_800edb20.c.o(.bss .sbss COMMON);
+        src/game/sys_80076000/code_800ede64.c.o(.bss .sbss COMMON);
+        src/game/sys_80076000/code_800ee000.c.o(.bss .sbss COMMON);
+        src/game/sys_80076000/code_800ee4d4.c.o(.bss .sbss COMMON);
+        src/game/sys_80076000/code_800eee58.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/code_800ef2d0.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/code_800f01d0.c.o(.bss .sbss COMMON);
         src/span_1000/data_800f2004.c.o(.bss .sbss COMMON);

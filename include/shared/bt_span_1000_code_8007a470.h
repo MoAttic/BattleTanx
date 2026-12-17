@@ -69,7 +69,7 @@ typedef struct AudioTask {
     u32 yieldDataSize;
 } AudioTask;
 struct AudioFrameInfo;
-typedef struct AudioDoneMessage { s32 type; struct AudioFrameInfo *frame; } AudioDoneMessage;
+typedef struct AudioDoneMessage { s16 type; struct AudioFrameInfo *frame; } AudioDoneMessage;
 typedef struct AudioFrameInfo {
     s16 *outputBuffer;
     s16 frameSamples;

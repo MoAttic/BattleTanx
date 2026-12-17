@@ -570,10 +570,7 @@ loop_2:
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 8))] + 0x200, 2, 1, 0x37, 0x37, 0x20, 0x20, 0xDA, 0x5D, 0x37, 0x37, 0, 0, temp_f20_3, temp_f20_3);
     return func_800AB95C((u32) temp_s6);
 }
-#else
-INCLUDE_ASM("span_1000", func_800C5C60);
-#endif
-#ifdef NON_MATCHING
+
 s32 func_800C7D74(void) {
     Gfx *temp_v1;
     s32 *var_a0;
@@ -648,6 +645,7 @@ s32 func_800C7D74(void) {
     return var_v0;
 }
 #else
+INCLUDE_ASM("span_1000", func_800C5C60);
 INCLUDE_ASM("span_1000", func_800C7D74);
 #endif
 #include <ultra64.h>
@@ -790,10 +788,7 @@ void func_800C8210(void) {
     D_auto_80327F14 = -0xF;
     D_80327F10[0] = -0xF;
 }
-#else
-INCLUDE_ASM("span_1000", func_800C8210);
-#endif
-#ifdef NON_MATCHING
+
 
 void func_800C83D4(f32 arg0) {
     s32 sp44;
@@ -1398,6 +1393,7 @@ block_27:
     func_800AB95C((u32) sp44);
 }
 #else
+INCLUDE_ASM("span_1000", func_800C8210);
 INCLUDE_ASM("span_1000", func_800C83D4);
 #endif
 #include "game/sys_80076000.h"
@@ -1959,10 +1955,7 @@ void func_800CAA04(s32 unused) {
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, D_auto_803275F8 + 0x24, 0xCE, 9, 9, 0, 0, D_auto_800737A4, D_auto_800737A4);
     func_800AB95C((u32) sp44);
 }
-#else
-INCLUDE_ASM("span_1000", func_800CAA04);
-#endif
-#ifdef NON_MATCHING
+
 #include "shared/bt_menu_render.h"
 void func_800CAA04(s32);
 
@@ -2046,6 +2039,7 @@ s32 func_800CBDBC(void) {
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_800CAA04);
 INCLUDE_ASM("span_1000", func_800CBDBC);
 #endif
 #include "game/sys_80076000.h"
@@ -2661,10 +2655,7 @@ block_43:
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, D_auto_803275F8 + 0x24, 0xCE, 9, 9, 0, 0, D_auto_800738C4, D_auto_800738C4);
     return func_800AB95C((u32) sp44);
 }
-#else
-INCLUDE_ASM("span_1000", func_800CC4E4);
-#endif
-#ifdef NON_MATCHING
+
 s32 func_800CDFFC(void) {
     Gfx *temp_v1;
     Gfx *temp_v1_3;
@@ -2714,5 +2705,6 @@ s32 func_800CDFFC(void) {
     return (-((temp_s1 & 0xFF) == 2) & 6) | 2;
 }
 #else
+INCLUDE_ASM("span_1000", func_800CC4E4);
 INCLUDE_ASM("span_1000", func_800CDFFC);
 #endif

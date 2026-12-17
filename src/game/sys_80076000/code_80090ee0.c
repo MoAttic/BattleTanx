@@ -112,10 +112,7 @@ s32 func_800911A0(struct PolygonPoint *position, s32 kind, s32 duration, s32 own
     effect->value30 = 0xFF;
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800911A0);
-#endif
-#ifdef NON_MATCHING
+
 void func_800913AC(void *arg0, s32 *arg1) {
     struct {
         s32 sp28;
@@ -195,6 +192,7 @@ block_6:
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_800911A0);
 INCLUDE_ASM("span_1000", func_800913AC);
 #endif
 #include "shared/bt_span_1000_code_8008f248.h"

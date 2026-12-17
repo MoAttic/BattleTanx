@@ -643,7 +643,7 @@ extern s32 D_80137670;
 int func_800A70BC(EffectKind15 *node);
 
 int func_8007A004();
-int audioAllocateFrames(void);
+void audioAllocateFrames(void);
 void audioDrainQueues(void);
 void func_80079DC8(s32 input);
 void audioInitSoundPlayer(void);
@@ -811,6 +811,7 @@ void func_800D1EBC(u32 kind);
 
 extern char D_80073D9C[];
 void func_800D3C84(s32 value);
+void func_800D3CD4(void);
 
 u8 *func_80081A78(s32 size);
 
@@ -818,7 +819,7 @@ extern f32 D_80074478;
 extern f32 D_8007447C;
 void func_800E10D0(f32 *source, f32 *target);
 
-extern u8 D_80150398;
+extern s32 D_80150398;
 extern u8 D_80152F80;
 extern AudioDmaLists D_80152F84;
 extern u8 *D_80152F88;

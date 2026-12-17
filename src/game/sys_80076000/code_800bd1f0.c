@@ -274,13 +274,7 @@ block_11:
     func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, (s32) D_auto_80327CEC);
     func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_auto_80327D00);
 }
-#else
-INCLUDE_ASM("span_1000", func_800BD20C);
-INCLUDE_ASM("span_1000", func_800BD994);
-INCLUDE_ASM("span_1000", func_800BDEF8);
-#endif
 
-#ifdef NON_MATCHING
 void func_800BE45C(void) {
     s32 *var_a1;
     Gfx *temp_t0;
@@ -664,6 +658,9 @@ block_114:
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_800BD20C);
+INCLUDE_ASM("span_1000", func_800BD994);
+INCLUDE_ASM("span_1000", func_800BDEF8);
 INCLUDE_ASM("span_1000", func_800BE45C);
 INCLUDE_ASM("span_1000", func_800BE99C);
 #endif

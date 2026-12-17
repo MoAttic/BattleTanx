@@ -3,6 +3,8 @@
 
 #include <ultra64.h>
 
+#include "sdk/audio_setup.h"
+
 /* code_80119b60_80119fe0 */
 void func_8011A0BC(void *arg0, void *arg1);
 

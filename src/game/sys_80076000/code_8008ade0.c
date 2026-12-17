@@ -511,11 +511,7 @@ void func_8008C2EC(void *position, s32 radius) {
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8008C2EC);
-#endif
 
-#ifdef NON_MATCHING
 typedef struct EffectRadius {
     PointZX origin;
     s32 squared;
@@ -552,6 +548,7 @@ void func_8008C6F0(s32 radius) {
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_8008C2EC);
 INCLUDE_ASM("span_1000", func_8008C6F0);
 #endif
 
@@ -1322,11 +1319,7 @@ s32 func_8008E29C(f32 *origin, f32 *velocity, f32 speed, s16 angle, u8 value38,
     }
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_8008E29C);
-#endif
 
-#ifdef NON_MATCHING
 #include "game/contact_data.h"
 
 void func_8008E480(QueryObject *arg0, s32 *arg1) {
@@ -1548,6 +1541,7 @@ block_58:
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_8008E29C);
 INCLUDE_ASM("span_1000", func_8008E480);
 #endif
 void func_8008EBA0(void *arg0) {

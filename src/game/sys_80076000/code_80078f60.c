@@ -143,7 +143,6 @@ void func_800790EC(void *state) {
     }
 }
 
-#ifdef NON_MATCHING
 void func_800792C8(void *state) {
     Scheduler *scheduler = state;
     SchedulerTask *temp_a0;
@@ -181,19 +180,12 @@ void func_800792C8(void *state) {
         scheduler->flags = 1U;
         return;
     }
-    if (scheduler->task != 0) {
-        scheduler->flags = 0U;
-        return;
+    if (!scheduler->task && scheduler->value1FC == 1) {
+        schedulerStartGraphics(scheduler);
+    } else {
+        scheduler->flags = 0;
     }
-    if (scheduler->value1FC != 1) {
-        scheduler->flags = 0U;
-        return;
-    }
-    schedulerStartGraphics(scheduler);
 }
-#else
-INCLUDE_ASM("span_1000", func_800792C8);
-#endif
 
 #include "shared/bt_span_1000_code_80078e30.h"
 

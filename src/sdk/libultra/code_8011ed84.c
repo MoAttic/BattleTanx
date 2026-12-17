@@ -45,10 +45,7 @@ s16 func_8011ED84(s32 samples, f64 target, f64 current, u16 *fraction) {
     *fraction = (s32)((gain - (s16)integer) * D_auto_80075DD8);
     return integer;
 }
-#else
-INCLUDE_ASM("span_1000", func_8011ED84);
-#endif
-#ifdef NON_MATCHING
+
 #include "sdk/audio_data.h"
 
 typedef struct {
@@ -112,10 +109,7 @@ s32 func_8011EF54(MixerVoice *voice, s16 *offset, s16 *input, s32 samples,
     voice->elapsed += samples;
     return (s32)cmd;
 }
-#else
-INCLUDE_ASM("span_1000", func_8011EF54);
-#endif
-#ifdef NON_MATCHING
+
 #include <ultra64.h>
 
 f32 audioAdvanceVolume(f32 volume, s32 samples, s16 integer, u16 fraction) {
@@ -140,10 +134,7 @@ f32 audioAdvanceVolume(f32 volume, s32 samples, s16 integer, u16 fraction) {
     }
     return volume * gain;
 }
-#else
-INCLUDE_ASM("span_1000", audioAdvanceVolume);
-#endif
-#ifdef NON_MATCHING
+
 #include "sdk/voice_lists.h"
 #include "sdk/audio_data.h"
 
@@ -301,5 +292,8 @@ loop_1:
     return spA4;
 }
 #else
+INCLUDE_ASM("span_1000", func_8011ED84);
+INCLUDE_ASM("span_1000", func_8011EF54);
+INCLUDE_ASM("span_1000", audioAdvanceVolume);
 INCLUDE_ASM("span_1000", func_8011F29C);
 #endif

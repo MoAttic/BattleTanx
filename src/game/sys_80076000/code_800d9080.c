@@ -492,10 +492,7 @@ block_26:
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x24, 0xCE, 9, 9, 0, 0, D_auto_80074198, D_auto_80074198);
     return func_800AB95C((u32) sp44);
 }
-#else
-INCLUDE_ASM("span_1000", func_800D9134);
-#endif
-#ifdef NON_MATCHING
+
 s32 func_800DA9B4(void) {
     Gfx *temp_v1;
     s32 *temp_a0;
@@ -586,6 +583,7 @@ block_17:
     return var_v0;
 }
 #else
+INCLUDE_ASM("span_1000", func_800D9134);
 INCLUDE_ASM("span_1000", func_800DA9B4);
 #endif
 #include <ultra64.h>
@@ -1397,58 +1395,39 @@ void func_800DCFCC(u32 arg0, u8 *arg1) {
     arg1[10] = 0;
 }
 
-#ifdef NON_MATCHING
-s32 func_800DD0DC(u8 *arg0, s32 *arg1) {
-    s32 var_a1;
-    s32 var_a2;
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_v1;
-    u8 *var_a0;
+s32 func_800DD0DC(u8 *password, s32 *outValue) {
+    s32 value = 0, check = 0;
+    s32 i, digit, found;
 
-    var_s2 = 0;
-    var_s1 = 0;
-    if (arg0 != NULL) {
-        if (func_8011D3DC(arg0) >= 0xAU) {
-            var_a2 = 0;
-            var_a0 = arg0;
-loop_3:
-            var_a1 = 0;
-            var_v1 = 0;
-            do {
-                if (*var_a0 == D_80135778[var_v1]) {
-                    if (var_a2 < 8) {
-                        var_s2 += var_v1 << ((7 - var_a2) * 4);
-                    } else {
-                        var_s1 += var_v1 << ((9 - var_a2) * 4);
-                    }
-                    var_a1 = 1;
-                }
-                var_v1 += 1;
-            } while (var_v1 < 0x10);
-            var_a2 += 1;
-            if (var_a1 != 0) {
-                var_a0 += 1;
-                if (var_a2 >= 0xA) {
-                    if ((var_s1 ^ 0xB2) == (((var_s2 * 0x19660D) + 0x5F) & 0xFF)) {
-                        *arg1 = var_s2 ^ 0xEFF8DF2B;
-                        return 0;
-                    }
-                    goto block_14;
-                }
-                goto loop_3;
-            }
-            goto block_14;
-        }
-
+    if (!password) {
         return -1;
     }
-block_14:
+    found = func_8011D3DC(password);
+    if ((u32)found >= 10U) {
+        for (i = 0; i < 10; i++) {
+            found = 0;
+            for (digit = 0; digit < 16; digit++) {
+                if (password[i] == D_80135778[digit]) {
+                    if (i < 8) {
+                        value += (u32)digit << ((7 - i) * 4);
+                    } else {
+                        check += digit << ((9 - i) * 4);
+                    }
+                    found = 1;
+                }
+            }
+            if (!found) {
+                return -1;
+            }
+        }
+        check ^= 0xB2;
+        if (check == ((value * 0x19660DU + 0x5F) & 0xFF)) {
+            *outValue = value ^ 0xEFF8DF2B;
+            return 0;
+        }
+    }
     return -1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800DD0DC);
-#endif
 #include "shared/bt_span_1000_code_800d1ad0.h"
 #include "game/sys_80076000.h"
 

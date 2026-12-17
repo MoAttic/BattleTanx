@@ -84,11 +84,7 @@ void func_80097C64(void *arg0, f32 arg1) {
         } while (var_f0_4 < 0.0f);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80097C64);
-#endif
 
-#ifdef NON_MATCHING
 #include "shared/bt_unit.h"
 #include "shared/bt_player.h"
 #include "shared/bt_menu_render.h"
@@ -211,10 +207,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
     point.y = unit->position[2];
     return func_800911A0(&point, 11, 210, func_8009FBE4(unit));
 }
-#else
-INCLUDE_ASM("span_1000", func_80097DD0);
-#endif
-#ifdef NON_MATCHING
+
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_8010bfdc.h"
 
@@ -298,6 +291,8 @@ s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
     return 0;
 }
 #else
+INCLUDE_ASM("span_1000", func_80097C64);
+INCLUDE_ASM("span_1000", func_80097DD0);
 INCLUDE_ASM("span_1000", func_800983E0);
 #endif
 
@@ -939,10 +934,7 @@ block_127:
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800987D8);
-#endif
-#ifdef NON_MATCHING
+
 void func_80099A08(void *arg0) {
     f32 temp_f0;
     f32 temp_f10;
@@ -1018,6 +1010,7 @@ void func_80099A08(void *arg0) {
     (*(f32 *)((u8 *)(arg0) + 0x3E4)) = (f32) (temp_f2 - (temp_f2 / temp_f22_2));
 }
 #else
+INCLUDE_ASM("span_1000", func_800987D8);
 INCLUDE_ASM("span_1000", func_80099A08);
 #endif
 
@@ -1259,10 +1252,7 @@ block_56:
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80099D90);
-#endif
-#ifdef NON_MATCHING
+
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "shared/bt_span_1000_code_8010bfdc.h"
@@ -1345,6 +1335,7 @@ block_21:
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_80099D90);
 INCLUDE_ASM("span_1000", func_8009A22C);
 #endif
 INCLUDE_ASM("span_1000", func_8009A354);
@@ -1415,11 +1406,7 @@ void func_8009C8C8(void *arg0, f32 arg1, f32 arg2, s32 arg3) {
     arg0Record->value404 = (s8) (s32) (temp_f2_3 + temp_f0);
     arg0Record->value405 = (s8) (s32) (temp_f2_3 - temp_f0);
 }
-#else
-INCLUDE_ASM("span_1000", func_8009C8C8);
-#endif
 
-#ifdef NON_MATCHING
 s32 func_80079A5C(s32, f32);
 s32 func_800EC738(u16);
 
@@ -1727,6 +1714,7 @@ block_87:
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_8009C8C8);
 INCLUDE_ASM("span_1000", func_8009CA6C);
 #endif
 

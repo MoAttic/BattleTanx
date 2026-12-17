@@ -118,11 +118,7 @@ void func_800C4090(void) {
     gDPLoadTLUT_pal256(D_803276D4++, palette);
     func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0x114, 0xD2, 0x20, 0x20, 0x16, 0xF, 0x114, 0xD2, 0, 0, D_800735A0, D_800735A0);
 }
-#else
-INCLUDE_ASM("span_1000", func_800C4090);
-#endif
 
-#ifdef NON_MATCHING
 #include "game/menu_timing.h"
 
 void func_800C4254(f32 elapsed) {
@@ -262,10 +258,7 @@ block_18:
         return;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800C4254);
-#endif
-#ifdef NON_MATCHING
+
 #include "shared/bt_span_1000_code_800abfd0.h"
 void func_800C4254(f32);
 s32 func_800C4DFC(void);
@@ -306,6 +299,8 @@ s32 func_800C4AE0(void) {
     return 15;
 }
 #else
+INCLUDE_ASM("span_1000", func_800C4090);
+INCLUDE_ASM("span_1000", func_800C4254);
 INCLUDE_ASM("span_1000", func_800C4AE0);
 #endif
 #include "span_1000/code_800abfd0.h"

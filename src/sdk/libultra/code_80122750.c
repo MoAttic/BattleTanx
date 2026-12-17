@@ -123,10 +123,7 @@ void func_80122750(FormatState *state, u8 code, u8 **args, u8 *text) {
         func_80124060(state, code);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80122750);
-#endif
-#ifdef NON_MATCHING
+
 #include "sdk/print_tables.h"
 
 static s32 formatNumber(const u8 **cursor, u8 **args) {
@@ -226,5 +223,6 @@ s32 func_80122DC0(u8 *(*append)(u8 *, const u8 *, u32), u8 *out, const char *for
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_80122750);
 INCLUDE_ASM("span_1000", func_80122DC0);
 #endif

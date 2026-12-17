@@ -73,11 +73,7 @@ void func_800A4D58(void *arg0) {
         return;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800A4D58);
-#endif
 
-#ifdef NON_MATCHING
 void func_800A4E40(void *arg0, EffectHeader *arg1) {
     AttachedCamera *temp_s0;
     EffectHeader *temp_v0;
@@ -115,11 +111,7 @@ void func_800A4E40(void *arg0, EffectHeader *arg1) {
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800A4E40);
-#endif
 
-#ifdef NON_MATCHING
 typedef struct Record800A4F44A {
     u8 reserved00[0x44];
     u16 value44;
@@ -177,11 +169,7 @@ void func_800A4F44(void *arg0) {
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800A4F44);
-#endif
 
-#ifdef NON_MATCHING
 void func_800A5050(void *arg0) {
     s32 *var_v1;
     f32 temp_f2;
@@ -244,6 +232,9 @@ void func_800A5050(void *arg0) {
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_800A4D58);
+INCLUDE_ASM("span_1000", func_800A4E40);
+INCLUDE_ASM("span_1000", func_800A4F44);
 INCLUDE_ASM("span_1000", func_800A5050);
 #endif
 
@@ -354,10 +345,7 @@ s32 func_800A5348(s16 *units) {
     }
     return -1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800A5348);
-#endif
-#ifdef NON_MATCHING
+
 s32 func_800A5784(s16 *arg0) {
     struct {
         AreaBox sp20;
@@ -457,6 +445,7 @@ block_26:
     return -1;
 }
 #else
+INCLUDE_ASM("span_1000", func_800A5348);
 INCLUDE_ASM("span_1000", func_800A5784);
 #endif
 #include "shared/bt_span_1000_code_800a5050.h"

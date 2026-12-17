@@ -239,10 +239,7 @@ block_45:
     } while (temp_v0 == 0);
     (*(s32 *)((u8 *)(arg0) + 0x50)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x50)) + temp_v0);
 }
-#else
-INCLUDE_ASM("span_1000", func_8011C3AC);
-#endif
-#ifdef NON_MATCHING
+
 void soundPlayerInit(void *arg0, void *arg1) {
     struct {
         void *sp28;
@@ -284,5 +281,6 @@ void soundPlayerInit(void *arg0, void *arg1) {
     (*(s32 *)((u8 *)(arg0) + 0x4C)) = func_8011B730(local.sp28, arg0 + 0x28);
 }
 #else
+INCLUDE_ASM("span_1000", func_8011C3AC);
 INCLUDE_ASM("span_1000", soundPlayerInit);
 #endif

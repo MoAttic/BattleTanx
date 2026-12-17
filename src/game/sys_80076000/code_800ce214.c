@@ -1,3 +1,4 @@
+#include "game/saved_settings.h"
 #include "game/unit_actions.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
@@ -816,10 +817,7 @@ block_116:
         return var_v0;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800CF4C0);
-#endif
-#ifdef NON_MATCHING
+
 void func_800CFEB0(u8 highlight) {
     s32 i, index, y;
     s32 x = D_auto_803275F8;
@@ -880,59 +878,29 @@ void func_800CFEB0(u8 highlight) {
         func_801055D4(&D_803276D4, bytes >> 8);
     }
 }
-
-typedef struct Record800D05DCA {
-    s32 value00;
-    s32 value04;
-    s8 value08;
-    u8 reserved09[0x3];
-    s32 value0C;
-    s32 value10;
-    s16 value14;
-    s8 value16;
-    u8 reserved17[0x2];
-    s8 value19;
-} Record800D05DCA;
-
-typedef struct Record800D05DCB {
-    s32 value00;
-    s32 value04;
-    s32 value08;
-    s32 value0C;
-} Record800D05DCB;
+#else
+INCLUDE_ASM("span_1000", func_800CF4C0);
+INCLUDE_ASM("span_1000", func_800CFEB0);
+#endif
 
 void func_800D05DC(void) {
-    s32 *var_a2;
-    s32 *var_s0;
-    void *temp_a3;
-    void *temp_s0;
+    SavedSettings *settings = D_80134E78;
+    SavedSettings *next, *third;
+    SavedSettings *dest;
 
-    ((Record800D05DCA *)D_80134E78)->value08 = 1;
-    ((Record800D05DCA *)D_80134E78)->value00 = 0x42A;
-    ((Record800D05DCA *)D_80134E78)->value04 = 0x42A;
-    ((Record800D05DCA *)D_80134E78)->value16 = 0;
-    ((Record800D05DCA *)D_80134E78)->value0C = 0;
-    ((Record800D05DCA *)D_80134E78)->value14 = 0;
-    ((Record800D05DCA *)D_80134E78)->value19 = 0;
-    temp_s0 = D_80134E78;
-    ((Record800D05DCA *)D_80134E78)->value10 = 9;
-    var_a2 = controllerGetPreset(0);
-    temp_a3 = var_a2 + 0x40;
-    var_s0 = temp_s0 + 0x24;
-    do {
-        ((Record800D05DCB *)var_s0)->value00 = ((Record800D05DCB *)var_a2)->value00;
-        ((Record800D05DCB *)var_s0)->value04 = (s32) ((Record800D05DCB *)var_a2)->value04;
-        ((Record800D05DCB *)var_s0)->value08 = (s32) ((Record800D05DCB *)var_a2)->value08;
-        ((Record800D05DCB *)var_s0)->value0C = (s32) ((Record800D05DCB *)var_a2)->value0C;
-        var_a2 += 4;
-        var_s0 += 4;
-    } while (var_a2 != temp_a3);
-    *var_s0 = *var_a2;
+    settings->value08 = 1;
+    next = D_80134E78;
+    settings->value00 = 0x42A;
+    settings->value04 = 0x42A;
+    next->value16 = 0;
+    third = D_80134E78;
+    next->value0C = 0;
+    next->value14 = 0;
+    third->value19 = 0;
+    dest = D_80134E78;
+    third->value10 = 9;
+    dest->preset = *(SavedPreset *)controllerGetPreset(0);
 }
-#else
-INCLUDE_ASM("span_1000", func_800CFEB0);
-INCLUDE_ASM("span_1000", func_800D05DC);
-#endif
 
 s32 func_800D0690(void) {
     s32 temp_v0;
@@ -1127,43 +1095,28 @@ done:
     return var_a3;
 }
 
-#ifdef NON_MATCHING
-typedef struct Record800D0B0CA {
-    u8 reserved00[0x16];
-    u8 value16;
-    u8 value17;
-    u8 value18;
-    u8 reserved19[0x1];
-    u8 value1A;
-    u8 value1B;
-    s32 value1C;
-    s32 value20;
-} Record800D0B0CA;
-
 s32 func_800D0B0C(void) {
     s32 temp_v0;
-    s32 var_v0;
+    s32 result = -1;
 
     temp_v0 = func_800A9850(D_8032815C, D_8032816C, &D_auto_80328180);
     D_80328160 = temp_v0;
-    var_v0 = -1;
     if (temp_v0 == 0) {
-        D_80134E64 = ((Record800D0B0CA *)D_80134E78)->value16;
-        D_80125790 = ((Record800D0B0CA *)D_80134E78)->value1C;
-        D_80125794 = ((Record800D0B0CA *)D_80134E78)->value20;
-        D_80134E65 = ((Record800D0B0CA *)D_80134E78)->value17;
-        D_80134E66 = ((Record800D0B0CA *)D_80134E78)->value18;
-        D_80134E67 = ((Record800D0B0CA *)D_80134E78)->value1A;
+        SavedSettings *settings = D_80134E78;
+
+        D_80134E64 = settings->value16;
+        D_80125790 = settings->value1C;
+        D_80125794 = settings->value20;
+        D_80134E65 = settings->value17;
+        D_80134E66 = settings->value18;
+        D_80134E67 = settings->value1A;
+        D_80134E69 = settings->value1B;
         D_80134E5C = 0;
         D_80134E58 = 1;
-        D_80134E69 = ((Record800D0B0CA *)D_80134E78)->value1B;
-        var_v0 = 0;
+        result = 0;
     }
-    return var_v0;
+    return result;
 }
-#else
-INCLUDE_ASM("span_1000", func_800D0B0C);
-#endif
 
 #include "game/sys_80076000.h"
 s32 func_800D0BD4(void) {

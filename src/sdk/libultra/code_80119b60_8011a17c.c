@@ -1,3 +1,4 @@
+#include "sdk/audio_setup.h"
 #include "sdk/voice_commands.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
@@ -31,13 +32,9 @@ ALSound *func_8011A260(ALSeqPlayer *player, u8 key, u8 velocity, u8 channel) {
     }
     return NULL;
 }
-#else
-INCLUDE_ASM("span_1000", func_8011A260);
-#endif
-#ifdef NON_MATCHING
+
 #include "sdk/sequence_events.h"
 
-s32 func_8011A134(void *, void *);
 f32 func_8011B4A0(s16);
 s32 func_8011D588(s32, void *, s16 *);
 s32 func_8011DA90(s32, void *, s32, f32, s32, s32, s32, s32);
@@ -176,7 +173,7 @@ void func_8011A35C(void *arg0, void *player) {
                             temp_v0_8 = (*(s32 *)((u8 *)(player) + 0x60)) + temp_fp;
                             temp_s2_2 = (*(u8 *)((u8 *)(temp_v0_8) + 0xA));
                             temp_f20 = (*(f32 *)((u8 *)(temp_v0_8) + 0xC)) * (*(f32 *)((u8 *)(temp_v0_2) + 0x28)) * (*(f32 *)((u8 *)(temp_v0_2) + 0x2C));
-                            temp_s4_2 = func_8011A134(temp_v0_2, player) & 0xFF;
+                            temp_s4_2 = func_8011A134((void *)temp_v0_2, (void *)player) & 0xFF;
                             func_8011DA90((*(s32 *)((u8 *)(player) + 0x14)), local.sp34, (*(s32 *)((u8 *)(temp_v0) + 8)), temp_f20, func_80119D14(temp_v0_2, player), temp_s4_2, (s32) temp_s2_2, (*(s32 *)((u8 *)((*(void **)((u8 *)(temp_v0) + 0))) + 0)));
                             local.spB4 = 6;
                             local.spB8 = local.sp34;
@@ -342,6 +339,7 @@ void func_8011A35C(void *arg0, void *player) {
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_8011A260);
 INCLUDE_ASM("span_1000", func_8011A35C);
 #endif
 #include "shared/bt_span_1000_code_80119b60.h"

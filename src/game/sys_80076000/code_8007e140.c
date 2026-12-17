@@ -79,11 +79,7 @@ void frameAcquireBuffer(void) {
     }
     frame->available = frameFindFreeBuffer();
 }
-#else
-INCLUDE_ASM("span_1000", frameAcquireBuffer);
-#endif
 
-#ifdef NON_MATCHING
 void *func_8007E320(s32 *arg0, void *arg1) {
     s16 temp_a0;
     s32 var_v1;
@@ -113,6 +109,7 @@ void *func_8007E320(s32 *arg0, void *arg1) {
     return temp_s2;
 }
 #else
+INCLUDE_ASM("span_1000", frameAcquireBuffer);
 INCLUDE_ASM("span_1000", func_8007E320);
 #endif
 #include <ultra64.h>
@@ -1412,10 +1409,7 @@ s32 func_80080728(Gfx *key, Gfx *list, void *view, void *fixed, Gfx *commands,
     item->commands = commands;
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_80080728);
-#endif
-#ifdef NON_MATCHING
+
 #include "game/billboard.h"
 
 s32 func_80080910(u32 key, s32 commands, void *position, f32 scaleX, f32 scaleY,
@@ -1455,6 +1449,7 @@ s32 func_80080910(u32 key, s32 commands, void *position, f32 scaleX, f32 scaleY,
     return 0;
 }
 #else
+INCLUDE_ASM("span_1000", func_80080728);
 INCLUDE_ASM("span_1000", func_80080910);
 #endif
 
@@ -1549,10 +1544,7 @@ void func_80080C60(s32 bucket, void *matrices, u16 *indices) {
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80080C60);
-#endif
-#ifdef NON_MATCHING
+
 #include "game/scene_resources.h"
 
 s32 func_80080EEC(void) {
@@ -2004,15 +1996,14 @@ s32 func_80080EEC(void) {
     } while (temp_v0 != 0);
     return temp_v0;
 }
-#else
-INCLUDE_ASM("span_1000", func_80080EEC);
-#endif
-#ifdef NON_MATCHING
+
 s32 func_80081788(void) {
     func_80080AA8(4, D_auto_801C8F40, D_801C9050);
     return 0;
 }
 #else
+INCLUDE_ASM("span_1000", func_80080C60);
+INCLUDE_ASM("span_1000", func_80080EEC);
 INCLUDE_ASM("span_1000", func_80081788);
 #endif
 #include "game/sys_80076000.h"
@@ -2451,10 +2442,7 @@ block_11:
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800824E4);
-#endif
-#ifdef NON_MATCHING
+
 void func_800827AC(Scene *arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     f32 sp20;
     f32 sp24;
@@ -2535,10 +2523,7 @@ block_11:
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800827AC);
-#endif
-#ifdef NON_MATCHING
+
 static Gfx *sceneFrameCommands(Gfx *key, SceneModelPart *part, s32 frame) {
     if (!part->animation) {
         return NULL;
@@ -2589,10 +2574,7 @@ void func_80082AA8(Scene *scene, s32 model, void *view, s32 layer, s32 frame,
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80082AA8);
-#endif
-#ifdef NON_MATCHING
+
 void func_80082D60(void *table, s32 model, s32 view, s32 fixed, s32 layer,
                    s32 frame, s32 source, s32 count, s32 mask) {
     Scene *scene = table;
@@ -2621,10 +2603,7 @@ void func_80082D60(void *table, s32 model, s32 view, s32 fixed, s32 layer,
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80082D60);
-#endif
-#ifdef NON_MATCHING
+
 void func_800830DC(void *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4, u16 arg5, Gfx *arg6, s32 arg7, s32 arg8, u8 arg9) {
     Gfx *temp_s4;
     s32 temp_s6;
@@ -2682,6 +2661,10 @@ loop_4:
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_800824E4);
+INCLUDE_ASM("span_1000", func_800827AC);
+INCLUDE_ASM("span_1000", func_80082AA8);
+INCLUDE_ASM("span_1000", func_80082D60);
 INCLUDE_ASM("span_1000", func_800830DC);
 #endif
 

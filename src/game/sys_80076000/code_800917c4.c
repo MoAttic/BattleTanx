@@ -713,10 +713,7 @@ block_72:
         *local.sp5C = var_v0_2;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80092734);
-#endif
-#ifdef NON_MATCHING
+
 #include "shared/bt_externs.h"
 #include "shared/bt_span_1000_code_800824e4.h"
 
@@ -786,6 +783,7 @@ void func_80093080(void *target, EffectContact *sender, void *data, s32 *result)
     *result = 0;
 }
 #else
+INCLUDE_ASM("span_1000", func_80092734);
 INCLUDE_ASM("span_1000", func_80093080);
 #endif
 void func_80093338(void *arg0, s32 unused1, s32 unused2, void *arg3) {
@@ -975,10 +973,7 @@ void func_800937BC(void *arg0, s32 unused1, void *arg2) {
         func_8008B89C(arg0);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800937BC);
-#endif
-#ifdef NON_MATCHING
+
 void func_8009390C(void *arg0, s32 unused1, void *arg2) {
     f32 temp_f12;
     f32 temp_f2;
@@ -1028,10 +1023,7 @@ void func_8009390C(void *arg0, s32 unused1, void *arg2) {
         func_8008B89C(arg0);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8009390C);
-#endif
-#ifdef NON_MATCHING
+
 void func_80093A5C(SequenceContact *contact, EffectContact *sender, u32 event, void *data, void *result) {
     switch (event) {
     case 0:
@@ -1049,6 +1041,8 @@ void func_80093A5C(SequenceContact *contact, EffectContact *sender, u32 event, v
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_800937BC);
+INCLUDE_ASM("span_1000", func_8009390C);
 INCLUDE_ASM("span_1000", func_80093A5C);
 #endif
 INCLUDE_DATA("span_1000", D_80093D2C);

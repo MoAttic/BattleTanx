@@ -202,10 +202,7 @@ void func_800F0E4C(BeamSegment *effect) {
     corners[1][0] = corners[2][0] = effect->position.z + func_800F3B40(effect->angle) * effect->length;
     func_8008463C((s32)scene, D_auto_802D5A44, (s32)&rotated, 3, 0, corners, 4);
 }
-#else
-INCLUDE_ASM("span_1000", func_800F0E4C);
-#endif
-#ifdef NON_MATCHING
+
 void func_80093D50(void *, f32, f32, s32, s32);
 #include "game/contact_data.h"
 
@@ -375,6 +372,7 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
     return 0;
 }
 #else
+INCLUDE_ASM("span_1000", func_800F0E4C);
 INCLUDE_ASM("span_1000", func_800F0FD8);
 #endif
 #include "shared/bt_span_1000_code_8008b1f0.h"
@@ -468,10 +466,7 @@ void func_800F1708(EffectKind23 *effect) {
     region = func_8008488C((Unknown8008488CPart1 *)scene, effect->position.x, effect->position.z, 1.0f);
     func_80082AA8(scene, D_auto_802D5A44, &matrix, 3, 0, region, color, 1, &D_80125808);
 }
-#else
-INCLUDE_ASM("span_1000", func_800F1708);
-#endif
-#ifdef NON_MATCHING
+
 void func_800F195C(f32 *origin, f32 *position, s32 arg2, s32 arg3, u8 byte0, u8 byte1, u8 byte2) {
     f32 sp10;
     f32 sp14;
@@ -533,6 +528,7 @@ void func_800F195C(f32 *origin, f32 *position, s32 arg2, s32 arg3, u8 byte0, u8 
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_800F1708);
 INCLUDE_ASM("span_1000", func_800F195C);
 #endif
 #include "game/sys_80076000.h"

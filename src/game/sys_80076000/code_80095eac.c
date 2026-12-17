@@ -138,11 +138,7 @@ block_7:
     var_v0 = 1;
     return var_v0;
 }
-#else
-INCLUDE_ASM("span_1000", func_80095F30);
-#endif
 
-#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_8008011c.h"
 
 s32 func_800962B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
@@ -315,5 +311,6 @@ block_8:
     return var_v0;
 }
 #else
+INCLUDE_ASM("span_1000", func_80095F30);
 INCLUDE_ASM("span_1000", func_800962B4);
 #endif

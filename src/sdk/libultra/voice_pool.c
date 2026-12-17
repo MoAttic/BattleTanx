@@ -51,10 +51,7 @@ s32 func_8011D4A0(void *arg0, ListNode **arg1, s16 arg2) {
     }
     return var_v1;
 }
-#else
-INCLUDE_ASM("span_1000", func_8011D4A0);
-#endif
-#ifdef NON_MATCHING
+
 s32 func_8011D588(void *arg0, void *arg1, void *arg2) {
     struct {
         void *sp28;
@@ -101,5 +98,6 @@ s32 func_8011D588(void *arg0, void *arg1, void *arg2) {
     return local.sp2C != NULL;
 }
 #else
+INCLUDE_ASM("span_1000", func_8011D4A0);
 INCLUDE_ASM("span_1000", func_8011D588);
 #endif

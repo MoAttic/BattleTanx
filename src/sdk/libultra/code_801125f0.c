@@ -175,10 +175,7 @@ block_51:
 block_59:
     return 1;
 }
-#else
-INCLUDE_ASM("span_1000", __osLeoInterrupt);
-#endif
-#ifdef NON_MATCHING
+
 
 void __osLeoAbnormalResume(void) {
     __OSTranxInfo *transfer = &D_803C6044->transferInfo;
@@ -194,5 +191,6 @@ void __osLeoAbnormalResume(void) {
     D_80145DB0 |= 0x100401;
 }
 #else
+INCLUDE_ASM("span_1000", __osLeoInterrupt);
 INCLUDE_ASM("span_1000", __osLeoAbnormalResume);
 #endif

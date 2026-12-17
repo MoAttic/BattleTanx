@@ -7,7 +7,7 @@ void *func_8007A79C(u8 **state)
     u8 *initialized;
     initialized = &D_80152F80;
     if (*initialized == 0) {
-        D_80152F88 = &D_80150398;
+        D_80152F88 = (u8 *)&D_80150398;
         D_80152F84.firstUsed = 0;
         *initialized = 1;
     }

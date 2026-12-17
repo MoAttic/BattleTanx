@@ -92,11 +92,11 @@ void func_8010CD4C(EffectKind2D *quad, f32 *center, f32 corners[4][3]) {
     corners[2][1] = corners[3][1] = center[1] + h;
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_8008011c.h"
+#ifdef NON_MATCHING
 #include "game/overlay_drawing.h"
 
 void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
@@ -329,45 +329,56 @@ void func_8010D388(Unknown8010D388 *line) {
         pos[0] += dx;
     }
 }
-#ifdef NON_MATCHING
-s32 func_8010D480(void *arg0, s32 arg1, f32 arg2, f32 arg3, u16 arg4, u8 arg5) {
-    s32 var_s2;
-    s32 var_v0;
-    u32 temp_a0;
-    void *temp_a0_2;
-    void *temp_v0;
+typedef struct EffectKind1C {
+    EffectHeader header;
+    s8 state;
+    u8 index;
+    s32 kind;
+    s16 duration;
+    s32 elapsed;
+    f32 x, z;
+    u16 angle;
+    void *owner;
+    s32 serial;
+    u8 value30;
+    s8 mode;
+} EffectKind1C;
 
-    var_s2 = 0x1E;
-    temp_v0 = func_8008AD10(1, 0x1C, 0x34);
-    var_v0 = -1;
-    if (temp_v0 != NULL) {
-        if (D_80134E64 == 0) {
-            var_s2 = 0x2D;
-        }
-        temp_a0 = arg1 & 0xFFFF;
-        (*(s32 *)((u8 *)(temp_v0) + 0x10)) = (s32) ((temp_a0 >> 2) & 3);
-        (*(s8 *)((u8 *)(temp_v0) + 0xC)) = 0;
-        (*(u8 *)((u8 *)(temp_v0) + 0xD)) = (u8) (arg1 & 3);
-        (*(s32 *)((u8 *)(temp_v0) + 0x18)) = 0;
-        (*(void **)((u8 *)(temp_v0) + 0x28)) = arg0;
-        (*(s16 *)((u8 *)(temp_v0) + 0x14)) = (s16) (var_s2 * ((temp_a0 >> 4) & 0xFF));
-        if (arg0 != NULL) {
-            (*(s32 *)((u8 *)(temp_v0) + 0x2C)) = (s32) (*(s32 *)((u8 *)(arg0) + 4));
-        }
-        (*(f32 *)((u8 *)(temp_v0) + 0x1C)) = arg2;
-        (*(f32 *)((u8 *)(temp_v0) + 0x20)) = arg3;
-        (*(u16 *)((u8 *)(temp_v0) + 0x24)) = arg4;
-        (*(u8 *)((u8 *)(temp_v0) + 0x30)) = arg5;
-        (*(s8 *)((u8 *)(temp_v0) + 0x31)) = (s8) ((temp_a0 >> 0xC) & 3);
-        temp_a0_2 = func_800821C0() + (*(u8 *)((u8 *)(temp_v0) + 0xD));
-        var_v0 = 0;
-        (*(u8 *)((u8 *)(temp_a0_2) + 0x560)) = (u8) ((*(u8 *)((u8 *)(temp_a0_2) + 0x560)) + 1);
+s32 func_8010D480(void *owner, s32 packed, f32 x, f32 z, u16 angle, u8 value) {
+    s32 scale;
+    u16 flags = packed;
+    u32 bits;
+    u8 *counts;
+    EffectKind1C *effect;
+
+    scale = 30;
+    effect = func_8008AD10(1, 0x1C, 0x34);
+    if (!effect) {
+        return -1;
     }
-    return var_v0;
+    if (D_80134E64 == 0) {
+        scale = 45;
+    }
+    bits = flags;
+    effect->kind = (bits >> 2) & 3;
+    effect->state = 0;
+    effect->index = flags & 3;
+    effect->elapsed = 0;
+    effect->owner = owner;
+    effect->duration = scale * ((bits >> 4) & 0xFF);
+    if (owner) {
+        effect->serial = ((s32 *)owner)[1];
+    }
+    effect->x = x;
+    effect->z = z;
+    effect->angle = angle;
+    effect->value30 = value;
+    effect->mode = (bits >> 12) & 3;
+    counts = (u8 *)func_800821C0() + effect->index;
+    counts[0x560]++;
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_8010D480);
-#endif
+
 #ifdef NON_MATCHING
 #include "game/vehicle_data.h"
 s32 func_80107A14(AreaBox *, s32, u32 *, s32 *);

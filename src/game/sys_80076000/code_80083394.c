@@ -889,10 +889,7 @@ block_14:
     }
     func_80106D08(arg2, (s32) matrix[3][0], (s32) matrix[3][2], (s32) temp_f20, var_v0 & 0xFFFF, sp78);
 }
-#else
-INCLUDE_ASM("span_1000", func_80085470);
-#endif
-#ifdef NON_MATCHING
+
 void func_80085978(s32 session, s32 model, Unknown8008FC9C *xf, void *position, s32 frame)
 {
     s32 count = func_8007AAA0();
@@ -924,11 +921,7 @@ void func_80085978(s32 session, s32 model, Unknown8008FC9C *xf, void *position, 
         func_80080728(lists[0] + offsets[0], lists[1] + offsets[1], xf, NULL, commands, view, 3);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80085978);
-#endif
 
-#ifdef NON_MATCHING
 typedef struct Record80085B4CA {
     u8 reserved00[0x5A4];
     f32 value5A4;
@@ -968,11 +961,7 @@ s32 func_80085B4C(s32 soundId, f32 x, f32 z) {
     func_800799D0(temp_v0, (s16) (s32) (var_f20 * 28672.0f));
     return temp_v0;
 }
-#else
-INCLUDE_ASM("span_1000", func_80085B4C);
-#endif
 
-#ifdef NON_MATCHING
 typedef struct Record80085C68A {
     u8 reserved00[0x5A4];
     f32 value5A4;
@@ -1009,6 +998,9 @@ void func_80085C68(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_80085470);
+INCLUDE_ASM("span_1000", func_80085978);
+INCLUDE_ASM("span_1000", func_80085B4C);
 INCLUDE_ASM("span_1000", func_80085C68);
 #endif
 

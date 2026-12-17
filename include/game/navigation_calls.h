@@ -7,6 +7,8 @@
 u16 meshCornerNeighbor(u16 index);
 
 /* code_800e1a20 */
+struct CombatUnit;
+s32 func_800E2110(struct CombatUnit *unit, f32 *target);
 f32 func_800E1ED0(void);
 void func_800E1F14(s16 firstId, s16 secondId, f32 distance);
 

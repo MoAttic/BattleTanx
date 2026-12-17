@@ -279,11 +279,7 @@ void func_800DF7D0(PathWork *work) {
         id = parent;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800DF7D0);
-#endif
 
-#ifdef NON_MATCHING
 #include "game/world_data.h"
 
 u16 func_800DFA68(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
@@ -486,10 +482,7 @@ block_29:
     func_800DF7D0((PathWork *) D_80135830);
     return (*(u16 *)((u8 *)(D_80135830) + 0x11954));
 }
-#else
-INCLUDE_ASM("span_1000", func_800DFA68);
-#endif
-#ifdef NON_MATCHING
+
 typedef struct PathEdge {
     u16 id, neighbor;
     s32 open;
@@ -549,11 +542,7 @@ s32 func_800E004C(u16 id, f32 *point, s32 checkFirst, s32 checkSecond, u16 *firs
     }
     return found;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E004C);
-#endif
 
-#ifdef NON_MATCHING
 s32 func_800E031C(U16HistoryQueue *queue, f32 *start, f32 *target) {
     u16 cell = func_800DE3EC(queue, start);
     u16 first, second, i;
@@ -569,6 +558,9 @@ s32 func_800E031C(U16HistoryQueue *queue, f32 *start, f32 *target) {
     return cell;
 }
 #else
+INCLUDE_ASM("span_1000", func_800DF7D0);
+INCLUDE_ASM("span_1000", func_800DFA68);
+INCLUDE_ASM("span_1000", func_800E004C);
 INCLUDE_ASM("span_1000", func_800E031C);
 #endif
 
@@ -613,12 +605,7 @@ s32 func_800E05A4(f32 *point) {
     }
     return result;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E05A4);
-#endif
 
-
-#ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 
 typedef struct Record800E0790A {
@@ -657,11 +644,7 @@ loop_1:
     }
     return var_v0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E0790);
-#endif
 
-#ifdef NON_MATCHING
 typedef struct Record800E0870A {
     u8 reserved00[0x2];
     u16 value02;
@@ -701,6 +684,8 @@ loop_1:
     return var_v0;
 }
 #else
+INCLUDE_ASM("span_1000", func_800E05A4);
+INCLUDE_ASM("span_1000", func_800E0790);
 INCLUDE_ASM("span_1000", func_800E0870);
 #endif
 

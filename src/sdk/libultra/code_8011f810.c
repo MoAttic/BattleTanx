@@ -48,10 +48,7 @@ void func_8011F810(Decoder *decoder, s32 parameter, ALWaveTable *wave) {
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8011F810);
-#endif
-#ifdef NON_MATCHING
+
 #include "ultra64.h"
 
 Acmd *func_8011F9E4(AudioSource *source, s32 offset, s32 arg2, s32 arg3, Acmd *commands) {
@@ -208,5 +205,6 @@ Acmd *func_8011F9E4(AudioSource *source, s32 offset, s32 arg2, s32 arg3, Acmd *c
     return var_t1;
 }
 #else
+INCLUDE_ASM("span_1000", func_8011F810);
 INCLUDE_ASM("span_1000", func_8011F9E4);
 #endif

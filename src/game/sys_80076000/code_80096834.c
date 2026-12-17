@@ -107,10 +107,7 @@ s32 func_80096920(s32 player, s32 ignoreCButtons) {
     }
     return result;
 }
-#else
-INCLUDE_ASM("span_1000", func_80096920);
-#endif
-#ifdef NON_MATCHING
+
 f32 func_80096D04(void *arg0, s32 arg1, s32 arg2) {
     f32 var_f0;
     f32 var_f2;
@@ -163,6 +160,7 @@ block_21:
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_80096920);
 INCLUDE_ASM("span_1000", func_80096D04);
 #endif
 INCLUDE_DATA("span_1000", D_80096E74);

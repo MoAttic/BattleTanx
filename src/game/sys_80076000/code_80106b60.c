@@ -162,10 +162,7 @@ s32 func_80106D18(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
 block_5:
     return -1;
 }
-#else
-INCLUDE_ASM("span_1000", func_80106D18);
-#endif
-#ifdef NON_MATCHING
+
 s32 func_80106F94(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
     SpatialRecord *var_t0;
     s16 (*var_t5)[0x14][0x14];
@@ -242,6 +239,7 @@ block_5:
     return -1;
 }
 #else
+INCLUDE_ASM("span_1000", func_80106D18);
 INCLUDE_ASM("span_1000", func_80106F94);
 #endif
 #include "shared/bt_span_1000_code_80107168.h"
@@ -303,11 +301,7 @@ void func_80107170(s32 index) {
         record->cellLinks[0] = -1;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80107170);
-#endif
 
-#ifdef NON_MATCHING
 void func_801074AC(s32 motion, s32 x, s32 z, u16 value) {
     u16 sp16;
     s32 sp1C;
@@ -404,6 +398,7 @@ block_17:
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_80107170);
 INCLUDE_ASM("span_1000", func_801074AC);
 #endif
 #include "shared/bt_span_1000_code_80107168.h"
@@ -487,11 +482,7 @@ u8 func_80107A14(QueryBox *box, s32 mask, struct QueryResult **results, s32 *cou
     *count = found;
     return found;
 }
-#else
-INCLUDE_ASM("span_1000", func_80107A14);
-#endif
 
-#ifdef NON_MATCHING
 typedef struct ContactResult {
     s32 owner;
     s32 value04;
@@ -559,6 +550,7 @@ u8 func_80107B44(s32 id, ContactResult *results, s32 *count) {
     return overlap;
 }
 #else
+INCLUDE_ASM("span_1000", func_80107A14);
 INCLUDE_ASM("span_1000", func_80107B44);
 #endif
 s32 func_80107F14(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *owner)
@@ -681,10 +673,7 @@ s32 func_8010823C(s32 x, s32 z, s32 radius, s32 mask, u32 *results, s32 *count) 
     *count = n;
     return n != 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_8010823C);
-#endif
-#ifdef NON_MATCHING
+
 typedef struct SpatialHit {
     s32 owner;
     f32 x, y, z;
@@ -725,11 +714,7 @@ s32 func_80108538(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
     }
     return found;
 }
-#else
-INCLUDE_ASM("span_1000", func_80108538);
-#endif
 
-#ifdef NON_MATCHING
 s32 func_8010874C(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
     f32 best = D_80075494;
     f32 dx = end[1] - start[1];
@@ -791,6 +776,8 @@ s32 func_8010874C(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
     return found;
 }
 #else
+INCLUDE_ASM("span_1000", func_8010823C);
+INCLUDE_ASM("span_1000", func_80108538);
 INCLUDE_ASM("span_1000", func_8010874C);
 #endif
 #include "shared/bt_span_1000_code_80091a60.h"
@@ -1035,11 +1022,7 @@ s32 func_80109498(s16 x, s16 z, QueryBox *box) {
     return !(localX < box->values[3] || box->values[4] < localX ||
              localZ < box->values[5] || box->values[6] < localZ);
 }
-#else
-INCLUDE_ASM("span_1000", func_80109498);
-#endif
 
-#ifdef NON_MATCHING
 #include "game/navigation_data.h"
 
 s32 func_801095D0(f32 *arg0, f32 *arg1, struct QueryBox *arg2, f32 *arg3, f32 *arg4) {
@@ -1429,6 +1412,7 @@ block_99:
     return var_v0;
 }
 #else
+INCLUDE_ASM("span_1000", func_80109498);
 INCLUDE_ASM("span_1000", func_801095D0);
 #endif
 void func_8010A474(void *source, void *output) {

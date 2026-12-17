@@ -90,11 +90,7 @@ void func_80086C84(s32 arg0, FrameVertex *arg1, f32 arg2) {
         } while (var_a2 < arg0);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80086C84);
-#endif
 
-#ifdef NON_MATCHING
 typedef struct Record80086DC0A {
     u8 value00;
     u8 reserved01[0x1];
@@ -168,6 +164,7 @@ void func_80086DC0(s32 *arg0, f32 arg1) {
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_80086C84);
 INCLUDE_ASM("span_1000", func_80086DC0);
 #endif
 

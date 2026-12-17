@@ -7,6 +7,8 @@
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "game/ai_commands.h"
+#include "shared/bt_span_1000_code_800e5328.h"
+#include "span_1000/code_80097038.h"
 #include "span_1000/code_800e21e4.h"
 #include "shared/bt_span_1000_code_800e9b9c.h"
 #include "include_asm.h"
@@ -86,44 +88,36 @@ s16 func_800E3CF0(AiUnitContext *context, f32 *weights, s32 *tracking) {
 #else
 INCLUDE_ASM("span_1000", func_800E3CF0);
 #endif
-#ifdef NON_MATCHING
-s16 func_800E3F90(void *arg0) {
-    f32 var_f20;
-    s16 temp_s0;
-    s16 temp_s4;
-    s16 var_s5;
-    s32 var_s3;
-    s32 var_v0;
-    u16 temp_a1;
-    void *temp_v0;
-    void *temp_v0_2;
 
-    var_s5 = 0xFF;
-    temp_v0 = (*(void **)((u8 *)(arg0) + 0));
-    var_f20 = D_80074638;
-    var_s3 = 0;
-    temp_a1 = (*(u16 *)((u8 *)(temp_v0) + 0x26));
-    if (temp_a1 != 0) {
-        temp_s4 = (s16) (*(u16 *)((u8 *)(arg0) + 0x18));
-        var_v0 = 0 & 0xFFFF;
-        do {
-            temp_s0 = *(s16 *)((var_v0 * 2) + (temp_v0 + 8));
-            if (temp_s4 != temp_s0) {
-                temp_v0_2 = unitFindPairing(temp_s4, temp_s0);
-                if (((*(f32 *)((u8 *)(temp_v0_2) + 8)) < var_f20) && ((*(u8 *)((u8 *)(unitGetRecord(temp_s0)) + 1)) != 0)) {
-                    var_s5 = temp_s0;
-                    var_f20 = (*(f32 *)((u8 *)(temp_v0_2) + 8));
-                }
+s16 func_800E3F90(void *context) {
+    f32 best;
+    s16 result = 255;
+    void *team = *(void **)context;
+    u16 count;
+    s16 *ids;
+    s16 self;
+    s16 target;
+    s16 id;
+    u16 i;
+    struct UnitPairing *pair;
+
+    best = D_80074638;
+    count = *(u16 *)((u8 *)team + 38);
+    self = *(u16 *)((u8 *)context + 24);
+    ids = (s16 *)((u8 *)team + 8);
+    for (i = 0; i < count; i++) {
+        id = ids[i];
+        target = id;
+        if (self != id) {
+            pair = unitFindPairing(self, id);
+            if (pair->value < best && ((u8 *)unitGetRecord(id))[1]) {
+                result = target;
+                best = pair->value;
             }
-            var_s3 += 1;
-            var_v0 = var_s3 & 0xFFFF;
-        } while ((u32) (var_s3 & 0xFFFF) < temp_a1);
+        }
     }
-    return var_s5;
+    return result;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E3F90);
-#endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "span_1000/code_800e21e4.h"

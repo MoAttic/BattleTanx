@@ -98,10 +98,7 @@ s32 func_80114C00(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension, s3
     }
     return pakWritePage(pak->queue, pak->channel, pak->dir_table + *index, &entry, 0);
 }
-#else
-INCLUDE_ASM("span_1000", func_80114C00);
-#endif
-#ifdef NON_MATCHING
+
 #include "sdk/pak_directory.h"
 
 s32 func_80115084(OSPfs *pak, u16 *inode, s32 wanted, s32 *first, u8 bank, s32 *count, s32 *tail) {
@@ -141,5 +138,6 @@ s32 func_80115084(OSPfs *pak, u16 *inode, s32 wanted, s32 *first, u8 bank, s32 *
     return result;
 }
 #else
+INCLUDE_ASM("span_1000", func_80114C00);
 INCLUDE_ASM("span_1000", func_80115084);
 #endif

@@ -1,3 +1,4 @@
+#include "sdk/audio_setup.h"
 #include "sdk/voice_commands.h"
 #include "include_asm.h"
 
@@ -73,16 +74,10 @@ u64 *func_8011DD48(u64 *commandList, s32 *commandCount, u32 outputBuffer, s16 sa
     func_8011DC98(driver);
     return (u64 *)cmd;
 }
-#else
-INCLUDE_ASM("span_1000", func_8011DD48);
-#endif
-#ifdef NON_MATCHING
+
 s32 *audioHeapAllocate(s32, s32, s32, s32, s32);
-s32 func_8011E3F0(s32 *);
 s32 func_8011E434(s32 *, s32 *, s32);
 s32 func_8011E488(s32 *, s32 *, s32);
-s32 func_8011E4DC(s32 *, s32);
-s32 func_8011E564(s32 *, s32, s32);
 s32 func_8011E60C(s32 *, s32);
 s32 func_8011ECA4(s32 *, s32, s32 *);
 s32 func_8011F810(s32 *, s32, s32);
@@ -111,7 +106,7 @@ void func_8011DFE0(void *arg0, void *arg1) {
     (*(s32 *)((u8 *)(arg0) + 0x24)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x10));
     temp_v0 = audioHeapAllocate(0, 0, temp_s7, 1, 0x1C);
     sp5C = temp_v0;
-    func_8011E3F0(temp_v0);
+    func_8011E3F0((void *)temp_v0);
     (*(s32 **)((u8 *)(arg0) + 0x38)) = sp5C;
     (*(s32 **)((u8 *)(arg0) + 0x34)) = audioHeapAllocate(0, 0, temp_s7, 1, 0x4C);
     (*(s32 *)((u8 *)(arg0) + 0x40)) = 1;
@@ -140,9 +135,9 @@ void func_8011DFE0(void *arg0, void *arg1) {
         do {
             func_8011C180(var_s0, sp48);
             (*(s32 *)((u8 *)(var_s0) + 8)) = 0;
-            func_8011E564(var_s3, (*(s32 *)((u8 *)(arg0) + 0x24)), temp_s7);
+            func_8011E564((void *)var_s3, *(s32 (**)(void *))((u8 *)arg0 + 0x24), temp_s7);
             func_8011F810(var_s3, 1, 0);
-            func_8011E4DC(var_s2, temp_s7);
+            func_8011E4DC((void *)var_s2, temp_s7);
             resamplerSetParameter(var_s2, 1, var_s3);
             func_8011E60C(var_s1, temp_s7);
             func_8011ECA4(var_s1, 1, var_s2);
@@ -171,5 +166,6 @@ void func_8011DFE0(void *arg0, void *arg1) {
     (*(s32 *)((u8 *)(arg0) + 0x28)) = temp_s7;
 }
 #else
+INCLUDE_ASM("span_1000", func_8011DD48);
 INCLUDE_ASM("span_1000", func_8011DFE0);
 #endif

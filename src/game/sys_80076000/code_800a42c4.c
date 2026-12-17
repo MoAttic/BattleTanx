@@ -244,11 +244,7 @@ block_17:
     }
     return -1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800A4610);
-#endif
 
-#ifdef NON_MATCHING
 s32 func_800A47AC(s16 *arg0) {
     s16 *temp_s3;
     s16 *temp_s3_2;
@@ -347,6 +343,7 @@ block_25:
     return -1;
 }
 #else
+INCLUDE_ASM("span_1000", func_800A4610);
 INCLUDE_ASM("span_1000", func_800A47AC);
 #endif
 

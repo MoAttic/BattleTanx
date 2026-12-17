@@ -42,7 +42,7 @@ void func_8011A0BC(void *arg0, void *arg1) {
     Record8011A0BCD *temp_a2;
     Record8011A0BCC *temp_v0;
 
-    if ((arg0Record->value08 == 0xFF) && (temp_v0 = arg0 + 4, (arg0Record->value09 == 0x51))) {
+    if ((arg0Record->value08 == 0xFF) && (temp_v0 = (Record8011A0BCC *)((u8 *)arg0 + 4), (arg0Record->value09 == 0x51))) {
         temp_a2 = arg1Record->value18;
         if (temp_a2 != NULL) {
             arg1Record->value24 = (s32) ((f32) ((temp_v0->value07 << 0x10) | (temp_v0->value08 << 8) | temp_v0->value09) * temp_a2->value14);

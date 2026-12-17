@@ -42,10 +42,7 @@ void func_80077B10(QueryObject *arg0, s32 arg1, QueryResult *arg2, s32 arg3) {
     (*(s16 *)((u8 *)(arg0) + 0x8C)) = 0;
     func_80113460(arg0 + 0x48, (*(s32 *)((u8 *)(arg0) + 0x30)), (*(s32 *)((u8 *)(arg0) + 0x34)), (*(s32 *)((u8 *)(arg0) + 0x38)), (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x28)), (*(f32 *)((u8 *)(arg0) + 0x2C)), (*(s32 *)((u8 *)(arg0) + 0x3C)), (*(f32 *)((u8 *)(arg0) + 0x40)), (*(s32 *)((u8 *)(arg0) + 0x44)));
 }
-#else
-INCLUDE_ASM("span_1000", func_80077B10);
-#endif
-#ifdef NON_MATCHING
+
 void func_80077C78(void *sender, Vec3f *target, Vec3f *result, f32 *start, f32 *fraction) {
     struct {
         u32 owner;
@@ -87,10 +84,7 @@ void func_80077C78(void *sender, Vec3f *target, Vec3f *result, f32 *start, f32 *
     }
     result->y = (target->y - D_80071084) * *fraction + D_80071084;
 }
-#else
-INCLUDE_ASM("span_1000", func_80077C78);
-#endif
-#ifdef NON_MATCHING
+
 #include "game/camera_tables.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 
@@ -318,6 +312,8 @@ block_22:
     return var_v0;
 }
 #else
+INCLUDE_ASM("span_1000", func_80077B10);
+INCLUDE_ASM("span_1000", func_80077C78);
 INCLUDE_ASM("span_1000", func_80077E94);
 #endif
 #include "game/sys_80076000.h"

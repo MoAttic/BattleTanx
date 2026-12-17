@@ -141,10 +141,7 @@ void func_8007B280(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
     } while (D_auto_801B4AD0 < 17);
     D_801B4AE0 = 0x13;
 }
-#else
-INCLUDE_ASM("span_1000", func_8007B280);
-#endif
-#ifdef NON_MATCHING
+
 #include "game/mapped_data.h"
 #include "game/mapped_calls.h"
 
@@ -240,10 +237,7 @@ s32 func_8007B590(s32 mode) {
     if ((u8)D_auto_80125798 == 0) D_801B4AE0 = 2;
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_8007B590);
-#endif
-#ifdef NON_MATCHING
+
 #include "shared/bt_player.h"
 #include "game/mapped_data.h"
 
@@ -321,10 +315,7 @@ void func_8007B9E4(ScreenshotState *state, ScreenshotRequest *request) {
     }
     request->score = score;
 }
-#else
-INCLUDE_ASM("span_1000", func_8007B9E4);
-#endif
-#ifdef NON_MATCHING
+
 s32 func_80076D14(s32 *, s32);
 s32 func_80076E34(s32);
 void func_8007C678();
@@ -521,6 +512,9 @@ loop_23:
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_8007B280);
+INCLUDE_ASM("span_1000", func_8007B590);
+INCLUDE_ASM("span_1000", func_8007B9E4);
 INCLUDE_ASM("span_1000", debugHandleScreenshot);
 #endif
 #include "shared/bt_span_1000_code_8007a470.h"

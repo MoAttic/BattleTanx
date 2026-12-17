@@ -594,10 +594,7 @@ block_63:
     }
     return var_v0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800F5B6C);
-#endif
-#ifdef NON_MATCHING
+
 #include "shared/bt_menu_render.h"
 
 void func_800F66F0(void) {
@@ -622,11 +619,7 @@ void func_800F66F0(void) {
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800F66F0);
-#endif
 
-#ifdef NON_MATCHING
 #include "game/hud_data.h"
 
 void func_800F6934(s32 unused) {
@@ -1175,10 +1168,7 @@ block_42:
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800F6934);
-#endif
-#ifdef NON_MATCHING
+
 
 void func_800F8120(s32 unused) {
     s32 width, x;
@@ -1837,10 +1827,7 @@ void func_800F8120(s32 unused) {
         func_801009E8(1);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800F8120);
-#endif
-#ifdef NON_MATCHING
+
 
 void func_800F9F34(s32 unused) {
     s32 width, x;
@@ -2684,10 +2671,7 @@ void func_800F9F34(s32 unused) {
     }
     func_801009E8(2);
 }
-#else
-INCLUDE_ASM("span_1000", func_800F9F34);
-#endif
-#ifdef NON_MATCHING
+
 
 void func_800FC674(s32 unused) {
     s32 width, x;
@@ -3738,10 +3722,7 @@ void func_800FC674(s32 unused) {
     }
     func_801009E8(1 | 2);
 }
-#else
-INCLUDE_ASM("span_1000", func_800FC674);
-#endif
-#ifdef NON_MATCHING
+
 void func_800FF73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_a0_3;
     s32 temp_f0;
@@ -3837,11 +3818,7 @@ void func_800FF73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         } while (var_t3_2 < temp_a0_3);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800FF73C);
-#endif
 
-#ifdef NON_MATCHING
 void func_800FFB58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_a0_3;
     s32 temp_f0;
@@ -3937,11 +3914,7 @@ void func_800FFB58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         } while (var_t3_2 < temp_a0_3);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800FFB58);
-#endif
 
-#ifdef NON_MATCHING
 #include "span_1000/code_800abfd0.h"
 
 void func_800FFF78(void) {
@@ -4089,11 +4062,7 @@ loop_17:
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800FFF78);
-#endif
 
-#ifdef NON_MATCHING
 #include "shared/bt_unit.h"
 #include "shared/bt_player.h"
 #include "shared/bt_span_1000_code_8007a470.h"
@@ -4152,11 +4121,7 @@ void func_80100550(s32 views) {
     }
     gSPDisplayList(D_8037A174++, D_auto_01000138);
 }
-#else
-INCLUDE_ASM("span_1000", func_80100550);
-#endif
-#ifdef NON_MATCHING
-s32 func_800A6E10(s32);
+
 s32 func_800F41C0(Gfx **, void *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32);
 
 void func_801009E8(s32 arg0) {
@@ -4332,7 +4297,7 @@ block_6:
                     (*(s32 **)((u8 *)(temp_v1_3) + 0x10)) = (s32 *) (var_s4 + 3);
                 }
                 temp_a0_3 = temp_s6->pointId;
-                if ((temp_a0_3 != 0) && ((var_v0 = var_s7 & 0xFFFF, (func_800A6E10(temp_a0_3) == 0)) || (var_v0 = var_s7 & 0xFFFF, ((((u32) D_801B4AA0 >> 3) & 3) != 0)))) {
+                if ((temp_a0_3 != 0) && ((var_v0 = var_s7 & 0xFFFF, (func_800A6E10((struct L *)temp_a0_3) == 0)) || (var_v0 = var_s7 & 0xFFFF, ((((u32) D_801B4AA0 >> 3) & 3) != 0)))) {
                     temp_v0_4 = (D_801260A0[var_v0] * 2) + (temp_s2 * 0x28);
                     func_800F4DFC(&D_8037A174, local.sp6C + *(u8 *)((u8 *)&D_auto_80141328 + temp_v0_4), var_fp + *(u8 *)((u8 *)&D_auto_80141329 + temp_v0_4), 4, 4, (s32) (*(u8 *)((u8 *)(var_s4) + 0)), (s32) (*(u8 *)((u8 *)(var_s4) + 1)), (s32) (*(u8 *)((u8 *)(var_s4) + 2)), 0xFF);
                 }
@@ -4557,10 +4522,7 @@ block_94:
         } while ((var_s7_2 & 0xFFFF) < local.sp64);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_801009E8);
-#endif
-#ifdef NON_MATCHING
+
 void func_80101E9C(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     s32 var_s3;
     s32 var_s4;
@@ -4624,10 +4586,7 @@ block_22:
     }
     func_80105A50(&D_8037A174, var_a1, var_s3, var_s4);
 }
-#else
-INCLUDE_ASM("span_1000", func_80101E9C);
-#endif
-#ifdef NON_MATCHING
+
 void func_80102050(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp44;
     s32 var_f20;
@@ -4790,11 +4749,7 @@ void func_80102050(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     func_800F3D40(&D_8037A174, D_auto_80382D98 + (u8 *)&D_auto_80382F80, 2, 1, 0x108, 4, 0x20, 0x20, arg0, var_v0_2, 0x108, 4, 0, 0, var_f20, var_f20);
 }
-#else
-INCLUDE_ASM("span_1000", func_80102050);
-#endif
 
-#ifdef NON_MATCHING
 void func_80102A30(s32 arg0, s32 arg1) {
     f32 temp_f20;
     s32 temp_fp;
@@ -4876,6 +4831,19 @@ void func_80102A30(s32 arg0, s32 arg1) {
     func_800F3D40(&D_8037A174, (*(s32 *)((u8 *)(&D_auto_80382DAC) - 0xC)) + (u8 *)&D_auto_80382F80, 2, 1, 0x86, 4, 0x20, 0x20, arg0, arg1 + 0x60, 0x86, 4, 0, 0, temp_f20, temp_f20);
 }
 #else
+INCLUDE_ASM("span_1000", func_800F5B6C);
+INCLUDE_ASM("span_1000", func_800F66F0);
+INCLUDE_ASM("span_1000", func_800F6934);
+INCLUDE_ASM("span_1000", func_800F8120);
+INCLUDE_ASM("span_1000", func_800F9F34);
+INCLUDE_ASM("span_1000", func_800FC674);
+INCLUDE_ASM("span_1000", func_800FF73C);
+INCLUDE_ASM("span_1000", func_800FFB58);
+INCLUDE_ASM("span_1000", func_800FFF78);
+INCLUDE_ASM("span_1000", func_80100550);
+INCLUDE_ASM("span_1000", func_801009E8);
+INCLUDE_ASM("span_1000", func_80101E9C);
+INCLUDE_ASM("span_1000", func_80102050);
 INCLUDE_ASM("span_1000", func_80102A30);
 #endif
 
@@ -5170,10 +5138,7 @@ block_22:
         break;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8010316C);
-#endif
-#ifdef NON_MATCHING
+
 void func_80103E50(void) {
     s32 sp44;
     f32 temp_f20;
@@ -5278,11 +5243,7 @@ void func_80103E50(void) {
         var_s0 = var_s5 & 0xFFFF;
     } while ((u32) (var_s5 & 0xFFFF) < 2U);
 }
-#else
-INCLUDE_ASM("span_1000", func_80103E50);
-#endif
 
-#ifdef NON_MATCHING
 void func_8010435C(void) {
     s32 sp44;
     s32 sp4C;
@@ -5452,11 +5413,7 @@ void func_8010435C(void) {
         } while ((var_s5 & 0xFFFF) < (D_auto_8037A140 + 1));
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8010435C);
-#endif
 
-#ifdef NON_MATCHING
 void func_80104CD8(void) {
     s32 sp44;
     f32 temp_f20;
@@ -5558,5 +5515,8 @@ void func_80104CD8(void) {
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_8010316C);
+INCLUDE_ASM("span_1000", func_80103E50);
+INCLUDE_ASM("span_1000", func_8010435C);
 INCLUDE_ASM("span_1000", func_80104CD8);
 #endif

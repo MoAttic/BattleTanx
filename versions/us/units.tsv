@@ -95,7 +95,8 @@ game/sys_80076000/code_800ab200.c	main	0x800ab200	0x800ab520	code
 game/sys_80076000/code_800ab520.c	main	0x800ab520	0x800ab614	code
 game/sys_80076000/code_800ab614.c	main	0x800ab614	0x800ab65c	code
 game/sys_80076000/code_800ab65c.c	main	0x800ab65c	0x800ab91c	code
-game/sys_80076000/code_800ab91c.c	main	0x800ab91c	0x800abfb0	code
+game/sys_80076000/code_800ab91c.c	main	0x800ab91c	0x800ab9fc	code
+game/sys_80076000/code_800ab9fc.c	main	0x800ab9fc	0x800abfb0	code
 game/sys_80076000/menu_scenes.c	main	0x800abfb0	0x800b1520	code
 game/sys_80076000/code_800b1520.c	main	0x800b1520	0x800b850c	code
 game/sys_80076000/code_800b850c.c	main	0x800b850c	0x800b8750	code
@@ -113,7 +114,8 @@ game/sys_80076000/code_800c5b90.c	main	0x800c5b90	0x800ce214	code
 game/sys_80076000/code_800ce214.c	main	0x800ce214	0x800d0d28	code
 game/sys_80076000/code_800d0d30.c	main	0x800d0d30	0x800d1404	code
 game/sys_80076000/code_800d153c.c	main	0x800d153c	0x800d1ebc	code
-game/sys_80076000/code_800d1ebc.c	main	0x800d1ebc	0x800d9074	code
+game/sys_80076000/code_800d1ebc.c	main	0x800d1ebc	0x800d3d10	code
+game/sys_80076000/code_800d3d10.c	main	0x800d3d10	0x800d9074	code
 game/sys_80076000/code_800d9080.c	main	0x800d9080	0x800dd798	code
 game/sys_80076000/code_800dd970.c	main	0x800dd970	0x800ddc5c	code
 game/sys_80076000/code_800ddc60.c	main	0x800ddc60	0x800df214	code
@@ -121,7 +123,8 @@ game/sys_80076000/code_800df214.c	main	0x800df214	0x800e0b00	code
 game/sys_80076000/code_800e0b00.c	main	0x800e0b00	0x800e16dc	code
 game/sys_80076000/mesh_midpoint.c	main	0x800e16dc	0x800e1710	code
 game/sys_80076000/mesh_edges.c	main	0x800e1710	0x800e1a14	code
-game/sys_80076000/code_800e1a20.c	main	0x800e1a20	0x800e2acc	code
+game/sys_80076000/code_800e1a20.c	main	0x800e1a20	0x800e28dc	code
+game/sys_80076000/code_800e28dc.c	main	0x800e28dc	0x800e2acc	code
 game/sys_80076000/code_800e2acc.c	main	0x800e2acc	0x800e3c18	code
 game/sys_80076000/code_800e3c18.c	main	0x800e3c18	0x800e3c34	code
 game/sys_80076000/code_800e3c34.c	main	0x800e3c34	0x800e481c	code
@@ -153,7 +156,11 @@ game/sys_80076000/code_800e9da4.c	main	0x800e9da4	0x800eaba8	code
 game/sys_80076000/code_800eabb0.c	main	0x800eabb0	0x800ec3f0	code
 game/sys_80076000/code_800ec3f0.c	main	0x800ec3f0	0x800ecc04	code
 game/sys_80076000/code_800ecc1c.c	main	0x800ecc1c	0x800edb20	code
-game/sys_80076000/code_800edb20.c	main	0x800edb20	0x800ef2d0	code
+game/sys_80076000/code_800edb20.c	main	0x800edb20	0x800ede64	code
+game/sys_80076000/code_800ede64.c	main	0x800ede64	0x800ee000	code
+game/sys_80076000/code_800ee000.c	main	0x800ee000	0x800ee4d4	code
+game/sys_80076000/code_800ee4d4.c	main	0x800ee4d4	0x800eee58	code
+game/sys_80076000/code_800eee58.c	main	0x800eee58	0x800ef2d0	code
 game/sys_80076000/code_800ef2d0.c	main	0x800ef2d0	0x800f01d0	code
 game/sys_80076000/code_800f01d0.c	main	0x800f01d0	0x800f0738	code
 game/sys_80076000/code_800f0738.c	main	0x800f0738	0x800f2004	code

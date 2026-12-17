@@ -224,10 +224,7 @@ loop_12:
     }
     return var_v0;
 }
-#else
-INCLUDE_ASM("span_1000", debugDumpTeamSettings);
-#endif
-#ifdef NON_MATCHING
+
 #include "game/world_data.h"
 #include "game/screenshot_data.h"
 
@@ -409,11 +406,7 @@ loop_74:
     }
     func_8007D2A0((u32) D_801B4ABC->unk4);
 }
-#else
-INCLUDE_ASM("span_1000", func_8007CCD0);
-#endif
 
-#ifdef NON_MATCHING
 s32 func_8007D1F8(S *settings, s32 index) {
     s32 selection;
     const u8 *record;
@@ -429,9 +422,13 @@ s32 func_8007D1F8(S *settings, s32 index) {
     case 5:
     case 6:
     case 7:
-        selection = settings->selections[index];
-        if (index && selection == settings->selections[0]) {
-            selection = 9;
+        if (index == 0) {
+            selection = settings->selections[0];
+        } else {
+            selection = settings->selections[index];
+            if (selection == settings->selections[0]) {
+                selection = 9;
+            }
         }
         record = func_800A68C0(selection);
         return record[60];
@@ -442,5 +439,7 @@ s32 func_8007D1F8(S *settings, s32 index) {
     }
 }
 #else
+INCLUDE_ASM("span_1000", debugDumpTeamSettings);
+INCLUDE_ASM("span_1000", func_8007CCD0);
 INCLUDE_ASM("span_1000", func_8007D1F8);
 #endif

@@ -68,11 +68,10 @@ NavigationItem *func_800E1A84(CombatUnit *unit) {
     return best;
 }
 
-#ifdef NON_MATCHING
 void *func_800E1C00(CombatUnit *unit) {
     ShotEffect *nearest = NULL;
     ShotEffect *shot;
-    f32 best = D_800744D4;
+    f32 best = 16000.0f;
     f32 distance;
     s16 id;
 
@@ -80,7 +79,7 @@ void *func_800E1C00(CombatUnit *unit) {
         shot = (ShotEffect *)D_803B8248[id].owner;
         if (shot && shot->header.kind == 0x1A && !shot->alternate) {
             distance = func_800E0D54(unit->position, shot->position);
-            if (distance < D_auto_800744D8 && distance < best) {
+            if (!(800.0f <= distance) && !(best <= distance)) {
                 nearest = shot;
                 best = distance;
             }
@@ -88,9 +87,6 @@ void *func_800E1C00(CombatUnit *unit) {
     }
     return nearest;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E1C00);
-#endif
 
 INCLUDE_ASM("span_1000", func_800E1D34);
 
@@ -284,25 +280,31 @@ void func_800E2058(Unknown800E2058Part1 *unit, f32 *point)
     goal->value15 = 1;
     goal->value14 = 1;
 }
-#ifdef NON_MATCHING
-s32 func_800E2110(void *arg0, s32 arg1) {
+s32 func_800E2110(CombatUnit *unit, f32 *target) {
     struct {
-        f32 sp18;
-        f32 sp1C;
-        u32 sp20;
-        u8 reserved24[0x14];
-    } local;
-    s32 temp_s0;
-    s32 var_v0;
+        f32 start[2];
+        struct {
+            u8 reserved[8];
+            s32 kind;
+            CombatUnit *unit;
+        } *object;
+        f32 contact[5];
+    } query;
 
-    if ((arg1 == 0) || (arg0 == NULL) || ((local.sp18 = (*(f32 *)((u8 *)(arg0) + 0x2C)), local.sp1C = (*(f32 *)((u8 *)(arg0) + 0x24)), var_v0 = 1, (func_8010874C(arg0, &local.sp18, 4, &local.sp20, (*(s32 *)((u8 *)(arg0) + 0x504))) != 0)) && (var_v0 = 1, ((local.sp20 < 4U) == 0)) && (var_v0 = 1, ((*(s32 *)((u8 *)(local.sp20) + 8)) == 0)) && (temp_s0 = func_8009FBE4((*(void **)((u8 *)(local.sp20) + 0xC))), var_v0 = 1, ((temp_s0 & 0xFF) == (func_8009FBE4(arg0) & 0xFF))))) {
-        var_v0 = 0;
+    if (!target) {
+        return 0;
     }
-    return var_v0;
+    if (unit != NULL) {
+        query.start[0] = unit->position[2];
+        query.start[1] = unit->position[0];
+        if (!func_8010874C(query.start, target, 4, &query.object, unit->effect)
+            || (u32)query.object < 4 || query.object->kind != 0
+            || func_8009FBE4(query.object->unit) != func_8009FBE4(unit)) {
+            return 1;
+        }
+    }
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E2110);
-#endif
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "game/sys_80076000.h"
 
@@ -316,11 +318,10 @@ f32 func_800E21B4(void) {
 
 void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
     struct {
-        f32 sp18;
-        f32 sp1C;
-        u32 sp20;
-        u8 tail[32];
-    } local;
+        f32 start[2];
+        u32 object;
+        f32 contact[5];
+    } query;
     CombatUnit *temp_a0;
     PlayerRecord *temp_s0;
     f32 temp_f20;
@@ -332,9 +333,7 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
     f32 var_f22;
     f32 var_f2;
     s16 temp_v0;
-    s32 temp_s0_3;
     s32 temp_s2;
-    s32 temp_s2_2;
     s32 temp_v0_2;
     s32 var_s0;
     s32 var_s5;
@@ -342,12 +341,10 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
     s32 var_v0_2;
     s32 var_v0_3;
     s32 var_v0_4;
-    s8 var_s3;
-    s8 var_s4;
-    u8 temp_s0_2;
+    s32 primary;
+    s32 secondary;
 
-    var_s3 = 0;
-    var_s4 = 0;
+    secondary = 0;
     temp_s0 = playerGetRecord((u16) unit->player);
     temp_f4 = func_800E95A8(unit->reserved368);
     if (unit->kind == 2) {
@@ -363,11 +360,22 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
     if (!(temp_f4 < ((var_f2 * D_80074504) / D_auto_80074508))) {
         var_s5 = 0;
     }
-    if (((var_s5 == 0) || (unit->kind == 1)) && (target != NULL)) {
-        if ((unit == NULL) || ((local.sp18 = unit->position[2], local.sp1C = unit->position[0], var_v0 = 1, (func_8010874C(&local.sp18, target, 4, &local.sp20, unit->effect) != 0)) && (var_v0 = 1, ((local.sp20 < 4U) == 0)) && (var_v0 = 1, ((*(s32 *)((u8 *)(local.sp20) + 8)) == 0)) && (temp_s0_2 = func_8009FBE4((*(CombatUnit **)((u8 *)(local.sp20) + 0xC))), var_v0 = 1, ((temp_s0_2 & 0xFF) == (func_8009FBE4(unit) & 0xFF))))) {
+    if (((var_s5 == 0) || (unit->kind == 1)) && (target != 0)) {
+        if (unit != 0) {
+            query.start[0] = unit->position[2];
+            query.start[1] = unit->position[0];
+            if (!func_8010874C(&query.start[0], target, 4, &query.object, unit->effect)
+                || query.object < 4U || *(s32 *)(query.object + 8) != 0
+                || func_8009FBE4(*(CombatUnit **)(query.object + 12)) != func_8009FBE4(unit)) {
+                var_v0 = 1;
+            } else {
+                var_v0 = 0;
+            }
+        } else {
             var_v0 = 0;
         }
         if (var_v0 != 0) {
+            primary = 0;
             if (func_8007C6D8() == 0) {
                 temp_s2 = unit->value374;
                 var_f20 = D_auto_8007450C;
@@ -415,7 +423,7 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
                         unit->ammo[var_s0] = temp_v0 + 1;
                     }
                     unit->value474 = var_s0;
-                    var_s4 = 1;
+                    secondary = 1;
                 } else {
                     goto block_50;
                 }
@@ -428,10 +436,10 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
                 }
                 if (unit->secondaryState == 1) {
                     temp_a0 = unit->secondaryTarget;
-                    temp_s2_2 = (*(u8 *)((u8 *)(unit) + 0x15)) & 4;
-                    temp_s0_3 = (*(u8 *)((u8 *)(temp_a0) + 0x15)) & 4;
+                    temp_s2 = (*(u8 *)((u8 *)(unit) + 0x15)) & 4;
+                    var_s0 = (*(u8 *)((u8 *)(temp_a0) + 0x15)) & 4;
                     temp_v0_2 = func_800E3470(temp_a0) & 0xFF;
-                    if (temp_s0_3 != 0) {
+                    if (var_s0 != 0) {
                         if (temp_v0_2 == 0) {
                             temp_f20_2 = (var_f22 * D_auto_8007458C) + D_auto_80074590;
                             var_v0_3 = 1;
@@ -439,7 +447,7 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
                                 var_v0_3 = 0;
                             }
                             if (var_v0_3 != 0) {
-                                var_s4 = 1;
+                                secondary = 1;
                                 unit->value474 = 5;
                                 unit->ammo[5] = (u16) unit->ammo[5] + 1;
                             } else {
@@ -448,7 +456,7 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
                         } else {
                             goto block_50;
                         }
-                    } else if (temp_s2_2 != 0) {
+                    } else if (temp_s2 != 0) {
                         temp_f20_3 = (var_f22 * D_auto_80074594) + D_auto_80074598;
                         var_v0_4 = 1;
                         if (!(func_800F3880(temp_f24) < temp_f20_3)) {
@@ -456,7 +464,7 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
                         }
                         if (var_v0_4 != 0) {
                             unit->value474 = 0;
-                            var_s4 = 1;
+                            secondary = 1;
                         } else {
                             goto block_50;
                         }
@@ -465,18 +473,18 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
                     }
                 } else {
 block_50:
-                    var_s3 = 1;
+                    primary = 1;
                 }
             }
-            if (var_s4 & var_s5) {
-                var_s3 = 1;
-                var_s4 = 0;
+            if (secondary & var_s5) {
+                primary = 1;
+                secondary = 0;
             }
-            out->buttons[0] = var_s3;
-            out->buttons[1] = var_s3;
-            out->buttons[2] = var_s4;
-            out->buttons[3] = var_s4;
-            if ((var_s5 == 0) && ((var_s4 | var_s3) != 0)) {
+            out->buttons[0] = primary;
+            out->buttons[1] = primary;
+            out->buttons[2] = secondary;
+            out->buttons[3] = secondary;
+            if ((var_s5 == 0) && ((secondary | primary) != 0)) {
                 unit->reserved368 = func_8007B1DC();
             }
         }
@@ -599,86 +607,3 @@ s32 func_800E289C(s32 from, s32 to) {
     }
     return to;
 }
-
-#ifdef NON_MATCHING
-void func_800E28DC(CombatUnit *unit, f32 *point, s32 *bodyDelta, s32 *headDelta, s32 arg4) {
-    struct {
-        f32 sp10;
-        f32 sp14;
-    } local;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f12;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 var_a0;
-    s32 var_s0;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v1;
-
-    local.sp14 = (*(f32 *)((u8 *)(point) + 4)) - unit->position[0];
-    local.sp10 = (*(f32 *)((u8 *)(point) + 0)) - unit->position[2];
-    temp_f2 = unit->value400 * D_8007459C;
-    if (!(D_auto_800745A0 <= temp_f2)) {
-        var_v1 = (s32) temp_f2;
-    } else {
-        var_v1 = (s32) (temp_f2 - D_auto_800745A0) | 0x80000000;
-    }
-    temp_f2_2 = unit->value3FC * D_auto_800745A4;
-    if (!(D_auto_800745A8 <= temp_f2_2)) {
-        var_s0 = (s32) temp_f2_2;
-    } else {
-        var_s0 = (s32) (temp_f2_2 - D_auto_800745A8) | 0x80000000;
-    }
-    temp_f0 = func_800E0C44(&local.sp10);
-    var_a0 = var_v1;
-    if (!(temp_f0 < D_auto_800745AC)) {
-        temp_f0_2 = local.sp14 / temp_f0;
-        temp_f12 = local.sp10 / temp_f0;
-        local.sp14 = temp_f0_2;
-        local.sp10 = temp_f12;
-        if (temp_f0_2 < 0.0f) {
-            var_a0 = -func_800F3BE4(temp_f12);
-        } else {
-            var_a0 = func_800F3BE4(temp_f12);
-        }
-    }
-    if (bodyDelta != NULL) {
-        temp_v1 = (var_a0 & 0xFFFF) - (var_s0 & 0xFFFF);
-        if (temp_v1 > 0) {
-            if (temp_v1 > 0x8000) {
-                var_v0 = temp_v1 + 0xFFFF0001;
-            } else {
-                goto block_16;
-            }
-        } else if (temp_v1 < -0x8000) {
-            var_v0 = temp_v1 + 0xFFFF;
-        } else {
-block_16:
-            var_v0 = temp_v1;
-        }
-        *bodyDelta = var_v0;
-    }
-    if (headDelta != NULL) {
-        temp_v1_2 = (var_a0 & 0xFFFF) - (var_v1 & 0xFFFF);
-        if (temp_v1_2 > 0) {
-            if (temp_v1_2 > 0x8000) {
-                var_v0_2 = temp_v1_2 + 0xFFFF0001;
-            } else {
-                goto block_24;
-            }
-        } else if (temp_v1_2 < -0x8000) {
-            var_v0_2 = temp_v1_2 + 0xFFFF;
-        } else {
-block_24:
-            var_v0_2 = temp_v1_2;
-        }
-        *headDelta = var_v0_2;
-    }
-}
-#else
-INCLUDE_ASM("span_1000", func_800E28DC);
-#endif

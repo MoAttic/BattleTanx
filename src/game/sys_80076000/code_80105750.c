@@ -106,10 +106,7 @@ loop_10:
         goto loop_10;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80105A50);
-#endif
-#ifdef NON_MATCHING
+
 s32 func_80105B48(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     f32 var_f0;
     s32 var_a0;
@@ -153,5 +150,6 @@ block_6:
     return var_s1 + 1;
 }
 #else
+INCLUDE_ASM("span_1000", func_80105A50);
 INCLUDE_ASM("span_1000", func_80105B48);
 #endif

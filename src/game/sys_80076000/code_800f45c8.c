@@ -240,11 +240,7 @@ void func_800F4794(s32 arg0) {
         func_800AA328(0, 2, 3);
     } while (var_s0_2 < 2);
 }
-#else
-INCLUDE_ASM("span_1000", func_800F4794);
-#endif
 
-#ifdef NON_MATCHING
 typedef struct Record800F4DFCA {
     s32 value00;
     s32 value04;
@@ -294,11 +290,7 @@ void func_800F4DFC(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
     ((Record800F4DFCC *)temp_t1_7)->value04 = 0x04000400;
     *arg0 = temp_t1_7 + 8;
 }
-#else
-INCLUDE_ASM("span_1000", func_800F4DFC);
-#endif
 
-#ifdef NON_MATCHING
 #include "game/frame_state.h"
 #include "game/mapped_data.h"
 #include "shared/bt_span_1000_code_800f45c8.h"
@@ -354,5 +346,7 @@ s32 func_800F4F60(u32 sourceSize, u8 *source, u32 destinationSize, u8 *destinati
     return 0;
 }
 #else
+INCLUDE_ASM("span_1000", func_800F4794);
+INCLUDE_ASM("span_1000", func_800F4DFC);
 INCLUDE_ASM("span_1000", func_800F4F60);
 #endif

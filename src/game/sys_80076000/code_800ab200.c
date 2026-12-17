@@ -19,68 +19,15 @@ void func_800AB208(s32 value) {
     gSPSetOtherMode(command, G_SETOTHERMODE_H, G_MDSFT_ALPHADITHER, 2, value);
 }
 
-#ifdef NON_MATCHING
-#include "game/mapped_data.h"
+void func_800AB24C(void *arg0, void *arg1, void *arg2, f32 fraction) {
+    u8 *out = arg0;
+    u8 *a = arg1, *b = arg2;
 
-typedef struct Record800AB24CA {
-    u8 value00;
-    u8 value01;
-    u8 value02;
-    u8 value03;
-} Record800AB24CA;
-
-typedef struct Record800AB24CB {
-    s8 value00;
-    s8 value01;
-    s8 value02;
-    s8 value03;
-} Record800AB24CB;
-
-void func_800AB24C(void *arg0, void *arg1, void *arg2, f32 arg3) {
-    Record800AB24CA *arg1Record = arg1;
-    Record800AB24CA *arg2Record = arg2;
-    Record800AB24CB *arg0Record = arg0;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f2_4;
-    s32 var_a3;
-    s32 var_v1;
-    s32 var_v1_2;
-    s32 var_v1_3;
-
-    temp_f2 = arg3 * (f32) (arg2Record->value00 - arg1Record->value00);
-    if (D_800730FC <= temp_f2) {
-        var_v1 = (s32) (temp_f2 - D_800730FC) | 0x80000000;
-    } else {
-        var_v1 = (s32) temp_f2;
-    }
-    arg0Record->value00 = (s8) (arg1Record->value00 + var_v1);
-    temp_f2_2 = arg3 * (f32) (arg2Record->value01 - arg1Record->value01);
-    if (2.1474836e+09f <= temp_f2_2) {
-        var_v1_2 = (s32) (temp_f2_2 - 2.1474836e+09f) | 0x80000000;
-    } else {
-        var_v1_2 = (s32) temp_f2_2;
-    }
-    arg0Record->value01 = (s8) (arg1Record->value01 + var_v1_2);
-    temp_f2_3 = arg3 * (f32) (arg2Record->value02 - arg1Record->value02);
-    if (2.1474836e+09f <= temp_f2_3) {
-        var_v1_3 = (s32) (temp_f2_3 - 2.1474836e+09f) | 0x80000000;
-    } else {
-        var_v1_3 = (s32) temp_f2_3;
-    }
-    arg0Record->value02 = (s8) (arg1Record->value02 + var_v1_3);
-    temp_f2_4 = arg3 * (f32) (arg2Record->value03 - arg1Record->value03);
-    if (2.1474836e+09f <= temp_f2_4) {
-        var_a3 = (s32) (temp_f2_4 - 2.1474836e+09f) | 0x80000000;
-    } else {
-        var_a3 = (s32) temp_f2_4;
-    }
-    arg0Record->value03 = (s8) (arg1Record->value03 + var_a3);
+    out[0] = a[0] + (u32)(fraction * (b[0] - a[0]));
+    out[1] = a[1] + (u32)(fraction * (b[1] - a[1]));
+    out[2] = a[2] + (u32)(fraction * (b[2] - a[2]));
+    out[3] = a[3] + (u32)(fraction * (b[3] - a[3]));
 }
-#else
-INCLUDE_ASM("span_1000", func_800AB24C);
-#endif
 
 typedef struct Record800AB3C4A {
     u8 reserved00[0x4];

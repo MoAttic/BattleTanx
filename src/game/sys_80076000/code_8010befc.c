@@ -205,10 +205,7 @@ block_25:
         goto block_25;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8010BFDC);
-#endif
-#ifdef NON_MATCHING
+
 #include "game/overlay_drawing.h"
 
 void func_8010C450(void *obj) {
@@ -352,6 +349,7 @@ void func_8010C450(void *obj) {
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_8010BFDC);
 INCLUDE_ASM("span_1000", func_8010C450);
 #endif
 #include <ultra64.h>

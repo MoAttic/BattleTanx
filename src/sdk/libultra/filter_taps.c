@@ -39,10 +39,7 @@ void func_8011E6B0(void *arg0) {
         } while (var_a1_2 < 0x10);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8011E6B0);
-#endif
-#ifdef NON_MATCHING
+
 #include "sdk/audio_data.h"
 
 #include "sdk/delay_line.h"
@@ -110,5 +107,6 @@ void func_8011E750(FilterState *filter, void *config, void *heap) {
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_8011E6B0);
 INCLUDE_ASM("span_1000", func_8011E750);
 #endif

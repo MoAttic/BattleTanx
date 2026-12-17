@@ -24,10 +24,7 @@ Acmd *func_8011FD90(Acmd *cmd, s32 bytes, Decoder *decoder, s16 input,
     decoder->first = 0;
     return cmd;
 }
-#else
-INCLUDE_ASM("span_1000", func_8011FD90);
-#endif
-#ifdef NON_MATCHING
+
 Acmd *func_8011FEBC(AudioSource *source, s32 buffer, s32 samples, s32 time, Acmd *cmd) {
     Decoder *decoder = (Decoder *)source;
     ALWaveTable *wave = decoder->wave;
@@ -98,5 +95,6 @@ Acmd *func_8011FEBC(AudioSource *source, s32 buffer, s32 samples, s32 time, Acmd
     return cmd;
 }
 #else
+INCLUDE_ASM("span_1000", func_8011FD90);
 INCLUDE_ASM("span_1000", func_8011FEBC);
 #endif

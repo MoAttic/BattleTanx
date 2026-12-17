@@ -73,10 +73,7 @@ void *func_80120910(void *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4) {
     }
     return var_s0;
 }
-#else
-INCLUDE_ASM("span_1000", func_80120910);
-#endif
-#ifdef NON_MATCHING
+
 void *func_80120A98(void *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 sp24;
     u32 sp28;
@@ -146,10 +143,7 @@ void *func_80120A98(void *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4) {
     (*(u32 *)((u8 *)(var_s0) + 4)) = var_a3;
     return var_s0 + 8;
 }
-#else
-INCLUDE_ASM("span_1000", func_80120A98);
-#endif
-#ifdef NON_MATCHING
+
 #include "sdk/delay_line.h"
 
 void *func_80120C24(void *delay, DelayTap *tap, s32 destination, s32 count, void *commands) {
@@ -179,10 +173,7 @@ void *func_80120C24(void *delay, DelayTap *tap, s32 destination, s32 count, void
     tap->offset += consumed - count;
     return cmd;
 }
-#else
-INCLUDE_ASM("span_1000", func_80120C24);
-#endif
-#ifdef NON_MATCHING
+
 #include "sdk/audio_filters.h"
 
 s32 func_80120E48(DelayLine *line, s32 parameter, s32 *value) {
@@ -213,5 +204,8 @@ s32 func_80120E48(DelayLine *line, s32 parameter, s32 *value) {
     return 0;
 }
 #else
+INCLUDE_ASM("span_1000", func_80120910);
+INCLUDE_ASM("span_1000", func_80120A98);
+INCLUDE_ASM("span_1000", func_80120C24);
 INCLUDE_ASM("span_1000", func_80120E48);
 #endif
