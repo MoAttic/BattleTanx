@@ -2,11 +2,11 @@
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
-#include "game/mapped_data.h"
 #include "span_1000/code_800E9538.h"
 #include "game/ai_commands.h"
 #endif
 #include "include_asm.h"
+#include "game/mapped_data.h"
 
 #include "game/sys_80076000.h"
 #include "shared/bt_unit.h"
@@ -237,7 +237,6 @@ f32 func_800E9148(void *arg0) {
 INCLUDE_ASM("span_1000", func_800E9148);
 #endif
 
-#ifdef NON_MATCHING
 typedef struct Record800E91ACA {
     u8 reserved00[0x8];
     void *value08;
@@ -260,9 +259,6 @@ f32 func_800E91AC(void *arg0) {
     }
     return 0.0f;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E91AC);
-#endif
 
 #include "game/sys_80076000.h"
 #include "shared/bt_unit.h"

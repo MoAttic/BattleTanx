@@ -16,7 +16,6 @@
 
 #include "include_asm.h"
 
-#ifdef NON_MATCHING
 UnitPairing *unitFindPairing(s32 first, s32 second) {
     u8 index;
 
@@ -31,9 +30,6 @@ UnitPairing *unitFindPairing(s32 first, s32 second) {
     }
     return &D_8033AAE8[index];
 }
-#else
-INCLUDE_ASM("span_1000", unitFindPairing);
-#endif
 #ifdef NON_MATCHING
 static void unitAddPairing(s16 a, s16 b, u8 connected) {
     s16 first = a < b ? a : b;
@@ -776,19 +772,14 @@ s32 func_800E6A70(void) {
     return -1;
 }
 
-#ifdef NON_MATCHING
 s32 func_800E6A78(struct ResetState *context) {
-    PlayerRecord *player = context->owner;
     f32 point[2];
 
     point[1] = 0.0f;
     point[0] = 0.0f;
-    func_800E3A38(context->selection, &player->value144, point);
+    func_800E3A38(context->selection, &((PlayerRecord *)context->owner)->value144, point);
     return -1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E6A78);
-#endif
 
 s32 func_800E6AAC(struct ResetState *context) {
     func_800E3480(context->selection);

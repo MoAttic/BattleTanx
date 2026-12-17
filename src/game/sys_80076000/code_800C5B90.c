@@ -1525,22 +1525,19 @@ INCLUDE_ASM("span_1000", func_800CA5BC);
 #endif
 
 
-#ifdef NON_MATCHING
 void loadMenuAssetOnce(s32 index) {
     u32 start;
     u32 size;
 
     if (!D_auto_80327F30[index]) {
+        size = D_auto_80134BB0[index];
         start = D_auto_80134B88[index];
-        size = D_auto_80134BB0[index] - start;
+        size -= start;
         D_auto_80327F30[index] = 1;
         cartDmaRead(start, (s32)D_803DA800, size);
         func_800F4F60(size, D_803DA800, 0xBC00, D_803275F4 + 0xA000 + index * 0xBC00);
     }
 }
-#else
-INCLUDE_ASM("span_1000", loadMenuAssetOnce);
-#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
 

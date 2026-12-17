@@ -262,7 +262,6 @@ void func_800793D0(Scheduler *scheduler) {
     schedulerSwapBuffer(scheduler);
 }
 
-#ifdef NON_MATCHING
 void schedulerRequestGraphics(void *state) {
     Scheduler *scheduler = state;
     if ((scheduler->task != 0) || (scheduler->flags != 0)) {
@@ -271,9 +270,6 @@ void schedulerRequestGraphics(void *state) {
     }
     schedulerStartGraphics(scheduler);
 }
-#else
-INCLUDE_ASM("span_1000", schedulerRequestGraphics);
-#endif
 
 #include "game/sys_80076000.h"
 

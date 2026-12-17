@@ -224,3 +224,98 @@ omit = ["-O2"]
 [file."src/game/sys_80076000/code_8010BEFC.c"]
 
 [file."src/game/sys_80076000/code_8010DF90.c"]
+
+[file."src/sdk/libultra/code_80110480.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_80110CA0_80110D24.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80111510.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80116C70.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80119020.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_80119040.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_80119530.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/sequence_seconds.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/sequence_division.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/set_timer.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011BD50.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_8011C0B0.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011CA30.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_8011CC60.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_8011CCE0.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/sp_task_start.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_8011D000.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011D0D0.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_8011D0D0_8011D180.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_8011EB90.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/audio_save_stereo.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/timer_interrupt.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/vi_init.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80121F00.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_801222F0.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]

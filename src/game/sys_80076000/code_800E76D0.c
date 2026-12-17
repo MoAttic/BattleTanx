@@ -492,21 +492,17 @@ f32 func_800E8204(void) {
 INCLUDE_ASM("span_1000", func_800E8204);
 #endif
 
-#ifdef NON_MATCHING
 f32 aiScoreTeamMember(AiUnitContext *context, s32 arg1) {
     AiGroup *group = &context->team->own;
     u16 i;
 
     for (i = 0; i < group->entityCount; i++) {
-        if ((u16)group->entityIds[i] == (u16)arg1) {
+        if ((u16)arg1 == (u16)group->entityIds[i]) {
             return D_8007476C;
         }
     }
     return 0.0f;
 }
-#else
-INCLUDE_ASM("span_1000", aiScoreTeamMember);
-#endif
 
 #ifdef NON_MATCHING
 f32 aiScoreMissingTeamMember(AiUnitContext *context, s32 arg1) {

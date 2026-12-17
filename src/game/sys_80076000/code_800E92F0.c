@@ -2,12 +2,12 @@
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
-#include "game/mapped_data.h"
 #include "span_1000/code_800E9538.h"
 #include "game/ai_commands.h"
 #include "span_1000/code_800E21E4.h"
 #endif
 #include "include_asm.h"
+#include "game/mapped_data.h"
 
 #include "game/sys_80076000.h"
 #include "shared/bt_unit.h"
@@ -102,7 +102,6 @@ f32 func_800E9480(void *arg0) {
 #else
 INCLUDE_ASM("span_1000", func_800E9480);
 #endif
-#ifdef NON_MATCHING
 f32 func_800E94D8(void *arg0) {
     f32 var_f2;
     u8 temp_a1;
@@ -115,6 +114,3 @@ f32 func_800E94D8(void *arg0) {
     }
     return D_auto_80074880 - var_f2;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E94D8);
-#endif

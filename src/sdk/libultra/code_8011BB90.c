@@ -1,6 +1,5 @@
 #include "include_asm.h"
 
-
 #ifdef NON_MATCHING
 #include "sdk/device_state.h"
 
@@ -25,27 +24,4 @@ void osSetThreadPri(OSThread *thread, OSPri priority) {
 }
 #else
 INCLUDE_ASM("span_1000", osSetThreadPri);
-#endif
-
-
-#ifdef NON_MATCHING
-#include "sdk/device_state.h"
-
-s32 osSetTimer(OSTimer *timer, OSTime delay, OSTime interval, OSMesgQueue *queue, OSMesg msg) {
-    OSTime remaining;
-
-    timer->next = NULL;
-    timer->prev = NULL;
-    timer->interval = interval;
-    timer->value = delay ? delay : interval;
-    timer->mq = queue;
-    timer->msg = msg;
-    remaining = __osInsertTimer(timer);
-    if (D_80146110->next == timer) {
-        __osSetTimerIntr(remaining);
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM("span_1000", osSetTimer);
 #endif

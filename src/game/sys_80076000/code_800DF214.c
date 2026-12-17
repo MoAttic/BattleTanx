@@ -68,7 +68,6 @@ f32 func_800DF2DC(PathWork *work, PathSearchNode *next, u16 id) {
     return node->cost + func_800E0C8C(node->position, next->position) + penalty;
 }
 
-#ifdef NON_MATCHING
 void func_800DF3A0(PathWork *work, u16 id, u16 parent) {
     PathSearchNode *node = &work->nodes[id];
     PathSearchNode *prev;
@@ -93,9 +92,6 @@ void func_800DF3A0(PathWork *work, u16 id, u16 parent) {
     }
     node->total = node->cost + remaining;
 }
-#else
-INCLUDE_ASM("span_1000", func_800DF3A0);
-#endif
 
 #ifdef NON_MATCHING
 void func_800DF4E8(void *arg0, u16 arg1) {

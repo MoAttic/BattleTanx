@@ -192,50 +192,41 @@ s32 func_800F5610(void) {
     return position;
 }
 
-#ifdef NON_MATCHING
-#include "span_1000/code_800F45C8.h"
-int func_800F5850(u32 arg0) {
-    s32 temp_v1;
-    s32 var_a1;
-    s32 var_a2;
+int func_800F5850(u32 value) {
+    s32 mid;
+    s32 low;
+    s32 high;
 
-    var_a1 = 1;
-    var_a2 = 0x13A;
+    low = 1;
+    high = 0x13A;
     do {
-        temp_v1 = (s32) (var_a1 + var_a2) / 2;
-        if (arg0 >= (u32) D_8035DC00[temp_v1]) {
-            var_a2 = temp_v1;
+        mid = (s32) (low + high) / 2;
+        if (value < (u32) D_8035DC00[mid]) {
+            low = mid + 1;
         } else {
-            var_a1 = temp_v1 + 1;
+            high = mid;
         }
-    } while (var_a1 < var_a2);
-    return var_a1;
+    } while (low < high);
+    return low;
 }
-#else
-INCLUDE_ASM("span_1000", func_800F5850);
-#endif
-#ifdef NON_MATCHING
-#include "span_1000/code_800F45C8.h"
-int func_800F58A0(u32 arg0) {
-    s32 temp_v1;
-    s32 var_a1;
-    s32 var_a2;
 
-    var_a1 = 1;
-    var_a2 = 0x1000;
+int func_800F58A0(u32 value) {
+    s32 mid;
+    s32 low;
+    s32 high;
+
+    low = 1;
+    high = 0x1000;
     do {
-        temp_v1 = (s32) (var_a1 + var_a2) / 2;
-        if (arg0 >= (u32) D_8035E0F0[temp_v1]) {
-            var_a2 = temp_v1;
+        mid = (s32) (low + high) / 2;
+        if (value < (u32) D_8035E0F0[mid]) {
+            low = mid + 1;
         } else {
-            var_a1 = temp_v1 + 1;
+            high = mid;
         }
-    } while (var_a1 < var_a2);
-    return var_a1 - 1;
+    } while (low < high);
+    return low - 1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800F58A0);
-#endif
 #ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_800F45C8.h"
 

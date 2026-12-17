@@ -2,12 +2,12 @@
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
-#include "game/mapped_data.h"
 #include "span_1000/code_800E9538.h"
 #include "game/ai_commands.h"
 #include "shared/bt_span_1000_code_800A6864.h"
 #endif
 #include "include_asm.h"
+#include "game/mapped_data.h"
 
 #include "game/sys_80076000.h"
 #include "span_1000/code_800E9538.h"
@@ -178,7 +178,6 @@ f32 func_800E8A48(void *arg0) {
 #else
 INCLUDE_ASM("span_1000", func_800E8A48);
 #endif
-#ifdef NON_MATCHING
 f32 func_800E8AE4(void *arg0) {
     PlayerRecord *temp_v0;
     s32 temp_v1;
@@ -193,13 +192,9 @@ f32 func_800E8AE4(void *arg0) {
         case 1:
             return D_auto_800747E4;
         }
-    } else {
-        return 0.0f;
     }
+    return 0.0f;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E8AE4);
-#endif
 #ifdef NON_MATCHING
 f32 func_800E8B6C(void *arg0) {
     PlayerRecord *temp_v0;
@@ -226,7 +221,6 @@ f32 func_800E8B6C(void *arg0) {
 #else
 INCLUDE_ASM("span_1000", func_800E8B6C);
 #endif
-#ifdef NON_MATCHING
 f32 func_800E8BFC(void *arg0) {
     PlayerRecord *temp_v0;
     s32 temp_v1;
@@ -241,13 +235,9 @@ f32 func_800E8BFC(void *arg0) {
         case 1:
             return D_auto_800747F8;
         }
-    } else {
-        return 0.0f;
     }
+    return 0.0f;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E8BFC);
-#endif
 #ifdef NON_MATCHING
 f32 func_800E8C84(void *arg0) {
     PlayerRecord *temp_v0;

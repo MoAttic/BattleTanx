@@ -890,42 +890,39 @@ void func_80093410(SequenceEffect *effect)
         func_80093F3C(effect);
     }
 }
-#ifdef NON_MATCHING
-void func_8009345C(void *arg0, EffectContact *sender, u32 arg2, void *arg3, void *arg4) {
-    void *temp_v0;
+void func_8009345C(void *arg0, EffectContact *sender, u32 event, void *arg3, void *arg4) {
+    SequenceEffect *effect = arg0;
+    SceneObject *entry;
 
-    switch (arg2) {
+    switch (event) {
     case 0:
         func_80093080(arg0, sender, arg3, arg4);
         return;
     case 2:
-        if ((s32) (*(u8 *)((u8 *)(arg0) + 0xE)) < ((*(u8 *)((u8 *)(arg0) + 0xD)) - 1)) {
-            (*(s8 *)((u8 *)(arg4) + 0)) = 1;
-            temp_v0 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
-            (*(f32 *)((u8 *)(arg4) + 8)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x4C));
-            (*(f32 *)((u8 *)(arg4) + 4)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x48));
+        if (effect->step < effect->stepCount - 1) {
+            *(s8 *)arg4 = 1;
+            entry = &func_800821C0()->objects[*(s16 *)((u8 *)arg0 + 0x14)];
+            ((f32 *)arg4)[2] = entry->x;
+            ((f32 *)arg4)[1] = entry->z;
             return;
         }
         return;
     case 3:
-        if ((s32) (*(u8 *)((u8 *)(arg0) + 0xE)) < ((*(u8 *)((u8 *)(arg0) + 0xD)) - 1)) {
+        if (effect->step < effect->stepCount - 1) {
             func_8008B89C(arg0);
             func_80093F3C(arg0);
-            (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) | 0x10);
+            effect->flags |= 0x10;
             return;
         }
         break;
     case 7:
-        if ((s32) (*(u8 *)((u8 *)(arg0) + 0xE)) < ((*(u8 *)((u8 *)(arg0) + 0xD)) - 1)) {
+        if (effect->step < effect->stepCount - 1) {
             func_8008B89C(arg0);
             func_80093F3C(arg0);
         }
         break;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8009345C);
-#endif
 #ifdef NON_MATCHING
 #include "shared/bt_unit.h"
 

@@ -132,12 +132,8 @@ s32 func_800C5848(void) {
 #else
 INCLUDE_ASM("span_1000", func_800C5848);
 #endif
-#ifdef NON_MATCHING
 #include "span_1000/code_800ABFD0.h"
 
 s32 func_800C5B64(void) {
     return (u8)func_80096920(0, 0) != 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800C5B64);
-#endif

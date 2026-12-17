@@ -1,6 +1,3 @@
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include "sdk/device_state.h"
 
 OSPri osGetThreadPri(OSThread *thread) {
@@ -9,6 +6,3 @@ OSPri osGetThreadPri(OSThread *thread) {
     }
     return thread->priority;
 }
-#else
-INCLUDE_ASM("span_1000", osGetThreadPri);
-#endif

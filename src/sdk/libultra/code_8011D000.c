@@ -1,7 +1,3 @@
-#include "include_asm.h"
-
-
-#ifdef NON_MATCHING
 #include "sdk/device_state.h"
 
 s32 __osSpRawStartDma(s32 direction, u32 address, void *buffer, u32 size) {
@@ -17,6 +13,3 @@ s32 __osSpRawStartDma(s32 direction, u32 address, void *buffer, u32 size) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", __osSpRawStartDma);
-#endif

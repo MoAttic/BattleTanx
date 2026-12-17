@@ -2,11 +2,11 @@
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
-#include "game/mapped_data.h"
 #include "span_1000/code_800E9538.h"
 #include "game/ai_commands.h"
 #endif
 #include "include_asm.h"
+#include "game/mapped_data.h"
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
@@ -29,7 +29,6 @@ f32 func_800E9600(struct ResetState *context) {
     return (f32)elapsed / D_80074894;
 }
 
-#ifdef NON_MATCHING
 f32 aiScoreElapsedTicks(struct ResetState *context) {
     CombatUnit *unit = context->unit;
     s32 start = unit->reserved368;
@@ -40,9 +39,6 @@ f32 aiScoreElapsedTicks(struct ResetState *context) {
     }
     return (f32)elapsed / D_8007489C;
 }
-#else
-INCLUDE_ASM("span_1000", aiScoreElapsedTicks);
-#endif
 #ifdef NON_MATCHING
 f32 aiScoreDeadline(struct ResetState *context) {
     CombatUnit *unit = context->unit;

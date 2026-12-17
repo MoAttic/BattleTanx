@@ -5,20 +5,20 @@
  "versions": [
   {
    "code": {
-    "exact": 168644,
-    "fuzzy": 524864,
+    "exact": 174360,
+    "fuzzy": 519772,
     "total": 718160,
-    "unmatched": 11928
+    "unmatched": 11304
    },
    "data": {
     "exact": 0,
     "total": 142064
    },
    "functions": {
-    "exact": 932,
-    "fuzzy": 799,
+    "exact": 981,
+    "fuzzy": 751,
     "total": 1736,
-    "unmatched": 5
+    "unmatched": 4
    },
    "hash": {
     "algorithm": "sha1",
@@ -30,7 +30,7 @@
    "plugin": "n64",
    "size": 8388608,
    "units": {
-    "total": 332,
+    "total": 345,
     "unmapped": 0
    },
    "version": "us"

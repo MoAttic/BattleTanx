@@ -106,21 +106,13 @@ s32 func_80076BF0(s32 command, s32 first, s32 second, s32 third) {
     return cartReadWord((void *)0xB1FFFFDC);
 }
 
-#ifdef NON_MATCHING
 int func_80076CA8(u8 *arg0) {
-    u8 *var_v1;
+    u8 *end = arg0;
 
-    var_v1 = arg0 + 1;
-    if (*arg0 != 0) {
-        do {
-            var_v1 += 1;
-        } while (*var_v1 != 0);
+    while (*end++) {
     }
-    return var_v1 - arg0;
+    return end - arg0;
 }
-#else
-INCLUDE_ASM("span_1000", func_80076CA8);
-#endif
 #include "shared/bt_span_1000_code_80076000.h"
 #include "game/sys_80076000.h"
 int func_80076CC8(void) {

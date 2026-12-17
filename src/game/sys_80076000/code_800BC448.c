@@ -161,7 +161,6 @@ void func_800BC4A8(Gfx **list) {
 }
 
 INCLUDE_DATA("span_1000", D_80073464);
-#ifdef NON_MATCHING
 s32 func_800BD19C(s32 arg0, s16 arg1) {
     s32 temp_v0;
 
@@ -169,6 +168,3 @@ s32 func_800BD19C(s32 arg0, s16 arg1) {
     func_800799D0(temp_v0, arg1);
     return temp_v0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800BD19C);
-#endif

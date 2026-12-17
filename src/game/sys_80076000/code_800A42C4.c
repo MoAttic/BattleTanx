@@ -352,7 +352,6 @@ block_25:
 INCLUDE_ASM("span_1000", func_800A47AC);
 #endif
 
-#ifdef NON_MATCHING
 s32 func_800A4A00(void *arg0) {
     s16 temp_a0;
     s32 var_v0;
@@ -369,9 +368,6 @@ s32 func_800A4A00(void *arg0) {
     }
     return var_v0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800A4A00);
-#endif
 #include "shared/bt_span_1000_code_800A27D0.h"
 #include "shared/bt_span_1000_code_8007A470.h"
 #include "span_1000/code_8007EBA0.h"
