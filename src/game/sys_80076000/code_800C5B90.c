@@ -234,14 +234,14 @@ void func_800C8210(void) {
     D_auto_80327F08 = 0xFF;
     D_auto_80327F04 = 0xFF;
     D_auto_80327F00 = 0xFF;
-    (*(s8 *)((u8 *)(&D_80327F20) + 3)) = 0;
-    (*(s8 *)((u8 *)(&D_80327F20) + 2)) = 0;
-    (*(s8 *)((u8 *)(&D_80327F20) + 1)) = 0;
-    (*(s8 *)((u8 *)(&D_80327F20) + 0)) = 0;
+    D_80327F20[3] = 0;
+    D_80327F20[2] = 0;
+    D_80327F20[1] = 0;
+    D_80327F20[0] = 0;
     D_auto_80327F1C = -0xF;
     D_auto_80327F18 = -0xF;
     D_auto_80327F14 = -0xF;
-    D_80327F10 = -0xF;
+    D_80327F10[0] = -0xF;
 }
 #else
 INCLUDE_ASM("span_1000", func_800C8210);
@@ -293,7 +293,84 @@ s32 func_800CA398(void) {
     return 8;
 }
 
+#ifdef NON_MATCHING
+u8 func_800CA5BC(void) {
+    s32 buttons = func_80096920(0, 0);
+    s32 player;
+    s32 target;
+    s32 delta;
+    s32 choice;
+
+    D_80327614 ^= buttons & 0x80;
+    if (D_80327614) {
+        return 0;
+    }
+    for (player = 0; player < D_80134E58; player++) {
+        if (player != 0) {
+            buttons = func_80096920(player, 0);
+        }
+        if (!D_80327F20[player]) {
+            target = player;
+            if (player == 0) {
+                do {
+                    if (buttons & 0x100) {
+                        D_80327F3C--;
+                    }
+                    if (buttons & 0x200) {
+                        D_80327F3C++;
+                    }
+                    if (D_80327F3C < -2) {
+                        D_80327F3C = 3;
+                    }
+                    if (D_80327F3C == -1) {
+                        D_80327F3C = D_80134E58;
+                    }
+                    if (D_80327F3C < D_80134E58 || D_80327F3C == 4) {
+                        D_80327F3C = -2;
+                    }
+                } while (D_80327F3C != -2 && D_80328400[D_80327F3C] == 4);
+                if (D_80327F3C != -2) {
+                    target = D_80327F3C;
+                }
+            }
+            if (buttons & 1) {
+                D_80327F10[target] = -D_80327F10[target];
+            }
+            if (buttons & 8) {
+                D_80327F10[target] = -D_80327F10[target];
+            }
+            delta = ((buttons & 4) != 0) - ((buttons & 2) != 0);
+            choice = D_80134010[target] + delta;
+            if (!D_80135773 && choice == 1) {
+                choice += delta;
+            }
+            if (choice < 0) {
+                choice = 9;
+            }
+            if (choice >= 10) {
+                choice = 0;
+            }
+            D_80134010[target] = choice;
+            loadMenuAssetOnce(choice);
+        }
+        if (buttons & 0x10) {
+            D_80327F20[player] ^= 1;
+        }
+        if (player == 0 && (buttons & 0x20)) {
+            return 2;
+        }
+    }
+    for (player = 0; player < D_80134E58; player++) {
+        if (!D_80327F20[player]) {
+            return 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800CA5BC);
+#endif
+
 
 #ifdef NON_MATCHING
 void loadMenuAssetOnce(s32 index) {
@@ -315,7 +392,7 @@ INCLUDE_ASM("span_1000", loadMenuAssetOnce);
 #include "shared/bt_menu_render.h"
 
 
- 
+
 
 
 void func_800CA980(void)

@@ -101,7 +101,85 @@ void func_80098780(void *arg0) {
     }
 }
 INCLUDE_ASM("span_1000", func_800987D8);
+#ifdef NON_MATCHING
+void func_80099A08(void *arg0) {
+    f32 temp_f0;
+    f32 temp_f10;
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f22;
+    f32 temp_f22_2;
+    f32 temp_f2;
+    f32 temp_f4;
+    f32 temp_f4_2;
+    f32 temp_f6;
+    f32 temp_f6_2;
+    f32 var_f0;
+    f32 var_f4;
+
+    temp_f4 = (*(f32 *)((u8 *)(arg0) + 0x3E8));
+    if ((f64) temp_f4 != 0.0) {
+        (*(f32 *)((u8 *)(arg0) + 0x3E8)) = (f32) (temp_f4 - (*(f32 *)((u8 *)(arg0) + 0x3EC)));
+        (*(f32 *)((u8 *)(arg0) + 0x3EC)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3EC)) + D_80072378);
+        if ((f64) (*(f32 *)((u8 *)(arg0) + 0x3E8)) < 0.0) {
+            (*(f32 *)((u8 *)(arg0) + 0x3E8)) = 0.0f;
+            (*(f32 *)((u8 *)(arg0) + 0x3EC)) = 0.0f;
+        }
+        if (D_auto_80072380 < (f64) (*(f32 *)((u8 *)(arg0) + 0x3E8))) {
+            (*(f32 *)((u8 *)(arg0) + 0x3E8)) = (f32) D_auto_80072388;
+        }
+    }
+    temp_f10 = D_auto_802D8150 - (((*(f32 *)((u8 *)(arg0) + 0x38C)) * (*(f32 *)((u8 *)(arg0) + 0x74))) + ((*(f32 *)((u8 *)(arg0) + 0x390)) * (*(f32 *)((u8 *)(arg0) + 0x7C))));
+    temp_f4_2 = D_auto_802D8154 - (((*(f32 *)((u8 *)(arg0) + 0x38C)) * (*(f32 *)((u8 *)(arg0) + 0x7C))) + ((*(f32 *)((u8 *)(arg0) + 0x390)) * -(*(f32 *)((u8 *)(arg0) + 0x74))));
+    D_auto_802D8150 = temp_f10;
+    D_auto_802D8154 = temp_f4_2;
+    (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D0)) + (temp_f10 / D_auto_8007238C));
+    (*(f32 *)((u8 *)(arg0) + 0x3D4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D4)) + (temp_f4_2 / D_auto_8007238C));
+    if ((*(f32 *)((u8 *)(arg0) + 0x3B4)) != 0.0f) {
+        temp_f20 = D_auto_80072390;
+        temp_f22 = D_auto_80072394;
+        (*(f32 *)((u8 *)(arg0) + 0x3C8)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3C8)) + (func_800F3880(temp_f20) - temp_f22));
+        (*(f32 *)((u8 *)(arg0) + 0x3CC)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3CC)) + (func_800F3880(temp_f20) - temp_f22));
+    }
+    (*(f32 *)((u8 *)(arg0) + 0x3C8)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3C8)) + (*(f32 *)((u8 *)(arg0) + 0x3D0)));
+    (*(f32 *)((u8 *)(arg0) + 0x3CC)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3CC)) + (*(f32 *)((u8 *)(arg0) + 0x3D4)));
+    (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D0)) - ((*(f32 *)((u8 *)(arg0) + 0x3C8)) / D_auto_80072398));
+    temp_f6 = (*(f32 *)((u8 *)(arg0) + 0x3D0));
+    (*(f32 *)((u8 *)(arg0) + 0x3D4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D4)) - ((*(f32 *)((u8 *)(arg0) + 0x3CC)) / D_auto_80072398));
+    temp_f0 = (*(f32 *)((u8 *)(arg0) + 0x3D4));
+    temp_f22_2 = D_auto_800723A0;
+    var_f4 = (*(f32 *)((u8 *)(arg0) + 0x3C8));
+    (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) (temp_f6 - (temp_f6 / D_auto_8007239C));
+    (*(f32 *)((u8 *)(arg0) + 0x3D4)) = (f32) (temp_f0 - (temp_f0 / D_auto_8007239C));
+    if (temp_f22_2 < var_f4) {
+        var_f4 = temp_f22_2;
+    }
+    (*(f32 *)((u8 *)(arg0) + 0x3C8)) = var_f4;
+    if (var_f4 < D_auto_800723A4) {
+        var_f4 = D_auto_800723A4;
+    }
+    var_f0 = (*(f32 *)((u8 *)(arg0) + 0x3CC));
+    (*(f32 *)((u8 *)(arg0) + 0x3C8)) = var_f4;
+    if (temp_f22_2 < var_f0) {
+        var_f0 = temp_f22_2;
+    }
+    (*(f32 *)((u8 *)(arg0) + 0x3CC)) = var_f0;
+    if (var_f0 < D_auto_800723A4) {
+        var_f0 = D_auto_800723A4;
+    }
+    (*(f32 *)((u8 *)(arg0) + 0x3CC)) = var_f0;
+    temp_f20_2 = D_auto_800723A8;
+    (*(f32 *)((u8 *)(arg0) + 0x3D8)) = (f32) (func_800F3880((*(f32 *)((u8 *)(arg0) + 0x3E0))) - ((*(f32 *)((u8 *)(arg0) + 0x3E0)) / temp_f20_2));
+    temp_f6_2 = (*(f32 *)((u8 *)(arg0) + 0x3E0));
+    temp_f2 = (*(f32 *)((u8 *)(arg0) + 0x3E4));
+    (*(f32 *)((u8 *)(arg0) + 0x3DC)) = (f32) (func_800F3880((*(f32 *)((u8 *)(arg0) + 0x3E4))) - ((*(f32 *)((u8 *)(arg0) + 0x3E4)) / temp_f20_2));
+    (*(f32 *)((u8 *)(arg0) + 0x3E0)) = (f32) (temp_f6_2 - (temp_f6_2 / temp_f22_2));
+    (*(f32 *)((u8 *)(arg0) + 0x3E4)) = (f32) (temp_f2 - (temp_f2 / temp_f22_2));
+}
+#else
 INCLUDE_ASM("span_1000", func_80099A08);
+#endif
+
 
 void func_80099CD8(CombatUnit *unit, s32 sound) {
     s32 handle;

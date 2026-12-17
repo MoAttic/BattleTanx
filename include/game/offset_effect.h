@@ -1,0 +1,33 @@
+#ifndef GAME_OFFSET_EFFECT_H
+#define GAME_OFFSET_EFFECT_H
+
+#include "shared/bt_span_1000_code_8008B1F0.h"
+
+typedef struct EffectProfile {
+    u8 reserved[4];
+    u16 duration;
+    u16 reserved06;
+    s16 initialSize;
+    s16 finalSize;
+    u16 flags;
+} EffectProfile;
+
+extern EffectProfile *D_auto_80137940[];
+
+typedef struct OffsetEffect {
+    EffectHeader header;
+    u8 index;
+    u8 state[2];
+    u16 start;
+    u16 timer;
+    u16 elapsed;
+    s32 size;
+    Vec3f position;
+    u16 angle;
+    s16 spin;
+    Vec3f velocity;
+    f32 gravity;
+    u8 *owner;
+} OffsetEffect;
+
+#endif

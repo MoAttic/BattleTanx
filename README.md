@@ -13,12 +13,12 @@ A matching decompilation of *BattleTanx* for the Nintendo 64.
 ## Progress
 
 <!-- progress -->
-<pre><code>all  [███░░░░░░░░░░░░░░░░░]  19.33%  166,268 of 860,224 bytes exact</code><br><code>us   [███░░░░░░░░░░░░░░░░░]  19.33%  166,268 of 860,224 bytes exact</code></pre>
+<pre><code>all  [███░░░░░░░░░░░░░░░░░]  19.47%  167,444 of 860,224 bytes exact</code><br><code>us   [███░░░░░░░░░░░░░░░░░]  19.47%  167,444 of 860,224 bytes exact</code></pre>
+
+us (Nintendo 64) rebuilds to SHA-1 `535860d941738ac1210c20a9b80114fea0e0ff17`
+<pre><code>exact      [██████████░░░░░░░░░░]  53.28%  925 of 1,736 functions</code><br><code>fuzzy      [██████░░░░░░░░░░░░░░]  30.82%  535 of 1,736 functions</code><br><code>unmatched  [███░░░░░░░░░░░░░░░░░]  15.90%  276 of 1,736 functions</code><br><code>code       [████░░░░░░░░░░░░░░░░]  23.32%  167,444 of 718,160 bytes exact</code><br><code>data       [░░░░░░░░░░░░░░░░░░░░]   0.00%  0 of 142,064 bytes exact</code></pre>
 
 <img src="docs/overview-us.svg" width="720" alt="byte map of us">
-
-us (NUS-NBXE-0, North America). NTSC release. SHA1 `535860d941738ac1210c20a9b80114fea0e0ff17`
-<pre><code>exact      [██████████░░░░░░░░░░]  53.17%  923 of 1,736 functions</code><br><code>fuzzy      [█████░░░░░░░░░░░░░░░]  27.88%  484 of 1,736 functions</code><br><code>unmatched  [███░░░░░░░░░░░░░░░░░]  18.95%  329 of 1,736 functions</code><br><code>code       [████░░░░░░░░░░░░░░░░]  23.15%  166,268 of 718,160 bytes exact</code><br><code>data       [░░░░░░░░░░░░░░░░░░░░]   0.00%  0 of 142,064 bytes exact</code></pre>
 <!-- /progress -->
 
 ## Development & Contributions

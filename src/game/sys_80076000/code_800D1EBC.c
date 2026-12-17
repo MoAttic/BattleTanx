@@ -171,7 +171,40 @@ void func_800D3CD4(void) {
     func_80105584(&D_8037A174, &D_80073DB0);
 }
 
+#ifdef NON_MATCHING
+void func_800D3D10(s32 kind) {
+    char buffer[32];
+    const char *message;
+
+    switch (kind) {
+    case 0: message = D_80073DBC; break;
+    case 1: message = D_80073DD0; break;
+    case 2: message = D_80073DE4; break;
+    case 3: message = D_80073E00; break;
+    case 4: message = D_80073E20; break;
+    case 5: message = D_80073E3C; break;
+    case 6: message = D_80073E50; break;
+    case 7: message = D_80073E68; break;
+    case 8: message = D_80073E84; break;
+    case 9: message = D_80073EA0; break;
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+        message = D_80073EBC;
+        break;
+    default:
+        message = D_80073ED4;
+        break;
+    }
+    formatString(buffer, message);
+    func_8010552C(0x2E, 0x56);
+    func_80105584((s32 *)&D_8037A174, buffer);
+}
+#else
 INCLUDE_ASM("span_1000", func_800D3D10);
+#endif
+
 INCLUDE_ASM("span_1000", func_800D3E28);
 INCLUDE_ASM("span_1000", func_800D4408);
 
@@ -505,4 +538,3 @@ s32 func_800D9024(void)
     }
     return count;
 }
-

@@ -36,7 +36,89 @@ void func_800A4368(s32 arg0) {
     ((CallbackControl *)arg0)->value = 0xFF;
 }
 
+#ifdef NON_MATCHING
+void *func_800A4374(s16 *arg0, s32 arg1) {
+    s16 *var_s1;
+    s32 temp_s2;
+    s32 var_s2;
+    u16 temp_v1;
+    void *temp_s4;
+    void *var_s0;
+
+    if ((arg1 & 0xFF) != 2) {
+        var_s2 = 0;
+        var_s1 = arg0;
+loop_2:
+        var_s0 = unitGetRecord(*var_s1);
+        if ((*(u8 *)((u8 *)(var_s0) + 1)) == 0) {
+            var_s2 += 1;
+            goto block_9;
+        }
+        if ((*(s32 *)((u8 *)(var_s0) + 0x14)) & 0x09000000) {
+            var_s2 += 1;
+block_9:
+            var_s1 += 2;
+            if (var_s2 >= 5) {
+                goto block_10;
+            }
+            goto loop_2;
+        }
+        (*(s8 *)((u8 *)(var_s0) + 3)) = 1;
+        (*(s32 *)((u8 *)(var_s0) + 0x14)) = (s16) ((u16) (*(s32 *)((u8 *)(var_s0) + 0x14)) & 0x7FFF);
+        goto block_30;
+    }
+block_10:
+    temp_s2 = arg1 & 0xFF;
+    var_s1 = arg0;
+    temp_s4 = var_s1 + 0xA;
+loop_11:
+    var_s0 = unitGetRecord(*var_s1);
+    if ((*(u8 *)((u8 *)(var_s0) + 1)) == 0) {
+        var_s1 += 2;
+        goto block_34;
+    }
+    temp_v1 = (*(u16 *)((u8 *)(var_s0) + 0x14));
+    if (temp_v1 & 0x100) {
+        var_s1 += 2;
+        goto block_34;
+    }
+    if ((temp_s2 == 0) && (temp_v1 & 0x800)) {
+        if ((*(s16 *)((u8 *)(arg0) + 0x3A)) != 0) {
+            var_s1 += 2;
+            goto block_34;
+        }
+        if ((*(u8 *)((u8 *)(arg0) + 0x308)) != 0) {
+            var_s1 += 2;
+            goto block_34;
+        }
+        goto block_25;
+    }
+block_25:
+    if (temp_s2 == 2) {
+        if (!((*(u16 *)((u8 *)(var_s0) + 0x14)) & 0x800)) {
+            var_s1 += 2;
+block_34:
+            if ((s32) var_s1 >= (s32) temp_s4) {
+                return 0;
+            }
+            goto loop_11;
+        }
+        goto block_29;
+    }
+block_29:
+    (*(s8 *)((u8 *)(var_s0) + 3)) = 1;
+    (*(u16 *)((u8 *)(var_s0) + 0x14)) = (u16) ((*(u16 *)((u8 *)(var_s0) + 0x14)) & 0x7FFF);
+block_30:
+    (*(u16 *)((u8 *)(arg0) + 0x20)) = (u16) *var_s1;
+    if (((*(u8 *)((u8 *)(arg0) + 0x1A6)) == 0) && (D_80135834 != 0)) {
+        func_800E4344(var_s0, 0);
+    }
+    return var_s0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A4374);
+#endif
+
 #include "shared/bt_navigation_mesh.h"
 #include "span_1000/code_80097038.h"
 #include "shared/bt_unit.h"
@@ -168,7 +250,108 @@ block_17:
 INCLUDE_ASM("span_1000", func_800A4610);
 #endif
 
+#ifdef NON_MATCHING
+s32 func_800A47AC(s16 *arg0) {
+    s16 *temp_s3;
+    s16 *temp_s3_2;
+    s16 *var_v1;
+    s32 var_s1;
+    s32 var_s1_2;
+    s32 var_s1_3;
+    s32 var_s4;
+    s32 var_v0;
+    s32 var_v0_2;
+    void *temp_v0;
+    void *temp_v0_2;
+    void *var_a0;
+    void *var_s0;
+
+    var_s4 = -1;
+    var_s1 = 0;
+    var_v1 = arg0;
+    do {
+        if (*var_v1 == (*(s16 *)((u8 *)(arg0) + 0x20))) {
+            var_s4 = var_s1;
+        }
+        var_s1 += 1;
+        var_v1 += 2;
+    } while (var_s1 < 5);
+    var_s1_2 = 1;
+    if (var_s4 != -1) {
+loop_6:
+        temp_s3 = (((var_s4 + var_s1_2) % 5) * 2) + arg0;
+        var_s0 = unitGetRecord(*temp_s3);
+        var_s1_2 += 1;
+        if ((*(u8 *)((u8 *)(var_s0) + 1)) != 0) {
+            var_v0 = var_s1_2 < 5;
+            if (((*(s32 *)((u8 *)(var_s0) + 0x14)) & 0x01080000) == 0x80000) {
+                temp_v0 = unitGetRecord((*(s16 *)((u8 *)(arg0) + 0x20)));
+                (*(s8 *)((u8 *)(temp_v0) + 3)) = 0;
+                func_80097B04(temp_v0);
+                (*(s8 *)((u8 *)(var_s0) + 3)) = 1;
+                (*(s32 *)((u8 *)(var_s0) + 0x14)) = (s16) ((u16) (*(s32 *)((u8 *)(var_s0) + 0x14)) & 0x7FF7);
+                (*(s16 *)((u8 *)(arg0) + 0x20)) = (s16) (u16) *temp_s3;
+                if ((*(u8 *)((u8 *)(arg0) + 0x1A6)) == 0) {
+                    if (D_80135834 != 0) {
+                        var_a0 = temp_v0;
+                        goto block_18;
+                    }
+                    goto block_19;
+                }
+                goto block_23;
+            }
+            goto block_12;
+        }
+        var_v0 = var_s1_2 < 5;
+block_12:
+        if (var_v0 == 0) {
+            var_s1_3 = 1;
+loop_14:
+            temp_s3_2 = (((var_s4 + var_s1_3) % 5) * 2) + arg0;
+            var_s0 = unitGetRecord(*temp_s3_2);
+            var_s1_3 += 1;
+            if ((*(u8 *)((u8 *)(var_s0) + 1)) != 0) {
+                var_v0_2 = var_s1_3 < 5;
+                if (!((*(u16 *)((u8 *)(var_s0) + 0x14)) & 0x100)) {
+                    temp_v0_2 = unitGetRecord((*(s16 *)((u8 *)(arg0) + 0x20)));
+                    (*(s8 *)((u8 *)(temp_v0_2) + 3)) = 0;
+                    func_80097B04(temp_v0_2);
+                    (*(s8 *)((u8 *)(var_s0) + 3)) = 1;
+                    (*(u16 *)((u8 *)(var_s0) + 0x14)) = (u16) ((*(u16 *)((u8 *)(var_s0) + 0x14)) & 0x7FF7);
+                    (*(s16 *)((u8 *)(arg0) + 0x20)) = (s16) (u16) *temp_s3_2;
+                    if ((*(u8 *)((u8 *)(arg0) + 0x1A6)) == 0) {
+                        var_a0 = temp_v0_2;
+                        if (D_80135834 != 0) {
+block_18:
+                            func_800E4344(var_a0, 1);
+                            func_800E4344(var_s0, 0);
+block_19:
+                            if (((*(u8 *)((u8 *)(arg0) + 0x204)) == 0) && !((*(u16 *)((u8 *)(var_s0) + 0x14)) & 4)) {
+                                (*(f32 *)((u8 *)(var_s0) + 0x3FC)) = (f32) (*(f32 *)((u8 *)(var_s0) + 0x400));
+                            }
+                        }
+                        func_800A4E40(arg0, (*(s32 *)((u8 *)(var_s0) + 0x504)));
+                    }
+block_23:
+                    return 0;
+                }
+                goto block_25;
+            }
+            var_v0_2 = var_s1_3 < 5;
+block_25:
+            if (var_v0_2 == 0) {
+                return -1;
+            }
+            goto loop_14;
+        }
+        goto loop_6;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A47AC);
+#endif
+
 #ifdef NON_MATCHING
 s32 func_800A4A00(void *arg0) {
     s16 temp_a0;

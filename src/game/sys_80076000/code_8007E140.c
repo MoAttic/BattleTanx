@@ -821,7 +821,7 @@ void func_80080580(s8 arg0, s8 arg1, s8 arg2, s8 arg3, s32 arg4) {
 }
 
 unsigned char *func_800805C0(void) {
-    return &D_801B6C20;
+    return (unsigned char *)D_801B6C20;
 }
 
 /*
@@ -867,8 +867,101 @@ Gfx *func_8008067C(Gfx *src, s32 count, Gfx *next) {
     }
 }
 
+#ifdef NON_MATCHING
+s32 func_80080728(Gfx *key, Gfx *list, void *view, void *fixed, Gfx *commands,
+                  s32 player, s32 layer) {
+    FrameSlot *slot = func_8007F00C();
+    FrameState *state = func_8007F030();
+    ViewMatrix *matrix = view;
+    DrawGroup **head;
+    DrawGroup *group;
+    DrawItem *item;
+    u32 bucket;
+
+    if (matrix) {
+        if (!matrix->fixed) {
+            if ((u32)state->matrices >= slot->words[5] + 0xC000) {
+                return -1;
+            }
+            matrixPackFixed(matrix, state->matrices);
+            matrix->fixed = state->matrices++;
+        }
+        fixed = matrix->fixed;
+    }
+    bucket = (((u32)key >> 2) * 17) & 31;
+    head = &D_801C0840[layer][bucket];
+    group = *head;
+    while (group && group->displayList != key) {
+        group = group->next;
+    }
+    if (!group) {
+        if (D_801B6C14 == 300) {
+            return -1;
+        }
+        group = &D_auto_801BEC20[D_801B6C14++];
+        group->next = *head;
+        *head = group;
+        group->displayList = key;
+        group->perPlayer[0] = group->perPlayer[1] = 0;
+        group->perPlayer[2] = group->perPlayer[3] = 0;
+    }
+    if (D_801B6C10 == 2048) {
+        return -1;
+    }
+    item = &D_801B6C20[D_801B6C10++];
+    item->next = group->perPlayer[player];
+    group->perPlayer[player] = item;
+    item->displayList = list;
+    item->matrixAddress = (u32)fixed;
+    item->commands = commands;
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_80080728);
+#endif
+#ifdef NON_MATCHING
+#include "game/billboard.h"
+
+s32 func_80080910(u32 key, s32 commands, void *position, f32 scaleX, f32 scaleY,
+                  u16 angle, s32 player, s32 layer) {
+    u32 bucket = ((key >> 2) * 17) & 31;
+    BillboardGroup **head = &D_auto_801C2EC0[layer][bucket];
+    BillboardGroup *group = *head;
+    BillboardItem *item;
+    f32 *coords = position;
+
+    while (group && group->key != key) {
+        group = group->next;
+    }
+    if (!group) {
+        if (D_801B6C1C == 32) {
+            return -1;
+        }
+        group = &D_auto_801C2BC0[D_801B6C1C++];
+        group->next = *head;
+        *head = group;
+        group->key = key;
+        bzero(group->perPlayer, sizeof(group->perPlayer));
+    }
+    if (D_801B6C18 == 256) {
+        return -1;
+    }
+    item = &D_auto_801C0BC0[D_801B6C18++];
+    item->next = group->perPlayer[player];
+    group->perPlayer[player] = item;
+    item->position[0] = coords[0];
+    item->position[1] = coords[1];
+    item->position[2] = coords[2];
+    item->scaleX = scaleX;
+    item->scaleY = scaleY;
+    item->angle = angle;
+    item->commands = commands;
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_80080910);
+#endif
+
 #include "game/sys_80076000.h"
 #include "span_1000/code_8007EBA0.h"
 #include "span_1000/code_800A27D0.h"
@@ -1035,6 +1128,8 @@ s32 func_80082458(SceneModelPart *owner, s32 index) {
 void func_800824E4(Scene *level, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 index) {
     f32 sp20;
     f32 sp24;
+    Gfx *commands;
+    u32 frame;
     SceneModelPart *temp_a2;
     f32 temp_f0;
     f32 temp_f0_2;
@@ -1089,20 +1184,23 @@ block_11:
         if ((s32) (*(u8 *)((u8 *)(temp_s2) + 0)) > 0) {
             do {
                 temp_a2 = &level->modelParts[(*(u16 *)((u8 *)(temp_s2) + 2)) + var_s0];
-                if (temp_a2->animation == 0) {
-                    var_a0_2 = level->frames + (temp_a2->frame * 8);
-                    var_a1 = level->parts + (temp_a2->part * 8);
-                } else {
-                    if (arg5 >= 0) {
-
-                    } else if (arg5 == -1) {
-
+                var_a0_2 = level->frames + (temp_a2->frame * 8);
+                var_a1 = level->parts + (temp_a2->part * 8);
+                commands = 0;
+                if (temp_a2->animation != 0) {
+                    frame = arg5;
+                    if (arg5 < 0) {
+                        frame = D_801B4AA0;
+                        if (arg5 != -1) {
+                            frame >>= 1;
+                        }
+                        frame %= (u32)temp_a2->animation >> 11;
                     }
-                    var_a0_2 = level->frames + (temp_a2->frame * 8);
-                    var_a1 = level->parts + (temp_a2->part * 8);
+                    commands = (Gfx *)var_a0_2 + (temp_a2->animation & 0x7FF) + frame;
                 }
+                func_80080728(var_a0_2, var_a1, arg2, arg3, commands, index,
+                              arg4);
                 var_s0 += 1;
-                func_80080728(var_a0_2, var_a1, arg2, arg3);
             } while (var_s0 < (s32) (*(u8 *)((u8 *)(temp_s2) + 0)));
         }
     }
@@ -1114,6 +1212,8 @@ INCLUDE_ASM("span_1000", func_800824E4);
 void func_800827AC(Scene *arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     f32 sp20;
     f32 sp24;
+    Gfx *commands;
+    u32 frame;
     SceneModelPart *temp_a2;
     f32 temp_f0;
     f32 temp_f0_2;
@@ -1168,25 +1268,22 @@ block_11:
         if ((s32) (*(u8 *)((u8 *)(temp_s1) + 0)) > 0) {
             do {
                 temp_a2 = &arg0->modelParts[(*(u16 *)((u8 *)(temp_s1) + 2)) + var_s0];
-                if (temp_a2->animation == 0) {
-                    var_a0_2 = arg0->frames + (temp_a2->frame * 8);
-                    var_a1 = arg0->parts + (temp_a2->part * 8);
-                    if (var_s0 != ((*(u8 *)((u8 *)(temp_s1) + 0)) - 1)) {
-
+                var_a0_2 = arg0->frames + (temp_a2->frame * 8);
+                var_a1 = arg0->parts + (temp_a2->part * 8);
+                commands = 0;
+                if (temp_a2->animation != 0) {
+                    frame = arg6;
+                    if (arg6 < 0) {
+                        frame = D_801B4AA0;
+                        if (arg6 != -1) {
+                            frame >>= 1;
+                        }
+                        frame %= (u32)temp_a2->animation >> 11;
                     }
-                } else {
-                    if (arg6 >= 0) {
-
-                    } else if (arg6 == -1) {
-
-                    }
-                    var_a1 = arg0->parts + (temp_a2->part * 8);
-                    if (var_s0 != ((*(u8 *)((u8 *)(temp_s1) + 0)) - 1)) {
-
-                    }
-                    var_a0_2 = arg0->frames + (temp_a2->frame * 8);
+                    commands = (Gfx *)var_a0_2 + (temp_a2->animation & 0x7FF) + frame;
                 }
-                func_80080728(var_a0_2, var_a1, arg2, arg3);
+                func_80080728(var_a0_2, var_a1, arg2, arg3, commands, arg7,
+                              var_s0 == *(u8 *)temp_s1 - 1 ? arg5 : arg4);
                 var_s0 += 1;
             } while (var_s0 < (s32) (*(u8 *)((u8 *)(temp_s1) + 0)));
         }
@@ -1198,7 +1295,7 @@ INCLUDE_ASM("span_1000", func_800827AC);
 INCLUDE_ASM("span_1000", func_80082AA8);
 INCLUDE_ASM("span_1000", func_80082D60);
 #ifdef NON_MATCHING
-void func_800830DC(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 arg4, u16 arg5, Gfx *arg6, s32 arg7, s32 arg8, u8 arg9) {
+void func_800830DC(void *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4, u16 arg5, Gfx *arg6, s32 arg7, s32 arg8, u8 arg9) {
     Gfx *temp_s4;
     s32 temp_s6;
     s32 temp_s7;

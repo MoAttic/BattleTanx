@@ -165,9 +165,158 @@ void func_8008C2DC(s32 arg0) {
 
 INCLUDE_ASM("span_1000", func_8008C2EC);
 INCLUDE_ASM("span_1000", func_8008C6F0);
+#ifdef NON_MATCHING
+#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_8010527C.h"
+
+void func_8008C8D0(f32 arg0, f32 arg1, s16 arg2) {
+    f32 corners[8];
+    void *temp_v0;
+
+    temp_v0 = func_8008AD10(1, 1, 0x20);
+    if (temp_v0 != 0) {
+        (*(f32 *)((u8 *)(temp_v0) + 0xC)) = arg0;
+        (*(f32 *)((u8 *)(temp_v0) + 0x10)) = arg1;
+        (*(s16 *)((u8 *)(temp_v0) + 0x14)) = arg2;
+        (*(s8 *)((u8 *)(temp_v0) + 0x1C)) = 1;
+        corners[1] = (*(f32 *)((u8 *)(temp_v0) + 0xC)) - D_80071A70;
+        corners[0] = (*(f32 *)((u8 *)(temp_v0) + 0x10)) - D_80071A70;
+        corners[3] = (*(f32 *)((u8 *)(temp_v0) + 0xC)) + D_80071A70;
+        corners[2] = (*(f32 *)((u8 *)(temp_v0) + 0x10)) - D_80071A70;
+        corners[5] = (*(f32 *)((u8 *)(temp_v0) + 0xC)) + D_80071A70;
+        corners[4] = (*(f32 *)((u8 *)(temp_v0) + 0x10)) + D_80071A70;
+        corners[7] = (*(f32 *)((u8 *)(temp_v0) + 0xC)) - D_80071A70;
+        corners[6] = (*(f32 *)((u8 *)(temp_v0) + 0x10)) + D_80071A70;
+        (*(s32 *)((u8 *)(temp_v0) + 0x18)) = func_80106D00(temp_v0, (s32) (*(f32 *)((u8 *)(temp_v0) + 0xC)), (s32) (*(f32 *)((u8 *)(temp_v0) + 0x10)), 0x32, 0xF85F, 0, corners);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8008C8D0);
+#endif
+
+#ifdef NON_MATCHING
+
+void func_8008C9E4(void *arg0, s32 *arg1) {
+    f32 corners[8];
+    f32 childCorners[8];
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f22;
+    f32 temp_f24;
+    f32 temp_f24_2;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 temp_f4;
+    s16 temp_s2;
+    s16 temp_s2_2;
+    s32 temp_a0;
+    void *temp_v0;
+    void *temp_v0_2;
+
+    if ((*(u8 *)((u8 *)(arg0) + 0x1C)) == 0) {
+        *arg1 = 1;
+        goto block_17;
+    }
+    temp_f22 = D_80071A74;
+    (*(f32 *)((u8 *)(arg0) + 0xC)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0xC)) + (func_800F3AE0((*(u16 *)((u8 *)(arg0) + 0x14))) * temp_f22));
+    temp_f4 = (*(f32 *)((u8 *)(arg0) + 0xC));
+    (*(f32 *)((u8 *)(arg0) + 0x10)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x10)) + (func_800F3B40((*(u16 *)((u8 *)(arg0) + 0x14))) * temp_f22));
+    if (temp_f4 < D_auto_80071A78) {
+        (*(f32 *)((u8 *)(arg0) + 0xC)) = (f32) (temp_f4 + D_auto_80071A7C);
+    }
+    temp_f2 = (*(f32 *)((u8 *)(arg0) + 0xC));
+    if (D_auto_80071A80 < temp_f2) {
+        (*(f32 *)((u8 *)(arg0) + 0xC)) = (f32) (temp_f2 - D_auto_80071A84);
+    }
+    temp_f2_2 = (*(f32 *)((u8 *)(arg0) + 0x10));
+    if (temp_f2_2 < D_auto_80071A78) {
+        (*(f32 *)((u8 *)(arg0) + 0x10)) = (f32) (temp_f2_2 + D_auto_80071A88);
+    }
+    if (D_auto_80071A80 < (*(f32 *)((u8 *)(arg0) + 0x10))) {
+        (*(f32 *)((u8 *)(arg0) + 0x10)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071A8C);
+    }
+    if ((*(s32 *)((u8 *)(arg0) + 0x18)) >= 0) {
+        corners[1] = (*(f32 *)((u8 *)(arg0) + 0xC)) - temp_f22;
+        corners[0] = (*(f32 *)((u8 *)(arg0) + 0x10)) - temp_f22;
+        corners[3] = (*(f32 *)((u8 *)(arg0) + 0xC)) + temp_f22;
+        corners[2] = (*(f32 *)((u8 *)(arg0) + 0x10)) - temp_f22;
+        corners[5] = (*(f32 *)((u8 *)(arg0) + 0xC)) + temp_f22;
+        corners[4] = (*(f32 *)((u8 *)(arg0) + 0x10)) + temp_f22;
+        corners[7] = (*(f32 *)((u8 *)(arg0) + 0xC)) - temp_f22;
+        corners[6] = (*(f32 *)((u8 *)(arg0) + 0x10)) + temp_f22;
+        func_80106D08((*(s32 *)((u8 *)(arg0) + 0x18)), (s32) (*(f32 *)((u8 *)(arg0) + 0xC)), (s32) (*(f32 *)((u8 *)(arg0) + 0x10)), 0x32, 0, corners);
+    }
+    if ((f64) func_800F3880(D_auto_80071A90) < D_80071A98) {
+        *arg1 = 2;
+        temp_f20 = (*(f32 *)((u8 *)(arg0) + 0xC));
+        temp_f24 = (*(f32 *)((u8 *)(arg0) + 0x10));
+        temp_s2 = (*(u16 *)((u8 *)(arg0) + 0x14)) + 0x1020;
+        temp_v0 = func_8008AD10(1, 1, 0x20);
+        if (temp_v0 != 0) {
+            (*(f32 *)((u8 *)(temp_v0) + 0xC)) = temp_f20;
+            (*(f32 *)((u8 *)(temp_v0) + 0x10)) = temp_f24;
+            (*(s16 *)((u8 *)(temp_v0) + 0x14)) = temp_s2;
+            (*(s8 *)((u8 *)(temp_v0) + 0x1C)) = 1;
+            childCorners[1] = (*(f32 *)((u8 *)(temp_v0) + 0xC)) - temp_f22;
+            childCorners[0] = (*(f32 *)((u8 *)(temp_v0) + 0x10)) - temp_f22;
+            childCorners[3] = (*(f32 *)((u8 *)(temp_v0) + 0xC)) + temp_f22;
+            childCorners[2] = (*(f32 *)((u8 *)(temp_v0) + 0x10)) - temp_f22;
+            childCorners[5] = (*(f32 *)((u8 *)(temp_v0) + 0xC)) + temp_f22;
+            childCorners[4] = (*(f32 *)((u8 *)(temp_v0) + 0x10)) + temp_f22;
+            childCorners[7] = (*(f32 *)((u8 *)(temp_v0) + 0xC)) - temp_f22;
+            childCorners[6] = (*(f32 *)((u8 *)(temp_v0) + 0x10)) + temp_f22;
+            (*(s32 *)((u8 *)(temp_v0) + 0x18)) = func_80106D00(temp_v0, (s32) (*(f32 *)((u8 *)(temp_v0) + 0xC)), (s32) (*(f32 *)((u8 *)(temp_v0) + 0x10)), 0x32, 0xF85F, 0, childCorners);
+        }
+        temp_f20_2 = (*(f32 *)((u8 *)(arg0) + 0xC));
+        temp_f24_2 = (*(f32 *)((u8 *)(arg0) + 0x10));
+        temp_s2_2 = (*(u16 *)((u8 *)(arg0) + 0x14)) - 0x1020;
+        temp_v0_2 = func_8008AD10(1, 1, 0x20);
+        if (temp_v0_2 != 0) {
+            (*(f32 *)((u8 *)(temp_v0_2) + 0xC)) = temp_f20_2;
+            (*(f32 *)((u8 *)(temp_v0_2) + 0x10)) = temp_f24_2;
+            (*(s16 *)((u8 *)(temp_v0_2) + 0x14)) = temp_s2_2;
+            (*(s8 *)((u8 *)(temp_v0_2) + 0x1C)) = 1;
+            childCorners[1] = (*(f32 *)((u8 *)(temp_v0_2) + 0xC)) - temp_f22;
+            childCorners[0] = (*(f32 *)((u8 *)(temp_v0_2) + 0x10)) - temp_f22;
+            childCorners[3] = (*(f32 *)((u8 *)(temp_v0_2) + 0xC)) + temp_f22;
+            childCorners[2] = (*(f32 *)((u8 *)(temp_v0_2) + 0x10)) - temp_f22;
+            childCorners[5] = (*(f32 *)((u8 *)(temp_v0_2) + 0xC)) + temp_f22;
+            childCorners[4] = (*(f32 *)((u8 *)(temp_v0_2) + 0x10)) + temp_f22;
+            childCorners[7] = (*(f32 *)((u8 *)(temp_v0_2) + 0xC)) - temp_f22;
+            childCorners[6] = (*(f32 *)((u8 *)(temp_v0_2) + 0x10)) + temp_f22;
+            (*(s32 *)((u8 *)(temp_v0_2) + 0x18)) = func_80106D00(temp_v0_2, (s32) (*(f32 *)((u8 *)(temp_v0_2) + 0xC)), (s32) (*(f32 *)((u8 *)(temp_v0_2) + 0x10)), 0x32, 0xF85F, 0, childCorners);
+        }
+block_17:
+        temp_a0 = (*(s32 *)((u8 *)(arg0) + 0x18));
+        if (temp_a0 >= 0) {
+            func_80107170(temp_a0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8008C9E4);
+#endif
+
+#ifdef NON_MATCHING
+void func_8008CDB0(void *arg0) {
+    s32 point[2];
+    s32 transform[17];
+    s32 i;
+    s32 temp_a0;
+
+    for (i = 0; i < 17; i++) {
+        transform[i] = D_80071AA0[i];
+    }
+    func_800A76BC(transform, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(s32 *)((u8 *)(arg0) + 0x10)), (*(u16 *)((u8 *)(arg0) + 0x14)));
+    temp_a0 = func_800821C0();
+    point[1] = (*(s32 *)((u8 *)(arg0) + 0xC));
+    point[0] = (*(s32 *)((u8 *)(arg0) + 0x10));
+    func_80084A74(temp_a0, D_auto_802D5A60, transform, 2, 0, point);
+}
+#else
 INCLUDE_ASM("span_1000", func_8008CDB0);
+#endif
+
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 

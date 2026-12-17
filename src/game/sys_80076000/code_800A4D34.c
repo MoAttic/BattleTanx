@@ -185,7 +185,72 @@ void func_800A4F44(void *arg0) {
 INCLUDE_ASM("span_1000", func_800A4F44);
 #endif
 
+#ifdef NON_MATCHING
+void func_800A5050(void *arg0) {
+    s32 *var_v1;
+    f32 temp_f2;
+    s32 temp_a0;
+    s32 temp_v1_3;
+    s32 var_a2;
+    s32 var_v0;
+    void *temp_s1;
+    void *temp_s2;
+    void *temp_v0;
+    void *temp_v0_2;
+    void *temp_v1;
+    void *temp_v1_2;
+
+    temp_v1 = (*(void **)((u8 *)(arg0) + 0xEC));
+    temp_a0 = (*(s32 *)((u8 *)(temp_v1) + 8));
+    switch (temp_a0) {
+    case 7:
+        (*(s8 *)((u8 *)(temp_v1) + 0xC)) = 0;
+        return;
+    case 0:
+        temp_v1_2 = (void *) (*(s8 *)((u8 *)(temp_v1) + 0xC));
+        temp_f2 = (*(f32 *)((u8 *)(temp_v1_2) + 0x3FC)) * D_80072DDC;
+        if (D_auto_80072DE0 <= temp_f2) {
+            var_a2 = (s32) (temp_f2 - D_auto_80072DE0) | 0x80000000;
+        } else {
+            var_a2 = (s32) temp_f2;
+        }
+        temp_v0 = func_80078834((*(f32 *)((u8 *)(temp_v1_2) + 0x24)), (*(f32 *)((u8 *)(temp_v1_2) + 0x2C)), var_a2 & 0xFFFF, 0, (s32) (*(u8 *)((u8 *)(arg0) + 0x17)));
+        if ((temp_v0 != 0) && ((*(void **)((u8 *)(arg0) + 0xEC)) = temp_v0, ((*(u8 *)((u8 *)(arg0) + 0xF0)) != 0))) {
+            temp_s1 = arg0 + 0x48;
+            cameraSetAnchor(temp_s1, temp_v0);
+            temp_v0_2 = (*(void **)((u8 *)(arg0) + 0xEC));
+            temp_v1_3 = (*(s32 *)((u8 *)(temp_v0_2) + 8));
+            switch (temp_v1_3) {
+            case 0:
+                temp_s2 = (void *) (*(s8 *)((u8 *)(temp_v0_2) + 0xC));
+                if ((*(u16 *)((u8 *)(arg0) + 0x44)) == 1) {
+                    var_v1 = &D_80126140;
+                    var_v0 = func_8007AAA0() < 3;
+                } else {
+                    var_v1 = &D_80126128;
+                    var_v0 = func_8007AAA0() < 3;
+                }
+                if (var_v0 == 0) {
+                    var_v1 += 0xC;
+                }
+                func_80078654(temp_s1, *(((*(s32 *)((u8 *)(temp_s2) + 0x18)) * 4) + var_v1));
+                cameraSetAnchorMode(temp_s1, 2);
+                func_800786B0(arg0 + 0x48, &D_auto_801256D8);
+                return;
+            case 7:
+                func_80078654(temp_s1, &D_801256C0);
+                break;
+            }
+        } else {
+            return;
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800A5050);
+#endif
+
 
 #include "shared/bt_span_1000_code_8010BFDC.h"
 #include "shared/bt_player.h"
@@ -483,7 +548,7 @@ void func_800A5DD8(PlayerRecord *entity, s32 threshold) {
     if (threshold == 0) {
         return;
     }
-     
+
     formatString(killText, D_80072E08, threshold);
     formatString(pointsText, D_80072E14);
     set_notice_lines(entity, killText, pointsText, 90);

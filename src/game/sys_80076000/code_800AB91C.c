@@ -39,7 +39,34 @@ s32 func_800AB95C(u32 a) {
 }
 
 INCLUDE_DATA("span_1000", D_80073124);
+#ifdef NON_MATCHING
+void func_800ABAB8(s32 previous, s32 next);
+
+void func_800AB9FC(s32 previous, s32 next) {
+    func_80079064();
+    switch (next) {
+    case 1:
+        D_803275F0.mode = 1;
+        D_803275F0.cur = D_803275F0.tbl[1];
+        break;
+    case 2:
+        if (previous == 15 || previous == 7 || previous == 8 ||
+            previous == 1 || previous == 10 || previous == 3) {
+            break;
+        }
+        func_800ABAB8(previous, next);
+        break;
+    case 5:
+    case 6:
+    case 9:
+        func_800ABAB8(previous, next);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800AB9FC);
+#endif
+
 INCLUDE_ASM("span_1000", func_800ABAB8);
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800A9FC4.h"
@@ -185,9 +212,279 @@ void func_800AD5A0(void) {
 #else
 INCLUDE_ASM("span_1000", func_800AD5A0);
 #endif
+#ifdef NON_MATCHING
+void func_800AD828(void) {
+    s32 *var_a1;
+    f32 temp_f20;
+    Gfx *temp_v0;
+    Gfx *temp_v0_2;
+    Gfx *temp_v0_3;
+
+    temp_v0 = D_803276D4;
+    temp_f20 = D_800731E0;
+    temp_v0[1].words.w0 = 0xBA000E02;
+    temp_v0[1].words.w1 = 0x8000;
+    temp_v0[0].words.w0 = 0xB900031D;
+    temp_v0[0].words.w1 = 0x504240;
+    temp_v0[2].words.w0 = 0xFC119623;
+    temp_v0[2].words.w1 = 0xFF2FFFFF;
+    temp_v0[3].words.w0 = 0xFA000101;
+    temp_v0[3].words.w1 = (s32) (D_80327794 | ~0xFF);
+    temp_v0[4].words.w0 = 0xFD100000;
+    D_803276D4 = temp_v0 + 6;
+    temp_v0[5].words.w0 = 0xE8000000;
+    D_803276D4 = temp_v0 + 7;
+    temp_v0[5].words.w1 = 0;
+    temp_v0[6].words.w0 = 0xF5000100;
+    temp_v0[6].words.w1 = 0x07000000;
+    D_803276D4 = temp_v0 + 9;
+    temp_v0[7].words.w0 = 0xE6000000;
+    temp_v0[7].words.w1 = 0;
+    temp_v0[8].words.w0 = 0xF0000000;
+    temp_v0[8].words.w1 = 0x073FC000;
+    D_803276D4 = temp_v0 + 10;
+    temp_v0[9].words.w0 = 0xE7000000;
+    temp_v0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4);
+    temp_v0[9].words.w1 = 0;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    temp_v0_2 = D_803276D4;
+    temp_v0_2[0].words.w0 = 0xFA000101;
+    temp_v0_2[0].words.w1 = (s32) (D_80327795 | ~0xFF);
+    temp_v0_2[1].words.w0 = 0xFD100000;
+    temp_v0_2[2].words.w0 = 0xE8000000;
+    temp_v0_2[3].words.w1 = 0x07000000;
+    temp_v0_2[2].words.w1 = 0;
+    temp_v0_2[3].words.w0 = 0xF5000100;
+    temp_v0_2[4].words.w0 = 0xE6000000;
+    temp_v0_2[4].words.w1 = 0;
+    temp_v0_2[5].words.w0 = 0xF0000000;
+    temp_v0_2[5].words.w1 = 0x073FC000;
+    temp_v0_2[6].words.w0 = 0xE7000000;
+    temp_v0_2[6].words.w1 = 0;
+    temp_v0_2[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x10)) + D_803275F4);
+    D_803276D4 = temp_v0_2 + 7;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x10)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    temp_v0_3 = D_803276D4;
+    temp_v0_3[0].words.w0 = 0xFA000101;
+    temp_v0_3[0].words.w1 = (s32) (D_80327796 | ~0xFF);
+    temp_v0_3[1].words.w0 = 0xFD100000;
+    temp_v0_3[2].words.w0 = 0xE8000000;
+    temp_v0_3[3].words.w1 = 0x07000000;
+    temp_v0_3[2].words.w1 = 0;
+    temp_v0_3[3].words.w0 = 0xF5000100;
+    temp_v0_3[4].words.w0 = 0xE6000000;
+    temp_v0_3[4].words.w1 = 0;
+    temp_v0_3[5].words.w0 = 0xF0000000;
+    temp_v0_3[5].words.w1 = 0x073FC000;
+    temp_v0_3[6].words.w0 = 0xE7000000;
+    temp_v0_3[6].words.w1 = 0;
+    temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x14)) + D_803275F4);
+    D_803276D4 = temp_v0_3 + 7;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x14)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    func_8010698C(&D_803276D4);
+    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+    func_8010552C(0, 0x96);
+    switch (D_80327790) {
+    case 0:
+        var_a1 = &D_80132490;
+block_10:
+        func_80105D90(&D_803276D4, var_a1, 1, 0xC, 0, 0x140);
+        return;
+    case 1:
+        var_a1 = &D_801324A0;
+        goto block_10;
+    case 2:
+        func_80105D90(&D_803276D4, &D_auto_801324C4, 1, 0xC, 0, 0x140);
+        func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327734);
+        return;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800AD828);
+#endif
+
+#ifdef NON_MATCHING
+void func_800ADD70(void) {
+    s32 *var_a1;
+    f32 temp_f20;
+    Gfx *temp_v0;
+    Gfx *temp_v0_2;
+    Gfx *temp_v0_3;
+
+    temp_v0 = D_803276D4;
+    temp_f20 = D_800731E4;
+    temp_v0[1].words.w0 = 0xBA000E02;
+    temp_v0[1].words.w1 = 0x8000;
+    temp_v0[0].words.w0 = 0xB900031D;
+    temp_v0[0].words.w1 = 0x504240;
+    temp_v0[2].words.w0 = 0xFC119623;
+    temp_v0[2].words.w1 = 0xFF2FFFFF;
+    temp_v0[3].words.w0 = 0xFA000101;
+    temp_v0[3].words.w1 = (s32) (D_80327808 | ~0xFF);
+    temp_v0[4].words.w0 = 0xFD100000;
+    D_803276D4 = temp_v0 + 6;
+    temp_v0[5].words.w0 = 0xE8000000;
+    D_803276D4 = temp_v0 + 7;
+    temp_v0[5].words.w1 = 0;
+    temp_v0[6].words.w0 = 0xF5000100;
+    temp_v0[6].words.w1 = 0x07000000;
+    D_803276D4 = temp_v0 + 9;
+    temp_v0[7].words.w0 = 0xE6000000;
+    temp_v0[7].words.w1 = 0;
+    temp_v0[8].words.w0 = 0xF0000000;
+    temp_v0[8].words.w1 = 0x073FC000;
+    D_803276D4 = temp_v0 + 10;
+    temp_v0[9].words.w0 = 0xE7000000;
+    temp_v0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4);
+    temp_v0[9].words.w1 = 0;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    temp_v0_2 = D_803276D4;
+    temp_v0_2[0].words.w0 = 0xFA000101;
+    temp_v0_2[0].words.w1 = (s32) (D_80327809 | ~0xFF);
+    temp_v0_2[1].words.w0 = 0xFD100000;
+    temp_v0_2[2].words.w0 = 0xE8000000;
+    temp_v0_2[3].words.w1 = 0x07000000;
+    temp_v0_2[2].words.w1 = 0;
+    temp_v0_2[3].words.w0 = 0xF5000100;
+    temp_v0_2[4].words.w0 = 0xE6000000;
+    temp_v0_2[4].words.w1 = 0;
+    temp_v0_2[5].words.w0 = 0xF0000000;
+    temp_v0_2[5].words.w1 = 0x073FC000;
+    temp_v0_2[6].words.w0 = 0xE7000000;
+    temp_v0_2[6].words.w1 = 0;
+    temp_v0_2[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 8)) + D_803275F4);
+    D_803276D4 = temp_v0_2 + 7;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 8)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    temp_v0_3 = D_803276D4;
+    temp_v0_3[0].words.w0 = 0xFA000101;
+    temp_v0_3[0].words.w1 = (s32) (D_8032780A | ~0xFF);
+    temp_v0_3[1].words.w0 = 0xFD100000;
+    temp_v0_3[2].words.w0 = 0xE8000000;
+    temp_v0_3[3].words.w1 = 0x07000000;
+    temp_v0_3[2].words.w1 = 0;
+    temp_v0_3[3].words.w0 = 0xF5000100;
+    temp_v0_3[4].words.w0 = 0xE6000000;
+    temp_v0_3[4].words.w1 = 0;
+    temp_v0_3[5].words.w0 = 0xF0000000;
+    temp_v0_3[5].words.w1 = 0x073FC000;
+    temp_v0_3[6].words.w0 = 0xE7000000;
+    temp_v0_3[6].words.w1 = 0;
+    temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4);
+    D_803276D4 = temp_v0_3 + 7;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    func_8010698C(&D_803276D4);
+    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+    func_8010552C(0x28, 0x96);
+    switch (D_8032780C) {
+    case 0:
+        var_a1 = &D_80132634;
+block_10:
+        func_80105C68(&D_803276D4, var_a1, 2, 0xC, D_80327B30);
+        return;
+    case 1:
+        var_a1 = &D_80132660;
+        goto block_10;
+    case 2:
+        func_80105C68(&D_803276D4, &D_8013269C, 1, 0xC, D_80327B30);
+        func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, (s32) D_8032780B);
+        return;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800ADD70);
+#endif
+
+#ifdef NON_MATCHING
+void func_800AE2B8(void) {
+    s32 *var_a1;
+    f32 temp_f20;
+    Gfx *temp_v0;
+    Gfx *temp_v0_2;
+    Gfx *temp_v0_3;
+
+    temp_v0 = D_803276D4;
+    temp_f20 = D_800731E8;
+    temp_v0[1].words.w0 = 0xBA000E02;
+    temp_v0[1].words.w1 = 0x8000;
+    temp_v0[0].words.w0 = 0xB900031D;
+    temp_v0[0].words.w1 = 0x504240;
+    temp_v0[2].words.w0 = 0xFC119623;
+    temp_v0[2].words.w1 = 0xFF2FFFFF;
+    temp_v0[3].words.w0 = 0xFA000101;
+    temp_v0[3].words.w1 = (s32) (D_80327848 | ~0xFF);
+    temp_v0[4].words.w0 = 0xFD100000;
+    D_803276D4 = temp_v0 + 6;
+    temp_v0[5].words.w0 = 0xE8000000;
+    D_803276D4 = temp_v0 + 7;
+    temp_v0[5].words.w1 = 0;
+    temp_v0[6].words.w0 = 0xF5000100;
+    temp_v0[6].words.w1 = 0x07000000;
+    D_803276D4 = temp_v0 + 9;
+    temp_v0[7].words.w0 = 0xE6000000;
+    temp_v0[7].words.w1 = 0;
+    temp_v0[8].words.w0 = 0xF0000000;
+    temp_v0[8].words.w1 = 0x073FC000;
+    D_803276D4 = temp_v0 + 10;
+    temp_v0[9].words.w0 = 0xE7000000;
+    temp_v0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x10)) + D_803275F4);
+    temp_v0[9].words.w1 = 0;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x10)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    temp_v0_2 = D_803276D4;
+    temp_v0_2[0].words.w0 = 0xFA000101;
+    temp_v0_2[0].words.w1 = (s32) (D_80327849 | ~0xFF);
+    temp_v0_2[1].words.w0 = 0xFD100000;
+    temp_v0_2[2].words.w0 = 0xE8000000;
+    temp_v0_2[3].words.w1 = 0x07000000;
+    temp_v0_2[2].words.w1 = 0;
+    temp_v0_2[3].words.w0 = 0xF5000100;
+    temp_v0_2[4].words.w0 = 0xE6000000;
+    temp_v0_2[4].words.w1 = 0;
+    temp_v0_2[5].words.w0 = 0xF0000000;
+    temp_v0_2[5].words.w1 = 0x073FC000;
+    temp_v0_2[6].words.w0 = 0xE7000000;
+    temp_v0_2[6].words.w1 = 0;
+    temp_v0_2[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x14)) + D_803275F4);
+    D_803276D4 = temp_v0_2 + 7;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x14)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    temp_v0_3 = D_803276D4;
+    temp_v0_3[0].words.w0 = 0xFA000101;
+    temp_v0_3[0].words.w1 = (s32) (D_8032784A | ~0xFF);
+    temp_v0_3[1].words.w0 = 0xFD100000;
+    temp_v0_3[2].words.w0 = 0xE8000000;
+    temp_v0_3[3].words.w1 = 0x07000000;
+    temp_v0_3[2].words.w1 = 0;
+    temp_v0_3[3].words.w0 = 0xF5000100;
+    temp_v0_3[4].words.w0 = 0xE6000000;
+    temp_v0_3[4].words.w1 = 0;
+    temp_v0_3[5].words.w0 = 0xF0000000;
+    temp_v0_3[5].words.w1 = 0x073FC000;
+    temp_v0_3[6].words.w0 = 0xE7000000;
+    temp_v0_3[6].words.w1 = 0;
+    temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x18)) + D_803275F4);
+    D_803276D4 = temp_v0_3 + 7;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x18)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    func_8010698C(&D_803276D4);
+    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+    func_8010552C(0x28, 0x96);
+    switch (D_8032784C) {
+    case 0:
+        var_a1 = &D_801326C4;
+block_10:
+        func_80105C68(&D_803276D4, var_a1, 2, 0xC, D_80327B30);
+        return;
+    case 1:
+        var_a1 = &D_80132704;
+        goto block_10;
+    case 2:
+        func_80105C68(&D_803276D4, &D_8013273C, 1, 0xC, D_80327B30);
+        func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, (s32) D_8032784B);
+        return;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800AE2B8);
+#endif
+
 #ifdef NON_MATCHING
 void func_800AE800(void) {
     Gfx *temp_v0;
@@ -233,8 +530,197 @@ void func_800AE800(void) {
 #else
 INCLUDE_ASM("span_1000", func_800AE800);
 #endif
+#ifdef NON_MATCHING
+void func_800AEA50(void) {
+    s32 *var_a1;
+    s32 var_a2;
+    f32 temp_f20;
+    Gfx *temp_v0;
+    Gfx *temp_v0_2;
+    Gfx *temp_v0_3;
+
+    temp_v0 = D_803276D4;
+    temp_f20 = D_800731F0;
+    temp_v0[1].words.w0 = 0xBA000E02;
+    temp_v0[1].words.w1 = 0x8000;
+    temp_v0[0].words.w0 = 0xB900031D;
+    temp_v0[0].words.w1 = 0x504240;
+    temp_v0[2].words.w0 = 0xFC119623;
+    temp_v0[2].words.w1 = 0xFF2FFFFF;
+    temp_v0[3].words.w0 = 0xFA000101;
+    temp_v0[3].words.w1 = (s32) (D_803278B8 | ~0xFF);
+    temp_v0[4].words.w0 = 0xFD100000;
+    D_803276D4 = temp_v0 + 6;
+    temp_v0[5].words.w0 = 0xE8000000;
+    D_803276D4 = temp_v0 + 7;
+    temp_v0[5].words.w1 = 0;
+    temp_v0[6].words.w0 = 0xF5000100;
+    temp_v0[6].words.w1 = 0x07000000;
+    D_803276D4 = temp_v0 + 9;
+    temp_v0[7].words.w0 = 0xE6000000;
+    temp_v0[7].words.w1 = 0;
+    temp_v0[8].words.w0 = 0xF0000000;
+    temp_v0[8].words.w1 = 0x073FC000;
+    D_803276D4 = temp_v0 + 10;
+    temp_v0[9].words.w0 = 0xE7000000;
+    temp_v0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x20)) + D_803275F4);
+    temp_v0[9].words.w1 = 0;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x20)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
+    temp_v0_2 = D_803276D4;
+    temp_v0_2[0].words.w0 = 0xFA000101;
+    temp_v0_2[0].words.w1 = (s32) (D_803278B9 | ~0xFF);
+    temp_v0_2[1].words.w0 = 0xFD100000;
+    temp_v0_2[2].words.w0 = 0xE8000000;
+    temp_v0_2[3].words.w1 = 0x07000000;
+    temp_v0_2[2].words.w1 = 0;
+    temp_v0_2[3].words.w0 = 0xF5000100;
+    temp_v0_2[4].words.w0 = 0xE6000000;
+    temp_v0_2[4].words.w1 = 0;
+    temp_v0_2[5].words.w0 = 0xF0000000;
+    temp_v0_2[5].words.w1 = 0x073FC000;
+    temp_v0_2[6].words.w0 = 0xE7000000;
+    temp_v0_2[6].words.w1 = 0;
+    temp_v0_2[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x24)) + D_803275F4);
+    D_803276D4 = temp_v0_2 + 7;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x24)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
+    temp_v0_3 = D_803276D4;
+    temp_v0_3[0].words.w0 = 0xFA000101;
+    temp_v0_3[0].words.w1 = (s32) (D_803278BA | ~0xFF);
+    temp_v0_3[1].words.w0 = 0xFD100000;
+    temp_v0_3[2].words.w0 = 0xE8000000;
+    temp_v0_3[3].words.w1 = 0x07000000;
+    temp_v0_3[2].words.w1 = 0;
+    temp_v0_3[3].words.w0 = 0xF5000100;
+    temp_v0_3[4].words.w0 = 0xE6000000;
+    temp_v0_3[4].words.w1 = 0;
+    temp_v0_3[5].words.w0 = 0xF0000000;
+    temp_v0_3[5].words.w1 = 0x073FC000;
+    temp_v0_3[6].words.w0 = 0xE7000000;
+    temp_v0_3[6].words.w1 = 0;
+    temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x28)) + D_803275F4);
+    D_803276D4 = temp_v0_3 + 7;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x28)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
+    func_8010698C(&D_803276D4);
+    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+    func_8010552C(0x28, 0x96);
+    switch (D_803278BC) {
+    case 0:
+        var_a1 = &D_80132778;
+        var_a2 = 2;
+block_10:
+        func_80105D90(&D_803276D4, var_a1, var_a2, 0xC, 0, 0x140);
+        return;
+    case 1:
+        var_a1 = &D_801327A8;
+        var_a2 = 1;
+        goto block_10;
+    case 2:
+        func_80105D90(&D_803276D4, &D_801327C8, 1, 0xC, 0, 0x140);
+        func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, (s32) D_803278BB);
+        return;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800AEA50);
+#endif
+
+#ifdef NON_MATCHING
+void func_800AEF98(void) {
+    s32 *var_a1;
+    f32 temp_f20;
+    Gfx *temp_v0;
+    Gfx *temp_v0_2;
+    Gfx *temp_v0_3;
+
+    temp_v0 = D_803276D4;
+    temp_f20 = D_800731F4;
+    temp_v0[1].words.w0 = 0xBA000E02;
+    temp_v0[1].words.w1 = 0x8000;
+    temp_v0[0].words.w0 = 0xB900031D;
+    temp_v0[0].words.w1 = 0x504240;
+    temp_v0[2].words.w0 = 0xFC119623;
+    temp_v0[2].words.w1 = 0xFF2FFFFF;
+    temp_v0[3].words.w0 = 0xFA000101;
+    temp_v0[3].words.w1 = (s32) (D_80327920 | ~0xFF);
+    temp_v0[4].words.w0 = 0xFD100000;
+    D_803276D4 = temp_v0 + 6;
+    temp_v0[5].words.w0 = 0xE8000000;
+    D_803276D4 = temp_v0 + 7;
+    temp_v0[5].words.w1 = 0;
+    temp_v0[6].words.w0 = 0xF5000100;
+    temp_v0[6].words.w1 = 0x07000000;
+    D_803276D4 = temp_v0 + 9;
+    temp_v0[7].words.w0 = 0xE6000000;
+    temp_v0[7].words.w1 = 0;
+    temp_v0[8].words.w0 = 0xF0000000;
+    temp_v0[8].words.w1 = 0x073FC000;
+    D_803276D4 = temp_v0 + 10;
+    temp_v0[9].words.w0 = 0xE7000000;
+    temp_v0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4);
+    temp_v0[9].words.w1 = 0;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    temp_v0_2 = D_803276D4;
+    temp_v0_2[0].words.w0 = 0xFA000101;
+    temp_v0_2[0].words.w1 = (s32) (D_80327921 | ~0xFF);
+    temp_v0_2[1].words.w0 = 0xFD100000;
+    temp_v0_2[2].words.w0 = 0xE8000000;
+    temp_v0_2[3].words.w1 = 0x07000000;
+    temp_v0_2[2].words.w1 = 0;
+    temp_v0_2[3].words.w0 = 0xF5000100;
+    temp_v0_2[4].words.w0 = 0xE6000000;
+    temp_v0_2[4].words.w1 = 0;
+    temp_v0_2[5].words.w0 = 0xF0000000;
+    temp_v0_2[5].words.w1 = 0x073FC000;
+    temp_v0_2[6].words.w0 = 0xE7000000;
+    temp_v0_2[6].words.w1 = 0;
+    temp_v0_2[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 8)) + D_803275F4);
+    D_803276D4 = temp_v0_2 + 7;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 8)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    temp_v0_3 = D_803276D4;
+    temp_v0_3[0].words.w0 = 0xFA000101;
+    temp_v0_3[0].words.w1 = (s32) (D_80327922 | ~0xFF);
+    temp_v0_3[1].words.w0 = 0xFD100000;
+    temp_v0_3[2].words.w0 = 0xE8000000;
+    temp_v0_3[3].words.w1 = 0x07000000;
+    temp_v0_3[2].words.w1 = 0;
+    temp_v0_3[3].words.w0 = 0xF5000100;
+    temp_v0_3[4].words.w0 = 0xE6000000;
+    temp_v0_3[4].words.w1 = 0;
+    temp_v0_3[5].words.w0 = 0xF0000000;
+    temp_v0_3[5].words.w1 = 0x073FC000;
+    temp_v0_3[6].words.w0 = 0xE7000000;
+    temp_v0_3[6].words.w1 = 0;
+    temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4);
+    D_803276D4 = temp_v0_3 + 7;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    switch (D_803278F0) {
+    case 0:
+        func_8010698C(&D_803276D4);
+        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+        func_8010552C(0x28, 0x96);
+        var_a1 = &D_80132994;
+block_10:
+        func_80105D90(&D_803276D4, var_a1, 2, 0xC, 0, 0x140);
+        return;
+    case 1:
+        func_8010698C(&D_803276D4);
+        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+        func_8010552C(0x28, 0x96);
+        var_a1 = &D_801329C8;
+        goto block_10;
+    case 2:
+        func_8010698C(&D_803276D4);
+        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+        func_8010552C(0x28, 0x96);
+        func_80105D90(&D_803276D4, &D_80132A04, 2, 0xC, 0, 0x140);
+        func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, (s32) D_80327923);
+        return;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800AEF98);
+#endif
+
 INCLUDE_ASM("span_1000", func_800AF534);
 INCLUDE_ASM("span_1000", func_800AFB08);
 #ifdef NON_MATCHING
@@ -279,7 +765,102 @@ void func_800B0210(void) {
 #else
 INCLUDE_ASM("span_1000", func_800B0210);
 #endif
+#ifdef NON_MATCHING
+void func_800B0440(void) {
+    s32 *var_a1;
+    f32 temp_f20;
+    Gfx *temp_v0;
+    Gfx *temp_v0_2;
+    Gfx *temp_v0_3;
+
+    temp_v0 = D_803276D4;
+    temp_f20 = D_80073204;
+    temp_v0[1].words.w0 = 0xBA000E02;
+    temp_v0[1].words.w1 = 0x8000;
+    temp_v0[0].words.w0 = 0xB900031D;
+    temp_v0[0].words.w1 = 0x504240;
+    temp_v0[2].words.w0 = 0xFC119623;
+    temp_v0[2].words.w1 = 0xFF2FFFFF;
+    temp_v0[3].words.w0 = 0xFA000101;
+    temp_v0[3].words.w1 = (s32) (D_80327A90 | ~0xFF);
+    temp_v0[4].words.w0 = 0xFD100000;
+    D_803276D4 = temp_v0 + 6;
+    temp_v0[5].words.w0 = 0xE8000000;
+    D_803276D4 = temp_v0 + 7;
+    temp_v0[5].words.w1 = 0;
+    temp_v0[6].words.w0 = 0xF5000100;
+    temp_v0[6].words.w1 = 0x07000000;
+    D_803276D4 = temp_v0 + 9;
+    temp_v0[7].words.w0 = 0xE6000000;
+    temp_v0[7].words.w1 = 0;
+    temp_v0[8].words.w0 = 0xF0000000;
+    temp_v0[8].words.w1 = 0x073FC000;
+    D_803276D4 = temp_v0 + 10;
+    temp_v0[9].words.w0 = 0xE7000000;
+    temp_v0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4);
+    temp_v0[9].words.w1 = 0;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    temp_v0_2 = D_803276D4;
+    temp_v0_2[0].words.w0 = 0xFA000101;
+    temp_v0_2[0].words.w1 = (s32) (D_80327A91 | ~0xFF);
+    temp_v0_2[1].words.w0 = 0xFD100000;
+    temp_v0_2[2].words.w0 = 0xE8000000;
+    temp_v0_2[3].words.w1 = 0x07000000;
+    temp_v0_2[2].words.w1 = 0;
+    temp_v0_2[3].words.w0 = 0xF5000100;
+    temp_v0_2[4].words.w0 = 0xE6000000;
+    temp_v0_2[4].words.w1 = 0;
+    temp_v0_2[5].words.w0 = 0xF0000000;
+    temp_v0_2[5].words.w1 = 0x073FC000;
+    temp_v0_2[6].words.w0 = 0xE7000000;
+    temp_v0_2[6].words.w1 = 0;
+    temp_v0_2[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 8)) + D_803275F4);
+    D_803276D4 = temp_v0_2 + 7;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 8)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    temp_v0_3 = D_803276D4;
+    temp_v0_3[0].words.w0 = 0xFA000101;
+    temp_v0_3[0].words.w1 = (s32) (D_80327A92 | ~0xFF);
+    temp_v0_3[1].words.w0 = 0xFD100000;
+    temp_v0_3[2].words.w0 = 0xE8000000;
+    temp_v0_3[3].words.w1 = 0x07000000;
+    temp_v0_3[2].words.w1 = 0;
+    temp_v0_3[3].words.w0 = 0xF5000100;
+    temp_v0_3[4].words.w0 = 0xE6000000;
+    temp_v0_3[4].words.w1 = 0;
+    temp_v0_3[5].words.w0 = 0xF0000000;
+    temp_v0_3[5].words.w1 = 0x073FC000;
+    temp_v0_3[6].words.w0 = 0xE7000000;
+    temp_v0_3[6].words.w1 = 0;
+    temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4);
+    D_803276D4 = temp_v0_3 + 7;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    switch (D_80327A68) {
+    case 0:
+        func_8010698C(&D_803276D4);
+        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+        func_8010552C(0x28, 0x96);
+        var_a1 = &D_80132C9C;
+block_11:
+        func_80105D90(&D_803276D4, var_a1, 1, 0xC, 0, 0x140);
+        return;
+    case 1:
+        func_8010698C(&D_803276D4);
+        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+        func_8010552C(0x28, 0x96);
+        var_a1 = &D_80132CBC;
+        goto block_11;
+    case 2:
+        func_8010698C(&D_803276D4);
+        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+        func_8010552C(0x28, 0x96);
+        var_a1 = &D_auto_80132CD8;
+        goto block_11;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800B0440);
+#endif
+
 #ifdef NON_MATCHING
 void func_800B098C(void) {
     Gfx *temp_v0;
@@ -350,7 +931,103 @@ void func_800B098C(void) {
 #else
 INCLUDE_ASM("span_1000", func_800B098C);
 #endif
+#ifdef NON_MATCHING
+void func_800B0D1C(void) {
+    s32 *var_a1;
+    s32 var_a2;
+    f32 temp_f20;
+    Gfx *temp_v0;
+    Gfx *temp_v0_2;
+    Gfx *temp_v0_3;
+
+    temp_v0 = D_803276D4;
+    temp_f20 = D_8007320C;
+    temp_v0[1].words.w0 = 0xBA000E02;
+    temp_v0[1].words.w1 = 0x8000;
+    temp_v0[0].words.w0 = 0xB900031D;
+    temp_v0[0].words.w1 = 0x504240;
+    temp_v0[2].words.w0 = 0xFC119623;
+    temp_v0[2].words.w1 = 0xFF2FFFFF;
+    temp_v0[3].words.w0 = 0xFA000101;
+    temp_v0[3].words.w1 = -1;
+    temp_v0[4].words.w0 = 0xFD100000;
+    temp_v0[5].words.w0 = 0xE8000000;
+    temp_v0[6].words.w1 = 0x07000000;
+    temp_v0[7].words.w0 = 0xE6000000;
+    temp_v0[8].words.w0 = 0xF0000000;
+    temp_v0[5].words.w1 = 0;
+    temp_v0[6].words.w0 = 0xF5000100;
+    temp_v0[7].words.w1 = 0;
+    temp_v0[8].words.w1 = 0x073FC000;
+    temp_v0[9].words.w0 = 0xE7000000;
+    temp_v0[9].words.w1 = 0;
+    temp_v0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x18)) + D_803275F4);
+    D_803276D4 = temp_v0 + 10;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x18)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
+    temp_v0_2 = D_803276D4;
+    temp_v0_2[0].words.w0 = 0xFA000101;
+    temp_v0_2[0].words.w1 = (s32) (D_80327AD9 | ~0xFF);
+    temp_v0_2[1].words.w0 = 0xFD100000;
+    temp_v0_2[2].words.w0 = 0xE8000000;
+    temp_v0_2[3].words.w1 = 0x07000000;
+    temp_v0_2[4].words.w0 = 0xE6000000;
+    temp_v0_2[5].words.w0 = 0xF0000000;
+    temp_v0_2[2].words.w1 = 0;
+    temp_v0_2[3].words.w0 = 0xF5000100;
+    temp_v0_2[4].words.w1 = 0;
+    temp_v0_2[5].words.w1 = 0x073FC000;
+    temp_v0_2[6].words.w0 = 0xE7000000;
+    temp_v0_2[6].words.w1 = 0;
+    temp_v0_2[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x1C)) + D_803275F4);
+    D_803276D4 = temp_v0_2 + 7;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x1C)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
+    temp_v0_3 = D_803276D4;
+    temp_v0_3[0].words.w0 = 0xFA000101;
+    temp_v0_3[0].words.w1 = (s32) (D_80327ADA | ~0xFF);
+    temp_v0_3[1].words.w0 = 0xFD100000;
+    temp_v0_3[2].words.w0 = 0xE8000000;
+    temp_v0_3[3].words.w1 = 0x07000000;
+    temp_v0_3[4].words.w0 = 0xE6000000;
+    temp_v0_3[5].words.w0 = 0xF0000000;
+    temp_v0_3[2].words.w1 = 0;
+    temp_v0_3[3].words.w0 = 0xF5000100;
+    temp_v0_3[4].words.w1 = 0;
+    temp_v0_3[5].words.w1 = 0x073FC000;
+    temp_v0_3[6].words.w0 = 0xE7000000;
+    temp_v0_3[6].words.w1 = 0;
+    temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x20)) + D_803275F4);
+    D_803276D4 = temp_v0_3 + 7;
+    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x20)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
+    switch (D_80327AB0) {
+    case 0:
+        func_8010698C(&D_803276D4);
+        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+        func_8010552C(0x28, 0x96);
+        var_a1 = &D_80132D40;
+        var_a2 = 2;
+block_12:
+        func_80105D90(&D_803276D4, var_a1, var_a2, 0xC, 0, 0x140);
+        return;
+    case 1:
+        func_8010698C(&D_803276D4);
+        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+        func_8010552C(0x28, 0x96);
+        var_a1 = &D_80132D6C;
+block_11:
+        var_a2 = 1;
+        goto block_12;
+    case 2:
+        func_8010698C(&D_803276D4);
+        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+        func_8010552C(0x28, 0x96);
+        var_a1 = &D_80132D88;
+        goto block_11;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800B0D1C);
+#endif
+
 #ifdef NON_MATCHING
 void func_800B1264(void) {
     Gfx *temp_v0;

@@ -65,7 +65,36 @@ block_14:
 INCLUDE_ASM("span_1000", func_8008EC80);
 #endif
 
+#ifdef NON_MATCHING
+#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_externs.h"
+#include "game/mapped_calls.h"
+
+void func_8008EE04(void *arg0) {
+    f32 point[2];
+    s32 transform[17];
+    s32 i;
+    f32 temp_f4;
+    s32 temp_s2;
+
+    for (i = 0; i < 17; i++) {
+        transform[i] = D_80071C04.value00[i];
+    }
+    temp_s2 = (s32)func_800821C0();
+    func_800A7800((f32 (*)[4])transform, (*(u16 *)((u8 *)(arg0) + 0x28)), (*(u16 *)((u8 *)(arg0) + 0x26)), (*(u16 *)((u8 *)(arg0) + 0x24)));
+    func_800A76A0(transform, arg0 + 0xC);
+    temp_f4 = (*(f32 *)((u8 *)(arg0) + 0x3C));
+    if ((f64) temp_f4 != D_80071C48) {
+        func_800A823C((f32 (*)[4])transform, temp_f4, temp_f4, temp_f4);
+    }
+    point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
+    point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
+    func_80084A74(temp_s2, D_auto_802D5A30[(*(s32 *)((u8 *)(arg0) + 0x30))], transform, 3, (*(s32 *)((u8 *)(arg0) + 0x38)), point);
+}
+#else
 INCLUDE_ASM("span_1000", func_8008EE04);
+#endif
+
 
 #ifdef NON_MATCHING
 typedef struct Record8008EF1CA {

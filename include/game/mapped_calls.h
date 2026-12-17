@@ -3,6 +3,16 @@
 
 #include <ultra64.h>
 
+struct Unknown800E9854;
+void *func_80078834(f32 x, f32 z, s16 angle, s8 mode, u8 index);
+void func_80084B90(s32, s32, s32, s32, s32, void *, u8);
+void func_800A7800(f32 matrix[4][4], u16 yaw, u16 pitch, u16 roll);
+f32 func_800E1D40(void *, void *, f32 *);
+f32 func_800E9854(struct Unknown800E9854 *store, u8 index);
+void func_801055D4(void *context, s32 unused, s64 value);
+void func_8010595C(s32 context, s32 unused, s64 total);
+void func_8010D984(void);
+
 u16 angleDistance(u16 a, u16 b);
 void func_800786B0();
 void func_80078814();
@@ -43,7 +53,9 @@ void *func_800E377C();
 void func_800E3B38(void *arg0, s16 arg1, s16 arg2);
 s16 func_800E3F90();
 void func_800F3A14(s32 arg0);
-void func_800F3D40();
+void func_800F3D40(void *list, void *texture, s32 format, s32 size, s32 width, s32 height,
+                   s32 tileWidth, s32 tileHeight, s32 x, s32 y, s32 drawWidth, s32 drawHeight,
+                   s32 offsetX, s32 offsetY, f32 scaleX, f32 scaleY);
 void func_80119B60();
 void func_80119BB4();
 void func_8011B830();
@@ -63,8 +75,10 @@ u16 *func_8007E150(s16 index);
 void *func_8007E320(s32 *arg0, void *arg1);
 void func_8008054C(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);
 void func_80080580(s8 arg0, s8 arg1, s8 arg2, s8 arg3, s32 arg4);
-s32 func_80080728();
-s32 func_80080910();
+s32 func_80080728(Gfx *key, Gfx *list, void *view, void *fixed, Gfx *commands,
+                  s32 player, s32 layer);
+s32 func_80080910(u32 key, s32 commands, void *position, f32 scaleX, f32 scaleY,
+                  u16 angle, s32 player, s32 layer);
 s32 func_80080EEC();
 s32 func_80081788();
 void func_80081934();

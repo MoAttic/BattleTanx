@@ -34,7 +34,46 @@ int func_80090F10(void) {
     return i;
 }
 
+#ifdef NON_MATCHING
+#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_externs.h"
+
+void func_80090F94(void *arg0) {
+    s32 transform[17];
+    s32 i;
+    s32 temp_s0;
+    s32 var_s2;
+
+    for (i = 0; i < 17; i++) {
+        transform[i] = D_auto_80071E20[i];
+    }
+    (*(u16 *)((u8 *)(arg0) + 0x14)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x14)) + 0x600);
+    if ((*(s32 *)((u8 *)(arg0) + 0x24)) == 0) {
+        if ((*(u8 *)((u8 *)(arg0) + 0x30)) == 0xFF) {
+            if ((*(s32 *)((u8 *)(arg0) + 0x2C)) != -1) {
+                (*(u8 *)((u8 *)(arg0) + 0x30)) = 0U;
+                var_s2 = 0;
+loop_9:
+                temp_s0 = var_s2 & 0xFFFF;
+                if (temp_s0 < func_8007AAA0()) {
+                    if ((*(u8 *)((u8 *)(playerGetRecord(temp_s0)) + 0x1AE)) != (*(s32 *)((u8 *)(arg0) + 0x2C))) {
+                        (*(u8 *)((u8 *)(arg0) + 0x30)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0x30)) | (1U << temp_s0));
+                    }
+                    var_s2 += 1;
+                    goto loop_9;
+                }
+            } else {
+                (*(u8 *)((u8 *)(arg0) + 0x30)) = 0xFU;
+            }
+        }
+        func_800A7744(transform, (*(s32 *)((u8 *)(arg0) + 0x10)), 0, (*(s32 *)((u8 *)(arg0) + 0xC)), (s32) (*(u16 *)((u8 *)(arg0) + 0x14)));
+        func_80084B90(func_800821C0(), D_auto_802D5A30[D_auto_80125CE0[(*(s32 *)((u8 *)(arg0) + 0x18))]], transform, 3, 0, arg0 + 0xC, (s32) (*(u8 *)((u8 *)(arg0) + 0x30)));
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80090F94);
+#endif
+
 #include "shared/bt_span_1000_code_80091A60.h"
 #include "game/sys_80076000.h"
 
