@@ -1,3 +1,8 @@
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_800A6864.h"
@@ -58,7 +63,7 @@ void func_800E9894(AiUnitContext *arg0, s16 arg1) {
     temp_a1 = arg1 & 0xFF;
     arg0->mode = 2;
     arg0->unitId = temp_a1;
-    temp_v0 = func_800A03B8(arg1, temp_a1);
+    temp_v0 = unitGetRecord(arg1, temp_a1);
     arg0->unit = temp_v0;
     arg0->playerId = (s16) temp_v0->player;
     player = playerGetRecord(arg0->unit->player);
@@ -72,4 +77,21 @@ void func_800E9894(AiUnitContext *arg0, s16 arg1) {
     arg0->selection = &temp_a0->state;
     arg0->queue = &temp_a0->callbackQueue;
 }
-INCLUDE_ASM("span_1000", func_800E9940);
+void func_800E9940(void *arg0, s32 arg1) {
+    PlayerRecord *temp_v0;
+    u8 temp_v1;
+
+    (*(s32 *)((u8 *)(arg0) + 0x14)) = 1;
+    (*(s16 *)((u8 *)(arg0) + 0x18)) = 0xFF;
+    (*(s32 *)((u8 *)(arg0) + 8)) = 0;
+    (*(s16 *)((u8 *)(arg0) + 0x1A)) = (s16) (arg1 & 0xFF);
+    temp_v0 = playerGetRecord(arg1 & 0xFFFF);
+    (*(PlayerRecord **)((u8 *)(arg0) + 4)) = temp_v0;
+    temp_v1 = temp_v0->team;
+    (*(s32 *)((u8 *)(arg0) + 0xC)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 0x40)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 0x44)) = 0;
+    (*(u8 *)((u8 *)(arg0) + 0x1C)) = temp_v1;
+    (*(AiTeam **)((u8 *)(arg0) + 0)) = &D_8033A980[temp_v1 & 0xFF];
+    (*(f32 **)((u8 *)(arg0) + 0x10)) = (*(PlayerRecord **)((u8 *)(arg0) + 4))->transform[0];
+}

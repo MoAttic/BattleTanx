@@ -1,6 +1,29 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800E0B00.h"
+#include "span_1000/code_8008F4EC.h"
+#endif
 #include "include_asm.h"
 
-INCLUDE_ASM("span_1000", func_800E1A20);
+#ifdef NON_MATCHING
+f32 unitDistanceToPoint(CombatUnit *unit, f32 *point) {
+    f32 offset[2];
+    f32 x = unit->position[0] - point[1];
+    f32 z;
+
+    offset[1] = x > 0.0f ? x : -x;
+    z = unit->position[2] - point[0];
+    offset[0] = z > 0.0f ? z : -z;
+    return func_800E0BC4(offset);
+}
+#else
+INCLUDE_ASM("span_1000", unitDistanceToPoint);
+#endif
 INCLUDE_ASM("span_1000", func_800E1A84);
 INCLUDE_ASM("span_1000", func_800E1C00);
 INCLUDE_ASM("span_1000", func_800E1D34);
@@ -155,8 +178,8 @@ void func_800E1F14(s16 arg0, s16 arg1, f32 arg2) {
     void *temp_s1;
     Record800E1F14A *temp_v0;
 
-    temp_s1 = func_800A03B8(arg0);
-    temp_v0 = func_800A03B8(arg1);
+    temp_s1 = unitGetRecord(arg0);
+    temp_v0 = unitGetRecord(arg1);
     temp_v1 = temp_v0->value9C;
     if (temp_v1 == 9) {
         func_800E349C(temp_v0);
@@ -219,7 +242,25 @@ void func_800E2058(Unknown800E2058_1 *unit, f32 *point)
     goal->value15 = 1;
     goal->value14 = 1;
 }
+#ifdef NON_MATCHING
+s32 func_800E2110(void *arg0, s32 arg1) {
+    struct {
+        f32 sp18;
+        f32 sp1C;
+        u32 sp20;
+        u8 reserved24[0x14];
+    } local;
+    s32 temp_s0;
+    s32 var_v0;
+
+    if ((arg1 == 0) || (arg0 == NULL) || ((local.sp18 = (*(f32 *)((u8 *)(arg0) + 0x2C)), local.sp1C = (*(f32 *)((u8 *)(arg0) + 0x24)), var_v0 = 1, (func_8010874C(arg0, &local.sp18, 4, &local.sp20, (*(s32 *)((u8 *)(arg0) + 0x504))) != 0)) && (var_v0 = 1, ((local.sp20 < 4U) == 0)) && (var_v0 = 1, ((*(s32 *)((u8 *)(local.sp20) + 8)) == 0)) && (temp_s0 = func_8009FBE4((*(void **)((u8 *)(local.sp20) + 0xC))), var_v0 = 1, ((temp_s0 & 0xFF) == (func_8009FBE4(arg0) & 0xFF))))) {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E2110);
+#endif
 #include "shared/bt_span_1000_code_8007A470.h"
 #include "game/sys_80076000.h"
 
@@ -261,7 +302,7 @@ s32 func_800E2640(Unknown800E2640 *unit) {
 
     start = unit->value04 * 5;
     for (i = start; i < start + 5; i++) {
-        if (unit == func_800A03B8(i)) {
+        if (unit == unitGetRecord(i)) {
             return i;
         }
     }
@@ -274,7 +315,7 @@ static inline s16 find_unit_member_id(CombatUnit *unit) {
 
     base = unit->player * 5;
     for (i = base; i < base + 5; i++) {
-        if (unit == func_800A03B8(i)) {
+        if (unit == unitGetRecord(i)) {
             return i;
         }
     }
@@ -344,4 +385,85 @@ s32 func_800E289C(s32 from, s32 to) {
     return to;
 }
 
+#ifdef NON_MATCHING
+void func_800E28DC(CombatUnit *unit, f32 *point, s32 *bodyDelta, s32 *headDelta, s32 arg4) {
+    struct {
+        f32 sp10;
+        f32 sp14;
+    } local;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f12;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    s32 temp_v1;
+    s32 temp_v1_2;
+    s32 var_a0;
+    s32 var_s0;
+    s32 var_v0;
+    s32 var_v0_2;
+    s32 var_v1;
+
+    local.sp14 = (*(f32 *)((u8 *)(point) + 4)) - unit->position[0];
+    local.sp10 = (*(f32 *)((u8 *)(point) + 0)) - unit->position[2];
+    temp_f2 = unit->value400 * D_8007459C;
+    if (!(D_auto_800745A0 <= temp_f2)) {
+        var_v1 = (s32) temp_f2;
+    } else {
+        var_v1 = (s32) (temp_f2 - D_auto_800745A0) | 0x80000000;
+    }
+    temp_f2_2 = unit->value3FC * D_auto_800745A4;
+    if (!(D_auto_800745A8 <= temp_f2_2)) {
+        var_s0 = (s32) temp_f2_2;
+    } else {
+        var_s0 = (s32) (temp_f2_2 - D_auto_800745A8) | 0x80000000;
+    }
+    temp_f0 = func_800E0C44(&local.sp10);
+    var_a0 = var_v1;
+    if (!(temp_f0 < D_auto_800745AC)) {
+        temp_f0_2 = local.sp14 / temp_f0;
+        temp_f12 = local.sp10 / temp_f0;
+        local.sp14 = temp_f0_2;
+        local.sp10 = temp_f12;
+        if (temp_f0_2 < 0.0f) {
+            var_a0 = -func_800F3BE4(temp_f12);
+        } else {
+            var_a0 = func_800F3BE4(temp_f12);
+        }
+    }
+    if (bodyDelta != NULL) {
+        temp_v1 = (var_a0 & 0xFFFF) - (var_s0 & 0xFFFF);
+        if (temp_v1 > 0) {
+            if (temp_v1 > 0x8000) {
+                var_v0 = temp_v1 + 0xFFFF0001;
+            } else {
+                goto block_16;
+            }
+        } else if (temp_v1 < -0x8000) {
+            var_v0 = temp_v1 + 0xFFFF;
+        } else {
+block_16:
+            var_v0 = temp_v1;
+        }
+        *bodyDelta = var_v0;
+    }
+    if (headDelta != NULL) {
+        temp_v1_2 = (var_a0 & 0xFFFF) - (var_v1 & 0xFFFF);
+        if (temp_v1_2 > 0) {
+            if (temp_v1_2 > 0x8000) {
+                var_v0_2 = temp_v1_2 + 0xFFFF0001;
+            } else {
+                goto block_24;
+            }
+        } else if (temp_v1_2 < -0x8000) {
+            var_v0_2 = temp_v1_2 + 0xFFFF;
+        } else {
+block_24:
+            var_v0_2 = temp_v1_2;
+        }
+        *headDelta = var_v0_2;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800E28DC);
+#endif

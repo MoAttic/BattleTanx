@@ -1,3 +1,10 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#endif
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
@@ -55,5 +62,41 @@ void func_8011E60C(void *arg0, s32 arg1) {
 INCLUDE_ASM("span_1000", func_8011E60C);
 #endif
 
+#ifdef NON_MATCHING
+void func_8011E6B0(void *arg0) {
+    f64 temp_f2;
+    f64 var_f0;
+    s32 temp_v1;
+    s32 var_a1;
+    s32 var_a1_2;
+    void *var_a2;
+    void *var_a2_2;
+
+    temp_v1 = (s32) ((*(s16 *)((u8 *)(arg0) + 0)) << 0xE) >> 0xF;
+    (*(s16 *)((u8 *)(arg0) + 2)) = (s16) (0x4000 - (s16) temp_v1);
+    (*(s32 *)((u8 *)(arg0) + 0x2C)) = 1;
+    var_a1 = 0;
+    var_a2 = arg0;
+    do {
+        var_a1 += 1;
+        var_a2 += 2;
+        (*(s16 *)((u8 *)(var_a2) + 6)) = 0;
+    } while (var_a1 < 8);
+    var_a1_2 = var_a1 + 1;
+    (*(s16 *)((u8 *)(var_a2) + 8)) = (s16) temp_v1;
+    temp_f2 = (f64) (s16) temp_v1 / 16384.0;
+    var_a2_2 = var_a2 + 2;
+    var_f0 = temp_f2;
+    if (var_a1_2 < 0x10) {
+        do {
+            var_f0 *= temp_f2;
+            var_a1_2 += 1;
+            var_a2_2 += 2;
+            (*(s16 *)((u8 *)(var_a2_2) + 6)) = (s16) (s32) (var_f0 * 16384.0);
+        } while (var_a1_2 < 0x10);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8011E6B0);
+#endif
 INCLUDE_ASM("span_1000", func_8011E750);

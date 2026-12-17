@@ -1,3 +1,12 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_800F29F0.h"
+#endif
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
@@ -181,5 +190,15 @@ void func_800A0380(void) {
     }
 }
 
-INCLUDE_ASM("span_1000", func_800A03B8);
+#ifdef NON_MATCHING
+void *unitGetRecord(s32 index) {
+    index = (s16)index;
+    if (index != 0xFF) {
+        return &D_802D8180[index];
+    }
+    return NULL;
+}
+#else
+INCLUDE_ASM("span_1000", unitGetRecord);
+#endif
 INCLUDE_DATA("span_1000", D_800A03F8);

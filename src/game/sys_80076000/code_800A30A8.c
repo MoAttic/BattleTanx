@@ -67,7 +67,7 @@ void func_800A3D30(PlayerRecord *player) {
     Vec3f **offsets;
     s32 var_v0;
     CombatUnit *unit;
-    unit = func_800A03B8(player->selectedUnit);
+    unit = unitGetRecord(player->selectedUnit);
     if (unit->visible != 0) {
         if (player->soundMode == 1) {
             var_v0 = func_8007AAA0();

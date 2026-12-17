@@ -1,3 +1,12 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_navigation_mesh.h"
+#include "shared/bt_span_1000_code_8008011C.h"
+#endif
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_800A27D0.h"
@@ -48,13 +57,13 @@ CombatUnit *func_800A4500(Unknown800A4500 *squad) {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        unit = func_800A03B8(squad->value00[i]);
+        unit = unitGetRecord(squad->value00[i]);
         if (unit->visible & func_800A0218(unit)) {
             return make_unit_active(squad, unit, &squad->value00[i]);
         }
     }
     for (i = 0; i < 5; i++) {
-        unit = func_800A03B8(squad->value00[i]);
+        unit = unitGetRecord(squad->value00[i]);
         if (unit->visible != 0 && func_800A0134(unit) > 0) {
             return make_unit_active(squad, unit, &squad->value00[i]);
         }
@@ -119,12 +128,12 @@ s32 func_800A4610(s16 *arg0) {
     if (var_s4 != -1) {
 loop_6:
         temp_s3 = (((var_s4 + var_s1_2) % 5) * 2) + arg0;
-        temp_s0 = func_800A03B8(*temp_s3);
+        temp_s0 = unitGetRecord(*temp_s3);
         var_s1_2 += 1;
         if (temp_s0->value01 != 0) {
             var_v0 = var_s1_2 < 5;
             if ((temp_s0->value14 & 0x09000000) == 0x08000000) {
-                temp_v0 = func_800A03B8(((Record800A4610A *)arg0)->value20);
+                temp_v0 = unitGetRecord(((Record800A4610A *)arg0)->value20);
                 temp_v0->value03 = 0;
                 temp_v0->value14 = (u16) (temp_v0->value14 | 8);
                 func_80097B04(temp_v0);
@@ -160,7 +169,26 @@ INCLUDE_ASM("span_1000", func_800A4610);
 #endif
 
 INCLUDE_ASM("span_1000", func_800A47AC);
+#ifdef NON_MATCHING
+s32 func_800A4A00(void *arg0) {
+    s16 temp_a0;
+    s32 var_v0;
+
+    temp_a0 = (*(s16 *)((u8 *)(arg0) + 0x20));
+    var_v0 = -1;
+    if (temp_a0 != 0xFF) {
+        if ((*(s32 *)((u8 *)(unitGetRecord(temp_a0)) + 0x18)) != 2) {
+            return func_800A4610(arg0);
+        }
+        var_v0 = func_800A47AC(arg0);
+
+        return var_v0;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A4A00);
+#endif
 #include "shared/bt_span_1000_code_800A27D0.h"
 #include "shared/bt_span_1000_code_8007A470.h"
 #include "span_1000/code_8007EBA0.h"
@@ -188,4 +216,69 @@ void func_800A4A64(s32 arg0, f32 *arg1, s32 arg2, s32 arg3) {
     }
 }
 
+#ifdef NON_MATCHING
+void func_800A4B2C(void) {
+    s32 sp24;
+    PlayerRecord *temp_v0_2;
+    s32 temp_v0_4;
+    s32 var_s5;
+    s32 var_s7;
+    u32 temp_v1;
+    u8 temp_v0_3;
+    u8 var_s1;
+    void *temp_s2;
+    void *temp_s6;
+    void *temp_v0;
+
+    temp_v0 = func_800821C0();
+    var_s7 = 0;
+    if ((*(s32 *)((u8 *)(temp_v0) + 0x634)) > 0) {
+        sp24 = 0;
+        do {
+            temp_s6 = (*(s32 *)((u8 *)(temp_v0) + 0x564)) + sp24;
+            var_s5 = 0;
+            if ((s32) (*(u8 *)((u8 *)(temp_s6) + 0)) > 0) {
+                do {
+                    temp_s2 = (*(s32 *)((u8 *)(temp_v0) + 0x568)) + (((*(u16 *)((u8 *)(temp_s6) + 2)) + var_s5) * 0x58);
+                    if ((*(u8 *)((u8 *)(temp_s2) + 0)) != 0) {
+                        temp_v1 = (*(u32 *)((u8 *)(temp_s2) + 4));
+                        switch (temp_v1) {
+                        case 11:
+                            var_s1 = *D_801260A4;
+block_15:
+                            if ((s32) var_s1 < playerGetCount()) {
+                                temp_v0_2 = playerGetRecord((u16) var_s1);
+                                temp_v0_3 = temp_v0_2->pointCount;
+                                if (temp_v0_3 != 1) {
+                                    temp_v0_2->points[temp_v0_3].x = (*(f32 *)((u8 *)(temp_s2) + 0x4C));
+                                    temp_v0_2->points[temp_v0_2->pointCount].z = (*(f32 *)((u8 *)(temp_s2) + 0x48));
+                                    temp_v0_4 = func_800A6AB4((s32) var_s1, temp_s2 + 0x48, temp_v0, temp_s2);
+                                    if (temp_v0_2->pointCount == 0) {
+                                        temp_v0_2->pointId = temp_v0_4;
+                                    }
+                                    temp_v0_2->pointCount += 1;
+                                }
+                            }
+                            break;
+                        case 12:
+                            var_s1 = D_auto_801260A5;
+                            goto block_15;
+                        case 13:
+                            var_s1 = D_auto_801260A6;
+                            goto block_15;
+                        case 14:
+                            var_s1 = D_auto_801260A7;
+                            goto block_15;
+                        }
+                    }
+                    var_s5 += 1;
+                } while (var_s5 < (s32) (*(u8 *)((u8 *)(temp_s6) + 0)));
+            }
+            var_s7 += 1;
+            sp24 += 0x18;
+        } while (var_s7 < (*(s32 *)((u8 *)(temp_v0) + 0x634)));
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800A4B2C);
+#endif

@@ -1,8 +1,52 @@
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_externs.h"
+#include "span_1000/code_8008F4EC.h"
+#include "game/ai_commands.h"
 #include "include_asm.h"
 #include "shared/bt_unit.h"
 #include "shared/bt_player.h"
 
+#ifdef NON_MATCHING
+s32 func_800A6798(void) {
+    s32 temp_v0;
+    s32 var_a1;
+    s32 var_s0;
+    s32 var_v0;
+    void *temp_v1;
+
+    var_s0 = 0;
+loop_1:
+    if (D_802DF344[var_s0] != D_auto_802DF340) {
+        var_s0 += 1;
+        if (var_s0 >= 4) {
+            return -1;
+        }
+        goto loop_1;
+    }
+    temp_v0 = playerGetCount();
+    var_a1 = 0;
+    if (temp_v0 > 0) {
+        var_v0 = 0 & 0xFFFF;
+        do {
+            temp_v1 = (var_v0 * 0x348) + (u8 *)D_auto_802DE620;
+            if ((*(u8 *)((u8 *)(temp_v1) + 0x1AE)) == var_s0) {
+                (*(s32 *)((u8 *)(temp_v1) + 0x10)) = 2;
+            } else {
+                (*(s32 *)((u8 *)(temp_v1) + 0x10)) = 0;
+            }
+            var_a1 += 1;
+            var_v0 = var_a1 & 0xFFFF;
+        } while ((var_a1 & 0xFFFF) < temp_v0);
+    }
+    return var_s0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A6798);
+#endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 
@@ -102,7 +146,85 @@ int func_800A70BC(EffectKind15 *arg0) {
     func_800A6E30(arg0, arg0->player);
 }
 
+#ifdef NON_MATCHING
+void func_800A70E0(void *arg0, void *arg1) {
+    PlayerRecord *temp_s1;
+    PlayerRecord *temp_s2;
+    PlayerRecord *temp_v0_2;
+    s32 temp_a0_2;
+    s32 temp_v1;
+    s32 temp_v1_2;
+    s32 var_a0;
+    u8 temp_a0;
+    void *temp_v0;
+    void *var_v0;
+    void *var_v1;
+
+    if (!((*(u16 *)((u8 *)(arg0) + 0x14)) & 4) && ((playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 4)))->isAi != 0) || (func_800E3460(arg0) == 0))) {
+        temp_v1 = (*(s32 *)((u8 *)(arg1) + 0x10));
+        if (temp_v1 != 1) {
+            if (temp_v1 == 0) {
+                temp_s1 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg1) + 0x14)));
+                temp_a0 = temp_s1->team;
+                if (playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 4)))->team != temp_a0) {
+                    func_800A6888(temp_a0);
+                    temp_v1_2 = temp_s1->pointId;
+                    temp_v0 = (*(void **)((u8 *)(temp_v1_2) + 0x10));
+                    if (temp_v0 != arg1) {
+                        var_v1 = temp_v0;
+                        var_v0 = (*(void **)((u8 *)(var_v1) + 0x2C));
+                        if (var_v0 != NULL) {
+loop_11:
+                            if (var_v0 != arg1) {
+                                var_v1 = var_v0;
+                                var_v0 = (*(void **)((u8 *)(var_v1) + 0x2C));
+                                if (var_v0 != NULL) {
+                                    goto loop_11;
+                                }
+                            }
+                            if (var_v0 != NULL) {
+                                (*(void **)((u8 *)(var_v1) + 0x2C)) = (void *) (*(void **)((u8 *)(arg1) + 0x2C));
+                                goto block_15;
+                            }
+                        }
+                    } else {
+                        (*(void **)((u8 *)(temp_v1_2) + 0x10)) = (void *) (*(void **)((u8 *)(arg1) + 0x2C));
+                        goto block_15;
+                    }
+                }
+            } else {
+block_15:
+                temp_a0_2 = (*(s32 *)((u8 *)(arg1) + 0x18));
+                if (temp_a0_2 != -1) {
+                    func_80107170(temp_a0_2);
+                    (*(s32 *)((u8 *)(arg1) + 0x18)) = -1;
+                }
+                (*(s32 *)((u8 *)(arg1) + 0x10)) = 1;
+                (*(void **)((u8 *)(arg1) + 0x2C)) = (void *) (*(void **)((u8 *)(arg0) + 0x98));
+                (*(void **)((u8 *)(arg0) + 0x98)) = arg1;
+                temp_s2 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg1) + 0xC)));
+                temp_v0_2 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 4)));
+                if (temp_s2->team != temp_v0_2->team) {
+                    func_800A51E8(temp_s2, 4, 3.0f);
+                    func_800A59E8(temp_v0_2, 0x3E8);
+                }
+                var_a0 = 0x2F;
+                if ((func_8007C6D8() != 0) && (temp_s2->type == 0) && (temp_v0_2->type != 0)) {
+                    var_a0 = 0x2E;
+                }
+                func_800796F0(var_a0, 0);
+                func_800A51E8(temp_v0_2, 0x23, 3.0f);
+                if (!((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x100)) {
+                    temp_s2->value023 |= 1;
+                }
+                (*(s32 *)((u8 *)(arg1) + 0x28)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x504));
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800A70E0);
+#endif
 #include "shared/bt_span_1000_code_800A6864.h"
 #include "shared/bt_span_1000_code_80091A60.h"
 #include "span_1000/code_800A6864.h"
@@ -141,9 +263,44 @@ void func_800A72C8(CombatUnit *unit, EffectKind14 *owner) {
     unit->value98 = 0;
 }
 
-INCLUDE_ASM("span_1000", func_800A7328);
-INCLUDE_ASM("span_1000", func_800A739C);
-INCLUDE_ASM("span_1000", func_800A7418);
+void func_800A7328(s32 arg0, void *arg1, s32 unused2, s32 *arg3) {
+    if ((*(s32 *)((u8 *)(arg1) + 8)) == 0) {
+        func_800A70E0((*(void **)((u8 *)(arg1) + 0xC)), arg0);
+        if ((func_8007AAF4()->unk0 == 4U) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg1) + 0xC))) + 4)) == 0)) {
+            *arg3 = 9;
+        }
+    }
+}
+void func_800A739C(s32 arg0, void *arg1, s32 arg2, s32 unused3, s32 *arg4) {
+    if ((arg2 == 0) && ((*(s32 *)((u8 *)(arg1) + 8)) == 0)) {
+        func_800A70E0((*(void **)((u8 *)(arg1) + 0xC)), arg0);
+        if ((func_8007AAF4()->unk0 == 4U) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg1) + 0xC))) + 4)) == 0)) {
+            *arg4 = 9;
+        }
+    }
+}
+void func_800A7418(void *arg0, void *arg1) {
+    EffectKind15 *temp_s0_2;
+    EffectKind15 *var_a0;
+    PlayerRecord *temp_s0;
+    void *temp_s1;
+
+    if ((*(s32 *)((u8 *)(arg1) + 8)) == 0) {
+        temp_s1 = (*(void **)((u8 *)(arg1) + 0xC));
+        temp_s0 = playerGetRecord((u16) (*(u8 *)((u8 *)(temp_s1) + 4)));
+        if (temp_s0->team == playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0xC)))->team) {
+            var_a0 = (*(EffectKind15 **)((u8 *)(temp_s1) + 0x98));
+            if (var_a0 != NULL) {
+                do {
+                    temp_s0_2 = var_a0->next;
+                    func_800A6E30(var_a0, (*(u8 *)((u8 *)(arg0) + 0xC)));
+                    var_a0 = temp_s0_2;
+                } while (var_a0 != NULL);
+            }
+            (*(EffectKind15 **)((u8 *)(temp_s1) + 0x98)) = NULL;
+        }
+    }
+}
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800A6864.h"
 #include "span_1000/code_8007EBA0.h"

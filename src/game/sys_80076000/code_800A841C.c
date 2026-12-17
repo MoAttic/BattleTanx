@@ -1,3 +1,11 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_span_1000_code_800F29F0.h"
+#endif
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_800F29F0.h"
@@ -85,4 +93,58 @@ void func_800A8580(f32 source[4][4], f32 output[4][4], u16 angle) {
     output[3][0] = source[3][0];
 }
 
+#ifdef NON_MATCHING
+void func_800A86E4(void *arg0, void *arg1, void *arg2, s32 arg3, u16 arg4, u16 arg5) {
+    f32 sp14;
+    f32 sp18;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f0_3;
+    f32 temp_f20;
+    f32 temp_f22;
+    f32 temp_f24;
+    f32 temp_f26;
+    f32 temp_f28;
+    f32 temp_f2;
+    f32 temp_f4;
+    s32 temp_s1;
+    s32 temp_s2;
+    s32 temp_s3;
+
+    (*(s32 *)((u8 *)(arg0) + 0xC)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 0x1C)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 0x2C)) = 0;
+    (*(f32 *)((u8 *)(arg0) + 0x30)) = (f32) (*(f32 *)((u8 *)(arg2) + 0));
+    (*(f32 *)((u8 *)(arg0) + 0x34)) = (f32) (*(f32 *)((u8 *)(arg2) + 4));
+    temp_s1 = arg5 & 0xFFFF;
+    (*(f32 *)((u8 *)(arg0) + 0x38)) = (f32) (*(f32 *)((u8 *)(arg2) + 8));
+    temp_f28 = func_800F3AE0(temp_s1);
+    temp_s3 = arg4 & 0xFFFF;
+    temp_f26 = func_800F3B40(temp_s1);
+    temp_f24 = func_800F3AE0(temp_s3);
+    temp_s2 = arg3 & 0xFFFF;
+    temp_f22 = func_800F3B40(temp_s3);
+    temp_f20 = func_800F3AE0(temp_s2);
+    temp_f0 = func_800F3B40(temp_s2);
+    temp_f4 = temp_f28 * temp_f24;
+    temp_f2 = temp_f26 * temp_f24;
+    (*(f32 *)((u8 *)(arg0) + 0)) = (f32) (temp_f22 * temp_f0);
+    (*(f32 *)((u8 *)(arg0) + 8)) = (f32) -temp_f24;
+    (*(f32 *)((u8 *)(arg0) + 4)) = (f32) (temp_f22 * temp_f20);
+    (*(f32 *)((u8 *)(arg0) + 0x18)) = (f32) (temp_f28 * temp_f22);
+    (*(f32 *)((u8 *)(arg0) + 0x28)) = (f32) (temp_f26 * temp_f22);
+    (*(f32 *)((u8 *)(arg0) + 0x10)) = (f32) ((temp_f4 * temp_f0) - (temp_f26 * temp_f20));
+    (*(f32 *)((u8 *)(arg0) + 0x14)) = (f32) ((temp_f4 * temp_f20) + (temp_f26 * temp_f0));
+    (*(f32 *)((u8 *)(arg0) + 0x20)) = (f32) ((temp_f2 * temp_f0) + (temp_f28 * temp_f20));
+    (*(f32 *)((u8 *)(arg0) + 0x24)) = (f32) ((temp_f2 * temp_f20) - (temp_f28 * temp_f0));
+    temp_f0_2 = ((*(f32 *)((u8 *)(arg1) + 0)) * (*(f32 *)((u8 *)(arg0) + 4))) + ((*(f32 *)((u8 *)(arg1) + 4)) * (*(f32 *)((u8 *)(arg0) + 0x14))) + ((*(f32 *)((u8 *)(arg1) + 8)) * (*(f32 *)((u8 *)(arg0) + 0x24))) + (*(f32 *)((u8 *)(arg0) + 0x34));
+    sp14 = temp_f0_2;
+    temp_f0_3 = ((*(f32 *)((u8 *)(arg1) + 0)) * (*(f32 *)((u8 *)(arg0) + 8))) + ((*(f32 *)((u8 *)(arg1) + 4)) * (*(f32 *)((u8 *)(arg0) + 0x18))) + ((*(f32 *)((u8 *)(arg1) + 8)) * (*(f32 *)((u8 *)(arg0) + 0x28))) + (*(f32 *)((u8 *)(arg0) + 0x38));
+    sp18 = temp_f0_3;
+    (*(f32 *)((u8 *)(arg0) + 0x30)) = (f32) (((*(f32 *)((u8 *)(arg1) + 0)) * (*(f32 *)((u8 *)(arg0) + 0))) + ((*(f32 *)((u8 *)(arg1) + 4)) * (*(f32 *)((u8 *)(arg0) + 0x10))) + ((*(f32 *)((u8 *)(arg1) + 8)) * (*(f32 *)((u8 *)(arg0) + 0x20))) + (*(f32 *)((u8 *)(arg0) + 0x30)));
+    (*(f32 *)((u8 *)(arg0) + 0x34)) = temp_f0_2;
+    (*(f32 *)((u8 *)(arg0) + 0x38)) = temp_f0_3;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A86E4);
+#endif

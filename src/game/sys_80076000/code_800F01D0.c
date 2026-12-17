@@ -1,3 +1,12 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_span_1000_code_8008011C.h"
+#include "span_1000/code_8008F4EC.h"
+#endif
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_8008011C.h"
@@ -26,7 +35,76 @@ void func_800F0234(EffectKind21 *effect)
 }
 
 INCLUDE_ASM("span_1000", func_800F0294);
+#ifdef NON_MATCHING
+void func_800F03B4(void *arg0, s32 *arg1) {
+    struct {
+        f32 sp20;
+        s32 sp24;
+        f32 sp28;
+        u8 reserved2C[0x4];
+        f32 sp30;
+        s32 sp34;
+        f32 sp38;
+    } local;
+    f32 temp_f0;
+    s16 temp_v0;
+    s32 var_v0;
+    u8 *temp_a1;
+    u8 *temp_v0_3;
+    u8 temp_a0_2;
+    void *temp_a0;
+    void *temp_s1;
+    void *temp_v0_2;
+
+    if ((*(u8 *)((u8 *)(arg0) + 0xC)) & 2) {
+        temp_s1 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58);
+        temp_f0 = (*(f32 *)((u8 *)(temp_s1) + 0x4C));
+        local.sp24 = 0;
+        local.sp20 = temp_f0;
+        local.sp28 = (*(f32 *)((u8 *)(temp_s1) + 0x48));
+        if ((*(u8 *)((u8 *)(arg0) + 0xC)) & 8) {
+            func_80090428((*(s16 *)((u8 *)(arg0) + 0x2E)), &local.sp20, 0, (*(u16 *)((u8 *)(arg0) + 0x18)), 0, (s32) (*(u16 *)((u8 *)(arg0) + 0x34)), (*(u8 *)((u8 *)(temp_s1) + 0)) & 0xF);
+        } else {
+            func_800905D8((s32) (*(s16 *)((u8 *)(arg0) + 0x2E)), &local.sp20, 0, (s32) (*(u16 *)((u8 *)(arg0) + 0x18)), 0, (*(u8 *)((u8 *)(temp_s1) + 0)) & 0xF, 0);
+        }
+        (*(u8 *)((u8 *)(temp_s1) + 0)) = (u8) ((*(u8 *)((u8 *)(temp_s1) + 0)) & 0xF);
+        func_80107170((*(s32 *)((u8 *)(arg0) + 0x1C)));
+        var_v0 = 2;
+        goto block_13;
+    }
+    if ((*(s16 *)((u8 *)(arg0) + 0x32)) == 0) {
+        func_80085B4C(2, (*(f32 *)((u8 *)(arg0) + 0x14)), (*(f32 *)((u8 *)(arg0) + 0x10)));
+        local.sp34 = 0;
+        local.sp30 = (*(f32 *)((u8 *)(arg0) + 0x14));
+        local.sp38 = (*(f32 *)((u8 *)(arg0) + 0x10));
+        func_800ED8C0((Unknown800ED8C0 *) &local.sp30, 7);
+    }
+    temp_v0 = (u16) (*(s16 *)((u8 *)(arg0) + 0x32)) + 1;
+    (*(s16 *)((u8 *)(arg0) + 0x32)) = temp_v0;
+    if (temp_v0 >= 0xF) {
+        temp_a0 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58);
+        if ((*(s16 *)((u8 *)(temp_a0) + 0x52)) != -1) {
+            (*(s32 *)((u8 *)(temp_a0) + 4)) = 0x1C;
+            (*(u16 *)((u8 *)(temp_a0) + 0x54)) = (u16) (*(u16 *)((u8 *)(arg0) + 0x30));
+        }
+        temp_v0_2 = func_800821C0();
+        temp_v0_3 = ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58) + (*(s32 *)((u8 *)(temp_v0_2) + 0x568));
+        *temp_v0_3 |= 0xF0;
+        temp_a1 = ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58) + (*(s32 *)((u8 *)(temp_v0_2) + 0x568));
+        temp_a0_2 = *temp_a1;
+        if ((temp_a0_2 & 0xF) == 0xF) {
+            *temp_a1 = temp_a0_2 & 0xF0;
+        }
+        func_80106CCC((*(s32 *)((u8 *)(arg0) + 0x1C)), 4);
+        (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) & 0xFB);
+        var_v0 = 1;
+block_13:
+        *arg1 = var_v0;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800F03B4);
+#endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "span_1000/code_8008F4EC.h"

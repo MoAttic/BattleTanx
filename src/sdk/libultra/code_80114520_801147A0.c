@@ -37,6 +37,6 @@ void func_80114828(void *arg) {
     float m[4][4];
 
     func_801147A0(m);
-    func_801146A0(m, arg);
+    matrixPackFixed(m, arg);
 }
 

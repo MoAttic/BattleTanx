@@ -1,3 +1,11 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_span_1000_code_800E0B00.h"
+#endif
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
@@ -29,7 +37,48 @@ f32 func_800E9B9C(AiScoreContext *context)
 INCLUDE_RODATA("span_1000", D_80074928);
 INCLUDE_RODATA("span_1000", D_80074948);
 INCLUDE_RODATA("span_1000", D_8007494C);
+#ifdef NON_MATCHING
+f32 func_800E9C24(void *arg0) {
+    struct {
+        s32 sp10;
+        u8 reserved14[0x4];
+    } local;
+    f32 temp_f0;
+    f32 var_f0;
+    s32 temp_v1;
+    void *temp_a0;
+
+    if ((*(s32 *)((u8 *)(arg0) + 0x10)) == (*(s32 *)((u8 *)(arg0) + 0x14))) {
+        return D_80074928;
+    }
+    if (func_800E377C((*(u16 *)((u8 *)((*(void **)((u8 *)(arg0) + 8))) + 0x1A8)), &local.sp10, 1) != NULL) {
+        temp_f0 = unitDistanceToPoint((*(void **)((u8 *)(arg0) + 4)), &local.sp10);
+        if (temp_f0 < D_auto_8007492C) {
+            return (temp_f0 / D_auto_80074930) + D_auto_80074934;
+        }
+        temp_a0 = (*(void **)((u8 *)(arg0) + 4));
+        temp_v1 = (*(s32 *)((u8 *)(temp_a0) + 0x18));
+        switch (temp_v1) {
+        case 2:
+            var_f0 = D_auto_80074938;
+            if ((*(u16 *)((u8 *)(temp_a0) + 0x14)) & 4) {
+                return D_auto_8007493C;
+            }
+
+            return var_f0;
+        case 0:
+            return D_auto_80074940;
+        case 1:
+            return D_auto_80074944;
+        }
+    } else {
+        var_f0 = 0.0f;
+        return var_f0;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800E9C24);
+#endif
 #include "span_1000/code_8008F4EC.h"
 #include "game/ai_commands.h"
 

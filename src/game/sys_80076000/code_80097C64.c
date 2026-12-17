@@ -1,3 +1,10 @@
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_externs.h"
+#include "shared/bt_span_1000_code_800F29F0.h"
 #include <ultra64.h>
 #include "game/mapped_data.h"
 #include "game/sys_80076000.h"
@@ -80,7 +87,19 @@ INCLUDE_ASM("span_1000", func_80097C64);
 
 INCLUDE_ASM("span_1000", func_80097DD0);
 INCLUDE_ASM("span_1000", func_800983E0);
-INCLUDE_ASM("span_1000", func_80098780);
+void func_80098780(void *arg0) {
+    s32 temp_v0;
+
+    if (!((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) && ((*(s32 *)((u8 *)(arg0) + 0x474)) != 0)) {
+        do {
+            temp_v0 = (*(s32 *)((u8 *)(arg0) + 0x474)) + 1;
+            (*(s32 *)((u8 *)(arg0) + 0x474)) = temp_v0;
+            if (temp_v0 == 0x11) {
+                (*(s32 *)((u8 *)(arg0) + 0x474)) = 4;
+            }
+        } while ((*(s16 *)((u8 *)((((*(s32 *)((u8 *)(arg0) + 0x474)) * 2) + arg0)) + 0x480)) == 0);
+    }
+}
 INCLUDE_ASM("span_1000", func_800987D8);
 INCLUDE_ASM("span_1000", func_80099A08);
 INCLUDE_ASM("span_1000", func_80099CD8);

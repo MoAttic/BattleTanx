@@ -1,3 +1,13 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_span_1000_code_8008011C.h"
+#include "span_1000/code_8008F4EC.h"
+#include "shared/bt_span_1000_code_800F29F0.h"
+#endif
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_8008B1F0.h"
@@ -115,6 +125,44 @@ void func_8010D388(Unknown8010D388 *line) {
         pos[0] += dx;
     }
 }
+#ifdef NON_MATCHING
+s32 func_8010D480(void *arg0, s32 arg1, f32 arg2, f32 arg3, u16 arg4, u8 arg5) {
+    s32 var_s2;
+    s32 var_v0;
+    u32 temp_a0;
+    void *temp_a0_2;
+    void *temp_v0;
+
+    var_s2 = 0x1E;
+    temp_v0 = func_8008AD10(1, 0x1C, 0x34);
+    var_v0 = -1;
+    if (temp_v0 != NULL) {
+        if (D_80134E64 == 0) {
+            var_s2 = 0x2D;
+        }
+        temp_a0 = arg1 & 0xFFFF;
+        (*(s32 *)((u8 *)(temp_v0) + 0x10)) = (s32) ((temp_a0 >> 2) & 3);
+        (*(s8 *)((u8 *)(temp_v0) + 0xC)) = 0;
+        (*(u8 *)((u8 *)(temp_v0) + 0xD)) = (u8) (arg1 & 3);
+        (*(s32 *)((u8 *)(temp_v0) + 0x18)) = 0;
+        (*(void **)((u8 *)(temp_v0) + 0x28)) = arg0;
+        (*(s16 *)((u8 *)(temp_v0) + 0x14)) = (s16) (var_s2 * ((temp_a0 >> 4) & 0xFF));
+        if (arg0 != NULL) {
+            (*(s32 *)((u8 *)(temp_v0) + 0x2C)) = (s32) (*(s32 *)((u8 *)(arg0) + 4));
+        }
+        (*(f32 *)((u8 *)(temp_v0) + 0x1C)) = arg2;
+        (*(f32 *)((u8 *)(temp_v0) + 0x20)) = arg3;
+        (*(u16 *)((u8 *)(temp_v0) + 0x24)) = arg4;
+        (*(u8 *)((u8 *)(temp_v0) + 0x30)) = arg5;
+        (*(s8 *)((u8 *)(temp_v0) + 0x31)) = (s8) ((temp_a0 >> 0xC) & 3);
+        temp_a0_2 = func_800821C0() + (*(u8 *)((u8 *)(temp_v0) + 0xD));
+        var_v0 = 0;
+        (*(u8 *)((u8 *)(temp_a0_2) + 0x560)) = (u8) ((*(u8 *)((u8 *)(temp_a0_2) + 0x560)) + 1);
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_8010D480);
+#endif
 INCLUDE_ASM("span_1000", func_8010D59C);
 INCLUDE_DATA("span_1000", D_8010D844);

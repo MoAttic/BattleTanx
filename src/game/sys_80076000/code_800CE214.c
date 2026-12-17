@@ -1,3 +1,9 @@
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "game/cart_boot.h"
 #include "include_asm.h"
 
 #include <ultra64.h>
@@ -89,7 +95,20 @@ s32 func_800CE214(void)
 }
 
 INCLUDE_DATA("span_1000", D_800738E8);
-INCLUDE_ASM("span_1000", func_800CE4B0);
+void func_800CE4B0(void) {
+    u32 temp_s0;
+
+    temp_s0 = &D_auto_B04B3280 - &D_auto_B04B1300;
+    cartDmaRead(&D_auto_B04B1300, D_803DA800, temp_s0);
+    func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
+    func_801053B0(1U);
+    D_80328150 = 0;
+    D_80328158 = 0;
+    D_80328159 = 0;
+    D_auto_8032815A = 0;
+    D_auto_80328154 = 0;
+    D_auto_80328170 = 0;
+}
 INCLUDE_ASM("span_1000", func_800CE554);
 INCLUDE_ASM("span_1000", func_800CEE2C);
 #include "game/sys_80076000.h"
@@ -217,7 +236,83 @@ void func_800D05DC(void) {
 INCLUDE_ASM("span_1000", func_800D05DC);
 #endif
 
+#ifdef NON_MATCHING
+s32 func_800D0690(void) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+    s32 var_a0;
+    s32 var_a1;
+    s32 var_v0;
+    s32 var_v0_2;
+    u8 *var_a2;
+
+    temp_v0 = func_800A942C();
+    D_8032815C = temp_v0;
+    if (temp_v0 != 0) {
+        temp_v0_2 = func_800A9484(temp_v0);
+        D_80328160 = temp_v0_2;
+        if (((temp_v0_2 == 2) | (temp_v0_2 == 0)) != 0) {
+            temp_v0_3 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
+            D_80328160 = temp_v0_3;
+            if (temp_v0_3 == 0) {
+                D_80328160 = func_800A9B70(D_8032815C, &D_80328164);
+                goto block_5;
+            }
+        } else {
+            goto block_5;
+        }
+    } else {
+        D_80328160 = 0;
+block_5:
+        if (D_80328160 == 0) {
+            D_80328160 = D_80126710;
+        }
+    }
+    var_v0 = -1;
+    if (D_8032815C > 0) {
+        var_v0 = -1;
+        if (D_80328160 == 0) {
+            var_a1 = 0;
+            var_v0_2 = 0 << 5;
+loop_10:
+            var_a2 = &D_80327F5E[var_v0_2];
+            var_a0 = 0;
+loop_11:
+            var_a2 += 1;
+            if (*var_a2 == D_80126718[var_a0]) {
+                var_a0 += 1;
+                if (var_a0 < 0x10) {
+                    goto loop_11;
+                }
+            }
+            if (var_a0 != 0x10) {
+                var_a1 += 1;
+                var_v0_2 = var_a1 << 5;
+                if (var_a1 >= 0xF) {
+                    var_a1 = -1;
+                } else {
+                    goto loop_10;
+                }
+            }
+            D_8032816C = var_a1;
+            var_v0 = -1;
+            if (var_a1 != -1) {
+                temp_v0_4 = func_800A9920(D_8032815C, var_a1, &D_auto_80328180);
+                D_80328160 = temp_v0_4;
+                var_v0 = -1;
+                if (temp_v0_4 == 0) {
+                    var_v0 = 0;
+                }
+            }
+        }
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800D0690);
+#endif
 
 #ifdef NON_MATCHING
 typedef struct Record800D0828A {
@@ -277,7 +372,7 @@ s32 func_800D0828(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 *arg5) {
         var_a2 += 4;
     } while (var_t3 != temp_a3);
     *var_a2 = *var_t3;
-    if (func_800D0690(temp_a0, temp_a1, var_a2, temp_a3) != 0) {
+    if (func_800D0690() != 0) {
         func_800D0940();
     }
     return 0;

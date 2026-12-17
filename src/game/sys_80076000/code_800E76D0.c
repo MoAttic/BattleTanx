@@ -100,7 +100,7 @@ f32 aiScoreVisibleUnit(u16 index) {
     if (index < playerGetCount()) {
         player = playerGetRecord(index);
         for (i = 0; i < 5; i++) {
-            unit = func_800A03B8(player->unitIds[i]);
+            unit = unitGetRecord(player->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
                 return D_80074728;
             }
@@ -196,7 +196,7 @@ f32 func_800E7934(void) {
     if (0 < playerGetCount()) {
         player = playerGetRecord(0);
         for (i = 0; i < 5; i++) {
-            unit = func_800A03B8(player->unitIds[i]);
+            unit = unitGetRecord(player->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
                 return score + 1.0f;
             }
@@ -232,7 +232,7 @@ f32 func_800E7A50(void) {
     if (1 < playerGetCount()) {
         player = playerGetRecord(1);
         for (i = 0; i < 5; i++) {
-            unit = func_800A03B8(player->unitIds[i]);
+            unit = unitGetRecord(player->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
                 return score + 1.0f;
             }
@@ -268,7 +268,7 @@ f32 func_800E7B7C(void) {
     if (2 < playerGetCount()) {
         player = playerGetRecord(2);
         for (i = 0; i < 5; i++) {
-            unit = func_800A03B8(player->unitIds[i]);
+            unit = unitGetRecord(player->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
                 return score + 1.0f;
             }
@@ -304,7 +304,7 @@ f32 func_800E7CA8(void) {
     if (3 < playerGetCount()) {
         player = playerGetRecord(3);
         for (i = 0; i < 5; i++) {
-            unit = func_800A03B8(player->unitIds[i]);
+            unit = unitGetRecord(player->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
                 return score + 1.0f;
             }
@@ -417,7 +417,7 @@ f32 func_800E7FDC(void) {
     if (0 < playerGetCount()) {
         player = playerGetRecord(0);
         for (i = 0; i < 5; i++) {
-            unit = func_800A03B8(player->unitIds[i]);
+            unit = unitGetRecord(player->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
                 return D_8007475C;
             }
@@ -438,7 +438,7 @@ f32 func_800E808C(void) {
     if (1 < playerGetCount()) {
         player = playerGetRecord(1);
         for (i = 0; i < 5; i++) {
-            unit = func_800A03B8(player->unitIds[i]);
+            unit = unitGetRecord(player->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
                 return D_80074760;
             }
@@ -459,7 +459,7 @@ f32 func_800E8148(void) {
     if (2 < playerGetCount()) {
         player = playerGetRecord(2);
         for (i = 0; i < 5; i++) {
-            unit = func_800A03B8(player->unitIds[i]);
+            unit = unitGetRecord(player->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
                 return D_80074764;
             }
@@ -480,7 +480,7 @@ f32 func_800E8204(void) {
     if (3 < playerGetCount()) {
         player = playerGetRecord(3);
         for (i = 0; i < 5; i++) {
-            unit = func_800A03B8(player->unitIds[i]);
+            unit = unitGetRecord(player->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
                 return D_80074768;
             }

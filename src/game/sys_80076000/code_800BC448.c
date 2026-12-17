@@ -1,3 +1,10 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#endif
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
@@ -154,4 +161,14 @@ void func_800BC4A8(Gfx **list) {
 }
 
 INCLUDE_DATA("span_1000", D_80073464);
+#ifdef NON_MATCHING
+s32 func_800BD19C(s32 arg0, s16 arg1) {
+    s32 temp_v0;
+
+    temp_v0 = func_800796F0(arg0, 0);
+    func_800799D0(temp_v0, arg1);
+    return temp_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800BD19C);
+#endif

@@ -2,7 +2,7 @@
 #include "shared/audio_callbacks.h"
 #pragma once
 
-void *func_800A03B8();
+void *unitGetRecord();
 
 typedef struct Block Block;
 struct Block {

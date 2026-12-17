@@ -1,3 +1,10 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#endif
 #include <ultra64.h>
 #include "game/mapped_calls.h"
 #include "shared/bt_span_1000_code_800D1AD0.h"
@@ -175,7 +182,7 @@ void func_800DEC5C(u8 *slots, CombatUnit *skip, AiGroup *group) {
         return;
     }
     for (i = 0; i < group->unitCount; i++) {
-        unit = func_800A03B8(group->unitIds[i]);
+        unit = unitGetRecord(group->unitIds[i]);
         if (unit->visible) {
             if (unit != skip) {
                 if (!(unit->flags & 4)) {
@@ -188,5 +195,48 @@ void func_800DEC5C(u8 *slots, CombatUnit *skip, AiGroup *group) {
     }
 }
 
+#ifdef NON_MATCHING
+void func_800DED28(s32 arg0, s32 arg1, void *arg2) {
+    CombatUnit *temp_v0;
+    f32 temp_f0;
+    f32 temp_f20;
+    f32 temp_f2;
+    s32 var_s1;
+    s32 var_v1;
+    u16 temp_v1;
+    u8 *temp_v1_2;
+    void *var_s2;
+
+    var_s1 = 0;
+    if ((s32) (*(u16 *)((u8 *)(arg2) + 0x26)) > 0) {
+        temp_f20 = D_8007439C;
+        var_s2 = arg2;
+        do {
+            temp_v0 = unitGetRecord((*(s16 *)((u8 *)(var_s2) + 8)));
+            if ((temp_v0->visible != 0) && (temp_v0 != arg1) && !(temp_v0->flags & 4) && (func_800E3470(temp_v0) == 0)) {
+                temp_f0 = func_800E0D54(arg1 + 0x24, temp_v0->position);
+                if (!(D_auto_800743A0 < temp_f0)) {
+                    temp_f2 = temp_f0 / D_auto_800743A4;
+                    if (temp_f20 <= temp_f2) {
+                        var_v1 = (s32) (temp_f2 - temp_f20) | 0x80000000;
+                    } else {
+                        var_v1 = (s32) temp_f2;
+                    }
+                    temp_v1 = temp_v0->slot;
+                    if ((4 - var_v1) & 0xFFFF) {
+                        temp_v1_2 = temp_v1 + arg0;
+                        *temp_v1_2 += 1;
+                    } else {
+                        *(u8 *)(temp_v1 + arg0) = 0;
+                    }
+                }
+            }
+            var_s1 += 1;
+            var_s2 += 2;
+        } while (var_s1 < (s32) (*(u16 *)((u8 *)(arg2) + 0x26)));
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800DED28);
+#endif
 INCLUDE_ASM("span_1000", func_800DEE8C);

@@ -1,3 +1,8 @@
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
@@ -238,7 +243,14 @@ s32 func_800EB228(struct ResetState *context) {
     return -1;
 }
 
-INCLUDE_ASM("span_1000", func_800EB248);
+void func_800EB248(struct ResetState *arg0) {
+    func_800E6BF0(arg0);
+    func_800E6970(arg0);
+    func_800E9A00((Unknown800E9A00 *) arg0, 0.0f);
+    func_800E75D4(arg0);
+    func_800E99D4(arg0);
+    func_800EA93C(arg0, &D_auto_80136390);
+}
 #include "game/sys_80076000.h"
 #include "span_1000/code_800E9538.h"
 
@@ -413,7 +425,7 @@ s32 func_800EB764(Unknown800E26DC_2 *context)
 s32 func_800EB7AC(Unknown800E26DC_2 *context)
 {
     func_800E9A00(context, 255.0f);
-    func_800E6FF8(context);
+    aiSetObjective(context);
     func_800E99D4(context);
     func_800E9A00(context, 1.0f);
     func_800E6C14(context);
@@ -465,7 +477,7 @@ void func_800EB8F8(s32 arg0) {
 
 s32 func_800EB920(s32 arg0) {
     func_800E9A00(arg0, 0);
-    func_800E6FF8(arg0);
+    aiSetObjective(arg0);
     func_800E99D4(arg0);
     func_800E6C5C(arg0);
     return -1;
@@ -478,7 +490,7 @@ void func_800EB968(s32 arg0) {
 s32 func_800EB990(struct ResetState *context)
 {
     func_800E9A00(context, 1.0f);
-    func_800E6FF8(context);
+    aiSetObjective(context);
     func_800E99D4(context);
     func_800E6C5C(context);
     return -1;
@@ -494,7 +506,7 @@ void func_800EB9D8(s32 arg0) {
 s32 func_800EBA00(struct ResetState *context)
 {
     func_800E9A00(context, 2.0f);
-    func_800E6FF8(context);
+    aiSetObjective(context);
     func_800E99D4(context);
     func_800E6C5C(context);
     return -1;
@@ -509,7 +521,7 @@ void func_800EBA48(s32 arg0) {
 s32 func_800EBA70(Unknown800E26DC_2 *context)
 {
     func_800E9A00(context, 3.0f);
-    func_800E6FF8(context);
+    aiSetObjective(context);
     func_800E99D4(context);
     func_800E6C5C(context);
     return -1;

@@ -59,7 +59,7 @@ void func_800A1170(void *arg0) {
                 var_s2 = 0;
                 var_s1 = temp_v0_2;
                 do {
-                    temp_v0_3 = func_800A03B8(*var_s1);
+                    temp_v0_3 = unitGetRecord(*var_s1);
                     if (temp_v0_3->value01 == 0) {
                         var_s2 += 1;
                     } else {

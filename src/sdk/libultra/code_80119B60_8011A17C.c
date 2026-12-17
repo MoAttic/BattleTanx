@@ -1,3 +1,10 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#endif
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
@@ -99,5 +106,23 @@ void func_8011AB74(void) {
 
 INCLUDE_ASM("span_1000", func_8011AB7C);
 INCLUDE_ASM("span_1000", func_8011B1A0);
+#ifdef NON_MATCHING
+void func_8011B2A4(void *arg0) {
+    s32 var_s0;
+    s32 var_s2;
+
+    var_s0 = 0;
+    var_s2 = 0;
+    if ((s32) (*(u8 *)((u8 *)(arg0) + 0x34)) > 0) {
+        do {
+            *(s32 *)((*(s32 *)((u8 *)(arg0) + 0x60)) + var_s2) = 0;
+            func_80119BB4(arg0, var_s0);
+            var_s0 += 1;
+            var_s2 += 0x10;
+        } while (var_s0 < (s32) (*(u8 *)((u8 *)(arg0) + 0x34)));
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8011B2A4);
+#endif
 INCLUDE_ASM("span_1000", func_8011B314);

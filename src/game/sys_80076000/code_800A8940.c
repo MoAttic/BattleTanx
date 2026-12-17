@@ -1,3 +1,10 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#endif
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_800A8940.h"
@@ -239,9 +246,80 @@ s32 func_800A9484(s32 channel)
     return status;
 }
 
+#ifdef NON_MATCHING
+void func_800A9564(u8 *arg0, u8 *arg1) {
+    u8 *var_a0;
+    u8 *var_a1;
+    u8 var_a2;
+    u8 var_v1;
+
+    var_a0 = arg0;
+    var_a1 = arg1;
+    var_v1 = *var_a1;
+    if (var_v1 != 0) {
+        do {
+            var_a1 += 1;
+            var_a2 = 0x20;
+            if ((u32) (var_v1 - 0x42) < 0x53U) {
+                var_a2 = 0x2A;
+            } else if ((u32) (var_v1 - 0x10) < 0x33U) {
+                var_a2 = *(&D_auto_80126724 + (var_v1 & 0xFF));
+            }
+            *var_a0 = var_a2;
+            var_v1 = *var_a1;
+            var_a0 += 1;
+        } while (var_v1 != 0);
+    }
+    *var_a0 = 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A9564);
+#endif
+#ifdef NON_MATCHING
+s32 func_800A95C0(s32 arg0, void *arg1, s32 *arg2) {
+    s32 var_s0;
+    s32 var_s2;
+    void *var_s1;
+
+    var_s1 = arg1;
+    osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
+    var_s2 = 0;
+    *arg2 = 0;
+loop_1:
+    var_s0 = func_80116720(&D_802DF3A0[arg0 - 1], var_s2, var_s1);
+    if (var_s0 == 0) {
+        *arg2 += 1;
+        goto block_5;
+    }
+    if (var_s0 == 5) {
+        var_s0 = 0;
+        (*(s32 *)((u8 *)(var_s1) + 0)) = 0;
+        (*(s8 *)((u8 *)(var_s1) + 0xE)) = 0;
+block_5:
+        var_s2 += 1;
+        var_s1 += 0x20;
+        if (var_s2 < 0x10) {
+            goto loop_1;
+        }
+    }
+    osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
+    return var_s0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A95C0);
+#endif
+#ifdef NON_MATCHING
+s32 func_800A96CC(s32 arg0, s32 arg1) {
+    s32 temp_s0;
+
+    osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
+    temp_s0 = func_80114C00(&D_802DF3A0[arg0 - 1], D_8012672C, D_80126730, D_80126718, &D_auto_80126728, 0x100, arg1);
+    osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
+    return temp_s0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A96CC);
+#endif
 s32 func_800A979C(s32 channel, Unknown800A979C *state)
 {
     s32 status;
@@ -253,8 +331,54 @@ s32 func_800A979C(s32 channel, Unknown800A979C *state)
     osSendMesg(D_802DF5B0, &D_802E17A0, 0);
     return status;
 }
+#ifdef NON_MATCHING
+s32 func_800A9850(s32 arg0, s32 arg1, s32 *arg2) {
+    s32 var_s0;
+
+    osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
+    var_s0 = func_80117DAC(&D_802DF3A0[arg0 - 1], arg1, 0, 0, 0x100, arg2);
+    if ((var_s0 == 0) && (pagePayloadChecksum(arg2) != *arg2)) {
+        var_s0 = -0x45;
+    }
+    osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
+    return var_s0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A9850);
+#endif
+#ifdef NON_MATCHING
+s32 func_800A9920(s32 arg0, s32 arg1, s32 *arg2) {
+    s32 temp_s0;
+    s32 temp_v0;
+    s32 var_s0;
+    s32 var_v0;
+
+    osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
+    temp_v0 = pagePayloadChecksum(arg2);
+    *arg2 = temp_v0;
+    temp_s0 = func_80117DAC((arg0 * 0x68) + &D_auto_802DF338, arg1, 1, 0, 0x100, arg2);
+    osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
+    var_v0 = temp_s0;
+    if (temp_s0 == 0) {
+        osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
+        var_s0 = func_80117DAC(((arg0 - 1) * 0x68) + (&D_auto_802DF338 + 0x68), arg1, 0, 0, 0x100, arg2);
+        if ((var_s0 == 0) && (pagePayloadChecksum(arg2) != *arg2)) {
+            var_s0 = -0x45;
+        }
+        osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
+        var_v0 = var_s0;
+        if (var_s0 == 0) {
+            if (pagePayloadChecksum(arg2) != temp_v0) {
+                var_s0 = -0x63;
+            }
+            var_v0 = var_s0;
+        }
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A9920);
+#endif
 #include "game/sys_80076000.h"
 #include "game/sys_801121E0.h"
 #include "span_1000/code_80077930.h"

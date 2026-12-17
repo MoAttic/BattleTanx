@@ -1,3 +1,10 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#endif
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
@@ -80,8 +87,148 @@ void *func_80120858(void *arg0, s32 arg1, s32 arg2, void *arg3) {
 INCLUDE_ASM("span_1000", func_80120858);
 #endif
 
+#ifdef NON_MATCHING
+void *func_80120910(void *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    s32 sp24;
+    u32 sp28;
+    s32 sp2C;
+    void *sp30;
+    void *sp3C;
+    void *sp44;
+    u32 sp4C;
+    s32 temp_a2;
+    s32 temp_t3;
+    s32 temp_t6;
+    u32 temp_a3;
+    u32 temp_t1;
+    u32 temp_v0;
+    u32 var_a1;
+    void *temp_s0;
+    void *temp_s0_2;
+    void *temp_s0_3;
+    void *temp_s0_4;
+    void *temp_s0_5;
+    void *var_s0;
+
+    var_a1 = arg1;
+    temp_v0 = (*(u32 *)((u8 *)(arg0) + 0x14));
+    temp_t6 = (*(s32 *)((u8 *)(arg0) + 0x1C)) * 2;
+    temp_t1 = temp_v0 + temp_t6;
+    if (var_a1 < temp_v0) {
+        var_a1 += temp_t6;
+    }
+    temp_a2 = arg3 * 2;
+    temp_a3 = temp_a2 + var_a1;
+    temp_s0 = arg4 + 8;
+    if (temp_t1 < temp_a3) {
+        (*(s32 *)((u8 *)(arg4) + 0)) = 0x08000000;
+        temp_t3 = ((s32) (temp_t1 - var_a1) >> 1) * 2;
+        temp_s0_2 = arg4 + 8;
+        (*(s32 *)((u8 *)(arg4) + 4)) = (s32) ((arg2 << 0x10) | (temp_t3 & 0xFFFF));
+        (*(s32 *)((u8 *)(arg4) + 8)) = 0x06000000;
+        sp44 = temp_s0_2;
+        sp24 = temp_t3;
+        sp4C = temp_t1;
+        sp28 = temp_a3;
+        sp2C = temp_a2;
+        temp_s0_3 = temp_s0_2 + 8;
+        (*(u32 *)((u8 *)(temp_s0_2) + 4)) = osVirtualToPhysical((void *) var_a1);
+        (*(s32 *)((u8 *)(temp_s0_2) + 8)) = 0x08000000;
+        temp_s0_4 = temp_s0_3 + 8;
+        (*(s32 *)((u8 *)(temp_s0_3) + 4)) = (s32) (((temp_t3 + arg2) << 0x10) | ((((s32) (temp_a3 - temp_t1) >> 1) * 2) & 0xFFFF));
+        (*(s32 *)((u8 *)(temp_s0_3) + 8)) = 0x06000000;
+        sp3C = temp_s0_4;
+        temp_s0_5 = temp_s0_4 + 8;
+        (*(u32 *)((u8 *)(temp_s0_4) + 4)) = osVirtualToPhysical((void *) (*(u32 *)((u8 *)(arg0) + 0x14)));
+        (*(s32 *)((u8 *)(temp_s0_5) + 4)) = (s32) (temp_a2 & 0xFFFF);
+        (*(s32 *)((u8 *)(temp_s0_4) + 8)) = 0x08000000;
+        var_s0 = temp_s0_5 + 8;
+    } else {
+        (*(s32 *)((u8 *)(arg4) + 0)) = 0x08000000;
+        (*(s32 *)((u8 *)(arg4) + 4)) = (s32) ((arg2 << 0x10) | (temp_a2 & 0xFFFF));
+        (*(s32 *)((u8 *)(arg4) + 8)) = 0x06000000;
+        sp30 = temp_s0;
+        var_s0 = temp_s0 + 8;
+        (*(u32 *)((u8 *)(temp_s0) + 4)) = osVirtualToPhysical((void *) var_a1);
+    }
+    return var_s0;
+}
+#else
 INCLUDE_ASM("span_1000", func_80120910);
+#endif
+#ifdef NON_MATCHING
+void *func_80120A98(void *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    s32 sp24;
+    u32 sp28;
+    s32 sp2C;
+    void *sp34;
+    void *sp3C;
+    void *sp44;
+    u32 sp4C;
+    s32 temp_a2;
+    s32 temp_t6;
+    s32 temp_t6_2;
+    u32 temp_a3;
+    u32 temp_a3_2;
+    u32 temp_t1;
+    u32 temp_v0;
+    u32 var_a1;
+    u32 var_a3;
+    void *temp_s0;
+    void *temp_s0_2;
+    void *temp_s0_3;
+    void *temp_s0_4;
+    void *var_s0;
+
+    var_a1 = arg1;
+    temp_v0 = (*(u32 *)((u8 *)(arg0) + 0x14));
+    temp_t6 = (*(s32 *)((u8 *)(arg0) + 0x1C)) * 2;
+    temp_t1 = temp_v0 + temp_t6;
+    if (var_a1 < temp_v0) {
+        var_a1 += temp_t6;
+    }
+    temp_a2 = arg3 * 2;
+    temp_a3 = temp_a2 + var_a1;
+    temp_s0 = arg4 + 8;
+    if (temp_t1 < temp_a3) {
+        temp_t6_2 = ((s32) (temp_t1 - var_a1) >> 1) * 2;
+        (*(s32 *)((u8 *)(arg4) + 0)) = (s32) ((arg2 & 0xFFFF) | 0x08000000);
+        temp_s0_2 = arg4 + 8;
+        (*(u32 *)((u8 *)(arg4) + 4)) = (u32) (temp_t6_2 & 0xFFFF);
+        (*(s32 *)((u8 *)(arg4) + 8)) = 0x04000000;
+        sp44 = temp_s0_2;
+        sp24 = temp_t6_2;
+        sp4C = temp_t1;
+        sp28 = temp_a3;
+        sp2C = temp_a2;
+        temp_s0_3 = temp_s0_2 + 8;
+        (*(u32 *)((u8 *)(temp_s0_2) + 4)) = osVirtualToPhysical((void *) var_a1);
+        (*(s32 *)((u8 *)(temp_s0_2) + 8)) = (s32) (((sp24 + arg2) & 0xFFFF) | 0x08000000);
+        temp_s0_4 = temp_s0_3 + 8;
+        (*(s32 *)((u8 *)(temp_s0_3) + 4)) = (s32) ((((s32) (temp_a3 - temp_t1) >> 1) * 2) & 0xFFFF);
+        (*(s32 *)((u8 *)(temp_s0_3) + 8)) = 0x04000000;
+        sp3C = temp_s0_4;
+        var_s0 = temp_s0_4 + 8;
+        (*(u32 *)((u8 *)(temp_s0_4) + 4)) = osVirtualToPhysical((void *) (*(u32 *)((u8 *)(arg0) + 0x14)));
+        var_a3 = temp_a2 & 0xFFFF;
+    } else {
+        temp_a3_2 = temp_a2 & 0xFFFF;
+        (*(u32 *)((u8 *)(arg4) + 4)) = temp_a3_2;
+        (*(s32 *)((u8 *)(arg4) + 0)) = (s32) ((arg2 & 0xFFFF) | 0x08000000);
+        (*(s32 *)((u8 *)(arg4) + 8)) = 0x04000000;
+        sp28 = temp_a3_2;
+        sp34 = temp_s0;
+        var_s0 = temp_s0 + 8;
+        var_a3 = temp_a3_2;
+        (*(u32 *)((u8 *)(temp_s0) + 4)) = osVirtualToPhysical((void *) var_a1);
+    }
+    (*(s32 *)((u8 *)(var_s0) + 0)) = 0x08000000;
+    (*(u32 *)((u8 *)(var_s0) + 4)) = var_a3;
+    return var_s0 + 8;
+}
+#else
 INCLUDE_ASM("span_1000", func_80120A98);
+#endif
 INCLUDE_ASM("span_1000", func_80120C24);
 INCLUDE_ASM("span_1000", func_80120E48);
 #ifdef NON_MATCHING

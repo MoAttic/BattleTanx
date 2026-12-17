@@ -1,3 +1,11 @@
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "span_1000/code_8008F4EC.h"
+#include "game/ai_commands.h"
+#include "span_1000/code_800E21E4.h"
 #include <ultra64.h>
 #include "game/ai_commands.h"
 #include "game/mapped_calls.h"
@@ -8,7 +16,24 @@
 
 #include "include_asm.h"
 
-INCLUDE_ASM("span_1000", func_800E52A0);
+#ifdef NON_MATCHING
+UnitPairing *unitFindPairing(s32 first, s32 second) {
+    u8 index;
+
+    first = (s16)first;
+    second = (s16)second;
+    if (first < second) {
+        index = D_auto_8033B450[first][second];
+    } else if (second < first) {
+        index = D_auto_8033B450[second][first];
+    } else {
+        return NULL;
+    }
+    return &D_8033AAE8[index];
+}
+#else
+INCLUDE_ASM("span_1000", unitFindPairing);
+#endif
 INCLUDE_ASM("span_1000", func_800E5328);
 #include "shared/bt_span_1000_code_800E5328.h"
 #include <ultra64.h>
@@ -96,7 +121,7 @@ void func_800E5AB0(void) {
     var_s1 = 0;
     var_a0 = 0 << 0x10;
     do {
-        temp_v0_2 = func_800A03B8(var_a0 >> 0x10);
+        temp_v0_2 = unitGetRecord(var_a0 >> 0x10);
         if (temp_v0_2->value01 != 0) {
             temp_v1 = temp_v0_2->value34C;
             var_v0 = NULL;
@@ -156,7 +181,7 @@ void func_800E5BA0(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         i = 0;
         do {
-            CombatUnit *unit = func_800A03B8(i);
+            CombatUnit *unit = unitGetRecord(i);
             if (unit->visible != 0) {
                 unit->value34A = 1;
             }
@@ -166,7 +191,7 @@ void func_800E5BA0(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         i = 0;
         do {
-            func_800E986C(func_800A03B8(i), 0x1002, 0);
+            func_800E986C(unitGetRecord(i), 0x1002, 0);
             i++;
         } while (i < 20);
     }
@@ -179,8 +204,8 @@ void func_800E5BA0(s32 arg0, s32 arg1) {
                     func_800E56B0(p);
                 }
             } else if (arg1 != 0) {
-                CombatUnit *a = func_800A03B8(p->first);
-                CombatUnit *b = func_800A03B8(p->second);
+                CombatUnit *a = unitGetRecord(p->first);
+                CombatUnit *b = unitGetRecord(p->second);
                 if (a->visible == 0) {
                     clear_unit_pairing(p);
                 } else if (((a->flags & 4) && (b->flags & 4)) ||
@@ -229,7 +254,92 @@ void func_800E6340(CombatUnit *unit, s32 *flags)
         func_800E9880(unit, 0x1006), func_800E9880(unit, 0x1007));
 }
 
+#ifdef NON_MATCHING
+void func_800E63F4(s32 unused0, s32 unused1, s32 *arg2) {
+    struct {
+        f32 sp18;
+        f32 sp1C;
+    } local;
+    CombatUnit *temp_v0;
+    f32 *temp_s0_2;
+    f32 *temp_s0_3;
+    f32 *temp_s0_5;
+    f32 *temp_s0_6;
+    s16 temp_a0;
+    s16 var_s2;
+    s16 var_v0_2;
+    s32 temp_s0;
+    s32 temp_s0_4;
+    s32 temp_v1;
+    s32 var_a0;
+    s32 var_v0;
+
+    var_s2 = 0;
+    var_v0 = 0 << 0x10;
+    do {
+        temp_s0 = var_v0 >> 0x10;
+        temp_v0 = unitGetRecord(temp_s0);
+        if ((temp_v0->visible == 0) || (func_800E3470(temp_v0) != 0)) {
+            var_v0_2 = var_s2 + 1;
+            if (temp_s0 == D_801358B0) {
+                D_801358B0 = (temp_s0 + 1) % 20;
+                var_v0_2 = var_s2 + 1;
+            }
+        } else {
+            if ((temp_s0 == D_801358B0) && (*arg2 != 0)) {
+                local.sp1C = temp_v0->position[0];
+                local.sp18 = temp_v0->position[2];
+                temp_s0_2 = func_800E9880(temp_v0, 0x1004);
+                func_800E5FA8(temp_v0, &temp_v0->state, &local.sp18, arg2, temp_s0_2, func_800E9880(temp_v0, 0x1005));
+                temp_s0_3 = func_800E9880(temp_v0, 0x1006);
+                func_800E5FA8(temp_v0, &temp_v0->secondaryState, &local.sp18, NULL, temp_s0_3, func_800E9880(temp_v0, 0x1007));
+                temp_v1 = temp_v0->state;
+                temp_a0 = (D_801358B0 + 1) % 20;
+                D_801358B0 = temp_a0;
+                if ((u32) temp_v1 < 0xAU) {
+                    if ((u32) temp_v1 < 8U) {
+                        temp_v0->value36C = 0;
+                        goto block_18;
+                    }
+                    if (temp_v0->secondaryState != 0) {
+                        goto block_12;
+                    }
+                    if (temp_v0->value36C == 0) {
+                        temp_s0_4 = func_8007B1DC();
+                        temp_v0->value36C = temp_s0_4 + func_8007B1EC(D_800746B0);
+                        goto block_18;
+                    }
+                    if (temp_v0->value36C < func_8007B1DC()) {
+                        func_800E4494(temp_v0);
+                        var_a0 = var_s2 << 0x10;
+                    } else {
+                        goto block_18;
+                    }
+                } else {
+block_12:
+                    temp_v0->value36C = 0;
+                    goto block_18;
+                }
+            } else {
+                local.sp1C = temp_v0->position[0];
+                local.sp18 = temp_v0->position[2];
+                temp_s0_5 = func_800E9880(temp_v0, 0x1004);
+                func_800E5FA8(temp_v0, &temp_v0->state, &local.sp18, NULL, temp_s0_5, func_800E9880(temp_v0, 0x1005));
+                temp_s0_6 = func_800E9880(temp_v0, 0x1006);
+                func_800E5FA8(temp_v0, &temp_v0->secondaryState, &local.sp18, NULL, temp_s0_6, func_800E9880(temp_v0, 0x1007));
+block_18:
+                var_a0 = var_s2 << 0x10;
+            }
+            func_800E5DE4(var_a0 >> 0x10);
+            var_v0_2 = var_s2 + 1;
+        }
+        var_s2 = var_v0_2;
+        var_v0 = var_s2 << 0x10;
+    } while (var_v0_2 < 0x14);
+}
+#else
 INCLUDE_ASM("span_1000", func_800E63F4);
+#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_ai_team.h"
 #include "span_1000/code_8008F4EC.h"
@@ -253,7 +363,93 @@ EffectKind11 *func_800E66BC(u16 id, AiTeam *arg)
     return effect;
 }
 
+#ifdef NON_MATCHING
+void func_800E6754(void *arg0, s32 *arg1) {
+    struct {
+        s32 sp10;
+        u8 reserved14[0x14];
+    } local;
+    s16 temp_v0;
+    s16 var_s1;
+    s16 var_v0_2;
+    s32 temp_v1;
+    s32 var_a0;
+    s32 var_v1;
+    void *temp_v0_2;
+    void *temp_v1_2;
+    void *var_v0;
+
+    temp_v1 = (*(s32 *)((u8 *)(arg0) + 0xC));
+    if (temp_v1 == 2) {
+        *arg1 = temp_v1;
+    }
+    if (D_8033AAE0 > 0) {
+        D_8033AAE0 -= 1;
+    } else {
+        D_8033AAE0 = 0x1F4;
+        D_8033B44A = (u8) D_8033B44A == 0;
+    }
+    switch (D_auto_8033B5E0) {
+    case 0:
+        func_800E5BA0(1, 0);
+block_29:
+        D_auto_8033B5E0 = (u16) D_auto_8033B5E0 + 1;
+        return;
+    case 1:
+        func_800E5BA0(0, 1);
+        var_s1 = 0;
+        var_a0 = 0 << 0x10;
+        do {
+            temp_v0_2 = unitGetRecord(var_a0 >> 0x10);
+            if ((*(u8 *)((u8 *)(temp_v0_2) + 1)) != 0) {
+                temp_v1_2 = (*(void **)((u8 *)(temp_v0_2) + 0x34C));
+                var_v0 = NULL;
+                if (temp_v1_2 != NULL) {
+                    var_v0 = NULL;
+                    if ((*(s32 *)((u8 *)(temp_v1_2) + 8)) == 0x1B) {
+                        var_v0 = temp_v1_2;
+                    }
+                }
+                var_v1 = 0;
+                if (var_v0 != NULL) {
+                    var_v1 = (*(u16 *)((u8 *)(var_v0) + 0x2E)) == var_s1;
+                }
+                if (var_v1 != (*(u8 *)((u8 *)(temp_v0_2) + 0x358))) {
+                    if (var_v1 != 0) {
+                        func_800E986C(temp_v0_2, 0x1002U, 1.0f);
+                        (*(s32 *)((u8 *)(temp_v0_2) + 0x364)) = func_8007B1DC();
+                        (*(u8 *)((u8 *)(temp_v0_2) + 0x358)) = 1U;
+                    } else {
+                        (*(void **)((u8 *)(temp_v0_2) + 0x34C)) = NULL;
+                        (*(u8 *)((u8 *)(temp_v0_2) + 0x358)) = 0U;
+                    }
+                }
+            }
+            temp_v0 = var_s1 + 1;
+            var_s1 = temp_v0;
+            var_a0 = var_s1 << 0x10;
+        } while (temp_v0 < 0x14);
+        goto block_29;
+    case 2:
+        func_800E4AA4();
+        goto block_29;
+    case 3:
+        if (D_8033B44C > 0) {
+            var_v0_2 = D_8033B44C - 1;
+            local.sp10 = 0;
+        } else {
+            var_v0_2 = 3;
+            local.sp10 = 1;
+        }
+        D_8033B44C = var_v0_2;
+        func_800E63F4(D_auto_80135894, D_8033A980, &local.sp10);
+        D_auto_8033B5E0 = 0;
+        return;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800E6754);
+#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
 #include "span_1000/code_800E9538.h"
@@ -272,7 +468,15 @@ s32 func_800E69A4(struct ResetState *arg0) {
     return -1;
 }
 
-INCLUDE_ASM("span_1000", func_800E69D4);
+s32 func_800E69D4(s32 arg0) {
+    s16 temp_v0;
+
+    temp_v0 = func_800E3CF0(arg0, &D_auto_80135860, 0);
+    if (temp_v0 != 0xFF) {
+        func_800E3AB0((*(s32 *)((u8 *)(arg0) + 0xC)), (*(s16 *)((u8 *)(arg0) + 0x18)), temp_v0);
+    }
+    return -1;
+}
 
 typedef struct Record800E6A30A {
     u8 reserved00[0xC];
@@ -293,7 +497,19 @@ s32 func_800E6A70(void) {
     return -1;
 }
 
+#ifdef NON_MATCHING
+s32 func_800E6A78(struct ResetState *context) {
+    PlayerRecord *player = context->owner;
+    f32 point[2];
+
+    point[1] = 0.0f;
+    point[0] = 0.0f;
+    func_800E3A38(context->selection, &player->value144, point);
+    return -1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E6A78);
+#endif
 
 s32 func_800E6AAC(struct ResetState *context) {
     func_800E3480(context->selection);
@@ -311,7 +527,29 @@ s32 func_800E6B14(struct ResetState *arg0) {
     return -1;
 }
 
+#ifdef NON_MATCHING
+s32 func_800E6B3C(s32 arg0) {
+    struct {
+        s32 sp10;
+        u8 reserved14[0x4];
+    } local;
+    s16 temp_v0;
+
+    temp_v0 = func_800E3CF0(arg0, &D_80135878, &local.sp10);
+    if (temp_v0 == 0xFF) {
+        if (local.sp10 != 0) {
+            func_800E3A64((*(s32 *)((u8 *)(arg0) + 0xC)) + 0x18, (*(s32 *)((u8 *)(arg0) + 8)));
+            return -1;
+        }
+
+        return -1;
+    }
+    func_800E34B4((*(s32 *)((u8 *)(arg0) + 0xC)) + 0x18, (*(s16 *)((u8 *)(arg0) + 0x18)), temp_v0);
+    return -1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E6B3C);
+#endif
 #include "game/ai_commands.h"
 
 s32 func_800E6BBC(struct ResetState *context) {

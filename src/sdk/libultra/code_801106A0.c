@@ -1,3 +1,10 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#endif
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
@@ -173,7 +180,57 @@ void func_801109B8(void) {
 
 }
 
+#ifdef NON_MATCHING
+void func_801109C0(void *arg0, s32 arg1, s32 unused2, s32 arg3) {
+    s32 temp_a2_2;
+    s32 temp_a2_3;
+    s32 var_v0;
+    u8 temp_a2;
+    void *temp_t8;
+    void *temp_t9;
+    void *var_v1;
+
+    if ((*(u8 *)((u8 *)(arg0) + 3)) == 0) {
+        (*(u8 *)((u8 *)(arg0) + 3)) = 1U;
+        var_v0 = 0;
+        if ((*(s16 *)((u8 *)(arg0) + 0xE)) > 0) {
+            var_v1 = arg0;
+            do {
+                temp_t9 = (*(void **)((u8 *)(var_v1) + 0x10)) + arg1;
+                (*(void **)((u8 *)(var_v1) + 0x10)) = temp_t9;
+                if ((*(u8 *)((u8 *)(temp_t9) + 0xE)) == 0) {
+                    (*(u8 *)((u8 *)(temp_t9) + 0xE)) = 1U;
+                    (*(s32 *)((u8 *)(temp_t9) + 0)) = (s32) ((*(s32 *)((u8 *)(temp_t9) + 0)) + arg1);
+                    temp_t8 = (*(void **)((u8 *)(temp_t9) + 8)) + arg1;
+                    (*(s32 *)((u8 *)(temp_t9) + 4)) = (s32) ((*(s32 *)((u8 *)(temp_t9) + 4)) + arg1);
+                    (*(void **)((u8 *)(temp_t9) + 8)) = temp_t8;
+                    if ((*(u8 *)((u8 *)(temp_t8) + 9)) == 0) {
+                        temp_a2 = (*(u8 *)((u8 *)(temp_t8) + 8));
+                        (*(u8 *)((u8 *)(temp_t8) + 9)) = 1U;
+                        (*(s32 *)((u8 *)(temp_t8) + 0)) = (s32) ((*(s32 *)((u8 *)(temp_t8) + 0)) + arg3);
+                        if (temp_a2 == 0) {
+                            temp_a2_2 = (*(s32 *)((u8 *)(temp_t8) + 0xC));
+                            (*(s32 *)((u8 *)(temp_t8) + 0x10)) = (s32) ((*(s32 *)((u8 *)(temp_t8) + 0x10)) + arg1);
+                            if (temp_a2_2 != 0) {
+                                (*(s32 *)((u8 *)(temp_t8) + 0xC)) = (s32) (temp_a2_2 + arg1);
+                            }
+                        } else if (temp_a2 == 1) {
+                            temp_a2_3 = (*(s32 *)((u8 *)(temp_t8) + 0xC));
+                            if (temp_a2_3 != 0) {
+                                (*(s32 *)((u8 *)(temp_t8) + 0xC)) = (s32) (temp_a2_3 + arg1);
+                            }
+                        }
+                    }
+                }
+                var_v0 += 1;
+                var_v1 += 4;
+            } while (var_v0 < (*(s16 *)((u8 *)(arg0) + 0xE)));
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_801109C0);
+#endif
 #include "shared/bt_span_1000_code_801106A0.h"
 
               /* size 0x0 */
@@ -183,4 +240,23 @@ void func_80110AAC(void) {
 }
 
 INCLUDE_ASM("span_1000", func_80110AB4);
+#ifdef NON_MATCHING
+void func_80110BB8(void *arg0, s32 arg1) {
+    s32 temp_t7;
+    s32 var_v0;
+    void *var_v1;
+
+    var_v0 = 0;
+    var_v1 = arg0;
+    if ((*(s16 *)((u8 *)(arg0) + 2)) > 0) {
+        do {
+            temp_t7 = (*(s32 *)((u8 *)(var_v1) + 4));
+            var_v0 += 1;
+            var_v1 += 8;
+            (*(s32 *)((u8 *)(var_v1) + -4)) = (s32) (temp_t7 + arg1);
+        } while (var_v0 < (*(s16 *)((u8 *)(arg0) + 2)));
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80110BB8);
+#endif

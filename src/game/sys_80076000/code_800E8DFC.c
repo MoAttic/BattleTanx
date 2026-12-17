@@ -1,3 +1,11 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "game/ai_commands.h"
+#endif
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
@@ -10,7 +18,7 @@
 
 s32 func_800E8DFC(void *entity, s16 unitId)
 {
-    CombatUnit *unit = func_800A03B8(unitId);
+    CombatUnit *unit = unitGetRecord(unitId);
     f32 point[2];
     s32 result;
 
@@ -49,17 +57,89 @@ f32 func_800E8E84(AiUnitContext *context) {
 #else
 INCLUDE_ASM("span_1000", func_800E8E84);
 #endif
-INCLUDE_ASM("span_1000", func_800E8EB4);
-INCLUDE_ASM("span_1000", func_800E8F1C);
-INCLUDE_ASM("span_1000", func_800E8F84);
+#ifdef NON_MATCHING
+f32 aiScoreLinkedAlly(struct ResetState *context) {
+    PlayerRecord *player = context->owner;
+    CombatUnit *linked;
+    s16 id = player->linkedId;
+
+    if (id != 0xFF) {
+        linked = unitGetRecord(id);
+        if (playerGetRecord(linked->player)->team == context->teamIndex) {
+            return D_80074828;
+        }
+    }
+    return 0.0f;
+}
+#else
+INCLUDE_ASM("span_1000", aiScoreLinkedAlly);
+#endif
+#ifdef NON_MATCHING
+f32 aiScoreLinkedOpponent(struct ResetState *context) {
+    PlayerRecord *player = context->owner;
+    CombatUnit *linked;
+    s16 id = player->linkedId;
+
+    if (id != 0xFF) {
+        linked = unitGetRecord(id);
+        if (playerGetRecord(linked->player)->team != context->teamIndex) {
+            return D_8007482C;
+        }
+    }
+    return 0.0f;
+}
+#else
+INCLUDE_ASM("span_1000", aiScoreLinkedOpponent);
+#endif
+#ifdef NON_MATCHING
+f32 aiScoreLinkedHeading(struct ResetState *context) {
+    PlayerRecord *player = context->owner;
+    CombatUnit *linked;
+    f32 point[2];
+    s32 delta;
+
+    if (player->linkedId != 0xFF) {
+        linked = unitGetRecord(player->linkedId);
+        point[1] = linked->position[0];
+        point[0] = linked->position[2];
+        func_800E28DC(context->unit, point, NULL, &delta, 0);
+        if (delta < 0) {
+            return D_80074830;
+        }
+    }
+    return 0.0f;
+}
+#else
+INCLUDE_ASM("span_1000", aiScoreLinkedHeading);
+#endif
+#ifdef NON_MATCHING
+f32 func_800E9008(struct ResetState *context) {
+    PlayerRecord *player = context->owner;
+    CombatUnit *linked;
+    f32 point[2];
+    s32 delta;
+
+    if (player->linkedId != 0xFF) {
+        linked = unitGetRecord(player->linkedId);
+        point[1] = linked->position[0];
+        point[0] = linked->position[2];
+        func_800E28DC(context->unit, point, NULL, &delta, 0);
+        if (delta >= 0) {
+            return D_80074834;
+        }
+    }
+    return 0.0f;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E9008);
+#endif
 #include "game/sys_80076000.h"
 
 f32 func_800E9098(struct ResetState *context) {
-    return D_80074838 - func_800E9720(context, 4096);
+    return D_80074838 - aiEvaluateScore(context, 4096);
 }
 f32 func_800E90C0(struct ResetState *context) {
-    return D_8007483C - func_800E9720(context, 4097);
+    return D_8007483C - aiEvaluateScore(context, 4097);
 }
 
 #ifdef NON_MATCHING

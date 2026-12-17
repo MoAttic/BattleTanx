@@ -1,3 +1,11 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_span_1000_code_800F29F0.h"
+#endif
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_80091A60.h"
@@ -68,8 +76,175 @@ s32 func_80106D10(void) {
     return 0;
 }
 
+#ifdef NON_MATCHING
+s32 func_80106D18(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 arg7, u16 arg8) {
+    SpatialRecord *temp_s0;
+    SpatialRecord *var_a3;
+    s16 (*var_t0)[0x14][0x14];
+    s16 temp_v1;
+    s32 *var_a1;
+    s32 *var_a2;
+    s32 temp_a0;
+    s32 temp_a3;
+    s32 temp_s1;
+    s32 temp_s2;
+    s32 temp_s3;
+    s32 temp_v0;
+    s32 temp_v1_2;
+    s32 var_v0;
+    u16 *temp_v1_3;
+    u16 temp_v0_2;
+    u16 temp_v0_3;
+    u32 var_t1;
+
+    if (D_803B8234 != -1) {
+        var_v0 = -1;
+        if (arg1 >= -D_803B8238) {
+            var_v0 = -1;
+            if (D_803B8238 >= arg1) {
+                var_v0 = -1;
+                if (arg2 >= -D_803B823C) {
+                    if (D_803B823C < arg2) {
+                        goto block_5;
+                    }
+                    temp_s2 = arg1 + D_803B8238;
+                    temp_s1 = D_803B8234;
+                    temp_a3 = temp_s1 * 0x28;
+                    temp_v1 = *(&D_803B824A + temp_a3);
+                    D_803B8234 = (s32) temp_v1;
+                    D_auto_803C4D68 += 1;
+                    *(&D_auto_803B824C + (temp_v1 * 0x28)) = -1;
+                    temp_s3 = arg2 + D_803B823C;
+                    if (D_803B8240 != -1) {
+                        *(&D_auto_803B824C + (D_803B8240 * 0x28)) = (s16) temp_s1;
+                    }
+                    temp_v0 = D_803B8240;
+                    *(&D_auto_803B824C + temp_a3) = -1;
+                    D_803B8240 = temp_s1;
+                    *(&D_803B824A + temp_a3) = (s16) temp_v0;
+                    temp_s0 = &D_803B8248[temp_s1];
+                    func_80109268(&temp_s0->body, arg1, arg2, arg3, arg4, arg5, arg6, (u16) (s32) arg8);
+                    temp_s0->mode = arg7;
+                    temp_s0->owner = arg0;
+                    if ((arg3 + arg4) < 0x400) {
+                        var_t1 = 0;
+                        if ((arg5 + arg6) < 0x400) {
+                            var_t0 = D_803B75B0;
+                            var_a3 = temp_s0;
+                            var_a2 = D_80142B60;
+                            var_a1 = D_80142B50;
+                            do {
+                                temp_a0 = *var_a1;
+                                temp_v1_2 = *var_a2;
+                                var_a2 += 1;
+                                var_a1 += 1;
+                                temp_v1_3 = (((s32) (temp_s3 + temp_v1_2) >> 0xB) * 2) + ((((s32) (temp_s2 + temp_a0) >> 0xB) * 0x28) + var_t0);
+                                temp_v0_2 = *temp_v1_3;
+                                var_t1 += 1;
+                                var_t0 += 0x320;
+                                var_a3->cellLinks[0] = (s16) temp_v0_2;
+                                var_a3 += 2;
+                                *temp_v1_3 = (u16) temp_s1;
+                            } while (var_t1 < 4U);
+                            return temp_s1;
+                        }
+                    }
+                    temp_v0_3 = (u16) D_803B8230;
+                    D_803B8230 = (s16) temp_s1;
+                    temp_s0->cellLinks[0] = (s16) temp_v0_3;
+                    var_v0 = temp_s1;
+
+                    return var_v0;
+                }
+            }
+        }
+        return var_v0;
+    }
+block_5:
+    return -1;
+}
+#else
 INCLUDE_ASM("span_1000", func_80106D18);
+#endif
+#ifdef NON_MATCHING
+s32 func_80106F94(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
+    SpatialRecord *var_t0;
+    s16 (*var_t5)[0x14][0x14];
+    s16 temp_v1;
+    s32 *var_t1;
+    s32 *var_t2;
+    s32 temp_a0;
+    s32 temp_t3;
+    s32 temp_t4;
+    s32 temp_v0;
+    s32 temp_v1_2;
+    s32 var_v0;
+    u16 *temp_v1_3;
+    u16 temp_v0_2;
+    u32 var_t6;
+
+    if (D_803B8234 != -1) {
+        var_v0 = -1;
+        if (arg1 >= -D_803B8238) {
+            var_v0 = -1;
+            if (D_803B8238 >= arg1) {
+                var_v0 = -1;
+                if (arg2 >= -D_803B823C) {
+                    if (D_803B823C < arg2) {
+                        goto block_5;
+                    }
+                    temp_t3 = D_803B8234;
+                    temp_t4 = temp_t3 * 0x28;
+                    temp_v1 = *(&D_803B824A + temp_t4);
+                    D_803B8234 = (s32) temp_v1;
+                    D_auto_803C4D68 += 1;
+                    *(&D_auto_803B824C + (temp_v1 * 0x28)) = -1;
+                    if (D_803B8240 != -1) {
+                        *(&D_auto_803B824C + (D_803B8240 * 0x28)) = (s16) temp_t3;
+                    }
+                    var_t6 = 0;
+                    var_t5 = D_803B75B0;
+                    var_t0 = &D_803B8248[temp_t3];
+                    temp_v0 = D_803B8240;
+                    var_t2 = D_80142B60;
+                    var_t1 = D_80142B50;
+                    *(&D_auto_803B824C + temp_t4) = -1;
+                    D_803B8240 = temp_t3;
+                    *(&D_803B824A + temp_t4) = (s16) temp_v0;
+                    var_t0->body.values[1] = arg1;
+                    var_t0->body.values[2] = arg2;
+                    var_t0->body.values[8] = 0;
+                    var_t0->body.values[0] = 0x10;
+                    var_t0->body.values[7] = arg3;
+                    var_t0->mode = arg4;
+                    var_t0->owner = arg0;
+                    do {
+                        temp_a0 = *var_t1;
+                        temp_v1_2 = *var_t2;
+                        var_t2 += 1;
+                        var_t1 += 1;
+                        temp_v1_3 = (((s32) (arg2 + D_803B823C + temp_v1_2) >> 0xB) * 2) + ((((s32) (arg1 + D_803B8238 + temp_a0) >> 0xB) * 0x28) + var_t5);
+                        temp_v0_2 = *temp_v1_3;
+                        var_t6 += 1;
+                        var_t5 += 0x320;
+                        var_t0->cellLinks[0] = (s16) temp_v0_2;
+                        var_t0 += 2;
+                        *temp_v1_3 = (u16) temp_t3;
+                    } while (var_t6 < 4U);
+                    var_v0 = temp_t3;
+
+                    return var_v0;
+                }
+            }
+        }
+        return var_v0;
+    }
+block_5:
+    return -1;
+}
+#else
 INCLUDE_ASM("span_1000", func_80106F94);
+#endif
 #include "shared/bt_span_1000_code_80107168.h"
 
               /* size 0x0 */
@@ -79,7 +254,105 @@ s32 func_80107168(void) {
 }
 
 INCLUDE_ASM("span_1000", func_80107170);
+#ifdef NON_MATCHING
+void func_801074AC(s32 motion, s32 x, s32 z, u16 value) {
+    u16 sp16;
+    s32 sp1C;
+    s32 sp34;
+    SpatialRecord *temp_a3;
+    SpatialRecord *var_t5;
+    s16 (*var_t6)[0x14][0x14];
+    s16 *var_t0;
+    s16 temp_v0_2;
+    s16 temp_v0_3;
+    s32 *var_t8;
+    s32 *var_t9;
+    s32 temp_a0;
+    s32 temp_a0_2;
+    s32 temp_t0;
+    s32 temp_t1;
+    s32 temp_t2;
+    s32 temp_v0;
+    s32 temp_v1;
+    s32 var_a2;
+    s32 var_t4;
+    u16 *temp_v1_2;
+    u16 *var_v0;
+    u16 var_v1;
+    u32 var_a1;
+
+    sp16 = value;
+    if ((motion != -1) && (x >= -D_803B8238) && (D_803B8238 >= x) && (z >= -D_803B823C)) {
+        var_a2 = 0;
+        if (D_803B823C >= z) {
+            sp1C = x;
+            var_a1 = 0;
+            temp_v0 = motion * 0x28;
+            var_t6 = D_803B75B0;
+            temp_a3 = &D_803B8248[motion];
+            var_t5 = temp_a3;
+            var_t4 = 0;
+            var_t9 = D_80142B60;
+            var_t8 = D_80142B50;
+            sp34 = temp_a3->body.values[2] + D_803B823C;
+loop_6:
+            temp_v1 = *var_t8;
+            temp_a0 = *var_t9;
+            temp_t0 = (s32) (temp_a3->body.values[1] + D_803B8238 + temp_v1) >> 0xB;
+            temp_t1 = (s32) (sp34 + temp_a0) >> 0xB;
+            temp_t2 = (s32) (x + D_803B8238 + temp_v1) >> 0xB;
+            temp_a0_2 = (s32) (z + D_803B823C + temp_a0) >> 0xB;
+            if (!((temp_t0 == temp_t2) & (temp_t1 == temp_a0_2))) {
+                var_t0 = (temp_t1 * 2) + ((temp_t0 * 0x28) + var_t6);
+                temp_v0_2 = *var_t0;
+                var_v1 = (u16) *var_t0;
+                if (temp_v0_2 == motion) {
+                    var_v0 = var_t4 + (temp_v0 + D_803B8248->cellLinks);
+                    goto block_10;
+                }
+                if (temp_v0_2 != -1) {
+loop_13:
+                    var_t0 = var_t4 + (((s16) var_v1 * 0x28) + D_803B8248->cellLinks);
+                    temp_v0_3 = *var_t0;
+                    var_v1 = (u16) temp_v0_3;
+                    if (temp_v0_3 != motion) {
+                        if (temp_v0_3 != -1) {
+                            goto loop_13;
+                        }
+                    } else {
+                        var_v0 = var_t4 + (temp_v0 + D_803B8248->cellLinks);
+block_10:
+                        var_a2 = 1;
+                        *var_t0 = *var_v0;
+                    }
+                }
+                var_t5->cellLinks[0] = -1;
+                if (var_a2 != 0) {
+                    temp_v1_2 = (temp_a0_2 * 2) + ((temp_t2 * 0x28) + var_t6);
+                    var_t5->cellLinks[0] = (s16) *temp_v1_2;
+                    *temp_v1_2 = (u16) motion;
+                    goto block_17;
+                }
+            } else {
+block_17:
+                var_t6 += 0x320;
+                var_t5 += 2;
+                var_t4 += 2;
+                var_t9 += 1;
+                var_a1 += 1;
+                var_t8 += 1;
+                if (var_a1 >= 4U) {
+                    func_80109354(&temp_a3->body, sp1C, z, sp16);
+                } else {
+                    goto loop_6;
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_801074AC);
+#endif
 #include "shared/bt_span_1000_code_80107168.h"
 
               /* size 0x0 */
@@ -96,7 +369,46 @@ void func_8010770C(s32 index, s32 a, s32 b, s32 c, s32 d) {
         func_80109364(&D_803B8254[index], a, b, c, d);
     }
 }
+#ifdef NON_MATCHING
+void func_80107754(s32 arg0, void *arg1) {
+    SpatialRecord *temp_s0;
+    f32 temp_f0;
+    f32 temp_f20;
+    f32 temp_f22;
+    f32 temp_f24;
+    u16 temp_a0;
+
+    if (arg0 != -1) {
+        temp_s0 = &D_803B8248[arg0];
+        temp_a0 = (u16) temp_s0->body.values[0];
+        temp_f22 = (f32) temp_s0->body.values[1];
+        temp_f24 = (f32) temp_s0->body.values[2];
+        if ((temp_a0 & 1) || (temp_a0 & 2) || (temp_a0 & 4) || (temp_a0 & 8)) {
+            (*(f32 *)((u8 *)(arg1) + 4)) = (f32) ((f32) temp_s0->body.values[3] + temp_f22);
+            (*(f32 *)((u8 *)(arg1) + 0)) = (f32) ((f32) temp_s0->body.values[5] + temp_f24);
+            (*(f32 *)((u8 *)(arg1) + 0xC)) = (f32) ((f32) temp_s0->body.values[3] + temp_f22);
+            (*(f32 *)((u8 *)(arg1) + 8)) = (f32) ((f32) temp_s0->body.values[6] + temp_f24);
+            (*(f32 *)((u8 *)(arg1) + 0x14)) = (f32) ((f32) temp_s0->body.values[4] + temp_f22);
+            (*(f32 *)((u8 *)(arg1) + 0x10)) = (f32) ((f32) temp_s0->body.values[6] + temp_f24);
+            (*(f32 *)((u8 *)(arg1) + 0x1C)) = (f32) ((f32) temp_s0->body.values[4] + temp_f22);
+            (*(f32 *)((u8 *)(arg1) + 0x18)) = (f32) ((f32) temp_s0->body.values[5] + temp_f24);
+            return;
+        }
+        temp_f20 = -func_800F3AE0((u16) temp_s0->body.values[8]);
+        temp_f0 = func_800F3B40((u16) temp_s0->body.values[8]);
+        (*(f32 *)((u8 *)(arg1) + 4)) = (f32) (((temp_f0 * (f32) temp_s0->body.values[3]) - (temp_f20 * (f32) temp_s0->body.values[5])) + temp_f22);
+        (*(f32 *)((u8 *)(arg1) + 0)) = (f32) ((temp_f20 * (f32) temp_s0->body.values[3]) + (temp_f0 * (f32) temp_s0->body.values[5]) + temp_f24);
+        (*(f32 *)((u8 *)(arg1) + 0xC)) = (f32) (((temp_f0 * (f32) temp_s0->body.values[3]) - (temp_f20 * (f32) temp_s0->body.values[6])) + temp_f22);
+        (*(f32 *)((u8 *)(arg1) + 8)) = (f32) ((temp_f20 * (f32) temp_s0->body.values[3]) + (temp_f0 * (f32) temp_s0->body.values[6]) + temp_f24);
+        (*(f32 *)((u8 *)(arg1) + 0x14)) = (f32) (((temp_f0 * (f32) temp_s0->body.values[4]) - (temp_f20 * (f32) temp_s0->body.values[6])) + temp_f22);
+        (*(f32 *)((u8 *)(arg1) + 0x10)) = (f32) ((temp_f20 * (f32) temp_s0->body.values[4]) + (temp_f0 * (f32) temp_s0->body.values[6]) + temp_f24);
+        (*(f32 *)((u8 *)(arg1) + 0x1C)) = (f32) (((temp_f0 * (f32) temp_s0->body.values[4]) - (temp_f20 * (f32) temp_s0->body.values[5])) + temp_f22);
+        (*(f32 *)((u8 *)(arg1) + 0x18)) = (f32) ((temp_f20 * (f32) temp_s0->body.values[4]) + (temp_f0 * (f32) temp_s0->body.values[5]) + temp_f24);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80107754);
+#endif
 INCLUDE_ASM("span_1000", func_80107A14);
 INCLUDE_ASM("span_1000", func_80107B44);
 s32 func_80107F14(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *owner)
@@ -353,7 +665,61 @@ s32 func_80109094(u32 arg0) {
     return root + (rest >= trial);
 }
 
+#ifdef NON_MATCHING
+void func_80109268(AreaBox *box, s32 x, s32 y, s32 minA, s32 maxA, s32 minB, s32 maxB, u16 flags) {
+    s32 var_a0;
+    s32 var_a3;
+    s32 var_v0;
+    s32 var_v1;
+    s32 var_v1_2;
+
+    var_a3 = minA;
+    var_a0 = maxB;
+    var_v1 = var_a3;
+    if (var_a3 < 0) {
+        var_v1 = -var_v1;
+    }
+    box->values[1] = (s16) x;
+    box->values[2] = (s16) y;
+    box->values[3] = (s16) var_a3;
+    box->values[4] = (s16) maxA;
+    box->values[5] = (s16) minB;
+    box->values[6] = (s16) var_a0;
+    box->values[8] = (s16) flags;
+    if (maxA >= 0) {
+        var_v0 = maxA < var_v1;
+    } else {
+        var_v0 = -maxA < var_v1;
+    }
+    if (var_v0 == 0) {
+        var_a3 = maxA;
+    }
+    if (var_a3 < 0) {
+        var_a3 = -var_a3;
+    }
+    var_v1_2 = minB;
+    if (minB < 0) {
+        var_v1_2 = -var_v1_2;
+    }
+    if (var_a0 >= 0) {
+        if (var_a0 >= var_v1_2) {
+
+        } else {
+            goto block_15;
+        }
+    } else if (-var_a0 < var_v1_2) {
+block_15:
+        var_a0 = minB;
+    }
+    if (var_a0 < 0) {
+        var_a0 = -var_a0;
+    }
+    box->values[7] = func_80109094((var_a3 * var_a3) + (var_a0 * var_a0));
+    box->values[0] = (u16) box->values[0] & 0xFFF0;
+}
+#else
 INCLUDE_ASM("span_1000", func_80109268);
+#endif
 #include "shared/bt_span_1000_code_80107168.h"
 #include "span_1000/code_80107B44.h"
 #include "shared/bt_span_1000_code_80091A60.h"

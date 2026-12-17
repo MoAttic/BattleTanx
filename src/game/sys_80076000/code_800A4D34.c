@@ -1,3 +1,13 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_externs.h"
+#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_80107168.h"
+#endif
 #include "include_asm.h"
 
 #include <ultra64.h>
@@ -71,7 +81,47 @@ void func_800A4D58(void *arg0) {
 INCLUDE_ASM("span_1000", func_800A4D58);
 #endif
 
+#ifdef NON_MATCHING
+void func_800A4E40(void *arg0, EffectHeader *arg1) {
+    AttachedCamera *temp_s0;
+    EffectHeader *temp_v0;
+    Vec3f *(*var_v1)[3];
+    s32 var_v0;
+    u32 temp_v1;
+    void *temp_s2;
+
+    (*(EffectHeader **)((u8 *)(arg0) + 0xEC)) = arg1;
+    if ((*(u8 *)((u8 *)(arg0) + 0xF0)) != 0) {
+        temp_s0 = arg0 + 0x48;
+        cameraSetAnchor(temp_s0, arg1);
+        temp_v0 = (*(EffectHeader **)((u8 *)(arg0) + 0xEC));
+        temp_v1 = temp_v0->kind;
+        switch (temp_v1) {
+        case 0:
+            temp_s2 = (*(void **)((u8 *)(temp_v0) + 0xC));
+            if ((*(u16 *)((u8 *)(arg0) + 0x44)) == 1) {
+                var_v1 = D_80126140;
+                var_v0 = func_8007AAA0() < 3;
+            } else {
+                var_v1 = D_80126128;
+                var_v0 = func_8007AAA0() < 3;
+            }
+            if (var_v0 == 0) {
+                var_v1 += 0xC;
+            }
+            func_80078654(temp_s0, (*var_v1)[(*(s32 *)((u8 *)(temp_s2) + 0x18))]);
+            cameraSetAnchorMode(temp_s0, 2);
+            func_800786B0(arg0 + 0x48, &D_auto_801256D8);
+            return;
+        case 7:
+            func_80078654(temp_s0, (Vec3f *) &D_801256C0);
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800A4E40);
+#endif
 
 #ifdef NON_MATCHING
 typedef struct Record800A4F44A {
@@ -149,7 +199,108 @@ void func_800A52AC(PlayerRecord *owner, char *text0, char *text1, f32 seconds) {
     }
 }
 INCLUDE_ASM("span_1000", func_800A5348);
+#ifdef NON_MATCHING
+s32 func_800A5784(s16 *arg0) {
+    struct {
+        AreaBox sp20;
+        u8 reserved24[0x14];
+        s32 sp38;
+        u8 reserved3C[0x3C];
+        f32 sp78;
+        f32 sp7C;
+        u16 sp80;
+        u8 reserved82[0x6];
+        s32 sp88;
+        u8 reserved8C[0x8];
+        u32 sp94;
+        u8 reserved98[0x4];
+        s32 sp9C;
+        u8 reservedA0[0x7];
+        u8 spA7;
+    } local;
+    AreaBox *var_s0;
+    s16 *var_s0_2;
+    s16 temp_v0;
+    s32 var_s1;
+    s32 var_s1_2;
+    s32 var_s3;
+    s32 var_s4;
+    s32 var_s6;
+    u16 temp_a2;
+    u32 temp_v1;
+    void *temp_s2;
+    void *temp_s3;
+
+    local.sp9C = func_800821C0();
+    var_s4 = 1;
+    local.sp94 = (*(s16 *)((u8 *)(arg0) + 0x3E)) == 0;
+    if ((*(s32 *)((u8 *)((((*(u16 *)((u8 *)(arg0) + 0x16)) * 4) + local.sp9C)) + 0x370)) > 1) {
+        var_s6 = 0x18;
+loop_2:
+        temp_s2 = local.sp9C + (((*(u16 *)((u8 *)(arg0) + 0x16)) * 0x78) + 0x380) + var_s6;
+        var_s3 = 1;
+        if ((D_801B4AA8 - 0x168) >= (*(s32 *)((u8 *)(temp_s2) + 0x14))) {
+            local.sp78 = (*(f32 *)((u8 *)(temp_s2) + 0));
+            local.sp7C = (*(f32 *)((u8 *)(temp_s2) + 4));
+            temp_a2 = (*(u16 *)((u8 *)(temp_s2) + 8));
+            local.sp80 = temp_a2;
+            local.spA7 = (*(u8 *)((u8 *)(temp_s2) + 0x10));
+            func_80096E80(local.sp78, local.sp7C, temp_a2, local.sp94, &local.sp20, D_80072DF8);
+            if (func_80107A14(&local.sp20, 0x10, &local.sp38, &local.sp88) & 0xFF) {
+                var_s1 = 0;
+                if (local.sp88 > 0) {
+                    var_s0 = &local.sp20;
+                    do {
+                        temp_v1 = (*(u32 *)((u8 *)(var_s0) + 0x18));
+                        if (temp_v1 >= 4U) {
+                            if ((*(s32 *)((u8 *)(temp_v1) + 8)) != 0x1A) {
+                                var_s3 = 0;
+                            } else if (D_auto_802C393C != NULL) {
+                                D_auto_802C393C((*(u32 *)((u8 *)(var_s0) + 0x18)), 0, 4, 0, 0);
+                            }
+                        }
+                        var_s1 += 1;
+                        var_s0 += 4;
+                    } while (var_s1 < local.sp88);
+                }
+            }
+            if (var_s3 & 0xFF) {
+                var_s1_2 = 0;
+                var_s0_2 = arg0;
+                temp_s3 = (local.sp94 * 2) + arg0;
+loop_19:
+                if ((*(u8 *)((u8 *)(unitGetRecord(*var_s0_2)) + 1)) != 0) {
+                    var_s1_2 += 1;
+                    var_s0_2 += 1;
+                    if (var_s1_2 >= 5) {
+                        goto block_26;
+                    }
+                    goto loop_19;
+                }
+                func_8009FA70(*var_s0_2, (*(u16 *)((u8 *)(arg0) + 0x16)), &local.sp78, local.sp94, (s32) local.spA7, 1, 1);
+                (*(s32 *)((u8 *)(temp_s2) + 0x14)) = (s32) D_801B4AA8;
+                temp_v0 = (*(s16 *)((u8 *)(temp_s3) + 0x3E));
+                if (temp_v0 > 0) {
+                    (*(s16 *)((u8 *)(temp_s3) + 0x3E)) = (s16) (temp_v0 - 1);
+                }
+                return 0;
+            }
+            goto block_16;
+        }
+block_16:
+        var_s4 += 1;
+        var_s6 += 0x18;
+        if (var_s4 >= (*(s32 *)((u8 *)((((*(u16 *)((u8 *)(arg0) + 0x16)) * 4) + local.sp9C)) + 0x370))) {
+            return -1;
+        }
+        goto loop_2;
+    }
+block_26:
+    return -1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A5784);
+#endif
 #include "shared/bt_span_1000_code_800A5050.h"
 
 
@@ -264,7 +415,7 @@ void func_800A5CD0(Unknown800A5CD0_1 *squad) {
     Unknown800A5CD0 *unit;
 
     for (i = 0; i < 5; i++) {
-        unit = func_800A03B8(squad->value00[i]);
+        unit = unitGetRecord(squad->value00[i]);
         if (unit->value01 != 0 && !(unit->value14 & 0x09000000)) {
             squad->value3A++;
         }

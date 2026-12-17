@@ -15,7 +15,8 @@ struct Unknown800E349C {
     unsigned char byte_34A;
 };
 
-s32 func_800E52A0();
+struct UnitPairing;
+struct UnitPairing *unitFindPairing(s32 first, s32 second);
 
 typedef struct Obj Obj;
 struct Obj {

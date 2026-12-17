@@ -1,3 +1,11 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_navigation_mesh.h"
+#endif
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
@@ -39,7 +47,37 @@ INCLUDE_RODATA("span_1000", D_80074414);
 INCLUDE_RODATA("span_1000", D_8007441C);
 INCLUDE_ASM("span_1000", func_800DF2DC);
 INCLUDE_ASM("span_1000", func_800DF3A0);
+#ifdef NON_MATCHING
+void func_800DF4E8(void *arg0, u16 arg1) {
+    s32 var_v0;
+    u16 *var_a2;
+    u16 var_v1;
+    void *temp_v0;
+    void *temp_v0_2;
+
+    var_a2 = arg0 + 0x11958;
+    temp_v0 = arg0 + ((arg1 & 0xFFFF) * 0x18);
+    (*(s8 *)((u8 *)(temp_v0) + 1)) = 0;
+    (*(s16 *)((u8 *)(temp_v0) + 4)) = 0;
+    (*(s16 *)((u8 *)(temp_v0) + 6)) = 0;
+    var_v1 = (*(u16 *)((u8 *)(arg0) + 0x11958));
+    var_v0 = var_v1 * 2;
+    if (var_v1 != 0) {
+        do {
+            temp_v0_2 = arg0 + ((var_v0 + var_v1) * 8);
+            var_a2 = temp_v0_2 + 4;
+            if (!((*(f32 *)((u8 *)(temp_v0) + 0xC)) <= (*(f32 *)((u8 *)(temp_v0_2) + 0xC)))) {
+                var_a2 = temp_v0_2 + 6;
+            }
+            var_v1 = *var_a2;
+            var_v0 = var_v1 * 2;
+        } while (var_v1 != 0);
+    }
+    *var_a2 = arg1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800DF4E8);
+#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_path_search.h"
 

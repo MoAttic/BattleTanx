@@ -1,3 +1,13 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "span_1000/code_8008F4EC.h"
+#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_8010BFDC.h"
+#endif
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
@@ -40,7 +50,88 @@ void func_80091108(struct PolygonPoint *origin, struct PolygonPoint *out) {
 }
 
 INCLUDE_ASM("span_1000", func_800911A0);
+#ifdef NON_MATCHING
+void func_800913AC(void *arg0, s32 *arg1) {
+    struct {
+        s32 sp28;
+        u8 reserved2C[0x1C];
+        f32 sp48;
+        f32 sp4C;
+        f32 sp50;
+        f32 sp54;
+        f32 sp58;
+        f32 sp5C;
+        f32 sp60;
+        f32 sp64;
+    } local;
+    s32 *var_a0_2;
+    f32 *var_v1;
+    f32 temp_f2;
+    s32 temp_v1;
+    s32 temp_v1_2;
+    s32 var_a1_2;
+    s32 var_s0;
+    u32 var_a0;
+    u8 *var_a1;
+
+    if (((*(u8 *)((u8 *)(arg0) + 0x20)) == 0) || ((func_8007C6D8() == 0) && (D_80134E66 != 0))) {
+        temp_v1 = (*(s32 *)((u8 *)(arg0) + 0x28));
+        if (temp_v1 != 0) {
+            if (((*(u8 *)((u8 *)(arg0) + 0x20)) != 0) || (D_801B4AA8 >= temp_v1)) {
+                goto block_6;
+            }
+        } else {
+            if ((*(u8 *)((u8 *)(arg0) + 0x20)) != 0) {
+                (*(u8 *)((u8 *)(arg0) + 0x20)) = 0U;
+                func_80107170((*(s32 *)((u8 *)(arg0) + 0x1C)));
+                (*(s32 *)((u8 *)(arg0) + 0x24)) = (s32) (D_801B4AA8 + ((func_800F38F4() % 3600) + 0x708));
+                return;
+            }
+            temp_v1_2 = (*(s32 *)((u8 *)(arg0) + 0x24));
+            if ((temp_v1_2 != 0) && (temp_v1_2 < D_801B4AA8)) {
+                (*(s32 *)((u8 *)(arg0) + 0x24)) = 0;
+                var_a0 = func_800F38F4() % (u8) D_802D5BB7;
+                var_s0 = 0;
+                if ((s32) var_a0 >= (s32) D_802D5BA0) {
+                    var_a1 = &D_802D5BA0;
+                    do {
+                        var_s0 += 1;
+                        var_a0 -= *var_a1;
+                        var_a1 += 1;
+                    } while ((s32) var_a0 >= (s32) D_802D5BA0[var_s0]);
+                }
+                (*(s32 *)((u8 *)(arg0) + 0x18)) = var_s0;
+                local.sp48 = D_80071E64.points[0].y;
+                local.sp4C = D_80071E64.points[0].x;
+                local.sp50 = D_80071E64.points[1].y;
+                local.sp54 = D_80071E64.points[1].x;
+                local.sp58 = D_80071E64.points[2].y;
+                local.sp5C = D_80071E64.points[2].x;
+                local.sp60 = D_80071E64.points[3].y;
+                local.sp64 = D_80071E64.points[3].x;
+                var_a1_2 = 0;
+                var_a0_2 = &local.sp28;
+                var_v1 = &local.sp48;
+                do {
+                    (*(f32 *)((u8 *)(var_a0_2) + 4)) = (f32) ((*(f32 *)((u8 *)(var_v1) + 4)) + (*(f32 *)((u8 *)((arg0 + 0xC)) + 4)));
+                    temp_f2 = (*(f32 *)((u8 *)(var_v1) + 0)) + (*(f32 *)((u8 *)(arg0) + 0xC));
+                    var_a1_2 += 1;
+                    var_v1 += 2;
+                    (*(f32 *)((u8 *)(var_a0_2) + 0)) = temp_f2;
+                    var_a0_2 += 2;
+                } while (var_a1_2 < 4);
+                (*(s32 *)((u8 *)(arg0) + 0x1C)) = func_80106D18(arg0, (s32) (*(f32 *)((u8 *)(arg0) + 0x10)), (s32) (*(f32 *)((u8 *)(arg0) + 0xC)), -0x23, 0x23, -0x23, 0x23, 2, 0);
+            }
+        }
+    } else {
+block_6:
+        *arg1 = 2;
+        func_80107170((*(s32 *)((u8 *)(arg0) + 0x1C)));
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800913AC);
+#endif
 #include "shared/bt_span_1000_code_8008F248.h"
 #include "span_1000/code_8008F4EC.h"
 

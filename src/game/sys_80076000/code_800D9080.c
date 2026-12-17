@@ -1,8 +1,130 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_span_1000_code_8011D1A0.h"
+#include "game/cart_boot.h"
+#endif
 #include "include_asm.h"
 
+#ifdef NON_MATCHING
+void func_800D9080(void) {
+    s32 var_v1;
+    u32 temp_s0;
+
+    temp_s0 = &D_auto_B03EA970 - &D_auto_B03DFD10;
+    cartDmaRead(&D_auto_B03DFD10, D_803DA800, temp_s0);
+    func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
+    func_801053B0(1U);
+    if (D_80134E5C == 0) {
+        D_80328410 = 0x1C;
+        return;
+    }
+    var_v1 = 8;
+    if (D_80134E58 >= 3) {
+        var_v1 = 6;
+    }
+    D_80328410 = var_v1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800D9080);
+#endif
 INCLUDE_ASM("span_1000", func_800D9134);
+#ifdef NON_MATCHING
+s32 func_800DA9B4(void) {
+    Gfx *temp_v1;
+    s32 *temp_a0;
+    s32 *var_a1;
+    s32 *var_t0;
+    s32 temp_a3;
+    s32 temp_s0_2;
+    s32 temp_v1_2;
+    s32 temp_v1_3;
+    s32 temp_v1_4;
+    s32 var_a2;
+    s32 var_v0;
+    s32 var_v0_2;
+    s32 var_v1;
+    s32 var_v1_2;
+    u32 temp_s0;
+
+    temp_s0 = &D_auto_B03EA970 - &D_auto_B03DFD10;
+    cartDmaRead(&D_auto_B03DFD10, D_803DA800, temp_s0);
+    func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
+    func_801053B0(1U);
+    if (D_80134E5C == 0) {
+        D_80328410 = 0x1C;
+        var_v0_2 = 0 & 0xFF;
+    } else {
+        var_v1 = 8;
+        if (D_80134E58 >= 3) {
+            var_v1 = 6;
+        }
+        D_80328410 = var_v1;
+        var_v0_2 = 0 & 0xFF;
+    }
+    var_v1_2 = 0 & 0xFF;
+    if (var_v0_2 == 0) {
+        do {
+            func_800A8ECC();
+            func_800A8EE0();
+            temp_s0_2 = func_800DAC4C();
+            func_8007D850();
+            D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
+            func_800D9134(D_8007419C);
+            temp_v1 = D_803276D4;
+            D_803276D4 = temp_v1 + 8;
+            temp_v1->words.w0 = 0xB8000000;
+            temp_v1->words.w1 = 0;
+            func_8007EEF8(D_803276D0 + (D_803276D8 * 0x11000));
+            temp_v1_2 = D_803276D8 + 1;
+            D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
+            func_8007968C();
+            func_8007D998();
+            var_v1_2 = temp_s0_2 & 0xFF;
+        } while (!(temp_s0_2 & 0xFF));
+    }
+    if (var_v1_2 == 1) {
+        if (D_80134E5C == 0) {
+            func_800D68D0();
+            var_v0 = 0xB;
+            if (D_auto_80135767 != 0) {
+                (*(s8 *)((u8 *)(D_80134E78) + 8)) = (s8) D_80135674;
+                goto block_17;
+            }
+
+            return var_v0;
+        }
+        var_a2 = 0;
+        if (D_803283C4 > 0) {
+            var_t0 = D_80134020;
+            var_a1 = D_80328400;
+            do {
+                temp_a3 = *var_a1;
+                if (temp_a3 == 4) {
+                    temp_v1_3 = var_a2 + 1;
+                    temp_v1_4 = temp_v1_3 + (D_80328400[temp_v1_3] == 4);
+                    temp_a0 = &D_80328400[temp_v1_4];
+                    *var_a1 = *temp_a0;
+                    *var_t0 = D_80134020[temp_v1_4];
+                    *temp_a0 = temp_a3;
+                }
+                var_t0 += 1;
+                var_a2 += 1;
+                var_a1 += 1;
+            } while (var_a2 < D_803283C4);
+        }
+block_17:
+        return 0xB;
+    }
+    var_v0 = (-(D_80134E5C == 4) & 7) | 4;
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800DA9B4);
+#endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "span_1000/code_800ABFD0.h"
@@ -245,7 +367,58 @@ void func_800DCFCC(u32 arg0, u8 *arg1) {
     arg1[10] = 0;
 }
 
+#ifdef NON_MATCHING
+s32 func_800DD0DC(u8 *arg0, s32 *arg1) {
+    s32 var_a1;
+    s32 var_a2;
+    s32 var_s1;
+    s32 var_s2;
+    s32 var_v1;
+    u8 *var_a0;
+
+    var_s2 = 0;
+    var_s1 = 0;
+    if (arg0 != NULL) {
+        if (func_8011D3DC(arg0) >= 0xAU) {
+            var_a2 = 0;
+            var_a0 = arg0;
+loop_3:
+            var_a1 = 0;
+            var_v1 = 0;
+            do {
+                if (*var_a0 == D_80135778[var_v1]) {
+                    if (var_a2 < 8) {
+                        var_s2 += var_v1 << ((7 - var_a2) * 4);
+                    } else {
+                        var_s1 += var_v1 << ((9 - var_a2) * 4);
+                    }
+                    var_a1 = 1;
+                }
+                var_v1 += 1;
+            } while (var_v1 < 0x10);
+            var_a2 += 1;
+            if (var_a1 != 0) {
+                var_a0 += 1;
+                if (var_a2 >= 0xA) {
+                    if ((var_s1 ^ 0xB2) == (((var_s2 * 0x19660D) + 0x5F) & 0xFF)) {
+                        *arg1 = var_s2 ^ 0xEFF8DF2B;
+                        return 0;
+                    }
+                    goto block_14;
+                }
+                goto loop_3;
+            }
+            goto block_14;
+        }
+
+        return -1;
+    }
+block_14:
+    return -1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800DD0DC);
+#endif
 #include "shared/bt_span_1000_code_800D1AD0.h"
 #include "game/sys_80076000.h"
 

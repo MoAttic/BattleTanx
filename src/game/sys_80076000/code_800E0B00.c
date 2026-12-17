@@ -1,3 +1,11 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_navigation_mesh.h"
+#endif
 #include "include_asm.h"
 #include "shared/bt_navigation_mesh.h"
 
@@ -363,7 +371,17 @@ void func_800E1710(void *arg0, void *arg1, f32 arg2, void *arg3) {
 INCLUDE_ASM("span_1000", func_800E1710);
 #endif
 
+#ifdef NON_MATCHING
+void func_800E1818(s32 index, u16 *first, u16 *second) {
+    s32 corner = (u16)index % 3;
+    u16 next = index - corner + (corner + 1) % 3;
+
+    *first = D_80135834->corners[(u16)index].vertex;
+    *second = D_80135834->corners[next].vertex;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E1818);
+#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_navigation_mesh.h"
 

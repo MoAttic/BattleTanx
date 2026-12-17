@@ -205,4 +205,8 @@ extern s32 D_80145E10;
 
 extern void func_8011DFE0(s32, s32);
 
+void func_8012059C();
+void func_801204B0();
+void func_8011C3AC();
+
 #endif

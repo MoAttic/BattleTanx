@@ -1,3 +1,11 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "game/cart_boot.h"
+#endif
 #include "include_asm.h"
 
 #include <ultra64.h>
@@ -177,7 +185,79 @@ void func_800EC7A8(f32 out[4][4], s32 offset) {
     }
 }
 
+#ifdef NON_MATCHING
+s32 func_800EC8C4(void) {
+    struct {
+        f32 sp18;
+        s32 sp1C;
+        f32 sp20;
+    } local;
+    DemoEvent *temp_a0_2;
+    DemoEvent *temp_a0_3;
+    s32 temp_a0;
+    s32 temp_v0;
+    s32 var_a3;
+
+    if (D_80137900 == 0) {
+        return 0;
+    }
+    temp_a0 = D_8033B5F0 + 1;
+    if (D_8033B5F0 == (D_8033B600.frameCount - 1)) {
+        D_80137900 = 0;
+        return -1;
+    }
+    D_8033B5F0 = temp_a0;
+    if (temp_a0 == (D_8033B600.frameCount - 0x14)) {
+        D_8033B628 = temp_a0;
+        D_8033B62C = 0x10;
+    }
+    if (D_8033B628 >= 0) {
+        var_a3 = (temp_a0 - D_8033B628) * D_8033B62C;
+        if (((D_8033B62C * 3) + 0xFF) < var_a3) {
+            func_8008054C(0, 0, 0, 0xFF, 0);
+            D_80137900 = 0;
+            return -1;
+        }
+        if (var_a3 >= 0x100) {
+            var_a3 = 0xFF;
+        }
+        func_8008054C(0, 0, 0, var_a3 & 0xFF, 0);
+        goto block_12;
+    }
+block_12:
+    if (D_8033B624 >= 0) {
+        temp_v0 = D_8033B624 + 1;
+        if (D_8033B620[D_8033B624].frame == (D_8033B5F0 - 1)) {
+            D_8033B624 = temp_v0;
+            if (temp_v0 == D_auto_8033B60C) {
+                D_8033B624 = -1;
+            }
+        }
+        if (D_8033B624 >= 0) {
+            temp_a0_2 = &D_8033B620[D_8033B624];
+            if (temp_a0_2->frame == D_8033B5F0) {
+                if (temp_a0_2->kind == 1) {
+                    local.sp18 = (f32) temp_a0_2->x;
+                    local.sp1C = 0;
+                    local.sp20 = (f32) temp_a0_2->z;
+                    func_800ED8C0((Unknown800ED8C0 *) &local.sp18, (s32) temp_a0_2->value);
+                    if (D_8033B620[D_8033B624].value == 0xD) {
+                        func_80085B4C(6, local.sp18, local.sp20);
+                    }
+                }
+                temp_a0_3 = &D_8033B620[D_8033B624];
+                if (temp_a0_3->kind == 3) {
+                    D_80137908 = (s32) temp_a0_3->value;
+                }
+            }
+        }
+    }
+    D_8033B61C = (f32 (*)[3]) &D_8033B618[D_8033B5F0 * D_8033B5F4];
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800EC8C4);
+#endif
 #include "game/sys_80076000.h"
 
 

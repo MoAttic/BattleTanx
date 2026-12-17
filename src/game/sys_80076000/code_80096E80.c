@@ -1,3 +1,10 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#endif
 #include "include_asm.h"
 #include "shared/bt_unit.h"
 
@@ -18,7 +25,25 @@ void func_80096E80(f32 x, f32 y, u16 flags, u32 shape, AreaBox *box, f32 scale)
     }
 }
 
+#ifdef NON_MATCHING
+s32 func_80096FC8(void *arg0, s32 arg1) {
+    s32 var_v0;
+
+    var_v0 = 0;
+    if ((*(u8 *)((u8 *)((arg1 + (D_801260A0[(*(u16 *)((u8 *)(arg0) + 0x16))] * 0x14))) + 0xC8)) != 0) {
+        var_v0 = 0;
+        if (!((*(u8 *)((u8 *)(arg0) + 0x23)) & 2)) {
+            var_v0 = 1;
+            if (func_8007AAF4()->unk0 == 9U) {
+                var_v0 = 0;
+            }
+        }
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_80096FC8);
+#endif
 INCLUDE_ASM("span_1000", func_80097038);
 #include "shared/bt_menu_render.h"
 #include "shared/bt_records.h"
@@ -73,7 +98,7 @@ void func_80097B7C(void) {
 
     var_s1 = 0;
     do {
-        unit = func_800A03B8((s16)var_s1);
+        unit = unitGetRecord((s16)var_s1);
         if (unit->visible != 0) {
             temp_a0 = unit->value458;
             if (temp_a0 != -1) {

@@ -202,3 +202,78 @@ to = "aiScorePlayerLinks"
 op = "name"
 from = "func_800E7804"
 to = "aiScoreVisibleUnit"
+
+[[step]]
+op = "name"
+from = "func_8008AFE4"
+to = "effectTakeFreeSlot"
+
+[[step]]
+op = "name"
+from = "func_800A03B8"
+to = "unitGetRecord"
+
+[[step]]
+op = "name"
+from = "func_800E52A0"
+to = "unitFindPairing"
+
+[[step]]
+op = "name"
+from = "func_800E6FF8"
+to = "aiSetObjective"
+
+[[step]]
+op = "name"
+from = "func_800E8EB4"
+to = "aiScoreLinkedAlly"
+
+[[step]]
+op = "name"
+from = "func_800E8F1C"
+to = "aiScoreLinkedOpponent"
+
+[[step]]
+op = "name"
+from = "func_800E8F84"
+to = "aiScoreLinkedHeading"
+
+[[step]]
+op = "name"
+from = "func_800E96C0"
+to = "aiScoreDeadline"
+
+[[step]]
+op = "name"
+from = "func_800E9660"
+to = "aiScoreElapsedTicks"
+
+[[step]]
+op = "name"
+from = "func_800E9720"
+to = "aiEvaluateScore"
+
+[[step]]
+op = "name"
+from = "func_801146A0"
+to = "matrixPackFixed"
+
+[[step]]
+op = "name"
+from = "func_80114858"
+to = "matrixUnpackFixed"
+
+[[step]]
+op = "name"
+from = "func_800E1A20"
+to = "unitDistanceToPoint"
+
+[[step]]
+op = "name"
+from = "func_800A7F3C"
+to = "matrixMultiply4x4"
+
+[[step]]
+op = "name"
+from = "func_800A7FC0"
+to = "matrixMultiply3x3"

@@ -262,7 +262,7 @@ func_80088CF0	0x80088cf0	8220	func	game/sys_80076000/code_80088590.c
 func_8008AD10	0x8008ad10	208	func	game/sys_80076000/code_8008AD10.c
 func_8008ADE0	0x8008ade0	56	func	game/sys_80076000/code_8008ADE0.c
 func_8008AE18	0x8008ae18	460	func	game/sys_80076000/code_8008ADE0.c
-func_8008AFE4	0x8008afe4	76	func	game/sys_80076000/code_8008ADE0.c
+effectTakeFreeSlot	0x8008afe4	76	func	game/sys_80076000/code_8008ADE0.c
 func_8008B030	0x8008b030	80	func	game/sys_80076000/code_8008ADE0.c
 func_8008B080	0x8008b080	368	func	game/sys_80076000/code_8008ADE0.c
 func_8008B1F0	0x8008b1f0	216	func	game/sys_80076000/code_8008ADE0.c
@@ -425,7 +425,7 @@ func_8009FEE0	0x8009fee0	596	func	game/sys_80076000/code_8009FB8C.c
 func_800A0134	0x800a0134	228	func	game/sys_80076000/code_8009FB8C.c
 func_800A0218	0x800a0218	356	func	game/sys_80076000/code_8009FB8C.c
 func_800A0380	0x800a0380	56	func	game/sys_80076000/code_8009FB8C.c
-func_800A03B8	0x800a03b8	64	func	game/sys_80076000/code_8009FB8C.c
+unitGetRecord	0x800a03b8	64	func	game/sys_80076000/code_8009FB8C.c
 func_800A0400	0x800a0400	240	func	game/sys_80076000/code_800A0400.c
 func_800A04F0	0x800a04f0	60	func	game/sys_80076000/code_800A0400.c
 func_800A052C	0x800a052c	116	func	game/sys_80076000/code_800A0400.c
@@ -527,8 +527,8 @@ func_800A7C7C	0x800a7c7c	148	func	game/sys_80076000/code_800A7ABC.c
 func_800A7D10	0x800a7d10	172	func	game/sys_80076000/code_800A7ABC.c
 func_800A7DBC	0x800a7dbc	272	func	game/sys_80076000/code_800A7ABC.c
 func_800A7ECC	0x800a7ecc	112	func	game/sys_80076000/code_800A7ABC.c
-func_800A7F3C	0x800a7f3c	132	func	game/sys_80076000/code_800A7ABC.c
-func_800A7FC0	0x800a7fc0	116	func	game/sys_80076000/code_800A7ABC.c
+matrixMultiply4x4	0x800a7f3c	132	func	game/sys_80076000/code_800A7ABC.c
+matrixMultiply3x3	0x800a7fc0	116	func	game/sys_80076000/code_800A7ABC.c
 func_800A8034	0x800a8034	444	func	game/sys_80076000/code_800A7ABC.c
 func_800A81F0	0x800a81f0	76	func	game/sys_80076000/code_800A7ABC.c
 func_800A823C	0x800a823c	124	func	game/sys_80076000/code_800A7ABC.c
@@ -836,7 +836,7 @@ func_800E18B0	0x800e18b0	264	func	game/sys_80076000/code_800E0B00.c
 meshDisableKind	0x800e19b8	36	func	game/sys_80076000/code_800E0B00.c
 meshCellEnabled	0x800e19dc	44	func	game/sys_80076000/code_800E0B00.c
 func_800E1A08	0x800e1a08	12	func	game/sys_80076000/code_800E0B00.c
-func_800E1A20	0x800e1a20	100	func	game/sys_80076000/code_800E1A20.c
+unitDistanceToPoint	0x800e1a20	100	func	game/sys_80076000/code_800E1A20.c
 func_800E1A84	0x800e1a84	380	func	game/sys_80076000/code_800E1A20.c
 func_800E1C00	0x800e1c00	308	func	game/sys_80076000/code_800E1A20.c
 func_800E1D40	0x800e1d40	400	func	game/sys_80076000/code_800E1A20.c
@@ -906,7 +906,7 @@ func_800E5198	0x800e5198	8	func	game/sys_80076000/code_800E4820.c
 func_800E51A0	0x800e51a0	24	func	game/sys_80076000/code_800E4820.c
 func_800E51B8	0x800e51b8	8	func	game/sys_80076000/code_800E4820.c
 func_800E51C0	0x800e51c0	220	func	game/sys_80076000/code_800E4820.c
-func_800E52A0	0x800e52a0	136	func	game/sys_80076000/code_800E52A0.c
+unitFindPairing	0x800e52a0	136	func	game/sys_80076000/code_800E52A0.c
 func_800E5328	0x800e5328	836	func	game/sys_80076000/code_800E52A0.c
 func_800E566C	0x800e566c	28	func	game/sys_80076000/code_800E52A0.c
 func_800E5688	0x800e5688	40	func	game/sys_80076000/code_800E52A0.c
@@ -941,7 +941,7 @@ func_800E6FA0	0x800e6fa0	8	func	game/sys_80076000/code_800E6CA4.c
 func_800E6FA8	0x800e6fa8	8	func	game/sys_80076000/code_800E6CA4.c
 func_800E6FB0	0x800e6fb0	40	func	game/sys_80076000/code_800E6CA4.c
 func_800E6FD8	0x800e6fd8	32	func	game/sys_80076000/code_800E6CA4.c
-func_800E6FF8	0x800e6ff8	108	func	game/sys_80076000/code_800E6CA4.c
+aiSetObjective	0x800e6ff8	108	func	game/sys_80076000/code_800E6CA4.c
 func_800E7064	0x800e7064	76	func	game/sys_80076000/code_800E6CA4.c
 func_800E70B0	0x800e70b0	20	func	game/sys_80076000/code_800E6CA4.c
 func_800E70C4	0x800e70c4	24	func	game/sys_80076000/code_800E6CA4.c
@@ -1026,9 +1026,9 @@ func_800E8DAC	0x800e8dac	80	func	game/sys_80076000/code_800E8740.c
 func_800E8DFC	0x800e8dfc	96	func	game/sys_80076000/code_800E8DFC.c
 func_800E8E5C	0x800e8e5c	40	func	game/sys_80076000/code_800E8DFC.c
 func_800E8E84	0x800e8e84	48	func	game/sys_80076000/code_800E8DFC.c
-func_800E8EB4	0x800e8eb4	104	func	game/sys_80076000/code_800E8DFC.c
-func_800E8F1C	0x800e8f1c	104	func	game/sys_80076000/code_800E8DFC.c
-func_800E8F84	0x800e8f84	132	func	game/sys_80076000/code_800E8DFC.c
+aiScoreLinkedAlly	0x800e8eb4	104	func	game/sys_80076000/code_800E8DFC.c
+aiScoreLinkedOpponent	0x800e8f1c	104	func	game/sys_80076000/code_800E8DFC.c
+aiScoreLinkedHeading	0x800e8f84	132	func	game/sys_80076000/code_800E8DFC.c
 func_800E9008	0x800e9008	144	func	game/sys_80076000/code_800E8DFC.c
 func_800E9098	0x800e9098	40	func	game/sys_80076000/code_800E8DFC.c
 func_800E90C0	0x800e90c0	40	func	game/sys_80076000/code_800E8DFC.c
@@ -1048,9 +1048,9 @@ func_800E9538	0x800e9538	56	func	game/sys_80076000/code_800E9538.c
 func_800E9570	0x800e9570	56	func	game/sys_80076000/code_800E9538.c
 func_800E95A8	0x800e95a8	88	func	game/sys_80076000/code_800E95A8.c
 func_800E9600	0x800e9600	96	func	game/sys_80076000/code_800E95A8.c
-func_800E9660	0x800e9660	96	func	game/sys_80076000/code_800E95A8.c
-func_800E96C0	0x800e96c0	96	func	game/sys_80076000/code_800E95A8.c
-func_800E9720	0x800e9720	208	func	game/sys_80076000/code_800E95A8.c
+aiScoreElapsedTicks	0x800e9660	96	func	game/sys_80076000/code_800E95A8.c
+aiScoreDeadline	0x800e96c0	96	func	game/sys_80076000/code_800E95A8.c
+aiEvaluateScore	0x800e9720	208	func	game/sys_80076000/code_800E95A8.c
 func_800E97F0	0x800e97f0	48	func	game/sys_80076000/code_800E97F0.c
 func_800E9820	0x800e9820	52	func	game/sys_80076000/code_800E97F0.c
 func_800E9854	0x800e9854	24	func	game/sys_80076000/code_800E97F0.c
@@ -1490,10 +1490,10 @@ __osContRamWrite	0x80114190	540	func	sdk/libultra/code_80113E10.c
 __osPackRamWriteData	0x801143ac	372	func	sdk/libultra/code_80113E10.c
 __osContAddressCrc	0x80114520	176	func	sdk/libultra/code_80114520.c
 __osContDataCrc	0x801145d0	208	func	sdk/libultra/code_80114520_801145D0.c
-func_801146A0	0x801146a0	256	func	sdk/libultra/code_80114520_801146A0.c
+matrixPackFixed	0x801146a0	256	func	sdk/libultra/code_80114520_801146A0.c
 func_801147A0	0x801147a0	136	func	sdk/libultra/code_80114520_801147A0.c
 func_80114828	0x80114828	48	func	sdk/libultra/code_80114520_801147A0.c
-func_80114858	0x80114858	280	func	sdk/libultra/code_80114520_80114858.c
+matrixUnpackFixed	0x80114858	280	func	sdk/libultra/code_80114520_80114858.c
 func_80114970	0x80114970	560	func	sdk/libultra/code_80114970.c
 func_80114BA0	0x80114ba0	96	func	sdk/libultra/code_80114970.c
 func_80114C00	0x80114c00	1156	func	sdk/libultra/code_80114C00.c

@@ -1,6 +1,44 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_span_1000_code_80119530.h"
+#include "game/sys_8011C210.h"
+#endif
 #include "include_asm.h"
 
+#ifdef NON_MATCHING
+void func_80119FE0(void *arg0) {
+    struct {
+        s32 sp20;
+        s32 sp24;
+        s16 sp28;
+        u8 reserved2A[0xE];
+    } local;
+    s32 temp_a2;
+    s32 temp_v0;
+
+    temp_a2 = (*(s32 *)((u8 *)(arg0) + 0x18));
+    if (((*(s32 *)((u8 *)(arg0) + 0x2C)) == 1) && (temp_a2 != 0)) {
+        local.sp20 = temp_a2;
+        if (func_801199A0(temp_a2, &local.sp24, temp_a2, arg0) != 0) {
+            if (((*(s32 *)((u8 *)(arg0) + 0x84)) != 0) && ((func_80119568(local.sp20) + local.sp24) >= (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x80))) + 8)))) {
+                func_8011954C(local.sp20, (*(s32 *)((u8 *)(arg0) + 0x7C)));
+                temp_v0 = (*(s32 *)((u8 *)(arg0) + 0x84));
+                if (temp_v0 != -1) {
+                    (*(s32 *)((u8 *)(arg0) + 0x84)) = (s32) (temp_v0 - 1);
+                }
+            }
+            local.sp28 = 0;
+            func_8011B60C(arg0 + 0x48, &local.sp28, (*(s32 *)((u8 *)(arg0) + 0x24)) * local.sp24);
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80119FE0);
+#endif
 
 #ifdef NON_MATCHING
 #include <ultra64.h>

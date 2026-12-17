@@ -1,6 +1,51 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_externs.h"
+#include "span_1000/code_80078E30.h"
+#endif
 #include "include_asm.h"
 
+#ifdef NON_MATCHING
+void func_80077B10(QueryObject *arg0, s32 arg1, QueryResult *arg2, s32 arg3) {
+    f32 sp30[16];
+    struct {
+        s32 sp28;
+        s32 sp2C;
+    } local;
+    f32 temp_f20;
+    s32 temp_v1;
+
+    temp_f20 = D_80071070;
+    (*(s32 *)((u8 *)(arg0) + 8)) = 0x25;
+    arg0->prefix[0x14] = 0x40;
+    (*(s32 *)((u8 *)(arg0) + 0xC)) = arg1;
+    (*(s32 *)((u8 *)(arg0) + 0x10)) = arg1;
+    arg0->index = arg2;
+    (*(s32 *)((u8 *)(arg0) + 0x1C)) = arg3;
+    (*(s32 *)((u8 *)(arg0) + 0x90)) = -1;
+    (*(f32 *)((u8 *)(arg0) + 0x20)) = temp_f20;
+    func_800A7650((f32 (*)[4]) &sp30[0]);
+    local.sp28 = arg3;
+    local.sp2C = 0;
+    temp_v1 = arg2->kind;
+    if (D_802C3804[temp_v1].callback != NULL) {
+        D_802C3804[temp_v1].callback(arg2, arg0, 1, &local.sp28, &sp30[0]);
+    }
+    func_800A7D10((f32 (*)[4]) &sp30[0], arg1, arg0 + 0x30);
+    func_800A7D10((f32 (*)[4]) &sp30[0], arg1 + 0xC, arg0 + 0x24);
+    (*(s32 *)((u8 *)(arg0) + 0x3C)) = 0;
+    (*(f32 *)((u8 *)(arg0) + 0x40)) = temp_f20;
+    (*(s32 *)((u8 *)(arg0) + 0x44)) = 0;
+    (*(s16 *)((u8 *)(arg0) + 0x8C)) = 0;
+    func_80113460(arg0 + 0x48, (*(s32 *)((u8 *)(arg0) + 0x30)), (*(s32 *)((u8 *)(arg0) + 0x34)), (*(s32 *)((u8 *)(arg0) + 0x38)), (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x28)), (*(f32 *)((u8 *)(arg0) + 0x2C)), (*(s32 *)((u8 *)(arg0) + 0x3C)), (*(f32 *)((u8 *)(arg0) + 0x40)), (*(s32 *)((u8 *)(arg0) + 0x44)));
+}
+#else
 INCLUDE_ASM("span_1000", func_80077B10);
+#endif
 INCLUDE_ASM("span_1000", func_80077C78);
 INCLUDE_ASM("span_1000", func_80077E94);
 #include "game/sys_80076000.h"
@@ -132,4 +177,25 @@ void func_80078D90(Unknown80078CF8 *record, s32 unused, s32 enabled,
     }
 }
 INCLUDE_ASM("span_1000", func_80078E2C);
+#ifdef NON_MATCHING
+void func_80078E30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    OSThread *temp_s0;
+
+    osCreateMesgQueue(&D_8014E0D0, (void **) (D_8014E0D0 + 0x18), 8);
+    osCreateViManager(0xFE);
+    osViSetMode(((arg2 & 0xFF) * 0x50) + &D_auto_801462A0);
+    osViSetSpecialFeatures(0x42U);
+    osViBlack(1U);
+    osSetEventMesg(4U, &D_8014E0D0, (void *)0x29B);
+    osSetEventMesg(9U, &D_8014E0D0, (void *)0x29C);
+    osSetEventMesg(0xEU, &D_8014E0D0, (void *)0x29E);
+    osViSetEvent(&D_8014E0D0, (void *)0x29A, arg3 & 0xFF);
+    D_auto_8014E2BC = (s16) arg4;
+    func_8007902C((Unknown8007902C *) &D_8014E0D0);
+    temp_s0 = D_8014E0D0 + 0x38;
+    osCreateThread(temp_s0, arg0, (void (*)(void *)) func_80078F70, &D_8014E0D0, &D_801502E0, arg1);
+    osStartThread(temp_s0);
+}
+#else
 INCLUDE_ASM("span_1000", func_80078E30);
+#endif

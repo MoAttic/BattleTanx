@@ -1,3 +1,10 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#endif
 #include <ultra64.h>
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
@@ -651,7 +658,98 @@ void func_80084F4C(void *table, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
     func_80082D60(table, a1, a2, a3, a4, a5, a6, a7, 0xF);
 }
 
+#ifdef NON_MATCHING
+void func_80084F90(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 arg4, f32 arg5, u16 arg6, Gfx *arg7, s32 arg8, f32 arg9) {
+    u16 sp2E;
+    Gfx *temp_s4;
+    SceneView *temp_a3;
+    f32 temp_f0;
+    f32 temp_f12;
+    f32 temp_f14;
+    f32 temp_f2;
+    s32 temp_a0;
+    s32 temp_v0;
+    s32 var_s0;
+    s32 var_s0_2;
+    s32 var_s0_3;
+    s32 var_s1;
+    s32 var_s1_2;
+    s32 var_s1_3;
+    s32 var_s2;
+    s32 var_v0;
+    s32 var_v0_2;
+    s32 var_v0_3;
+    void *temp_a2;
+    void *temp_s2;
+
+    var_s2 = 0;
+    sp2E = arg6;
+    temp_v0 = func_8007AAA0();
+    var_s0 = 0;
+    if (temp_v0 > 0) {
+        var_s1 = 0x584;
+        do {
+            temp_f12 = (*(f32 *)((u8 *)(arg2) + 0));
+            temp_a3 = arg0 + var_s1;
+            temp_f0 = temp_a3->x - temp_f12;
+            temp_f14 = (*(f32 *)((u8 *)(arg2) + 8));
+            temp_f2 = temp_a3->z - temp_f14;
+            var_v0 = 0;
+            if (((temp_f0 * temp_f0) + (temp_f2 * temp_f2)) < (f32) D_801C9174) {
+                var_v0 = 1;
+            }
+            if ((var_v0 != 0) && (func_800941E0(temp_f12, temp_f14, arg9, temp_a3) == 0)) {
+                var_s2 |= 1 << var_s0;
+            }
+            var_s0 += 1;
+            var_s1 += 0x2C;
+        } while (var_s0 < temp_v0);
+    }
+    temp_a0 = var_s2 & 0xFF;
+    if ((temp_a0 != 0) && (arg1 != -1)) {
+        temp_s2 = (*(s32 *)((u8 *)(arg0) + 0x574)) + ((*(u16 *)((u8 *)(((*(s32 *)((u8 *)(arg0) + 0x570)) + (arg1 * 0xC))) + 2)) * 4);
+        if (arg8 > 0) {
+            var_s1_2 = 0;
+            if ((s32) (*(u8 *)((u8 *)(temp_s2) + 0)) > 0) {
+loop_13:
+                var_s0_2 = 0;
+                temp_s4 = func_8008067C(arg7, arg8, (*(s32 *)((u8 *)(arg0) + 0x580)) + ((*(s32 *)((u8 *)(((*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s2) + 2)) + var_s1_2) * 0xC))) + 4)) * 8));
+                var_v0_2 = temp_a0 >> 0;
+                do {
+                    if (var_v0_2 & 1) {
+                        func_80080910((*(s32 *)((u8 *)(arg0) + 0x57C)) + (*(s32 *)((*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s2) + 2)) + var_s1_2) * 0xC)) * 8), temp_s4, arg2, arg4, arg5, (s32) sp2E, var_s0_2, arg3);
+                    }
+                    var_s0_2 += 1;
+                    var_v0_2 = temp_a0 >> var_s0_2;
+                } while (var_s0_2 < 4);
+                var_s1_2 += 1;
+                if (var_s1_2 < (s32) (*(u8 *)((u8 *)(temp_s2) + 0))) {
+                    goto loop_13;
+                }
+            }
+        } else {
+            var_s0_3 = 0;
+            var_v0_3 = temp_a0 >> 0;
+            do {
+                if (var_v0_3 & 1) {
+                    var_s1_3 = 0;
+                    if ((s32) (*(u8 *)((u8 *)(temp_s2) + 0)) > 0) {
+                        do {
+                            temp_a2 = (*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s2) + 2)) + var_s1_3) * 0xC);
+                            func_80080910((*(s32 *)((u8 *)(arg0) + 0x57C)) + ((*(s32 *)((u8 *)(temp_a2) + 0)) * 8), (*(s32 *)((u8 *)(arg0) + 0x580)) + ((*(s32 *)((u8 *)(temp_a2) + 4)) * 8), arg2, arg4, arg5, (s32) sp2E, var_s0_3, arg3);
+                            var_s1_3 += 1;
+                        } while (var_s1_3 < (s32) (*(u8 *)((u8 *)(temp_s2) + 0)));
+                    }
+                }
+                var_s0_3 += 1;
+                var_v0_3 = temp_a0 >> var_s0_3;
+            } while (var_s0_3 < 4);
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80084F90);
+#endif
 #include "shared/bt_gfx.h"
 #include "game/sys_80076000.h"
 void func_80085290(Gfx *list, s32 count, s32 offset) {
@@ -901,7 +999,15 @@ s32 func_80085D84(f32 arg0, f32 arg1) {
     return var_v0;
 }
 
+#ifdef NON_MATCHING
+void func_80085DE4(s32 arg0) {
+    if (arg0 != -1) {
+        *(s32 *)((*(s32 *)((u8 *)(D_801C9170) + 0x570)) + (arg0 * 0xC)) = 1;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80085DE4);
+#endif
 INCLUDE_ASM("span_1000", func_80085E18);
 #include "game/sys_80076000.h"
 void func_800862B4(void)

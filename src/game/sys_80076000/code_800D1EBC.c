@@ -1,3 +1,9 @@
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "game/cart_boot.h"
 #include "include_asm.h"
 
 #include <ultra64.h>
@@ -169,9 +175,73 @@ INCLUDE_ASM("span_1000", func_800D3D10);
 INCLUDE_ASM("span_1000", func_800D3E28);
 INCLUDE_ASM("span_1000", func_800D4408);
 INCLUDE_ASM("span_1000", func_800D4410);
-INCLUDE_ASM("span_1000", func_800D44CC);
+void func_800D44CC(void) {
+    u32 temp_s0;
+
+    temp_s0 = &D_auto_B04B1300 - D_B04AD7E0;
+    cartDmaRead(D_B04AD7E0, D_803DA800, temp_s0);
+    func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
+    D_auto_8032829C = 0xA;
+    D_auto_80328298 = 0xA;
+    D_auto_80328294 = 0xA;
+    D_auto_80328290 = 0xA;
+}
 INCLUDE_ASM("span_1000", func_800D455C);
+#ifdef NON_MATCHING
+s32 func_800D6060(void) {
+    Gfx *temp_v1;
+    Gfx *temp_v1_3;
+    s32 temp_s0_2;
+    s32 temp_v1_2;
+    s32 temp_v1_4;
+    s32 var_s0;
+    u32 temp_s0;
+
+    temp_s0 = &D_auto_B04B1300 - D_B04AD7E0;
+    cartDmaRead(D_B04AD7E0, D_803DA800, temp_s0);
+    func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
+    D_auto_8032829C = 0xA;
+    D_auto_80328298 = 0xA;
+    D_auto_80328294 = 0xA;
+    D_auto_80328290 = 0xA;
+    do {
+        func_800A8ECC();
+        func_800A8EE0();
+        temp_s0_2 = func_800D64CC();
+        func_8007D850();
+        D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
+        func_800D455C(D_803276D8);
+        temp_v1 = D_803276D4;
+        D_803276D4 = temp_v1 + 8;
+        temp_v1->words.w0 = 0xB8000000;
+        temp_v1->words.w1 = 0;
+        func_8007EEF8(D_803276D0 + (D_803276D8 * 0x11000));
+        temp_v1_2 = D_803276D8 + 1;
+        D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
+        func_8007968C();
+        func_8007D998();
+        var_s0 = 0;
+    } while (!(temp_s0_2 & 0xFF));
+    do {
+        var_s0 += 1;
+        func_8007D850();
+        D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
+        func_800D455C(D_803276D8);
+        temp_v1_3 = D_803276D4;
+        D_803276D4 = temp_v1_3 + 8;
+        temp_v1_3->words.w0 = 0xB8000000;
+        temp_v1_3->words.w1 = 0;
+        func_8007EEF8(D_803276D0 + (D_803276D8 * 0x11000));
+        temp_v1_4 = D_803276D8 + 1;
+        D_803276D8 = temp_v1_4 & -(temp_v1_4 < 3);
+        func_8007968C();
+        func_8007D998();
+    } while (var_s0 < 3);
+    return 5;
+}
+#else
 INCLUDE_ASM("span_1000", func_800D6060);
+#endif
 #include "game/sys_80076000.h"
 static inline u8 find_slot(s32 player, s32 n) {
     u8 i;
@@ -265,9 +335,135 @@ void func_800D6908(void)
     D_803283C0 = func_800D9024();
 }
 
+#ifdef NON_MATCHING
+void func_800D6A54(void) {
+    s32 *var_a0;
+    s32 *var_a2;
+    s32 *var_a3;
+    s32 *var_t0;
+    s32 *var_v1_2;
+    s32 temp_a0;
+    s32 var_a1;
+    s32 var_t1;
+    s32 var_v1;
+    u32 temp_s0;
+
+    temp_s0 = D_B03D6940 - D_B03D16D0;
+    cartDmaRead(D_B03D16D0, D_803DA800, temp_s0);
+    func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
+    temp_a0 = D_80134E58 < 2;
+    var_v1 = 2;
+    if (temp_a0 == 0) {
+        var_v1 = D_80134E58;
+    }
+    D_803283C4 = var_v1;
+    var_t1 = 2;
+    if (temp_a0 == 0) {
+        var_t1 = D_80134E58;
+    }
+    var_a1 = 0;
+    var_a2 = D_801262C0;
+    var_a0 = D_803283D8;
+    var_v1_2 = D_80328400;
+    var_t0 = D_803283C8;
+    var_a3 = D_803283F0;
+    D_803283C0 = var_t1;
+    D_803283E8 = -2;
+    do {
+        *var_a3 = 0;
+        if (var_a1 < D_80134E58) {
+            *var_v1_2 = var_a1;
+            *var_a0 = 0;
+            *var_t0 = 0;
+            *var_a2 = 1;
+        } else {
+            *var_v1_2 = 4;
+            *var_a0 = 2;
+            *var_a2 = 4;
+        }
+        var_a2 += 1;
+        var_a0 += 1;
+        var_v1_2 += 1;
+        var_t0 += 1;
+        var_a1 += 1;
+        var_a3 += 1;
+    } while (var_a1 < 4);
+    if (D_80134E58 == 1) {
+        D_803283C0 = 2;
+        D_auto_803283DC = D_80134E58;
+        D_80328404 = D_80134E58;
+        D_801262C4 = 3;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800D6A54);
+#endif
 INCLUDE_ASM("span_1000", func_800D6BC0);
+#ifdef NON_MATCHING
+s32 func_800D89F4(void) {
+    Gfx *temp_v1;
+    Gfx *temp_v1_3;
+    s32 temp_v1_2;
+    s32 temp_v1_4;
+    s32 var_s0;
+    s32 var_s1;
+    s32 var_v0;
+
+    var_s1 = 0;
+    if (D_80134E58 == D_801352A4) {
+        func_800D6908();
+    } else {
+        func_800D6A54();
+    }
+    D_801352A4 = D_80134E58;
+    var_s0 = 0;
+    if (!(0 & 0xFF)) {
+        do {
+            func_800A8ECC();
+            func_800A8EE0();
+            var_s1 = func_800D8C20();
+            func_8007D850();
+            D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
+            func_800D6BC0(D_803276D8);
+            temp_v1 = D_803276D4;
+            D_803276D4 = temp_v1 + 8;
+            temp_v1->words.w0 = 0xB8000000;
+            temp_v1->words.w1 = 0;
+            func_8007EEF8(D_803276D0 + (D_803276D8 * 0x11000));
+            temp_v1_2 = D_803276D8 + 1;
+            D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
+            func_8007968C();
+            func_8007D998();
+        } while (!(var_s1 & 0xFF));
+        var_s0 = 0;
+    }
+    do {
+        var_s0 += 1;
+        func_8007D850();
+        D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
+        func_800D6BC0(D_803276D8);
+        temp_v1_3 = D_803276D4;
+        D_803276D4 = temp_v1_3 + 8;
+        temp_v1_3->words.w0 = 0xB8000000;
+        temp_v1_3->words.w1 = 0;
+        func_8007EEF8(D_803276D0 + (D_803276D8 * 0x11000));
+        temp_v1_4 = D_803276D8 + 1;
+        D_803276D8 = temp_v1_4 & -(temp_v1_4 < 3);
+        func_8007968C();
+        func_8007D998();
+    } while (var_s0 < 3);
+    if ((var_s1 & 0xFF) != 1) {
+        return 2;
+    }
+    var_v0 = 4;
+    if (D_80134E5C == 4) {
+        var_v0 = 8;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800D89F4);
+#endif
 INCLUDE_ASM("span_1000", func_800D8C20);
 #include "game/sys_80076000.h"
 

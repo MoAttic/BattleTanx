@@ -1,3 +1,10 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#endif
 #include "include_asm.h"
 
 #include <ultra64.h>
@@ -17,7 +24,7 @@ void func_800E4820(u16 slot)
 
     for (i = 0; i < 5; i++) {
         id = members[i];
-        unit = func_800A03B8(id);
+        unit = unitGetRecord(id);
         if (unit->value01 == 0) {
             continue;
         }
@@ -36,7 +43,34 @@ void func_800E4820(u16 slot)
         }
     }
 }
+#ifdef NON_MATCHING
+void func_800E493C(s32 arg0) {
+    AiTeam *temp_s2;
+    s16 temp_s1;
+    s32 var_s0;
+    s32 var_v0;
+    void *temp_v0;
+
+    temp_s2 = &D_8033A980[arg0 & 0xFFFF];
+    if (temp_s2->active != 0) {
+        var_s0 = 0;
+        if (temp_s2->own.unitCount != 0) {
+            var_v0 = 0 & 0xFFFF;
+            do {
+                temp_s1 = (*(s16 *)((u8 *)(&temp_s2->own.entityIds[var_v0]) + 8));
+                temp_v0 = unitGetRecord(temp_s1);
+                if (((*(u8 *)((u8 *)(temp_v0) + 1)) != 0) && ((*(u8 *)((u8 *)(temp_v0) + 0x350)) == 2)) {
+                    func_800EA828(temp_s2, temp_v0, arg0 & 0xFFFF, temp_s1);
+                }
+                var_s0 += 1;
+                var_v0 = var_s0 & 0xFFFF;
+            } while ((u32) (var_s0 & 0xFFFF) < (u16) temp_s2->own.unitCount);
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800E493C);
+#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007A470.h"
 
@@ -75,7 +109,7 @@ void func_800E4D44(Unknown800E4D44 *lists, s16 id)
     for (i = 0; (u32)(i & 0xFFFF) < 5U; i++) {
         index = i & 0xFFFF;
         linkedId = linkedIds[index];
-        func_800A03B8(linkedId);
+        unitGetRecord(linkedId);
         lists->value08[lists->value26] = linkedId;
         lists->value26++;
     }
@@ -110,14 +144,14 @@ void func_800E51C0(void)
     CombatUnit *unit;
 
     fallback = 0;
-    unit = func_800A03B8(player->selectedUnit);
+    unit = unitGetRecord(player->selectedUnit);
     if (unit == 0) {
         own = 0;
     } else {
         own = unit->effect;
     }
     if (D_8013589D < 20) {
-        CombatUnit *selected = func_800A03B8(D_8013589D);
+        CombatUnit *selected = unitGetRecord(D_8013589D);
         D_8013589E = selected->value350;
         if (selected->visible != 0 && D_8013589F != 0) {
             player->camera.anchor = selected->effect;

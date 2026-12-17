@@ -7,7 +7,7 @@ extern void func_80113460(f32 mf[4][4], f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f
                            f32 upX, f32 upY, f32 upZ);
 extern f32 D_800710B4;
 extern void func_800A7744(void *target, s32 value14, s32 zero, s32 value10, u16 flags);
-extern void func_801146A0(s32 source, u32 dest);
+extern void matrixPackFixed(void *source, void *destination);
 extern s32 func_80087634(Unknown80087634_1 *bank, s32 set, s32 hold);
 extern s16 func_800880B4(Unknown80088280_2 *src, Unknown80088280_3 *dst, s32 index);
 extern void func_800A76A0(void *target, void *vector);

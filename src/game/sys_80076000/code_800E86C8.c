@@ -16,5 +16,5 @@ f32 func_800E86F0(AiUnitContext *context) {
 #include "game/sys_80076000.h"
 
 f32 func_800E8718(struct ResetState *context) {
-    return 1.0f - func_800E9720(context, 8192);
+    return 1.0f - aiEvaluateScore(context, 8192);
 }

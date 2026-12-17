@@ -76,4 +76,20 @@ struct CallbackRecord {
     int unk10;
 };
 
+typedef struct AudioQueueEvent {
+    short type;
+    short reserved;
+    union {
+        int words[3];
+        short volume;
+        struct {
+            int slot;
+            union {
+                float pitch;
+                short volume;
+            } value;
+        } sound;
+    } payload;
+} AudioQueueEvent;
+
 #endif

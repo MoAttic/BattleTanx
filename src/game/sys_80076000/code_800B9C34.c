@@ -1,3 +1,11 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "shared/bt_span_1000_code_800F29F0.h"
+#endif
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
@@ -100,5 +108,61 @@ void func_800BB254(void) {
 INCLUDE_ASM("span_1000", func_800BB254);
 #endif
 
+#ifdef NON_MATCHING
+void func_800BB450(void) {
+    Gfx *temp_v0;
+    s32 var_a2;
+    u8 *var_a1;
+
+    temp_v0 = D_803276D4;
+    (*(s32 *)((u8 *)(temp_v0) + 8)) = 0xBA000E02;
+    (*(s32 *)((u8 *)(temp_v0) + 0xC)) = 0x8000;
+    (*(s32 *)((u8 *)(temp_v0) + 0x1C)) = -1;
+    temp_v0->words.w0 = 0xB900031D;
+    temp_v0->words.w1 = 0x504240;
+    (*(s32 *)((u8 *)(temp_v0) + 0x10)) = 0xFC119623;
+    (*(s32 *)((u8 *)(temp_v0) + 0x14)) = 0xFF2FFFFF;
+    (*(s32 *)((u8 *)(temp_v0) + 0x18)) = 0xFA000101;
+    (*(s32 *)((u8 *)(temp_v0) + 0x20)) = 0xFD100000;
+    (*(s32 *)((u8 *)(temp_v0) + 0x28)) = 0xE8000000;
+    (*(s32 *)((u8 *)(temp_v0) + 0x34)) = 0x07000000;
+    (*(s32 *)((u8 *)(temp_v0) + 0x38)) = 0xE6000000;
+    (*(s32 *)((u8 *)(temp_v0) + 0x40)) = 0xF0000000;
+    (*(s32 *)((u8 *)(temp_v0) + 0x48)) = 0xE7000000;
+    D_803276D4 = temp_v0 + 8;
+    D_803276D4 = temp_v0 + 0x10;
+    D_803276D4 = temp_v0 + 0x18;
+    D_803276D4 = temp_v0 + 0x20;
+    D_803276D4 = temp_v0 + 0x28;
+    D_803276D4 = temp_v0 + 0x30;
+    (*(s32 *)((u8 *)(temp_v0) + 0x2C)) = 0;
+    (*(s32 *)((u8 *)(temp_v0) + 0x30)) = 0xF5000100;
+    (*(s32 *)((u8 *)(temp_v0) + 0x3C)) = 0;
+    (*(s32 *)((u8 *)(temp_v0) + 0x44)) = 0x073FC000;
+    (*(s32 *)((u8 *)(temp_v0) + 0x4C)) = 0;
+    D_803276D4 = temp_v0 + 0x38;
+    (*(u8 **)((u8 *)(temp_v0) + 0x24)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x20))];
+    D_803276D4 = temp_v0 + 0x40;
+    D_803276D4 = temp_v0 + 0x48;
+    D_803276D4 = temp_v0 + 0x50;
+    func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x20))] + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073424, D_80073424);
+    func_8010698C(&D_803276D4);
+    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+    func_8010552C(0, 0x96);
+    switch (D_auto_80327C08) {
+    case 0:
+        var_a1 = &D_80133394;
+        var_a2 = 4;
+block_5:
+        func_80105D90(&D_803276D4, var_a1, var_a2, 0xC, 0, 0x140);
+        return;
+    case 1:
+        var_a1 = &D_80133418;
+        var_a2 = 5;
+        goto block_5;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800BB450);
+#endif
 INCLUDE_ASM("span_1000", func_800BB69C);

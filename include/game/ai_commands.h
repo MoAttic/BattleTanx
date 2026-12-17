@@ -56,4 +56,11 @@ extern const f32 D_80074854;
 extern const f32 D_80074858;
 extern const f32 D_auto_8007485C;
 
+struct ResetState;
+typedef f32 (*AiScoreFunction)(struct ResetState *context);
+extern AiScoreFunction D_801358C0[];
+extern AiScoreFunction D_auto_80135920[];
+extern AiScoreFunction D_auto_80135980[];
+extern u8 D_auto_8033B450[20][20];
+
 #endif

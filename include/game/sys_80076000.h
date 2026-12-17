@@ -163,7 +163,7 @@ extern s32 func_800E6970(struct ResetState *context);
 
 extern s32 func_800E6C5C(struct ResetState *);
 
-extern s32 func_800E6FF8(s32);
+extern s32 aiSetObjective(struct ResetState *context);
 
 extern s32 func_800E7448(struct ResetState *context);
 extern s32 func_800E73BC(struct ResetState *);
@@ -1403,7 +1403,7 @@ void func_8008B030(EffectSlot *node);
 
 extern s32 func_800E2D40(void *member);
 
-extern f32 func_800E9720(struct ResetState *context, s32 key);
+extern f32 aiEvaluateScore(struct ResetState *context, s32 key);
 
 extern s32 D_80125C40;
 
@@ -1524,7 +1524,7 @@ extern s32 func_8010DAA0(Unknown80090A0C_1 *pos, s32 tag);
 extern f32 D_800745D0;
 extern f32 func_800E0D54(void *from, void *to);
 
-extern void func_800A7F3C(f32 first[4][4], f32 second[4][4], f32 output[4][4]);
+extern void matrixMultiply4x4(f32 first[4][4], f32 second[4][4], f32 output[4][4]);
 extern f32 func_800A7DBC(void *matrix, void *in, void *out);
 s32 func_8009453C(f32 *point, f32 *screen, s32 index);
 

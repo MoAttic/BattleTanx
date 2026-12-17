@@ -1,3 +1,13 @@
+#ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
+#include "game/ai_commands.h"
+#include "shared/bt_span_1000_code_800E0B00.h"
+#include "span_1000/code_800E21E4.h"
+#endif
 #include "game/mapped_calls.h"
 #include "include_asm.h"
 
@@ -113,10 +123,10 @@ s32 func_800E2D40(void *arg)
 
     switch ((u32)member->state) {
     case 6:
-        distance = func_800E1A20(member, member->targetPoint);
+        distance = unitDistanceToPoint(member, member->targetPoint);
         break;
     case 7:
-        distance = func_800E1A20(member, member->targetPoint);
+        distance = unitDistanceToPoint(member, member->targetPoint);
         break;
     case 5:
         distance = func_800E0D54(member->position, member->leader->position);
@@ -205,11 +215,11 @@ void func_800E34B4(TargetSelection *arg0, s16 arg1, s16 arg2) {
     CombatUnit *temp_v0;
     f32 *ordered_value;
     if (arg2 != 0xFF) {
-        func_800A03B8(arg1);
+        unitGetRecord(arg1);
         (void)(arg2 << 0x10);
-        temp_v0 = func_800A03B8(arg2);
+        temp_v0 = unitGetRecord(arg2);
         arg0->unit = temp_v0;
-        arg0->value14 = func_800E52A0(arg1, arg2);
+        arg0->value14 = unitFindPairing(arg1, arg2);
         arg0->point.x = temp_v0->position[0];
         ordered_value = &arg0->point.z;
         *ordered_value = temp_v0->position[2];
@@ -243,7 +253,7 @@ typedef struct Record800E3554B {
 s32 func_800E3554(s32 arg0, s16 arg1) {
     Record800E3554B *temp_v0;
 
-    temp_v0 = func_800E1C00(func_800A03B8(arg1));
+    temp_v0 = func_800E1C00(unitGetRecord(arg1));
     if (temp_v0 == NULL) {
         ((Record800E3554A *)arg0)->value00 = 0;
         ((Record800E3554A *)arg0)->value04 = 0;
@@ -292,8 +302,8 @@ void func_800E36FC(void *arg0, s16 arg1, s16 arg2) {
     Record800E36FCA *arg0Record = arg0;
     s32 temp_s0;
 
-    temp_s0 = func_800A03B8(arg1, arg1 << 0x10);
-    arg0Record->value14 = func_800A03B8(arg2);
+    temp_s0 = unitGetRecord(arg1, arg1 << 0x10);
+    arg0Record->value14 = unitGetRecord(arg2);
     arg0Record->value10 = (s8) arg1;
     arg0Record->value11 = 0;
     arg0Record->value04 = 0;
@@ -305,7 +315,100 @@ void func_800E36FC(void *arg0, s16 arg1, s16 arg2) {
 INCLUDE_ASM("span_1000", func_800E36FC);
 #endif
 
+#ifdef NON_MATCHING
+void *func_800E377C(s32 arg0, void *arg1, s32 arg2) {
+    struct {
+        f32 sp18;
+        f32 sp1C;
+        f32 sp20;
+        f32 sp24;
+    } local;
+    AiTeam *temp_s1;
+    PlayerRecord *var_a1;
+    f32 temp_f0;
+    f32 temp_f10;
+    f32 temp_f2;
+    f32 temp_f4;
+    f32 temp_f4_2;
+    f32 temp_f6;
+    s32 var_s0;
+    s32 var_s2;
+    s32 var_v0;
+    u16 temp_a0;
+    void *temp_v0;
+
+    var_a1 = NULL;
+    var_s2 = 0;
+    temp_a0 = arg0 & 0xFFFF;
+    if (temp_a0 != 0xFF) {
+        var_a1 = playerGetRecord(temp_a0);
+        if (var_a1->pointCount == 0) {
+            temp_s1 = &D_8033A980[var_a1->team];
+            var_s0 = 0;
+            if ((u16) temp_s1->own.entityCount > 0U) {
+                var_v0 = 0 & 0xFFFF;
+loop_4:
+                var_a1 = playerGetRecord((u16) temp_s1->own.entityIds[var_v0]);
+                if (var_a1->pointCount == 0) {
+                    var_s0 += 1;
+                    var_v0 = var_s0 & 0xFFFF;
+                    if ((u32) (var_s0 & 0xFFFF) >= (u16) temp_s1->own.entityCount) {
+                        goto block_6;
+                    }
+                    goto loop_4;
+                }
+                goto block_7;
+            }
+block_6:
+            if (var_a1->pointCount != 0) {
+                goto block_7;
+            }
+        } else {
+block_7:
+            var_s2 = var_a1->pointId;
+        }
+    }
+    if (var_s2 == 0) {
+        if (arg1 != NULL) {
+            (*(f32 *)((u8 *)(arg1) + 0)) = 0.0f;
+            (*(f32 *)((u8 *)(arg1) + 4)) = 0.0f;
+            return (void *) var_s2;
+        }
+
+        return (void *) var_s2;
+    }
+    if (arg1 != NULL) {
+        if ((((*(s32 *)((u8 *)(var_s2) + 0x18)) >= 2) | (arg2 == 0)) != 0) {
+            temp_v0 = (*(void **)((u8 *)(var_s2) + 0x10));
+            if (temp_v0 != NULL) {
+                (*(f32 *)((u8 *)(arg1) + 4)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x20));
+                (*(f32 *)((u8 *)(arg1) + 0)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x1C));
+            } else {
+                (*(f32 *)((u8 *)(arg1) + 4)) = (f32) var_a1->points[0].x;
+                (*(f32 *)((u8 *)(arg1) + 0)) = (f32) var_a1->points[0].z;
+            }
+        } else {
+            temp_f10 = var_a1->points[0].x;
+            temp_f6 = var_a1->points[0].z;
+            temp_f0 = ((*(f32 *)((u8 *)(var_s2) + 0x20)) + (*(f32 *)((u8 *)(var_s2) + 0x28))) / D_80074628;
+            local.sp1C = temp_f0;
+            temp_f4 = ((*(f32 *)((u8 *)(var_s2) + 0x1C)) + (*(f32 *)((u8 *)(var_s2) + 0x24))) / D_80074628;
+            local.sp24 = temp_f0 - temp_f10;
+            local.sp18 = temp_f4;
+            local.sp20 = temp_f4 - temp_f6;
+            temp_f2 = D_auto_8007462C / func_800E0BC4(&local.sp20);
+            temp_f4_2 = local.sp24 * temp_f2;
+            local.sp24 = temp_f4_2;
+            local.sp20 *= temp_f2;
+            (*(f32 *)((u8 *)(arg1) + 4)) = (f32) (local.sp1C + temp_f4_2);
+            (*(f32 *)((u8 *)(arg1) + 0)) = (f32) (local.sp18 + local.sp20);
+        }
+    }
+    return (void *) var_s2;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E377C);
+#endif
 
 typedef struct Record800E3980A {
     s32 value00;
@@ -344,7 +447,7 @@ s32 func_800E3980(void *arg0, s16 arg1, u16 arg2, s32 arg3) {
     arg0Record->value04 = NULL;
     if (arg3 != 0) {
         arg0Record->value00 = 6;
-        temp_v0 = func_800A03B8(arg1);
+        temp_v0 = unitGetRecord(arg1);
         temp_v0->value344 = 0;
         temp_v0->value34A = 0;
         temp_v0->value348 = 0;
@@ -388,9 +491,9 @@ void func_800E3A64(Unknown800E3A64_2 *out, Unknown800E3A64_1 *owner)
 
 void func_800E3AB0(TargetSelection *selection, s16 sourceId, s16 targetId) {
     if (targetId != 0xFF) {
-        func_800A03B8(sourceId);
-        selection->unit = func_800A03B8(targetId);
-        selection->value14 = func_800E52A0(sourceId, targetId);
+        unitGetRecord(sourceId);
+        selection->unit = unitGetRecord(targetId);
+        selection->value14 = unitFindPairing(sourceId, targetId);
         selection->target = 0;
         selection->mode = 5;
     } else {
@@ -411,9 +514,9 @@ typedef struct Record800E3B38A {
 void func_800E3B38(void *arg0, s16 arg1, s16 arg2) {
     Record800E3B38A *arg0Record = arg0;
     if (arg2 != 0xFF) {
-        func_800A03B8(arg1, arg2 << 0x10);
-        arg0Record->value10 = func_800A03B8(arg2);
-        arg0Record->value14 = func_800E52A0(arg1, arg2);
+        unitGetRecord(arg1, arg2 << 0x10);
+        arg0Record->value10 = unitGetRecord(arg2);
+        arg0Record->value14 = unitFindPairing(arg1, arg2);
         arg0Record->value04 = 0;
         arg0Record->value00 = 0xA;
         return;

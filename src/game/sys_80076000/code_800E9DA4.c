@@ -1,3 +1,8 @@
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800E9538.h"
 #include "include_asm.h"
 
 #include "shared/bt_unit.h"
@@ -91,6 +96,72 @@ void func_800EA1FC(AiUnitContext *arg0, u32 arg1) {
 INCLUDE_ASM("span_1000", func_800EA2A4);
 INCLUDE_ASM("span_1000", func_800EA3D0);
 INCLUDE_ASM("span_1000", func_800EA478);
-INCLUDE_ASM("span_1000", func_800EA828);
+void func_800EA828(s32 arg0, void *arg1, s8 arg2, s32 arg3) {
+    struct {
+        s32 sp10;
+        PlayerRecord *sp14;
+        void *sp18;
+        void *sp1C;
+        void *sp20;
+        s32 sp24;
+        s16 sp28;
+        s16 sp2A;
+        s8 sp2C;
+        u8 reserved2D[0x23];
+        s32 sp50;
+        s32 sp54;
+    } local;
+    u8 temp_v0;
+
+    local.sp24 = 2;
+    local.sp28 = arg3 & 0xFF;
+    temp_v0 = (*(u8 *)((u8 *)(arg1) + 4));
+    local.sp2C = arg2;
+    local.sp10 = arg0;
+    local.sp2A = (s16) temp_v0;
+    local.sp14 = playerGetRecord((u16) temp_v0);
+    local.sp18 = arg1;
+    local.sp1C = arg1 + 0x9C;
+    local.sp20 = arg1 + 0xCC;
+    local.sp50 = 0;
+    local.sp54 = 0;
+    func_800EA478(&local.sp10);
+}
+#ifdef NON_MATCHING
+void func_800EA89C(s16 arg0) {
+    struct {
+        AiTeam *sp10;
+        PlayerRecord *sp14;
+        s32 sp18;
+        s32 sp1C;
+        f32 *sp20;
+        s32 sp24;
+        s16 sp28;
+        s16 sp2A;
+        u8 sp2C;
+        u8 reserved2D[0x23];
+        s32 sp50;
+        s32 sp54;
+    } local;
+    PlayerRecord *temp_v0;
+
+    temp_v0 = playerGetRecord(arg0 & 0xFFFF);
+    local.sp14 = temp_v0;
+    if (temp_v0->active != 0) {
+        local.sp24 = 1;
+        local.sp2A = arg0;
+        local.sp2C = temp_v0->team;
+        local.sp20 = temp_v0->transform[0];
+        local.sp28 = 0xFF;
+        local.sp18 = 0;
+        local.sp1C = 0;
+        local.sp50 = 0;
+        local.sp54 = 0;
+        local.sp10 = &D_8033A980[temp_v0->team];
+        func_800EA478(&local.sp10, temp_v0);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800EA89C);
+#endif
 INCLUDE_ASM("span_1000", func_800EA93C);

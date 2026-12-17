@@ -22,4 +22,6 @@ typedef struct FrameLists {
     Gfx *lists[3];
 } FrameLists;
 
+void frameAcquireBuffer(void);
+
 #endif
