@@ -1,3 +1,4 @@
+#include "game/unit_actions.h"
 #ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
@@ -420,7 +421,6 @@ void *func_80078834(f32 x, f32 z, s16 angle, s8 mode, u8 index) {
 void *controllerReadMirrored(u8);
 s32 func_80085D84(f32, f32);
 void *func_800A4374(PlayerRecord *, s32);
-void *func_800A4500(PlayerRecord *);
 f32 func_800F3AE0(u32);
 f32 func_800F3B40(u32);
 

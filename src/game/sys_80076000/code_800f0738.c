@@ -1,3 +1,4 @@
+#include "game/scene_records.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -505,8 +506,6 @@ void func_800F16E4(EffectKind23 *effect, s32 *state)
 }
 
 #ifdef NON_MATCHING
-u8 func_8008488C(Unknown8008488CPart1 *, f32, f32, f32);
-void func_80082AA8(Scene *, s16, void *, s32, s32, s32, void *, s32, void *);
 
 void func_800F1708(EffectKind23 *effect) {
     EffectMatrix16 matrix = D_auto_80074D68;

@@ -149,8 +149,7 @@ INCLUDE_ASM("span_1000", func_8007B280);
 #include "game/mapped_calls.h"
 
 void func_8007B280(s32, s32, s32, u16);
-extern s32 D_auto_80145208[9], D_auto_8014522C[9], D_auto_80145250[9], D_auto_80145274[9];
-extern s32 D_auto_80328408, D_auto_8032840C;
+#include "game/world_data.h"
 
 s32 func_8007B590(s32 mode) {
     struct StageRequest {

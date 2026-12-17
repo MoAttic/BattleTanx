@@ -1,3 +1,4 @@
+#include "game/unit_actions.h"
 #include "game/render_calls.h"
 #ifdef NON_MATCHING
 #include "ultra64.h"
@@ -375,8 +376,6 @@ INCLUDE_ASM("span_1000", func_8010D480);
 #endif
 #ifdef NON_MATCHING
 #include "game/vehicle_data.h"
-s32 func_800A4D10(PlayerRecord *);
-s32 func_800A4D1C(PlayerRecord *);
 s32 func_80107A14(AreaBox *, s32, u32 *, s32 *);
 
 void func_8010D59C(void *arg0, s32 *arg1) {

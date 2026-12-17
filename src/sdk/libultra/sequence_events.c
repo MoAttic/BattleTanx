@@ -1,12 +1,6 @@
 #include "sdk/audio_filters.h"
 #include "game/mapped_data.h"
 
-typedef struct {
-    s16 type;
-    u32 delta;
-    u8 data[6];
-} SequenceEvent;
-
 static u32 sequenceReadVarLen(SequenceCursor *sequence) {
     u32 byte = *sequence->cursor++;
     u32 value = byte;

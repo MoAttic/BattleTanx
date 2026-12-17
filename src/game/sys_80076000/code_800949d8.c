@@ -3,12 +3,7 @@
 #ifdef NON_MATCHING
 #include <ultra64.h>
 
-typedef struct DepthSample {
-    s32 depth;
-    s32 owner;
-} DepthSample;
-
-extern DepthSample D_802D5BC0[][3][100];
+#include "game/view_input.h"
 
 void func_800949D8(s32 left, s32 z0, s32 right, s32 z1, s32 rows, s32 owner, s32 view) {
     s32 owners[3];

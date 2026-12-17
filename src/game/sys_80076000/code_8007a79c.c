@@ -16,8 +16,8 @@ void *func_8007A79C(u8 **state)
 }
 
 #ifdef NON_MATCHING
-extern OSIoMesg D_auto_80152BE8[];
-extern void func_8011C180(ListNode *, ListNode *);
+#include "game/music_data.h"
+#include "sdk/voice_lists.h"
 
 u32 func_8007A7E0(u32 address, u32 length) {
     AudioDmaBuffer *buffer = D_80152F84.firstUsed;

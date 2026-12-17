@@ -55,18 +55,18 @@ typedef struct Record800A7744A {
     f32 value28;
     u8 reserved2C[0x4];
     s32 value30;
-    s32 value34;
+    f32 height;
     s32 value38;
 } Record800A7744A;
 
-void func_800A7744(void *target, s32 value14, s32 zero, s32 value10, u16 flags) {
+void func_800A7744(void *target, s32 value14, f32 height, s32 value10, u16 flags) {
     Record800A7744A *targetRecord = target;
     f32 temp_f0;
     f32 temp_f20;
     u32 temp_s1;
 
     targetRecord->value30 = value14;
-    targetRecord->value34 = zero;
+    targetRecord->height = height;
     temp_s1 = flags & 0xFFFF;
     targetRecord->value38 = value10;
     if (temp_s1 != 0) {

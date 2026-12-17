@@ -95,4 +95,15 @@ s32 func_80120360(AudioBufferList *list, s32 parameter, void *buffer);
 s32 func_801210A4(FilterState *filter, s32 parameter, void *value);
 
 extern f64 D_auto_80075E90;
+
+typedef struct {
+    s16 type;
+    u32 delta;
+    u8 data[6];
+} SequenceEvent;
+
+void sequenceReadEvent(SequenceCursor *sequence, SequenceEvent *event);
+void sequenceInitMidi(SequenceCursor *sequence, u8 *data, u32 length);
+void sequenceMarkAtTick(SequenceCursor *sequence, SequenceMark *mark, u32 target);
+
 #endif

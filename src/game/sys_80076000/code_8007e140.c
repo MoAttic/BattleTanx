@@ -1,3 +1,5 @@
+#include "game/unit_actions.h"
+#include "game/scene_records.h"
 #include "game/model_calls.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
@@ -585,7 +587,6 @@ s32 func_80096920(s32, s32);
 s32 func_80097B7C();
 s32 func_800A3DE0(PlayerRecord *);
 s32 func_800A42B0(PlayerRecord *);
-s32 func_800A42BC(PlayerRecord *, s32);
 s32 func_800A42C4(PlayerRecord *);
 s32 func_800A5050(PlayerRecord *);
 s32 func_800A66C0();
@@ -2100,7 +2101,6 @@ s32 func_80081AC0(void) {
 s32 func_80088CF0(s32, u8 *, s32, u8 *, s32, u8 *, s32, s32 *);
 s32 func_8008B080();
 s32 func_8008C8D0(s32, s32, u8, s32);
-s32 func_800DDA08(s32, u8 *, s32);
 s32 func_800EC3D0();
 s32 func_8010BC08();
 #include "game/scene_resources.h"

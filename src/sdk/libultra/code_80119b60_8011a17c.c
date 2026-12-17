@@ -1,3 +1,4 @@
+#include "sdk/voice_commands.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -36,12 +37,9 @@ INCLUDE_ASM("span_1000", func_8011A260);
 #ifdef NON_MATCHING
 #include "sdk/sequence_events.h"
 
-s32 func_8011D8C0(s32, s32 *, f32);
 s32 func_8011A134(void *, void *);
 f32 func_8011B4A0(s16);
 s32 func_8011D588(s32, void *, s16 *);
-s32 func_8011D790(s32, void *, s32);
-s32 func_8011D830(s32, void *, s32);
 s32 func_8011DA90(s32, void *, s32, f32, s32, s32, s32, s32);
 
 void func_8011A35C(void *arg0, void *player) {
@@ -355,14 +353,10 @@ void func_8011AB74(void) {
 }
 
 #ifdef NON_MATCHING
-s32 func_80119C34(void *, s32 *);
-s32 func_80119F70(void *, s32 *);
 s32 func_8011A0BC(s16 *, void *);
 s32 func_8011B4F0(s32, s32);
 s32 func_8011B60C(s32, s16 *, s32);
 s32 func_8011D6E0(s32, s32 *);
-s32 func_8011DB80(s32, s32 *);
-s32 sequenceReadEvent(s32 *, s16 *);
 #include "sdk/audio_data.h"
 
 ALMicroTime func_8011AB7C(void *arg0) {

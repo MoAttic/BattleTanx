@@ -1,3 +1,4 @@
+#include "game/unit_actions.h"
 #include "game/world_calls.h"
 #include "include_asm.h"
 

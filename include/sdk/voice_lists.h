@@ -11,4 +11,6 @@ void func_8011DC98(void *driver);
 void func_8011DCF8(s32 *entry);
 s32 *func_8011DD10(void);
 
+void func_8011C180(struct ListNode *node, struct ListNode *after);
+
 #endif

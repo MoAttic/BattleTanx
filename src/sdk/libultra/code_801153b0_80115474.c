@@ -1,3 +1,4 @@
+#include "sdk/pak_identity.h"
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_801153b0.h"

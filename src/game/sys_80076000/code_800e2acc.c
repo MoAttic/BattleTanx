@@ -499,40 +499,20 @@ void func_800E34B4(TargetSelection *arg0, s16 arg1, s16 arg2) {
 }
 
 #ifdef NON_MATCHING
-typedef struct Record800E3554A {
-    s32 value00;
-    s32 value04;
-    f32 value08;
-    f32 value0C;
-    void *value10;
-    s32 value14;
-} Record800E3554A;
+void func_800E3554(TargetSelection *selection, s16 id) {
+    ShotEffect *shot = func_800E1C00(unitGetRecord(id));
 
-typedef struct Record800E3554B {
-    u8 reserved00[0x4];
-    s32 value04;
-    u8 reserved08[0x8];
-    f32 value10;
-    u8 reserved14[0x4];
-    f32 value18;
-} Record800E3554B;
-
-s32 func_800E3554(s32 arg0, s16 arg1) {
-    Record800E3554B *temp_v0;
-
-    temp_v0 = func_800E1C00(unitGetRecord(arg1));
-    if (temp_v0 == NULL) {
-        ((Record800E3554A *)arg0)->value00 = 0;
-        ((Record800E3554A *)arg0)->value04 = 0;
-        return (s32) temp_v0;
+    if (shot != NULL) {
+        selection->unit = (CombatUnit *)shot;
+        selection->value14 = shot->header.serial;
+        selection->point.x = shot->position[0];
+        selection->point.z = shot->position[2];
+        selection->target = &selection->point.z;
+        selection->mode = 4;
+    } else {
+        selection->mode = 0;
+        selection->target = NULL;
     }
-    ((Record800E3554A *)arg0)->value10 = temp_v0;
-    ((Record800E3554A *)arg0)->value14 = (s32) temp_v0->value04;
-    ((Record800E3554A *)arg0)->value0C = (f32) temp_v0->value10;
-    ((Record800E3554A *)arg0)->value04 = (s32) (arg0 + 8);
-    ((Record800E3554A *)arg0)->value00 = 4;
-    ((Record800E3554A *)arg0)->value08 = (f32) temp_v0->value18;
-    return 4;
 }
 #else
 INCLUDE_ASM("span_1000", func_800E3554);

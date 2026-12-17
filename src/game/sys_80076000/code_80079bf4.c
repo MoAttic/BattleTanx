@@ -14,10 +14,7 @@ void func_80079BF4(s16 arg0) {
 #include "game/mapped_data.h"
 #include "sdk/audio_filters.h"
 
-extern s32 D_80125714[];
-extern SequenceMark D_auto_80150360, D_auto_80150370;
-void sequenceInitMidi(SequenceCursor *, u8 *, u32);
-void sequenceMarkAtTick(SequenceCursor *, SequenceMark *, u32);
+#include "game/music_data.h"
 void func_8011B8B0(s32, s32, s32, s32);
 void func_8011B960(s32, s32);
 void func_8011B920(s32, s32);

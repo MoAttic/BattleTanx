@@ -538,7 +538,8 @@ void func_800E4A18(s32 arg0);
 
 void func_800E986C(void *store, u32 key, f32 value);
 
-s32 func_800E3554(s32, s16);
+struct TargetSelection;
+void func_800E3554(struct TargetSelection *selection, s16 id);
 
 void func_8007EEF8(Gfx *displayList);
 

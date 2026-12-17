@@ -1,10 +1,9 @@
+#include "sdk/pak_identity.h"
 #include <ultra64.h>
 #include "sdk/libultra.h"
 
 void __osSiGetAccess(void);
 void __osSiRelAccess(void);
-s32 pakRestoreId(OSPfs *, Header *);
-s32 func_80115474(OSPfs *, Header *, Header *);
 
 s32 func_80116C70(void *queue, OSPfs *pak, s32 channel) {
     s32 i;

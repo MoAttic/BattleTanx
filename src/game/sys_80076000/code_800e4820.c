@@ -1,3 +1,4 @@
+#include "game/unit_actions.h"
 #include "game/navigation_calls.h"
 #ifdef NON_MATCHING
 #include "ultra64.h"
@@ -90,7 +91,7 @@ void func_800E4A38(void) {
 #ifdef NON_MATCHING
 #include "shared/bt_ai_team.h"
 
-extern s16 D_auto_80135896;
+#include "game/world_data.h"
 void func_800EA89C(s16);
 
 s32 func_800E4AA4(void) {
@@ -178,8 +179,6 @@ void func_800E4D44(Unknown800E4D44 *lists, s16 id)
 #ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
-extern EffectKind11 *D_80135890;
-EffectKind11 *func_800E66BC(u16, AiTeam *);
 s32 func_800A66B0(s32, s32, s32, s32 *);
 
 void func_800E4DF8(void) {

@@ -40,14 +40,7 @@ void func_800968FC(int a, int b) {
 }
 
 #ifdef NON_MATCHING
-typedef struct MenuRepeat {
-    u32 up, left, right, down;
-    s8 x, y;
-    u8 reserved[2];
-} MenuRepeat;
-
-extern MenuRepeat D_auto_80125E60[];
-extern u32 D_80125EB0;
+#include "game/view_input.h"
 
 s32 func_80096920(s32 player, s32 ignoreCButtons) {
     s32 index = D_802E17A8[player];

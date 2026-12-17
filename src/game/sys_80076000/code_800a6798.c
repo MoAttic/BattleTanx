@@ -111,7 +111,7 @@ int func_800A6900(EffectKind15 *arg0, s32 *arg1)
   }
 }
 
-extern f32 D_80073050;
+#include "game/world_data.h"
 
 EffectKind15 *func_800A6958(u8 player, PointZX *point) {
     EffectKind15 *node;

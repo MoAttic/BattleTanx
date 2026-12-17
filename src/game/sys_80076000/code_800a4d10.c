@@ -1,3 +1,4 @@
+#include "game/unit_actions.h"
 #include "include_asm.h"
 
 #include "shared/audio_callbacks.h"

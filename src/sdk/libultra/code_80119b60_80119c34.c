@@ -1,3 +1,4 @@
+#include "sdk/voice_commands.h"
 #include <ultra64.h>
 #include "game/mapped_calls.h"
 

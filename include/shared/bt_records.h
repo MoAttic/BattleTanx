@@ -1490,4 +1490,6 @@ typedef struct Unknown8010DED4 {
     u8 reserved33[0x1];
 } Unknown8010DED4;
 
+extern Unknown800DF6F4Part1 *D_80135830;
+
 #endif

@@ -1,3 +1,4 @@
+#include "game/unit_actions.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -118,8 +119,7 @@ void func_800E5688(UnitPairing *pair, u8 first, u8 second, u8 connected)
 
 #ifdef NON_MATCHING
 void func_800E1F14(s16, s16, f32);
-extern f32 D_80074650;
-extern f32 D_auto_80074654;
+#include "game/world_data.h"
 
 void func_800E56B0(void *pairing) {
     UnitPairing *pair = pairing;
@@ -372,10 +372,7 @@ void func_800E5F30(CombatUnit *unit)
 
 #ifdef NON_MATCHING
 s8 func_800DFA68(u8 *, f32 *, f32 *, CombatUnit *);
-s32 func_800E031C(u8 *, f32 *, f32 *);
 f32 func_800E1ED0();
-s32 func_800E2058(CombatUnit *, void *);
-s32 func_800E3C34(CombatUnit *, void *, void *);
 #include "game/navigation_data.h"
 
 void func_800E5FA8(CombatUnit *unit, void *command, f32 *point, s32 *flags, f32 *a, f32 *b) {

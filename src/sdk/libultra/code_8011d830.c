@@ -1,3 +1,4 @@
+#include "sdk/voice_commands.h"
 #include "sdk/audio_filters.h"
 #include "sdk/voice_lists.h"
 

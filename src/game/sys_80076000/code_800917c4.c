@@ -1,3 +1,4 @@
+#include "game/scene_records.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -311,11 +312,6 @@ Unknown80091E98Part3 *func_80091E98(s32 group, s32 arg1, s32 arg2, s32 arg3, s32
     return effect;
 }
 #ifdef NON_MATCHING
-typedef struct SceneModelRange {
-    u8 count, reserved01;
-    u16 first;
-} SceneModelRange;
-
 typedef struct SceneModelRef {
     u16 reserved00, group;
     u8 reserved04[8];
@@ -450,7 +446,6 @@ void func_80092534(QueryObject *object) {
 
 #ifdef NON_MATCHING
 s32 func_80085470(Scene *, void *, s32);
-s32 func_8009F8EC(void *, f32, f32);
 s32 func_800ECC1C(s16, s32, s32, s16, s32, s32, s32, s32, s32);
 s32 meshDisableKind(u8);
 #include "game/contact_data.h"

@@ -99,8 +99,7 @@ loop_10:
 INCLUDE_ASM("span_1000", func_80105F24);
 #endif
 #ifdef NON_MATCHING
-extern f64 D_80075430, D_auto_80075440;
-extern f32 D_auto_80075450, D_auto_80075458;
+#include "game/world_data.h"
 
 static void emitFontTile(void **list, u8 *glyph, f64 scaleS, f64 scaleT, f32 stepS, f32 stepT) {
     u32 *cmd = *list;
@@ -156,8 +155,6 @@ void func_80106010(void *context, u8 ch) {
 INCLUDE_ASM("span_1000", func_80106010);
 #endif
 #ifdef NON_MATCHING
-extern f64 D_80075460, D_auto_80075470;
-extern f32 D_auto_80075480, D_auto_80075488;
 
 void func_8010647C(void **displayList, u8 ch) {
     u8 index, *glyph;

@@ -1,3 +1,4 @@
+#include "game/scene_records.h"
 #include "game/scene_calls.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"

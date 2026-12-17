@@ -228,10 +228,8 @@ loop_12:
 INCLUDE_ASM("span_1000", debugDumpTeamSettings);
 #endif
 #ifdef NON_MATCHING
-extern f32 D_80071348;
-extern f32 D_auto_8007134C;
-extern s32 D_auto_80142DE8;
-extern s32 D_auto_801B4AD0;
+#include "game/world_data.h"
+#include "game/screenshot_data.h"
 
 void func_8007CCD0(void) {
     PlayerRecord *temp_v0_2;
@@ -265,7 +263,7 @@ void func_8007CCD0(void) {
 
     temp_s3 = D_801B4ABC;
     if (D_80134E5C == 0) {
-        temp_v0 = (D_auto_801B4AD0 * 0x220) + &D_auto_80142DE8;
+        temp_v0 = D_auto_80142DE8 + D_auto_801B4AD0 * 0x220;
         (*(u8 *)((u8 *)(temp_v0) + 0x214)) = (u8) (*(u8 *)((u8 *)(temp_s3) + 0x214));
         (*(u8 *)((u8 *)(temp_v0) + 0x215)) = (u8) (*(u8 *)((u8 *)(temp_s3) + 0x215));
         (*(u8 *)((u8 *)(temp_v0) + 0x216)) = (u8) (*(u8 *)((u8 *)(temp_s3) + 0x216));

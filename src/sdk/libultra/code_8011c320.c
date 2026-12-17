@@ -1,3 +1,4 @@
+#include "sdk/voice_commands.h"
 #ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
@@ -54,13 +55,7 @@ void func_8011C3A4(void) {
 }
 
 #ifdef NON_MATCHING
-s32 func_8011D588(s32, void *, s16 *);
-s32 func_8011D6E0(s32, void *);
-s32 func_8011D790(s32, void *, u8);
-s32 func_8011D830(s32, void *, u8);
-s32 func_8011D8C0(s32, void *, f32);
-s32 func_8011DA00(s32, void *, s32, void *);
-s32 func_8011DB80(s32, void *);
+#include "sdk/audio_calls.h"
 #include "sdk/audio_data.h"
 
 void func_8011C3AC(void *arg0) {
@@ -77,14 +72,11 @@ void func_8011C3AC(void *arg0) {
         f32 spD0;
         u8 reservedD4[3];
         u8 spD7;
-        u8 reservedD8[8];
-        s16 spE0;
-        s16 spE2;
-        s8 spE4;
-        u8 reservedE5[15];
+        u8 reservedD8[23];
         s16 spF4;
         u8 tail[32];
     } local;
+    ALVoiceConfig config;
     f32 temp_f0_3;
     f64 temp_f0;
     f64 temp_f0_2;
@@ -104,9 +96,9 @@ void func_8011C3AC(void *arg0) {
     u8 temp_t6;
     u8 temp_t9;
     u8 var_t0;
-    void *temp_a3;
-    void *temp_a3_2;
-    void *temp_s1;
+    ALEnvelope *attack;
+    ALEnvelope *decay;
+    ALSound *sound;
     void *temp_s5;
     void *var_s4;
 
@@ -120,18 +112,18 @@ void func_8011C3AC(void *arg0) {
             func_8011B60C(temp_s7, &local.spF4, (*(s32 *)((u8 *)(arg0) + 0x48)));
         } else {
             temp_s5 = (*(void **)((u8 *)(arg0) + 0x2C));
-            temp_s1 = (*(void **)((u8 *)(temp_s5) + 0x1C));
+            sound = (*(ALSound **)((u8 *)temp_s5 + 0x1C));
             switch (temp_v0_2) {
             case 0:
-                if (((*(s32 *)((u8 *)(temp_s5) + 0x28)) == 0) && (temp_s1 != NULL)) {
-                    local.spE2 = 0;
-                    local.spE4 = 0;
-                    local.spE0 = (*(s16 *)((u8 *)(temp_s5) + 0x20));
-                    func_8011D588((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5, &local.spE0);
-                    temp_a3 = (*(void **)((u8 *)(temp_s1) + 0));
+                if (((*(s32 *)((u8 *)(temp_s5) + 0x28)) == 0) && (sound != NULL)) {
+                    config.fxBus = 0;
+                    config.unityPitch = 0;
+                    config.priority = (*(s16 *)((u8 *)(temp_s5) + 0x20));
+                    func_8011D588(((ALSndPlayer *)arg0)->drvr, temp_s5, &config);
+                    attack = sound->envelope;
                     var_t0 = 0x7F;
-                    local.spBA = (s16) ((s32) ((*(u8 *)((u8 *)(temp_a3) + 0xC)) * (*(s16 *)((u8 *)(temp_s5) + 0x2C))) / 127);
-                    var_v1 = ((*(u8 *)((u8 *)(temp_s5) + 0x2E)) + (*(u8 *)((u8 *)(temp_s1) + 0xC))) - 0x40;
+                    local.spBA = (s16) ((s32) (attack->attackVolume * (*(s16 *)((u8 *)(temp_s5) + 0x2C))) / 127);
+                    var_v1 = ((*(u8 *)((u8 *)(temp_s5) + 0x2E)) + sound->samplePan) - 0x40;
                     if (var_v1 <= 0) {
                         var_v1 = 0;
                     }
@@ -139,17 +131,17 @@ void func_8011C3AC(void *arg0) {
                         var_t0 = var_v1 & 0xFF;
                     }
                     local.spD0 = (*(f32 *)((u8 *)(temp_s5) + 0x24));
-                    temp_s0 = (*(s32 *)((u8 *)(temp_a3) + 0));
+                    temp_s0 = attack->attackTime;
                     local.spD7 = var_t0;
-                    func_8011DA00((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5, (*(s32 *)((u8 *)(temp_s1) + 8)), temp_a3);
+                    func_8011DA00(((ALSndPlayer *)arg0)->drvr, temp_s5, (s32)sound->wavetable);
                     (*(s32 *)((u8 *)(temp_s5) + 0x28)) = 1;
-                    func_8011D830((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5, local.spD7);
-                    audioScheduleVolume((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5, local.spBA, temp_s0);
-                    func_8011D8C0((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5, local.spD0);
-                    func_8011D790((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5, (*(u8 *)((u8 *)(temp_s5) + 0x2F)));
+                    func_8011D830(((ALSndPlayer *)arg0)->drvr, temp_s5, local.spD7);
+                    audioScheduleVolume(((ALSndPlayer *)arg0)->drvr, temp_s5, local.spBA, temp_s0);
+                    func_8011D8C0(((ALSndPlayer *)arg0)->drvr, temp_s5, local.spD0);
+                    func_8011D790(((ALSndPlayer *)arg0)->drvr, temp_s5, (*(u8 *)((u8 *)(temp_s5) + 0x2F)));
                     local.spC0 = 6;
                     local.spC4 = temp_s5;
-                    temp_f0 = (f64) ((f32) (*(s32 *)((u8 *)((*(void **)((u8 *)(temp_s1) + 0))) + 0)) / (*(f32 *)((u8 *)(temp_s5) + 0x24)));
+                    temp_f0 = (f64) ((f32) sound->envelope->attackTime / (*(f32 *)((u8 *)(temp_s5) + 0x24)));
                     if (temp_f20 < temp_f0) {
                         var_a2 = 0x7FFFFFFF;
                     } else {
@@ -159,22 +151,22 @@ void func_8011C3AC(void *arg0) {
                 }
                 break;
             case 1:
-                if (((*(s32 *)((u8 *)(temp_s5) + 0x28)) == 1) && (temp_s1 != NULL)) {
-                    temp_f0_2 = (f64) ((f32) (*(s32 *)((u8 *)((*(void **)((u8 *)(temp_s1) + 0))) + 8)) / (*(f32 *)((u8 *)(temp_s5) + 0x24)));
+                if (((*(s32 *)((u8 *)(temp_s5) + 0x28)) == 1) && (sound != NULL)) {
+                    temp_f0_2 = (f64) ((f32) sound->envelope->releaseTime / (*(f32 *)((u8 *)(temp_s5) + 0x24)));
                     if (temp_f20 < temp_f0_2) {
                         var_a3 = 0x7FFFFFFF;
                     } else {
                         var_a3 = (s32) temp_f0_2;
                     }
-                    audioScheduleVolume((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5, 0, var_a3);
+                    audioScheduleVolume(((ALSndPlayer *)arg0)->drvr, temp_s5, 0, var_a3);
                     if (var_a3 != 0) {
                         local.spC0 = 7;
                         local.spC4 = temp_s5;
                         func_8011B60C(temp_s7, &local.spC0, var_a3);
                         (*(s32 *)((u8 *)(temp_s5) + 0x28)) = 2;
                     } else {
-                        func_8011DB80((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5);
-                        func_8011D6E0((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5);
+                        func_8011DB80(((ALSndPlayer *)arg0)->drvr, temp_s5);
+                        func_8011D6E0(((ALSndPlayer *)arg0)->drvr, temp_s5);
                         local.sp4C = var_s4;
                         func_8011C320((ListNode *)temp_s7, temp_s5);
 block_45:
@@ -185,16 +177,16 @@ block_45:
             case 2:
                 temp_t6 = (*(u8 *)((u8 *)(var_s4) + 8));
                 (*(u8 *)((u8 *)(temp_s5) + 0x2E)) = temp_t6;
-                if (((*(s32 *)((u8 *)(temp_s5) + 0x28)) == 1) && (temp_s1 != NULL)) {
+                if (((*(s32 *)((u8 *)(temp_s5) + 0x28)) == 1) && (sound != NULL)) {
                     var_t0_2 = 0x7F;
-                    var_v1_2 = ((temp_t6 & 0xFF) + (*(u8 *)((u8 *)(temp_s1) + 0xC))) - 0x40;
+                    var_v1_2 = ((temp_t6 & 0xFF) + sound->samplePan) - 0x40;
                     if (var_v1_2 <= 0) {
                         var_v1_2 = 0;
                     }
                     if (var_v1_2 < 0x7F) {
                         var_t0_2 = var_v1_2 & 0xFF;
                     }
-                    func_8011D830((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5, var_t0_2 & 0xFF);
+                    func_8011D830(((ALSndPlayer *)arg0)->drvr, temp_s5, var_t0_2 & 0xFF);
                 }
                 break;
             case 4:
@@ -204,25 +196,25 @@ block_45:
                     (*(f32 *)((u8 *)(temp_s5) + 0x24)) = (f32) D_auto_80075D98;
                 }
                 if ((*(s32 *)((u8 *)(temp_s5) + 0x28)) == 1) {
-                    func_8011D8C0((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5, (*(f32 *)((u8 *)(temp_s5) + 0x24)));
+                    func_8011D8C0(((ALSndPlayer *)arg0)->drvr, temp_s5, (*(f32 *)((u8 *)(temp_s5) + 0x24)));
                 }
                 break;
             case 8:
                 temp_t9 = (*(u8 *)((u8 *)(var_s4) + 8));
                 (*(u8 *)((u8 *)(temp_s5) + 0x2F)) = temp_t9;
                 if ((*(s32 *)((u8 *)(temp_s5) + 0x28)) == 1) {
-                    func_8011D790((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5, temp_t9 & 0xFF);
+                    func_8011D790(((ALSndPlayer *)arg0)->drvr, temp_s5, temp_t9 & 0xFF);
                 }
                 break;
             case 3:
                 (*(s16 *)((u8 *)(temp_s5) + 0x2C)) = (s16) (*(u8 *)((u8 *)(var_s4) + 8));
-                if (((*(s32 *)((u8 *)(temp_s5) + 0x28)) == 1) && (temp_s1 != NULL)) {
-                    audioScheduleVolume((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5, (s16) ((s32) ((*(u8 *)((u8 *)((*(void **)((u8 *)(temp_s1) + 0))) + 0xD)) * (*(s16 *)((u8 *)(temp_s5) + 0x2C))) / 127), 0x3E8);
+                if (((*(s32 *)((u8 *)(temp_s5) + 0x28)) == 1) && (sound != NULL)) {
+                    audioScheduleVolume(((ALSndPlayer *)arg0)->drvr, temp_s5, (s16) ((s32) (sound->envelope->decayVolume * (*(s16 *)((u8 *)(temp_s5) + 0x2C))) / 127), 0x3E8);
                 }
                 break;
             case 6:
-                temp_a3_2 = (*(void **)((u8 *)(temp_s1) + 0));
-                temp_v1 = (*(s32 *)((u8 *)(temp_a3_2) + 4));
+                decay = sound->envelope;
+                temp_v1 = decay->decayTime;
                 if (temp_v1 != -1) {
                     temp_f0_4 = (f64) ((f32) temp_v1 / (*(f32 *)((u8 *)(temp_s5) + 0x24)));
                     if (temp_f20 < temp_f0_4) {
@@ -230,15 +222,15 @@ block_45:
                     } else {
                         var_a3_2 = (s32) temp_f0_4;
                     }
-                    audioScheduleVolume((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5, (s16) ((s32) ((*(u8 *)((u8 *)(temp_a3_2) + 0xD)) * (*(s16 *)((u8 *)(temp_s5) + 0x2C))) / 127), var_a3_2);
+                    audioScheduleVolume(((ALSndPlayer *)arg0)->drvr, temp_s5, (s16) ((s32) (decay->decayVolume * (*(s16 *)((u8 *)(temp_s5) + 0x2C))) / 127), var_a3_2);
                     local.spC0 = 1;
                     local.spC4 = temp_s5;
                     func_8011B60C(temp_s7, &local.spC0, var_a3_2);
                 }
                 break;
             case 7:
-                func_8011DB80((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5);
-                func_8011D6E0((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5);
+                func_8011DB80(((ALSndPlayer *)arg0)->drvr, temp_s5);
+                func_8011D6E0(((ALSndPlayer *)arg0)->drvr, temp_s5);
                 local.sp4C = var_s4;
                 func_8011C320((ListNode *)temp_s7, temp_s5);
                 goto block_45;
@@ -287,7 +279,7 @@ void soundPlayerInit(void *arg0, void *arg1) {
     (*(s32 *)((u8 *)(arg0) + 0)) = 0;
     (*(s32 **)((u8 *)(arg0) + 8)) = &func_8011C3AC;
     (*(void **)((u8 *)(arg0) + 4)) = arg0;
-    (*(s32 *)((u8 *)(arg0) + 0x38)) = (s32) D_80145E10;
+    ((ALSndPlayer *)arg0)->drvr = (s32) D_80145E10;
     func_8011D450(D_80145E10, arg0);
     local.sp34 = 5;
     func_8011B60C(temp_a0, &local.sp34, (*(s32 *)((u8 *)(arg0) + 0x48)));

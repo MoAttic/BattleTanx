@@ -172,7 +172,7 @@ Acmd *audioMixSources(AudioBufferList *list, s32 offset, s32 samples, s32 time, 
 
 typedef struct ListNode ListNode;
 
-extern void func_8011C180(struct ListNode *, struct ListNode *);
+#include "sdk/voice_lists.h"
 
 struct ListNode {
     struct ListNode *prev;

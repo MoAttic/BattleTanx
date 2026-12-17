@@ -59,7 +59,7 @@ f32 func_800E9A54(AiScoreContext *context) {
     return score;
 }
 
-extern f32 D_auto_800748F4, D_auto_800748F8, D_auto_800748FC, D_auto_80074900;
+#include "game/world_data.h"
 
 f32 func_800E9A9C(AiScoreContext *context) {
     f32 score;

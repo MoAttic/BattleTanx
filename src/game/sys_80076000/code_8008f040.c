@@ -395,7 +395,7 @@ void func_8008FC9C(Unknown8008FC9CPart1 *obj) {
 #ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_80107168.h"
 
-extern f32 D_80071CE0, D_auto_80071CE4;
+#include "game/world_data.h"
 
 void func_8008FD6C(QueryObject *object, s32 *state) {
     f32 pos[3];

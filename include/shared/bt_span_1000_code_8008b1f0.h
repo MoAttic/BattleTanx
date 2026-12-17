@@ -369,4 +369,6 @@ typedef struct EffectSortEntry {
 extern EffectSortEntry D_auto_802C13F8[768];
 extern PointZX D_auto_801266D0[];
 
+extern EffectKind11 *D_80135890;
+
 #endif

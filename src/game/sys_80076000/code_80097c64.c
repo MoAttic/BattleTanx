@@ -1,3 +1,5 @@
+#include "game/unit_actions.h"
+#include "game/scene_records.h"
 #include "game/object_calls.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
@@ -1420,7 +1422,6 @@ INCLUDE_ASM("span_1000", func_8009C8C8);
 #ifdef NON_MATCHING
 s32 func_80079A5C(s32, f32);
 s32 func_800EC738(u16);
-s32 func_80107B44(s32, s32 *, s32 *);
 
 void func_8009CA6C(CombatUnit *arg0, void *arg1) {
     f32 sp18[16], sp58[16], sp98[16];
@@ -1748,9 +1749,7 @@ void func_8009D4B4(void *arg0) {
 
 #ifdef NON_MATCHING
 Scene *func_800821C0(u32);
-s32 func_80082AA8(Scene *, s16, f32 (*)[4], s32, u32, s32, s32 *, s32, s32 *);
 s32 func_800830DC(Scene *, s16, s32 *, f32, f32, s32, s32, s32, s32, s32);
-s8 func_80084778(Scene *, f32 *);
 #include "game/scene_resources.h"
 
 void func_8009D4DC(void *member) {
@@ -1898,7 +1897,7 @@ block_14:
                         var_a3 += 4;
                     } while (var_a2 != &D_80072800 + 16);
                     *var_a3 = *var_a2;
-                    func_800A7744(local.sp10C, local.sp50, (*(s32 *)&local.sp54), (*(s32 *)&local.sp58), (u16) (((D_801B4AA0 % 30) * 0x888) & 0xFFFF));
+                    func_800A7744(local.sp10C, local.sp50, local.sp54, (*(s32 *)&local.sp58), (u16) (((D_801B4AA0 % 30) * 0x888) & 0xFFFF));
                     func_800849B0(temp_v0, (s32) D_auto_802D5A60, local.sp10C, 0, 0, (u8) local.sp114);
                 } else {
                     func_800830DC(temp_v0, D_auto_802D5AAC, &local.sp50, temp_f20, temp_f20, 0, 0, 0, 0, local.sp114);

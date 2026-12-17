@@ -903,7 +903,7 @@ rom	vram	bytes	symbol	module	body
 0x074094	0x800E4094	112	func_800E4094	src/game/sys_80076000/code_800e3c34.c	C
 0x074104	0x800E4104	576	func_800E4104	src/game/sys_80076000/code_800e3c34.c	draft
 0x074344	0x800E4344	280	func_800E4344	src/game/sys_80076000/code_800e3c34.c	C
-0x07445C	0x800E445C	56	func_800E445C	src/game/sys_80076000/code_800e3c34.c	draft
+0x07445C	0x800E445C	56	func_800E445C	src/game/sys_80076000/code_800e3c34.c	C
 0x074494	0x800E4494	88	func_800E4494	src/game/sys_80076000/code_800e3c34.c	C
 0x0744EC	0x800E44EC	152	func_800E44EC	src/game/sys_80076000/code_800e3c34.c	C
 0x074584	0x800E4584	220	func_800E4584	src/game/sys_80076000/code_800e3c34.c	C
@@ -1259,8 +1259,8 @@ rom	vram	bytes	symbol	module	body
 0x07F11C	0x800EF11C	40	func_800EF11C	src/game/sys_80076000/code_800edb20.c	C
 0x07F144	0x800EF144	40	func_800EF144	src/game/sys_80076000/code_800edb20.c	C
 0x07F16C	0x800EF16C	356	func_800EF16C	src/game/sys_80076000/code_800edb20.c	draft
-0x07F2D0	0x800EF2D0	176	func_800EF2D0	src/game/sys_80076000/code_800ef2d0.c	draft
-0x07F380	0x800EF380	192	func_800EF380	src/game/sys_80076000/code_800ef2d0.c	draft
+0x07F2D0	0x800EF2D0	176	func_800EF2D0	src/game/sys_80076000/code_800ef2d0.c	C
+0x07F380	0x800EF380	192	func_800EF380	src/game/sys_80076000/code_800ef2d0.c	C
 0x07F440	0x800EF440	1348	func_800EF440	src/game/sys_80076000/code_800ef2d0.c	draft
 0x07F984	0x800EF984	340	func_800EF984	src/game/sys_80076000/code_800ef2d0.c	draft
 0x07FAD8	0x800EFAD8	464	func_800EFAD8	src/game/sys_80076000/code_800ef2d0.c	draft

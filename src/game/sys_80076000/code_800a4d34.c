@@ -284,7 +284,7 @@ void func_800A52AC(PlayerRecord *owner, char *text0, char *text1, f32 seconds) {
     }
 }
 #ifdef NON_MATCHING
-extern f32 D_80072DF0, D_auto_80072DF4;
+#include "game/world_data.h"
 u32 func_800F38F4(void);
 
 typedef struct SpawnPoint {

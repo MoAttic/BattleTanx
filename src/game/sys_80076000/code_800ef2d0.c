@@ -1,4 +1,3 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -8,65 +7,66 @@
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
-#endif
 #include "include_asm.h"
 
-#ifdef NON_MATCHING
+typedef struct ModelEffect {
+    u8 reserved00[12];
+    s32 z, x;
+    u16 angle, heading, tilt;
+    u8 reserved1A[6];
+    s32 object;
+    s16 model;
+    u8 reserved26[7];
+    u8 flags;
+} ModelEffect;
+
 void func_800EF2D0(void *arg0) {
-    f32 sp10[16];
-    s16 temp_a0;
-    s16 var_v0;
-    u16 temp_v0_2;
-    void *temp_s1;
-    void *temp_v0;
+    f32 matrix[4][4];
+    ModelEffect *effect = arg0;
+    Scene *scene = func_800821C0();
+    SceneObject *object = &scene->objects[effect->object];
+    s32 index = object->alternateModel;
 
-    temp_v0 = func_800821C0();
-    temp_s1 = (*(s32 *)((u8 *)(temp_v0) + 0x568)) + ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58);
-    temp_a0 = (*(s16 *)((u8 *)(temp_s1) + 0x52));
-    if (temp_a0 != -1) {
-        temp_v0_2 = (*(u16 *)((u8 *)(((*(s32 *)((u8 *)(temp_v0) + 0x56C)) + (temp_a0 * 4))) + 2));
-        if (!((*(u8 *)((u8 *)(arg0) + 0x2D)) & 1)) {
-            var_v0 = temp_v0_2 + 1;
+    if (index != -1) {
+        SceneModelRange *range = (SceneModelRange *)scene->reserved56C + index;
+        u16 first = range->first;
+        s16 model;
+
+        if (effect->flags & 1) {
+            model = first + 3;
         } else {
-            var_v0 = temp_v0_2 + 3;
+            model = first + 1;
         }
-        (*(s16 *)((u8 *)(temp_s1) + 0x54)) = var_v0;
-        func_800A7650((f32 (*)[4]) &sp10[0]);
-        func_800A76BC(&sp10[0], (*(s32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0xC)), (*(u16 *)((u8 *)(arg0) + 0x16)));
-        matrixPackFixed(&sp10[0], temp_s1 + 8);
+        object->model = model;
+        func_800A7650(matrix);
+        func_800A76BC(matrix, effect->x, effect->z, effect->heading);
+        matrixPackFixed(matrix, (s32 *)object->transform);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800EF2D0);
-#endif
-#ifdef NON_MATCHING
-void func_800EF380(void *arg0) {
-    f32 sp18[16];
-    f32 sp58[16];
-    f32 sp98[16];
-    s32 spD8;
-    s32 var_v0;
-    u16 temp_a0;
-    u16 temp_v1;
 
-    if ((*(u16 *)((u8 *)(arg0) + 0x18)) != 0) {
-        spD8 = 0;
-        func_800A7650((f32 (*)[4]) &sp18[0]);
-        temp_a0 = (*(u16 *)((u8 *)(arg0) + 0x14));
-        temp_v1 = (*(u16 *)((u8 *)(arg0) + 0x16));
-        var_v0 = temp_a0 - temp_v1;
-        if (var_v0 < 0) {
-            var_v0 = temp_v1 - temp_a0;
+void func_800EF380(ModelEffect *effect) {
+    f32 matrix[4][4], rotated[4][4];
+    struct {
+        f32 transform[4][4];
+        s32 flags;
+    } model;
+    s32 angle;
+    f32 height = 0.0f;
+
+    if (effect->tilt != 0) {
+        model.flags = 0;
+        func_800A7650(matrix);
+        angle = effect->angle - effect->heading;
+        if (angle < 0) {
+            angle = effect->heading - effect->angle;
         }
-        func_800A7744(&sp18[0], (*(s32 *)((u8 *)(arg0) + 0x10)), 0, (*(s32 *)((u8 *)(arg0) + 0xC)), var_v0 & 0xFFFF);
-        func_800A8580(&sp18[0], (f32 (*)[4]) &sp58[0], (*(u16 *)((u8 *)(arg0) + 0x18)));
-        func_800A841C((f32 (*)[4]) &sp58[0], (f32 (*)[4]) &sp98[0], (*(u16 *)((u8 *)(arg0) + 0x16)));
-        func_80084A74(func_800821C0(), (*(s16 *)((u8 *)(arg0) + 0x24)), (f32 (*)[4]) &sp98[0], 3, 0, arg0 + 0xC);
+        func_800A7744(matrix, effect->x, height, effect->z, (u16)angle);
+        func_800A8580(matrix, rotated, effect->tilt);
+        func_800A841C(rotated, model.transform, effect->heading);
+        func_80084A74((s32)func_800821C0(), effect->model, (s32)model.transform, 3, 0, &effect->z);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800EF380);
-#endif
+
 #ifdef NON_MATCHING
 u16 func_800F3BA8(f32);
 s32 func_80107A14(AreaBox *, s32, s32 *, s32 *);

@@ -105,7 +105,7 @@ void func_800A05A0(void *arg0) {
     } else {
         var_s2 = D_802D5A76;
     }
-    func_800A7744(&local.sp28, (*(s32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (*(f32 *)((u8 *)(arg0) + 0x18)), (s32) (*(u16 *)((u8 *)(arg0) + 0x1C)));
+    func_800A7744(&local.sp28, (*(s32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0x14)), (*(f32 *)((u8 *)(arg0) + 0x18)), (s32) (*(u16 *)((u8 *)(arg0) + 0x1C)));
     func_80084CC4(func_800821C0(), (s32) var_s2, &local.sp28, NULL, 3, (s32) (*(u8 *)((u8 *)(arg0) + 0x26)), &local.sp20, D_80072B24);
 }
 #else

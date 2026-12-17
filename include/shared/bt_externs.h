@@ -6,7 +6,7 @@ s32 func_80076CA8(u8 *);
 extern void func_80113460(f32 mf[4][4], f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ,
                            f32 upX, f32 upY, f32 upZ);
 extern f32 D_800710B4;
-extern void func_800A7744(void *target, s32 value14, s32 zero, s32 value10, u16 flags);
+extern void func_800A7744(void *target, s32 value14, f32 height, s32 value10, u16 flags);
 extern void matrixPackFixed(f32 values[4][4], s32 *packed);
 extern s32 func_80087634(Unknown80087634Part1 *bank, s32 set, s32 hold);
 extern s16 func_800880B4(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 index);

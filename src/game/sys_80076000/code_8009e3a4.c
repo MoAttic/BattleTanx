@@ -1,3 +1,5 @@
+#include "game/unit_actions.h"
+#include "game/scene_records.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -12,7 +14,6 @@ s32 *controllerReadMirrored(u8);
 s32 func_80096834(u8);
 s32 func_8009A354(void *, f32 *, u8);
 s32 func_8009BBC0(void *, f32 *);
-s32 func_8009CA6C(void *, f32 *);
 s32 func_800E30F8(void *, f32 *);
 s32 func_800E3460(void *);
 

@@ -352,8 +352,7 @@ typedef struct BouncingEffect {
 } BouncingEffect;
 
 s32 func_800798C0(s32);
-extern f32 D_80074E78, D_auto_80074E7C, D_auto_80074E80, D_auto_80074E84;
-extern f32 D_auto_80074E88, D_auto_80074E8C;
+#include "game/world_data.h"
 
 void func_800F2AE4(BouncingEffect *effect, s32 *state) {
     struct {

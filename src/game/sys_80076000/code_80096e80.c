@@ -1,3 +1,4 @@
+#include "game/unit_actions.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -39,8 +40,6 @@ s32 func_80096FC8(void *arg0, s32 arg1) {
 #ifdef NON_MATCHING
 #include "game/vehicle_data.h"
 s32 func_800821C0();
-s32 func_80097C24(void *);
-s32 func_8009A22C(void *, s32);
 s32 func_800E4104(s16, s32, u8);
 s32 func_800F3BE4(f32);
 s32 func_80106D18(void *, s32, s32, s32, s32, s32, s32, u16, u16);

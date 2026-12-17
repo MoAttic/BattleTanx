@@ -1,3 +1,4 @@
+#include "game/scene_records.h"
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_8008b1f0.h"
@@ -34,7 +35,6 @@ void func_8010BEFC(EffectKind2B *effect, s32 *result)
 
 INCLUDE_DATA("span_1000", D_80075520);
 #ifdef NON_MATCHING
-s32 func_8007E694(s32 *, s32);
 s32 func_800821C0(s32, s32, s32 *, s32 *);
 s32 func_8008332C(s32, s32, f32, f32);
 s32 func_800A77D4(s32 *, f32, s32, s32, f32, f32);

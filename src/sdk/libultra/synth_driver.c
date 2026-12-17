@@ -1,3 +1,4 @@
+#include "sdk/voice_commands.h"
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_8011dc00.h"
@@ -85,7 +86,6 @@ s32 func_8011E564(s32 *, s32, s32);
 s32 func_8011E60C(s32 *, s32);
 s32 func_8011ECA4(s32 *, s32, s32 *);
 s32 func_8011F810(s32 *, s32, s32);
-s32 func_801214C0(void *, s32, void *, s32);
 
 void func_8011DFE0(void *arg0, void *arg1) {
     void *sp48;

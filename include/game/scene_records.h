@@ -1,0 +1,20 @@
+#ifndef GAME_SCENE_RECORDS_H
+#define GAME_SCENE_RECORDS_H
+
+#include <ultra64.h>
+
+struct ContactResult;
+struct Scene;
+struct Unknown8007E694Part1;
+struct Unknown8008488CPart1;
+struct Unknown8009F100;
+
+void func_8007E694(struct Unknown8007E694Part1 *matrix, u8 params);
+void func_80082AA8(struct Scene *scene, s32 model, void *view, s32 layer, s32 frame,
+                   u8 mask, Gfx *source, s32 count, Gfx *override);
+s32 func_80084778(struct Scene *scene, f32 (*quad)[2]);
+u8 func_8008488C(struct Unknown8008488CPart1 *table, f32 x, f32 y, f32 radius);
+void func_8009F8EC(struct Unknown8009F100 *t, f32 x, f32 y);
+u8 func_80107B44(s32 id, struct ContactResult *results, s32 *count);
+
+#endif

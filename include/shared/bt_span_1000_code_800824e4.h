@@ -26,6 +26,11 @@ typedef struct SceneView {
     u8 reserved29[3];
 } SceneView;
 
+typedef struct SceneModelRange {
+    u8 count, reserved01;
+    u16 first;
+} SceneModelRange;
+
 typedef struct SceneObject {
     u8 flags, mode;
     u16 reserved02;

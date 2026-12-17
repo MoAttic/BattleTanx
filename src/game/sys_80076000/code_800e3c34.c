@@ -1,3 +1,4 @@
+#include "game/unit_actions.h"
 #include "game/navigation_calls.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
@@ -37,9 +38,7 @@ s32 func_800E3C34(CombatUnit *unit, void *object, u32 serial) {
     return (u16)func_800DE664(storage, &origin, &target->point, 1, 0) != 0;
 }
 #ifdef NON_MATCHING
-f32 func_800E925C(CombatUnit *);
-extern f32 D_80074630;
-extern f32 D_auto_80074634;
+#include "game/world_data.h"
 
 s16 func_800E3CF0(AiUnitContext *context, f32 *weights, s32 *tracking) {
     CombatUnit *unit = context->unit;
@@ -270,17 +269,11 @@ void func_800E4344(CombatUnit *unit, s32 engaged) {
         setUnitMode(unit, 0);
     }
 }
-#ifdef NON_MATCHING
-#include "shared/bt_externs.h"
 
 void func_800E445C(CombatUnit *unit) {
     func_800E4344(unit, 0);
-    unit->value350 = 0;
-    unit->value40A = 16;
+    setUnitMode(unit, 0);
 }
-#else
-INCLUDE_ASM("span_1000", func_800E445C);
-#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
 #include "shared/bt_unit.h"
@@ -347,7 +340,6 @@ void func_800E4584(Unknown800E4584Part1 *first, Unknown800E4584Part1 *second)
     }
 }
 #ifdef NON_MATCHING
-extern void func_800A2DC0(void *);
 
 void func_800E4660(CombatUnit *unit, void *effect, s32 unused, f32 *point) {
     struct Contact {

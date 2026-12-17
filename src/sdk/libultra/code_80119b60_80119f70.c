@@ -1,3 +1,4 @@
+#include "sdk/voice_commands.h"
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_80119b60.h"
