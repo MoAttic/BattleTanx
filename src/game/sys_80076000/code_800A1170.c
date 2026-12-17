@@ -845,7 +845,7 @@ block_21:
 #else
 INCLUDE_ASM("span_1000", func_800A27D0);
 #endif
-void func_800A2A28(Unknown800A2A28 *object, s32 arg1, s32 arg2, Unknown800A2A28_1 *report)
+void func_800A2A28(Unknown800A2A28 *object, s32 arg1, s32 arg2, Unknown800A2A28Part1 *report)
 {
     report->value00 = 1;
     report->value08 = object->value20;

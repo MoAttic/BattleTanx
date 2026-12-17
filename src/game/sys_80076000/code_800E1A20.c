@@ -283,7 +283,7 @@ INCLUDE_ASM("span_1000", func_800E1F14);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800E2058(Unknown800E2058_1 *unit, f32 *point)
+void func_800E2058(Unknown800E2058Part1 *unit, f32 *point)
 {
     Unknown800E2058 *goal = &unit->value334;
     f32 delta[2];
@@ -560,7 +560,7 @@ static inline s16 findUnitMemberId(CombatUnit *unit) {
 }
 
 void func_800E26DC(CombatUnit *unit, u8 mode) {
-    Unknown800E26DC_2 context;
+    Unknown800E26DCPart2 context;
     s32 previous;
 
     previous = unit->value350;

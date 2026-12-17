@@ -186,6 +186,9 @@ omit = ["-O2"]
 
 [file."src/game/sys_80076000/code_800E0B00.c"]
 
+[file."src/game/sys_80076000/mesh_midpoint.c"]
+cflags = ["-fno-schedule-insns", "-fno-schedule-insns2"]
+
 [file."src/game/sys_80076000/code_800E2ACC.c"]
 
 [file."src/game/sys_80076000/code_800E6C14.c"]
@@ -325,6 +328,9 @@ omit = ["-O2"]
 
 [file."src/game/sys_80076000/ai_status.c"]
 toolchain = "gcc-2.7.2-kmc"
+
+[file."src/game/sys_80076000/audio_thread.c"]
+cflags = ["-fno-expensive-optimizations"]
 
 [file."src/game/sys_80076000/effect_contact.c"]
 toolchain = "gcc-2.7.2-kmc"

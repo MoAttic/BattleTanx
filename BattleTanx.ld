@@ -270,7 +270,7 @@ SECTIONS
         . = MAX(., 0xE90);
         src/span_1000/80071E90.c.o(.rodata.D_80071E90 .rdata.D_80071E90);
         . = MAX(., 0xE94);
-        src/span_1000/80071E90.c.o(.rodata.D_80071E94 .rdata.D_80071E94);
+        src/game/sys_80076000/code_800917C4.c.o(.rodata .rdata);
         . = MAX(., 0xE9C);
         src/span_1000/80071E90.c.o(.rodata.D_80071E9C .rdata.D_80071E9C);
         . = MAX(., 0xEA0);
@@ -1149,7 +1149,7 @@ SECTIONS
         . = MAX(., 0x36C8);
         src/game/sys_80076000/code_800E6CA4.c.o(.rodata.D_800746C8 .rdata.D_800746C8);
         . = MAX(., 0x36D4);
-        src/game/sys_80076000/code_800E6CA4.c.o(.rodata.D_800746D4 .rdata.D_800746D4);
+        src/game/sys_80076000/ai_objective.c.o(.rodata .rdata);
         . = MAX(., 0x36D8);
         src/game/sys_80076000/code_800E6CA4.c.o(.rodata.D_800746D8 .rdata.D_800746D8);
         . = MAX(., 0x36DC);
@@ -1161,9 +1161,9 @@ SECTIONS
         . = MAX(., 0x36EC);
         src/game/sys_80076000/code_800E6CA4.c.o(.data.D_800746EC);
         . = MAX(., 0x36F0);
-        src/game/sys_80076000/code_800E6CA4.c.o(.rodata.D_800746F0 .rdata.D_800746F0);
+        src/game/sys_80076000/ai_health.c.o(.rodata .rdata);
         . = MAX(., 0x36FC);
-        src/game/sys_80076000/code_800E6CA4.c.o(.rodata.D_800746FC .rdata.D_800746FC);
+        src/game/sys_80076000/ai_max_health.c.o(.rodata .rdata);
         . = MAX(., 0x3704);
         src/game/sys_80076000/ai_status.c.o(.rodata .rdata);
         . = MAX(., 0x3718);
@@ -1784,6 +1784,7 @@ SECTIONS
         src/game/sys_80076000/code_80079D9C.c.o(.rodata .rdata);
         . = MAX(., 0x8EFC);
         src/game/sys_80076000/code_80079EFC.c.o(.text);
+        src/game/sys_80076000/audio_thread.c.o(.text);
         src/game/sys_80076000/code_80079EFC.c.o(.rodata .rdata);
         . = MAX(., 0x9470);
         src/game/sys_80076000/code_8007A470.c.o(.text);
@@ -1872,7 +1873,6 @@ SECTIONS
         src/game/sys_80076000/code_80090EE0.c.o(.data.D_8009176C);
         . = MAX(., 0x207C4);
         src/game/sys_80076000/code_800917C4.c.o(.text);
-        src/game/sys_80076000/code_800917C4.c.o(.rodata .rdata);
         . = MAX(., 0x22D2C);
         src/game/sys_80076000/code_800917C4.c.o(.data.D_80093D2C);
         . = MAX(., 0x22D30);
@@ -2032,6 +2032,7 @@ SECTIONS
         src/game/sys_80076000/code_800AB65C.c.o(.rodata .rdata);
         . = MAX(., 0x3A91C);
         src/game/sys_80076000/code_800AB91C.c.o(.text);
+        src/game/sys_80076000/menu_scenes.c.o(.text);
         . = MAX(., 0x40520);
         src/game/sys_80076000/code_800B1520.c.o(.text);
         . = MAX(., 0x4750C);
@@ -2099,6 +2100,8 @@ SECTIONS
         src/game/sys_80076000/code_800DF214.c.o(.text);
         . = MAX(., 0x6FB00);
         src/game/sys_80076000/code_800E0B00.c.o(.text);
+        src/game/sys_80076000/mesh_midpoint.c.o(.text);
+        src/game/sys_80076000/mesh_edges.c.o(.text);
         . = MAX(., 0x70A14);
         src/span_1000/800E1A14.c.o(.data.D_800E1A14);
         . = MAX(., 0x70A20);
@@ -2132,6 +2135,9 @@ SECTIONS
         src/game/sys_80076000/code_800E6C80.c.o(.rodata .rdata);
         . = MAX(., 0x75CA4);
         src/game/sys_80076000/code_800E6CA4.c.o(.text);
+        src/game/sys_80076000/ai_objective.c.o(.text);
+        src/game/sys_80076000/ai_health.c.o(.text);
+        src/game/sys_80076000/ai_max_health.c.o(.text);
         src/game/sys_80076000/ai_status.c.o(.text);
         . = MAX(., 0x766D0);
         src/game/sys_80076000/code_800E76D0.c.o(.text);

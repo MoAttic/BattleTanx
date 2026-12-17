@@ -205,7 +205,7 @@ s32 func_800DF60C(PathSearch *tree, u16 id) {
     return removed;
 }
 
-static inline void spliceRightSubtree(Unknown800DF6F4_1 *tree, u16 *parentSlot, u16 right, u16 left) {
+static inline void spliceRightSubtree(Unknown800DF6F4Part1 *tree, u16 *parentSlot, u16 right, u16 left) {
     if (right == 0) {
         *parentSlot = left;
     } else {
@@ -220,7 +220,7 @@ static inline void spliceRightSubtree(Unknown800DF6F4_1 *tree, u16 *parentSlot, 
     }
 }
 
-u16 func_800DF6F4(Unknown800DF6F4_1 *tree) {
+u16 func_800DF6F4(Unknown800DF6F4Part1 *tree) {
     u16 dummy;
     u16 *slot;
     u16 *parentSlot;
@@ -282,9 +282,9 @@ INCLUDE_ASM("span_1000", func_800DF7D0);
 #endif
 
 #ifdef NON_MATCHING
-s32 func_800DEE8C(Unknown800DF6F4_1 *, s32, s32, s32, s32, s32 *);
+s32 func_800DEE8C(Unknown800DF6F4Part1 *, s32, s32, s32, s32, s32 *);
 extern f32 D_80074404;
-extern Unknown800DF6F4_1 *D_80135830;
+extern Unknown800DF6F4Part1 *D_80135830;
 extern f32 D_auto_80074408;
 extern f32 D_auto_8007440C;
 extern f32 D_auto_80074410;
@@ -301,8 +301,8 @@ u16 func_800DFA68(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
     Unknown800DF6F4 *temp_v0;
     Unknown800DF6F4 *temp_v0_5;
     Unknown800DF6F4 *temp_v0_7;
-    Unknown800DF6F4_1 *temp_s0_3;
-    Unknown800DF6F4_1 *temp_s2;
+    Unknown800DF6F4Part1 *temp_s0_3;
+    Unknown800DF6F4Part1 *temp_s2;
     f32 temp_f0;
     f32 temp_f20;
     f32 temp_f20_2;

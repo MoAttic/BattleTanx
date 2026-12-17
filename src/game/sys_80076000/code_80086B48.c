@@ -174,8 +174,8 @@ INCLUDE_ASM("span_1000", func_80086DC0);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-s32 func_80086F3C(Unknown80086F3C_2 *owner, s32 key, s32 value, s32 addRef) {
-    Unknown80086F3C_1 *table = owner->value28;
+s32 func_80086F3C(Unknown80086F3CPart2 *owner, s32 key, s32 value, s32 addRef) {
+    Unknown80086F3CPart1 *table = owner->value28;
     s32 i;
 
     for (i = 0; i < table->value936C; i++) {
@@ -289,7 +289,7 @@ static s32 modelAddRange(ModelRange *ranges, s32 *count, s32 limit,
     return 0;
 }
 
-s32 func_8008716C(Unknown800874F4_1 *bank, s32 index, s32 hold) {
+s32 func_8008716C(Unknown800874F4Part1 *bank, s32 index, s32 hold) {
     ModelCache *cache = (ModelCache *)bank->value28;
     ModelSource *source;
 
@@ -314,7 +314,7 @@ s32 func_8008716C(Unknown800874F4_1 *bank, s32 index, s32 hold) {
 #else
 INCLUDE_ASM("span_1000", func_8008716C);
 #endif
-s32 func_800874F4(Unknown800874F4_1 *bank, s32 group, s32 hold)
+s32 func_800874F4(Unknown800874F4Part1 *bank, s32 group, s32 hold)
 {
     Unknown800874F4 *state = bank->value28;
     s32 refs;
@@ -343,7 +343,7 @@ s32 func_800874F4(Unknown800874F4_1 *bank, s32 group, s32 hold)
     }
     return 0;
 }
-s32 func_80087634(Unknown80087634_1 *bank, s32 set, s32 hold)
+s32 func_80087634(Unknown80087634Part1 *bank, s32 set, s32 hold)
 {
     Unknown80087634 *state = bank->value28;
     s32 refs;
@@ -372,8 +372,8 @@ s32 func_80087634(Unknown80087634_1 *bank, s32 set, s32 hold)
     }
     return 0;
 }
-s32 func_80087798(Unknown80087798_3 *bank, s32 group) {
-    Unknown80087798_2 *state = bank->value28;
+s32 func_80087798(Unknown80087798Part3 *bank, s32 group) {
+    Unknown80087798Part2 *state = bank->value28;
     s32 i;
 
     if (group >= 64) {
@@ -391,7 +391,7 @@ s32 func_80087798(Unknown80087798_3 *bank, s32 group) {
     return 0;
 }
 #ifdef NON_MATCHING
-s32 func_8008785C(Unknown80087634_1 *arg0, s32 arg1) {
+s32 func_8008785C(Unknown80087634Part1 *arg0, s32 arg1) {
     struct ResourceIndex {
         s32 index, uses;
     };
@@ -585,15 +585,15 @@ INCLUDE_ASM("span_1000", func_8008785C);
 #endif
 #include "shared/bt_span_1000_code_8007a470.h"
 
-void func_80087D30(Unknown80087D30_6 *ctx, s32 player, u32 *slots) {
+void func_80087D30(Unknown80087D30Part6 *ctx, s32 player, u32 *slots) {
     u32 swap[2][4];
     Unknown80087D30 *rec;
-    Unknown80087D30_1 *group;
-    Unknown80087D30_1 *groups;
-    Unknown80087D30_2 *node;
-    Unknown80087D30_3 *material;
-    Unknown80087D30_4 *entry;
-    Unknown80087D30_5 *texture;
+    Unknown80087D30Part1 *group;
+    Unknown80087D30Part1 *groups;
+    Unknown80087D30Part2 *node;
+    Unknown80087D30Part3 *material;
+    Unknown80087D30Part4 *entry;
+    Unknown80087D30Part5 *texture;
     s32 n = 0;
     s32 i = 0;
     s32 g;
@@ -645,8 +645,8 @@ void func_80087D30(Unknown80087D30_6 *ctx, s32 player, u32 *slots) {
         }
     }
 }
-s32 func_80088004(Unknown80088004_2 *owner, s32 id) {
-    Unknown80088004_1 *table = owner->value28;
+s32 func_80088004(Unknown80088004Part2 *owner, s32 id) {
+    Unknown80088004Part1 *table = owner->value28;
     s32 i;
 
     for (i = 0; i < table->value936C; i++) {
@@ -656,8 +656,8 @@ s32 func_80088004(Unknown80088004_2 *owner, s32 id) {
     }
     return 0;
 }
-s32 func_8008805C(Unknown8008805C_2 *handle, s32 key) {
-    Unknown8008805C_1 *owner = handle->value28;
+s32 func_8008805C(Unknown8008805CPart2 *handle, s32 key) {
+    Unknown8008805CPart1 *owner = handle->value28;
     s32 i;
 
     for (i = 0; i < owner->valueA374; i++) {
@@ -675,7 +675,7 @@ typedef struct ModelList {
     u16 flags, reserved;
 } ModelList;
 
-s16 func_800880B4(Unknown80088280_2 *src, Unknown80088280_3 *dst, s32 index) {
+s16 func_800880B4(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 index) {
     ModelCache *cache = (ModelCache *)src->value28;
     ModelSource *source = &src->models[index];
     s32 slot = cache->loaded++;
@@ -704,7 +704,7 @@ s16 func_800880B4(Unknown80088280_2 *src, Unknown80088280_3 *dst, s32 index) {
 #else
 INCLUDE_ASM("span_1000", func_800880B4);
 #endif
-s32 func_80088280(Unknown80088280_2 *src, Unknown80088280_3 *dst, s32 index)
+s32 func_80088280(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 index)
 {
     s32 slot;
     Unknown80088280 *in;
@@ -721,7 +721,7 @@ s32 func_80088280(Unknown80088280_2 *src, Unknown80088280_3 *dst, s32 index)
     }
     return slot;
 }
-static inline s32 copyGroup(Unknown80088280_2 *src, Unknown80088280_3 *dst, s32 index)
+static inline s32 copyGroup(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 index)
 {
     s32 slot;
     Unknown80088280 *in;
@@ -739,7 +739,7 @@ static inline s32 copyGroup(Unknown80088280_2 *src, Unknown80088280_3 *dst, s32 
     return slot;
 }
 
-s32 func_80088360(Unknown80088280_2 *src, Unknown80088280_3 *dst, s32 index)
+s32 func_80088360(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 index)
 {
     s32 slot;
     Unknown80088360 *in;

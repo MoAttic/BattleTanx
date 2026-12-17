@@ -178,7 +178,7 @@ block_17:
                         if (func_8007AAA0() == 1) {
                             local.sp4E4 = (*(s32 *)((u8 *)(temp_s0) + 0xC));
                             local.sp4E0 = (*(s32 *)((u8 *)(temp_s0) + 0x10));
-                            func_8010DAA0((Unknown80090A0C_1 *) &local.sp4E0, -1);
+                            func_8010DAA0((Unknown80090A0CPart1 *) &local.sp4E0, -1);
                         }
                         break;
                     case 22:

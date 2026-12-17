@@ -788,7 +788,7 @@ void func_800E3A38(Unknown800E3A38 *command, f32 *first, f32 *second)
     command->value10 = second[0];
     command->value00 = 7;
 }
-void func_800E3A64(Unknown800E3A64_2 *out, Unknown800E3A64_1 *owner)
+void func_800E3A64(Unknown800E3A64Part2 *out, Unknown800E3A64Part1 *owner)
 {
     Unknown800E3A64 *object = owner->value34C;
 
@@ -809,7 +809,7 @@ void func_800E3AB0(TargetSelection *selection, s16 sourceId, s16 targetId) {
     if (targetId != 0xFF) {
         unitGetRecord(sourceId);
         selection->unit = unitGetRecord(targetId);
-        selection->value14 = unitFindPairing(sourceId, targetId);
+        selection->value14 = (s32)unitFindPairing(sourceId, targetId);
         selection->target = 0;
         selection->mode = 5;
     } else {
@@ -818,31 +818,20 @@ void func_800E3AB0(TargetSelection *selection, s16 sourceId, s16 targetId) {
     }
 }
 
-#ifdef NON_MATCHING
-typedef struct Record800E3B38A {
-    s32 value00;
-    s32 value04;
-    u8 reserved08[0x8];
-    s32 value10;
-    s32 value14;
-} Record800E3B38A;
+void func_800E3B38(void *arg0, s16 sourceId, s16 targetId) {
+    TargetSelection *selection = arg0;
 
-void func_800E3B38(void *arg0, s16 arg1, s16 arg2) {
-    Record800E3B38A *arg0Record = arg0;
-    if (arg2 != 0xFF) {
-        unitGetRecord(arg1, arg2 << 0x10);
-        arg0Record->value10 = unitGetRecord(arg2);
-        arg0Record->value14 = unitFindPairing(arg1, arg2);
-        arg0Record->value04 = 0;
-        arg0Record->value00 = 0xA;
-        return;
+    if (targetId != 0xFF) {
+        unitGetRecord(sourceId);
+        selection->unit = unitGetRecord(targetId);
+        selection->value14 = (s32)unitFindPairing(sourceId, targetId);
+        selection->target = 0;
+        selection->mode = 10;
+    } else {
+        selection->mode = 0;
+        selection->target = 0;
     }
-    arg0Record->value00 = 0;
-    arg0Record->value04 = 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E3B38);
-#endif
 
 typedef struct Record800E3BC0A {
     u8 reserved00[0x9C];

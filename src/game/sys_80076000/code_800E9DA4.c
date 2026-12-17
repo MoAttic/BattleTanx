@@ -54,7 +54,7 @@ typedef struct AiCandidate {
 } AiCandidate;
 
 void func_800EA1FC(AiUnitContext *, u32);
-void func_800EA1B8(Unknown800E26DC_1 *, s32);
+void func_800EA1B8(Unknown800E26DCPart1 *, s32);
 
 void func_800E9E5C(struct ResetState *context) {
     PlayerRecord *player = context->owner;
@@ -117,7 +117,7 @@ void func_800E9E5C(struct ResetState *context) {
                 member.queue = &unit->callbackQueue;
                 member.value40 = member.value44 = 0;
                 func_800EA1FC(&member, 0);
-                func_800EA1B8((Unknown800E26DC_1 *)member.queue, play->action);
+                func_800EA1B8((Unknown800E26DCPart1 *)member.queue, play->action);
             }
             best->unit = NULL;
             remaining--;
@@ -142,7 +142,7 @@ void func_800EA1B0(int *slot) {
 
 #include "span_1000/code_800ea1fc.h"
 
-void func_800EA1B8(Unknown800E26DC_1 *stack, s32 play) {
+void func_800EA1B8(Unknown800E26DCPart1 *stack, s32 play) {
     u32 count = stack->value00;
     struct CallbackDescriptor *descriptor = D_80137888[play];
 

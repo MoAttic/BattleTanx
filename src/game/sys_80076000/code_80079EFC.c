@@ -170,14 +170,3 @@ void audioDrainQueues(void) {
     while (osRecvMesg((OSMesgQueue *)&D_801529D8, NULL, OS_MESG_NOBLOCK) == 0) {
     }
 }
-
-#ifdef NON_MATCHING
-void audioCreateThread(s32 priority) {
-    osCreateMesgQueue((OSMesgQueue *)&D_801B4A28, D_80152A18, 8);
-    osCreateMesgQueue((OSMesgQueue *)&D_80152F90, D_801529F0, 8);
-    osCreateMesgQueue((OSMesgQueue *)&D_801529D8, D_80152F00, 0x20);
-    osCreateThread((OSThread *)&D_80152A38, 4, func_8007A470, NULL, &D_801529D8, priority);
-}
-#else
-INCLUDE_ASM("span_1000", audioCreateThread);
-#endif

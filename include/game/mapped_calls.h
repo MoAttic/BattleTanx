@@ -17,14 +17,14 @@ void func_80084B90(s32, s32, s32, s32, s32, void *, u8);
 void func_800A7800(f32 matrix[4][4], u16 yaw, u16 pitch, u16 roll);
 f32 func_800E1D40(void *, void *, f32 *);
 f32 func_800E9854(struct Unknown800E9854 *store, u8 index);
-void func_801055D4(void *context, s32 unused, s64 value);
-void func_8010595C(s32 context, s32 unused, s64 total);
+void func_801055D4(void *context, s64 value);
+void func_8010595C(s32 context, s64 total);
 void func_8010D984(void);
 
 u16 angleDistance(u16 a, u16 b);
 void func_800786B0();
 void func_80078814();
-void func_80078E30();
+void func_80078E30(s32 threadId, s32 priority, u8 mode, u8 retraceCount, s32 bufferCount);
 void func_800794B4();
 int func_800795B0(void);
 int func_800795E4(void);
@@ -89,7 +89,7 @@ void *func_8007DC5C();
 u16 *func_8007E150(s16 index);
 void *func_8007E320(s32 *arg0, void *arg1);
 void func_8008054C(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);
-void func_80080580(s8 arg0, s8 arg1, s8 arg2, s8 arg3, s32 arg4);
+void func_80080580(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4);
 s32 func_80080728(Gfx *key, Gfx *list, void *view, void *fixed, Gfx *commands,
                   s32 player, s32 layer);
 s32 func_80080910(u32 key, s32 commands, void *position, f32 scaleX, f32 scaleY,

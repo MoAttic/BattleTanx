@@ -382,7 +382,7 @@ void func_8008FB1C(Unknown8008FB1C *d, s32 *state) {
 }
 #include "shared/bt_span_1000_code_8008011c.h"
 
-void func_8008FC9C(Unknown8008FC9C_1 *obj) {
+void func_8008FC9C(Unknown8008FC9CPart1 *obj) {
     Unknown8008FC9C xf = D_80071C04;
     s32 session;
 
@@ -595,7 +595,7 @@ s32 func_800907CC(s32 arg0, s32 arg1, s32 arg2, u16 arg3, s32 arg4, s32 arg5, s3
     return 0;
 }
 
-void func_800908CC(Unknown800908CC *effect, void *unused1, void *unused2, Unknown800A0908_1 *report)
+void func_800908CC(Unknown800908CC *effect, void *unused1, void *unused2, Unknown800A0908Part1 *report)
 {
     report->value00 = 1;
     report->value08 = effect->value0C;
@@ -616,7 +616,7 @@ void func_800908F0(Unknown800908F0 *entity, s32 unused, f32 *target) {
     entity->value1D |= 8;
     func_8008B89C(entity);
 }
-void func_80090A0C(Unknown80090A0C *mover, s32 unused, Unknown80090A0C_1 *point) {
+void func_80090A0C(Unknown80090A0C *mover, s32 unused, Unknown80090A0CPart1 *point) {
     f32 dy = point->value04 - (f32)mover->value0C;
     f32 dx = point->value00 - (f32)mover->value10;
     s16 heading;

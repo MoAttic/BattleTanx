@@ -25,13 +25,13 @@ extern s32 D_801502E0;
 extern void audioCreateThread(s32 priority);
 
 extern void func_80079C20(s32);
-extern void func_80079B08();
+extern void func_80079B08(s32 input);
 
 extern void func_8011B9A0(void *seqp, s16 volume);
 
 extern s32 func_80119B50(s32);
 
-extern s32 func_8007AB04(void);
+extern void func_8007AB04(void);
 extern void func_8007AC20(u16 state);
 
 extern f32 D_800710FC;
@@ -642,7 +642,7 @@ int func_800A70BC(EffectKind15 *node);
 int func_8007A004();
 int audioAllocateFrames(void);
 void audioDrainQueues(void);
-s32 func_80079DC8();
+void func_80079DC8(s32 input);
 void audioInitSoundPlayer(void);
 void soundPlayerInit(void *player, void *config);
 s32 func_8007A178();
@@ -1276,9 +1276,9 @@ s32 aiSetHealthThreshold(struct ResetState *);
 s32 aiSetMaxHealthThreshold(struct ResetState *);
 s32 func_800E7628(struct ResetState *);
 s32 func_800E76D0(struct ResetState *);
-extern s32 func_800EB71C(Unknown800E26DC_2 *context);
-extern s32 func_800EB764(Unknown800E26DC_2 *context);
-extern s32 func_800EB7AC(Unknown800E26DC_2 *context);
+extern s32 func_800EB71C(Unknown800E26DCPart2 *context);
+extern s32 func_800EB764(Unknown800E26DCPart2 *context);
+extern s32 func_800EB7AC(Unknown800E26DCPart2 *context);
 
 extern f32 D_800749A0;
 extern f32 D_800749A4;
@@ -1384,6 +1384,7 @@ extern EffectScriptStep *D_80138F3C[];
 void func_800ED994(ScriptedEffect *effect, s32 *status);
 
 extern DemoEvent *D_8033B620;
+s32 func_800EC8C4(void);
 extern s32 D_8033B624;
 extern u8 D_B0319B30[];
 extern u8 D_B0334630[];
@@ -1537,7 +1538,7 @@ extern u16 D_801C9050[];
 
 extern s32 func_800A1408(s32 arg0, s32 arg1, s32 arg2, u16 arg3, PointZX *from, PointZX *to, s32 arg6,
                           s32 arg7, s32 arg8);
-extern s32 func_8010DAA0(Unknown80090A0C_1 *pos, s32 tag);
+extern s32 func_8010DAA0(Unknown80090A0CPart1 *pos, s32 tag);
 
 extern f32 D_800745D0;
 extern f32 func_800E0D54(void *from, void *to);

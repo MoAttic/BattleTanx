@@ -504,25 +504,29 @@ void func_800F2ED4(EffectKind19 *effect, s32 *state)
     }
 }
 
-#ifdef NON_MATCHING
-void func_800F2EFC(void *arg0) {
-    s32 temp_t0;
-    s32 var_s1;
+typedef struct FadeEffect {
+    u8 header[12];
+    u8 red, green, blue;
+    s32 duration;
+    s32 elapsed;
+    s32 slot;
+} FadeEffect;
 
-    temp_t0 = (*(s32 *)((u8 *)(arg0) + 0x18));
-    if (temp_t0 == -1) {
-        var_s1 = 0;
+void func_800F2EFC(void *arg0) {
+    FadeEffect *fade = arg0;
+    s32 slot = fade->slot;
+    s32 flag;
+
+    if (slot == -1) {
+        flag = 0;
         if (func_800EC644() != 0) {
-            var_s1 = playerGetRecord(0U)->value0F4 == (s32) &D_auto_010001E0;
+            flag = playerGetRecord(0)->value0F4 == (s32)&D_auto_010001E0;
         }
-        func_8008054C((*(u8 *)((u8 *)(arg0) + 0xC)), (*(u8 *)((u8 *)(arg0) + 0xD)), (*(u8 *)((u8 *)(arg0) + 0xE)), ~((s32) ((*(s32 *)((u8 *)(arg0) + 0x14)) << 8) / (s32) (*(s32 *)((u8 *)(arg0) + 0x10))) & 0xFF, var_s1);
-        return;
+        func_8008054C(fade->red, fade->green, fade->blue, ~((fade->elapsed << 8) / fade->duration), flag);
+    } else {
+        func_80080580(fade->red, fade->green, fade->blue, ~((fade->elapsed << 8) / fade->duration), slot);
     }
-    func_80080580((*(u8 *)((u8 *)(arg0) + 0xC)), (*(u8 *)((u8 *)(arg0) + 0xD)), (*(u8 *)((u8 *)(arg0) + 0xE)), ~((s32) ((*(s32 *)((u8 *)(arg0) + 0x14)) << 8) / (s32) (*(s32 *)((u8 *)(arg0) + 0x10))) & 0xFF, temp_t0);
 }
-#else
-INCLUDE_ASM("span_1000", func_800F2EFC);
-#endif
 #include "shared/bt_span_1000_code_800f29f0.h"
 
 

@@ -68,7 +68,7 @@ INCLUDE_ASM("span_1000", func_80116720);
 #include "sdk/controller_io.h"
 #include "shared/bt_records.h"
 
-s32 func_80116A10(Unknown800A979C_1 *storage, s32 *freeBytes) {
+s32 func_80116A10(Unknown800A979CPart1 *storage, s32 *freeBytes) {
     OSPfs *pak = (OSPfs *)storage;
     u16 inode[128];
     s32 i, result, pages = 0;

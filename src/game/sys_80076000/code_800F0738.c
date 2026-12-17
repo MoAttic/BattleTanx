@@ -505,7 +505,7 @@ void func_800F16E4(EffectKind23 *effect, s32 *state)
 }
 
 #ifdef NON_MATCHING
-u8 func_8008488C(Unknown8008488C_1 *, f32, f32, f32);
+u8 func_8008488C(Unknown8008488CPart1 *, f32, f32, f32);
 void func_80082AA8(Scene *, s16, void *, s32, s32, s32, void *, s32, void *);
 
 void func_800F1708(EffectKind23 *effect) {
@@ -542,7 +542,7 @@ void func_800F1708(EffectKind23 *effect) {
     color[0] = 0xFA000000;
     color[1] = ((u32)effect->red << 24) | ((u32)effect->green << 16) |
                ((u32)effect->blue << 8) | 255;
-    region = func_8008488C((Unknown8008488C_1 *)scene, effect->position.x, effect->position.z, 1.0f);
+    region = func_8008488C((Unknown8008488CPart1 *)scene, effect->position.x, effect->position.z, 1.0f);
     func_80082AA8(scene, D_auto_802D5A44, &matrix, 3, 0, region, color, 1, &D_80125808);
 }
 #else
@@ -655,7 +655,7 @@ INCLUDE_ASM("span_1000", func_800F1CA0);
 #endif
 s32 func_800F1DC4(Unknown800F1DC4 *a, Unknown800F1DC4 *b, s32 arg2, s32 arg3, u8 arg4)
 {
-    Unknown800F1DC4_1 *effect = func_8008AD10(1, 0x24, 0x28);
+    Unknown800F1DC4Part1 *effect = func_8008AD10(1, 0x24, 0x28);
 
     if (effect == 0) {
         return -1;

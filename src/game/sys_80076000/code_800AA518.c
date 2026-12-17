@@ -95,7 +95,7 @@ void func_800AACCC(u32 table, u16 index, s32 tile)
 #include "shared/bt_externs.h"
 
 void func_800AB0A4(f32 scaleX, f32 scaleY) {
-    Unknown800AB0A4_1 *frame = frameGetState();
+    Unknown800AB0A4Part1 *frame = frameGetState();
     Unknown800AB0A4 *source = frame->value28;
 
     if (source != 0) {
@@ -115,7 +115,7 @@ void func_800AB128(void)
 }
 Unknown800AB15C *func_800AB15C(void)
 {
-    Unknown800AB15C_1 *record = frameGetState();
+    Unknown800AB15CPart1 *record = frameGetState();
 
     if (record->value24 == 0) {
         record->value24 = record->value04++;

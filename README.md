@@ -13,10 +13,10 @@ A matching decompilation of *BattleTanx* for the Nintendo 64.
 ## Progress
 
 <!-- progress -->
-<pre><code>all  [████░░░░░░░░░░░░░░░░]  22.97%  197,552 of 860,224 bytes exact</code><br><code>us   [████░░░░░░░░░░░░░░░░]  22.97%  197,552 of 860,224 bytes exact</code></pre>
+<pre><code>all  [████░░░░░░░░░░░░░░░░]  23.79%  204,680 of 860,224 bytes exact</code><br><code>us   [████░░░░░░░░░░░░░░░░]  23.79%  204,680 of 860,224 bytes exact</code></pre>
 
 us (Nintendo 64) rebuilds to SHA-1 `535860d941738ac1210c20a9b80114fea0e0ff17`
-<pre><code>exact      [█████████████░░░░░░░]  66.13%  1,148 of 1,736 functions</code><br><code>fuzzy      [██████░░░░░░░░░░░░░░]  33.64%  584 of 1,736 functions</code><br><code>unmatched  [░░░░░░░░░░░░░░░░░░░░]   0.23%  4 of 1,736 functions</code><br><code>code       [█████░░░░░░░░░░░░░░░]  27.51%  197,552 of 718,160 bytes exact</code><br><code>data       [░░░░░░░░░░░░░░░░░░░░]   0.00%  0 of 142,064 bytes exact</code></pre>
+<pre><code>exact      [█████████████░░░░░░░]  67.63%  1,174 of 1,736 functions</code><br><code>fuzzy      [██████░░░░░░░░░░░░░░]  32.14%  558 of 1,736 functions</code><br><code>unmatched  [░░░░░░░░░░░░░░░░░░░░]   0.23%  4 of 1,736 functions</code><br><code>code       [█████░░░░░░░░░░░░░░░]  28.50%  204,680 of 718,160 bytes exact</code><br><code>data       [░░░░░░░░░░░░░░░░░░░░]   0.00%  0 of 142,064 bytes exact</code></pre>
 
 <img src="docs/overview-us.svg" width="720" alt="byte map of us">
 <!-- /progress -->

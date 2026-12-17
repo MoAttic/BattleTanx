@@ -115,12 +115,12 @@ INCLUDE_ASM("span_1000", func_8010D9B0);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-s32 func_8010DAA0(Unknown80090A0C_1 *pos, s32 tag) {
-    Unknown8010DAA0_1 *results[16];
+s32 func_8010DAA0(Unknown80090A0CPart1 *pos, s32 tag) {
+    Unknown8010DAA0Part1 *results[16];
     Unknown8010DAA0 box;
     s32 count;
     s32 i;
-    Unknown8010DAA0_2 *effect;
+    Unknown8010DAA0Part2 *effect;
 
     box.value02 = pos->value04;
     box.value04 = pos->value00;
@@ -242,7 +242,7 @@ void func_8010DCD0(EffectKind1D *arg0, HandlerSender *arg1, s32 arg2, EffectMess
 #include "shared/bt_externs.h"
 
 void func_8010DD78(Unknown8010DD78 *effect, void *unused1, void *unused2,
-                                          Unknown8010DD78_1 *report)
+                                          Unknown8010DD78Part1 *report)
 {
     report->value00 = 1;
     report->value08 = effect->value10;
@@ -267,7 +267,7 @@ void func_8010DDD4(EffectKind1D *effect, HandlerSender *sender, u32 action,
         func_8010DCD0(effect, sender, action, result);
         break;
     case 2:
-        func_8010DD78((Unknown8010DD78 *)effect, sender, unused, (Unknown8010DD78_1 *)result);
+        func_8010DD78((Unknown8010DD78 *)effect, sender, unused, (Unknown8010DD78Part1 *)result);
         break;
     case 3:
     case 7:

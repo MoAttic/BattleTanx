@@ -854,7 +854,7 @@ void func_800CFEB0(u8 highlight) {
     func_8010552C(x + 240, 210);
     func_80105584((s32 *)&D_803276D4, D_80073C50);
     func_8010552C(x + 281, 210);
-    func_801055D4(&D_803276D4, 0, D_80328164 / 256);
+    func_801055D4(&D_803276D4, D_80328164 / 256);
     for (i = 0; i < 5; i++) {
         index = i + D_80328150;
         if (index >= 16) {
@@ -879,7 +879,7 @@ void func_800CFEB0(u8 highlight) {
         }
         func_8010552C(x + 276, y);
         bytes = *(u32 *)((u8 *)&D_80327F50 + index * 32);
-        func_801055D4(&D_803276D4, 0, bytes >> 8);
+        func_801055D4(&D_803276D4, bytes >> 8);
     }
 }
 #else

@@ -35,7 +35,7 @@ void func_800ECC1C(s32 arg0, s32 x, s32 z, s32 arg3, s32 arg4, s32 arg5, s32 arg
 }
 #ifdef NON_MATCHING
 void func_800ECD30(Unknown800ECC1C *effect) {
-    Unknown80108E74_1 corners[4];
+    Unknown80108E74Part1 corners[4];
     Unknown800F1DC4 center, point;
     s32 i;
 
@@ -237,7 +237,7 @@ INCLUDE_ASM("span_1000", func_800ECE4C);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800ED358(Unknown800ED358 *effect, s32 arg1, s32 arg2, Unknown800ED358_1 *report)
+void func_800ED358(Unknown800ED358 *effect, s32 arg1, s32 arg2, Unknown800ED358Part1 *report)
 {
     if (effect->value1C == 0) {
         report->value00 = 1;
@@ -463,7 +463,7 @@ void func_800ED810(EffectKind10 *arg0, s32 arg1, u32 arg2, s32 arg3, PositionRep
 
 INCLUDE_ASM("span_1000", func_800ED8BC);
 void func_800ED8C0(Unknown800ED8C0 *position, s32 variant) {
-    Unknown800ED8C0_1 *effect;
+    Unknown800ED8C0Part1 *effect;
     u32 r;
 
     if (variant == 0x1C) {
@@ -537,17 +537,16 @@ s32 func_800EDAAC(s32 arg0, s32 arg1) {
     return 1;
 }
 
-#ifdef NON_MATCHING
-void func_800EDADC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    f32 sp4;
-    s32 var_v0;
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "game/mapped_data.h"
 
-    sp4 = D_80074B30;
-    var_v0 = 2;
+void func_800EDADC(SpatialRecord record) {
+    f32 point[3];
+    s32 i;
+
+    point[1] = D_80074B30;
+    i = 3;
     do {
-        var_v0 -= 1;
-    } while (var_v0 >= 0);
+        i--;
+    } while (i >= 0);
 }
-#else
-INCLUDE_ASM("span_1000", func_800EDADC);
-#endif

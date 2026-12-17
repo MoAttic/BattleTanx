@@ -423,7 +423,7 @@ s32 func_80084778(Scene *scene, f32 (*quad)[2])
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-u8 func_8008488C(Unknown8008488C_1 *table, f32 x, f32 y, f32 radius) {
+u8 func_8008488C(Unknown8008488CPart1 *table, f32 x, f32 y, f32 radius) {
     u8 mask = 0;
     s32 count = func_8007AAA0();
     s32 i;

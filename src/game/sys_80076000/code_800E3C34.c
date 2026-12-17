@@ -252,7 +252,7 @@ static inline s16 findUnitMemberId(CombatUnit *unit) {
     return 0xFF;
 }
 static inline void setUnitMode(CombatUnit *unit, u8 mode) {
-    Unknown800E26DC_2 context;
+    Unknown800E26DCPart2 context;
     s32 previous;
 
     previous = unit->value350;
@@ -308,10 +308,10 @@ void func_800E4494(CombatUnit *unit)
     }
 }
 
-void func_800E44EC(Unknown800E44EC_raw0 *arg0, Unknown800E44EC_raw1 *arg1) {
+void func_800E44EC(Unknown800E44ECRaw0 *arg0, Unknown800E44ECRaw1 *arg1) {
     u16 temp_v1;
     u8 var_a0;
-    Unknown800E44EC_raw2 *temp_v0;
+    Unknown800E44ECRaw2 *temp_v0;
 
     if ((arg0->value98) != 0) {
         func_800983E0(arg1, 0x2710, (arg1->value04), 0);
@@ -329,7 +329,7 @@ block_4:
         }
     }
 }
-void func_800E4584(Unknown800E4584_1 *first, Unknown800E4584_1 *second)
+void func_800E4584(Unknown800E4584Part1 *first, Unknown800E4584Part1 *second)
 {
     Unknown800A5D5C *record;
     u8 entityId;

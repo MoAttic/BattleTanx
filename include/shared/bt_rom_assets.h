@@ -8,6 +8,13 @@ typedef struct RomAsset {
 } RomAsset;
 extern RomAsset D_80125A68[];
 
+/* These ranges end where another asset starts. */
+extern u8 asset5End[];
+extern u8 asset9End[];
+extern u8 asset17End[];
+extern u8 asset26End[];
+extern u8 asset17AlternateEnd[];
+
 extern u8 D_auto_B06F9C40[];
 extern u8 D_auto_B06FEE7B[];
 extern u8 D_auto_B06FEE80[];

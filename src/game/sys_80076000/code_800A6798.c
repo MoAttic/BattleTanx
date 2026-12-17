@@ -110,9 +110,11 @@ int func_800A6900(EffectKind15 *arg0, s32 *arg1)
   }
 }
 
-#ifdef NON_MATCHING
-EffectKind15 *func_800A6958(s32 player, PointZX *point) {
+extern f32 D_80073050;
+
+EffectKind15 *func_800A6958(u8 player, PointZX *point) {
     EffectKind15 *node;
+    PointZX corners[4];
 
     if (D_801266F4 == 0) {
         D_801266F4 = 1;
@@ -126,29 +128,33 @@ EffectKind15 *func_800A6958(s32 player, PointZX *point) {
     node->state = 0;
     node->value14 = player;
     node->next = NULL;
+    corners[0].x = point->x - D_80073050;
+    corners[0].z = point->z - D_80073050;
+    corners[1].x = point->x + D_80073050;
+    corners[1].z = point->z - D_80073050;
+    corners[2].x = point->x + D_80073050;
+    corners[2].z = point->z + D_80073050;
+    corners[3].x = point->x - D_80073050;
+    corners[3].z = point->z + D_80073050;
     node->value18 = func_80106D18((s32)node, point->x, point->z, -20, 20, -20, 20, 2, 0);
     node->point.x = point->x;
+    node->point.z = point->z;
     node->allNext = (EffectKind15 *)D_802DF350;
     D_802DF350 = (s32)node;
-    node->point.z = point->z;
     return node;
 }
-#else
-INCLUDE_ASM("span_1000", func_800A6958);
-#endif
 
-#ifdef NON_MATCHING
 typedef struct PlayerStation {
     EffectKind14 effect;
     EffectKind15 *head;
     void *source;
     s32 value18;
-    Unknown80108E74_1 corners[2];
+    Unknown80108E74Part1 corners[2];
 } PlayerStation;
 
-s32 func_800A6AB4(s32 player, PointZX *point, void *unused, u8 *source) {
+s32 func_800A6AB4(u8 player, PointZX *point, void *unused, u8 *source) {
     PlayerStation *station = func_8008AD10(0, 0x14, sizeof(PlayerStation));
-    Unknown80108E74_1 corners[4];
+    Unknown80108E74Part1 corners[4];
     s32 index;
 
     if (station == NULL) {
@@ -157,22 +163,21 @@ s32 func_800A6AB4(s32 player, PointZX *point, void *unused, u8 *source) {
     station->effect.player = player;
     index = func_80106D18((s32)station, point->x, point->z, -195, 195, -195, 195, 2,
                           *(u16 *)(source + 0x50));
-    if (func_8007AAF4()->unk0 == 6 && !(u8)player) {
+    if (func_8007AAF4()->unk0 == 6 && !player) {
         station->head = NULL;
     } else {
-        station->head = func_800A6958((u8)player, point);
+        station->head = func_800A6958(player, point);
         station->head->value28 = (s32)station;
     }
     station->source = source;
     station->value18 = 0;
     func_80108E74(index, corners);
-    station->corners[0] = corners[2];
-    station->corners[1] = corners[3];
+    station->corners[0].value04 = corners[2].value04;
+    station->corners[0].value00 = corners[2].value00;
+    station->corners[1].value04 = corners[3].value04;
+    station->corners[1].value00 = corners[3].value00;
     return (s32)station;
 }
-#else
-INCLUDE_ASM("span_1000", func_800A6AB4);
-#endif
 
 #ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_8008011c.h"
@@ -542,13 +547,13 @@ void func_800A7550(f32 arg0, f32 arg1, s32 arg2) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800A75EC(void *arg0, Unknown800A75EC_1 *context, void *arg2, s32 *result)
+void func_800A75EC(void *arg0, Unknown800A75ECPart1 *context, void *arg2, s32 *result)
 {
     if (context->value08 == 0 && context->value0C->value04 == 0) {
         *result = 9;
     }
 }
-void func_800A7614(void *arg0, Unknown800A75EC_1 *context, s32 inhibited, void *arg3, s32 *result)
+void func_800A7614(void *arg0, Unknown800A75ECPart1 *context, s32 inhibited, void *arg3, s32 *result)
 {
     if (inhibited == 0 && context->value08 == 0 && context->value0C->value04 == 0) {
         *result = 9;

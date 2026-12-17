@@ -118,7 +118,7 @@ INCLUDE_ASM("span_1000", func_8007E320);
 #include "shared/bt_externs.h"
 
 u32 func_8007E41C(s32 source, u8 flags, u16 perspNorm) {
-    Unknown8007E41C_1 *state = D_801257D0;
+    Unknown8007E41CPart1 *state = D_801257D0;
     u32 matrix;
 
     matrix = 0;
@@ -142,7 +142,7 @@ u32 func_8007E41C(s32 source, u8 flags, u16 perspNorm) {
 }
 u32 func_8007E4F4(u32 source, u8 flags, u16 perspNorm)
 {
-    Unknown8007E41C_1 *state = D_801257D0;
+    Unknown8007E41CPart1 *state = D_801257D0;
     u32 matrix = 0;
 
     if (state->valueE8 < ((Unknown8007E41C *)(state->valueD0 * sizeof(Unknown8007E41C) + (u8 *)state->valueA0))->value04 + 0xC000) {
@@ -192,7 +192,7 @@ block_3:
 #else
 INCLUDE_ASM("span_1000", func_8007E5CC);
 #endif
-void func_8007E694(Unknown8007E694_1 *matrix, u8 params) {
+void func_8007E694(Unknown8007E694Part1 *matrix, u8 params) {
     Unknown8007E694 *ctx = D_801257D0;
     Unknown8007E41C *bank = &ctx->value90[ctx->valueD0];
     u32 addr = matrix->value40;
@@ -212,7 +212,7 @@ void func_8007E694(Unknown8007E694_1 *matrix, u8 params) {
     cmd[0] = (params << 16) | 0x01000040;
     cmd[1] = addr - 0x80000000;
 }
-void func_8007E75C(Unknown8007E75C_1 *source, u8 flags) {
+void func_8007E75C(Unknown8007E75CPart1 *source, u8 flags) {
     Unknown8007E75C *state = D_801257D0;
     Unknown8007E41C *bank = &state->value90[state->valueD0];
     u32 matrix = source->value40;
@@ -232,7 +232,7 @@ void func_8007E75C(Unknown8007E75C_1 *source, u8 flags) {
     cmd[0] = (flags << 16) | 0x01000040;
     cmd[1] = matrix - 0x80000000;
 }
-void func_8007E824(Unknown8007E694_1 *matrix, u8 params) {
+void func_8007E824(Unknown8007E694Part1 *matrix, u8 params) {
     u32 addr = matrix->value40;
     Unknown8007E694 *ctx = D_801257D0;
     Unknown8007E41C *bank = &ctx->value90[ctx->valueD0];
@@ -290,7 +290,7 @@ block_3:
 #else
 INCLUDE_ASM("span_1000", func_8007E8EC);
 #endif
-void func_8007E9C8(Unknown8007E9C8_1 *proj, u16 perspNorm) {
+void func_8007E9C8(Unknown8007E9C8Part1 *proj, u16 perspNorm) {
     Unknown8007E9C8 *state = D_801257D0;
     Unknown8007E41C *bank = &state->value90[state->valueD0];
     u32 matrix = proj->value40;
@@ -366,7 +366,7 @@ void func_8007EBDC(u32 matrix, u8 flags, u16 perspNorm)
     cmd2[1] = matrix - 0x80000000;
 }
 u32 func_8007EC38(u32 source, u8 flags) {
-    Unknown8007E41C_1 *state = D_801257D0;
+    Unknown8007E41CPart1 *state = D_801257D0;
     u32 matrix;
     u32 cursor;
 
@@ -432,7 +432,7 @@ u32 func_8007ED98(s32 source, s32 flags)
     return matrix;
 }
 u32 func_8007EE48(u32 source, u8 flags) {
-    Unknown8007E41C_1 *state = D_801257D0;
+    Unknown8007E41CPart1 *state = D_801257D0;
     u32 matrix;
     u32 cursor;
 
@@ -593,7 +593,6 @@ s32 func_800A5050(PlayerRecord *);
 s32 func_800A66C0();
 s32 func_800A6798();
 s32 func_800DDC3C();
-s32 func_800EC8C4();
 s32 func_800ECB34();
 #include "game/scene_resources.h"
 
@@ -1333,7 +1332,7 @@ void func_8008054C(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     D_801257F4 = arg4;
 }
 
-void func_80080580(s8 arg0, s8 arg1, s8 arg2, s8 arg3, s32 arg4) {
+void func_80080580(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     s32 temp_v0;
 
     temp_v0 = arg4 * 4;

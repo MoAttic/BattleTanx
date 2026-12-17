@@ -30,7 +30,7 @@ void func_80105584(int *context, void *text)
     }
 }
 
-void func_801055D4(void *context, s32 unused, s64 value) {
+void func_801055D4(void *context, s64 value) {
     u8 digit;
 
     if (value < 0) {

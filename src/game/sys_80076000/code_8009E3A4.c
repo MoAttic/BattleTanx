@@ -530,7 +530,7 @@ void func_8009EEC0(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg2, u32 *ar
 INCLUDE_ASM("span_1000", func_8009EEC0);
 #endif
 
-void func_8009F100(Unknown8009F100_1 *context, void *unused, Unknown8009F100_2 *event) {
+void func_8009F100(Unknown8009F100Part1 *context, void *unused, Unknown8009F100Part2 *event) {
     Unknown8009F100 *unit = context->value0C;
 
     func_800983E0((CombatUnit *)unit, event->value08, event->value0C, 0);
@@ -618,7 +618,7 @@ block_18:
 #else
 INCLUDE_ASM("span_1000", func_8009F18C);
 #endif
-void func_8009F34C(Unknown8009F34C_1 *object, s32 arg1, s32 arg2, s8 *result)
+void func_8009F34C(Unknown8009F34CPart1 *object, s32 arg1, s32 arg2, s8 *result)
 {
     if (object->value0C->value1C > 0) {
         *result = 2;
@@ -868,53 +868,50 @@ void func_8009F8EC(Unknown8009F100 *t, f32 x, f32 y)
         t->value3E4 = ((t->value3E4) < (y) ? (t->value3E4) : (y));
     }
 }
-#ifdef NON_MATCHING
+#include "shared/bt_span_1000_code_80091a60.h"
+
 void func_8009F958(void *sender, PointZX *center, f32 radius, f32 damage, u8 owner) {
     struct {
-        u32 sp18;
-        u8 reserved1C[0xFC];
-        f32 sp118;
-        f32 sp11C;
-        s32 sp120;
-        s32 sp124;
-        s32 sp128;
+        u32 hits[64];
+        f32 z;
+        f32 x;
+        s32 damage;
+        s32 owner;
+        s32 radius;
         u8 reserved12C[0x4];
-        s32 sp130;
+        s32 count;
         u8 reserved134[0xC];
     } local;
-    s32 temp_f2;
-    s32 temp_v0;
-    s32 var_s1;
-    u32 *var_s0;
-    u32 temp_v1;
+    s32 range;
+    s32 kind;
+    s32 i;
+    u32 *hit;
+    u32 object;
 
-    local.sp120 = (s32) damage;
-    local.sp124 = (s32) owner;
-    local.sp11C = center->x;
-    var_s0 = &local.sp18;
-    temp_f2 = (s32) radius;
-    local.sp128 = temp_f2;
-    local.sp118 = center->z;
-    if (func_8010823C((s32) center->x, (s32) center->z, temp_f2, 0x40, var_s0, &local.sp130) & 0xFF) {
-        var_s1 = 0;
-        if (local.sp130 > 0) {
+    local.damage = (s32) damage;
+    local.owner = (s32) owner;
+    local.x = center->x;
+    local.z = center->z;
+    range = (s32) radius;
+    local.radius = range;
+    hit = local.hits;
+    if (func_8010823C((s32) center->x, (s32) center->z, range, 0x40, hit, &local.count) & 0xFF) {
+        i = 0;
+        if (local.count > 0) {
             do {
-                temp_v1 = *var_s0;
-                if (temp_v1 >= 4U) {
-                    temp_v0 = (*(s32 *)((u8 *)(temp_v1) + 8));
-                    if (D_802C3804[temp_v0].callback != NULL) {
-                        D_802C3804[temp_v0].callback((QueryResult *) *var_s0, (QueryObject *) sender, 7, &local.sp118, NULL);
+                object = *hit;
+                if (object >= 4U) {
+                    kind = (*(s32 *)((u8 *)(object) + 8));
+                    if (D_802C3804[kind].callback != NULL) {
+                        D_802C3804[kind].callback((QueryResult *) *hit, (QueryObject *) sender, 7, &local.z, NULL);
                     }
                 }
-                var_s1 += 1;
-                var_s0 += 2;
-            } while (var_s1 < local.sp130);
+                i += 1;
+                hit += 2;
+            } while (i < local.count);
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8009F958);
-#endif
 #ifdef NON_MATCHING
 void func_8009FA70(s16 arg0, u16 arg1, void *arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6) {
     struct {

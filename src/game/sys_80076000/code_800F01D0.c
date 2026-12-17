@@ -143,8 +143,8 @@ INCLUDE_ASM("span_1000", func_800F03B4);
 #include "shared/bt_externs.h"
 
 s32 func_800F05F4(f32 x, f32 y, s32 slot, u16 id, s32 minX, s32 maxX, s32 minY, s32 maxY) {
-    Unknown800F05F4_2 *effect;
-    Unknown800F05F4_1 *session;
+    Unknown800F05F4Part2 *effect;
+    Unknown800F05F4Part1 *session;
 
     effect = func_8008AD10(0, 0x21, 0x38);
     if (effect == 0) {

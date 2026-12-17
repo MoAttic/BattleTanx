@@ -1,0 +1,222 @@
+#include "ultra64.h"
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
+#include "game/ai_commands.h"
+#include "shared/bt_span_1000_code_800e0b00.h"
+#include "span_1000/code_800e21e4.h"
+#include "include_asm.h"
+#include "shared/bt_unit.h"
+
+#include "shared/bt_span_1000_code_800e5328.h"
+
+
+s32 aiSetObjective(struct ResetState *context) {
+    u16 index = (u32)context->params[0];
+
+    if (index >= 5) {
+        ((PlayerRecord *)context->owner)->objectiveId = 0xFF;
+    } else {
+        ((PlayerRecord *)context->owner)->objectiveId = index;
+    }
+    return -1;
+}
+#include "shared/bt_player.h"
+
+s32 func_800E7064(struct ResetState *context) {
+    switch (context->field40) {
+    case 0:
+        ((PlayerRecord *)context->owner)->railSpeed = ((PlayerRecord *)context->owner)->railSpeedTuning;
+        break;
+    case 1:
+        ((PlayerRecord *)context->owner)->railSpeed = context->params[0] * D_800746D8;
+        break;
+    }
+    return -1;
+}
+
+s32 func_800E70B0(struct ResetState *context) {
+    u8 *owner = context->owner;
+
+    owner[0x1A4] = owner[0x1A5];
+    return -1;
+}
+
+s32 func_800E70C4(struct ResetState *context) {
+    u8 *owner = context->owner;
+
+    owner[0x1A4] = !owner[0x1A5];
+    return -1;
+}
+s32 func_800E70DC(struct ResetState *context) {
+    s32 start = (s32)context->params[0];
+    s32 range = (s32)context->params[1] - start;
+    s32 first = start + func_8007B1DC();
+    f32 offset = (f32)range * func_800F3880(D_800746DC);
+
+    ((PlayerRecord *)context->owner)->timerRange[0] = first;
+    ((PlayerRecord *)context->owner)->timerRange[1] = first + func_8007B1EC(offset);
+    return -1;
+}
+#ifdef NON_MATCHING
+s32 func_800E7168(struct ResetState *context, s32 action) {
+    f32 var_f20;
+    s32 temp_v1;
+    s32 var_v0;
+    u8 var_v0_2;
+    void *temp_a0;
+    void *temp_v0;
+    void *temp_v1_2;
+    void *temp_v1_3;
+
+    var_v0 = func_8007AAA0() < 2;
+    if (var_v0 != 0) {
+        temp_v1 = context->field40;
+        switch (temp_v1) {
+        case 0:
+            if (action != 3) {
+                if ((u32) action < 4U) {
+                    var_v0_2 = 0;
+                    if (action != 2) {
+
+                    } else {
+                        var_v0_2 = (*(u8 *)((u8 *)(func_8007AAF4()) + 0x216));
+                    }
+                } else {
+                    var_v0_2 = 0;
+                    if (action == 8) {
+                        var_v0_2 = (*(u8 *)((u8 *)(func_8007AAF4()) + 0x214));
+                    }
+                }
+            } else {
+                var_v0_2 = (*(u8 *)((u8 *)(func_8007AAF4()) + 0x215));
+            }
+            var_f20 = (f32) var_v0_2 / D_800746E0;
+            break;
+        case 1:
+            var_f20 = context->params[0];
+            break;
+        default:
+            var_f20 = 0.0f;
+            break;
+        }
+        var_v0 = 8;
+        if (func_800F3880(D_auto_800746E4) < var_f20) {
+            if (action != 8) {
+                temp_v1_2 = (action * 2) + context->unit;
+                (*(u16 *)((u8 *)(temp_v1_2) + 0x480)) = (u16) ((*(u16 *)((u8 *)(temp_v1_2) + 0x480)) + 4);
+                temp_v0 = context->unit;
+                (*(s32 *)((u8 *)(temp_v0) + 0x474)) = action;
+                return (s32) temp_v0;
+            }
+            temp_v1_3 = context->unit;
+            var_v0 = (*(s32 *)((u8 *)(temp_v1_3) + 0x4FC));
+            if (var_v0 == 0) {
+                (*(s32 *)((u8 *)(context->unit) + 0x4FC)) = func_800F2044((s32) (*(f32 *)((u8 *)(temp_v1_3) + 0x24)), (s32) (*(f32 *)((u8 *)(temp_v1_3) + 0x2C)), (*(u8 *)((u8 *)(temp_v1_3) + 4)), 0x64, (*(s32 *)((u8 *)(temp_v1_3) + 0x504)));
+                temp_a0 = context->unit;
+                var_v0 = (*(s32 *)((u8 *)(temp_a0) + 0x4FC));
+                if (var_v0 != 0) {
+                    var_v0 = (*(s32 *)((u8 *)(var_v0) + 4));
+                    (*(s32 *)((u8 *)(temp_a0) + 0x500)) = var_v0;
+                }
+            }
+
+            return var_v0;
+        }
+
+        return var_v0;
+    }
+    return var_v0;
+}
+#else
+INCLUDE_ASM("span_1000", func_800E7168);
+#endif
+#include "game/sys_80076000.h"
+#include "span_1000/code_800e9538.h"
+
+s32 func_800E72FC(struct ResetState *arg0) {
+    func_80099D90(arg0->unit, 0);
+    return -1;
+}
+
+#include "game/sys_80076000.h"
+#include "span_1000/code_800e9538.h"
+
+s32 func_800E7320(struct ResetState *arg0) {
+    func_800E7168(arg0, 8);
+    return -1;
+}
+
+s32 func_800E7340(struct ResetState *arg0) {
+    func_800E7168(arg0, 3);
+    return -1;
+}
+
+s32 func_800E7360(struct ResetState *arg0) {
+    func_800E7168(arg0, 2);
+    return -1;
+}
+
+
+s32 func_800E7380(struct ResetState *context) {
+    u8 *state = context->selection;
+
+    state[0x2BA] = 1;
+    return -1;
+}
+
+s32 func_800E7394(struct ResetState *context) {
+    u8 *state = context->selection;
+
+    state[0x2BA] = 0;
+    return -1;
+}
+s32 func_800E73A4(struct ResetState *arg0) {
+    void *temp_v0;
+
+    temp_v0 = (*(void **)((u8 *)(arg0->unit) + 0x4FC));
+    if (temp_v0 != NULL) {
+        (*(s32 *)((u8 *)(temp_v0) + 0x18)) = 0;
+    }
+    return -1;
+}
+#include "game/sys_80076000.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_unit.h"
+#include "shared/bt_span_1000_code_8007a470.h"
+
+s32 func_800E73BC(struct ResetState *arg0) {
+    func_800E4494(arg0->unit);
+    return -1;
+}
+
+s32 func_800E73E0(struct ResetState *context) {
+    f32 amount = context->params[0];
+    s32 now = func_8007B1DC();
+    s32 delay = (amount * D_800746E8) / D_800746EC;
+    CombatUnit *unit = context->unit;
+    unit->deadline = now + delay;
+    return -1;
+}
+
+s32 func_800E7448(struct ResetState *context) {
+    CombatUnit *unit = context->unit;
+    unit->deadline = 0;
+    return -1;
+}
+
+#include "game/sys_80076000.h"
+#include "shared/bt_unit.h"
+s32 func_800E7458(struct ResetState *context) {
+    CombatUnit *unit = context->unit;
+    unit->threshold = unit->health - 1;
+    return -1;
+}
+
+s32 func_800E7470(struct ResetState *context) {
+    CombatUnit *unit = context->unit;
+    unit->threshold = unit->health / 2;
+    return -1;
+}

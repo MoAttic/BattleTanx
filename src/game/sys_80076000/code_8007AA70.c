@@ -43,45 +43,34 @@ S *func_8007AAF4(void) {
     return D_801B4ABC;
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "shared/bt_span_1000_code_80094704.h"
 
-typedef struct Record8007AB04A {
-    u8 reserved00[0x8];
-    s32 value08;
-} Record8007AB04A;
+void func_8007AB04(void) {
+    ButtonState *input;
 
-s32 func_8007AB04(void) {
-    s32 var_a2;
-    s32 var_v0;
-    Record8007AB04A *temp_v0;
-
-    D_auto_801B4AA4 = &D_801C9190;
+    D_auto_801B4AA4 = (s32 *)D_801C9190;
     func_8007961C();
     func_8007963C(5);
     func_8007D4E8();
     func_800A8940();
     if (D_auto_80000300 == 2) {
-        var_a2 = 0x1E;
+        func_80078E30(3, 0x1E, 0x1E, 1, 2);
     } else {
-        var_a2 = 2;
+        func_80078E30(3, 0x1E, 2, 1, 2);
     }
-    func_80078E30(3, 0x1E, var_a2, 1);
     func_800865E0();
     controllerInitBindings();
     func_800D05DC();
     func_800F3A14((s32) (u32) osGetTime());
     func_800A8ECC();
     func_800A8EE0();
-    temp_v0 = controllerReadMirrored(0);
+    input = controllerReadMirrored(0);
     if (D_80126714 == 0) {
-        var_v0 = 0xE;
         D_801B4AE0 = 0xE;
     } else {
-        var_v0 = 0xA;
-        if (temp_v0->value08 & 0x1000) {
+        if (input->pressed & 0x1000) {
             D_801B4AE0 = 0xA;
             D_80134E75 = 0;
         } else {
@@ -89,8 +78,4 @@ s32 func_8007AB04(void) {
         }
     }
     D_8012579D = 0;
-    return var_v0;
 }
-#else
-INCLUDE_ASM("span_1000", func_8007AB04);
-#endif

@@ -58,6 +58,8 @@ endef
 COMPILE_ido_7_1 = @compile $(CC_ido_7_1) -Wab,-r4300_mul $(CFLAGS) -c $(@:.o=.i) -o $@
 # The [file] rows of config.toml.
 FILE.src/game/sys_80076000/ai_status.c := gcc_2_7_2_kmc
+FILE.src/game/sys_80076000/audio_thread.c := gcc_2_7_2_kmc
+CFLAGS.src/game/sys_80076000/audio_thread.c := -fno-expensive-optimizations
 FILE.src/game/sys_80076000/code_800768E4.c := gcc_2_7_2_kmc
 FILE.src/game/sys_80076000/code_80078F60.c := gcc_2_7_2_kmc
 FILE.src/game/sys_80076000/code_8007AD2C.c := gcc_2_7_2_kmc
@@ -121,6 +123,8 @@ OMIT.src/game/sys_80076000/frame_limit.c := -O2
 FILE.src/game/sys_80076000/frame_setup.c := gcc_2_7_2_kmc
 CFLAGS.src/game/sys_80076000/frame_setup.c := -O0
 OMIT.src/game/sys_80076000/frame_setup.c := -O2
+FILE.src/game/sys_80076000/mesh_midpoint.c := gcc_2_7_2_kmc
+CFLAGS.src/game/sys_80076000/mesh_midpoint.c := -fno-schedule-insns -fno-schedule-insns2
 FILE.src/game/sys_80076000/video_fade.c := gcc_2_7_2_kmc
 CFLAGS.src/game/sys_80076000/video_fade.c := -O0
 OMIT.src/game/sys_80076000/video_fade.c := -O2

@@ -8,7 +8,7 @@ void func_8007961C(void) {
     audioCreateThread(0x14);
 }
 
-void func_8007963C(s32 unused)
+void func_8007963C(s32 input)
 {
     s16 *flag;
     s32 i;
@@ -22,5 +22,5 @@ void func_8007963C(s32 unused)
         i--;
         flag--;
     } while (i >= 0);
-    func_80079B08(unused);
+    func_80079B08(input);
 }

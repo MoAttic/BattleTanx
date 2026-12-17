@@ -65,7 +65,6 @@ const char *func_800863F4(u32 level) {
 }
 
 INCLUDE_DATA("span_1000", D_800716D8);
-#ifdef NON_MATCHING
 #include "shared/bt_rom_assets.h"
 
 void func_800865E0(void) {
@@ -96,11 +95,11 @@ void func_800865E0(void) {
     D_80125A68[2].end = D_auto_B07472BF;
     D_80125A68[3].end = D_auto_B074F0F3;
     D_80125A68[4].end = D_auto_B0754EEE;
-    D_80125A68[5].end = D_auto_B0756FA0;
+    D_80125A68[5].end = asset5End;
     D_80125A68[6].end = D_auto_B075EC8F;
     D_80125A68[7].end = D_auto_B0767ED4;
     D_80125A68[8].end = D_auto_B076FE3E;
-    D_80125A68[9].end = D_auto_B0771EA8;
+    D_80125A68[9].end = asset9End;
     D_80125A68[10].end = D_auto_B077A36E;
     D_80125A68[11].end = D_auto_B0783327;
     D_80125A68[12].end = D_auto_B078A974;
@@ -108,10 +107,10 @@ void func_800865E0(void) {
     D_80125A68[14].end = D_auto_B079731D;
     D_80125A68[15].end = D_auto_B079EB33;
     D_80125A68[16].end = D_auto_B07A6187;
-    D_80125A68[17].end = D_auto_B07A8868;
+    D_80125A68[17].end = asset17End;
     D_80125A68[24].end = D_auto_B07ADEE6;
     D_80125A68[25].end = D_auto_B07B0F3F;
-    D_80125A68[26].end = D_auto_B07B4508;
+    D_80125A68[26].end = asset26End;
     D_80125A68[27].end = D_auto_B07B69A0;
     D_80125A68[1].alternateStart = D_auto_B06F9C40;
     D_80125A68[2].alternateStart = D_auto_B06FEE80;
@@ -147,12 +146,9 @@ void func_800865E0(void) {
     D_80125A68[14].alternateEnd = D_auto_B072D02C;
     D_80125A68[15].alternateEnd = D_auto_B0730C8C;
     D_80125A68[16].alternateEnd = D_auto_B073789B;
-    D_80125A68[17].alternateEnd = D_auto_B0731460;
+    D_80125A68[17].alternateEnd = asset17AlternateEnd;
     D_80125A68[24].alternateEnd = D_auto_B07388F5;
 }
-#else
-INCLUDE_ASM("span_1000", func_800865E0);
-#endif
 
 #include "span_1000/code_8007a470.h"
 #include "game/sys_80076000.h"
@@ -161,13 +157,11 @@ s16 func_80086AE8(void)
     return D_80125A30[func_8007AAF4()->unk4];
 }
 
-#ifdef NON_MATCHING
-void func_80086B1C(s32 unused, s32 count) {
+INCLUDE_ASM("span_1000", func_80086B1C);
+
+void func_80086B20(s32 unused, s32 count) {
     s32 i;
 
     for (i = 0; i < count; i++) {
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80086B1C);
-#endif

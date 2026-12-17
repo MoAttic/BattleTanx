@@ -714,7 +714,7 @@ INCLUDE_ASM("span_1000", func_8008CDB0);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_8008CE74(Unknown8008CE9C *effect, Unknown8010DAA0_1 *contact, s32 unused, s32 *result)
+void func_8008CE74(Unknown8008CE9C *effect, Unknown8010DAA0Part1 *contact, s32 unused, s32 *result)
 {
     switch (contact->value08) {
     case 2:
@@ -724,7 +724,7 @@ void func_8008CE74(Unknown8008CE9C *effect, Unknown8010DAA0_1 *contact, s32 unus
         break;
     }
 }
-void func_8008CE9C(Unknown8008CE9C *effect, Unknown8010DAA0_1 *contact, s32 event, s32 data, s32 *result)
+void func_8008CE9C(Unknown8008CE9C *effect, Unknown8010DAA0Part1 *contact, s32 event, s32 data, s32 *result)
 {
     if (event != 0) {
         return;
@@ -1311,7 +1311,7 @@ EffectKind16 *func_8008DF2C(Vec3f *pos, f32 speed, u16 angle, s8 arg3, u8 arg4, 
 
 void func_8008E1BC(Unknown8008E1BC *record, s32 unused1, s32 unused2, void *target)
 {
-    Unknown8008E1BC_1 matrix;
+    Unknown8008E1BCPart1 matrix;
 
     func_800A76A0(target, record->value0C);
     func_800A82B8(target, &matrix, ~(record->value1E * 3) & 0xFFFF);
@@ -1320,7 +1320,7 @@ void func_8008E1BC(Unknown8008E1BC *record, s32 unused1, s32 unused2, void *targ
 void func_8008E228(Unknown8008E1BC *record, s32 unused, s32 enabled,
                                        s32 unused3, void *target)
 {
-    Unknown8008E1BC_1 matrix;
+    Unknown8008E1BCPart1 matrix;
 
     if (enabled == 1) {
         func_800A76A0(target, record->value0C);

@@ -356,7 +356,7 @@ INCLUDE_ASM("span_1000", func_800EFAD8);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800EFCA8(Unknown800EFCA8 *effect, s32 arg1, s32 arg2, Unknown800EFCA8_1 *report)
+void func_800EFCA8(Unknown800EFCA8 *effect, s32 arg1, s32 arg2, Unknown800EFCA8Part1 *report)
 {
     if (effect->value18 == 0) {
         report->value00 = 1;
@@ -368,8 +368,8 @@ void func_800EFCA8(Unknown800EFCA8 *effect, s32 arg1, s32 arg2, Unknown800EFCA8_
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 
-void func_800EFCD0(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0_3 *pos) {
-    Unknown800EFCD0_2 *session;
+void func_800EFCD0(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos) {
+    Unknown800EFCD0Part2 *session;
     f32 dz;
     f32 dx;
 

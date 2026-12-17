@@ -160,7 +160,7 @@ INCLUDE_ASM("span_1000", func_800A06F8);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800A0908(Unknown800A0908 *object, s32 arg1, s32 arg2, Unknown800A0908_1 *report)
+void func_800A0908(Unknown800A0908 *object, s32 arg1, s32 arg2, Unknown800A0908Part1 *report)
 {
     if (object->value25 == 0) {
         report->value00 = 1;

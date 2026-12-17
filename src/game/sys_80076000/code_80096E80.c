@@ -371,7 +371,7 @@ INCLUDE_ASM("span_1000", func_80097038);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_80097B04(Unknown80097B04_raw0 *arg0) {
+void func_80097B04(Unknown80097B04Raw0 *arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a0_3;

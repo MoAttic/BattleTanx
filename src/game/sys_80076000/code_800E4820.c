@@ -93,7 +93,7 @@ extern s16 D_auto_80135896;
 void func_800EA89C(s16);
 
 s32 func_800E4AA4(void) {
-    Unknown800E26DC_2 context;
+    Unknown800E26DCPart2 context;
     PlayerRecord *player;
     CombatUnit *unit;
     AiTeam *team;

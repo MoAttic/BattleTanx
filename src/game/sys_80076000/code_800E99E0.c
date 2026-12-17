@@ -59,89 +59,58 @@ f32 func_800E9A54(AiScoreContext *context) {
     return score;
 }
 
-#ifdef NON_MATCHING
-typedef struct Record800E9A9CA {
-    u8 reserved00[0x4];
-    void *value04;
-    u8 reserved08[0x8];
-    s32 value10;
-    s32 value14;
-} Record800E9A9CA;
+extern f32 D_auto_800748F4, D_auto_800748F8, D_auto_800748FC, D_auto_80074900;
 
-typedef struct Record800E9A9CB {
-    u8 reserved00[0x14];
-    u16 value14;
-    u8 reserved16[0x2];
-    s32 value18;
-} Record800E9A9CB;
+f32 func_800E9A9C(AiScoreContext *context) {
+    f32 score;
+    s32 kind;
+    CombatUnit *unit;
 
-f32 func_800E9A9C(void *arg0) {
-    Record800E9A9CA *arg0Record = arg0;
-    f32 var_f0;
-    s32 temp_v1;
-    Record800E9A9CB *temp_a0;
-
-    if (arg0Record->value10 == arg0Record->value14) {
+    if (context->memberPlay == context->slotPlay) {
         return D_800748F0;
     }
-    temp_a0 = arg0Record->value04;
-    temp_v1 = temp_a0->value18;
-    switch (temp_v1) {
-    case 2:
-        var_f0 = 0.8f;
-        if (temp_a0->value14 & 4) {
-            return 0.1f;
-        }
-        return var_f0;
-    case 0:
-        return 0.9f;
-    default:
-    case 1:
-        var_f0 = 0.5f;
-
-        return var_f0;
+    unit = context->unit;
+    kind = unit->kind;
+    if (kind == 1) {
+        goto standard;
     }
+    if (kind == 0) {
+        goto idle;
+    }
+    if (kind == 2) {
+        score = D_auto_800748F4;
+        if (unit->flags & 4) {
+            return D_auto_800748F8;
+        }
+        return score;
+    }
+    goto standard;
+idle:
+    return D_auto_800748FC;
+standard:
+    return D_auto_80074900;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E9A9C);
-#endif
 
-typedef struct Record800E9B24A {
-    u8 reserved00[0x4];
-    void *value04;
-    u8 reserved08[0x8];
-    s32 value10;
-    s32 value14;
-} Record800E9B24A;
+f32 func_800E9B24(AiScoreContext *context) {
+    f32 score;
+    s32 kind;
+    CombatUnit *unit;
 
-typedef struct Record800E9B24B {
-    u8 reserved00[0x14];
-    u16 value14;
-    u8 reserved16[0x2];
-    s32 value18;
-} Record800E9B24B;
-
-f32 func_800E9B24(void *arg0) {
-    Record800E9B24A *arg0Record = arg0;
-    f32 var_f0;
-    s32 temp_v1;
-    Record800E9B24B *temp_a0;
-
-    if (arg0Record->value10 != arg0Record->value14) {
-        temp_a0 = arg0Record->value04;
-        temp_v1 = temp_a0->value18;
-        if (temp_v1 == 1) {
+    if (context->memberPlay != context->slotPlay) {
+        unit = context->unit;
+        kind = unit->kind;
+        if (kind == 1) {
             goto other;
         }
-        if (temp_v1 == 0) {
+        if (kind == 0) {
             goto zero;
         }
-        if (temp_v1 != 2) {
+        if (kind != 2) {
             goto other;
         }
-        var_f0 = D_80074904;
-        if (!(temp_a0->value14 & 4)) {
-            return var_f0;
+        score = D_80074904;
+        if (!(unit->flags & 4)) {
+            return score;
         }
     }
     return D_auto_80074908;

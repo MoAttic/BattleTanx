@@ -22,7 +22,7 @@ s32 func_800EABB0(struct ResetState *context)
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-s32 func_800EABFC(Unknown800E26DC_2 *context)
+s32 func_800EABFC(Unknown800E26DCPart2 *context)
 {
     func_800E6BF0(context);
     func_800E9A00(context, 0.2f);
@@ -95,7 +95,7 @@ s32 func_800EAD9C(struct ResetState *context)
     return -1;
 }
 
-s32 func_800EAE30(Unknown800E26DC_2 *context)
+s32 func_800EAE30(Unknown800E26DCPart2 *context)
 {
     f32 weight0;
 
@@ -109,7 +109,7 @@ s32 func_800EAE30(Unknown800E26DC_2 *context)
     func_800E99D4(context);
     return -1;
 }
-s32 func_800EAEA8(Unknown800E26DC_2 *context)
+s32 func_800EAEA8(Unknown800E26DCPart2 *context)
 {
     func_800E9A00(context, 0.0f);
     aiSetMaxHealthThreshold(context);
@@ -135,7 +135,7 @@ s32 func_800EAF14(struct ResetState *context)
     return -1;
 }
 
-s32 func_800EAF6C(Unknown800E26DC_2 *context)
+s32 func_800EAF6C(Unknown800E26DCPart2 *context)
 {
     func_800E7458(context);
     func_800E9A00(context, 0.75f);
@@ -228,7 +228,7 @@ void func_800EB1C0(s32 arg0) {
     func_800EA93C(arg0, &D_801362A8);
 }
 
-s32 func_800EB1E8(Unknown800E26DC_2 *context)
+s32 func_800EB1E8(Unknown800E26DCPart2 *context)
 {
     func_800E9A00(context, 1.0f);
     func_800E6C14(context);
@@ -368,7 +368,7 @@ void func_800EB5C0(s32 arg0) {
     func_800EA93C(arg0, &D_801366A8);
 }
 
-s32 func_800EB5E8(Unknown800E26DC_2 *context)
+s32 func_800EB5E8(Unknown800E26DCPart2 *context)
 {
     func_800E9A00(context, 0.5f);
     func_800E7320(context);
@@ -398,7 +398,7 @@ void func_800EB69C(s32 arg0) {
     func_800EA93C(arg0, &D_80136774);
 }
 
-s32 func_800EB6D4(Unknown800E26DC_2 *context)
+s32 func_800EB6D4(Unknown800E26DCPart2 *context)
 {
     func_800E9A00(context, 2.0f);
     func_800E6C14(context);
@@ -406,7 +406,7 @@ s32 func_800EB6D4(Unknown800E26DC_2 *context)
     func_800E6FD8(context);
     return -1;
 }
-s32 func_800EB71C(Unknown800E26DC_2 *context)
+s32 func_800EB71C(Unknown800E26DCPart2 *context)
 {
     func_800E9A00(context, 3.0f);
     func_800E6C14(context);
@@ -414,7 +414,7 @@ s32 func_800EB71C(Unknown800E26DC_2 *context)
     func_800E6FD8(context);
     return -1;
 }
-s32 func_800EB764(Unknown800E26DC_2 *context)
+s32 func_800EB764(Unknown800E26DCPart2 *context)
 {
     func_800E9A00(context, 1.0f);
     func_800E6C14(context);
@@ -422,7 +422,7 @@ s32 func_800EB764(Unknown800E26DC_2 *context)
     func_800E6FD8(context);
     return -1;
 }
-s32 func_800EB7AC(Unknown800E26DC_2 *context)
+s32 func_800EB7AC(Unknown800E26DCPart2 *context)
 {
     func_800E9A00(context, 255.0f);
     aiSetObjective(context);
@@ -456,7 +456,7 @@ void func_800EB888(s32 arg0) {
     func_800EA93C(arg0, &D_80136A90);
 }
 
-s32 func_800EB8B0(Unknown800E26DC_2 *context)
+s32 func_800EB8B0(Unknown800E26DCPart2 *context)
 {
     func_800E9A00(context, 3.0f);
     func_800E6C14(context);
@@ -518,7 +518,7 @@ void func_800EBA48(s32 arg0) {
     func_800EA93C(arg0, &D_80136ED8);
 }
 
-s32 func_800EBA70(Unknown800E26DC_2 *context)
+s32 func_800EBA70(Unknown800E26DCPart2 *context)
 {
     func_800E9A00(context, 3.0f);
     aiSetObjective(context);
@@ -701,7 +701,7 @@ void func_800EBF28(s32 arg0) {
     func_800EA93C(arg0, &D_8013755C);
 }
 
-s32 func_800EBF50(Unknown800E26DC_2 *context)
+s32 func_800EBF50(Unknown800E26DCPart2 *context)
 {
     func_800E70B0(context);
     func_800E9A00(context, 2.0f);
@@ -788,7 +788,7 @@ void func_800EC17C(s32 arg0) {
     func_800EA93C(arg0, &D_auto_80137758);
 }
 
-s32 func_800EC1D0(Unknown800E26DC_2 *context)
+s32 func_800EC1D0(Unknown800E26DCPart2 *context)
 {
     func_800E9A00(context, 1.0f);
     func_800E6C14(context);

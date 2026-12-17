@@ -352,7 +352,7 @@ void cameraSetAnchorMode(AttachedCamera *camera, s32 mode) {
     camera->anchorArg = mode;
     func_80077E94(camera);
 }
-void func_800786F4(Unknown800786F4_raw2 *arg0, Unknown800786F4_raw1 *arg1, f32 arg2, f32 arg3, Unknown800786F4_raw0 *arg4) {
+void func_800786F4(Unknown800786F4Raw2 *arg0, Unknown800786F4Raw1 *arg1, f32 arg2, f32 arg3, Unknown800786F4Raw0 *arg4) {
     (arg4->value00) = (f32) ((arg1->value00) + (arg2 * (arg0->value48)) + (arg3 * (arg0->value4C)));
     (arg4->value04) = (f32) ((arg1->value04) + (arg2 * (arg0->value58)) + (arg3 * (arg0->value5C)));
     (arg4->value08) = (f32) ((arg1->value08) + (arg2 * (arg0->value68)) + (arg3 * (arg0->value6C)));
@@ -569,7 +569,7 @@ block_35:
 #else
 INCLUDE_ASM("span_1000", func_800788EC);
 #endif
-void func_80078CF8(Unknown80078CF8 *record, s32 unused, Unknown80078CF8_1 *source, void *target)
+void func_80078CF8(Unknown80078CF8 *record, s32 unused, Unknown80078CF8Part1 *source, void *target)
 {
     switch (record->value0C) {
     case 0:
@@ -584,7 +584,7 @@ void func_80078CF8(Unknown80078CF8 *record, s32 unused, Unknown80078CF8_1 *sourc
     }
 }
 void func_80078D90(Unknown80078CF8 *record, s32 unused, s32 enabled,
-                                       Unknown80078CF8_1 *source, void *target)
+                                       Unknown80078CF8Part1 *source, void *target)
 {
     if (enabled == 1) {
         switch (record->value0C) {
@@ -601,25 +601,25 @@ void func_80078D90(Unknown80078CF8 *record, s32 unused, s32 enabled,
     }
 }
 INCLUDE_ASM("span_1000", func_80078E2C);
-#ifdef NON_MATCHING
-void func_80078E30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    OSThread *temp_s0;
 
-    osCreateMesgQueue(&D_8014E0D0, (void **) (D_8014E0D0 + 0x18), 8);
+#include "game/mapped_data.h"
+#include "span_1000/code_80078e30.h"
+
+void func_80078E30(s32 threadId, s32 priority, u8 mode, u8 retraceCount, s32 bufferCount) {
+    OSThread *thread;
+
+    osCreateMesgQueue((OSMesgQueue *)D_8014E0D0, (void **) (D_8014E0D0 + 0x18), 8);
     osCreateViManager(0xFE);
-    osViSetMode(((arg2 & 0xFF) * 0x50) + &D_auto_801462A0);
+    osViSetMode((OSViMode *)(&D_auto_801462A0 + mode * sizeof(OSViMode)));
     osViSetSpecialFeatures(0x42U);
     osViBlack(1U);
-    osSetEventMesg(4U, &D_8014E0D0, (void *)0x29B);
-    osSetEventMesg(9U, &D_8014E0D0, (void *)0x29C);
-    osSetEventMesg(0xEU, &D_8014E0D0, (void *)0x29E);
-    osViSetEvent(&D_8014E0D0, (void *)0x29A, arg3 & 0xFF);
-    D_auto_8014E2BC = (s16) arg4;
-    func_8007902C((Unknown8007902C *) &D_8014E0D0);
-    temp_s0 = D_8014E0D0 + 0x38;
-    osCreateThread(temp_s0, arg0, (void (*)(void *)) func_80078F70, &D_8014E0D0, &D_801502E0, arg1);
-    osStartThread(temp_s0);
+    osSetEventMesg(4U, (OSMesgQueue *)D_8014E0D0, (void *)0x29B);
+    osSetEventMesg(9U, (OSMesgQueue *)D_8014E0D0, (void *)0x29C);
+    osSetEventMesg(0xEU, (OSMesgQueue *)D_8014E0D0, (void *)0x29E);
+    osViSetEvent((OSMesgQueue *)D_8014E0D0, (void *)0x29A, retraceCount);
+    D_auto_8014E2BC = (s16) bufferCount;
+    func_8007902C((Unknown8007902C *)D_8014E0D0);
+    thread = (OSThread *)(D_8014E0D0 + 0x38);
+    osCreateThread(thread, threadId, (void (*)(void *)) func_80078F70, (OSMesgQueue *)D_8014E0D0, &D_801502E0, priority);
+    osStartThread(thread);
 }
-#else
-INCLUDE_ASM("span_1000", func_80078E30);
-#endif

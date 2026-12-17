@@ -572,7 +572,7 @@ void func_800A5B6C(u16 index, s32 delta) {
 
 #include "span_1000/code_80097038.h"
 
-void func_800A5CD0(Unknown800A5CD0_1 *squad) {
+void func_800A5CD0(Unknown800A5CD0Part1 *squad) {
     s32 i;
     Unknown800A5CD0 *unit;
 

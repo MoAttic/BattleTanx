@@ -249,9 +249,9 @@ void func_80091D10(Data80135834Ptr *arg0) {
 Unknown80091D6C *func_80091D6C(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 flags, u8 value0C)
 {
     Unknown80091D6C *effect;
-    Unknown80091D6C_3 *context;
-    Unknown80091D6C_2 *slot;
-    Unknown80091D6C_1 *entry;
+    Unknown80091D6CPart3 *context;
+    Unknown80091D6CPart2 *slot;
+    Unknown80091D6CPart1 *entry;
 
     effect = func_8008AD10(0, 9, 0x20);
     if (effect == 0) {
@@ -274,12 +274,12 @@ Unknown80091D6C *func_80091D6C(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 arg4
         return e;
     }
 }
-Unknown80091E98_3 *func_80091E98(s32 group, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 arg7,
+Unknown80091E98Part3 *func_80091E98(s32 group, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 arg7,
                                  s32 flags, u8 arg9) {
-    Unknown80091E98_3 *effect;
-    Unknown80091E98_2 *tables;
+    Unknown80091E98Part3 *effect;
+    Unknown80091E98Part2 *tables;
     Unknown80091E98 *groupInfo;
-    Unknown80091E98_1 *set;
+    Unknown80091E98Part1 *set;
     s16 attr;
     u8 mode;
 
@@ -396,38 +396,20 @@ void func_8009201C(Unknown80091D6C *effect, s32 *result) {
 INCLUDE_ASM("span_1000", func_8009201C);
 #endif
 
-#ifdef NON_MATCHING
-typedef struct Record80092408A {
-    f32 value00;
-    f32 value04;
-    f32 value08;
-    f32 value0C;
-    f32 value10;
-    f32 value14;
-    f32 value18;
-    f32 value1C;
-} Record80092408A;
+#include <ultra64.h>
+#include "shared/bt_player.h"
 
-void func_80092408(void *arg0) {
-    f32 temp_f4;
-    f32 temp_f6;
-    s32 var_v1;
-    void *var_a0;
+void func_80092408(PlayerPoint *point) {
+    f32 x, z;
+    s32 i;
 
-    var_a0 = arg0;
-    temp_f6 = (((Record80092408A *)var_a0)->value04 + ((Record80092408A *)var_a0)->value0C + ((Record80092408A *)var_a0)->value14 + ((Record80092408A *)var_a0)->value1C) / D_80071E94;
-    var_v1 = 0;
-    temp_f4 = (((Record80092408A *)var_a0)->value00 + ((Record80092408A *)var_a0)->value08 + ((Record80092408A *)var_a0)->value10 + ((Record80092408A *)var_a0)->value18) / D_80071E94;
-    do {
-        var_v1 += 1;
-        ((Record80092408A *)var_a0)->value04 = (f32) (temp_f6 + ((((Record80092408A *)var_a0)->value04 - temp_f6) * 1.1f));
-        ((Record80092408A *)var_a0)->value00 = (f32) (temp_f4 + ((((Record80092408A *)var_a0)->value00 - temp_f4) * 1.1f));
-        var_a0 += 8;
-    } while (var_v1 < 4);
+    x = (point[0].x + point[1].x + point[2].x + point[3].x) / 4.0f;
+    z = (point[0].z + point[1].z + point[2].z + point[3].z) / 4.0f;
+    for (i = 0; i < 4; i++) {
+        point[i].x = x + (point[i].x - x) * 1.1f;
+        point[i].z = z + (point[i].z - z) * 1.1f;
+    }
 }
-#else
-INCLUDE_ASM("span_1000", func_80092408);
-#endif
 
 void func_8009249C(Unknown8009249C *effect)
 {
@@ -470,7 +452,6 @@ void func_80092534(QueryObject *object) {
 s32 func_80085470(Scene *, void *, s32);
 s32 func_8009F8EC(void *, f32, f32);
 s32 func_800ECC1C(s16, s32, s32, s16, s32, s32, s32, s32, s32);
-s32 func_800EDADC(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 meshDisableKind(u8);
 #include "game/contact_data.h"
 
@@ -689,7 +670,7 @@ block_21:
             }
             if (!((u8) arg0->prefix[0xC] & 0x10)) {
                 temp_v0_8 = &D_803B8248[arg0->index];
-                func_800EDADC((*(s32 *)((u8 *)(temp_v0_8) + 0)), (*(s32 *)((u8 *)(temp_v0_8) + 4)), temp_v0_8->owner, (*(s32 *)((u8 *)(temp_v0_8) + 0xC)), (*(s32 *)((u8 *)(temp_v0_8) + 0x10)), (*(s32 *)((u8 *)(temp_v0_8) + 0x14)), (*(s32 *)((u8 *)(temp_v0_8) + 0x18)), (*(s32 *)((u8 *)(temp_v0_8) + 0x1C)), (*(s32 *)((u8 *)(temp_v0_8) + 0x20)), (*(s32 *)((u8 *)(temp_v0_8) + 0x24)));
+                func_800EDADC(*temp_v0_8);
                 func_80085B4C(0, (*(f32 *)((u8 *)(temp_s2) + 0x4C)), (*(f32 *)((u8 *)(temp_s2) + 0x48)));
             }
         }

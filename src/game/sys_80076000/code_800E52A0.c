@@ -529,92 +529,78 @@ void func_800E6340(CombatUnit *unit, s32 *flags)
         func_800E9880(unit, 0x1006), func_800E9880(unit, 0x1007));
 }
 
-#ifdef NON_MATCHING
-void func_800E63F4(s32 unused0, s32 unused1, s32 *arg2) {
+void func_800E63F4(s32 unused0, s32 unused1, s32 *flags) {
     struct {
-        f32 sp18;
-        f32 sp1C;
+        f32 z;
+        f32 x;
     } local;
-    CombatUnit *temp_v0;
-    f32 *temp_s0_2;
-    f32 *temp_s0_3;
-    f32 *temp_s0_5;
-    f32 *temp_s0_6;
-    s16 temp_a0;
-    s16 var_s2;
-    s16 var_v0_2;
-    s32 temp_s0;
-    s32 temp_s0_4;
-    s32 temp_v1;
-    s32 var_a0;
-    s32 var_v0;
+    CombatUnit *unit;
+    f32 *primary;
+    f32 *secondary;
+    f32 *otherPrimary;
+    f32 *otherSecondary;
+    s16 next;
+    s16 i;
+    s32 id;
+    s32 now;
+    s32 state;
 
-    var_s2 = 0;
-    var_v0 = 0 << 0x10;
-    do {
-        temp_s0 = var_v0 >> 0x10;
-        temp_v0 = unitGetRecord(temp_s0);
-        if ((temp_v0->visible == 0) || (func_800E3470(temp_v0) != 0)) {
-            var_v0_2 = var_s2 + 1;
-            if (temp_s0 == D_801358B0) {
-                D_801358B0 = (temp_s0 + 1) % 20;
-                var_v0_2 = var_s2 + 1;
+    for (i = 0; i < 20; i++) {
+        id = i;
+        unit = unitGetRecord(id);
+        if ((unit->visible == 0) || (func_800E3470(unit) != 0)) {
+            if (id == D_801358B0) {
+                D_801358B0 = (id + 1) % 20;
             }
         } else {
-            if ((temp_s0 == D_801358B0) && (*arg2 != 0)) {
-                local.sp1C = temp_v0->position[0];
-                local.sp18 = temp_v0->position[2];
-                temp_s0_2 = func_800E9880(temp_v0, 0x1004);
-                func_800E5FA8(temp_v0, &temp_v0->state, &local.sp18, arg2, temp_s0_2, func_800E9880(temp_v0, 0x1005));
-                temp_s0_3 = func_800E9880(temp_v0, 0x1006);
-                func_800E5FA8(temp_v0, &temp_v0->secondaryState, &local.sp18, NULL, temp_s0_3, func_800E9880(temp_v0, 0x1007));
-                temp_v1 = temp_v0->state;
-                temp_a0 = (D_801358B0 + 1) % 20;
-                D_801358B0 = temp_a0;
-                if ((u32) temp_v1 < 0xAU) {
-                    if ((u32) temp_v1 < 8U) {
-                        temp_v0->value36C = 0;
-                        goto block_18;
-                    }
-                    if (temp_v0->secondaryState != 0) {
-                        goto block_12;
-                    }
-                    if (temp_v0->value36C == 0) {
-                        temp_s0_4 = func_8007B1DC();
-                        temp_v0->value36C = temp_s0_4 + func_8007B1EC(D_800746B0);
-                        goto block_18;
-                    }
-                    if (temp_v0->value36C < func_8007B1DC()) {
-                        func_800E4494(temp_v0);
-                        var_a0 = var_s2 << 0x10;
-                    } else {
-                        goto block_18;
-                    }
+            if ((id == D_801358B0) && (*flags != 0)) {
+                local.x = unit->position[0];
+                local.z = unit->position[2];
+                primary = func_800E9880(unit, 0x1004);
+                func_800E5FA8(unit, &unit->state, &local.z, flags, primary, func_800E9880(unit, 0x1005));
+                secondary = func_800E9880(unit, 0x1006);
+                func_800E5FA8(unit, &unit->secondaryState, &local.z, NULL, secondary, func_800E9880(unit, 0x1007));
+                next = (D_801358B0 + 1) % 20;
+                D_801358B0 = next;
+                state = unit->state;
+                if ((u32)state >= 10) {
+                    goto clear;
                 } else {
-block_12:
-                    temp_v0->value36C = 0;
-                    goto block_18;
+                    if ((u32)state < 8) {
+                        unit->value36C = 0;
+                        goto finish;
+                    }
+                    if (unit->secondaryState == 0) {
+                        goto update;
+                    }
+                }
+clear:
+                unit->value36C = 0;
+                goto finish;
+update:
+                if (unit->value36C == 0) {
+                    now = func_8007B1DC();
+                    unit->value36C = now + func_8007B1EC(D_800746B0);
+                    goto finish;
+                }
+                if (unit->value36C < func_8007B1DC()) {
+                    func_800E4494(unit);
+                } else {
+                    goto finish;
                 }
             } else {
-                local.sp1C = temp_v0->position[0];
-                local.sp18 = temp_v0->position[2];
-                temp_s0_5 = func_800E9880(temp_v0, 0x1004);
-                func_800E5FA8(temp_v0, &temp_v0->state, &local.sp18, NULL, temp_s0_5, func_800E9880(temp_v0, 0x1005));
-                temp_s0_6 = func_800E9880(temp_v0, 0x1006);
-                func_800E5FA8(temp_v0, &temp_v0->secondaryState, &local.sp18, NULL, temp_s0_6, func_800E9880(temp_v0, 0x1007));
-block_18:
-                var_a0 = var_s2 << 0x10;
+                local.x = unit->position[0];
+                local.z = unit->position[2];
+                otherPrimary = func_800E9880(unit, 0x1004);
+                func_800E5FA8(unit, &unit->state, &local.z, NULL, otherPrimary, func_800E9880(unit, 0x1005));
+                otherSecondary = func_800E9880(unit, 0x1006);
+                func_800E5FA8(unit, &unit->secondaryState, &local.z, NULL, otherSecondary, func_800E9880(unit, 0x1007));
             }
-            func_800E5DE4(var_a0 >> 0x10);
-            var_v0_2 = var_s2 + 1;
+finish:
+            func_800E5DE4(i);
         }
-        var_s2 = var_v0_2;
-        var_v0 = var_s2 << 0x10;
-    } while (var_v0_2 < 0x14);
+    }
 }
-#else
-INCLUDE_ASM("span_1000", func_800E63F4);
-#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_ai_team.h"
 #include "span_1000/code_8008f4ec.h"

@@ -185,69 +185,67 @@ void func_800EC7A8(f32 out[4][4], s32 offset) {
     }
 }
 
-#ifdef NON_MATCHING
+#include "game/mapped_data.h"
+#include "game/mapped_calls.h"
+
 s32 func_800EC8C4(void) {
     struct {
-        f32 sp18;
-        s32 sp1C;
-        f32 sp20;
+        f32 x;
+        s32 y;
+        f32 z;
     } local;
-    DemoEvent *temp_a0_2;
-    DemoEvent *temp_a0_3;
-    s32 temp_a0;
-    s32 temp_v0;
-    s32 var_a3;
+    DemoEvent *event;
+    DemoEvent *current;
+    s32 frame;
+    s32 index;
+    s32 opacity;
 
     if (D_80137900 == 0) {
         return 0;
     }
-    temp_a0 = D_8033B5F0 + 1;
     if (D_8033B5F0 == (D_8033B600.frameCount - 1)) {
         D_80137900 = 0;
         return -1;
     }
-    D_8033B5F0 = temp_a0;
-    if (temp_a0 == (D_8033B600.frameCount - 0x14)) {
-        D_8033B628 = temp_a0;
+    frame = ++D_8033B5F0;
+    if (frame == (D_8033B600.frameCount - 0x14)) {
+        D_8033B628 = frame;
         D_8033B62C = 0x10;
     }
     if (D_8033B628 >= 0) {
-        var_a3 = (temp_a0 - D_8033B628) * D_8033B62C;
-        if (((D_8033B62C * 3) + 0xFF) < var_a3) {
+        opacity = (frame - D_8033B628) * D_8033B62C;
+        if (((D_8033B62C * 3) + 0xFF) < opacity) {
             func_8008054C(0, 0, 0, 0xFF, 0);
             D_80137900 = 0;
             return -1;
         }
-        if (var_a3 >= 0x100) {
-            var_a3 = 0xFF;
+        if (opacity >= 0x100) {
+            opacity = 0xFF;
         }
-        func_8008054C(0, 0, 0, var_a3 & 0xFF, 0);
-        goto block_12;
+        func_8008054C(0, 0, 0, opacity & 0xFF, 0);
     }
-block_12:
     if (D_8033B624 >= 0) {
-        temp_v0 = D_8033B624 + 1;
         if (D_8033B620[D_8033B624].frame == (D_8033B5F0 - 1)) {
-            D_8033B624 = temp_v0;
-            if (temp_v0 == D_auto_8033B60C) {
+            index = ++D_8033B624;
+            if (index == D_auto_8033B60C) {
                 D_8033B624 = -1;
             }
         }
         if (D_8033B624 >= 0) {
-            temp_a0_2 = &D_8033B620[D_8033B624];
-            if (temp_a0_2->frame == D_8033B5F0) {
-                if (temp_a0_2->kind == 1) {
-                    local.sp18 = (f32) temp_a0_2->x;
-                    local.sp1C = 0;
-                    local.sp20 = (f32) temp_a0_2->z;
-                    func_800ED8C0((Unknown800ED8C0 *) &local.sp18, (s32) temp_a0_2->value);
+            event = (DemoEvent *)(D_8033B624 * sizeof(DemoEvent) + (u32)D_8033B620);
+            if (event->frame == D_8033B5F0) {
+                if (event->kind == 1) {
+                    local.x = (f32) event->x;
+                    local.y = 0;
+                    local.z = (f32) event->z;
+                    func_800ED8C0((Unknown800ED8C0 *) &local.x, (s32) event->value);
                     if (D_8033B620[D_8033B624].value == 0xD) {
-                        func_80085B4C(6, local.sp18, local.sp20);
+                        func_80085B4C(6, local.x, local.z);
                     }
                 }
-                temp_a0_3 = &D_8033B620[D_8033B624];
-                if (temp_a0_3->kind == 3) {
-                    D_80137908 = (s32) temp_a0_3->value;
+                current = (DemoEvent *)(D_8033B624 * sizeof(DemoEvent) + (u32)D_8033B620);
+                if (current->kind == 3) {
+                    D_80137908 = (s32) current->value;
                 }
             }
         }
@@ -255,9 +253,6 @@ block_12:
     D_8033B61C = (f32 (*)[3]) &D_8033B618[D_8033B5F0 * D_8033B5F4];
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800EC8C4);
-#endif
 #include "game/sys_80076000.h"
 
 

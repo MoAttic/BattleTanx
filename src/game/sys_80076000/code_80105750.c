@@ -52,7 +52,7 @@ INCLUDE_ASM("span_1000", func_801057DC);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_8010595C(s32 ctx, s32 unused, s64 total) {
+void func_8010595C(s32 ctx, s64 total) {
     char secondsText[8];
     u8 text[0x10];
     s32 seconds;

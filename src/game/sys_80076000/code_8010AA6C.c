@@ -348,7 +348,7 @@ INCLUDE_ASM("span_1000", func_8010AC90);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_8010B740(Unknown8010B740_1 *rect, Unknown8010B740 *out) {
+void func_8010B740(Unknown8010B740Part1 *rect, Unknown8010B740 *out) {
     Unknown8010B740 corners[4];
     f32 s;
     f32 c;
@@ -379,7 +379,7 @@ void func_8010B740(Unknown8010B740_1 *rect, Unknown8010B740 *out) {
 #ifdef NON_MATCHING
 
 u8 func_8010B9C8(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4) {
-    Unknown8010B740_1 rect;
+    Unknown8010B740Part1 rect;
     Unknown8010B740 corners[4];
     f64 bounds[4];
     f32 local[2], normal[2];

@@ -562,10 +562,10 @@ INCLUDE_ASM("span_1000", func_80107B44);
 #endif
 s32 func_80107F14(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *owner)
 {
-    Unknown80107F14_2 cells;
+    Unknown80107F14Part2 cells;
     s32 baseX;
     s32 baseZ;
-    Unknown80107F14_1 *other;
+    Unknown80107F14Part1 *other;
     s32 cellCount;
     s32 i;
     s32 j;
@@ -868,7 +868,7 @@ u8 func_80108B68(QueryBox *body, s32 self, u16 mask, f32 *delta, f32 *out, s32 a
 
 #include "shared/bt_span_1000_code_800f29f0.h"
 
-void func_80108E74(s32 index, Unknown80108E74_1 *out) {
+void func_80108E74(s32 index, Unknown80108E74Part1 *out) {
     Unknown80108E74 *area = &D_803B8254[index];
     f32 s = -func_800F3AE0(area->value10);
     f32 c = func_800F3B40(area->value10);
@@ -1473,7 +1473,7 @@ INCLUDE_ASM("span_1000", func_801095D0);
 #ifdef NON_MATCHING
 void func_8010A474(void *source, void *output) {
     QueryBox *box = source;
-    Unknown80108E74_1 *points = output;
+    Unknown80108E74Part1 *points = output;
     f32 sine = -func_800F3AE0(box->values[8]);
     f32 cosine = func_800F3B40(box->values[8]);
     s32 i;
