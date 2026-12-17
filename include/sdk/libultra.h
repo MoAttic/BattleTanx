@@ -26,7 +26,7 @@ struct Header {
 
 extern int pakSelectBank(OSPfs *ctx);
 
-extern void pakChecksumId(Header *h, unsigned short *a, unsigned short *b);
+extern int pakChecksumId(Header *h, unsigned short *a, unsigned short *b);
 
 
 #pragma once

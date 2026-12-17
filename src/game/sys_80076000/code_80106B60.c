@@ -1,11 +1,9 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800E9538.h"
 #include "shared/bt_span_1000_code_800F29F0.h"
-#endif
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_80091A60.h"
@@ -423,7 +421,6 @@ void func_8010770C(s32 index, s32 a, s32 b, s32 c, s32 d) {
         func_80109364(&D_803B8254[index], a, b, c, d);
     }
 }
-#ifdef NON_MATCHING
 void func_80107754(s32 arg0, void *arg1) {
     SpatialRecord *temp_s0;
     f32 temp_f0;
@@ -437,7 +434,17 @@ void func_80107754(s32 arg0, void *arg1) {
         temp_a0 = (u16) temp_s0->body.values[0];
         temp_f22 = (f32) temp_s0->body.values[1];
         temp_f24 = (f32) temp_s0->body.values[2];
-        if ((temp_a0 & 1) || (temp_a0 & 2) || (temp_a0 & 4) || (temp_a0 & 8)) {
+        if (temp_a0 & 1) {
+            goto bounds;
+        }
+        if (temp_a0 & 2) {
+            goto bounds;
+        }
+        if (temp_a0 & 4) {
+            goto bounds;
+        }
+        if (temp_a0 & 8) {
+        bounds:
             (*(f32 *)((u8 *)(arg1) + 4)) = (f32) ((f32) temp_s0->body.values[3] + temp_f22);
             (*(f32 *)((u8 *)(arg1) + 0)) = (f32) ((f32) temp_s0->body.values[5] + temp_f24);
             (*(f32 *)((u8 *)(arg1) + 0xC)) = (f32) ((f32) temp_s0->body.values[3] + temp_f22);
@@ -460,9 +467,6 @@ void func_80107754(s32 arg0, void *arg1) {
         (*(f32 *)((u8 *)(arg1) + 0x18)) = (f32) ((temp_f20 * (f32) temp_s0->body.values[4]) + (temp_f0 * (f32) temp_s0->body.values[5]) + temp_f24);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80107754);
-#endif
 #ifdef NON_MATCHING
 u8 func_80107A14(QueryBox *box, s32 mask, struct QueryResult **results, s32 *count) {
     f32 normal[2];

@@ -1,4 +1,3 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -7,7 +6,6 @@
 #include "shared/bt_span_1000_code_800F29F0.h"
 #include "shared/bt_span_1000_code_800E0B00.h"
 #include "span_1000/code_8008F4EC.h"
-#endif
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
@@ -24,7 +22,6 @@ f32 unitDistanceToPoint(CombatUnit *unit, f32 *point) {
 #else
 INCLUDE_ASM("span_1000", unitDistanceToPoint);
 #endif
-#ifdef NON_MATCHING
 #include "span_1000/code_800DDA08.h"
 
 typedef struct NavigationItem {
@@ -55,7 +52,7 @@ NavigationItem *func_800E1A84(CombatUnit *unit) {
         item = (NavigationItem *)D_803B8248[id].owner;
         if (item && item->header.kind == 3 && !item->state && !item->disabled) {
             current = func_800E0C8C(point, &item->point.z);
-            if (current < distance) {
+            if (!(distance <= current)) {
                 cell = func_800DE3EC(&buffer.header, &item->point);
                 if (cell && !(u8)func_800E1A08(meshCellEnabled(cell), 3)) {
                     best = item;
@@ -66,9 +63,6 @@ NavigationItem *func_800E1A84(CombatUnit *unit) {
     }
     return best;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E1A84);
-#endif
 
 #ifdef NON_MATCHING
 void *func_800E1C00(CombatUnit *unit) {

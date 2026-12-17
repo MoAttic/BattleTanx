@@ -1,3 +1,4 @@
+#include "game/frame_state.h"
 #ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
@@ -227,26 +228,19 @@ int func_800F58A0(u32 value) {
     } while (low < high);
     return low - 1;
 }
-#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_800F45C8.h"
 
 int func_800F58F0(void) {
     u32 temp_v0;
-    u8 *temp_v1;
 
     temp_v0 = (u32) D_80362108 >> 1;
     D_80362108 = temp_v0;
     if (temp_v0 == 0) {
-        temp_v1 = D_803620FC;
-        D_803620FC = temp_v1 + 1;
+        D_80362104 = *D_803620FC++;
         D_80362108 = 0x80;
-        D_80362104 = (s32) *temp_v1;
     }
     return (D_80362104 & D_80362108) != 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800F58F0);
-#endif
 INCLUDE_ASM("span_1000", func_800F5954);
 #ifdef NON_MATCHING
 #include "game/cart_boot.h"

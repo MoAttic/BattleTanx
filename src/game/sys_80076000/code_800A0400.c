@@ -1,4 +1,3 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -8,10 +7,8 @@
 #include "span_1000/code_8008F4EC.h"
 #include "shared/bt_span_1000_code_8008011C.h"
 #include "shared/bt_span_1000_code_800F29F0.h"
-#endif
 #include "include_asm.h"
 
-#ifdef NON_MATCHING
 #include "shared/bt_player.h"
 #include "shared/bt_span_1000_code_8008B1F0.h"
 
@@ -24,10 +21,10 @@ s32 func_800A0400(u32 kind, f32 *position, u16 volume, s8 player, s32 motion, u8
     shot->kind = kind;
     shot->position[0] = position[0];
     shot->position[1] = position[1];
+    shot->position[2] = position[2];
     shot->volume = volume;
     shot->alternate = alternate;
     shot->state = player;
-    shot->position[2] = position[2];
     shot->soundClass = playerGetRecord((u8)player)->soundClass;
     shot->motion = motion;
     D_803B8248[motion].owner = (s32)shot;
@@ -36,9 +33,6 @@ s32 func_800A0400(u32 kind, f32 *position, u16 volume, s8 player, s32 motion, u8
     }
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800A0400);
-#endif
 
 #include "game/sys_80076000.h"
 #include <ultra64.h>

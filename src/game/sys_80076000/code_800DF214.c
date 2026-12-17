@@ -1,10 +1,8 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "span_1000/code_800E9538.h"
 #include "shared/bt_navigation_mesh.h"
-#endif
 #include "include_asm.h"
 #include "game/mapped_data.h"
 
@@ -739,47 +737,27 @@ void func_800E098C(u16 index) {
     corner->neighbor = 0;
 }
 
-#ifdef NON_MATCHING
-typedef struct Record800E09B0A {
-    u8 reserved00[0xA];
-    u16 value0A;
-    u8 reserved0C[0x8];
-    s32 value14;
-} Record800E09B0A;
+s32 func_800E09B0(s32 index) {
+    u32 cell = index & 0xFFFF;
 
-s32 func_800E09B0(s32 arg0) {
-    u32 temp_a0;
-
-    temp_a0 = arg0 & 0xFFFF;
-    if ((temp_a0 < (u16) ((Record800E09B0A *)D_80135834)->value0A) && (temp_a0 != 0)) {
-        return ((Record800E09B0A *)D_80135834)->value14 + (temp_a0 * 0xC);
+    if (cell < D_80135834->cellCount) {
+        if (cell != 0) {
+            return (s32)&D_80135834->triangles[cell * 3];
+        }
     }
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E09B0);
-#endif
 
-#ifdef NON_MATCHING
-typedef struct Record800E09F4A {
-    u8 reserved00[0xA];
-    u16 value0A;
-    u8 reserved0C[0x4];
-    s32 value10;
-} Record800E09F4A;
+s32 func_800E09F4(s32 index) {
+    u32 cell = ((index & 0xFFFF) / 3U) & 0xFFFF;
 
-s32 func_800E09F4(s32 arg0) {
-    u32 temp_v1;
-
-    temp_v1 = ((arg0 & 0xFFFF) / 3) & 0xFFFF;
-    if ((temp_v1 < (u16) ((Record800E09F4A *)D_80135834)->value0A) && (temp_v1 != 0)) {
-        return ((Record800E09F4A *)D_80135834)->value10 + ((arg0 & 0xFFFF) * 4);
+    if (cell < D_80135834->cellCount) {
+        if (cell != 0) {
+            return (s32)&D_80135834->corners[index & 0xFFFF];
+        }
     }
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E09F4);
-#endif
 
 #include "game/sys_80076000.h"
 #include "shared/bt_navigation_mesh.h"

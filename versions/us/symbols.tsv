@@ -1530,8 +1530,8 @@ osPiGetCmdQueue	0x80118830	48	func	sdk/libultra/code_801186E0.c
 osCreatePiManager	0x80118860	400	func	sdk/libultra/code_80118860.c
 osCartRomInit	0x801189f0	256	func	sdk/libultra/code_801189F0.c
 __osDevMgrMain	0x80118af0	1168	func	sdk/libultra/code_80118AF0.c
-osEPiRawReadIo	0x80118f80	80	func	sdk/libultra/code_80118AF0.c
-osEPiRawWriteIo	0x80118fd0	80	func	sdk/libultra/code_80118AF0.c
+osEPiRawReadIo	0x80118f80	80	func	sdk/libultra/pi_raw_io.c
+osEPiRawWriteIo	0x80118fd0	80	func	sdk/libultra/pi_raw_io.c
 osGetThreadPri	0x80119020	32	func	sdk/libultra/code_80119020.c
 __osPiCreateAccessQueue	0x80119040	80	func	sdk/libultra/code_80119040.c
 __osPiGetAccess	0x80119090	68	func	sdk/libultra/code_80119040.c
@@ -1701,7 +1701,7 @@ func_80121400	0x80121400	52	func	sdk/libultra/code_80121400.c
 audioSaveStereo	0x80121434	140	func	sdk/libultra/audio_save_stereo.c
 func_801214C0	0x801214c0	160	func	sdk/libultra/audio_bus.c
 __osDequeueThread	0x80121560	64	func	sdk/libultra/code_80121560.c
-__osTimerServicesInit	0x801215a0	140	func	sdk/libultra/code_80121560.c
+__osTimerServicesInit	0x801215a0	140	func	sdk/libultra/timer_services.c
 __osTimerInterrupt	0x8012162c	376	func	sdk/libultra/timer_interrupt.c
 __osSetTimerIntr	0x801217a4	116	func	sdk/libultra/timer_queue.c
 __osInsertTimer	0x80121818	392	func	sdk/libultra/insert_timer.c

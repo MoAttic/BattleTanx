@@ -172,7 +172,6 @@ f32 func_800E7928(void) {
     return 0.0f;
 }
 
-#ifdef NON_MATCHING
 f32 func_800E7934(void) {
     PlayerRecord *player;
     PlayerLinks *links;
@@ -180,9 +179,14 @@ f32 func_800E7934(void) {
     f32 score = 0.0f;
     CombatUnit *unit;
     u16 i;
+    s32 index = 0;
+    f32 total;
+    f32 bonus;
+    s32 ownerIndex;
+    PlayerRecord *owner;
 
-    if (0 < playerGetCount()) {
-        player = playerGetRecord(0);
+    if (index < playerGetCount()) {
+        player = playerGetRecord(index);
         if (player->pointCount != 0) {
             links = (PlayerLinks *)player->pointId;
             if (links != NULL) {
@@ -192,23 +196,26 @@ f32 func_800E7934(void) {
             }
         }
     }
+    total = score;
+    score = 0.0f;
+    ownerIndex = 0;
 
-    if (0 < playerGetCount()) {
-        player = playerGetRecord(0);
+    if (ownerIndex >= playerGetCount()) {
+        bonus = score;
+    } else {
+        owner = playerGetRecord(ownerIndex);
         for (i = 0; i < 5; i++) {
-            unit = unitGetRecord(player->unitIds[i]);
+            unit = unitGetRecord(owner->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
-                return score + 1.0f;
+                score = D_auto_80074730;
+                break;
             }
         }
+        bonus = score;
     }
-    return score;
+    return total + bonus;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E7934);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E7A50(void) {
     PlayerRecord *player;
     PlayerLinks *links;
@@ -216,9 +223,14 @@ f32 func_800E7A50(void) {
     f32 score = 0.0f;
     CombatUnit *unit;
     u16 i;
+    s32 index = 1;
+    f32 total;
+    f32 bonus;
+    s32 ownerIndex;
+    PlayerRecord *owner;
 
-    if (1 < playerGetCount()) {
-        player = playerGetRecord(1);
+    if (index < playerGetCount()) {
+        player = playerGetRecord(index);
         if (player->pointCount != 0) {
             links = (PlayerLinks *)player->pointId;
             if (links != NULL) {
@@ -228,23 +240,26 @@ f32 func_800E7A50(void) {
             }
         }
     }
+    total = score;
+    score = 0.0f;
+    ownerIndex = 1;
 
-    if (1 < playerGetCount()) {
-        player = playerGetRecord(1);
+    if (ownerIndex >= playerGetCount()) {
+        bonus = score;
+    } else {
+        owner = playerGetRecord(ownerIndex);
         for (i = 0; i < 5; i++) {
-            unit = unitGetRecord(player->unitIds[i]);
+            unit = unitGetRecord(owner->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
-                return score + 1.0f;
+                score = D_auto_80074738;
+                break;
             }
         }
+        bonus = score;
     }
-    return score;
+    return total + bonus;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E7A50);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E7B7C(void) {
     PlayerRecord *player;
     PlayerLinks *links;
@@ -252,9 +267,14 @@ f32 func_800E7B7C(void) {
     f32 score = 0.0f;
     CombatUnit *unit;
     u16 i;
+    s32 index = 2;
+    f32 total;
+    f32 bonus;
+    s32 ownerIndex;
+    PlayerRecord *owner;
 
-    if (2 < playerGetCount()) {
-        player = playerGetRecord(2);
+    if (index < playerGetCount()) {
+        player = playerGetRecord(index);
         if (player->pointCount != 0) {
             links = (PlayerLinks *)player->pointId;
             if (links != NULL) {
@@ -264,23 +284,26 @@ f32 func_800E7B7C(void) {
             }
         }
     }
+    total = score;
+    score = 0.0f;
+    ownerIndex = 2;
 
-    if (2 < playerGetCount()) {
-        player = playerGetRecord(2);
+    if (ownerIndex >= playerGetCount()) {
+        bonus = score;
+    } else {
+        owner = playerGetRecord(ownerIndex);
         for (i = 0; i < 5; i++) {
-            unit = unitGetRecord(player->unitIds[i]);
+            unit = unitGetRecord(owner->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
-                return score + 1.0f;
+                score = D_auto_80074740;
+                break;
             }
         }
+        bonus = score;
     }
-    return score;
+    return total + bonus;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E7B7C);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E7CA8(void) {
     PlayerRecord *player;
     PlayerLinks *links;
@@ -288,9 +311,14 @@ f32 func_800E7CA8(void) {
     f32 score = 0.0f;
     CombatUnit *unit;
     u16 i;
+    s32 index = 3;
+    f32 total;
+    f32 bonus;
+    s32 ownerIndex;
+    PlayerRecord *owner;
 
-    if (3 < playerGetCount()) {
-        player = playerGetRecord(3);
+    if (index < playerGetCount()) {
+        player = playerGetRecord(index);
         if (player->pointCount != 0) {
             links = (PlayerLinks *)player->pointId;
             if (links != NULL) {
@@ -300,21 +328,25 @@ f32 func_800E7CA8(void) {
             }
         }
     }
+    total = score;
+    score = 0.0f;
+    ownerIndex = 3;
 
-    if (3 < playerGetCount()) {
-        player = playerGetRecord(3);
+    if (ownerIndex >= playerGetCount()) {
+        bonus = score;
+    } else {
+        owner = playerGetRecord(ownerIndex);
         for (i = 0; i < 5; i++) {
-            unit = unitGetRecord(player->unitIds[i]);
+            unit = unitGetRecord(owner->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
-                return score + 1.0f;
+                score = D_auto_80074748;
+                break;
             }
         }
+        bonus = score;
     }
-    return score;
+    return total + bonus;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E7CA8);
-#endif
 
 f32 func_800E7DD4(void) {
     PlayerRecord *player;
@@ -336,15 +368,15 @@ f32 func_800E7DD4(void) {
     return score;
 }
 
-#ifdef NON_MATCHING
 f32 func_800E7E50(void) {
     PlayerRecord *player;
     PlayerLinks *links;
     ScoreLink *node;
     f32 score = 0.0f;
+    s32 index = 1;
 
-    if (1 < playerGetCount()) {
-        player = playerGetRecord(1);
+    if (index < playerGetCount()) {
+        player = playerGetRecord(index);
         if (player->pointCount != 0) {
             links = (PlayerLinks *)player->pointId;
             if (links != NULL) {
@@ -356,19 +388,16 @@ f32 func_800E7E50(void) {
     }
     return score;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E7E50);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E7ED4(void) {
     PlayerRecord *player;
     PlayerLinks *links;
     ScoreLink *node;
     f32 score = 0.0f;
+    s32 index = 2;
 
-    if (2 < playerGetCount()) {
-        player = playerGetRecord(2);
+    if (index < playerGetCount()) {
+        player = playerGetRecord(index);
         if (player->pointCount != 0) {
             links = (PlayerLinks *)player->pointId;
             if (links != NULL) {
@@ -380,19 +409,16 @@ f32 func_800E7ED4(void) {
     }
     return score;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E7ED4);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E7F58(void) {
     PlayerRecord *player;
     PlayerLinks *links;
     ScoreLink *node;
     f32 score = 0.0f;
+    s32 index = 3;
 
-    if (3 < playerGetCount()) {
-        player = playerGetRecord(3);
+    if (index < playerGetCount()) {
+        player = playerGetRecord(index);
         if (player->pointCount != 0) {
             links = (PlayerLinks *)player->pointId;
             if (links != NULL) {
@@ -404,93 +430,94 @@ f32 func_800E7F58(void) {
     }
     return score;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E7F58);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E7FDC(void) {
     PlayerRecord *player;
     CombatUnit *unit;
     u16 i;
+    s32 index = 0;
+    f32 score = 0.0f;
 
-    if (0 < playerGetCount()) {
-        player = playerGetRecord(0);
+    if (index >= playerGetCount()) {
+        return score;
+    } else {
+        player = playerGetRecord(index);
         for (i = 0; i < 5; i++) {
             unit = unitGetRecord(player->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
-                return D_8007475C;
+                score = D_8007475C;
+                break;
             }
         }
     }
-    return 0.0f;
+    return score;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E7FDC);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E808C(void) {
     PlayerRecord *player;
     CombatUnit *unit;
     u16 i;
+    s32 index = 1;
+    f32 score = 0.0f;
 
-    if (1 < playerGetCount()) {
-        player = playerGetRecord(1);
+    if (index >= playerGetCount()) {
+        return score;
+    } else {
+        player = playerGetRecord(index);
         for (i = 0; i < 5; i++) {
             unit = unitGetRecord(player->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
-                return D_80074760;
+                score = D_80074760;
+                break;
             }
         }
     }
-    return 0.0f;
+    return score;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E808C);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E8148(void) {
     PlayerRecord *player;
     CombatUnit *unit;
     u16 i;
+    s32 index = 2;
+    f32 score = 0.0f;
 
-    if (2 < playerGetCount()) {
-        player = playerGetRecord(2);
+    if (index >= playerGetCount()) {
+        return score;
+    } else {
+        player = playerGetRecord(index);
         for (i = 0; i < 5; i++) {
             unit = unitGetRecord(player->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
-                return D_80074764;
+                score = D_80074764;
+                break;
             }
         }
     }
-    return 0.0f;
+    return score;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E8148);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E8204(void) {
     PlayerRecord *player;
     CombatUnit *unit;
     u16 i;
+    s32 index = 3;
+    f32 score = 0.0f;
 
-    if (3 < playerGetCount()) {
-        player = playerGetRecord(3);
+    if (index >= playerGetCount()) {
+        return score;
+    } else {
+        player = playerGetRecord(index);
         for (i = 0; i < 5; i++) {
             unit = unitGetRecord(player->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
-                return D_80074768;
+                score = D_80074768;
+                break;
             }
         }
     }
-    return 0.0f;
+    return score;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E8204);
-#endif
 
 f32 aiScoreTeamMember(AiUnitContext *context, s32 arg1) {
     AiGroup *group = &context->team->own;
@@ -504,21 +531,23 @@ f32 aiScoreTeamMember(AiUnitContext *context, s32 arg1) {
     return 0.0f;
 }
 
-#ifdef NON_MATCHING
 f32 aiScoreMissingTeamMember(AiUnitContext *context, s32 arg1) {
     AiGroup *group = &context->team->own;
     u16 i;
+    f32 score;
 
     for (i = 0; i < group->entityCount; i++) {
-        if ((u16)group->entityIds[i] == (u16)arg1) {
-            return 1.0f - D_80074770;
+        s32 id = (u16)arg1;
+
+        score = D_80074770;
+        if (id == (u16)group->entityIds[i]) {
+            goto done;
         }
     }
-    return 1.0f;
+    score = 0.0f;
+done:
+    return D_auto_80074774 - score;
 }
-#else
-INCLUDE_ASM("span_1000", aiScoreMissingTeamMember);
-#endif
 
 #include "game/ai_commands.h"
 
@@ -531,130 +560,134 @@ f32 func_800E837C(AiUnitContext *context, u16 id) {
     return score;
 }
 
-#ifdef NON_MATCHING
 f32 func_800E83A4(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
 
     for (i = 0; i < group->entityCount; i++) {
-        if ((u16)group->entityIds[i] == 0) {
-            return D_8007477C;
+        s32 id = 0;
+        f32 score = D_8007477C;
+
+        if ((u16)group->entityIds[i] == id) {
+            return score;
         }
     }
     return 0.0f;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E83A4);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E83F8(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
 
     for (i = 0; i < group->entityCount; i++) {
-        if ((u16)group->entityIds[i] == 1) {
-            return D_80074780;
+        s32 id = 1;
+        f32 score = D_80074780;
+
+        if ((u16)group->entityIds[i] == id) {
+            return score;
         }
     }
     return 0.0f;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E83F8);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E8450(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
 
     for (i = 0; i < group->entityCount; i++) {
-        if ((u16)group->entityIds[i] == 2) {
-            return D_80074784;
+        s32 id = 2;
+        f32 score = D_80074784;
+
+        if ((u16)group->entityIds[i] == id) {
+            return score;
         }
     }
     return 0.0f;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E8450);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E84A8(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
 
     for (i = 0; i < group->entityCount; i++) {
-        if ((u16)group->entityIds[i] == 3) {
-            return D_80074788;
+        s32 id = 3;
+        f32 score = D_80074788;
+
+        if ((u16)group->entityIds[i] == id) {
+            return score;
         }
     }
     return 0.0f;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E84A8);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E8500(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
+    f32 score;
 
     for (i = 0; i < group->entityCount; i++) {
-        if ((u16)group->entityIds[i] == 0) {
-            return 1.0f - D_8007478C;
+        s32 id = 0;
+
+        score = D_8007478C;
+        if ((u16)group->entityIds[i] == id) {
+            goto done;
         }
     }
-    return 1.0f;
+    score = 0.0f;
+done:
+    return D_auto_80074790 - score;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E8500);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E855C(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
+    f32 score;
 
     for (i = 0; i < group->entityCount; i++) {
-        if ((u16)group->entityIds[i] == 1) {
-            return 1.0f - D_80074794;
+        s32 id = 1;
+
+        score = D_80074794;
+        if ((u16)group->entityIds[i] == id) {
+            goto done;
         }
     }
-    return 1.0f;
+    score = 0.0f;
+done:
+    return D_auto_80074798 - score;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E855C);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E85BC(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
+    f32 score;
 
     for (i = 0; i < group->entityCount; i++) {
-        if ((u16)group->entityIds[i] == 2) {
-            return 1.0f - D_8007479C;
+        s32 id = 2;
+
+        score = D_8007479C;
+        if ((u16)group->entityIds[i] == id) {
+            goto done;
         }
     }
-    return 1.0f;
+    score = 0.0f;
+done:
+    return D_auto_800747A0 - score;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E85BC);
-#endif
 
-#ifdef NON_MATCHING
 f32 func_800E861C(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
+    f32 score;
 
     for (i = 0; i < group->entityCount; i++) {
-        if ((u16)group->entityIds[i] == 3) {
-            return 1.0f - D_800747A4;
+        s32 id = 3;
+
+        score = D_800747A4;
+        if ((u16)group->entityIds[i] == id) {
+            goto done;
         }
     }
-    return 1.0f;
+    score = 0.0f;
+done:
+    return D_auto_800747A8 - score;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E861C);
-#endif

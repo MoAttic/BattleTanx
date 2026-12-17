@@ -1,10 +1,8 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "span_1000/code_800E9538.h"
 #include "game/ai_commands.h"
-#endif
 #include "include_asm.h"
 #include "game/mapped_data.h"
 
@@ -47,51 +45,52 @@ INCLUDE_DATA("span_1000", D_8007484C);
 INCLUDE_RODATA("span_1000", D_80074850);
 INCLUDE_RODATA("span_1000", D_80074854);
 INCLUDE_RODATA("span_1000", D_80074858);
-#ifdef NON_MATCHING
 #include <ultra64.h>
 #include "game/mapped_data.h"
 
 f32 func_800E8E84(AiUnitContext *context) {
-    return context->player->linkedId == 255 ? 1.0f : 0.0f;
+    s16 id = context->player->linkedId;
+    f32 score = D_80074820;
+
+    if (id == 255) {
+        score = 0.0f;
+    }
+    return D_auto_80074824 - score;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E8E84);
-#endif
-#ifdef NON_MATCHING
 f32 aiScoreLinkedAlly(struct ResetState *context) {
     PlayerRecord *player = context->owner;
+    s32 team;
+    f32 score;
     CombatUnit *linked;
     s16 id = player->linkedId;
 
     if (id != 0xFF) {
         linked = unitGetRecord(id);
-        if (playerGetRecord(linked->player)->team == context->teamIndex) {
-            return D_80074828;
+        team = playerGetRecord(linked->player)->team;
+        score = D_80074828;
+        if (team == context->teamIndex) {
+            return score;
         }
     }
     return 0.0f;
 }
-#else
-INCLUDE_ASM("span_1000", aiScoreLinkedAlly);
-#endif
-#ifdef NON_MATCHING
 f32 aiScoreLinkedOpponent(struct ResetState *context) {
     PlayerRecord *player = context->owner;
+    s32 team;
+    f32 score;
     CombatUnit *linked;
     s16 id = player->linkedId;
 
     if (id != 0xFF) {
         linked = unitGetRecord(id);
-        if (playerGetRecord(linked->player)->team != context->teamIndex) {
-            return D_8007482C;
+        team = playerGetRecord(linked->player)->team;
+        score = D_8007482C;
+        if (team != context->teamIndex) {
+            return score;
         }
     }
     return 0.0f;
 }
-#else
-INCLUDE_ASM("span_1000", aiScoreLinkedOpponent);
-#endif
-#ifdef NON_MATCHING
 f32 aiScoreLinkedHeading(struct ResetState *context) {
     PlayerRecord *player = context->owner;
     CombatUnit *linked;
@@ -99,40 +98,43 @@ f32 aiScoreLinkedHeading(struct ResetState *context) {
     s32 delta;
 
     if (player->linkedId != 0xFF) {
+        CombatUnit *unit = context->unit;
+        f32 score;
+
         linked = unitGetRecord(player->linkedId);
         point[1] = linked->position[0];
         point[0] = linked->position[2];
-        func_800E28DC(context->unit, point, NULL, &delta, 0);
+        func_800E28DC(unit, point, NULL, &delta, 0);
+        score = D_80074830;
         if (delta < 0) {
-            return D_80074830;
+            return score;
         }
     }
     return 0.0f;
 }
-#else
-INCLUDE_ASM("span_1000", aiScoreLinkedHeading);
-#endif
-#ifdef NON_MATCHING
 f32 func_800E9008(struct ResetState *context) {
     PlayerRecord *player = context->owner;
     CombatUnit *linked;
     f32 point[2];
     s32 delta;
 
-    if (player->linkedId != 0xFF) {
+    if (player->linkedId == 0xFF) {
+        return 0.0f;
+    } else {
+        CombatUnit *unit = context->unit;
+        f32 score;
+
         linked = unitGetRecord(player->linkedId);
         point[1] = linked->position[0];
         point[0] = linked->position[2];
-        func_800E28DC(context->unit, point, NULL, &delta, 0);
+        func_800E28DC(unit, point, NULL, &delta, 0);
+        score = 0.0f;
         if (delta >= 0) {
-            return D_80074834;
+            score = D_80074834;
         }
+        return score;
     }
-    return 0.0f;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E9008);
-#endif
 #include "game/sys_80076000.h"
 
 f32 func_800E9098(struct ResetState *context) {
@@ -142,7 +144,6 @@ f32 func_800E90C0(struct ResetState *context) {
     return D_8007483C - aiEvaluateScore(context, 4097);
 }
 
-#ifdef NON_MATCHING
 typedef struct Record800E90E8A {
     u8 reserved00[0x8];
     void *value08;
@@ -164,29 +165,31 @@ typedef struct Record800E90E8C {
 } Record800E90E8C;
 
 f32 func_800E90E8(void *arg0) {
-    Record800E90E8A *arg0Record = arg0;
-    s32 temp_a2;
-    s32 temp_a3;
-    s32 temp_v0_2;
-    Record800E90E8B *temp_a1;
-    Record800E90E8C *temp_v0;
+    Record800E90E8A *context = arg0;
+    f32 score;
+    s32 start;
+    s32 limit;
+    s32 amount;
+    s32 current;
+    Record800E90E8B *record;
+    Record800E90E8C *updated;
 
-    temp_a1 = arg0Record->value08;
-    temp_v0_2 = temp_a1->value1C;
-    temp_a2 = temp_a1->value20;
-    temp_a3 = temp_v0_2 - temp_a1->value35C;
-    if (temp_a2 < temp_v0_2) {
-        temp_a1->value1C = temp_a2;
+    record = context->value08;
+    start = record->value35C;
+    current = record->value1C;
+    limit = record->value20;
+    amount = current - start;
+    if (limit < current) {
+        record->value1C = limit;
     }
-    if (temp_a3 <= 0) {
-        return 0.0f;
+    if (amount <= 0) {
+        score = 0.0f;
+    } else {
+        updated = context->value08;
+        score = (f32) amount / (f32) (updated->value20 - updated->value35C);
     }
-    temp_v0 = arg0Record->value08;
-    return (f32) temp_a3 / (f32) (temp_v0->value20 - temp_v0->value35C);
+    return score;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E90E8);
-#endif
 
 typedef struct Record800E9148A {
     u8 reserved00[0x8];

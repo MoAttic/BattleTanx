@@ -1,11 +1,9 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800E9538.h"
 #include "shared/bt_navigation_mesh.h"
-#endif
 #include "include_asm.h"
 #include "shared/bt_navigation_mesh.h"
 
@@ -532,27 +530,25 @@ block_62:
 INCLUDE_ASM("span_1000", func_800E1118);
 #endif
 
-#ifdef NON_MATCHING
 void meshCellCentroid(const MeshCorner *cell, struct PolygonPoint *out) {
     NavigationMesh *mesh = D_80135834;
     struct PolygonPoint center;
     u16 i;
 
-    center.x = center.y = 0.0f;
+    center.x = 0.0f;
+    center.y = 0.0f;
     for (i = 0; i < 3; i++) {
-        struct PolygonPoint *vertex = &mesh->vertices[cell[i].vertex];
+        const MeshCorner *corner = cell + i;
+        struct PolygonPoint *vertex = &mesh->vertices[corner->vertex];
 
         center.x += vertex->x;
         center.y += vertex->y;
     }
-    center.x /= 3.0f;
-    center.y /= 3.0f;
+    center.x /= D_800744B0;
+    center.y /= D_800744B0;
     out->x = center.x;
     out->y = center.y;
 }
-#else
-INCLUDE_ASM("span_1000", meshCellCentroid);
-#endif
 #ifdef NON_MATCHING
 void meshMidpoint(const PlayerPoint *a, const PlayerPoint *b, PlayerPoint *middle) {
     middle->x = (a->x + b->x) / 2.0f;

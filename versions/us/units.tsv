@@ -231,7 +231,8 @@ sdk/libultra/code_801185D0.c	main	0x801185d0	0x801186e0	code
 sdk/libultra/code_801186E0.c	main	0x801186e0	0x80118860	code
 sdk/libultra/code_80118860.c	main	0x80118860	0x801189f0	code
 sdk/libultra/code_801189F0.c	main	0x801189f0	0x80118af0	code
-sdk/libultra/code_80118AF0.c	main	0x80118af0	0x80119020	code
+sdk/libultra/code_80118AF0.c	main	0x80118af0	0x80118f80	code
+sdk/libultra/pi_raw_io.c	main	0x80118f80	0x80119020	code
 sdk/libultra/code_80119020.c	main	0x80119020	0x80119040	code
 sdk/libultra/code_80119040.c	main	0x80119040	0x80119100	code
 sdk/libultra/pi_raw.c	main	0x80119100	0x80119240	code
@@ -332,7 +333,8 @@ sdk/libultra/delay_mix.c	main	0x801210bc	0x80121400	code
 sdk/libultra/code_80121400.c	main	0x80121400	0x80121434	code
 sdk/libultra/audio_save_stereo.c	main	0x80121434	0x801214c0	code
 sdk/libultra/audio_bus.c	main	0x801214c0	0x80121560	code
-sdk/libultra/code_80121560.c	main	0x80121560	0x8012162c	code
+sdk/libultra/code_80121560.c	main	0x80121560	0x801215a0	code
+sdk/libultra/timer_services.c	main	0x801215a0	0x8012162c	code
 sdk/libultra/timer_interrupt.c	main	0x8012162c	0x801217a4	code
 sdk/libultra/timer_queue.c	main	0x801217a4	0x80121818	code
 sdk/libultra/insert_timer.c	main	0x80121818	0x801219a0	code

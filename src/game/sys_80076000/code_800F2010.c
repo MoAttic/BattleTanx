@@ -1,4 +1,3 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -8,7 +7,6 @@
 #include "shared/bt_span_1000_code_8008011C.h"
 #include "span_1000/code_8008F4EC.h"
 #include "shared/bt_span_1000_code_800F29F0.h"
-#endif
 #include "include_asm.h"
 #include "shared/bt_span_1000_code_8008B1F0.h"
 
@@ -24,7 +22,6 @@ void func_800F2010(EffectKind20 *arg0, s32 *arg1) {
     }
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_data.h"
 #include "span_1000/code_8008F4EC.h"
 
@@ -39,23 +36,21 @@ typedef struct Record800F2044A {
 } Record800F2044A;
 
 void *func_800F2044(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    Record800F2044A *temp_v0;
+    Record800F2044A *effect;
 
-    temp_v0 = func_8008AD10(1U, 0x17, 0x24);
-    if (temp_v0 != NULL) {
-        temp_v0->value14 = (f32) arg0;
-        temp_v0->value10 = (f32) arg1;
-        temp_v0->value20 = arg2;
-        temp_v0->value18 = arg3;
-        temp_v0->value0C = arg4;
-        temp_v0->value1C = func_80106D18((s32) temp_v0, arg0, arg1, -0x55, 0x55, -0x55, 0x55, 4, 0);
-        return temp_v0;
+    effect = func_8008AD10(1U, 0x17, 0x24);
+    if (effect == NULL) {
+        return NULL;
+    } else {
+        effect->value14 = (f32) arg0;
+        effect->value10 = (f32) arg1;
+        effect->value20 = arg2;
+        effect->value18 = arg3;
+        effect->value0C = arg4;
+        effect->value1C = func_80106D18((s32) effect, arg0, arg1, -0x55, 0x55, -0x55, 0x55, 4, 0);
+        return effect;
     }
-    return NULL;
 }
-#else
-INCLUDE_ASM("span_1000", func_800F2044);
-#endif
 
 #include "shared/audio_callbacks.h"
 #include "shared/bt_callback_state.h"

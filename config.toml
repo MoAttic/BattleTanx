@@ -455,3 +455,26 @@ toolchain = "ido-7.1"
 
 [file."src/sdk/libultra/aux_source.c"]
 toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_801153B0.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/pi_raw_io.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011D090.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80121400.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_80121560.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]

@@ -194,25 +194,19 @@ s32 aiSetObjective(struct ResetState *context) {
 #else
 INCLUDE_ASM("span_1000", aiSetObjective);
 #endif
-#ifdef NON_MATCHING
 #include "shared/bt_player.h"
 
 s32 func_800E7064(struct ResetState *context) {
-    PlayerRecord *player = context->owner;
-
     switch (context->field40) {
     case 0:
-        player->railSpeed = player->railSpeedTuning;
+        ((PlayerRecord *)context->owner)->railSpeed = ((PlayerRecord *)context->owner)->railSpeedTuning;
         break;
     case 1:
-        player->railSpeed = context->params[0] * 100.0f;
+        ((PlayerRecord *)context->owner)->railSpeed = context->params[0] * D_800746D8;
         break;
     }
     return -1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E7064);
-#endif
 
 s32 func_800E70B0(struct ResetState *context) {
     u8 *owner = context->owner;
@@ -227,21 +221,16 @@ s32 func_800E70C4(struct ResetState *context) {
     owner[0x1A4] = !owner[0x1A5];
     return -1;
 }
-#ifdef NON_MATCHING
 s32 func_800E70DC(struct ResetState *context) {
-    PlayerRecord *player = context->owner;
     s32 start = (s32)context->params[0];
     s32 range = (s32)context->params[1] - start;
     s32 first = start + func_8007B1DC();
     f32 offset = (f32)range * func_800F3880(D_800746DC);
 
-    player->timerRange[0] = first;
-    player->timerRange[1] = first + func_8007B1EC(offset);
+    ((PlayerRecord *)context->owner)->timerRange[0] = first;
+    ((PlayerRecord *)context->owner)->timerRange[1] = first + func_8007B1EC(offset);
     return -1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E70DC);
-#endif
 #ifdef NON_MATCHING
 s32 func_800E7168(struct ResetState *context, s32 action) {
     f32 var_f20;

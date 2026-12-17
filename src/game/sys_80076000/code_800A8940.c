@@ -1,10 +1,8 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800E9538.h"
-#endif
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_800A8940.h"
@@ -373,18 +371,14 @@ block_5:
 #else
 INCLUDE_ASM("span_1000", func_800A95C0);
 #endif
-#ifdef NON_MATCHING
-s32 func_800A96CC(s32 arg0, s32 arg1) {
-    s32 temp_s0;
+s32 func_800A96CC(s32 channel, s32 *fileNumber) {
+    s32 status;
 
     osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
-    temp_s0 = func_80114C00(&D_802DF3A0[arg0 - 1], D_8012672C, D_80126730, D_80126718, &D_auto_80126728, 0x100, arg1);
+    status = func_80114C00(&D_802DF3A0[--channel], D_8012672C, D_80126730, D_80126718, &D_auto_80126728, 0x100, fileNumber);
     osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
-    return temp_s0;
+    return status;
 }
-#else
-INCLUDE_ASM("span_1000", func_800A96CC);
-#endif
 s32 func_800A979C(s32 channel, Unknown800A979C *state)
 {
     s32 status;
@@ -396,21 +390,17 @@ s32 func_800A979C(s32 channel, Unknown800A979C *state)
     osSendMesg(D_802DF5B0, &D_802E17A0, 0);
     return status;
 }
-#ifdef NON_MATCHING
-s32 func_800A9850(s32 arg0, s32 arg1, s32 *arg2) {
-    s32 var_s0;
+s32 func_800A9850(s32 channel, s32 fileNumber, s32 *page) {
+    s32 status;
 
     osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
-    var_s0 = func_80117DAC(&D_802DF3A0[arg0 - 1], arg1, 0, 0, 0x100, arg2);
-    if ((var_s0 == 0) && (pagePayloadChecksum(arg2) != *arg2)) {
-        var_s0 = -0x45;
+    status = func_80117DAC(&D_802DF3A0[--channel], fileNumber, 0, 0, 0x100, page);
+    if ((status == 0) && (pagePayloadChecksum(page) != *page)) {
+        status = -0x45;
     }
     osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
-    return var_s0;
+    return status;
 }
-#else
-INCLUDE_ASM("span_1000", func_800A9850);
-#endif
 #ifdef NON_MATCHING
 s32 func_800A9920(s32 arg0, s32 arg1, s32 *arg2) {
     s32 temp_s0;

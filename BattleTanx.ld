@@ -2449,6 +2449,8 @@ SECTIONS
         . = MAX(., 0xA7AF0);
         src/sdk/libultra/code_80118AF0.c.o(.text);
         src/sdk/libultra/code_80118AF0.c.o(.rodata .rdata);
+        src/sdk/libultra/pi_raw_io.c.o(.text);
+        src/sdk/libultra/pi_raw_io.c.o(.rodata .rdata);
         . = MAX(., 0xA8020);
         src/sdk/libultra/code_80119020.c.o(.text);
         src/sdk/libultra/code_80119020.c.o(.rodata .rdata);
@@ -2743,6 +2745,8 @@ SECTIONS
         . = MAX(., 0xB0560);
         src/sdk/libultra/code_80121560.c.o(.text);
         src/sdk/libultra/code_80121560.c.o(.rodata .rdata);
+        src/sdk/libultra/timer_services.c.o(.text);
+        src/sdk/libultra/timer_services.c.o(.rodata .rdata);
         src/sdk/libultra/timer_interrupt.c.o(.text);
         src/sdk/libultra/timer_interrupt.c.o(.rodata .rdata);
         src/sdk/libultra/timer_queue.c.o(.text);
@@ -3905,6 +3909,7 @@ SECTIONS
         src/sdk/libultra/code_80118860.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_801189F0.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80118AF0.c.o(.bss .sbss COMMON);
+        src/sdk/libultra/pi_raw_io.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80119020.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80119040.c.o(.bss .sbss COMMON);
         src/sdk/libultra/pi_raw.c.o(.bss .sbss COMMON);
@@ -4007,6 +4012,7 @@ SECTIONS
         src/sdk/libultra/audio_save_stereo.c.o(.bss .sbss COMMON);
         src/sdk/libultra/audio_bus.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80121560.c.o(.bss .sbss COMMON);
+        src/sdk/libultra/timer_services.c.o(.bss .sbss COMMON);
         src/sdk/libultra/timer_interrupt.c.o(.bss .sbss COMMON);
         src/sdk/libultra/timer_queue.c.o(.bss .sbss COMMON);
         src/sdk/libultra/insert_timer.c.o(.bss .sbss COMMON);

@@ -140,19 +140,16 @@ void func_800EA1B0(int *slot) {
     *slot = 0;
 }
 
-#ifdef NON_MATCHING
 #include "span_1000/code_800EA1FC.h"
 
 void func_800EA1B8(Unknown800E26DC_1 *stack, s32 play) {
-    Unknown800E26DC *entry = &stack->value08[stack->value00];
+    u32 count = stack->value00;
+    struct CallbackDescriptor *descriptor = D_80137888[play];
 
-    entry->value00 = play;
-    entry->value04 = D_80137888[play]->payload;
-    stack->value00++;
+    stack->value08[count].value00 = play;
+    stack->value08[count].value04 = descriptor->payload;
+    stack->value00 = count + 1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800EA1B8);
-#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_callback_queue.h"
 #include "shared/bt_span_1000_code_800E9B9C.h"

@@ -1,38 +1,27 @@
-#include "include_asm.h"
-
-
-#ifdef NON_MATCHING
 #include "ultra64.h"
+#include "sdk/libultra.h"
 
 s32 pakSumBytes(const u8 *bytes, s32 count) {
-    u32 sum = 0;
     s32 i;
+    u32 sum = 0;
+    const u8 *cursor = bytes;
 
     for (i = 0; i < count; i++) {
-        sum += *bytes++;
+        sum += *cursor++;
         sum &= 0xFFFF;
     }
     return (u16)sum;
 }
-#else
-INCLUDE_ASM("span_1000", pakSumBytes);
-#endif
 
-#ifdef NON_MATCHING
-#include "sdk/libultra.h"
-
-void pakChecksumId(Header *header, unsigned short *sum, unsigned short *inverse) {
-    unsigned short word;
+int pakChecksumId(Header *header, unsigned short *sum, unsigned short *inverse) {
+    unsigned short word = 0;
     unsigned int i;
-    const unsigned char *bytes = (const unsigned char *)header;
 
     *sum = *inverse = 0;
     for (i = 0; i < 28; i += 2) {
-        word = (bytes[i] << 8) | bytes[i + 1];
+        word = *(const unsigned short *)((const unsigned char *)header + i);
         *sum += word;
         *inverse += ~word;
     }
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", pakChecksumId);
-#endif

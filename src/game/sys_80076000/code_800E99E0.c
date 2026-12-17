@@ -39,20 +39,25 @@ f32 func_800E9A30(AiScoreContext *context) {
     }
     return score;
 }
-#ifdef NON_MATCHING
 #include "game/mapped_data.h"
 
 #include "shared/bt_ai_team.h"
 
 f32 func_800E9A54(AiScoreContext *context) {
+    f32 score;
+
     if (context->memberPlay == context->slotPlay) {
-        return 1.0f;
+        score = D_800748E8;
+    } else {
+        u16 flags = context->unit->flags;
+
+        score = D_auto_800748EC;
+        if (!(flags & 4)) {
+            score = 0.0f;
+        }
     }
-    return context->unit->flags & 4 ? 1.0f : 0.0f;
+    return score;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E9A54);
-#endif
 
 #ifdef NON_MATCHING
 typedef struct Record800E9A9CA {

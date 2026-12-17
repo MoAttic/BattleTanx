@@ -1,11 +1,9 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "span_1000/code_800E9538.h"
 #include "game/ai_commands.h"
 #include "shared/bt_span_1000_code_800A6864.h"
-#endif
 #include "include_asm.h"
 #include "game/mapped_data.h"
 
@@ -277,28 +275,25 @@ f32 func_800E8D3C(AiUnitContext *context) {
     }
     return score;
 }
-#ifdef NON_MATCHING
 f32 aiRailProgress(AiUnitContext *context) {
-    CombatUnit *unit = context->unit;
-    f32 progress = unit->railPos / unit->railLength;
+    f32 progress;
 
-    return context->player->value1A5 ? 1.0f - progress : progress;
+    if (!context->player->value1A5) {
+        progress = context->unit->railPos / context->unit->railLength;
+    } else {
+        progress = D_80074810 - context->unit->railPos / context->unit->railLength;
+    }
+    return progress;
 }
-#else
-INCLUDE_ASM("span_1000", aiRailProgress);
-#endif
-#ifdef NON_MATCHING
 #include "shared/bt_ai_team.h"
 
 f32 func_800E8DAC(AiUnitContext *context) {
-    CombatUnit *unit = context->unit;
-    f32 progress = unit->railPos / unit->railLength;
+    f32 progress;
 
     if (context->player->value1A5) {
-        progress = 1.0f - progress;
+        progress = D_80074814 - context->unit->railPos / context->unit->railLength;
+    } else {
+        progress = context->unit->railPos / context->unit->railLength;
     }
-    return 1.0f - progress;
+    return D_auto_80074818 - progress;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E8DAC);
-#endif

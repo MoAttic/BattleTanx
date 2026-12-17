@@ -1,11 +1,9 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "span_1000/code_800E9538.h"
 #include "game/ai_commands.h"
 #include "span_1000/code_800E21E4.h"
-#endif
 #include "include_asm.h"
 #include "game/mapped_data.h"
 
@@ -89,19 +87,16 @@ float func_800E9458(void *context) {
     return D_8007486C - func_800E9318(context);
 }
 
-#ifdef NON_MATCHING
 f32 func_800E9480(void *arg0) {
-    u8 temp_a1;
+    u8 partner;
 
-    temp_a1 = (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 8))) + 0x359));
-    if (temp_a1 != 0xFF) {
-        return (*(f32 *)((u8 *)(unitFindPairing((*(s16 *)((u8 *)(arg0) + 0x18)), temp_a1)) + 8)) * D_80074870;
+    partner = (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 8))) + 0x359));
+    if (partner == 0xFF) {
+        return D_auto_80074874;
+    } else {
+        return (*(f32 *)((u8 *)(unitFindPairing((*(s16 *)((u8 *)(arg0) + 0x18)), partner)) + 8)) * D_80074870;
     }
-    return D_auto_80074874;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E9480);
-#endif
 f32 func_800E94D8(void *arg0) {
     f32 var_f2;
     u8 temp_a1;

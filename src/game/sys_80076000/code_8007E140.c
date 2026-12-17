@@ -1,4 +1,3 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -8,7 +7,6 @@
 #include "game/frame_lists.h"
 #include "shared/bt_span_1000_code_8008011C.h"
 #include "shared/bt_span_1000_code_80078E30.h"
-#endif
 #include "include_asm.h"
 
 #include "shared/audio_callbacks.h"
@@ -1374,20 +1372,16 @@ int func_800805D0(void) {
     return 0x12320;
 }
 
-#ifdef NON_MATCHING
 void func_800805DC(void) {
     D_801B6C10 = 0;
     D_801B6C14 = 0;
     D_801B6C18 = 0;
     D_801B6C1C = 0;
     bzero(D_801C0840, 0x380);
-    bzero(D_801C0840 + 0x2680, 0x80);
+    bzero((u8 *)D_801C0840 + 0x2680, 0x80);
     D_80125800 = 0;
     D_80125802 = (D_80125802 + 1) % 3;
 }
-#else
-INCLUDE_ASM("span_1000", func_800805DC);
-#endif
 #include "shared/bt_gfx.h"
 #include "game/sys_80076000.h"
 Gfx *func_8008067C(Gfx *src, s32 count, Gfx *next) {
@@ -2730,28 +2724,25 @@ loop_4:
 INCLUDE_ASM("span_1000", func_800830DC);
 #endif
 
-#ifdef NON_MATCHING
 typedef struct Record8008332CA {
     u8 reserved00[0x20];
     f32 value20;
     f32 value24;
 } Record8008332CA;
 
-s32 func_8008332C(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
-    f32 temp_f0;
-    f32 temp_f2;
-    s32 var_v0;
-    Record8008332CA *temp_a0;
+s32 func_8008332C(s32 base, s32 index, f32 x, f32 z) {
+    f32 dz;
+    f32 dx;
+    s32 inside;
+    Record8008332CA *point;
+    s32 offset = index * 0x2C + 0x584;
 
-    temp_a0 = arg0 + ((arg1 * 0x2C) + 0x584);
-    temp_f2 = temp_a0->value24 - arg2;
-    temp_f0 = temp_a0->value20 - arg3;
-    var_v0 = 1;
-    if (!(((temp_f2 * temp_f2) + (temp_f0 * temp_f0)) < (f32) D_801C9174)) {
-        var_v0 = 0;
+    point = (Record8008332CA *)(base + offset);
+    dx = point->value24 - x;
+    dz = point->value20 - z;
+    inside = 1;
+    if (!(((dx * dx) + (dz * dz)) < (f32) D_801C9174)) {
+        inside = 0;
     }
-    return var_v0;
+    return inside;
 }
-#else
-INCLUDE_ASM("span_1000", func_8008332C);
-#endif

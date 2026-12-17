@@ -1,10 +1,8 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "span_1000/code_800E9538.h"
 #include "game/ai_commands.h"
-#endif
 #include "include_asm.h"
 #include "game/mapped_data.h"
 
@@ -39,19 +37,22 @@ f32 aiScoreElapsedTicks(struct ResetState *context) {
     }
     return (f32)elapsed / D_8007489C;
 }
-#ifdef NON_MATCHING
 f32 aiScoreDeadline(struct ResetState *context) {
     CombatUnit *unit = context->unit;
     s32 deadline = unit->deadline;
 
     if (!deadline) {
         return 0.0f;
+    } else {
+        s32 now = func_8007B1DC();
+        f32 score = D_800748A4;
+
+        if (now >= deadline) {
+            score = D_auto_800748A8;
+        }
+        return score;
     }
-    return func_8007B1DC() < deadline ? D_800748A4 : D_auto_800748A8;
 }
-#else
-INCLUDE_ASM("span_1000", aiScoreDeadline);
-#endif
 #ifdef NON_MATCHING
 f32 aiEvaluateScore(struct ResetState *context, s32 key) {
     s32 index = key & 0xFF;
