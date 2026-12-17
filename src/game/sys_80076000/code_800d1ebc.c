@@ -662,26 +662,26 @@ INCLUDE_ASM("span_1000", func_800D3E28);
 #endif
 INCLUDE_ASM("span_1000", func_800D4408);
 
-#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_80094704.h"
 
 void controllerInitBindings(void) {
+    typedef struct ControllerPreset {
+        u32 words[17];
+    } ControllerPreset;
     s32 player;
+    ControllerPreset *presets;
+    u8 *selected;
 
-    for (player = 0; player < 4; player++) {
-        const u32 *bindings;
-        s32 i;
-
-        D_803283B8[player] = D_803282A0[player] = func_80096760();
-        bindings = controllerGetPreset(D_803283B8[player]);
-        for (i = 0; i < 17; i++) {
-            D_803282A8[player][i] = bindings[i];
-        }
-    }
+    player = 0;
+    selected = D_803283B8;
+    presets = (ControllerPreset *)D_803282A8;
+    do {
+        D_803282A0[player] = *selected = func_80096760();
+        *presets = *(ControllerPreset *)controllerGetPreset(*selected);
+        selected++;
+        presets++;
+    } while (++player < 4);
 }
-#else
-INCLUDE_ASM("span_1000", controllerInitBindings);
-#endif
 void func_800D44CC(void) {
     u32 temp_s0;
 

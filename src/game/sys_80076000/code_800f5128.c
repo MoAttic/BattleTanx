@@ -240,7 +240,6 @@ int func_800F58F0(void) {
     return (D_80362104 & D_80362108) != 0;
 }
 INCLUDE_ASM("span_1000", func_800F5954);
-#ifdef NON_MATCHING
 #include "game/cart_boot.h"
 #include "shared/bt_rom_assets.h"
 #include "span_1000/code_8007a470.h"
@@ -248,9 +247,10 @@ INCLUDE_ASM("span_1000", func_800F5954);
 
 void func_800F5960(void) {
     S *settings = func_8007AAF4();
-    u8 *start;
+    u8 *start, *end;
     u32 size;
     s32 index;
+    s32 icon;
 
     D_auto_8037FD78 = 0;
     D_auto_8037A170 = 128;
@@ -265,44 +265,47 @@ void func_800F5960(void) {
         return;
     }
     cartDmaRead((s32)D_auto_B0316C60, (s32)&D_auto_8037FD80, size);
-    if (D_80134E58 > 0 && D_80134E58 < 5) {
+    if (D_80134E58 > 0) {
         if (D_80134E58 < 3) {
+            end = D_auto_B030BFE0;
             start = D_auto_B0308290;
-            size = D_auto_B030BFE0 - start;
-        } else {
+            size = end - start;
+        } else if (D_80134E58 < 5) {
+            end = D_auto_B0312D90;
             start = D_auto_B03102D0;
-            size = D_auto_B0312D90 - start;
+            size = end - start;
+        } else {
+            goto loadLevel;
         }
         if (size > 0x5000) {
             return;
         }
         cartDmaRead((s32)start, (s32)D_auto_8037AD78, size);
     }
+loadLevel:
     index = D_801416F8[D_auto_8037A160];
     D_auto_8037A164 = -1;
     if (index != -1) {
         D_auto_8037A164 = index;
-        start = D_auto_80141768[index].start;
-        size = D_auto_80141768[index].end - start;
+        size = D_auto_80141768[index].end - D_auto_80141768[index].start;
         if (size > 0x5000) {
             return;
         }
         if (size != 0) {
-            cartDmaRead((s32)start, (s32)&D_auto_80382D80, size);
+            cartDmaRead((s32)D_auto_80141768[index].start, (s32)&D_auto_80382D80, size);
         }
     }
-    index = D_auto_80141560[D_auto_8037A160];
-    if (index != 0) {
-        start = D_auto_80141308[index].start;
-        size = D_auto_80141308[index].end - start;
-        if (size != 0 && size <= 0xC00) {
-            cartDmaRead((s32)start, (s32)D_auto_8037A178, size);
+    icon = D_auto_80141560[D_auto_8037A160];
+    if (icon != 0) {
+        size = D_auto_80141308[icon].end - D_auto_80141308[icon].start;
+        if (size > 0xC00) {
+            return;
+        }
+        if (size != 0) {
+            cartDmaRead((s32)D_auto_80141308[icon].start, (s32)D_auto_8037A178, size);
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800F5960);
-#endif
 
 #ifdef NON_MATCHING
 s32 func_8007EF1C(s32 *);

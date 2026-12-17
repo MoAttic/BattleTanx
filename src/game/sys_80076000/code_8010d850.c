@@ -81,33 +81,21 @@ void func_8010D9A0(void) {
     D_803C4D70 = 0;
 }
 
-#ifdef NON_MATCHING
 #include "shared/bt_externs.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_span_1000_code_8010bfdc.h"
 
 
 void func_8010D9B0(EffectKind1D *effect) {
-    s32 transform[17];
-    s32 i;
-    union {
-        PointZX point;
-        s32 words[2];
-    } position;
+    Unknown8008FC9C matrix;
 
-    for (i = 0; i < 17; i++) {
-        transform[i] = D_auto_800755D0[i];
-    }
+    matrix = D_auto_800755D0;
     if (effect->startTick == 0) {
-        position.point = effect->center;
-        func_800A7744(transform, position.words[1], 0, position.words[0], 0);
-        func_80084CC4(func_800821C0(), D_auto_802D5ACA, transform, NULL, 3,
+        func_800A7744(matrix.value00, *(s32 *)&effect->center.x, 0, *(s32 *)&effect->center.z, 0);
+        func_80084CC4(func_800821C0(), D_auto_802D5ACA, matrix.value00, NULL, 3,
                       (D_801B4AA8 / 8) % 2, &effect->center.z, D_80075614);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8010D9B0);
-#endif
 
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_80107168.h"

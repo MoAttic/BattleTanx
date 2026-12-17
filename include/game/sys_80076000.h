@@ -1517,7 +1517,9 @@ extern void func_80109364(QueryRecord *record, s32 minZ, s32 maxZ, s32 minX, s32
 extern f32 D_80074E00;
 
 extern f32 D_80074E04;
-extern int func_800F2270(void *effect, void *sender, void *input, void *output);
+struct EffectKind17;
+struct WallHit;
+extern int func_800F2270(struct EffectKind17 *wall, void *sender, struct WallHit *hit, void *output);
 
 extern s16 D_8033AAE0;
 extern s8 D_8033B44A;

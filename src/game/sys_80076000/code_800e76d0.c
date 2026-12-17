@@ -91,26 +91,26 @@ f32 aiScorePlayerLinks(u16 index) {
     return score;
 }
 
-#ifdef NON_MATCHING
 f32 aiScoreVisibleUnit(u16 index) {
     PlayerRecord *player;
     CombatUnit *unit;
     u16 i;
 
-    if (index < playerGetCount()) {
+    f32 score = 0.0f;
+    if (index >= playerGetCount()) {
+        return score;
+    } else {
         player = playerGetRecord(index);
         for (i = 0; i < 5; i++) {
             unit = unitGetRecord(player->unitIds[i]);
             if (unit->visible && unit->value98 != NULL) {
-                return D_80074728;
+                score = D_80074728;
+                break;
             }
         }
     }
-    return 0.0f;
+    return score;
 }
-#else
-INCLUDE_ASM("span_1000", aiScoreVisibleUnit);
-#endif
 
 #include "shared/bt_span_1000_code_800e6fb0.h"
 #include "shared/audio_callbacks.h"

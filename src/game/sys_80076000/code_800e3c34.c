@@ -1,4 +1,3 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -8,44 +7,34 @@
 #include "game/ai_commands.h"
 #include "span_1000/code_800e21e4.h"
 #include "shared/bt_span_1000_code_800e9b9c.h"
-#endif
 #include "include_asm.h"
 
-#ifdef NON_MATCHING
-s32 func_800E3C34(void *arg0, void *arg1, s32 arg2) {
-    struct {
-        s32 sp18;
-        u8 reserved1C[0x1FC];
-        f32 sp218;
-        f32 sp21C;
-    } local;
-    s32 var_v0;
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
-    if (arg1 != NULL) {
-        var_v0 = 0;
-        if ((*(s32 *)((u8 *)(arg1) + 8)) == 0x1B) {
-            if ((*(s16 *)((u8 *)(arg1) + 0x2C)) <= 0) {
-                return 0;
-            }
-            if ((arg2 != 0) && ((*(s32 *)((u8 *)(arg1) + 4)) != arg2)) {
-                goto block_7;
-            }
-            local.sp21C = (*(f32 *)((u8 *)(arg0) + 0x24));
-            local.sp218 = (*(f32 *)((u8 *)(arg0) + 0x2C));
-            func_800DDCA4(&local.sp18);
-            func_800DE1B4(&local.sp18, ((*(u16 *)((u8 *)(arg0) + 0x346)) * 3) & 0xFFFF);
-            var_v0 = (func_800DE664(&local.sp18, &local.sp218, arg1 + 0x1C, 1, 0) & 0xFFFF) != 0;
+s32 func_800E3C34(CombatUnit *unit, void *object, u32 serial) {
+    u32 storage[128];
+    PointZX origin;
+    EffectKind1B *target;
 
-            return var_v0;
-        }
-        return var_v0;
+    if (!object) {
+        return 0;
     }
-block_7:
-    return 0;
+    if (((EffectHeader *)object)->kind != 0x1B) {
+        return 0;
+    }
+    target = object;
+    if (target->remaining <= 0) {
+        return 0;
+    }
+    if (serial && target->header.serial != serial) {
+        return 0;
+    }
+    origin.x = unit->position[0];
+    origin.z = unit->position[2];
+    func_800DDCA4((struct InlineBuffer *)storage);
+    func_800DE1B4((U16HistoryQueue *)storage, unit->slot * 3);
+    return (u16)func_800DE664(storage, &origin, &target->point, 1, 0) != 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E3C34);
-#endif
 #ifdef NON_MATCHING
 f32 func_800E925C(CombatUnit *);
 extern f32 D_80074630;

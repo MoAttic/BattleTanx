@@ -216,68 +216,44 @@ void func_800E1EE0(SearchResult *result) {
     result->distance = D_800744E8;
 }
 
-#ifdef NON_MATCHING
-typedef struct Record800E1F14A {
-    u8 reserved00[0x9C];
-    s32 value9C;
-    s32 valueA0;
-    u8 reservedA4[0x2A0];
-    u16 value344;
-    u8 reserved346[0x4];
-    s8 value34A;
-} Record800E1F14A;
+void func_800E1F14(s16 firstId, s16 secondId, f32 distance) {
+    s32 state;
+    CombatUnit *first;
+    CombatUnit *second;
 
-typedef struct Record800E1F14B {
-    u8 reserved00[0x9C];
-    s32 value9C;
-    s32 valueA0;
-    u8 reservedA4[0xC];
-    s32 valueB0;
-    u8 reservedB4[0x296];
-    s8 value34A;
-} Record800E1F14B;
-
-void func_800E1F14(s16 arg0, s16 arg1, f32 arg2) {
-    s32 temp_v1;
-    void *temp_s1;
-    Record800E1F14A *temp_v0;
-
-    temp_s1 = unitGetRecord(arg0);
-    temp_v0 = unitGetRecord(arg1);
-    temp_v1 = temp_v0->value9C;
-    if (temp_v1 == 9) {
-        func_800E349C(temp_v0);
+    first = unitGetRecord(firstId);
+    second = unitGetRecord(secondId);
+    state = second->state;
+    if (state == 9) {
+        func_800E349C(second);
         return;
     }
-    if (temp_v1 == 8) {
-        if (arg2 < D_800744EC) {
-            func_800E349C(temp_s1);
+    if (state == 8) {
+        if (distance < D_800744EC) {
+            func_800E349C(first);
         }
-    } else if (((Record800E1F14B *)temp_s1)->value9C == 8) {
-        if (arg2 < 2.5e+02f) {
-            if (((Record800E1F14B *)temp_s1)->valueB0 != temp_v0) {
-                func_800E4494(temp_s1);
-                return;
+    } else if (first->state == 8) {
+        if (distance < D_auto_800744F0) {
+            if (first->reserved0B0 != (u32)second) {
+                func_800E4494(first);
+            } else {
+                second->target = 0;
+                second->value34A = 0;
             }
-            goto block_13;
         }
     } else {
-        if (2.5e+02f < arg2) {
-            ((Record800E1F14B *)temp_s1)->valueA0 = 0;
-            ((Record800E1F14B *)temp_s1)->value34A = 0;
+        if (D_auto_800744F4 < distance) {
+            first->target = 0;
+            first->value34A = 0;
             return;
         }
-        if (temp_v0->value344 != 0) {
-            func_800E36FC(temp_s1 + 0x9C, arg0, arg1);
-block_13:
-            temp_v0->valueA0 = 0;
-            temp_v0->value34A = 0;
+        if (*(u16 *)&second->value344 != 0) {
+            func_800E36FC(&first->state, firstId, secondId);
+            second->target = 0;
+            second->value34A = 0;
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800E1F14);
-#endif
 
 #include "shared/bt_span_1000_code_800e0b00.h"
 #include "shared/bt_records.h"

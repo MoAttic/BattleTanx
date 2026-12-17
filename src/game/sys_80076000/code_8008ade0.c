@@ -691,25 +691,18 @@ block_17:
 INCLUDE_ASM("span_1000", func_8008C9E4);
 #endif
 
-#ifdef NON_MATCHING
 void func_8008CDB0(void *arg0) {
-    s32 point[2];
-    s32 transform[17];
-    s32 i;
-    s32 temp_a0;
+    f32 point[2];
+    Unknown8008FC9C matrix;
+    s32 scene;
 
-    for (i = 0; i < 17; i++) {
-        transform[i] = D_80071AA0[i];
-    }
-    func_800A76BC(transform, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(s32 *)((u8 *)(arg0) + 0x10)), (*(u16 *)((u8 *)(arg0) + 0x14)));
-    temp_a0 = func_800821C0();
-    point[1] = (*(s32 *)((u8 *)(arg0) + 0xC));
-    point[0] = (*(s32 *)((u8 *)(arg0) + 0x10));
-    func_80084A74(temp_a0, D_auto_802D5A60, transform, 2, 0, point);
+    matrix = D_80071AA0;
+    func_800A76BC(matrix.value00, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(s32 *)((u8 *)(arg0) + 0x10)), (*(u16 *)((u8 *)(arg0) + 0x14)));
+    scene = (s32)func_800821C0();
+    point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
+    point[0] = (*(f32 *)((u8 *)(arg0) + 0x10));
+    func_80084A74(scene, D_auto_802D5A60, (s32)&matrix, 2, 0, point);
 }
-#else
-INCLUDE_ASM("span_1000", func_8008CDB0);
-#endif
 
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
@@ -947,40 +940,20 @@ block_55:
 #else
 INCLUDE_ASM("span_1000", func_8008CF40);
 #endif
-#ifdef NON_MATCHING
 void func_8008D588(void *arg0) {
-    struct {
-        s32 sp18;
-        s32 sp1C;
-        s32 sp20;
-        u8 reserved24[0x44];
-    } local;
-    s32 *var_a2;
-    s32 *var_a3;
-    s32 temp_a0;
+    f32 point[2];
+    EffectTransform matrix;
+    s32 scene;
 
-    var_a3 = &local.sp20;
-    var_a2 = &D_80071B10;
-    do {
-        (*(s32 *)((u8 *)(var_a3) + 0)) = (*(s32 *)((u8 *)(var_a2) + 0));
-        (*(s32 *)((u8 *)(var_a3) + 4)) = (s32) (*(s32 *)((u8 *)(var_a2) + 4));
-        (*(s32 *)((u8 *)(var_a3) + 8)) = (s32) (*(s32 *)((u8 *)(var_a2) + 8));
-        (*(s32 *)((u8 *)(var_a3) + 0xC)) = (s32) (*(s32 *)((u8 *)(var_a2) + 0xC));
-        var_a2 += 4;
-        var_a3 += 4;
-    } while (var_a2 != (&D_80071B10 + 0x40));
-    *var_a3 = *var_a2;
+    matrix = D_80071B10;
     if ((*(s16 *)((u8 *)(arg0) + 0x2E)) == 1) {
-        func_800A7744(&local.sp20, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(s32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x28)));
-        temp_a0 = func_800821C0();
-        local.sp1C = (*(s32 *)((u8 *)(arg0) + 0xC));
-        local.sp18 = (*(s32 *)((u8 *)(arg0) + 0x14));
-        func_80084A74(temp_a0, D_auto_802D5A78, &local.sp20, 3, 0, &local.sp18);
+        func_800A7744(matrix.m, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(s32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x28)));
+        scene = (s32)func_800821C0();
+        point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
+        point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
+        func_80084A74(scene, D_auto_802D5A78, (s32)&matrix, 3, 0, point);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8008D588);
-#endif
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
@@ -1193,54 +1166,26 @@ void func_8008D768(QueryObject *arg0, s32 *arg1) {
 #else
 INCLUDE_ASM("span_1000", func_8008D768);
 #endif
-#ifdef NON_MATCHING
-void func_8008DDCC(void *arg0) {
-    struct {
-        f32 sp18;
-        f32 sp1C;
-        EffectMatrix16 sp20;
-        u8 reserved24[0x44];
-        EffectMatrix16 sp68;
-        u8 reserved6C[0x3C];
-    } local;
-    EffectMatrix16 *var_a3;
-    f32 *var_a2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_v1;
+void func_8008DDCC(void *object) {
+    f32 point[2];
+    EffectTransform matrix = D_80071B10;
+    EffectMatrix16 rotated;
+    u8 *arg0 = object;
+    s32 scene;
 
-    var_a3 = &local.sp20;
-    var_a2 = &D_80071B10;
-    do {
-        var_a3->m[0][0] = (*(f32 *)((u8 *)(var_a2) + 0));
-        var_a3->m[0][1] = (*(f32 *)((u8 *)(var_a2) + 4));
-        var_a3->m[0][2] = (*(f32 *)((u8 *)(var_a2) + 8));
-        var_a3->m[0][3] = (*(f32 *)((u8 *)(var_a2) + 0xC));
-        var_a2 += 4;
-        var_a3 += 0x10;
-    } while (var_a2 != (&D_80071B10 + 0x40));
-    var_a3->m[0][0] = *var_a2;
     if ((*(u8 *)((u8 *)(arg0) + 0x24)) != 0) {
-        func_800A76A0(&local.sp20, arg0 + 0xC);
-        func_800A82B8(&local.sp20, &local.sp68, ~((*(u16 *)((u8 *)(arg0) + 0x1E)) * 6) & 0xFFFF);
-        func_800A841C((f32 (*)[4]) &local.sp68, (f32 (*)[4]) &local.sp20, (*(u16 *)((u8 *)(arg0) + 0x1C)));
+        func_800A76A0(matrix.m, arg0 + 0xC);
+        func_800A82B8(matrix.m, rotated.m, ~((*(u16 *)((u8 *)(arg0) + 0x1E)) * 6) & 0xFFFF);
+        func_800A841C((f32 (*)[4]) rotated.m, (f32 (*)[4]) matrix.m, (*(u16 *)((u8 *)(arg0) + 0x1C)));
         if (((*(u8 *)((u8 *)(arg0) + 0x46)) != 0) && ((*(s16 *)((u8 *)(arg0) + 0x44)) >= 0)) {
-            func_800A823C((f32 (*)[4]) &local.sp20, D_80071B68, D_80071B68, D_80071B68);
+            func_800A823C((f32 (*)[4]) matrix.m, D_80071B68, D_80071B68, D_80071B68);
         }
-        temp_v0 = func_800821C0();
-        var_v1 = D_801B4AA8;
-        local.sp1C = (*(f32 *)((u8 *)(arg0) + 0xC));
-        local.sp18 = (*(f32 *)((u8 *)(arg0) + 0x14));
-        if (var_v1 < 0) {
-            var_v1 += 7;
-        }
-        temp_v0_2 = var_v1 >> 3;
-        func_80084A74(temp_v0, D_auto_802D5AB2, &local.sp20, 3, temp_v0_2 - (((s32) (temp_v0_2 + ((u32) var_v1 >> 0x1F)) >> 1) * 2), &local.sp18);
+        scene = (s32)func_800821C0();
+        point[1] = *(f32 *)(arg0 + 0xC);
+        point[0] = *(f32 *)(arg0 + 0x14);
+        func_80084A74(scene, D_auto_802D5AB2, (s32)&matrix, 3, (D_801B4AA8 / 8) % 2, point);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8008DDCC);
-#endif
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800a7abc.h"
@@ -1604,37 +1549,17 @@ block_58:
 #else
 INCLUDE_ASM("span_1000", func_8008E480);
 #endif
-#ifdef NON_MATCHING
 void func_8008EBA0(void *arg0) {
-    struct {
-        s32 sp18;
-        s32 sp1C;
-        s32 sp20;
-        u8 reserved24[0x44];
-    } local;
-    s32 *var_a2;
-    s32 *var_a3;
-    s32 temp_a0;
+    f32 point[2];
+    EffectTransform matrix;
+    s32 scene;
 
-    var_a3 = &local.sp20;
-    var_a2 = &D_80071B10;
-    do {
-        (*(s32 *)((u8 *)(var_a3) + 0)) = (*(s32 *)((u8 *)(var_a2) + 0));
-        (*(s32 *)((u8 *)(var_a3) + 4)) = (s32) (*(s32 *)((u8 *)(var_a2) + 4));
-        (*(s32 *)((u8 *)(var_a3) + 8)) = (s32) (*(s32 *)((u8 *)(var_a2) + 8));
-        (*(s32 *)((u8 *)(var_a3) + 0xC)) = (s32) (*(s32 *)((u8 *)(var_a2) + 0xC));
-        var_a2 += 4;
-        var_a3 += 4;
-    } while (var_a2 != (&D_80071B10 + 0x40));
-    *var_a3 = *var_a2;
+    matrix = D_80071B10;
     if ((*(u8 *)((u8 *)(arg0) + 0x34)) == 1) {
-        func_800A7744(&local.sp20, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(s32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x30)));
-        temp_a0 = func_800821C0();
-        local.sp1C = (*(s32 *)((u8 *)(arg0) + 0xC));
-        local.sp18 = (*(s32 *)((u8 *)(arg0) + 0x14));
-        func_80084A74(temp_a0, D_auto_802D5A78, &local.sp20, 3, 0, &local.sp18);
+        func_800A7744(matrix.m, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(s32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x30)));
+        scene = (s32)func_800821C0();
+        point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
+        point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
+        func_80084A74(scene, D_auto_802D5A78, (s32)&matrix, 3, 0, point);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8008EBA0);
-#endif

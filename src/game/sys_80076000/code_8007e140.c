@@ -548,35 +548,32 @@ void frameSetBuffer(s32 slot, void *pixels) {
 INCLUDE_ASM("span_1000", frameSetBuffer);
 #endif
 
-#ifdef NON_MATCHING
 void *frameGetBuffer(s32 slot) {
-    FrameLists *frame = D_801257D0;
-    s16 index;
+    FrameLists *frame;
+    u16 *buffer = NULL;
+    s32 index;
 
-    switch (slot) {
-    case 0:
-        index = frame->displayed;
-        break;
-    case 1:
-        index = frame->queued;
-        break;
-    case 2:
-        index = frame->rendering;
-        break;
-    case 3:
-        index = frame->available;
-        break;
-    default:
-        return NULL;
+    if (slot == 0) {
+        frame = D_801257D0;
+        index = *(s16 *)&frame->displayed;
+    } else if (slot == 1) {
+        frame = D_801257D0;
+        index = *(s16 *)&frame->queued;
+    } else if (slot == 2) {
+        frame = D_801257D0;
+        index = *(s16 *)&frame->rendering;
+    } else if (slot == 3) {
+        frame = D_801257D0;
+        index = *(s16 *)&frame->available;
+    } else {
+        goto done;
     }
-    if (index == -1) {
-        return NULL;
+    if (index != -1) {
+        buffer = frame->pixels + index * frame->stride;
     }
-    return frame->pixels + index * frame->stride;
+done:
+    return buffer;
 }
-#else
-INCLUDE_ASM("span_1000", frameGetBuffer);
-#endif
 
 INCLUDE_ASM("span_1000", func_8007F29C);
 #ifdef NON_MATCHING

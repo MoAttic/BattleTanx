@@ -21,7 +21,7 @@ void func_8007D4E8(void) {
     void *temp_v0;
 
     frame = (u8 *)&D_auto_801B4AF0;
-    bzero(&D_auto_80000400, 0x70800);
+    bzero(D_auto_80000400, 0x70800);
     D_auto_801B4BF9 = 1;
     D_801257C8 = &D_auto_801B4AF0;
     func_8007E140(frame);
@@ -54,7 +54,7 @@ loop_1:
         index += 1;
         goto loop_1;
     }
-    (*(s32 **)((u8 *)(frame) + 0xCC)) = &D_auto_80000400;
+    (*(s32 **)((u8 *)(frame) + 0xCC)) = D_auto_80000400;
     (*(s32 *)((u8 *)(frame) + 0xC8)) = 0x12C00;
     (*(s16 *)((u8 *)(frame) + 0xC0)) = -1;
     (*(s16 *)((u8 *)(frame) + 0xC2)) = -1;

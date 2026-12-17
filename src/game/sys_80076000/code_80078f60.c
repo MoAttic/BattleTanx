@@ -81,85 +81,71 @@ void func_80079064(void) {
 INCLUDE_ASM("span_1000", func_80079064);
 #endif
 
-#ifdef NON_MATCHING
 void func_800790EC(void *state) {
     Scheduler *scheduler = state;
-    s32 temp_s1;
-    s32 temp_v0_2;
-    s32 temp_v1;
-    u16 *var_v1;
-    u16 temp_v0;
-    u16 var_v0;
-    u32 var_a0;
-    void *temp_v0_3;
-    void *temp_v0_4;
+    s32 pending;
+    s32 audioTask;
+    s32 fade;
+    u16 ticks;
+    u16 flags;
+    u32 pixel;
+    void *queued;
+    void *current;
 
     func_800A8E9C();
-    temp_v1 = D_801502E0;
-    if (temp_v1 != 0) {
-        D_801502E0 = temp_v1 + 1;
-        if (temp_v1 & 0x10) {
-            var_a0 = 0;
-            var_v1 = &D_auto_80000400;
-            do {
-                var_a0 += 1;
-                *var_v1 = ((u16) *var_v1 >> 1) & 0x7BDE;
-                var_v1++;
-            } while (var_a0 <= 0x383FFU);
+    fade = D_801502E0;
+    if (fade != 0) {
+        D_801502E0 = fade + 1;
+        if (fade & 0x10) {
+            for (pixel = 0; pixel < 320U * 240 * 3; pixel++) {
+                D_auto_80000400[pixel] = (D_auto_80000400[pixel] >> 1) & 0x7BDE;
+            }
         }
         if ((D_801502E0 & 0xF) == 0xF) {
             func_800A9010();
         }
     } else {
-        temp_v0 = scheduler->value1EE + 1;
-        scheduler->value1EE = temp_v0;
-        scheduler->value1E8 = (s32) (scheduler->value1E8 + 1);
-        if (((u32) (temp_v0 & 0xFFFF) >= (u16) scheduler->value1EC) && (scheduler->value200 == 0)) {
-            temp_v0_2 = func_800795B0();
-            scheduler->value200 = temp_v0_2;
-            if (temp_v0_2 != 0) {
+        ticks = scheduler->value1EE + 1;
+        scheduler->value1EE = ticks;
+        scheduler->value1E8++;
+        if ((ticks >= scheduler->value1EC) && (scheduler->value200 == 0)) {
+            audioTask = func_800795B0();
+            scheduler->value200 = audioTask;
+            if (audioTask != 0) {
                 if (scheduler->flags != 0) {
                     osSpTaskYield();
-                    var_v0 = scheduler->flags | 2;
+                    flags = scheduler->flags | 2;
                 } else {
                     osWritebackDCacheAll();
                     osSpTaskLoad((OSTask *)scheduler->value200);
                     osSpTaskStartGo((OSTask *)scheduler->value200);
-                    var_v0 = 1;
+                    flags = 1;
                 }
-                scheduler->flags = var_v0;
+                scheduler->flags = flags;
                 scheduler->value1EE = 0U;
             }
         }
-        scheduler->value1F0 = (u16) (scheduler->value1F0 + 1);
+        scheduler->value1F0++;
         schedulerSwapBuffer(scheduler);
-        temp_v0_3 = frameGetBuffer(1);
-        if ((temp_v0_3 != NULL) && (temp_v0_4 = osViGetCurrentFramebuffer(), (temp_v0_4 == temp_v0_3))) {
-            frameSetBuffer(0, temp_v0_4);
-            temp_s1 = scheduler->pending;
-            if (temp_s1 == 1) {
+        queued = frameGetBuffer(1);
+        if (queued && (current = osViGetCurrentFramebuffer()) == queued) {
+            frameSetBuffer(0, current);
+            pending = scheduler->pending;
+            if (pending == 1) {
                 frameSetBuffer(1, frameGetBuffer(2));
-                if (scheduler->flags != 0) {
-                    scheduler->task = 0;
-                    goto block_23;
-                }
-                if (scheduler->value1FC != temp_s1) {
-                    scheduler->task = 0;
-block_23:
+                if (!scheduler->flags && scheduler->value1FC == pending) {
+                    schedulerStartGraphics(scheduler);
                     scheduler->pending = 0;
-                    return;
+                } else {
+                    scheduler->task = 0;
+                    scheduler->pending = 0;
                 }
-                schedulerStartGraphics(scheduler);
-                scheduler->pending = 0;
-                return;
+            } else {
+                frameSetBuffer(1, NULL);
             }
-            frameSetBuffer(1, NULL);
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800790EC);
-#endif
 
 #ifdef NON_MATCHING
 void func_800792C8(void *state) {

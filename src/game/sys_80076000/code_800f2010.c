@@ -76,82 +76,71 @@ void func_800F2128(EffectKind17 *effect, void *sender, s32 *index)
         box.values[5] * D_80074E00, box.values[6] * D_80074E00);
 }
 
-#ifdef NON_MATCHING
-s32 func_800F2270(void *effect, void *sender, void *input, void *output) {
-    struct {
-        f32 sp10;
-        f32 sp14;
-        s32 sp18;
-        u8 reserved1C[0x1C];
-        f32 sp38;
-        f32 sp3C;
-        f32 sp40;
-    } local;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f22;
-    f32 temp_f6;
-    s32 temp_a2;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_v1;
+typedef struct WallHit {
+    Vec3f position;
+    u16 angle;
+    u16 reserved;
+    s32 damage;
+    s32 owner;
+} WallHit;
 
-    temp_v1 = (*(s32 *)((u8 *)(sender) + 8));
-    if (temp_v1 != 0xC) {
-        if (temp_v1 < 0xD) {
-            if (temp_v1 != 2) {
-                goto block_14;
-            }
-            goto block_6;
-        }
-        if ((temp_v1 == 0x16) || (temp_v1 == 0x22)) {
-            goto block_6;
-        }
-        goto block_14;
+s32 func_800F2270(EffectKind17 *wall, void *sender, WallHit *hit, void *output) {
+    f32 point[2];
+    f32 corners[8];
+    Vec3f offset;
+    f32 dz, dx, length;
+    s32 halfAngle, remaining;
+    u16 angle;
+
+    switch ((s32)((EffectHeader *)sender)->kind) {
+    case 2:
+    case 12:
+    case 22:
+    case 34:
+        break;
+    default:
+        goto ignore;
     }
-block_6:
-    if ((*(s32 *)((u8 *)(input) + 0x14)) != (*(s32 *)((u8 *)(effect) + 0x20))) {
-        local.sp14 = (*(f32 *)((u8 *)(input) + 0)) + func_800F3AE0((*(u16 *)((u8 *)(input) + 0xC)));
-        local.sp10 = (*(f32 *)((u8 *)(input) + 8)) + func_800F3B40((*(u16 *)((u8 *)(input) + 0xC)));
-        func_80108E74((*(s32 *)((u8 *)(effect) + 0x1C)), &local.sp18);
-        if (func_80094774(&local.sp18, &local.sp10) == 0) {
-            goto block_14;
+    if (hit->owner != wall->owner) {
+        point[1] = hit->position.x + func_800F3AE0(hit->angle);
+        point[0] = hit->position.z + func_800F3B40(hit->angle);
+        func_80108E74(wall->motion, corners);
+        if (func_80094774(corners, &point[0]) == 0) {
+            goto ignore;
         }
-        temp_f22 = (*(f32 *)((u8 *)(input) + 0)) - (*(f32 *)((u8 *)(effect) + 0x14));
-        temp_f20 = (*(f32 *)((u8 *)(input) + 8)) - (*(f32 *)((u8 *)(effect) + 0x10));
-        temp_f6 = sqrtf((temp_f22 * temp_f22) + (temp_f20 * temp_f20));
-        temp_f20_2 = temp_f20 / temp_f6;
-        if (-(temp_f22 / temp_f6) < 0.0f) {
-            var_v1 = -func_800F3BE4(-temp_f20_2);
+        dx = hit->position.x - wall->x;
+        dz = hit->position.z - wall->z;
+        length = sqrtf((dx * dx) + (dz * dz));
+        dx /= length;
+        dz /= length;
+        if (-dx < 0.0f) {
+            angle = -func_800F3BE4(-dz);
         } else {
-            var_v1 = func_800F3BE4(-temp_f20_2);
+            angle = func_800F3BE4(-dz);
         }
+        halfAngle = (s32) (hit->angle + (angle & 0xFFFF) + 0x8000) >> 1;
         (*(s32 *)((u8 *)(output) + 0)) = 7;
-        temp_a2 = (s32) ((*(u16 *)((u8 *)(input) + 0xC)) + (var_v1 & 0xFFFF) + 0x8000) >> 1;
-        (*(s16 *)((u8 *)(output) + 0xC)) = (s16) (((temp_a2 & 0xFFFF) * 2) - (*(u16 *)((u8 *)(input) + 0xC)));
-        local.sp38 = (*(f32 *)((u8 *)(input) + 0)) - (*(f32 *)((u8 *)(effect) + 0x14));
-        local.sp3C = (*(f32 *)((u8 *)(input) + 4));
-        local.sp40 = (*(f32 *)((u8 *)(input) + 8)) - (*(f32 *)((u8 *)(effect) + 0x10));
-        func_800F2630((*(s32 *)((u8 *)(effect) + 0xC)), &local.sp38, (temp_a2 + 0x4000) & 0xFFFF);
-        func_80085B4C(0x21, (*(f32 *)((u8 *)(input) + 0)), (*(f32 *)((u8 *)(input) + 8)));
-        temp_v0 = (*(s32 *)((u8 *)(effect) + 0x18)) - (*(s32 *)((u8 *)(input) + 0x10));
-        (*(s32 *)((u8 *)(effect) + 0x18)) = temp_v0;
-        return temp_v0;
+        (*(s16 *)((u8 *)(output) + 0xC)) = (s16) (((halfAngle & 0xFFFF) * 2) - hit->angle);
+        offset.x = hit->position.x - wall->x;
+        offset.y = hit->position.y;
+        offset.z = hit->position.z - wall->z;
+        func_800F2630((EffectHeader *)wall->value0C, &offset, (halfAngle + 0x4000) & 0xFFFF);
+        func_80085B4C(0x21, hit->position.x, hit->position.z);
+        remaining = wall->active - hit->damage;
+        wall->active = remaining;
+        return remaining;
     }
-block_14:
+ignore:
     (*(s32 *)((u8 *)(output) + 0)) = 1;
     return 1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800F2270);
-#endif
 #include "game/sys_80076000.h"
 void func_800F2478(EffectKind17 *effect, void *sender, u32 event, s32 *index, void *output)
 {
     QueryBox box;
     switch (event) {
     case 0:
-        func_800F2270(effect, sender, index, output);
+        func_800F2270(effect, sender, (WallHit *)index, output);
         break;
     case 5:
     box = D_803B8254[*index].box;
@@ -176,7 +165,7 @@ int func_800F2614(EffectKind18 *arg0, s32 *arg1) {
     }
 }
 
-void func_800F2630(EffectHeader *owner, Vec3f *position, s16 angle)
+void func_800F2630(EffectHeader *owner, Vec3f *position, u16 angle)
 {
     EffectKind18 *effect = func_8008AD10(1, 0x18, sizeof(EffectKind18));
     if (effect != 0) {
@@ -307,7 +296,6 @@ INCLUDE_ASM("span_1000", func_800F26B4);
 #endif
 INCLUDE_ASM("span_1000", func_800F29EC);
 
-#ifdef NON_MATCHING
 typedef struct Record800F29F0A {
     u8 reserved00[0xC];
     f32 value0C;
@@ -324,43 +312,33 @@ typedef struct Record800F29F0A {
     s32 value30;
 } Record800F29F0A;
 
-typedef struct Record800F29F0B {
-    f32 value00;
-    f32 value04;
-    f32 value08;
-} Record800F29F0B;
+s32 func_800F29F0(f32 *origin, u16 heading, u8 player, s32 owner) {
+    f32 velocity;
+    f32 speed;
+    u32 angle;
+    Record800F29F0A *effect;
 
-s32 func_800F29F0(void *arg0, s32 arg1, s8 arg2, s32 arg3) {
-    Record800F29F0B *arg0Record = arg0;
-    f32 temp_f0;
-    f32 temp_f20;
-    u32 temp_s0;
-    Record800F29F0A *temp_v0;
-
-    temp_v0 = func_8008AD10(1U, 0xE, 0x34);
-    temp_s0 = arg1 & 0xFFFF;
-    if (temp_v0 != NULL) {
-        temp_f20 = D_80074E70;
-        temp_v0->value28 = arg2;
-        temp_f0 = func_800F3AE0(temp_s0) * temp_f20;
-        temp_v0->value1C = (f32) 1e+01f;
-        temp_v0->value18 = temp_f0;
-        temp_v0->value20 = (f32) (func_800F3B40(temp_s0) * temp_f20);
-        temp_v0->value0C = (f32) arg0Record->value00;
-        temp_v0->value10 = (f32) arg0Record->value04;
-        temp_v0->value24 = 0xC8;
-        temp_v0->value26 = 0;
-        temp_v0->value2C = arg3;
-        temp_v0->value30 = -1;
-        temp_v0->value14 = (f32) arg0Record->value08;
-        func_800796F0(0x14, 0);
-        return 0;
+    effect = func_8008AD10(1U, 0xE, 0x34);
+    angle = heading & 0xFFFF;
+    if (!effect) {
+        return -1;
     }
-    return -1;
+    speed = D_80074E70;
+    effect->value28 = player;
+    velocity = func_800F3AE0(angle) * speed;
+    effect->value1C = (f32) D_auto_80074E74;
+    effect->value18 = velocity;
+    effect->value20 = (f32) (func_800F3B40(angle) * speed);
+    effect->value0C = origin[0];
+    effect->value10 = origin[1];
+    effect->value14 = origin[2];
+    effect->value24 = 0xC8;
+    effect->value26 = 0;
+    effect->value2C = owner;
+    effect->value30 = -1;
+    func_800796F0(0x14, 0);
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800F29F0);
-#endif
 
 #ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_8008b1f0.h"
@@ -431,65 +409,38 @@ void func_800F2AE4(BouncingEffect *effect, s32 *state) {
 #else
 INCLUDE_ASM("span_1000", func_800F2AE4);
 #endif
-#ifdef NON_MATCHING
 void func_800F2D58(void *arg0) {
-    struct {
-        f32 sp18;
-        f32 sp1C;
-        f32 sp20;
-        u8 reserved24[0x4];
-        f32 sp28;
-        u8 reserved2C[0x14];
-        f32 sp40;
-        u8 reserved44[0x4];
-        f32 sp48;
-    } local;
-    f32 *var_a2;
-    f32 *var_a3;
-    f32 temp_f20;
-    f32 temp_f22;
-    s32 temp_a0;
-    s32 temp_a1;
+    f32 point[2];
+    EffectTransform matrix;
+    f32 cosine;
+    f32 sine;
+    s32 scene;
 
-    var_a3 = &local.sp20;
-    var_a2 = &D_80074E90;
-    do {
-        temp_a1 = (*(s32 *)((u8 *)(var_a2) + 0xC));
-        (*(f32 *)((u8 *)(var_a3) + 0)) = (*(f32 *)((u8 *)(var_a2) + 0));
-        (*(s32 *)((u8 *)(var_a3) + 4)) = (s32) (*(s32 *)((u8 *)(var_a2) + 4));
-        (*(s32 *)((u8 *)(var_a3) + 8)) = (s32) (*(s32 *)((u8 *)(var_a2) + 8));
-        (*(s32 *)((u8 *)(var_a3) + 0xC)) = temp_a1;
-        var_a2 += 4;
-        var_a3 += 4;
-    } while (var_a2 != (&D_80074E90 + 0x40));
-    *var_a3 = *var_a2;
-    temp_f22 = func_800F3AE0((*(u16 *)((u8 *)(arg0) + 0x26)));
-    temp_f20 = func_800F3B40((*(u16 *)((u8 *)(arg0) + 0x26)));
-    func_800A76A0(&local.sp20, arg0 + 0xC);
-    local.sp20 = temp_f20;
-    local.sp48 = temp_f20;
-    local.sp40 = temp_f22;
-    local.sp28 = -temp_f22;
-    temp_a0 = func_800821C0();
-    local.sp1C = (*(f32 *)((u8 *)(arg0) + 0xC));
-    local.sp18 = (*(f32 *)((u8 *)(arg0) + 0x14));
-    func_80084A74(temp_a0, D_auto_802D5A7A, &local.sp20, 3, 0, &local.sp18);
+    matrix = D_80074E90;
+    sine = func_800F3AE0((*(u16 *)((u8 *)(arg0) + 0x26)));
+    cosine = func_800F3B40((*(u16 *)((u8 *)(arg0) + 0x26)));
+    func_800A76A0(matrix.m, arg0 + 0xC);
+    matrix.m[0] = cosine;
+    matrix.m[10] = cosine;
+    matrix.m[8] = sine;
+    matrix.m[2] = -sine;
+    scene = (s32)func_800821C0();
+    point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
+    point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
+    func_80084A74(scene, D_auto_802D5A7A, (s32)&matrix, 3, 0, point);
 }
-#else
-INCLUDE_ASM("span_1000", func_800F2D58);
-#endif
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800F2E50(s8 value0C, s8 value0D, s8 value0E, s32 value10, s32 value18)
+void func_800F2E50(u8 red, u8 green, u8 blue, s32 value10, s32 value18)
 {
     Unknown800F2E50 *effect;
 
     effect = func_8008AD10(1, 0x19, sizeof(Unknown800F2E50));
     if (effect != 0) {
-        effect->value0C = value0C;
-        effect->value0D = value0D;
-        effect->value0E = value0E;
+        effect->value0C = red;
+        effect->value0D = green;
+        effect->value0E = blue;
         effect->value10 = value10;
         effect->value14 = 0;
         effect->value18 = value18;

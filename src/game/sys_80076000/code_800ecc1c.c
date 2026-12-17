@@ -1,4 +1,3 @@
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -7,7 +6,6 @@
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
-#endif
 #include "include_asm.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
@@ -33,10 +31,11 @@ void func_800ECC1C(s32 arg0, s32 x, s32 z, s32 arg3, s32 arg4, s32 arg5, s32 arg
         effect->value20 = func_80106D18(effect, x, z, arg3, arg4, arg5, arg6, 0xF85F, (u16)arg7);
     }
 }
-#ifdef NON_MATCHING
 void func_800ECD30(Unknown800ECC1C *effect) {
+    Unknown800F1DC4 center;
     Unknown80108E74Part1 corners[4];
-    Unknown800F1DC4 center, point;
+    Unknown800F1DC4 point;
+    f32 spread, radius;
     s32 i;
 
     func_80108E74(effect->value20, corners);
@@ -44,21 +43,21 @@ void func_800ECD30(Unknown800ECC1C *effect) {
     center.value04 = D_auto_800749F8;
     center.value08 = (corners[0].value00 + corners[2].value00) / D_800749F4;
     if (effect->value24) {
-        func_800F2E50((s8)0x84, -1, 0, 12, -1);
-        for (i = 0; i < 4; i++) {
-            point.value00 = center.value00 + func_800F3880(D_auto_800749FC) - D_auto_80074A00;
+        func_800F2E50(0x84, 0xFF, 0, 12, -1);
+        i = 0;
+        spread = D_auto_800749FC;
+        radius = D_auto_80074A00;
+        do {
+            point.value00 = center.value00 + func_800F3880(spread) - radius;
             point.value04 = center.value04;
-            point.value08 = center.value08 + func_800F3880(D_auto_800749FC) - D_auto_80074A00;
+            point.value08 = center.value08 + func_800F3880(spread) - radius;
             func_800F1E74(&point);
-        }
+        } while (++i < 4);
         func_800ED8C0((Unknown800ED8C0 *)&center, 27);
     } else {
         func_800ED8C0((Unknown800ED8C0 *)&center, 7);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800ECD30);
-#endif
 #ifdef NON_MATCHING
 #include "game/contact_data.h"
 
@@ -130,7 +129,7 @@ void func_800ECE4C(void *arg0, void *arg1, f32 *arg2, s32 *arg3) {
                 sp48 = (bounds[1] + bounds[5]) / D_auto_80074AC8;
                 sp50 = (bounds[0] + bounds[4]) / D_auto_80074AC8;
                 if ((*(u8 *)((u8 *)(arg0) + 0x24)) != 0) {
-                    func_800F2E50(0x84, -1, 0, 0xC, -1);
+                    func_800F2E50(0x84, 0xFF, 0, 0xC, -1);
                     var_s0 = 0;
                     temp_f20_2 = D_auto_80074ACC;
                     do {
@@ -204,7 +203,7 @@ block_12:
                 sp88 = (otherBounds[1] + otherBounds[5]) / temp_f20_3;
                 sp90 = (otherBounds[0] + otherBounds[4]) / temp_f20_3;
                 if ((*(u8 *)((u8 *)(arg0) + 0x24)) != 0) {
-                    func_800F2E50(0x84, -1, 0, 0xC, -1);
+                    func_800F2E50(0x84, 0xFF, 0, 0xC, -1);
                     var_s0_2 = 0;
                     do {
                         var_s0_2 += 1;
@@ -245,172 +244,110 @@ void func_800ED358(Unknown800ED358 *effect, s32 arg1, s32 arg2, Unknown800ED358P
         report->value04 = effect->value14;
     }
 }
-#ifdef NON_MATCHING
-void func_800ED380(void *arg0, s32 unused1, void *arg2, s32 unused3) {
-    struct {
-        f32 sp20;
-        f32 sp24;
-        f32 sp28;
-        u8 reserved2C[0x4];
-        s32 sp30;
-        u8 reserved34[0x1C];
-    } local;
-    f32 temp_f12;
-    f32 temp_f20;
-    f32 temp_f22;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f4;
-    f32 var_f0;
-    f32 var_f0_2;
-    s32 var_s0;
-    s32 var_s2;
-    s32 var_v0;
-    s32 var_v1;
-    void *temp_a1;
 
-    if ((*(u8 *)((u8 *)(arg0) + 0x1C)) == 0) {
-        (*(u8 *)((u8 *)(arg0) + 0x1C)) = 1U;
-        temp_a1 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + ((*(s16 *)((u8 *)(arg0) + 0x18)) * 0x58);
-        (*(s8 *)((u8 *)(temp_a1) + 1)) = 1;
-        (*(s32 *)((u8 *)(temp_a1) + 4)) = 0x1C;
-        (*(u16 *)((u8 *)(temp_a1) + 0x54)) = (u16) ((*(u16 *)((u8 *)(temp_a1) + 0x54)) + 1);
-        func_80106CCC((*(s32 *)((u8 *)(arg0) + 0x20)), 0x5D);
-        temp_f4 = (*(f32 *)((u8 *)(arg2) + 4)) - (*(f32 *)((u8 *)(arg0) + 0xC));
-        var_v0 = 1;
-        temp_f12 = (*(f32 *)((u8 *)(arg2) + 0)) - (*(f32 *)((u8 *)(arg0) + 0x14));
-        if (temp_f4 == 0.0f) {
-            var_v0 = 0;
+void func_800ED380(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *hit, s32 unused3) {
+    Unknown800F1DC4 point;
+    Unknown80108E74Part1 corners[4];
+    f32 dz, dx, radius, spread;
+    s32 i, angle, hasX, hasZ;
+    SceneObject *object;
+
+    if (!effect->value1C) {
+        effect->value1C = 1;
+        object = &func_800821C0()->objects[effect->value18];
+        object->mode = 1;
+        object->kind = 0x1C;
+        object->model++;
+        func_80106CCC(effect->value20, 0x5D);
+        dx = hit->value04 - effect->value0C;
+        hasX = 1;
+        dz = hit->value00 - effect->value14;
+        if (dx == 0.0f) {
+            hasX = 0;
         }
-        var_v1 = 1;
-        if (temp_f12 == 0.0f) {
-            var_v1 = 0;
+        hasZ = 1;
+        if (dz == 0.0f) {
+            hasZ = 0;
         }
-        var_s2 = 0;
-        if ((var_v0 | var_v1) != 0) {
-            temp_f2 = temp_f4 * temp_f4;
-            if (-temp_f4 < 0.0f) {
-                temp_f2_2 = temp_f2 + (temp_f12 * temp_f12);
-                var_f0 = sqrtf(temp_f2_2);
-                if (var_f0 != var_f0) {
-                    var_f0 = sqrtf(temp_f2_2);
-                }
-                var_s2 = -func_800F3BE4(-temp_f12 / var_f0);
+        angle = 0;
+        if ((hasX | hasZ) != 0) {
+            if (-dx < 0.0f) {
+                angle = -func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
             } else {
-                temp_f2_3 = temp_f2 + (temp_f12 * temp_f12);
-                var_f0_2 = sqrtf(temp_f2_3);
-                if (var_f0_2 != var_f0_2) {
-                    var_f0_2 = sqrtf(temp_f2_3);
-                }
-                var_s2 = func_800F3BE4(-temp_f12 / var_f0_2);
+                angle = func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
             }
         }
-        if ((*(u8 *)((u8 *)(arg0) + 0x24)) != 0) {
+        if (effect->value24 != 0) {
             func_800F2E50(0x84, 0xFF, 0, 0xC, -1);
-            var_s0 = 0;
-            temp_f22 = D_80074B04;
-            temp_f20 = D_auto_80074B08;
+            i = 0;
+            spread = D_80074B04;
+            radius = D_auto_80074B08;
             do {
-                local.sp20 = ((*(f32 *)((u8 *)(arg0) + 0xC)) + func_800F3880(temp_f22)) - temp_f20;
-                local.sp24 = (*(f32 *)((u8 *)(arg0) + 0x10));
-                var_s0 += 1;
-                local.sp28 = ((*(f32 *)((u8 *)(arg0) + 0x14)) + func_800F3880(temp_f22)) - temp_f20;
-                func_800F1E74(&local.sp20);
-            } while (var_s0 < 4);
-            func_800ED8C0(arg0 + 0xC, 0x1B);
+                point.value00 = (effect->value0C + func_800F3880(spread)) - radius;
+                point.value04 = effect->value10;
+                i += 1;
+                point.value08 = (effect->value14 + func_800F3880(spread)) - radius;
+                func_800F1E74(&point);
+            } while (i < 4);
+            func_800ED8C0((Unknown800ED8C0 *)&effect->value0C, 0x1B);
             return;
         }
-        func_80108E74((*(s32 *)((u8 *)(arg0) + 0x20)), &local.sp30);
-        func_8008F248(&local.sp30, 6, var_s2 & 0xFFFF, 0x41700000, D_auto_80074B0C, D_auto_80074B10, 0xF);
+        func_80108E74(effect->value20, corners);
+        func_8008F248(corners, 6, angle & 0xFFFF, 15.0f, D_auto_80074B0C, D_auto_80074B10, 0xF);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800ED380);
-#endif
-#ifdef NON_MATCHING
-void func_800ED5C8(void *arg0, s32 unused1, void *arg2) {
-    struct {
-        f32 sp20;
-        f32 sp24;
-        f32 sp28;
-        u8 reserved2C[0x4];
-        s32 sp30;
-        u8 reserved34[0x1C];
-    } local;
-    f32 temp_f12;
-    f32 temp_f20;
-    f32 temp_f22;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f4;
-    f32 var_f0;
-    f32 var_f0_2;
-    s32 var_s0;
-    s32 var_s2;
-    s32 var_v0;
-    s32 var_v1;
-    void *temp_a1;
 
-    if ((*(u8 *)((u8 *)(arg0) + 0x1C)) == 0) {
-        (*(u8 *)((u8 *)(arg0) + 0x1C)) = 1U;
-        temp_a1 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + ((*(s16 *)((u8 *)(arg0) + 0x18)) * 0x58);
-        (*(s8 *)((u8 *)(temp_a1) + 1)) = 1;
-        (*(s32 *)((u8 *)(temp_a1) + 4)) = 0x1C;
-        (*(u16 *)((u8 *)(temp_a1) + 0x54)) = (u16) ((*(u16 *)((u8 *)(temp_a1) + 0x54)) + 1);
-        func_80106CCC((*(s32 *)((u8 *)(arg0) + 0x20)), 0x5D);
-        temp_f4 = (*(f32 *)((u8 *)(arg2) + 4)) - (*(f32 *)((u8 *)(arg0) + 0xC));
-        var_v0 = 1;
-        temp_f12 = (*(f32 *)((u8 *)(arg2) + 0)) - (*(f32 *)((u8 *)(arg0) + 0x14));
-        if (temp_f4 == 0.0f) {
-            var_v0 = 0;
+void func_800ED5C8(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *hit) {
+    Unknown800F1DC4 point;
+    Unknown80108E74Part1 corners[4];
+    f32 dz, dx, radius, spread;
+    s32 i, angle, hasX, hasZ;
+    SceneObject *object;
+
+    if (!effect->value1C) {
+        effect->value1C = 1;
+        object = &func_800821C0()->objects[effect->value18];
+        object->mode = 1;
+        object->kind = 0x1C;
+        object->model++;
+        func_80106CCC(effect->value20, 0x5D);
+        dx = hit->value04 - effect->value0C;
+        hasX = 1;
+        dz = hit->value00 - effect->value14;
+        if (dx == 0.0f) {
+            hasX = 0;
         }
-        var_v1 = 1;
-        if (temp_f12 == 0.0f) {
-            var_v1 = 0;
+        hasZ = 1;
+        if (dz == 0.0f) {
+            hasZ = 0;
         }
-        var_s2 = 0;
-        if ((var_v0 | var_v1) != 0) {
-            temp_f2 = temp_f4 * temp_f4;
-            if (-temp_f4 < 0.0f) {
-                temp_f2_2 = temp_f2 + (temp_f12 * temp_f12);
-                var_f0 = sqrtf(temp_f2_2);
-                if (var_f0 != var_f0) {
-                    var_f0 = sqrtf(temp_f2_2);
-                }
-                var_s2 = -func_800F3BE4(-temp_f12 / var_f0);
+        angle = 0;
+        if ((hasX | hasZ) != 0) {
+            if (-dx < 0.0f) {
+                angle = -func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
             } else {
-                temp_f2_3 = temp_f2 + (temp_f12 * temp_f12);
-                var_f0_2 = sqrtf(temp_f2_3);
-                if (var_f0_2 != var_f0_2) {
-                    var_f0_2 = sqrtf(temp_f2_3);
-                }
-                var_s2 = func_800F3BE4(-temp_f12 / var_f0_2);
+                angle = func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
             }
         }
-        if ((*(u8 *)((u8 *)(arg0) + 0x24)) != 0) {
+        if (effect->value24 != 0) {
             func_800F2E50(0x84, 0xFF, 0, 0xC, -1);
-            var_s0 = 0;
-            temp_f22 = D_80074B14;
-            temp_f20 = D_auto_80074B18;
+            i = 0;
+            spread = D_80074B14;
+            radius = D_auto_80074B18;
             do {
-                local.sp20 = ((*(f32 *)((u8 *)(arg0) + 0xC)) + func_800F3880(temp_f22)) - temp_f20;
-                local.sp24 = (*(f32 *)((u8 *)(arg0) + 0x10));
-                var_s0 += 1;
-                local.sp28 = ((*(f32 *)((u8 *)(arg0) + 0x14)) + func_800F3880(temp_f22)) - temp_f20;
-                func_800F1E74(&local.sp20);
-            } while (var_s0 < 4);
-            func_800ED8C0(arg0 + 0xC, 0x1B);
+                point.value00 = (effect->value0C + func_800F3880(spread)) - radius;
+                point.value04 = effect->value10;
+                i += 1;
+                point.value08 = (effect->value14 + func_800F3880(spread)) - radius;
+                func_800F1E74(&point);
+            } while (i < 4);
+            func_800ED8C0((Unknown800ED8C0 *)&effect->value0C, 0x1B);
             return;
         }
-        func_80108E74((*(s32 *)((u8 *)(arg0) + 0x20)), &local.sp30);
-        func_8008F248(&local.sp30, 6, var_s2 & 0xFFFF, 0x41700000, D_auto_80074B1C, D_auto_80074B20, 0xF);
+        func_80108E74(effect->value20, corners);
+        func_8008F248(corners, 6, angle & 0xFFFF, 15.0f, D_auto_80074B1C, D_auto_80074B20, 0xF);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800ED5C8);
-#endif
 #include "shared/bt_span_1000_code_800a27d0.h"
 #include "shared/bt_span_1000_code_800ec380.h"
 
@@ -453,10 +390,10 @@ void func_800ED810(EffectKind10 *arg0, s32 arg1, u32 arg2, s32 arg3, PositionRep
         }
         return;
     case 3:
-        func_800ED380(arg0, 0, arg3, 0);
+        func_800ED380((Unknown800ECC1C *)arg0, 0, (Unknown80108E74Part1 *)arg3, 0);
         return;
     case 7:
-        func_800ED5C8(arg0, arg1, arg3);
+        func_800ED5C8((Unknown800ECC1C *)arg0, arg1, (Unknown80108E74Part1 *)arg3);
         break;
     }
 }

@@ -5,8 +5,8 @@
  "versions": [
   {
    "code": {
-    "exact": 204680,
-    "fuzzy": 489428,
+    "exact": 212476,
+    "fuzzy": 481632,
     "total": 718160,
     "unmatched": 11304
    },
@@ -15,8 +15,8 @@
     "total": 142064
    },
    "functions": {
-    "exact": 1174,
-    "fuzzy": 558,
+    "exact": 1201,
+    "fuzzy": 531,
     "total": 1736,
     "unmatched": 4
    },

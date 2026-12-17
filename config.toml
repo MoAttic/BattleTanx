@@ -19,36 +19,36 @@ segments = [
   { name = "retained_D7040", rom = 0xD7040, kind = "bin" },
 ]
 
-[file."src/game/sys_80076000/code_800949B8.c"]
+[file."src/game/sys_80076000/code_800949b8.c"]
 toolchain = "ido-7.1"
 
 [file."src/game/sys_80076000/code_80096784.c"]
 toolchain = "gcc-2.8.1-sn64"
 
-[file."src/game/sys_80076000/code_80097C24.c"]
+[file."src/game/sys_80076000/code_80097c24.c"]
 toolchain = "ido-7.1"
 
-[file."src/game/sys_80076000/code_8009E39C.c"]
+[file."src/game/sys_80076000/code_8009e39c.c"]
 toolchain = "ido-7.1"
 
-[file."src/game/sys_80076000/code_800A42BC.c"]
+[file."src/game/sys_80076000/code_800a42bc.c"]
 toolchain = "ido-7.1"
 
-[file."src/game/sys_80076000/code_800A4D10.c"]
+[file."src/game/sys_80076000/code_800a4d10.c"]
 toolchain = "ido-7.1"
 
-[file."src/game/sys_80076000/code_800A76A0.c"]
+[file."src/game/sys_80076000/code_800a76a0.c"]
 toolchain = "ido-7.1"
 
-[file."src/game/sys_80076000/code_800B1520.c"]
+[file."src/game/sys_80076000/code_800b1520.c"]
 toolchain = "gcc-2.7.2-kmc"
 cflags = ["-UF3DEX_GBI_2", "-G8"]
 omit = ["-G0"]
 
-[file."src/game/sys_80076000/code_800E3C18.c"]
+[file."src/game/sys_80076000/code_800e3c18.c"]
 toolchain = "ido-7.1"
 
-[file."src/game/sys_80076000/code_800E99D4.c"]
+[file."src/game/sys_80076000/code_800e99d4.c"]
 toolchain = "ido-7.1"
 
 [file."src/sdk/libgcc/code_80125450.c"]
@@ -142,94 +142,94 @@ toolchain = "ido-7.1"
 cflags = ["-O1"]
 omit = ["-O2"]
 
-[file."src/game/sys_80076000/code_800768E4.c"]
+[file."src/game/sys_80076000/code_800768e4.c"]
 
-[file."src/game/sys_80076000/code_80078F60.c"]
+[file."src/game/sys_80076000/code_80078f60.c"]
 
-[file."src/game/sys_80076000/code_8007AD2C.c"]
+[file."src/game/sys_80076000/code_8007ad2c.c"]
 
-[file."src/game/sys_80076000/code_8007C58C.c"]
+[file."src/game/sys_80076000/code_8007c58c.c"]
 
-[file."src/game/sys_80076000/code_8007D2A0.c"]
+[file."src/game/sys_80076000/code_8007d2a0.c"]
 
 [file."src/game/sys_80076000/code_80083394.c"]
 
-[file."src/game/sys_80076000/code_800863F4.c"]
+[file."src/game/sys_80076000/code_800863f4.c"]
 
-[file."src/game/sys_80076000/code_80086B48.c"]
+[file."src/game/sys_80076000/code_80086b48.c"]
 
 [file."src/game/sys_80076000/code_80088590.c"]
 
-[file."src/game/sys_80076000/code_8008ADE0.c"]
+[file."src/game/sys_80076000/code_8008ade0.c"]
 
-[file."src/game/sys_80076000/code_8008F040.c"]
+[file."src/game/sys_80076000/code_8008f040.c"]
 
-[file."src/game/sys_80076000/code_800942A8.c"]
+[file."src/game/sys_80076000/code_800942a8.c"]
 
-[file."src/game/sys_80076000/code_80094C58.c"]
+[file."src/game/sys_80076000/code_80094c58.c"]
 
-[file."src/game/sys_80076000/code_800AB91C.c"]
+[file."src/game/sys_80076000/code_800ab91c.c"]
 
-[file."src/game/sys_80076000/code_800B8750.c"]
+[file."src/game/sys_80076000/code_800b8750.c"]
 
-[file."src/game/sys_80076000/code_800BC448.c"]
+[file."src/game/sys_80076000/code_800bc448.c"]
 
-[file."src/game/sys_80076000/code_800BFF68.c"]
+[file."src/game/sys_80076000/code_800bff68.c"]
 
-[file."src/game/sys_80076000/code_800C3730.c"]
+[file."src/game/sys_80076000/code_800c3730.c"]
 
-[file."src/game/sys_80076000/code_800CE214.c"]
+[file."src/game/sys_80076000/code_800ce214.c"]
 
-[file."src/game/sys_80076000/code_800D1EBC.c"]
+[file."src/game/sys_80076000/code_800d1ebc.c"]
 
-[file."src/game/sys_80076000/code_800DF214.c"]
+[file."src/game/sys_80076000/code_800df214.c"]
 
-[file."src/game/sys_80076000/code_800E0B00.c"]
+[file."src/game/sys_80076000/code_800e0b00.c"]
 
 [file."src/game/sys_80076000/mesh_midpoint.c"]
 cflags = ["-fno-schedule-insns", "-fno-schedule-insns2"]
 
-[file."src/game/sys_80076000/code_800E2ACC.c"]
+[file."src/game/sys_80076000/code_800e2acc.c"]
 
-[file."src/game/sys_80076000/code_800E6C14.c"]
+[file."src/game/sys_80076000/code_800e6c14.c"]
 
-[file."src/game/sys_80076000/code_800E6CA4.c"]
+[file."src/game/sys_80076000/code_800e6ca4.c"]
 
-[file."src/game/sys_80076000/code_800E76D0.c"]
+[file."src/game/sys_80076000/code_800e76d0.c"]
 
-[file."src/game/sys_80076000/code_800E867C.c"]
+[file."src/game/sys_80076000/code_800e867c.c"]
 
-[file."src/game/sys_80076000/code_800E86C8.c"]
+[file."src/game/sys_80076000/code_800e86c8.c"]
 
-[file."src/game/sys_80076000/code_800E8740.c"]
+[file."src/game/sys_80076000/code_800e8740.c"]
 
-[file."src/game/sys_80076000/code_800E8DFC.c"]
+[file."src/game/sys_80076000/code_800e8dfc.c"]
 
-[file."src/game/sys_80076000/code_800E92F0.c"]
+[file."src/game/sys_80076000/code_800e92f0.c"]
 
-[file."src/game/sys_80076000/code_800E9538.c"]
+[file."src/game/sys_80076000/code_800e9538.c"]
 
-[file."src/game/sys_80076000/code_800E9B9C.c"]
+[file."src/game/sys_80076000/code_800e9b9c.c"]
 
-[file."src/game/sys_80076000/code_800E9DA4.c"]
+[file."src/game/sys_80076000/code_800e9da4.c"]
 
-[file."src/game/sys_80076000/code_800EC3F0.c"]
+[file."src/game/sys_80076000/code_800ec3f0.c"]
 
-[file."src/game/sys_80076000/code_800F0738.c"]
+[file."src/game/sys_80076000/code_800f0738.c"]
 
-[file."src/game/sys_80076000/code_800F3490.c"]
+[file."src/game/sys_80076000/code_800f3490.c"]
 
-[file."src/game/sys_80076000/code_800F3880.c"]
+[file."src/game/sys_80076000/code_800f3880.c"]
 
-[file."src/game/sys_80076000/code_8010AA6C.c"]
+[file."src/game/sys_80076000/code_8010aa6c.c"]
 
-[file."src/game/sys_80076000/code_8010BC08.c"]
+[file."src/game/sys_80076000/code_8010bc08.c"]
 
-[file."src/game/sys_80076000/code_8010BDA0.c"]
+[file."src/game/sys_80076000/code_8010bda0.c"]
 
-[file."src/game/sys_80076000/code_8010BEFC.c"]
+[file."src/game/sys_80076000/code_8010befc.c"]
 
-[file."src/game/sys_80076000/code_8010DF90.c"]
+[file."src/game/sys_80076000/code_8010df90.c"]
 
 [file."src/sdk/libultra/code_80110480.c"]
 toolchain = "ido-7.1"
