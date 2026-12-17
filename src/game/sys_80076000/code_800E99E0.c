@@ -40,6 +40,8 @@ f32 func_800E9A30(AiScoreContext *context) {
     return score;
 }
 #ifdef NON_MATCHING
+#include "game/mapped_data.h"
+
 #include "shared/bt_ai_team.h"
 
 f32 func_800E9A54(AiScoreContext *context) {
@@ -51,5 +53,99 @@ f32 func_800E9A54(AiScoreContext *context) {
 #else
 INCLUDE_ASM("span_1000", func_800E9A54);
 #endif
+
+#ifdef NON_MATCHING
+typedef struct Record800E9A9CA {
+    u8 reserved00[0x4];
+    void *value04;
+    u8 reserved08[0x8];
+    s32 value10;
+    s32 value14;
+} Record800E9A9CA;
+
+typedef struct Record800E9A9CB {
+    u8 reserved00[0x14];
+    u16 value14;
+    u8 reserved16[0x2];
+    s32 value18;
+} Record800E9A9CB;
+
+f32 func_800E9A9C(void *arg0) {
+    Record800E9A9CA *arg0Record = arg0;
+    f32 var_f0;
+    s32 temp_v1;
+    Record800E9A9CB *temp_a0;
+
+    if (arg0Record->value10 == arg0Record->value14) {
+        return D_800748F0;
+    }
+    temp_a0 = arg0Record->value04;
+    temp_v1 = temp_a0->value18;
+    switch (temp_v1) {
+    case 2:
+        var_f0 = 0.8f;
+        if (temp_a0->value14 & 4) {
+            return 0.1f;
+        }
+        return var_f0;
+    case 0:
+        return 0.9f;
+    default:
+    case 1:
+        var_f0 = 0.5f;
+
+        return var_f0;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800E9A9C);
+#endif
+
+#ifdef NON_MATCHING
+typedef struct Record800E9B24A {
+    u8 reserved00[0x4];
+    void *value04;
+    u8 reserved08[0x8];
+    s32 value10;
+    s32 value14;
+} Record800E9B24A;
+
+typedef struct Record800E9B24B {
+    u8 reserved00[0x14];
+    u16 value14;
+    u8 reserved16[0x2];
+    s32 value18;
+} Record800E9B24B;
+
+f32 func_800E9B24(void *arg0) {
+    Record800E9B24A *arg0Record = arg0;
+    f32 var_f0;
+    s32 temp_v1;
+    Record800E9B24B *temp_a0;
+
+    if (arg0Record->value10 != arg0Record->value14) {
+        temp_a0 = arg0Record->value04;
+        temp_v1 = temp_a0->value18;
+        switch (temp_v1) {
+        case 2:
+            var_f0 = D_80074904;
+            if (temp_a0->value14 & 4) {
+                goto block_5;
+            }
+            return var_f0;
+        case 0:
+            return 0.7f;
+        default:
+        case 1:
+            var_f0 = 0.1f;
+
+            return var_f0;
+        }
+    } else {
+block_5:
+        return 1.0f;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800E9B24);
+#endif

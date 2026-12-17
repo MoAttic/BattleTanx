@@ -3,7 +3,6 @@
 #include "shared/bt_gfx.h"
 #include "shared/bt_span_1000_code_8007EBA0.h"
 #include "game/sys_80076000.h"
-extern void *func_8007F060(void);
 void func_800A9F80(s32 s, s32 t) {
     FrameState *frame = func_8007F060();
     frame->s = s << 6;

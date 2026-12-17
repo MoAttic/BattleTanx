@@ -36,4 +36,27 @@ void func_8007D2A0(u32 id) {
 }
 
 INCLUDE_DATA("span_1000", D_800713C8);
-INCLUDE_ASM("span_1000", func_8007D384);
+
+#include "game/mapped_data.h"
+#include "shared/bt_player.h"
+#include "span_1000/code_8007A470.h"
+
+typedef struct Record8007D384A {
+    u8 reserved00[0x218];
+    s32 value218;
+} Record8007D384A;
+
+s32 func_8007D384(s32 *limit) {
+    PlayerRecord *player = playerGetRecord(0);
+    s32 ticks = ((Record8007D384A *)D_801B4ABC)->value218 * 30;
+
+    *limit = ticks;
+    if (player->state != 0) {
+        if (D_auto_801B4AAC < ticks) {
+            return ((ticks - D_auto_801B4AAC) / 30) * 100 + 4000;
+        }
+
+        return 0;
+    }
+    return 0;
+}

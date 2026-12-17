@@ -38,9 +38,10 @@ INCLUDE_RODATA("span_1000", D_800716F8);
 INCLUDE_DATA("span_1000", D_800716FC);
 INCLUDE_RODATA("span_1000", D_80071700);
 #ifdef NON_MATCHING
+#include "game/mapped_data.h"
+
 #include "shared/bt_span_1000_code_800F29F0.h"
-extern f32 D_800716F8;
-extern f32 D_800716FC;
+#include "game/view_transform.h"
 
 void func_80086C84(s32 arg0, FrameVertex *arg1, f32 arg2) {
     f32 temp_fv1;
@@ -92,7 +93,84 @@ void func_80086C84(s32 arg0, FrameVertex *arg1, f32 arg2) {
 #else
 INCLUDE_ASM("span_1000", func_80086C84);
 #endif
+
+#ifdef NON_MATCHING
+typedef struct Record80086DC0A {
+    u8 value00;
+    u8 reserved01[0x1];
+    u16 value02;
+    void *value04;
+} Record80086DC0A;
+
+typedef struct Record80086DC0B {
+    u8 reserved00[0xC];
+    u8 value0C;
+    u8 value0D;
+    u8 value0E;
+} Record80086DC0B;
+
+void func_80086DC0(s32 *arg0, f32 arg1) {
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 temp_f2_3;
+    s32 *var_a0;
+    s32 var_a2;
+    s32 var_v0;
+    s32 var_v1;
+    s32 var_v1_2;
+    u32 temp_a3;
+    void *var_a1;
+
+    var_a0 = arg0;
+    if (*var_a0 != 0xB8000000) {
+        do {
+            if (((Record80086DC0A *)var_a0)->value00 == 4) {
+                temp_a3 = (u16) ((Record80086DC0A *)var_a0)->value02 >> 0xA;
+                var_a2 = 0;
+                if (temp_a3 != 0) {
+                    var_a1 = ((Record80086DC0A *)var_a0)->value04;
+                    do {
+                        temp_f2 = (f32) ((Record80086DC0B *)var_a1)->value0C * arg1;
+                        var_v1 = 0xFF;
+                        if (!(D_80071700 < temp_f2)) {
+                            if (2.1474836e+09f <= temp_f2) {
+                                var_v1 = (s32) (temp_f2 - 2.1474836e+09f) | 0x80000000;
+                            } else {
+                                var_v1 = (s32) temp_f2;
+                            }
+                        }
+                        temp_f2_2 = (f32) ((Record80086DC0B *)var_a1)->value0D * arg1;
+                        ((Record80086DC0B *)var_a1)->value0C = (u8) var_v1;
+                        if (D_80071700 < temp_f2_2) {
+                            var_v1_2 = 0xFF;
+                        } else if (2.1474836e+09f <= temp_f2_2) {
+                            var_v1_2 = (s32) (temp_f2_2 - 2.1474836e+09f) | 0x80000000;
+                        } else {
+                            var_v1_2 = (s32) temp_f2_2;
+                        }
+                        temp_f2_3 = (f32) ((Record80086DC0B *)var_a1)->value0E * arg1;
+                        ((Record80086DC0B *)var_a1)->value0D = (u8) var_v1_2;
+                        if (D_80071700 < temp_f2_3) {
+                            var_v0 = 0xFF;
+                        } else if (2.1474836e+09f <= temp_f2_3) {
+                            var_v0 = (s32) (temp_f2_3 - 2.1474836e+09f) | 0x80000000;
+                        } else {
+                            var_v0 = (s32) temp_f2_3;
+                        }
+                        ((Record80086DC0B *)var_a1)->value0E = (u8) var_v0;
+                        var_a2 += 1;
+                        var_a1 += 0x10;
+                    } while (var_a2 < (s32) temp_a3);
+                }
+            }
+            var_a0 += 2;
+        } while (*var_a0 != 0xB8000000);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80086DC0);
+#endif
+
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
@@ -118,10 +196,6 @@ s32 func_80086F3C(Unknown80086F3C_2 *owner, s32 key, s32 value, s32 addRef) {
 }
 #ifdef NON_MATCHING
 #include "game/sys_8011C210.h"
-extern s32 D_0000A374;
-extern s32 D_0000A378;
-extern s32 D_0000A37C;
-extern s32 D_0000A384;
 
 s32 func_80087054(struct Slot *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_t0;

@@ -4,7 +4,7 @@
 #include "game/cart_boot.h"
 
 
-extern s32 func_80077AD0();
+extern void func_80077AD0(void *arg);
 
 
 

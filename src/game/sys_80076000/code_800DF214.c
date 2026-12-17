@@ -191,8 +191,93 @@ void func_800E055C(s16 arg0) {
 }
 
 INCLUDE_ASM("span_1000", func_800E05A4);
+
+#ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+
+typedef struct Record800E0790A {
+    u8 reserved00[0x2];
+    u16 value02;
+} Record800E0790A;
+
+s32 func_800E0790(s32 arg0) {
+    s32 temp_s0;
+    s32 temp_s3;
+    s32 var_s1;
+    s32 var_s2;
+    s32 var_v0;
+    s32 var_v0_2;
+    Record800E0790A *temp_v0;
+
+    temp_s0 = arg0 & 0xFFFF;
+    temp_s3 = func_800E09B0(temp_s0);
+    var_s2 = 0;
+    var_s1 = 0;
+    var_v0_2 = 0 & 0xFFFF;
+loop_1:
+    temp_v0 = temp_s3 + (var_v0_2 * 4);
+    if ((temp_v0->value02 != 0) && !(meshCellEnabled((temp_v0->value02 / 3) & 0xFFFF) & 0xFF)) {
+        var_s2 = var_s1 + (temp_s0 * 3);
+    } else {
+        var_s1 += 1;
+        var_v0_2 = var_s1 & 0xFFFF;
+        if ((u32) (var_s1 & 0xFFFF) < 3U) {
+            goto loop_1;
+        }
+    }
+    var_v0 = var_s2 & 0xFFFF;
+    if (var_v0 == 0) {
+        var_v0 = ((arg0 & 0xFFFF) * 3) & 0xFFFF;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E0790);
+#endif
+
+#ifdef NON_MATCHING
+typedef struct Record800E0870A {
+    u8 reserved00[0x2];
+    u16 value02;
+} Record800E0870A;
+
+s32 func_800E0870(void *point) {
+    s32 temp_s0;
+    s32 temp_s3;
+    s32 temp_v0;
+    s32 var_s1;
+    s32 var_s2;
+    s32 var_v0;
+    s32 var_v0_2;
+    Record800E0870A *temp_v0_2;
+
+    temp_v0 = func_800E05A4(point);
+    temp_s0 = temp_v0 & 0xFFFF;
+    temp_s3 = func_800E09B0(temp_s0);
+    var_s2 = 0;
+    var_s1 = 0;
+    var_v0_2 = 0 & 0xFFFF;
+loop_1:
+    temp_v0_2 = temp_s3 + (var_v0_2 * 4);
+    if ((temp_v0_2->value02 != 0) && !(meshCellEnabled((temp_v0_2->value02 / 3) & 0xFFFF) & 0xFF)) {
+        var_s2 = var_s1 + (temp_s0 * 3);
+    } else {
+        var_s1 += 1;
+        var_v0_2 = var_s1 & 0xFFFF;
+        if ((u32) (var_s1 & 0xFFFF) < 3U) {
+            goto loop_1;
+        }
+    }
+    var_v0 = var_s2 & 0xFFFF;
+    if (var_v0 == 0) {
+        var_v0 = ((temp_v0 & 0xFFFF) * 3) & 0xFFFF;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E0870);
+#endif
+
 #ifdef NON_MATCHING
 #include "game/ai_commands.h"
 
@@ -217,8 +302,48 @@ void func_800E098C(u16 index) {
     corner->neighbor = 0;
 }
 
+#ifdef NON_MATCHING
+typedef struct Record800E09B0A {
+    u8 reserved00[0xA];
+    u16 value0A;
+    u8 reserved0C[0x8];
+    s32 value14;
+} Record800E09B0A;
+
+s32 func_800E09B0(s32 arg0) {
+    u32 temp_a0;
+
+    temp_a0 = arg0 & 0xFFFF;
+    if ((temp_a0 < (u16) ((Record800E09B0A *)D_80135834)->value0A) && (temp_a0 != 0)) {
+        return ((Record800E09B0A *)D_80135834)->value14 + (temp_a0 * 0xC);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E09B0);
+#endif
+
+#ifdef NON_MATCHING
+typedef struct Record800E09F4A {
+    u8 reserved00[0xA];
+    u16 value0A;
+    u8 reserved0C[0x4];
+    s32 value10;
+} Record800E09F4A;
+
+s32 func_800E09F4(s32 arg0) {
+    u32 temp_v1;
+
+    temp_v1 = ((arg0 & 0xFFFF) / 3) & 0xFFFF;
+    if ((temp_v1 < (u16) ((Record800E09F4A *)D_80135834)->value0A) && (temp_v1 != 0)) {
+        return ((Record800E09F4A *)D_80135834)->value10 + ((arg0 & 0xFFFF) * 4);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E09F4);
+#endif
+
 #include "game/sys_80076000.h"
 #include "shared/bt_navigation_mesh.h"
 
@@ -255,4 +380,3 @@ void func_800E0A84(u16 *indices, struct PolygonPoint *out) {
         dst->y = vertex->y;
     }
 }
-

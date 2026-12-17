@@ -61,7 +61,104 @@ CombatUnit *func_800A4500(Unknown800A4500 *squad) {
     }
     return 0;
 }
+
+#ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+
+typedef struct Record800A4610A {
+    u8 reserved00[0x20];
+    s16 value20;
+    u8 reserved22[0x184];
+    u8 value1A6;
+    u8 reserved1A7[0x5D];
+    u8 value204;
+} Record800A4610A;
+
+typedef struct Record800A4610B {
+    u8 reserved00[0x1];
+    u8 value01;
+    u8 reserved02[0x1];
+    s8 value03;
+    u8 reserved04[0x10];
+    s32 value14;
+    u8 reserved18[0x3E4];
+    f32 value3FC;
+    f32 value400;
+    u8 reserved404[0x100];
+    s32 value504;
+} Record800A4610B;
+
+typedef struct Record800A4610C {
+    u8 reserved00[0x3];
+    s8 value03;
+    u8 reserved04[0x10];
+    u16 value14;
+} Record800A4610C;
+
+s32 func_800A4610(s16 *arg0) {
+    s16 *temp_s3;
+    s16 *var_v1;
+    s32 var_s1;
+    s32 var_s1_2;
+    s32 var_s4;
+    s32 var_v0;
+    Record800A4610B *temp_s0;
+    Record800A4610C *temp_v0;
+
+    var_s4 = -1;
+    var_s1 = 0;
+    var_v1 = arg0;
+    do {
+        if (*var_v1 == ((Record800A4610A *)arg0)->value20) {
+            var_s4 = var_s1;
+        }
+        var_s1 += 1;
+        var_v1 += 1;
+    } while (var_s1 < 5);
+    var_s1_2 = 1;
+    if (var_s4 != -1) {
+loop_6:
+        temp_s3 = (((var_s4 + var_s1_2) % 5) * 2) + arg0;
+        temp_s0 = func_800A03B8(*temp_s3);
+        var_s1_2 += 1;
+        if (temp_s0->value01 != 0) {
+            var_v0 = var_s1_2 < 5;
+            if ((temp_s0->value14 & 0x09000000) == 0x08000000) {
+                temp_v0 = func_800A03B8(((Record800A4610A *)arg0)->value20);
+                temp_v0->value03 = 0;
+                temp_v0->value14 = (u16) (temp_v0->value14 | 8);
+                func_80097B04(temp_v0);
+                temp_s0->value03 = 1;
+                temp_s0->value14 = (s16) ((u16) temp_s0->value14 & 0x7FFF);
+                ((Record800A4610A *)arg0)->value20 = (s16) (u16) *temp_s3;
+                if (((Record800A4610A *)arg0)->value1A6 == 0) {
+                    if (D_80135834 != 0) {
+                        func_800E4344(temp_v0, 1);
+                        func_800E4344(temp_s0, 0);
+                    }
+                    if ((((Record800A4610A *)arg0)->value204 == 0) && !((u16) temp_s0->value14 & 4)) {
+                        temp_s0->value3FC = (f32) temp_s0->value400;
+                    }
+                    func_800A4E40(arg0, temp_s0->value504);
+                }
+                return 0;
+            }
+            goto block_17;
+        }
+        var_v0 = var_s1_2 < 5;
+block_17:
+        if (var_v0 == 0) {
+
+            return -1;
+        }
+        goto loop_6;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A4610);
+#endif
+
 INCLUDE_ASM("span_1000", func_800A47AC);
 INCLUDE_ASM("span_1000", func_800A4A00);
 #include "shared/bt_span_1000_code_800A27D0.h"
@@ -77,7 +174,7 @@ void func_800A4A64(s32 arg0, f32 *arg1, s32 arg2, s32 arg3) {
     PlayerRecord *player;
     s32 id;
 
-    if (arg0 < func_8007AAB0()) {
+    if (arg0 < playerGetCount()) {
         player = playerGetRecord(arg0 & 0xFFFF);
         if (player->pointCount != 1) {
             player->points[player->pointCount].x = arg1[1];

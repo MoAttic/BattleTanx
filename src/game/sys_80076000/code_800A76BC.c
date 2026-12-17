@@ -1,7 +1,88 @@
+#include <ultra64.h>
+#include "game/mapped_data.h"
+#include "shared/bt_span_1000_code_800F29F0.h"
+
 #include "include_asm.h"
 
-INCLUDE_ASM("span_1000", func_800A76BC);
-INCLUDE_ASM("span_1000", func_800A7744);
+
+typedef struct Record800A76BCA {
+    f32 value00;
+    u8 reserved04[0x4];
+    f32 value08;
+    u8 reserved0C[0x14];
+    f32 value20;
+    u8 reserved24[0x4];
+    f32 value28;
+    u8 reserved2C[0x4];
+    s32 value30;
+    u8 reserved34[0x4];
+    s32 value38;
+} Record800A76BCA;
+
+void func_800A76BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    Record800A76BCA *arg0Record = arg0;
+    f32 temp_f0;
+    f32 temp_f20;
+    u32 temp_s1;
+
+    temp_s1 = arg3 & 0xFFFF;
+    arg0Record->value30 = arg1;
+    arg0Record->value38 = arg2;
+    if (temp_s1 != 0) {
+        temp_f20 = func_800F3B40(temp_s1);
+        temp_f0 = func_800F3AE0(temp_s1);
+        arg0Record->value20 = temp_f0;
+        arg0Record->value00 = temp_f20;
+        arg0Record->value28 = temp_f20;
+        arg0Record->value08 = (f32) -temp_f0;
+        return;
+    }
+    arg0Record->value08 = 0.0f;
+    arg0Record->value20 = 0.0f;
+    arg0Record->value00 = (f32) D_800730B4;
+    arg0Record->value28 = (f32) D_800730B4;
+}
+
+
+typedef struct Record800A7744A {
+    f32 value00;
+    u8 reserved04[0x4];
+    f32 value08;
+    u8 reserved0C[0x14];
+    f32 value20;
+    u8 reserved24[0x4];
+    f32 value28;
+    u8 reserved2C[0x4];
+    s32 value30;
+    s32 value34;
+    s32 value38;
+} Record800A7744A;
+
+void func_800A7744(void *target, s32 value14, s32 zero, s32 value10, u16 flags) {
+    Record800A7744A *targetRecord = target;
+    f32 temp_f0;
+    f32 temp_f20;
+    u32 temp_s1;
+
+    targetRecord->value30 = value14;
+    targetRecord->value34 = zero;
+    temp_s1 = flags & 0xFFFF;
+    targetRecord->value38 = value10;
+    if (temp_s1 != 0) {
+        temp_f20 = func_800F3B40(temp_s1);
+        temp_f0 = func_800F3AE0(temp_s1);
+        targetRecord->value20 = temp_f0;
+        targetRecord->value00 = temp_f20;
+        targetRecord->value28 = temp_f20;
+        targetRecord->value08 = (f32) -temp_f0;
+        return;
+    }
+    targetRecord->value08 = 0.0f;
+    targetRecord->value20 = 0.0f;
+    targetRecord->value00 = (f32) D_800730B8;
+    targetRecord->value28 = (f32) D_800730B8;
+}
+
 #include "game/ai_commands.h"
 
 void func_800A77D4(f32 matrix[4][4], f32 x, f32 y, f32 z, f32 sine, f32 cosine) {
@@ -56,4 +137,3 @@ void func_800A7964(f32 m[4][4], f32 *angles) {
     m[2][1] = cz * sy * sx - sz * cx;
     m[2][2] = cz * cy;
 }
-

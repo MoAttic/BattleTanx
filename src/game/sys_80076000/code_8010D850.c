@@ -3,7 +3,77 @@
 #include "shared/bt_span_1000_code_8008B1F0.h"
 #include "shared/bt_span_1000_code_8008F248.h"
 
+#ifdef NON_MATCHING
+#include <ultra64.h>
+#include "game/mapped_data.h"
+#include "game/sys_80076000.h"
+#include "shared/bt_player.h"
+
+typedef struct Record8010D850A {
+    u8 reserved00[0x310];
+    f32 value310;
+    f32 value314;
+} Record8010D850A;
+
+void func_8010D850(void) {
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f20;
+    f32 temp_f22;
+    f32 temp_f2;
+    f32 temp_f4;
+    f32 temp_f6;
+    f32 temp_f6_2;
+    s32 var_s0;
+    s32 var_s1;
+    s32 var_s2;
+    Record8010D850A *temp_v0;
+
+    var_s2 = 0;
+    if (D_803C4D70 > 0) {
+        var_s2 = D_803C4D70 * 0xF;
+        if (var_s2 >= 0x65) {
+            var_s2 = 0x64;
+        }
+    }
+    var_s1 = 0;
+    if (var_s2 != 0) {
+        temp_f22 = D_800755C0;
+        temp_f20 = 1e+01f;
+        var_s0 = 0 & 0xFFFF;
+        do {
+            temp_v0 = playerGetRecord(var_s0);
+            if (var_s0 == 0) {
+                temp_f4 = temp_v0->value310;
+                temp_f0 = (f32) var_s2;
+                temp_f6 = temp_v0->value314;
+                temp_v0->value310 = (f32) (temp_f4 - ((temp_f4 * temp_f0) / temp_f22));
+                temp_v0->value314 = (f32) (temp_f6 - ((temp_f6 * temp_f0) / temp_f22));
+                if (temp_v0->value310 < temp_f20) {
+                    temp_v0->value310 = temp_f20;
+                }
+                if (temp_v0->value314 < temp_f20) {
+                    temp_v0->value314 = temp_f20;
+                    goto block_13;
+                }
+                var_s1 += 1;
+            } else {
+                temp_f6_2 = temp_v0->value310;
+                temp_f0_2 = (f32) var_s2;
+                temp_f2 = temp_v0->value314;
+                temp_v0->value310 = (f32) (temp_f6_2 + ((temp_f6_2 * temp_f0_2) / temp_f22));
+                temp_v0->value314 = (f32) (temp_f2 + ((temp_f2 * temp_f0_2) / temp_f22));
+block_13:
+                var_s1 += 1;
+            }
+            var_s0 = var_s1 & 0xFFFF;
+        } while ((u32) (var_s1 & 0xFFFF) < 4U);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8010D850);
+#endif
+
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 

@@ -21,7 +21,7 @@ extern float func_800E0BC4(f32 * arg0);
 
 
 
-extern float D_80074428;
+extern const float D_80074428;
 
 
 

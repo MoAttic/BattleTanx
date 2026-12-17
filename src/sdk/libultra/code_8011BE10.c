@@ -7,9 +7,7 @@ INCLUDE_ASM("span_1000", func_8011BE10);
 #include <ultra64.h>
 #include "span_1000/code_80077930.h"
 int __osSiDeviceBusy();
-extern u32 D_A4800000;
-extern s32 D_A4800004;
-extern s32 D_A4800010;
+#include "sdk/io_registers.h"
 
 int __osSiRawStartDma(s32 arg0, s32 *arg1) {
     if (__osSiDeviceBusy() != 0) {

@@ -2,7 +2,7 @@
 
 #ifdef NON_MATCHING
 #include <ultra64.h>
-extern s32 D_A4500004;
+#include "sdk/io_registers.h"
 
 u32 osAiGetLength(void) {
     return D_A4500004;

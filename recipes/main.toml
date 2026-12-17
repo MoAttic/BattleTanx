@@ -77,3 +77,128 @@ to = "meshMidpoint"
 op = "name"
 from = "func_800E8D64"
 to = "aiRailProgress"
+
+[[step]]
+op = "name"
+from = "func_8007D430"
+to = "videoSetFadeColor"
+
+[[step]]
+op = "name"
+from = "func_8007D48C"
+to = "videoGetFadeColor"
+
+[[step]]
+op = "name"
+from = "func_800F3234"
+to = "videoInterpolateFadeColor"
+
+[[step]]
+op = "name"
+from = "func_8007AAB0"
+to = "playerGetCount"
+
+[[step]]
+op = "name"
+from = "func_8007A26C"
+to = "audioAllocateFrames"
+
+[[step]]
+op = "name"
+from = "func_8007A36C"
+to = "audioDrainQueues"
+
+[[step]]
+op = "name"
+from = "func_8007A3D8"
+to = "audioCreateThread"
+
+[[step]]
+op = "name"
+from = "func_8007E18C"
+to = "frameFindPixelBuffer"
+
+[[step]]
+op = "name"
+from = "func_8007E1E4"
+to = "frameFindFreeBuffer"
+
+[[step]]
+op = "name"
+from = "func_8007E248"
+to = "frameAcquireBuffer"
+
+[[step]]
+op = "name"
+from = "func_8007EFB8"
+to = "frameAppendCommands"
+
+[[step]]
+op = "name"
+from = "func_8007F070"
+to = "frameSetBuffer"
+
+[[step]]
+op = "name"
+from = "func_8007F204"
+to = "frameGetBuffer"
+
+[[step]]
+op = "name"
+from = "func_800DDD30"
+to = "historyPeekLast"
+
+[[step]]
+op = "name"
+from = "func_800DDDA8"
+to = "historyCheckBlocked"
+
+[[step]]
+op = "name"
+from = "func_800DE0C0"
+to = "historyTruncate"
+
+[[step]]
+op = "name"
+from = "func_80079474"
+to = "schedulerRequestGraphics"
+
+[[step]]
+op = "name"
+from = "func_800794C8"
+to = "schedulerStartGraphics"
+
+[[step]]
+op = "name"
+from = "func_80079530"
+to = "schedulerSwapBuffer"
+
+[[step]]
+op = "name"
+from = "func_800E7560"
+to = "aiSetMaxHealthThreshold"
+
+[[step]]
+op = "name"
+from = "func_800E7490"
+to = "aiSetHealthThreshold"
+
+[[step]]
+op = "name"
+from = "func_800E82C0"
+to = "aiScoreTeamMember"
+
+[[step]]
+op = "name"
+from = "func_800E831C"
+to = "aiScoreMissingTeamMember"
+
+[[step]]
+op = "name"
+from = "func_800E777C"
+to = "aiScorePlayerLinks"
+
+[[step]]
+op = "name"
+from = "func_800E7804"
+to = "aiScoreVisibleUnit"

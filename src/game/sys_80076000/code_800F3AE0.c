@@ -17,7 +17,22 @@ f32 func_800F3B40(u32 angle) {
     return base + (D_80139620[next] - base) * (f32)(s32)(angle & 0xFF) * D_80074F54;
 }
 
+#ifdef NON_MATCHING
+s32 func_800F3BA8(f32 arg0) {
+    s32 temp_v1;
+    s32 var_a0;
+
+    temp_v1 = func_800F3BE4(arg0) + 0x4000;
+    var_a0 = temp_v1;
+    if ((u32) (temp_v1 & 0xFFFF) <= 0x8000U) {
+        var_a0 = 0x8000 - temp_v1;
+    }
+    return var_a0 & 0xFFFF;
+}
+#else
 INCLUDE_ASM("span_1000", func_800F3BA8);
+#endif
+
 INCLUDE_ASM("span_1000", func_800F3BE4);
 #include "game/ai_commands.h"
 

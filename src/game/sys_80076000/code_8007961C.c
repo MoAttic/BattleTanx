@@ -5,7 +5,7 @@
 
 
 void func_8007961C(void) {
-    func_8007A3D8(0x14);
+    audioCreateThread(0x14);
 }
 
 void func_8007963C(s32 unused)

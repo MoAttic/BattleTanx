@@ -28,8 +28,54 @@ void func_800E8768(DmaRegion *arg0) {
     func_8007B208(arg0->flags + 0x198, func_8007B1DC());
 }
 
+#ifdef NON_MATCHING
+#include "game/mapped_data.h"
+#include "shared/bt_player.h"
+#include "span_1000/code_80097038.h"
+
+f32 func_800E87A0(AiUnitContext *context) {
+    PlayerRecord *player;
+    u16 index = context->playerId;
+    CombatUnit *unit;
+    u16 i;
+
+    if (index < playerGetCount()) {
+        player = playerGetRecord(index);
+        for (i = 0; i < 5; i++) {
+            unit = func_800A03B8(player->unitIds[i]);
+            if (unit->visible && unit->value98 != NULL) {
+                return D_800747C4;
+            }
+        }
+    }
+    return 0.0f;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E87A0);
+#endif
+
+#ifdef NON_MATCHING
+f32 func_800E885C(AiUnitContext *context) {
+    PlayerRecord *player;
+    u16 index = context->playerId;
+    CombatUnit *unit;
+    u16 i;
+
+    if (index < playerGetCount()) {
+        player = playerGetRecord(index);
+        for (i = 0; i < 5; i++) {
+            unit = func_800A03B8(player->unitIds[i]);
+            if (unit->visible && unit->value98 != NULL) {
+                return 0.0f;
+            }
+        }
+    }
+    return 1.0f;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E885C);
+#endif
+
 INCLUDE_ASM("span_1000", func_800E8934);
 INCLUDE_ASM("span_1000", func_800E89B8);
 INCLUDE_ASM("span_1000", func_800E8A48);

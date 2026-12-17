@@ -86,7 +86,44 @@ INCLUDE_ASM("span_1000", debugHandleScreenshot);
 void func_8007C298(void) {
 }
 
+#ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+
+typedef struct Record8007C2A0A {
+    u32 value00;
+    u8 reserved04[0x1C8];
+    s32 value1CC;
+} Record8007C2A0A;
+
+void func_8007C2A0(void *arg0) {
+    Record8007C2A0A *arg0Record = arg0;
+    s32 var_v0;
+    u32 temp_v1;
+
+    temp_v1 = arg0Record->value00;
+    if (temp_v1 < 5U) {
+        if ((temp_v1 < 3U) && (temp_v1 != 0)) {
+
+        } else {
+            goto block_5;
+        }
+    } else if (temp_v1 == 6) {
+block_5:
+        func_800A4B2C();
+        func_800A66C8();
+    }
+    var_v0 = 0x12;
+    if (arg0Record->value1CC == 1) {
+        var_v0 = 0x18;
+    }
+    D_auto_801B4AC0 = var_v0;
+    D_auto_801B4AD4 = D_auto_801B4AC0 * 5;
+}
+#else
 INCLUDE_ASM("span_1000", func_8007C2A0);
+#endif
+
 #include "shared/bt_span_1000_code_8007A470.h"
 /* func_8007C33C -- returns 11.
  *

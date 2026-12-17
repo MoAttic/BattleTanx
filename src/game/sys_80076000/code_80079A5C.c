@@ -1,3 +1,8 @@
+#include <ultra64.h>
+#include "game/sys_80076000.h"
+#include "game/sys_8011C210.h"
+#include "span_1000/code_8007963C.h"
+
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
@@ -32,11 +37,15 @@ void func_80079B08(void) {
     func_80079DC8();
     func_8007A004();
     func_8007A178();
-    func_8007A26C();
-    func_8007A36C();
+    audioAllocateFrames();
+    audioDrainQueues();
     func_80079EFC();
     func_80079FA4();
     osStartThread(&D_80152A38);
 }
 
-INCLUDE_ASM("span_1000", func_80079B80);
+
+void func_80079B80(void) {
+    D_80125710 = -1;
+    func_8011B9E0(D_80150350);
+}

@@ -13,7 +13,39 @@ void func_800F2010(EffectKind20 *arg0, s32 *arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+#include "game/mapped_data.h"
+#include "span_1000/code_8008F4EC.h"
+
+typedef struct Record800F2044A {
+    u8 reserved00[0xC];
+    s32 value0C;
+    f32 value10;
+    f32 value14;
+    s32 value18;
+    s32 value1C;
+    s32 value20;
+} Record800F2044A;
+
+void *func_800F2044(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Record800F2044A *temp_v0;
+
+    temp_v0 = func_8008AD10(1U, 0x17, 0x24);
+    if (temp_v0 != NULL) {
+        temp_v0->value14 = (f32) arg0;
+        temp_v0->value10 = (f32) arg1;
+        temp_v0->value20 = arg2;
+        temp_v0->value18 = arg3;
+        temp_v0->value0C = arg4;
+        temp_v0->value1C = func_80106D18((s32) temp_v0, arg0, arg1, -0x55, 0x55, -0x55, 0x55, 4, 0);
+        return temp_v0;
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM("span_1000", func_800F2044);
+#endif
+
 #include "shared/audio_callbacks.h"
 #include "shared/bt_callback_state.h"
 #include "shared/bt_span_1000_code_800F01D0.h"
@@ -84,7 +116,62 @@ void func_800F2630(EffectHeader *owner, Vec3f *position, s16 angle)
 
 INCLUDE_ASM("span_1000", func_800F26B4);
 INCLUDE_ASM("span_1000", func_800F29EC);
+
+#ifdef NON_MATCHING
+typedef struct Record800F29F0A {
+    u8 reserved00[0xC];
+    f32 value0C;
+    f32 value10;
+    f32 value14;
+    f32 value18;
+    f32 value1C;
+    f32 value20;
+    s16 value24;
+    s16 value26;
+    s8 value28;
+    u8 reserved29[0x3];
+    s32 value2C;
+    s32 value30;
+} Record800F29F0A;
+
+typedef struct Record800F29F0B {
+    f32 value00;
+    f32 value04;
+    f32 value08;
+} Record800F29F0B;
+
+s32 func_800F29F0(void *arg0, s32 arg1, s8 arg2, s32 arg3) {
+    Record800F29F0B *arg0Record = arg0;
+    f32 temp_f0;
+    f32 temp_f20;
+    u32 temp_s0;
+    Record800F29F0A *temp_v0;
+
+    temp_v0 = func_8008AD10(1U, 0xE, 0x34);
+    temp_s0 = arg1 & 0xFFFF;
+    if (temp_v0 != NULL) {
+        temp_f20 = D_80074E70;
+        temp_v0->value28 = arg2;
+        temp_f0 = func_800F3AE0(temp_s0) * temp_f20;
+        temp_v0->value1C = (f32) 1e+01f;
+        temp_v0->value18 = temp_f0;
+        temp_v0->value20 = (f32) (func_800F3B40(temp_s0) * temp_f20);
+        temp_v0->value0C = (f32) arg0Record->value00;
+        temp_v0->value10 = (f32) arg0Record->value04;
+        temp_v0->value24 = 0xC8;
+        temp_v0->value26 = 0;
+        temp_v0->value2C = arg3;
+        temp_v0->value30 = -1;
+        temp_v0->value14 = (f32) arg0Record->value08;
+        func_800796F0(0x14, 0);
+        return 0;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800F29F0);
+#endif
+
 INCLUDE_ASM("span_1000", func_800F2AE4);
 INCLUDE_ASM("span_1000", func_800F2D58);
 #include "shared/bt_records.h"
@@ -210,12 +297,69 @@ void func_800F30C8(Unknown800F30C8 *effect, s32 *state) {
     }
     }
 }
-void func_800F3234(Unknown800F3234 *fade) {
+void videoInterpolateFadeColor(Unknown800F3234 *fade) {
     s32 elapsed = fade->value18;
     s32 duration = fade->value14;
 
-    func_8007D430((u8)(fade->value0C + ((fade->value0F - fade->value0C) * elapsed) / duration),
+    videoSetFadeColor((u8)(fade->value0C + ((fade->value0F - fade->value0C) * elapsed) / duration),
                   (u8)(fade->value0D + ((fade->value10 - fade->value0D) * elapsed) / duration),
                   (u8)(fade->value0E + ((fade->value11 - fade->value0E) * elapsed) / duration));
 }
+
+#ifdef NON_MATCHING
+typedef struct Record800F3344A {
+    u8 reserved00[0xC];
+    f32 value0C;
+    f32 value10;
+    f32 value14;
+    f32 value18;
+    f32 value1C;
+    f32 value20;
+    s16 value24;
+    s16 value26;
+    s8 value28;
+    u8 reserved29[0x3];
+    s32 value2C;
+} Record800F3344A;
+
+typedef struct Record800F3344B {
+    f32 value00;
+    f32 value04;
+    f32 value08;
+} Record800F3344B;
+
+s32 func_800F3344(void *arg0, s32 arg1, s8 arg2, s32 arg3) {
+    Record800F3344B *arg0Record = arg0;
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f22;
+    f32 temp_f24;
+    f32 temp_f26;
+    u32 temp_s0;
+    Record800F3344A *temp_v0;
+
+    temp_v0 = func_8008AD10(1U, 0xF, 0x30);
+    temp_s0 = arg1 & 0xFFFF;
+    if (temp_v0 != NULL) {
+        temp_f26 = D_80074ED4;
+        temp_v0->value28 = arg2;
+        temp_f20 = func_800F3AE0(temp_s0);
+        temp_f24 = 3e+01f;
+        temp_f22 = 0.8f;
+        temp_v0->value18 = (f32) (temp_f20 * temp_f24 * (func_800F3880(temp_f26) + temp_f22));
+        temp_v0->value1C = (f32) ((func_800F3880(0.2f) + 0.9f) * 1e+01f);
+        temp_f20_2 = func_800F3B40(temp_s0);
+        temp_v0->value20 = (f32) (temp_f20_2 * temp_f24 * (func_800F3880(temp_f26) + temp_f22));
+        temp_v0->value0C = (f32) arg0Record->value00;
+        temp_v0->value10 = (f32) arg0Record->value04;
+        temp_v0->value26 = 0;
+        temp_v0->value24 = 0x50;
+        temp_v0->value2C = arg3;
+        temp_v0->value14 = (f32) arg0Record->value08;
+        return 0;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800F3344);
+#endif

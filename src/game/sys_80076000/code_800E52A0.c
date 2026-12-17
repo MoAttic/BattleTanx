@@ -1,3 +1,11 @@
+#include <ultra64.h>
+#include "game/ai_commands.h"
+#include "game/mapped_calls.h"
+#include "game/sys_80076000.h"
+#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_800E21E4.h"
+#include "span_1000/code_80097038.h"
+
 #include "include_asm.h"
 
 INCLUDE_ASM("span_1000", func_800E52A0);
@@ -40,8 +48,88 @@ void func_800E5688(UnitPairing *pair, u8 first, u8 second, u8 connected)
 }
 
 INCLUDE_ASM("span_1000", func_800E56B0);
-INCLUDE_ASM("span_1000", func_800E5A70);
+
+typedef struct Record800E5A70A {
+    u8 reserved00[0x364];
+    s32 value364;
+} Record800E5A70A;
+
+void func_800E5A70(void *arg0, s32 arg1) {
+    Record800E5A70A *arg0Record = arg0;
+    if (arg1 != 0) {
+        func_800E986C(arg0, 0x1002U, 1.0f);
+        arg0Record->value364 = func_8007B1DC();
+    }
+}
+
+#ifdef NON_MATCHING
+typedef struct Record800E5AB0A {
+    u8 reserved00[0x1];
+    u8 value01;
+    u8 reserved02[0x34A];
+    void *value34C;
+    u8 reserved350[0x8];
+    u8 value358;
+    u8 reserved359[0xB];
+    s32 value364;
+} Record800E5AB0A;
+
+typedef struct Record800E5AB0B {
+    u8 reserved00[0x8];
+    s32 value08;
+} Record800E5AB0B;
+
+typedef struct Record800E5AB0C {
+    u8 reserved00[0x2E];
+    u16 value2E;
+} Record800E5AB0C;
+
+void func_800E5AB0(void) {
+    s16 temp_v0;
+    s16 var_s1;
+    s32 var_a0;
+    s32 var_v1;
+    Record800E5AB0A *temp_v0_2;
+    Record800E5AB0B *temp_v1;
+    Record800E5AB0C *var_v0;
+
+    var_s1 = 0;
+    var_a0 = 0 << 0x10;
+    do {
+        temp_v0_2 = func_800A03B8(var_a0 >> 0x10);
+        if (temp_v0_2->value01 != 0) {
+            temp_v1 = temp_v0_2->value34C;
+            var_v0 = NULL;
+            if (temp_v1 != NULL) {
+                var_v0 = NULL;
+                if (temp_v1->value08 == 0x1B) {
+                    var_v0 = temp_v1;
+                }
+            }
+            var_v1 = 0;
+            if (var_v0 != NULL) {
+                var_v1 = var_v0->value2E == var_s1;
+            }
+            if (var_v1 != temp_v0_2->value358) {
+                if (var_v1 != 0) {
+                    func_800E986C(temp_v0_2, 0x1002U, 1.0f);
+                    temp_v0_2->value364 = func_8007B1DC();
+                    temp_v0_2->value358 = 1U;
+                } else {
+                    temp_v0_2->value34C = NULL;
+                    temp_v0_2->value358 = 0U;
+                }
+            }
+        }
+        temp_v0 = var_s1 + 1;
+        var_s1 = temp_v0;
+        var_a0 = var_s1 << 0x10;
+    } while (temp_v0 < 0x14);
+}
+#else
 INCLUDE_ASM("span_1000", func_800E5AB0);
+#endif
+
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007A470.h"
 #include "shared/bt_span_1000_code_800E5328.h"
@@ -172,7 +260,7 @@ INCLUDE_ASM("span_1000", func_800E6754);
 s32 func_800E6970(struct ResetState *context)
 {
     PlayerRecord *player = context->owner;
-    func_800E3980(context->unkC, context->unk18, player->objectiveId, 1);
+    func_800E3980(context->selection, context->unk18, player->objectiveId, 1);
     return -1;
 }
 
@@ -180,12 +268,25 @@ s32 func_800E6970(struct ResetState *context)
 #include "span_1000/code_800E9538.h"
 
 s32 func_800E69A4(struct ResetState *arg0) {
-    func_800E3980(arg0->unkC, arg0->unk18, arg0->unk1A, 1);
+    func_800E3980(arg0->selection, arg0->unk18, arg0->unk1A, 1);
     return -1;
 }
 
 INCLUDE_ASM("span_1000", func_800E69D4);
-INCLUDE_ASM("span_1000", func_800E6A30);
+
+typedef struct Record800E6A30A {
+    u8 reserved00[0xC];
+    s32 value0C;
+    u8 reserved10[0x8];
+    s16 value18;
+} Record800E6A30A;
+
+s32 func_800E6A30(void *arg0) {
+    Record800E6A30A *arg0Record = arg0;
+    func_800E3B38(arg0Record->value0C, arg0Record->value18, func_800E3F90(arg0));
+    return -1;
+}
+
 #include "shared/bt_span_1000_code_800E5328.h"
 
 s32 func_800E6A70(void) {
@@ -193,12 +294,20 @@ s32 func_800E6A70(void) {
 }
 
 INCLUDE_ASM("span_1000", func_800E6A78);
-INCLUDE_ASM("span_1000", func_800E6AAC);
+
+s32 func_800E6AAC(struct ResetState *context) {
+    func_800E3480(context->selection);
+    if (context->field40 == 1 && context->params[0] > 0.0f) {
+        historyTruncate(&((SelectionPath *)context->selection)->history, 0);
+    }
+    return -1;
+}
+
 #include "game/sys_80076000.h"
 #include "span_1000/code_800E9538.h"
 
 s32 func_800E6B14(struct ResetState *arg0) {
-    func_800E3554(arg0->unkC + 0x18, arg0->unk18);
+    func_800E3554(arg0->selection + 0x18, arg0->unk18);
     return -1;
 }
 
@@ -207,7 +316,7 @@ INCLUDE_ASM("span_1000", func_800E6B3C);
 
 s32 func_800E6BBC(struct ResetState *context) {
     PlayerRecord *player = context->owner;
-    SelectionState *selection = context->unkC;
+    SelectionState *selection = context->selection;
 
     func_800E3980(selection->command, context->unk18, player->objectiveId, 0);
     return -1;
@@ -215,7 +324,7 @@ s32 func_800E6BBC(struct ResetState *context) {
 #include "shared/bt_span_1000_code_800E21E4.h"
 
 s32 func_800E6BF0(struct ResetState *context) {
-    SelectionState *selection = context->unkC;
+    SelectionState *selection = context->selection;
 
     func_800E3480(selection->command);
     return -1;

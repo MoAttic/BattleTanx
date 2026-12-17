@@ -69,7 +69,7 @@ s32 func_800E6FA8(void) {
 }
 
 s32 func_800E6FB0(struct ResetState *arg0) {
-    func_800E986C(arg0->unk8, 0x1003, 0);
+    func_800E986C(arg0->unit, 0x1003, 0);
     return -1;
 }
 
@@ -120,7 +120,7 @@ INCLUDE_ASM("span_1000", func_800E7168);
 #include "span_1000/code_800E9538.h"
 
 s32 func_800E72FC(struct ResetState *arg0) {
-    func_80099D90(arg0->unk8, 0);
+    func_80099D90(arg0->unit, 0);
     return -1;
 }
 
@@ -144,14 +144,14 @@ s32 func_800E7360(struct ResetState *arg0) {
 
 
 s32 func_800E7380(struct ResetState *context) {
-    u8 *state = context->unkC;
+    u8 *state = context->selection;
 
     state[0x2BA] = 1;
     return -1;
 }
 
 s32 func_800E7394(struct ResetState *context) {
-    u8 *state = context->unkC;
+    u8 *state = context->selection;
 
     state[0x2BA] = 0;
     return -1;
@@ -163,7 +163,7 @@ INCLUDE_ASM("span_1000", func_800E73A4);
 #include "shared/bt_span_1000_code_8007A470.h"
 
 s32 func_800E73BC(struct ResetState *arg0) {
-    func_800E4494(arg0->unk8);
+    func_800E4494(arg0->unit);
     return -1;
 }
 
@@ -171,13 +171,13 @@ s32 func_800E73E0(struct ResetState *context) {
     f32 amount = context->params[0];
     s32 now = func_8007B1DC();
     s32 delay = (amount * D_800746E8) / D_800746EC;
-    CombatUnit *unit = context->unk8;
+    CombatUnit *unit = context->unit;
     unit->deadline = now + delay;
     return -1;
 }
 
 s32 func_800E7448(struct ResetState *context) {
-    CombatUnit *unit = context->unk8;
+    CombatUnit *unit = context->unit;
     unit->deadline = 0;
     return -1;
 }
@@ -185,18 +185,78 @@ s32 func_800E7448(struct ResetState *context) {
 #include "game/sys_80076000.h"
 #include "shared/bt_unit.h"
 s32 func_800E7458(struct ResetState *context) {
-    CombatUnit *unit = context->unk8;
+    CombatUnit *unit = context->unit;
     unit->threshold = unit->health - 1;
     return -1;
 }
 
 s32 func_800E7470(struct ResetState *context) {
-    CombatUnit *unit = context->unk8;
+    CombatUnit *unit = context->unit;
     unit->threshold = unit->health / 2;
     return -1;
 }
 
-INCLUDE_ASM("span_1000", func_800E7490);
-INCLUDE_ASM("span_1000", func_800E7560);
+#ifdef NON_MATCHING
+s32 aiSetHealthThreshold(struct ResetState *context) {
+    CombatUnit *unit;
+
+    f32 low = context->params[0];
+    f32 range = context->params[1] - low;
+    f32 factor = low + range * (1.0f - func_800E9720(context, 0x1000));
+
+    unit = context->unit;
+    if (unit->health > 1000) {
+        unit->threshold = 1000;
+    } else {
+        unit->threshold = (u16)(unit->health * factor);
+    }
+    return -1;
+}
+#else
+INCLUDE_ASM("span_1000", aiSetHealthThreshold);
+#endif
+
+#ifdef NON_MATCHING
+s32 aiSetMaxHealthThreshold(struct ResetState *context) {
+    CombatUnit *unit;
+    f32 health;
+
+    unit = context->unit;
+    health = unit->maxHealth;
+    if (health > 1000.0f) {
+        health = 1000.0f;
+    }
+    unit->threshold = (u16)(health * context->params[0]);
+    return -1;
+}
+#else
+INCLUDE_ASM("span_1000", aiSetMaxHealthThreshold);
+#endif
+
+#ifdef NON_MATCHING
+s32 func_800E75D4(struct ResetState *context) {
+    CombatUnit *unit;
+
+    unit = context->unit;
+    unit->status = (u16)(context->params[0] * 1800.0f);
+    return -1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E75D4);
+#endif
+
+#ifdef NON_MATCHING
+s32 func_800E7628(struct ResetState *context) {
+    CombatUnit *unit;
+
+    f32 low = context->params[0];
+    f32 range = context->params[1] - low;
+    f32 factor = low + range * (1.0f - func_800E9720(context, 0x1000));
+
+    unit = context->unit;
+    unit->status = (u16)(factor * 1800.0f);
+    return -1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E7628);
+#endif

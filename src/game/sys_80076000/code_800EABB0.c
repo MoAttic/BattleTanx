@@ -81,7 +81,7 @@ s32 func_800EAD9C(struct ResetState *context)
     weight1 = D_800749A4;
     func_800E9A00(context, weight0);
     func_800E9A00(context, weight1);
-    func_800E7490(context);
+    aiSetHealthThreshold(context);
     func_800E99D4(context);
     func_800E9A00(context, weight0);
     func_800E9A00(context, weight1);
@@ -96,7 +96,7 @@ s32 func_800EAE30(Unknown800E26DC_2 *context)
 
     weight0 = D_800749A8;
     func_800E9A00(context, weight0);
-    func_800E7560(context);
+    aiSetMaxHealthThreshold(context);
     func_800E99D4(context);
     func_800E9A00(context, weight0);
     func_800E9A00(context, 0.5f);
@@ -107,7 +107,7 @@ s32 func_800EAE30(Unknown800E26DC_2 *context)
 s32 func_800EAEA8(Unknown800E26DC_2 *context)
 {
     func_800E9A00(context, 0.0f);
-    func_800E7560(context);
+    aiSetMaxHealthThreshold(context);
     func_800E99D4(context);
     func_800E9A00(context, 0.1f);
     func_800E9A00(context, 0.25f);
@@ -335,7 +335,15 @@ s32 func_800EB504(struct ResetState *arg0) {
     return -1;
 }
 
-INCLUDE_ASM("span_1000", func_800EB554);
+#include "game/mapped_data.h"
+
+void func_800EB554(s32 arg0) {
+    func_800E9A00((Unknown800E9A00 *)arg0, 100.0f);
+    func_800E76D0(arg0);
+    func_800E99D4(arg0);
+    func_800EA93C(arg0, &D_auto_80136658);
+}
+
 #include "game/sys_80076000.h"
 
 
@@ -738,7 +746,14 @@ s32 func_800EC084(s32 arg0) {
     return -1;
 }
 
-INCLUDE_ASM("span_1000", func_800EC0D4);
+void func_800EC0D4(s32 arg0) {
+    func_800E9A00((Unknown800E9A00 *)arg0, 8.0f);
+    func_800E6C14(arg0);
+    func_800E99D4(arg0);
+    func_800E6FD8(arg0);
+    func_800EA93C(arg0, &D_auto_80137708);
+}
+
 #include "game/sys_80076000.h"
 #include "span_1000/code_800E9538.h"
 
@@ -753,7 +768,14 @@ s32 func_800EC128(struct ResetState *context)
     return func_800EA93C(context, &D_80137730);
 }
 
-INCLUDE_ASM("span_1000", func_800EC17C);
+void func_800EC17C(s32 arg0) {
+    func_800E9A00((Unknown800E9A00 *)arg0, 10.0f);
+    func_800E6C14(arg0);
+    func_800E99D4(arg0);
+    func_800E6FD8(arg0);
+    func_800EA93C(arg0, &D_auto_80137758);
+}
+
 s32 func_800EC1D0(Unknown800E26DC_2 *context)
 {
     func_800E9A00(context, 1.0f);
@@ -762,7 +784,15 @@ s32 func_800EC1D0(Unknown800E26DC_2 *context)
     func_800E6FD8(context);
     return -1;
 }
-INCLUDE_ASM("span_1000", func_800EC218);
+
+void func_800EC218(s32 arg0) {
+    func_800E9A00((Unknown800E9A00 *)arg0, 8.0f);
+    func_800E6C14(arg0);
+    func_800E99D4(arg0);
+    func_800E6FD8(arg0);
+    func_800EA93C(arg0, &D_auto_801377D0);
+}
+
 #include "game/sys_80076000.h"
 #include "span_1000/code_800E9538.h"
 
@@ -777,7 +807,14 @@ s32 func_800EC26C(struct ResetState *context)
     return func_800EA93C(context, &D_801377F8);
 }
 
-INCLUDE_ASM("span_1000", func_800EC2C0);
+void func_800EC2C0(s32 arg0) {
+    func_800E9A00((Unknown800E9A00 *)arg0, 10.0f);
+    func_800E6C14(arg0);
+    func_800E99D4(arg0);
+    func_800E6FD8(arg0);
+    func_800EA93C(arg0, &D_auto_80137820);
+}
+
 #include "span_1000/code_800E9538.h"
 #include "game/sys_80076000.h"
 

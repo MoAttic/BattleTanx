@@ -1,3 +1,6 @@
+#include <ultra64.h>
+#include "shared/bt_span_1000_code_8007EBA0.h"
+
 #include "include_asm.h"
 
 #include <ultra64.h>
@@ -120,4 +123,38 @@ Unknown800AB15C *func_800AB15C(void)
     }
     return 0;
 }
-INCLUDE_ASM("span_1000", func_800AB1A0);
+
+typedef struct Record800AB1A0A {
+    u8 reserved00[0x4];
+    void *value04;
+    u8 reserved08[0x1C];
+    void *value24;
+} Record800AB1A0A;
+
+typedef struct Record800AB1A0B {
+    s32 value00;
+    s32 value04;
+} Record800AB1A0B;
+
+typedef struct Record800AB1A0C {
+    s32 value00;
+    void *value04;
+} Record800AB1A0C;
+
+void func_800AB1A0(void) {
+    Record800AB1A0A *temp_v0;
+    void *temp_v1;
+    Record800AB1A0C *temp_v1_2;
+
+    temp_v0 = func_8007F060();
+    if (temp_v0->value24 != NULL) {
+        temp_v1 = temp_v0->value04;
+        temp_v0->value04 = (void *) (temp_v1 + 8);
+        ((Record800AB1A0B *)temp_v1)->value00 = 0xB8000000;
+        ((Record800AB1A0B *)temp_v1)->value04 = 0;
+        temp_v1_2 = temp_v0->value24;
+        temp_v1_2->value00 = 0x06010000;
+        temp_v1_2->value04 = (void *) temp_v0->value04;
+        temp_v0->value24 = NULL;
+    }
+}

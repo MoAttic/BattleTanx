@@ -40,7 +40,7 @@ extern void func_800E566C(void *record);
 extern f32 D_800749A8;
 extern void func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 extern f64 D_80074DF8;
-extern void func_8007D430(s32 r, s32 g, s32 b);
+#include "game/video_fade.h"
 extern Unknown80105290 D_80142904[48];
 extern char D_80075424[];
 extern char D_80075428[];

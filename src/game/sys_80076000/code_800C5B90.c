@@ -5,12 +5,7 @@ INCLUDE_ASM("span_1000", func_800C5C60);
 INCLUDE_ASM("span_1000", func_800C7D74);
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-extern s32 func_80096920(s32 controller, s32 repeat);
-extern void func_800C80E0(void);
-extern s32 D_80134010[];
-extern u8 D_80135773;
-extern s32 D_80327EE8;
-extern s32 D_80327EF0;
+#include "span_1000/code_800ABFD0.h"
 s32 func_800C7FC0(void);
 s32 func_800C7FC0(void)
 {

@@ -2,10 +2,7 @@
 
 #ifdef NON_MATCHING
 #include <ultra64.h>
-extern u32 D_80145DA8;
-extern s32 D_A4500008;
-extern s32 D_A4500010;
-extern s32 D_A4500014;
+#include "sdk/io_registers.h"
 
 s32 osAiSetFrequency(u32 arg0) {
     s32 var_a2;

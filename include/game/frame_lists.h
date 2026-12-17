@@ -10,7 +10,10 @@ typedef struct FrameSlot {
 typedef struct FrameLists {
     u8 reserved00[0x90];
     FrameSlot slots[2];
-    u8 reservedC0[8];
+    volatile s16 available;
+    volatile s16 rendering;
+    volatile s16 queued;
+    volatile s16 displayed;
     s32 stride;
     u16 *pixels;
     u16 index;

@@ -102,7 +102,25 @@ void func_800C3F00(void) {
     D_80132EF0 = 1;
 }
 
+#ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+
+void func_800C4090(void) {
+    u32 *offsets = (u32 *)D_803275F4;
+    u8 *palette = D_803275F4 + offsets[1];
+
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, 255);
+    gDPLoadTLUT_pal256(D_803276D4++, palette);
+    func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0x114, 0xD2, 0x20, 0x20, 0x16, 0xF, 0x114, 0xD2, 0, 0, D_800735A0, D_800735A0);
+}
+#else
 INCLUDE_ASM("span_1000", func_800C4090);
+#endif
+
 INCLUDE_ASM("span_1000", func_800C4254);
 INCLUDE_ASM("span_1000", func_800C4AE0);
 #include "span_1000/code_800ABFD0.h"

@@ -1,3 +1,8 @@
+#include <ultra64.h>
+#include "game/mapped_calls.h"
+#include "game/sys_80076000.h"
+#include "shared/bt_player.h"
+
 #include "include_asm.h"
 
 #include <ultra64.h>
@@ -50,7 +55,15 @@ INCLUDE_RODATA("span_1000", D_800712F8);
 INCLUDE_RODATA("span_1000", D_80071340);
 INCLUDE_RODATA("span_1000", D_80071348);
 INCLUDE_RODATA("span_1000", D_80071350);
-INCLUDE_ASM("span_1000", func_8007C678);
+
+void func_8007C678(void) {
+    D_8012578C = 8;
+    func_80085E18();
+    if (func_800EC390() != 0) {
+        func_80078814(&playerGetRecord(0)->camera);
+    }
+}
+
 #include "game/sys_80076000.h"
 
 

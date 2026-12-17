@@ -22,7 +22,7 @@ struct CombatUnit;
 
 extern s32 D_801502E0;
 
-extern s32 func_8007A3D8(s32);
+extern void audioCreateThread(s32 priority);
 
 extern s32 func_80079C20(s32);
 extern void func_80079B08();
@@ -638,8 +638,8 @@ extern s32 D_80137670;
 int func_800A70BC(EffectKind15 *node);
 
 int func_8007A004();
-int func_8007A26C(void);
-int func_8007A36C();
+int audioAllocateFrames(void);
+void audioDrainQueues(void);
 s32 func_80079DC8();
 s32 func_80079FA4();
 s32 func_8007A178();
@@ -872,7 +872,7 @@ void func_8007D2A0(u32 id);
 
 extern void func_800790EC(void *scheduler);
 extern void func_800792C8(void *scheduler);
-extern void func_80079474(void *scheduler);
+extern void schedulerRequestGraphics(void *scheduler);
 struct Scheduler;
 void func_80078F70(struct Scheduler *scheduler);
 
@@ -1257,8 +1257,8 @@ s32 func_800E70DC(struct ResetState *);
 s32 func_800E73A4(struct ResetState *);
 s32 func_800E73E0(struct ResetState *);
 s32 func_800E7458(struct ResetState *);
-s32 func_800E7490(struct ResetState *);
-s32 func_800E7560(struct ResetState *);
+s32 aiSetHealthThreshold(struct ResetState *);
+s32 aiSetMaxHealthThreshold(struct ResetState *);
 s32 func_800E7628(struct ResetState *);
 s32 func_800E76D0(struct ResetState *);
 extern s32 func_800EB71C(Unknown800E26DC_2 *context);

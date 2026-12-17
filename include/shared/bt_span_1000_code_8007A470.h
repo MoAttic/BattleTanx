@@ -22,7 +22,7 @@ extern s32 func_8007AAA0(void);
 extern void func_8007C298(void);
 
 
-extern s32 func_8007AAB0(void);
+extern s32 playerGetCount(void);
 
 
 extern int func_8007AAC0(void);

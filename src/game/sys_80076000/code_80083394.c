@@ -1,3 +1,11 @@
+#include <ultra64.h>
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "game/sys_80076000.h"
+#include "shared/bt_span_1000_code_8007A470.h"
+#include "span_1000/code_8008011C.h"
+#include "span_1000/code_800824E4.h"
+
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_800824E4.h"
@@ -315,7 +323,69 @@ void func_80083F04(Scene *level)
     }
 }
 
+#ifdef NON_MATCHING
+typedef struct Record8008463CA {
+    u8 reserved00[0x20];
+    f32 value20;
+    f32 value24;
+} Record8008463CA;
+
+typedef struct Record8008463CB {
+    f32 value00;
+    f32 value04;
+} Record8008463CB;
+
+void func_8008463C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, s32 arg6) {
+    f32 temp_f0;
+    f32 temp_f2;
+    s32 temp_v0;
+    s32 var_a0;
+    s32 var_s0;
+    s32 var_s1;
+    s32 var_v0;
+    Record8008463CA *temp_a2;
+    void *var_v1;
+
+    temp_v0 = func_8007AAA0();
+    var_s0 = 0;
+    if (temp_v0 > 0) {
+        var_s1 = 0x584;
+        do {
+            var_a0 = 0;
+            temp_a2 = arg0 + var_s1;
+            var_v1 = arg5;
+loop_3:
+            temp_f2 = temp_a2->value24 - ((Record8008463CB *)var_v1)->value04;
+            temp_f0 = temp_a2->value20 - ((Record8008463CB *)var_v1)->value00;
+            var_v0 = 0;
+            if (((temp_f2 * temp_f2) + (temp_f0 * temp_f0)) < (f32) D_801C9174) {
+                var_v0 = 1;
+            }
+            var_a0 += 1;
+            if (var_v0 != 0) {
+                if (func_800942A8(arg5, arg6, temp_a2) == 0) {
+                    func_800824E4(arg0, arg1, arg2, 0, arg3, arg4, var_s0);
+                    var_s0 += 1;
+                } else {
+                    goto block_9;
+                }
+            } else {
+                var_v1 += 8;
+                if (var_a0 >= 4) {
+block_9:
+                    var_s0 += 1;
+                } else {
+                    goto loop_3;
+                }
+            }
+            var_s1 += 0x2C;
+        } while (var_s0 < temp_v0);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8008463C);
+#endif
+
 #include "game/sys_80076000.h"
 static inline s32 within_radius(f32 px, f32 py, f32 x, f32 y) {
     f32 dy = y - py;
@@ -389,8 +459,110 @@ void func_800849B0(Scene *level, s32 arg1, void *arg2, s32 arg3, s32 arg4, u8 ma
     }
 }
 
+#ifdef NON_MATCHING
+typedef struct Record80084A74A {
+    f32 value00;
+    f32 value04;
+} Record80084A74A;
+
+typedef struct Record80084A74B {
+    u8 reserved00[0x20];
+    f32 value20;
+    f32 value24;
+} Record80084A74B;
+
+void func_80084A74(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) {
+    Record80084A74A *arg5Record = arg5;
+    f32 temp_f0;
+    f32 temp_f12;
+    f32 temp_f14;
+    f32 temp_f2;
+    s32 temp_v0;
+    s32 var_s0;
+    s32 var_s1;
+    s32 var_v0;
+    Record80084A74B *temp_a2;
+
+    temp_v0 = func_8007AAA0();
+    var_s0 = 0;
+    if (temp_v0 > 0) {
+        var_s1 = 0x584;
+        do {
+            temp_f12 = arg5Record->value04;
+            temp_a2 = arg0 + var_s1;
+            temp_f0 = temp_a2->value24 - temp_f12;
+            temp_f14 = arg5Record->value00;
+            temp_f2 = temp_a2->value20 - temp_f14;
+            var_v0 = 0;
+            if (((temp_f0 * temp_f0) + (temp_f2 * temp_f2)) < (f32) D_801C9174) {
+                var_v0 = 1;
+            }
+            if ((var_v0 != 0) && (func_800940AC(temp_f12, temp_f14, temp_a2) == 0)) {
+                func_800824E4(arg0, arg1, arg2, 0, arg3, arg4, var_s0);
+            }
+            var_s0 += 1;
+            var_s1 += 0x2C;
+        } while (var_s0 < temp_v0);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80084A74);
+#endif
+
+#ifdef NON_MATCHING
+typedef struct Record80084B90A {
+    f32 value00;
+    f32 value04;
+} Record80084B90A;
+
+typedef struct Record80084B90B {
+    u8 reserved00[0x20];
+    f32 value20;
+    f32 value24;
+} Record80084B90B;
+
+void func_80084B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, u8 arg6) {
+    Record80084B90A *arg5Record = arg5;
+    f32 temp_f0;
+    f32 temp_f12;
+    f32 temp_f14;
+    f32 temp_f2;
+    s32 temp_v0;
+    s32 var_s0;
+    s32 var_s1;
+    s32 var_v0;
+    Record80084B90B *temp_a2;
+
+    temp_v0 = func_8007AAA0();
+    var_s0 = 0;
+    if (temp_v0 > 0) {
+        var_s1 = 0x584;
+        do {
+            if (arg6 & 0xFF) {
+                temp_a2 = arg0 + var_s1;
+                if ((1 << var_s0) != 0) {
+                    temp_f12 = arg5Record->value04;
+                    temp_f0 = temp_a2->value24 - temp_f12;
+                    temp_f14 = arg5Record->value00;
+                    temp_f2 = temp_a2->value20 - temp_f14;
+                    var_v0 = 0;
+                    if (((temp_f0 * temp_f0) + (temp_f2 * temp_f2)) < (f32) D_801C9174) {
+                        var_v0 = 1;
+                    }
+                    if ((var_v0 != 0) && (func_800940AC(temp_f12, temp_f14, temp_a2) == 0)) {
+                        func_800824E4(arg0, arg1, arg2, 0, arg3, arg4, var_s0);
+                    }
+                }
+            }
+            var_s0 += 1;
+            var_s1 += 0x2C;
+        } while (var_s0 < temp_v0);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80084B90);
+#endif
+
 #include "game/sys_80076000.h"
 static inline s32 level_point_in_radius(f32 y, f32 x, SceneView *view) {
     f32 dy = view->x - y;
@@ -413,7 +585,65 @@ void func_80084CC4(Scene *scene, s32 model, void *matrix, void *anchor, s32 laye
     }
 }
 
+#ifdef NON_MATCHING
+typedef struct Record80084DF4A {
+    f32 value00;
+    f32 value04;
+} Record80084DF4A;
+
+typedef struct Record80084DF4B {
+    u8 reserved00[0x20];
+    f32 value20;
+    f32 value24;
+} Record80084DF4B;
+
+void func_80084DF4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, void *arg8, f32 arg9) {
+    Record80084DF4A *arg8Record = arg8;
+    s32 sp2C;
+    f32 temp_f0;
+    f32 temp_f12;
+    f32 temp_f14;
+    f32 temp_f2;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_s0;
+    s32 var_s1;
+    s32 var_s2;
+    s32 var_v0;
+    Record80084DF4B *temp_a3;
+
+    var_s2 = 0;
+    sp2C = arg1;
+    temp_v0 = func_8007AAA0();
+    var_s0 = 0;
+    if (temp_v0 > 0) {
+        var_s1 = 0x584;
+        do {
+            temp_f12 = arg8Record->value04;
+            temp_a3 = arg0 + var_s1;
+            temp_f0 = temp_a3->value24 - temp_f12;
+            temp_f14 = arg8Record->value00;
+            temp_f2 = temp_a3->value20 - temp_f14;
+            var_v0 = 0;
+            if (((temp_f0 * temp_f0) + (temp_f2 * temp_f2)) < (f32) D_801C9174) {
+                var_v0 = 1;
+            }
+            if ((var_v0 != 0) && (func_800941E0(temp_f12, temp_f14, arg9, temp_a3) == 0)) {
+                var_s2 |= 1 << var_s0;
+            }
+            var_s0 += 1;
+            var_s1 += 0x2C;
+        } while (var_s0 < temp_v0);
+    }
+    temp_v0_2 = var_s2 & 0xFF;
+    if (temp_v0_2 != 0) {
+        func_80082D60(arg0, sp2C, arg2, arg3, arg4, arg5, arg6, arg7, temp_v0_2);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80084DF4);
+#endif
+
 #include "game/sys_80076000.h"
 
 void func_80084F4C(void *table, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
@@ -506,7 +736,47 @@ nextCommand:
     }
 }
 
+#ifdef NON_MATCHING
+typedef struct Record800853C8A {
+    s32 value00;
+    s32 value04;
+} Record800853C8A;
+
+void func_800853C8(void *arg0, s32 arg1) {
+    s32 *var_a1;
+    s32 *var_a2;
+    s32 temp_t1;
+    s32 var_t0;
+    void *var_a0;
+
+    var_a0 = arg0;
+    if (arg1 > 0) {
+        temp_t1 = (arg1 * 8) + var_a0;
+loop_2:
+        if (((Record800853C8A *)var_a0)->value00 != 0xB8000000) {
+            var_t0 = 0;
+            var_a2 = &D_80125860;
+            var_a1 = &D_801258D8;
+            do {
+                if ((((Record800853C8A *)var_a1)->value00 == ((Record800853C8A *)var_a0)->value00) && (((Record800853C8A *)var_a1)->value04 == ((Record800853C8A *)var_a0)->value04)) {
+                    ((Record800853C8A *)var_a0)->value00 = (s32) ((Record800853C8A *)var_a2)->value00;
+                    ((Record800853C8A *)var_a0)->value04 = (s32) ((Record800853C8A *)var_a2)->value04;
+                }
+                var_a2 += 2;
+                var_t0 += 1;
+                var_a1 += 2;
+            } while (var_t0 < 0xF);
+            var_a0 += 8;
+            if ((s32) var_a0 < temp_t1) {
+                goto loop_2;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800853C8);
+#endif
+
 #include "shared/bt_span_1000_code_800824E4.h"
 
 /* func_80085460 -- does nothing.
@@ -529,9 +799,108 @@ void func_80085468(void) {
 
 INCLUDE_ASM("span_1000", func_80085470);
 INCLUDE_ASM("span_1000", func_80085978);
+
+#ifdef NON_MATCHING
+typedef struct Record80085B4CA {
+    u8 reserved00[0x5A4];
+    f32 value5A4;
+    f32 value5A8;
+} Record80085B4CA;
+
+s32 func_80085B4C(s32 soundId, f32 x, f32 z) {
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f2;
+    f32 var_f20;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_a0;
+    void *var_v1;
+
+    temp_v0_2 = func_8007AAA0();
+    var_f20 = 0.0f;
+    var_a0 = 0;
+    if (temp_v0_2 > 0) {
+        var_v1 = D_801C9170;
+        do {
+            temp_f0 = x - ((Record80085B4CA *)var_v1)->value5A8;
+            temp_f2 = z - ((Record80085B4CA *)var_v1)->value5A4;
+            temp_f0_2 = (f32) (D_80071520 / (((f64) ((temp_f0 * temp_f0) + (temp_f2 * temp_f2)) * D_80071518) + D_80071520));
+            if (var_f20 < temp_f0_2) {
+                var_f20 = temp_f0_2;
+            }
+            var_a0 += 1;
+            var_v1 += 0x2C;
+        } while (var_a0 < temp_v0_2);
+    }
+    if (!(0.2 < (f64) var_f20)) {
+        return -1;
+    }
+    temp_v0 = func_800796F0(soundId, 0);
+    func_800799D0(temp_v0, (s16) (s32) (var_f20 * 28672.0f));
+    return temp_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_80085B4C);
+#endif
+
+#ifdef NON_MATCHING
+typedef struct Record80085C68A {
+    u8 reserved00[0x5A4];
+    f32 value5A4;
+    f32 value5A8;
+} Record80085C68A;
+
+void func_80085C68(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f2;
+    f32 var_f20;
+    s32 temp_v0;
+    s32 var_a0;
+    void *var_v1;
+
+    temp_v0 = func_8007AAA0();
+    var_f20 = 0.0f;
+    var_a0 = 0;
+    if (temp_v0 > 0) {
+        var_v1 = D_801C9170;
+        do {
+            temp_f0 = arg1 - ((Record80085C68A *)var_v1)->value5A8;
+            temp_f2 = arg2 - ((Record80085C68A *)var_v1)->value5A4;
+            temp_f0_2 = (f32) (1.0 / (((f64) ((temp_f0 * temp_f0) + (temp_f2 * temp_f2)) * D_80071538) + 1.0));
+            if (var_f20 < temp_f0_2) {
+                var_f20 = temp_f0_2;
+            }
+            var_a0 += 1;
+            var_v1 += 0x2C;
+        } while (var_a0 < temp_v0);
+    }
+    if (0.2 < (f64) var_f20) {
+        func_800799D0(func_800796F0(arg0, 0), (s16) (s32) (arg3 * var_f20 * 28672.0f));
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80085C68);
-INCLUDE_ASM("span_1000", func_80085D84);
+#endif
+
+typedef struct Record80085D84A {
+    f32 value00;
+    f32 value04;
+    f32 value08;
+    f32 value0C;
+} Record80085D84A;
+
+s32 func_80085D84(f32 arg0, f32 arg1) {
+    s32 var_v0;
+
+    var_v0 = 0;
+    if ((((Record80085D84A *)D_801C9170)->value00 < arg0) && (arg0 < ((Record80085D84A *)D_801C9170)->value08) && (((Record80085D84A *)D_801C9170)->value04 < arg1) && (arg1 < ((Record80085D84A *)D_801C9170)->value0C)) {
+        var_v0 = 1;
+    }
+    return var_v0;
+}
+
 INCLUDE_ASM("span_1000", func_80085DE4);
 INCLUDE_ASM("span_1000", func_80085E18);
 #include "game/sys_80076000.h"
@@ -550,4 +919,3 @@ void func_800862E8(void) {
         D_801C9174 = D_80125858 * D_80125858;
     }
 }
-

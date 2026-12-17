@@ -1,7 +1,95 @@
 #include "include_asm.h"
 #include "shared/bt_span_1000_code_8008B1F0.h"
 
+#ifdef NON_MATCHING
+#include <ultra64.h>
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "game/sys_80076000.h"
+#include "shared/bt_player.h"
+#include "shared/bt_span_1000_code_8007A470.h"
+#include "span_1000/code_80097038.h"
+
+typedef struct Record800A1170A {
+    u8 reserved00[0x1AE];
+    u8 value1AE;
+} Record800A1170A;
+
+typedef struct Record800A1170B {
+    u8 reserved00[0xD];
+    u8 value0D;
+    u8 reserved0E[0xE];
+    f32 value1C;
+    f32 value20;
+    u8 reserved24[0xA];
+    s16 value2E;
+} Record800A1170B;
+
+typedef struct Record800A1170C {
+    u8 reserved00[0x1];
+    u8 value01;
+    u8 reserved02[0x22];
+    f32 value24;
+    u8 reserved28[0x4];
+    f32 value2C;
+} Record800A1170C;
+
+void func_800A1170(void *arg0) {
+    Record800A1170B *arg0Record = arg0;
+    f32 temp_f0;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 var_f20;
+    s16 *temp_v0_2;
+    s16 *var_s1;
+    s16 var_s6;
+    s32 temp_v0;
+    s32 var_s2;
+    s32 var_s3;
+    Record800A1170C *temp_v0_3;
+
+    var_f20 = D_80072C78;
+    temp_v0 = playerGetCount();
+    var_s6 = 0xFF;
+    var_s3 = 0;
+    if (temp_v0 > 0) {
+        do {
+            temp_v0_2 = playerGetRecord(var_s3 & 0xFFFF);
+            if (((Record800A1170A *)temp_v0_2)->value1AE != arg0Record->value0D) {
+                var_s2 = 0;
+                var_s1 = temp_v0_2;
+                do {
+                    temp_v0_3 = func_800A03B8(*var_s1);
+                    if (temp_v0_3->value01 == 0) {
+                        var_s2 += 1;
+                    } else {
+                        var_s2 += 1;
+                        if (func_8009FB8C(temp_v0_3) != 0) {
+                            temp_f2 = temp_v0_3->value24 - arg0Record->value20;
+                            temp_f0 = temp_v0_3->value2C - arg0Record->value1C;
+                            temp_f2_2 = (temp_f2 * temp_f2) + (temp_f0 * temp_f0);
+                            if (temp_f2_2 < var_f20) {
+                                var_f20 = temp_f2_2;
+                                var_s6 = *var_s1;
+                            }
+                        }
+                    }
+                    var_s1 += 1;
+                } while (var_s2 < 5);
+            }
+            var_s3 += 1;
+        } while ((var_s3 & 0xFFFF) < temp_v0);
+    }
+    if ((f32) (s32) ((f32) (D_80125858 * D_80125858) * 0.92f) < var_f20) {
+        arg0Record->value2E = 0xFF;
+        return;
+    }
+    arg0Record->value2E = var_s6;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A1170);
+#endif
+
 #include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_span_1000_code_80107168.h"
 #include <ultra64.h>

@@ -36,5 +36,59 @@ void func_800F46C8(Unknown800F46C8 *extents, Vec3f *center, Vec3f *corners) {
     corners[2].y = corners[3].y = center->y + halfHeight;
 }
 INCLUDE_ASM("span_1000", func_800F4794);
+
+#ifdef NON_MATCHING
+typedef struct Record800F4DFCA {
+    s32 value00;
+    s32 value04;
+    s32 value08;
+} Record800F4DFCA;
+
+typedef struct Record800F4DFCB {
+    u8 reserved00[0x4];
+    s32 value04;
+    s32 value08;
+} Record800F4DFCB;
+
+typedef struct Record800F4DFCC {
+    u8 reserved00[0x4];
+    s32 value04;
+} Record800F4DFCC;
+
+void func_800F4DFC(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
+    void *temp_t1;
+    void *temp_t1_2;
+    void *temp_t1_3;
+    void *temp_t1_4;
+    void *temp_t1_5;
+    void *temp_t1_6;
+    void *temp_t1_7;
+
+    temp_t1 = *arg0;
+    temp_t1_2 = temp_t1 + 8;
+    temp_t1_3 = temp_t1_2 + 8;
+    temp_t1_4 = temp_t1_3 + 8;
+    temp_t1_5 = temp_t1_4 + 8;
+    temp_t1_6 = temp_t1_5 + 8;
+    temp_t1_7 = temp_t1_6 + 8;
+    ((Record800F4DFCA *)temp_t1)->value00 = 0xE7000000;
+    ((Record800F4DFCA *)temp_t1)->value04 = 0;
+    ((Record800F4DFCA *)temp_t1)->value08 = 0xFCFFFFFF;
+    ((Record800F4DFCB *)temp_t1_2)->value04 = 0xFFFDF6FB;
+    ((Record800F4DFCB *)temp_t1_2)->value08 = 0xB900031D;
+    ((Record800F4DFCB *)temp_t1_3)->value04 = 0x504240;
+    ((Record800F4DFCB *)temp_t1_3)->value08 = 0xFA000101;
+    ((Record800F4DFCB *)temp_t1_4)->value04 = (s32) ((arg5 << 0x18) | ((arg6 & 0xFF) << 0x10) | ((arg7 & 0xFF) << 8) | (arg8 & 0xFF));
+    ((Record800F4DFCB *)temp_t1_4)->value08 = (s32) (((((arg1 + arg3) * 4) & 0xFFF) << 0xC) | ((((arg2 + arg4) * 4) & 0xFFF) | 0xE4000000));
+    ((Record800F4DFCB *)temp_t1_5)->value04 = (s32) ((((arg1 * 4) & 0xFFF) << 0xC) | ((arg2 * 4) & 0xFFF));
+    ((Record800F4DFCB *)temp_t1_5)->value08 = 0xB4000000;
+    ((Record800F4DFCB *)temp_t1_6)->value04 = 0;
+    ((Record800F4DFCB *)temp_t1_6)->value08 = 0xB3000000;
+    ((Record800F4DFCC *)temp_t1_7)->value04 = 0x04000400;
+    *arg0 = temp_t1_7 + 8;
+}
+#else
 INCLUDE_ASM("span_1000", func_800F4DFC);
+#endif
+
 INCLUDE_ASM("span_1000", func_800F4F60);

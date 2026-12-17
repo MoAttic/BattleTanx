@@ -124,6 +124,10 @@ block_5:
 }
 
 #ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "shared/bt_span_1000_code_8007A470.h"
+
 #include "game/sys_80076000.h"
 s32 func_800CF454(void) {
     s32 var_a0;
@@ -159,9 +163,129 @@ INCLUDE_ASM("span_1000", func_800CF454);
 #endif
 INCLUDE_ASM("span_1000", func_800CF4C0);
 INCLUDE_ASM("span_1000", func_800CFEB0);
+
+#ifdef NON_MATCHING
+typedef struct Record800D05DCA {
+    s32 value00;
+    s32 value04;
+    s8 value08;
+    u8 reserved09[0x3];
+    s32 value0C;
+    s32 value10;
+    s16 value14;
+    s8 value16;
+    u8 reserved17[0x2];
+    s8 value19;
+} Record800D05DCA;
+
+typedef struct Record800D05DCB {
+    s32 value00;
+    s32 value04;
+    s32 value08;
+    s32 value0C;
+} Record800D05DCB;
+
+void func_800D05DC(void) {
+    s32 *var_a2;
+    s32 *var_s0;
+    void *temp_a3;
+    void *temp_s0;
+
+    ((Record800D05DCA *)D_80134E78)->value08 = 1;
+    ((Record800D05DCA *)D_80134E78)->value00 = 0x42A;
+    ((Record800D05DCA *)D_80134E78)->value04 = 0x42A;
+    ((Record800D05DCA *)D_80134E78)->value16 = 0;
+    ((Record800D05DCA *)D_80134E78)->value0C = 0;
+    ((Record800D05DCA *)D_80134E78)->value14 = 0;
+    ((Record800D05DCA *)D_80134E78)->value19 = 0;
+    temp_s0 = D_80134E78;
+    ((Record800D05DCA *)D_80134E78)->value10 = 9;
+    var_a2 = func_80096768(0);
+    temp_a3 = var_a2 + 0x40;
+    var_s0 = temp_s0 + 0x24;
+    do {
+        ((Record800D05DCB *)var_s0)->value00 = ((Record800D05DCB *)var_a2)->value00;
+        ((Record800D05DCB *)var_s0)->value04 = (s32) ((Record800D05DCB *)var_a2)->value04;
+        ((Record800D05DCB *)var_s0)->value08 = (s32) ((Record800D05DCB *)var_a2)->value08;
+        ((Record800D05DCB *)var_s0)->value0C = (s32) ((Record800D05DCB *)var_a2)->value0C;
+        var_a2 += 4;
+        var_s0 += 4;
+    } while (var_a2 != temp_a3);
+    *var_s0 = *var_a2;
+}
+#else
 INCLUDE_ASM("span_1000", func_800D05DC);
+#endif
+
 INCLUDE_ASM("span_1000", func_800D0690);
+
+#ifdef NON_MATCHING
+typedef struct Record800D0828A {
+    u8 reserved00[0x8];
+    s8 value08;
+    u8 reserved09[0x3];
+    s32 value0C;
+    s32 value10;
+    s16 value14;
+    u8 value16;
+    u8 value17;
+    u8 value18;
+    u8 value19;
+    u8 value1A;
+    u8 value1B;
+    s32 value1C;
+    s32 value20;
+} Record800D0828A;
+
+typedef struct Record800D0828B {
+    s32 value00;
+    s32 value04;
+    s32 value08;
+    s32 value0C;
+} Record800D0828B;
+
+s32 func_800D0828(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 *arg5) {
+    s32 *var_a2;
+    s32 *var_t3;
+    s32 temp_a0;
+    s32 temp_a1;
+    s32 temp_a3;
+
+    var_t3 = arg5;
+    ((Record800D0828A *)D_80134E78)->value08 = arg0;
+    ((Record800D0828A *)D_80134E78)->value16 = (u8) D_80134E64;
+    ((Record800D0828A *)D_80134E78)->value0C = arg1;
+    ((Record800D0828A *)D_80134E78)->value10 = arg2;
+    ((Record800D0828A *)D_80134E78)->value14 = arg3;
+    ((Record800D0828A *)D_80134E78)->value17 = (u8) D_80134E65;
+    ((Record800D0828A *)D_80134E78)->value1C = (s32) D_80125790;
+    ((Record800D0828A *)D_80134E78)->value20 = (s32) D_80125794;
+    ((Record800D0828A *)D_80134E78)->value18 = (u8) D_80134E66;
+    ((Record800D0828A *)D_80134E78)->value1A = (u8) D_80134E67;
+    ((Record800D0828A *)D_80134E78)->value1B = (u8) D_80134E69;
+    ((Record800D0828A *)D_80134E78)->value19 = arg4;
+    temp_a3 = var_t3 + 0x40;
+    var_a2 = D_80134E78 + 0x24;
+    do {
+        temp_a0 = ((Record800D0828B *)var_t3)->value08;
+        temp_a1 = ((Record800D0828B *)var_t3)->value0C;
+        ((Record800D0828B *)var_a2)->value00 = ((Record800D0828B *)var_t3)->value00;
+        ((Record800D0828B *)var_a2)->value04 = (s32) ((Record800D0828B *)var_t3)->value04;
+        ((Record800D0828B *)var_a2)->value08 = temp_a0;
+        ((Record800D0828B *)var_a2)->value0C = temp_a1;
+        var_t3 += 4;
+        var_a2 += 4;
+    } while (var_t3 != temp_a3);
+    *var_a2 = *var_t3;
+    if (func_800D0690(temp_a0, temp_a1, var_a2, temp_a3) != 0) {
+        func_800D0940();
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800D0828);
+#endif
+
 #include "game/sys_80076000.h"
 
 
@@ -231,7 +355,44 @@ done:
     return var_a3;
 }
 
+#ifdef NON_MATCHING
+typedef struct Record800D0B0CA {
+    u8 reserved00[0x16];
+    u8 value16;
+    u8 value17;
+    u8 value18;
+    u8 reserved19[0x1];
+    u8 value1A;
+    u8 value1B;
+    s32 value1C;
+    s32 value20;
+} Record800D0B0CA;
+
+s32 func_800D0B0C(void) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = func_800A9850(D_8032815C, D_8032816C, &D_auto_80328180);
+    D_80328160 = temp_v0;
+    var_v0 = -1;
+    if (temp_v0 == 0) {
+        D_80134E64 = ((Record800D0B0CA *)D_80134E78)->value16;
+        D_80125790 = ((Record800D0B0CA *)D_80134E78)->value1C;
+        D_80125794 = ((Record800D0B0CA *)D_80134E78)->value20;
+        D_80134E65 = ((Record800D0B0CA *)D_80134E78)->value17;
+        D_80134E66 = ((Record800D0B0CA *)D_80134E78)->value18;
+        D_80134E67 = ((Record800D0B0CA *)D_80134E78)->value1A;
+        D_80134E5C = 0;
+        D_80134E58 = 1;
+        D_80134E69 = ((Record800D0B0CA *)D_80134E78)->value1B;
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800D0B0C);
+#endif
+
 #include "game/sys_80076000.h"
 s32 func_800D0BD4(void) {
     s32 temp_v0;
@@ -290,4 +451,3 @@ void func_800D0CB4(s32 arg0) {
     }
     D_80328150 = var_a0;
 }
-

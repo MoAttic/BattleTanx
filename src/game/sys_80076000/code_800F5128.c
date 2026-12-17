@@ -45,7 +45,7 @@ void func_800F5178(void) {
 #ifdef NON_MATCHING
 #include <ultra64.h>
 #include "span_1000/code_800F45C8.h"
-extern u32 D_8035DBF8;
+#include "game/frame_state.h"
 
 void func_800F5264(s32 arg0) {
     s32 *temp_a0;
@@ -170,9 +170,6 @@ INCLUDE_ASM("span_1000", func_800F58A0);
 #endif
 #ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_800F45C8.h"
-extern u8 *D_803620FC;
-extern s32 D_80362104;
-extern u32 D_80362108;
 
 int func_800F58F0(void) {
     u32 temp_v0;

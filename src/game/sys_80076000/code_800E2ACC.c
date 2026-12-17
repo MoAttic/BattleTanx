@@ -1,3 +1,4 @@
+#include "game/mapped_calls.h"
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_800E21E4.h"
@@ -219,7 +220,47 @@ void func_800E34B4(TargetSelection *arg0, s16 arg1, s16 arg2) {
     arg0->mode = 0;
     arg0->target = 0;
 }
+
+#ifdef NON_MATCHING
+typedef struct Record800E3554A {
+    s32 value00;
+    s32 value04;
+    f32 value08;
+    f32 value0C;
+    void *value10;
+    s32 value14;
+} Record800E3554A;
+
+typedef struct Record800E3554B {
+    u8 reserved00[0x4];
+    s32 value04;
+    u8 reserved08[0x8];
+    f32 value10;
+    u8 reserved14[0x4];
+    f32 value18;
+} Record800E3554B;
+
+s32 func_800E3554(s32 arg0, s16 arg1) {
+    Record800E3554B *temp_v0;
+
+    temp_v0 = func_800E1C00(func_800A03B8(arg1));
+    if (temp_v0 == NULL) {
+        ((Record800E3554A *)arg0)->value00 = 0;
+        ((Record800E3554A *)arg0)->value04 = 0;
+        return (s32) temp_v0;
+    }
+    ((Record800E3554A *)arg0)->value10 = temp_v0;
+    ((Record800E3554A *)arg0)->value14 = (s32) temp_v0->value04;
+    ((Record800E3554A *)arg0)->value0C = (f32) temp_v0->value10;
+    ((Record800E3554A *)arg0)->value04 = (s32) (arg0 + 8);
+    ((Record800E3554A *)arg0)->value00 = 4;
+    ((Record800E3554A *)arg0)->value08 = (f32) temp_v0->value18;
+    return 4;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E3554);
+#endif
+
 void func_800E35CC(TargetSelection *selection) {
     selection->value14 = -1;
     selection->unit = NULL;
@@ -235,9 +276,91 @@ void func_800E35F0(TargetSelection *selection, s32 unused, f32 x, f32 z) {
     selection->mode = 9;
 }
 INCLUDE_ASM("span_1000", func_800E360C);
+
+#ifdef NON_MATCHING
+typedef struct Record800E36FCA {
+    s32 value00;
+    s32 value04;
+    u8 reserved08[0x8];
+    s8 value10;
+    s8 value11;
+    u8 reserved12[0x2];
+    s32 value14;
+} Record800E36FCA;
+
+void func_800E36FC(void *arg0, s16 arg1, s16 arg2) {
+    Record800E36FCA *arg0Record = arg0;
+    s32 temp_s0;
+
+    temp_s0 = func_800A03B8(arg1, arg1 << 0x10);
+    arg0Record->value14 = func_800A03B8(arg2);
+    arg0Record->value10 = (s8) arg1;
+    arg0Record->value11 = 0;
+    arg0Record->value04 = 0;
+    arg0Record->value00 = 8;
+    func_800E360C(arg0);
+    func_800E5F30(temp_s0);
+}
+#else
 INCLUDE_ASM("span_1000", func_800E36FC);
+#endif
+
 INCLUDE_ASM("span_1000", func_800E377C);
-INCLUDE_ASM("span_1000", func_800E3980);
+
+typedef struct Record800E3980A {
+    s32 value00;
+    void *value04;
+    s32 value08;
+    s32 value0C;
+    void *value10;
+    void *value14;
+} Record800E3980A;
+
+typedef struct Record800E3980B {
+    u8 reserved00[0x344];
+    s16 value344;
+    u8 reserved346[0x2];
+    s8 value348;
+    u8 reserved349[0x1];
+    s8 value34A;
+} Record800E3980B;
+
+typedef struct Record800E3980C {
+    u8 reserved00[0x4];
+    void *value04;
+} Record800E3980C;
+
+s32 func_800E3980(void *arg0, s16 arg1, u16 arg2, s32 arg3) {
+    Record800E3980A *arg0Record = arg0;
+    void *temp_s1;
+    Record800E3980B *temp_v0;
+    Record800E3980C *var_v0;
+
+    temp_s1 = arg0 + 8;
+    arg0Record->value10 = NULL;
+    arg0Record->value14 = (void *)-1;
+    arg0Record->value0C = 0;
+    arg0Record->value08 = 0;
+    arg0Record->value04 = NULL;
+    if (arg3 != 0) {
+        arg0Record->value00 = 6;
+        temp_v0 = func_800A03B8(arg1);
+        temp_v0->value344 = 0;
+        temp_v0->value34A = 0;
+        temp_v0->value348 = 0;
+    } else {
+        arg0Record->value00 = 2;
+        arg0Record->value04 = temp_s1;
+    }
+    var_v0 = func_800E377C(arg2 & 0xFFFF, temp_s1, arg3);
+    if (var_v0 != NULL) {
+        arg0Record->value10 = var_v0;
+        var_v0 = var_v0->value04;
+        arg0Record->value14 = var_v0;
+    }
+    return (s32) var_v0;
+}
+
 void func_800E3A38(Unknown800E3A38 *command, f32 *first, f32 *second)
 {
     command->value0C = first[1];
@@ -275,5 +398,57 @@ void func_800E3AB0(TargetSelection *selection, s16 sourceId, s16 targetId) {
         selection->target = 0;
     }
 }
+
+#ifdef NON_MATCHING
+typedef struct Record800E3B38A {
+    s32 value00;
+    s32 value04;
+    u8 reserved08[0x8];
+    s32 value10;
+    s32 value14;
+} Record800E3B38A;
+
+void func_800E3B38(void *arg0, s16 arg1, s16 arg2) {
+    Record800E3B38A *arg0Record = arg0;
+    if (arg2 != 0xFF) {
+        func_800A03B8(arg1, arg2 << 0x10);
+        arg0Record->value10 = func_800A03B8(arg2);
+        arg0Record->value14 = func_800E52A0(arg1, arg2);
+        arg0Record->value04 = 0;
+        arg0Record->value00 = 0xA;
+        return;
+    }
+    arg0Record->value00 = 0;
+    arg0Record->value04 = 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E3B38);
+#endif
+
+#ifdef NON_MATCHING
+typedef struct Record800E3BC0A {
+    u8 reserved00[0x9C];
+    s32 value9C;
+    u8 reservedA0[0x14];
+    u32 valueB4;
+} Record800E3BC0A;
+
+s32 func_800E3BC0(void *arg0) {
+    Record800E3BC0A *arg0Record = arg0;
+    u32 temp_v1;
+
+    temp_v1 = arg0Record->valueB4;
+    if (temp_v1 != 2) {
+        if (temp_v1 < 3U) {
+            if (temp_v1 != 1) {
+                return 0;
+            }
+            return arg0Record->value9C == 5;
+        }
+        return 0;
+    }
+    return arg0Record->value9C == 6;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E3BC0);
+#endif

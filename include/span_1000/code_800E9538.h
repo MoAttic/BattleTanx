@@ -5,8 +5,8 @@ struct CombatUnit;
 struct ResetState {
     void *team;
     void *owner;
-    void *unk8;
-    void *unkC;
+    void *unit;
+    void *selection;
     void *stack;
     s32 kind;
     s16 unk18;

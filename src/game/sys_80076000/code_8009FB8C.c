@@ -76,7 +76,73 @@ u16 func_8009FCD0(Unknown8009FCD0 *vec) {
     }
     return angle;
 }
+
+#ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+
+typedef struct Record8009FD94A {
+    u8 reserved00[0x14];
+    f32 value14;
+    f32 value18;
+} Record8009FD94A;
+
+typedef struct Record8009FD94B {
+    u8 reserved00[0x74];
+    f32 value74;
+    u8 reserved78[0x4];
+    f32 value7C;
+} Record8009FD94B;
+
+u16 func_8009FD94(void *arg0, void *arg1) {
+    Record8009FD94A *arg1Record = arg1;
+    Record8009FD94B *arg0Record = arg0;
+    f32 temp_f12;
+    f32 temp_f20;
+    f32 temp_f22;
+    s32 var_s0;
+    s32 var_s2;
+    s32 var_v0_2;
+    s32 var_v0_3;
+    s32 var_v1;
+    u16 temp_s1;
+    u16 var_v0;
+
+    temp_f22 = arg1Record->value14;
+    temp_f20 = arg1Record->value18;
+    var_v0_2 = 1;
+    if (temp_f22 != 0.0f) {
+        var_v0_2 = 0;
+    }
+    var_v1 = 1;
+    if (temp_f20 != 0.0f) {
+        var_v1 = 0;
+    }
+    var_s2 = 0;
+    if (!(var_v0_2 & var_v1)) {
+        temp_f12 = temp_f20 / sqrtf((temp_f22 * temp_f22) + (temp_f20 * temp_f20));
+        if (temp_f22 < 0.0f) {
+            var_v0_3 = -func_800F3BE4(temp_f12);
+        } else {
+            var_v0_3 = func_800F3BE4(temp_f12);
+        }
+        var_s2 = var_v0_3 & 0xFFFF;
+    }
+    if (arg0Record->value74 < 0.0f) {
+        var_s0 = -func_800F3BE4(arg0Record->value7C);
+    } else {
+        var_s0 = func_800F3BE4(arg0Record->value7C);
+    }
+    temp_s1 = var_s0 & 0xFFFF;
+    var_v0 = temp_s1;
+    if ((u32) (angleDistance(var_s2 & 0xFFFF, temp_s1) & 0xFFFF) >= 0x4001U) {
+        var_v0 = (var_s0 + 0x8000) & 0xFFFF;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_8009FD94);
+#endif
+
 INCLUDE_ASM("span_1000", func_8009FEE0);
 #include "shared/bt_span_1000_code_8007A470.h"
 #include "shared/bt_span_1000_code_8008011C.h"
@@ -89,9 +155,9 @@ s32 func_800A0134(Unknown800A75EC *entity)
     s32 offset;
     Unknown800A0134 *point;
 
-    for (i = 0; i < func_8007AAB0(); i++) {
+    for (i = 0; i < playerGetCount(); i++) {
         j = 0;
-        offset = ((entity->value04 + i) % func_8007AAB0()) * 0x3C;
+        offset = ((entity->value04 + i) % playerGetCount()) * 0x3C;
         do {
             point = (Unknown800A0134 *) ((u8 *) session + offset);
             if (func_8009FEE0(entity, point->value280, point->value284, point->value288) >= 0) {

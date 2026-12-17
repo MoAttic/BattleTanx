@@ -14,7 +14,7 @@ f32 func_800E95A8(s32 startTime)
 }
 
 f32 func_800E9600(struct ResetState *context) {
-    CombatUnit *unit = context->unk8;
+    CombatUnit *unit = context->unit;
     s32 start = unit->startTick;
     s32 elapsed = func_8007B1DC() - start;
     if (elapsed >= 9000) return D_80074898;

@@ -128,7 +128,52 @@ f32 func_800E0C8C(f32 *a, f32 *b) {
     return approx_horizontal_length(offset);
 }
 
+#ifdef NON_MATCHING
+#include "game/mapped_data.h"
+
+typedef struct Record800E0D54A {
+    f32 value00;
+    u8 reserved04[0x4];
+    f32 value08;
+} Record800E0D54A;
+
+f32 func_800E0D54(void *from, void *to) {
+    Record800E0D54A *fromRecord = from;
+    Record800E0D54A *toRecord = to;
+    f32 sp0;
+    f32 sp4;
+    f32 var_f0;
+    f32 var_f4;
+    f32 var_f4_2;
+    f32 var_f6;
+
+    var_f4_2 = fromRecord->value00 - toRecord->value00;
+    if (!(var_f4_2 > 0.0f)) {
+        var_f4_2 = -var_f4_2;
+    }
+    sp4 = var_f4_2;
+    var_f0 = fromRecord->value08 - toRecord->value08;
+    if (!(var_f0 > 0.0f)) {
+        var_f0 = -var_f0;
+    }
+    var_f6 = var_f4_2;
+    sp0 = var_f0;
+    if (!(var_f6 > 0.0f)) {
+        var_f6 = -var_f6;
+    }
+    var_f4 = var_f0;
+    if (!(var_f4 > 0.0f)) {
+        var_f4 = -var_f4;
+    }
+    if (var_f4 < var_f6) {
+        return var_f6 + ((var_f4 * D_8007444C) / 8.0f);
+    }
+    return var_f4 + ((var_f6 * 3.0f) / 8.0f);
+}
+#else
 INCLUDE_ASM("span_1000", func_800E0D54);
+#endif
+
 #include "game/sys_80076000.h"
 u16 func_800E0E1C(u16 index) {
     u16 group = index / 3;
@@ -153,7 +198,86 @@ s32 func_800E0EA8(struct PolygonPoint *a, struct PolygonPoint *origin, struct Po
     return ay * cx - cy * ax < 0.0f;
 }
 
+#ifdef NON_MATCHING
+typedef struct Record800E0EFCA {
+    f32 value00;
+    f32 value04;
+} Record800E0EFCA;
+
+s32 func_800E0EFC(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
+    Record800E0EFCA *arg0Record = arg0;
+    Record800E0EFCA *arg1Record = arg1;
+    Record800E0EFCA *arg2Record = arg2;
+    Record800E0EFCA *arg3Record = arg3;
+    Record800E0EFCA *arg4Record = arg4;
+    f32 temp_f12;
+    f32 temp_f4;
+    f32 temp_f4_2;
+    f32 temp_f4_3;
+    f32 temp_f8;
+    f32 var_f0;
+    f32 var_f0_2;
+    f32 var_f10;
+    f32 var_f2;
+    f32 var_f6;
+
+    temp_f4 = arg1Record->value04 - arg0Record->value04;
+    if (!(temp_f4 > 0.0f)) {
+        if (-temp_f4 < 0.01f) {
+            goto block_6;
+        }
+        goto block_7;
+    }
+    if (temp_f4 < D_8007445C) {
+block_6:
+        var_f10 = 1.6e+06f;
+    } else {
+block_7:
+        var_f10 = (arg1Record->value00 - arg0Record->value00) / temp_f4;
+    }
+    temp_f4_2 = arg3Record->value04 - arg2Record->value04;
+    if (!(temp_f4_2 > 0.0f)) {
+        if (-temp_f4_2 < 0.01f) {
+            goto block_14;
+        }
+        goto block_15;
+    }
+    if (temp_f4_2 < 0.01f) {
+block_14:
+        var_f6 = 1.6e+06f;
+    } else {
+block_15:
+        var_f6 = (arg3Record->value00 - arg2Record->value00) / temp_f4_2;
+    }
+    temp_f12 = arg0Record->value04;
+    temp_f8 = arg0Record->value00 - (temp_f12 * var_f10);
+    if (var_f10 == var_f6) {
+        if (temp_f8 == (arg2Record->value00 - (arg2Record->value04 * var_f6))) {
+            arg4Record->value04 = (f32) ((temp_f12 + arg1Record->value04) / 2.0f);
+            var_f0 = (arg0Record->value00 + arg1Record->value00) / 2.0f;
+            goto block_25;
+        }
+        return 0;
+    }
+    temp_f4_3 = var_f10 - var_f6;
+    var_f2 = 0.0f;
+    var_f0_2 = var_f10 * 0.0f;
+    if (temp_f4_3 == 0.0f) {
+
+    } else {
+        var_f2 = (var_f0_2 - temp_f8) / temp_f4_3;
+        var_f0_2 = var_f10 * var_f2;
+    }
+    var_f0 = var_f0_2 + temp_f8;
+    arg4Record->value04 = var_f2;
+block_25:
+    arg4Record->value00 = var_f0;
+    return 1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E0EFC);
+#endif
+
 #include "shared/bt_span_1000_code_80091A60.h"
 #include "game/sys_80076000.h"
 s32 func_800E1098(struct PolygonPoint *arg0, struct PolygonPoint *arg1) {
@@ -186,7 +310,59 @@ void meshMidpoint(const PlayerPoint *a, const PlayerPoint *b, PlayerPoint *middl
 #else
 INCLUDE_ASM("span_1000", meshMidpoint);
 #endif
+
+#ifdef NON_MATCHING
+typedef struct Record800E1710A {
+    f32 value00;
+    f32 value04;
+} Record800E1710A;
+
+void func_800E1710(void *arg0, void *arg1, f32 arg2, void *arg3) {
+    Record800E1710A *arg0Record = arg0;
+    Record800E1710A *arg1Record = arg1;
+    Record800E1710A *arg3Record = arg3;
+    f32 sp0;
+    f32 sp4;
+    f32 sp8;
+    f32 spC;
+    f32 var_f0;
+    f32 var_f2;
+    f32 var_f4;
+    f32 var_f4_2;
+    f32 var_f6;
+
+    sp4 = arg1Record->value04 - arg0Record->value04;
+    sp0 = arg1Record->value00 - arg0Record->value00;
+    var_f4 = arg1Record->value04 - arg0Record->value04;
+    if (!(var_f4 > 0.0f)) {
+        var_f4 = -var_f4;
+    }
+    spC = var_f4;
+    var_f0 = arg1Record->value00 - arg0Record->value00;
+    if (!(var_f0 > 0.0f)) {
+        var_f0 = -var_f0;
+    }
+    var_f6 = var_f4;
+    sp8 = var_f0;
+    if (!(var_f6 > 0.0f)) {
+        var_f6 = -var_f6;
+    }
+    var_f4_2 = var_f0;
+    if (!(var_f4_2 > 0.0f)) {
+        var_f4_2 = -var_f4_2;
+    }
+    if (var_f4_2 < var_f6) {
+        var_f2 = var_f6 + ((var_f4_2 * D_800744B8) / 8.0f);
+    } else {
+        var_f2 = var_f4_2 + ((var_f6 * 3.0f) / 8.0f);
+    }
+    arg3Record->value04 = (f32) ((sp4 * arg2) / var_f2);
+    arg3Record->value00 = (f32) ((sp0 * arg2) / var_f2);
+}
+#else
 INCLUDE_ASM("span_1000", func_800E1710);
+#endif
+
 INCLUDE_ASM("span_1000", func_800E1818);
 #include "game/sys_80076000.h"
 #include "shared/bt_navigation_mesh.h"

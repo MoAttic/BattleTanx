@@ -10,6 +10,7 @@ typedef struct U16HistoryQueue {
     u16 count;
     u16 historyCount;
     u16 capacity;
+    u8 blocked;
 } U16HistoryQueue;
 
 

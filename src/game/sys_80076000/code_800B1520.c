@@ -8,10 +8,7 @@
 #include "shared/bt_menu_render.h"
 #include "game/sys_80076000.h"
 
-extern u8 D_803276E0;
-extern u8 D_80327B20;
-extern u8 D_80327B21;
-extern s32 D_80327B34;
+#include "span_1000/code_800ABFD0.h"
 
 /* Shared scale immediately before this routine's literal pool. */
 const f32 D_80073210 = 1.0f;

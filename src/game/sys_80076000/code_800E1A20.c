@@ -4,7 +4,109 @@ INCLUDE_ASM("span_1000", func_800E1A20);
 INCLUDE_ASM("span_1000", func_800E1A84);
 INCLUDE_ASM("span_1000", func_800E1C00);
 INCLUDE_ASM("span_1000", func_800E1D34);
+
+#ifdef NON_MATCHING
+#include <ultra64.h>
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "game/sys_80076000.h"
+#include "shared/bt_span_1000_code_800E0B00.h"
+#include "span_1000/code_80097038.h"
+
+typedef struct Record800E1D40A {
+    u8 reserved00[0x9C];
+    s32 value9C;
+    u8 reservedA0[0x2A4];
+    u16 value344;
+    u8 reserved346[0x2];
+    u8 value348;
+} Record800E1D40A;
+
+typedef struct Record800E1D40B {
+    s32 value00;
+    f32 *value04;
+    u8 reserved08[0x9];
+    u8 value11;
+} Record800E1D40B;
+
+typedef struct Record800E1D40C {
+    u8 reserved00[0x8];
+    f32 value08;
+    f32 value0C;
+    s16 value10;
+    s16 value12;
+    s8 value14;
+    s8 value15;
+    u8 value16;
+} Record800E1D40C;
+
+f32 func_800E1D40(void *arg0, void *arg1, f32 *arg2) {
+    Record800E1D40A *arg0Record = arg0;
+    Record800E1D40B *arg1Record = arg1;
+    f32 *temp_s1;
+    s16 temp_v0;
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 var_a1;
+    s32 var_a2;
+    s32 var_v1;
+
+    temp_s0 = arg0 + 0x134;
+    temp_s1 = arg0 + 0x334;
+    if (arg0Record->value9C != 0) {
+        var_a1 = 0;
+        if (arg1Record->value00 == 8) {
+            var_a1 = arg1Record->value11 != 0;
+        }
+        var_a2 = 0;
+        if ((arg0Record->value344 != 0) || (arg0Record->value348 != 0)) {
+            var_a2 = 1;
+        }
+        var_v1 = 1;
+        if (!(((Record800E1D40C *)temp_s1)->value0C < 0.0f)) {
+            var_v1 = 0;
+        }
+        if (var_a2 & (var_a1 == 0)) {
+            if (var_v1 == 0) {
+                if (((Record800E1D40C *)temp_s1)->value16 == 0) {
+                    arg1Record->value04 = temp_s1;
+                } else if (D_800744E0 < ((Record800E1D40C *)temp_s1)->value08) {
+                    arg1Record->value04 = temp_s1;
+                } else {
+                    goto block_16;
+                }
+            } else {
+                ((Record800E1D40C *)temp_s1)->value15 = 1;
+                arg1Record->value04 = temp_s1;
+            }
+        } else {
+block_16:
+            if (var_a1 != 0) {
+                arg1Record->value11 = 0U;
+            }
+            arg1Record->value04 = NULL;
+            ((Record800E1D40C *)temp_s1)->value14 = 0;
+            ((Record800E1D40C *)temp_s1)->value15 = 0;
+            ((Record800E1D40C *)temp_s1)->value10 = 0;
+            if ((var_a2 == 0) || (func_800DDE88(temp_s0, 1) != 0)) {
+                temp_v0 = func_800DDCCC(temp_s0, 0);
+                temp_s0_2 = temp_v0 & 0xFFFF;
+                if (temp_s0_2 != 0) {
+                    func_800E0B00(temp_s0_2, temp_s1);
+                    arg1Record->value04 = temp_s1;
+                    ((Record800E1D40C *)temp_s1)->value08 = func_800E0C8C(arg2, temp_s1);
+                    ((Record800E1D40C *)temp_s1)->value10 = temp_v0;
+                    ((Record800E1D40C *)temp_s1)->value12 = (s16) ((temp_v0 & 0xFFFF) / 3);
+                }
+            }
+        }
+    }
+    return 0.0f;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E1D40);
+#endif
+
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 
@@ -26,7 +128,70 @@ void func_800E1EE0(SearchResult *result) {
     result->active = 1;
     result->distance = D_800744E8;
 }
+
+#ifdef NON_MATCHING
+typedef struct Record800E1F14A {
+    u8 reserved00[0x9C];
+    s32 value9C;
+    s32 valueA0;
+    u8 reservedA4[0x2A0];
+    u16 value344;
+    u8 reserved346[0x4];
+    s8 value34A;
+} Record800E1F14A;
+
+typedef struct Record800E1F14B {
+    u8 reserved00[0x9C];
+    s32 value9C;
+    s32 valueA0;
+    u8 reservedA4[0xC];
+    s32 valueB0;
+    u8 reservedB4[0x296];
+    s8 value34A;
+} Record800E1F14B;
+
+void func_800E1F14(s16 arg0, s16 arg1, f32 arg2) {
+    s32 temp_v1;
+    void *temp_s1;
+    Record800E1F14A *temp_v0;
+
+    temp_s1 = func_800A03B8(arg0);
+    temp_v0 = func_800A03B8(arg1);
+    temp_v1 = temp_v0->value9C;
+    if (temp_v1 == 9) {
+        func_800E349C(temp_v0);
+        return;
+    }
+    if (temp_v1 == 8) {
+        if (arg2 < D_800744EC) {
+            func_800E349C(temp_s1);
+        }
+    } else if (((Record800E1F14B *)temp_s1)->value9C == 8) {
+        if (arg2 < 2.5e+02f) {
+            if (((Record800E1F14B *)temp_s1)->valueB0 != temp_v0) {
+                func_800E4494(temp_s1);
+                return;
+            }
+            goto block_13;
+        }
+    } else {
+        if (2.5e+02f < arg2) {
+            ((Record800E1F14B *)temp_s1)->valueA0 = 0;
+            ((Record800E1F14B *)temp_s1)->value34A = 0;
+            return;
+        }
+        if (temp_v0->value344 != 0) {
+            func_800E36FC(temp_s1 + 0x9C, arg0, arg1);
+block_13:
+            temp_v0->valueA0 = 0;
+            temp_v0->value34A = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800E1F14);
+#endif
+
 #include "shared/bt_span_1000_code_800E0B00.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"

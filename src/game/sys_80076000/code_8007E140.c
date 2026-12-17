@@ -15,6 +15,9 @@ void func_8007E140(void *arg0) {
 #include "game/frame_lists.h"
 
 #ifdef NON_MATCHING
+#include <ultra64.h>
+#include "game/sys_80076000.h"
+
 u16 *func_8007E150(s16 index) {
     u16 *pixels = NULL;
 
@@ -27,9 +30,54 @@ u16 *func_8007E150(s16 index) {
 #else
 INCLUDE_ASM("span_1000", func_8007E150);
 #endif
-INCLUDE_ASM("span_1000", func_8007E18C);
-INCLUDE_ASM("span_1000", func_8007E1E4);
-INCLUDE_ASM("span_1000", func_8007E248);
+
+#ifdef NON_MATCHING
+s16 frameFindPixelBuffer(u16 *pixels) {
+    FrameLists *frame = D_801257D0;
+    s16 i;
+
+    if (pixels == NULL) {
+        return -1;
+    }
+    for (i = 0; i < 3; i++) {
+        if (frame->pixels + i * frame->stride == pixels) {
+            break;
+        }
+    }
+    return i;
+}
+#else
+INCLUDE_ASM("span_1000", frameFindPixelBuffer);
+#endif
+
+#ifdef NON_MATCHING
+s32 frameFindFreeBuffer(void) {
+    FrameLists *frame = D_801257D0;
+    s16 i;
+
+    for (i = 0; i < 3; i++) {
+        if (i != frame->displayed && i != frame->queued && i != frame->rendering) {
+            return i;
+        }
+    }
+    return -1;
+}
+#else
+INCLUDE_ASM("span_1000", frameFindFreeBuffer);
+#endif
+
+#ifdef NON_MATCHING
+void frameAcquireBuffer(void) {
+    FrameLists *frame = D_801257D0;
+
+    while (frame->available != -1 || frameFindFreeBuffer() == -1) {
+    }
+    frame->available = frameFindFreeBuffer();
+}
+#else
+INCLUDE_ASM("span_1000", frameAcquireBuffer);
+#endif
+
 INCLUDE_ASM("span_1000", func_8007E320);
 #include <ultra64.h>
 #include "game/sys_80076000.h"
@@ -169,8 +217,35 @@ void func_8007E9C8(Unknown8007E9C8_1 *proj, u16 perspNorm) {
     cmd2[0] = 0x01030040;
     cmd2[1] = matrix - 0x80000000;
 }
+
+#ifdef NON_MATCHING
+s32 func_8007EAA4(s32 params) {
+    FrameLists *frame = D_801257D0;
+    Gfx *command = frame->lists[0]++;
+    u32 address = frame->slots[frame->index].words[5];
+
+    command->words.w0 = 0x01000040U | ((u32)(u8)params << 16);
+    command->words.w1 = address - 0x80000000U;
+    return address;
+}
+#else
 INCLUDE_ASM("span_1000", func_8007EAA4);
+#endif
+
+#ifdef NON_MATCHING
+s32 func_8007EB04(s32 params) {
+    FrameLists *frame = D_801257D0;
+    Gfx *command = frame->lists[1]++;
+    u32 address = frame->slots[frame->index].words[5];
+
+    command->words.w0 = 0x01000040U | ((u32)(u8)params << 16);
+    command->words.w1 = address - 0x80000000U;
+    return address;
+}
+#else
 INCLUDE_ASM("span_1000", func_8007EB04);
+#endif
+
 void func_8007EB64(u32 address, s32 params) {
     FrameLists *frame = D_801257D0;
     Gfx *command = frame->lists[0]++;
@@ -320,7 +395,19 @@ void func_8007EF64(u32 count, const Gfx *commands) {
 #else
 INCLUDE_ASM("span_1000", func_8007EF64);
 #endif
-INCLUDE_ASM("span_1000", func_8007EFB8);
+
+#ifdef NON_MATCHING
+void frameAppendCommands(s32 count, Gfx *commands) {
+    FrameLists *frame = D_801257D0;
+
+    while (count-- != 0) {
+        *frame->lists[1]++ = *commands++;
+    }
+}
+#else
+INCLUDE_ASM("span_1000", frameAppendCommands);
+#endif
+
 FrameSlot *func_8007F00C(void) {
     FrameLists *frame = D_801257D0;
 
@@ -354,8 +441,59 @@ void *func_8007F060(void) {
     return D_801257D0 + 0xD8;
 }
 
-INCLUDE_ASM("span_1000", func_8007F070);
-INCLUDE_ASM("span_1000", func_8007F204);
+#ifdef NON_MATCHING
+void frameSetBuffer(s32 slot, void *pixels) {
+    FrameLists *frame = D_801257D0;
+
+    switch (slot) {
+    case 0:
+        frame->displayed = frameFindPixelBuffer(pixels);
+        break;
+    case 1:
+        frame->queued = frameFindPixelBuffer(pixels);
+        break;
+    case 2:
+        frame->rendering = frameFindPixelBuffer(pixels);
+        break;
+    case 3:
+        frame->available = frameFindPixelBuffer(pixels);
+        break;
+    }
+}
+#else
+INCLUDE_ASM("span_1000", frameSetBuffer);
+#endif
+
+#ifdef NON_MATCHING
+void *frameGetBuffer(s32 slot) {
+    FrameLists *frame = D_801257D0;
+    s16 index;
+
+    switch (slot) {
+    case 0:
+        index = frame->displayed;
+        break;
+    case 1:
+        index = frame->queued;
+        break;
+    case 2:
+        index = frame->rendering;
+        break;
+    case 3:
+        index = frame->available;
+        break;
+    default:
+        return NULL;
+    }
+    if (index == -1) {
+        return NULL;
+    }
+    return frame->pixels + index * frame->stride;
+}
+#else
+INCLUDE_ASM("span_1000", frameGetBuffer);
+#endif
+
 INCLUDE_ASM("span_1000", func_8007F29C);
 INCLUDE_ASM("span_1000", func_8007F2A0);
 #include "shared/bt_span_1000_code_8007EBA0.h"
@@ -725,4 +863,29 @@ INCLUDE_ASM("span_1000", func_800827AC);
 INCLUDE_ASM("span_1000", func_80082AA8);
 INCLUDE_ASM("span_1000", func_80082D60);
 INCLUDE_ASM("span_1000", func_800830DC);
+
+#ifdef NON_MATCHING
+typedef struct Record8008332CA {
+    u8 reserved00[0x20];
+    f32 value20;
+    f32 value24;
+} Record8008332CA;
+
+s32 func_8008332C(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
+    f32 temp_f0;
+    f32 temp_f2;
+    s32 var_v0;
+    Record8008332CA *temp_a0;
+
+    temp_a0 = arg0 + ((arg1 * 0x2C) + 0x584);
+    temp_f2 = temp_a0->value24 - arg2;
+    temp_f0 = temp_a0->value20 - arg3;
+    var_v0 = 1;
+    if (!(((temp_f2 * temp_f2) + (temp_f0 * temp_f0)) < (f32) D_801C9174)) {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_8008332C);
+#endif

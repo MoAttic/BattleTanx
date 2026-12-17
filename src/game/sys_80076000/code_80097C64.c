@@ -1,6 +1,83 @@
+#include <ultra64.h>
+#include "game/mapped_data.h"
+#include "game/sys_80076000.h"
+#include "shared/bt_span_1000_code_800F29F0.h"
+
 #include "include_asm.h"
 
+#ifdef NON_MATCHING
+typedef struct Record80097C64A {
+    f32 value00;
+    f32 value04;
+    u8 reserved08[0x4];
+    f32 value0C;
+    f32 value10;
+    f32 value14;
+    f32 value18;
+    f32 value1C;
+    f32 value20;
+    f32 value24;
+    f32 value28;
+    f32 value2C;
+} Record80097C64A;
+
+void func_80097C64(void *arg0, f32 arg1) {
+    Record80097C64A *arg0Record = arg0;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f2;
+    f32 temp_f6;
+    f32 var_f0;
+    f32 var_f0_2;
+    f32 var_f0_3;
+    f32 var_f0_4;
+    f32 var_f4;
+
+    arg0Record->value14 = (f32) (arg0Record->value14 + (arg0Record->value00 * arg0Record->value24 * arg1));
+    temp_f6 = arg0Record->value14;
+    var_f0 = temp_f6;
+    arg0Record->value18 = (f32) (arg0Record->value18 + (arg0Record->value00 * arg0Record->value28 * arg1));
+    if (temp_f6 < 0.0f) {
+        var_f0 = -temp_f6;
+    }
+    var_f0_2 = temp_f6;
+    if ((f64) var_f0 < D_800721D0) {
+        var_f0_2 = 0.0f;
+    }
+    temp_f2 = arg0Record->value18;
+    arg0Record->value14 = var_f0_2;
+    var_f0_3 = temp_f2;
+    if (temp_f2 < 0.0f) {
+        var_f0_3 = -temp_f2;
+    }
+    var_f4 = temp_f2;
+    if ((f64) var_f0_3 < D_800721D0) {
+        var_f4 = 0.0f;
+    }
+    arg0Record->value18 = var_f4;
+    arg0Record->value20 = (f32) (arg0Record->value20 + (arg0Record->value04 * arg0Record->value2C * arg1));
+    temp_f0 = arg0Record->value1C + (arg0Record->value20 * arg1);
+    arg0Record->value0C = (f32) (arg0Record->value0C + (arg0Record->value14 * arg1));
+    arg0Record->value10 = (f32) (arg0Record->value10 + (arg0Record->value18 * arg1));
+    arg0Record->value1C = temp_f0;
+    if (3.6e+02f < temp_f0) {
+        do {
+            temp_f0_2 = arg0Record->value1C - 3.6e+02f;
+            arg0Record->value1C = temp_f0_2;
+        } while (3.6e+02f < temp_f0_2);
+    }
+    var_f0_4 = arg0Record->value1C;
+    if (var_f0_4 < 0.0f) {
+        do {
+            var_f0_4 += 3.6e+02f;
+            arg0Record->value1C = var_f0_4;
+        } while (var_f0_4 < 0.0f);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80097C64);
+#endif
+
 INCLUDE_ASM("span_1000", func_80097DD0);
 INCLUDE_ASM("span_1000", func_800983E0);
 INCLUDE_ASM("span_1000", func_80098780);
@@ -109,7 +186,79 @@ void func_8009BB5C(Unknown8009BB5C *unit)
     func_800A51E8(playerGetRecord(unit->value04), 0x24, 3.0f);
 }
 INCLUDE_ASM("span_1000", func_8009BBC0);
+
+#ifdef NON_MATCHING
+typedef struct Record8009C8C8A {
+    u8 reserved00[0x24];
+    f32 value24;
+    u8 reserved28[0x4];
+    f32 value2C;
+    u8 reserved30[0x4];
+    f32 value34;
+    u8 reserved38[0x3CC];
+    s8 value404;
+    s8 value405;
+} Record8009C8C8A;
+
+void func_8009C8C8(void *arg0, f32 arg1, f32 arg2, s32 arg3) {
+    Record8009C8C8A *arg0Record = arg0;
+    f32 temp_f0;
+    f32 temp_f22;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 temp_f2_3;
+    f32 temp_f4;
+    f32 var_f20;
+    s32 var_a0;
+    s32 var_a0_2;
+
+    temp_f2 = arg0Record->value34;
+    var_f20 = ((f32) (arg3 & 0xFFFF) * D_80072710) - temp_f2;
+    if (var_f20 < -1.8e+02f) {
+        var_f20 += 3.6e+02f;
+    }
+    if (1.8e+02f < var_f20) {
+        var_f20 -= 3.6e+02f;
+    }
+    temp_f2_2 = temp_f2 * 182.04445f;
+    if (2.1474836e+09f <= temp_f2_2) {
+        var_a0 = (s32) (temp_f2_2 - 2.1474836e+09f) | 0x80000000;
+    } else {
+        var_a0 = (s32) temp_f2_2;
+    }
+    temp_f4 = arg0Record->value34 * 182.04445f;
+    temp_f22 = func_800F3AE0(var_a0 & 0xFFFF);
+    if (!(2.1474836e+09f <= temp_f4)) {
+        var_a0_2 = (s32) temp_f4;
+    } else {
+        var_a0_2 = (s32) (temp_f4 - 2.1474836e+09f) | 0x80000000;
+    }
+    temp_f2_3 = ((temp_f22 * (arg1 - arg0Record->value24)) + (func_800F3B40(var_a0_2 & 0xFFFF) * (arg2 - arg0Record->value2C))) * 13.0f;
+    temp_f0 = var_f20 * 0.0055555557f;
+    arg0Record->value404 = (s8) (s32) (temp_f2_3 + temp_f0);
+    arg0Record->value405 = (s8) (s32) (temp_f2_3 - temp_f0);
+}
+#else
 INCLUDE_ASM("span_1000", func_8009C8C8);
+#endif
+
 INCLUDE_ASM("span_1000", func_8009CA6C);
-INCLUDE_ASM("span_1000", func_8009D4B4);
+
+typedef struct Record8009D4B4A {
+    u8 reserved00[0x94];
+    s32 value94;
+    u8 reserved98[0x3B4];
+    s32 value44C;
+    s32 value450;
+} Record8009D4B4A;
+
+void func_8009D4B4(void *arg0) {
+    Record8009D4B4A *arg0Record = arg0;
+    if (arg0Record->value450 != D_801B4AA0) {
+        arg0Record->value94 = 0;
+        arg0Record->value44C = 0;
+        arg0Record->value450 = (s32) D_801B4AA0;
+    }
+}
+
 INCLUDE_ASM("span_1000", func_8009D4DC);

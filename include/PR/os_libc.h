@@ -32,9 +32,8 @@
 
 #include "os_pfs.h"
 
-#ifdef _LANGUAGE_C_PLUS_PLUS
-extern "C" {
-#endif
+#include <PR/linkage.h>
+PR_BEGIN_DECLS
 
 #include <PR/ultratypes.h>
 
@@ -98,8 +97,6 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 #endif  /* defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS) */
 
-#ifdef _LANGUAGE_C_PLUS_PLUS
-}
-#endif
+PR_END_DECLS
 
 #endif /* !_OS_LIBC_H_ */

@@ -60,7 +60,45 @@ void func_80078814(AttachedCamera *camera) {
     camera->motion.x = zero;
 }
 
+#ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+#include "shared/bt_span_1000_code_8010BFDC.h"
+
+typedef struct Record80078834A {
+    u8 reserved00[0xC];
+    s8 value0C;
+    u8 reserved0D[0x1];
+    s16 value0E;
+    f32 value10;
+    f32 value14;
+    u8 value18;
+    u8 reserved19[0x3];
+    s32 value1C;
+} Record80078834A;
+
+void *func_80078834(f32 arg0, f32 arg1, s16 arg2, s8 arg3, u8 arg4) {
+    s32 temp_a3;
+    Record80078834A *temp_v0;
+
+    temp_v0 = func_8008AE18(1, 7, 0x24);
+    temp_a3 = arg3 & 0xFF;
+    if (temp_v0 == NULL) {
+        return NULL;
+    }
+    temp_v0->value0C = arg3;
+    if ((temp_a3 == 0) || ((temp_a3 >= 0) && (temp_a3 < 4) && (temp_a3 >= 2))) {
+        temp_v0->value0E = arg2;
+        temp_v0->value14 = arg0;
+        temp_v0->value10 = arg1;
+        temp_v0->value18 = arg4;
+    }
+    temp_v0->value1C = (s32) D_801B4AA8;
+    return temp_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_80078834);
+#endif
+
 INCLUDE_ASM("span_1000", func_800788EC);
 void func_80078CF8(Unknown80078CF8 *record, s32 unused, Unknown80078CF8_1 *source, void *target)
 {

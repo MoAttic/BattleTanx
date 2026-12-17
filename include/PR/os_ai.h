@@ -30,9 +30,8 @@
 #ifndef _OS_AI_H_
 #define	_OS_AI_H_
 
-#ifdef _LANGUAGE_C_PLUS_PLUS
-extern "C" {
-#endif
+#include <PR/linkage.h>
+PR_BEGIN_DECLS
 
 #include <PR/ultratypes.h>
 
@@ -85,8 +84,6 @@ extern s32		osAiSetNextBuffer(void *, u32);
 
 #endif  /* defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS) */
 
-#ifdef _LANGUAGE_C_PLUS_PLUS
-}
-#endif
+PR_END_DECLS
 
 #endif /* !_OS_AI_H_ */

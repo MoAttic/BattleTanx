@@ -70,7 +70,29 @@ void func_800A7D10(f32 m[4][4], Vec3f *in, Vec3f *out) {
     out->y = (f32) ((in->x * m[0][1]) + (in->y * m[1][1]) + (in->z * m[2][1]) + m[3][1]);
     out->z = (f32) ((in->x * m[0][2]) + (in->y * m[1][2]) + (in->z * m[2][2]) + m[3][2]);
 }
+
+#ifdef NON_MATCHING
+#include "game/mapped_data.h"
+
+f32 func_800A7DBC(void *matrix, void *in, void *out) {
+    f32 (*m)[4] = matrix;
+    f32 *src = in;
+    f32 *dst = out;
+    f32 scale;
+
+    dst[0] = src[0] * m[0][0] + src[1] * m[1][0] + src[2] * m[2][0] + m[3][0];
+    dst[1] = src[0] * m[0][1] + src[1] * m[1][1] + src[2] * m[2][1] + m[3][1];
+    dst[2] = src[0] * m[0][2] + src[1] * m[1][2] + src[2] * m[2][2] + m[3][2];
+    scale = D_800730C0 / (src[0] * m[0][3] + src[1] * m[1][3] + src[2] * m[2][3] + m[3][3]);
+    dst[0] *= scale;
+    dst[1] *= scale;
+    dst[2] *= scale;
+    return dst[2];
+}
+#else
 INCLUDE_ASM("span_1000", func_800A7DBC);
+#endif
+
 #include "game/sys_80076000.h"
 void func_800A7ECC(f32 src[4][4], f32 dst[4][4], f32 scale) {
     s32 i;

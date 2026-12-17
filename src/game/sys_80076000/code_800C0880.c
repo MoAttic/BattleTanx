@@ -10,12 +10,72 @@ void func_800C0880(void) {
 }
 
 INCLUDE_ASM("span_1000", func_800C0898);
+
+#ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "shared/bt_menu_render.h"
+
+void func_800C0EDC(void) {
+    u32 *offsets = (u32 *)D_803275F4;
+    u8 *palette = D_803275F4 + offsets[1];
+
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPLoadTLUT_pal256(D_803276D4++, palette);
+    func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073510, D_80073510);
+    func_8010698C(&D_803276D4);
+    func_8010555C(0xC8U, 0xC8U, 0xC8U, 0xFFU);
+    func_8010552C(0, 0x96);
+    func_80105D90(&D_803276D4, &D_80133A00, 3, 0xC, 0, 0x140);
+}
+#else
 INCLUDE_ASM("span_1000", func_800C0EDC);
+#endif
+
+#ifdef NON_MATCHING
+void func_800C10D8(void) {
+    u32 *offsets = (u32 *)D_803275F4;
+    u8 *palette = D_803275F4 + offsets[2];
+
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPLoadTLUT_pal256(D_803276D4++, palette);
+    func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073514, D_80073514);
+    func_8010698C(&D_803276D4);
+    func_8010555C(0xC8U, 0xC8U, 0xC8U, 0xFFU);
+    func_8010552C(0, 0x96);
+    func_80105D90(&D_803276D4, &D_80133A50, 5, 0xC, 0, 0x140);
+}
+#else
 INCLUDE_ASM("span_1000", func_800C10D8);
+#endif
+
 INCLUDE_ASM("span_1000", func_800C12D4);
 INCLUDE_ASM("span_1000", func_800C17D0);
 INCLUDE_ASM("span_1000", func_800C1B54);
+
+#ifdef NON_MATCHING
+void func_800C2050(void) {
+    u32 *offsets = (u32 *)D_803275F4;
+    u8 *palette = D_803275F4 + offsets[1];
+
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPLoadTLUT_pal256(D_803276D4++, palette);
+    func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073524, D_80073524);
+    func_8010698C(&D_803276D4);
+    func_8010555C(0xC8U, 0xC8U, 0xC8U, 0xFFU);
+    func_8010552C(0, 0x96);
+    func_80105D90(&D_803276D4, &D_80133E14, 3, 0xC, 0, 0x140);
+}
+#else
 INCLUDE_ASM("span_1000", func_800C2050);
+#endif
+
 INCLUDE_ASM("span_1000", func_800C224C);
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
@@ -83,4 +143,3 @@ s32 func_800C36E8(void) {
     }
     return result;
 }
-

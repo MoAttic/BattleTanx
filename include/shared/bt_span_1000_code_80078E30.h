@@ -4,7 +4,7 @@
 extern unsigned char *func_80078F60(void);
 
 
-/* The task the scheduler is running; the word at 0x40 goes to func_8007F070. */
+/* The task the scheduler is running; the word at 0x40 goes to frameSetBuffer. */
 typedef struct SchedulerTask {
     u32 reserved00[0x10];
     s32 value40;
@@ -24,7 +24,7 @@ typedef struct Scheduler {
     s32 value200;
     SchedulerTask *task;
 } Scheduler;
-extern int func_800794C8(Scheduler *scheduler);
+extern void schedulerStartGraphics(void *scheduler);
 
 
 

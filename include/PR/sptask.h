@@ -21,9 +21,8 @@
 #ifndef _SPTASK_H_
 #define	_SPTASK_H_
 
-#ifdef _LANGUAGE_C_PLUS_PLUS
-extern "C" {
-#endif
+#include <PR/linkage.h>
+PR_BEGIN_DECLS
 
 #include <PR/ultratypes.h>
 
@@ -194,8 +193,6 @@ extern OSYieldResult	osSpTaskYielded(OSTask *tp);
 
 #endif /* _LANGUAGE_C */
 
-#ifdef _LANGUAGE_C_PLUS_PLUS
-}
-#endif
+PR_END_DECLS
 
 #endif /* !_SPTASK_H */

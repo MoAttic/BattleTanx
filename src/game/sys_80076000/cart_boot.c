@@ -60,5 +60,11 @@ loop_1:
     goto loop_1;
 }
 
-INCLUDE_ASM("span_1000", func_80077AD0);
+#include "game/mapped_calls.h"
+
+void func_80077AD0(void *arg) {
+    osCreateMesgQueue(&D_8014C0B0, D_auto_8014C090, 8);
+    func_8007AA70(2);
+}
+
 INCLUDE_DATA("span_1000", D_80077B08);

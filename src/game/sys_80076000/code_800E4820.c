@@ -47,7 +47,7 @@ void func_800E4A18(s32 arg0) {
 
 void func_800E4A38(void) {
     u16 i;
-    for (i = 0; i < func_8007AAB0(); i++) {
+    for (i = 0; i < playerGetCount(); i++) {
         D_8033AAC8[i] = 1;
     }
 }

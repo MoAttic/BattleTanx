@@ -1,3 +1,7 @@
+#include <ultra64.h>
+#include "game/mapped_calls.h"
+#include "shared/bt_span_1000_code_800D1AD0.h"
+
 #include "include_asm.h"
 
 #include <ultra64.h>
@@ -50,11 +54,53 @@ u16 func_800DDCCC(U16HistoryQueue *ring, u16 index) {
     return 0;
 }
 
-INCLUDE_ASM("span_1000", func_800DDD30);
-INCLUDE_ASM("span_1000", func_800DDDA8);
+#ifdef NON_MATCHING
+u16 historyPeekLast(U16HistoryQueue *queue) {
+    if (queue->count == 0) {
+        return 0;
+    }
+    return queue->data[(queue->readIndex + queue->count - 1) % queue->capacity];
+}
+#else
+INCLUDE_ASM("span_1000", historyPeekLast);
+#endif
+
+#ifdef NON_MATCHING
+void historyCheckBlocked(U16HistoryQueue *queue) {
+    u16 i;
+    u16 edge;
+
+    queue->blocked = 1;
+    for (i = 0; i < queue->count; i++) {
+        edge = queue->data[(queue->readIndex + i) % queue->capacity];
+        if (meshCellEnabled(edge / 3)) {
+            queue->blocked = 0;
+        }
+    }
+}
+#else
+INCLUDE_ASM("span_1000", historyCheckBlocked);
+#endif
+
 INCLUDE_ASM("span_1000", func_800DDE88);
-INCLUDE_ASM("span_1000", func_800DE098);
-INCLUDE_ASM("span_1000", func_800DE0C0);
+
+void func_800DE098(U16HistoryQueue *queue) {
+    func_800DDE88(queue, (u16)(queue->count - 1));
+}
+
+#ifdef NON_MATCHING
+void historyTruncate(void *data, u16 length) {
+    U16HistoryQueue *queue = data;
+
+    if (length < queue->count) {
+        queue->count = length;
+        historyCheckBlocked(queue);
+    }
+}
+#else
+INCLUDE_ASM("span_1000", historyTruncate);
+#endif
+
 #include "shared/bt_span_1000_code_800D1AD0.h"
 
 s32 func_800DE1B4(U16HistoryQueue *queue, u16 value) {
