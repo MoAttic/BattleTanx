@@ -1,3 +1,4 @@
+#include "game/render_calls.h"
 #include "include_asm.h"
 #include "game/mapped_data.h"
 

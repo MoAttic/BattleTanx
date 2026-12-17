@@ -1,3 +1,4 @@
+#include "sdk/audio_calls.h"
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_8011e3f0.h"

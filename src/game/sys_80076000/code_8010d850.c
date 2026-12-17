@@ -1,3 +1,4 @@
+#include "game/render_calls.h"
 #include "include_asm.h"
 #include "shared/bt_unit.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
@@ -198,7 +199,7 @@ void func_8010DC0C(EffectKind1D *effect, s32 *state)
 
 
 /* Checks the pending action and updates its result fields when the timer allows it. */
-void func_8010DCD0(EffectKind1D *arg0, HandlerSender *arg1, s32 arg2, EffectMessage *arg3) {
+inline void func_8010DCD0(EffectKind1D *arg0, HandlerSender *arg1, s32 arg2, EffectMessage *arg3) {
     s32 action;
     s32 result;
 
@@ -229,7 +230,7 @@ void func_8010DCD0(EffectKind1D *arg0, HandlerSender *arg1, s32 arg2, EffectMess
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_8010DD78(Unknown8010DD78 *effect, void *unused1, void *unused2,
+inline void func_8010DD78(Unknown8010DD78 *effect, void *unused1, void *unused2,
                                           Unknown8010DD78Part1 *report)
 {
     report->value00 = 1;
@@ -247,7 +248,6 @@ void func_8010DDB4(void *effect) {
     func_8008B89C(effect);
 }
 
-#ifdef NON_MATCHING
 void func_8010DDD4(EffectKind1D *effect, HandlerSender *sender, u32 action,
                    void *unused, EffectMessage *result) {
     switch (action) {
@@ -263,9 +263,6 @@ void func_8010DDD4(EffectKind1D *effect, HandlerSender *sender, u32 action,
         break;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8010DDD4);
-#endif
 
 void func_8010DED4(Unknown80094704 *a, Unknown80094704 *b, Unknown80094704 *c, s32 param, u16 value30, u8 value32) {
     Unknown8010DED4 *e = func_8008AD10(1, 0x1E, 0x34);

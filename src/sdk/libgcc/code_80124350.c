@@ -1,17 +1,28 @@
 #include "include_asm.h"
 
-#ifdef NON_MATCHING
-#include "ultra64.h"
-
+#define BIT_LENGTH_TABLE D_auto_80075630
 #include "sdk/division.h"
 
-s64 __divdi3(s64 dividend, s64 divisor)
-{
-    u64 remainder;
-    u64 quotient = divideMagnitude(magnitude64(dividend), magnitude64(divisor), &remainder);
-    return (dividend < 0) != (divisor < 0) ? -quotient : quotient;
+s64 __divdi3(s64 dividend, s64 divisor) {
+    s32 negative = 0;
+    DoubleWord left, right;
+    s64 value;
+
+    left.value = dividend;
+    right.value = divisor;
+    if (left.words.high < 0) {
+        negative = ~negative;
+        left.value = negatePair(left.value);
+    }
+    if (right.words.high < 0) {
+        negative = ~negative;
+        right.value = negatePair(right.value);
+    }
+    value = divideMagnitude(left.value, right.value, 0);
+    if (negative) {
+        value = negatePair(value);
+    }
+    return value;
 }
-#else
-INCLUDE_ASM("span_1000", __divdi3);
-#endif
+
 INCLUDE_DATA("span_1000", D_8012493C);

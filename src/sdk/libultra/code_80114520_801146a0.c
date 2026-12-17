@@ -1,28 +1,16 @@
-#ifdef NON_MATCHING
-#include "ultra64.h"
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#include "shared/bt_externs.h"
-#endif
-#include "include_asm.h"
+#include <ultra64.h>
 
-#ifdef NON_MATCHING
-void matrixPackFixed(void *source, void *destination) {
-    f32 *values = source;
-    u32 *packed = destination;
-    s32 i;
-    u32 first;
-    u32 second;
+void matrixPackFixed(f32 values[4][4], s32 *packed) {
+    s32 i, j, first, second;
+    s32 *integer = packed;
+    s32 *fraction = packed + 8;
 
-    for (i = 0; i < 8; i++) {
-        first = (s32)(values[i * 2] * 65536.0f);
-        second = (s32)(values[i * 2 + 1] * 65536.0f);
-        packed[i] = (first & 0xFFFF0000) | (second >> 16);
-        packed[i + 8] = (first << 16) | (second & 0xFFFF);
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 2; j++) {
+            first = values[i][j * 2] * 65536.0f;
+            second = values[i][j * 2 + 1] * 65536.0f;
+            *integer++ = (first & 0xFFFF0000) | ((second >> 16) & 0xFFFF);
+            *fraction++ = ((first << 16) & 0xFFFF0000) | (second & 0xFFFF);
+        }
     }
 }
-#else
-INCLUDE_ASM("span_1000", matrixPackFixed);
-#endif

@@ -1,31 +1,28 @@
 #include "include_asm.h"
 
 INCLUDE_ASM("span_1000", func_80077110);
-#ifdef NON_MATCHING
-#include <ultra64.h>
-
+/* The loop delay slot advances the index even on the last cache line. */
 void cartFlushDataCache(void) {
-    u32 line;
-
-    for (line = 0x80000000U; line < 0x80002000U; line += 16) {
-        __asm__ volatile("cache 1, 0(%0)" : : "r"(line) : "memory");
-    }
+    __asm__ volatile(
+        ".set noreorder\n"
+        "lui $8, 0x8000\n"
+        "addiu $9, $8, 0x1ff0\n"
+        "1: cache 1, 0($8)\n"
+        "bne $8, $9, 1b\n"
+        "addiu $8, $8, 16\n"
+        ".set reorder" : : : "$8", "$9", "memory");
 }
-#else
-INCLUDE_ASM("span_1000", cartFlushDataCache);
-#endif
 
-#ifdef NON_MATCHING
 void cartInvalidateInstructionCache(void) {
-    u32 line;
-
-    for (line = 0x80000000U; line < 0x80004000U; line += 32) {
-        __asm__ volatile("cache 0, 0(%0)" : : "r"(line) : "memory");
-    }
+    __asm__ volatile(
+        ".set noreorder\n"
+        "lui $8, 0x8000\n"
+        "addiu $9, $8, 0x3fe0\n"
+        "1: cache 0, 0($8)\n"
+        "bne $8, $9, 1b\n"
+        "addiu $8, $8, 32\n"
+        ".set reorder" : : : "$8", "$9", "memory");
 }
-#else
-INCLUDE_ASM("span_1000", cartInvalidateInstructionCache);
-#endif
 
 int cartReadStatus(void) {
     int status;

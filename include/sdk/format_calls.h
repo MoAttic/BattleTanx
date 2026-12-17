@@ -1,0 +1,15 @@
+#ifndef SDK_FORMAT_CALLS_H
+#define SDK_FORMAT_CALLS_H
+
+#include <ultra64.h>
+
+/* code_80122750 */
+s32 func_80122DC0(u8 *(*append)(u8 *, const u8 *, u32), u8 *out, const char *format, void *args);
+
+/* code_80123410 */
+void func_80123980(void *arg0, u8 arg1);
+
+/* code_80124060 */
+void func_80124060(void *state, s32 conversion);
+
+#endif

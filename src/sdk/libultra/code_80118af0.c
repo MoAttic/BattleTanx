@@ -2,8 +2,7 @@
 
 #ifdef NON_MATCHING
 #include "ultra64.h"
-s32 __osResetGlobalIntMask(s32);
-s32 __osSetGlobalIntMask(s32);
+#include "sdk/os_calls.h"
 #include "sdk/system_data.h"
 
 void __osDevMgrMain(void *arg0) {

@@ -1,3 +1,4 @@
+#include "game/effect_calls.h"
 #include "include_asm.h"
 #include "shared/bt_unit.h"
 #include "shared/bt_player.h"

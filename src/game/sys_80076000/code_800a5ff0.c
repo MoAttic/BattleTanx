@@ -1,3 +1,4 @@
+#include "game/object_calls.h"
 #ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"

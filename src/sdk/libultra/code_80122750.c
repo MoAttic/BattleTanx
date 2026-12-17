@@ -1,3 +1,4 @@
+#include "sdk/format_calls.h"
 #include "include_asm.h"
 
 #ifdef NON_MATCHING

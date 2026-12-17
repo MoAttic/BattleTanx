@@ -4,12 +4,4 @@
 #include "shared/bt_callback_state.h"
 extern s32 sequenceGetTicks(s32 arg0);
 
-
-extern void func_80119570(void);
-
-
-
-
-
-
 #endif

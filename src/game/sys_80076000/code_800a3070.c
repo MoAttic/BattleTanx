@@ -1,3 +1,4 @@
+#include "game/effect_calls.h"
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"

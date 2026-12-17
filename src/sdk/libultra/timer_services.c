@@ -1,7 +1,6 @@
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include "sdk/device_state.h"
+
+OSTime D_auto_803C7640;
 
 void __osTimerServicesInit(void) {
     D_auto_803C7640 = 0;
@@ -12,6 +11,3 @@ void __osTimerServicesInit(void) {
     D_80146110->mq = NULL;
     D_80146110->msg = 0;
 }
-#else
-INCLUDE_ASM("span_1000", __osTimerServicesInit);
-#endif

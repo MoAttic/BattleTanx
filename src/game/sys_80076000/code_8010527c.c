@@ -1,3 +1,4 @@
+#include "game/render_calls.h"
 #include "include_asm.h"
 
 #include <ultra64.h>

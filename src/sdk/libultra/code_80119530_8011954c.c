@@ -33,10 +33,3 @@ void sequenceRestorePosition(Dest *dst, Src *src) {
 s32 sequenceGetTicks(s32 arg0) {
     return ((CallbackValue *)arg0)->value;
 }
-
-              /* size 0x0 */
-
-void func_80119570(void) {
-
-}
-

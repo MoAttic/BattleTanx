@@ -1,22 +1,26 @@
 #include "include_asm.h"
 
-#ifdef NON_MATCHING
 #include <ultra64.h>
 
 f32 __floatdisf(s64 value) {
-    u64 magnitude = value < 0 ? 0ULL - (u64)value : (u64)value;
     f64 result;
+    s32 negative = 0;
 
-    /* Retain a sticky bit when the intermediate double loses low bits. */
-    if (magnitude >= (1ULL << 53) && (magnitude & 0x7FF)) {
-        magnitude |= 0x800;
+    if (value < 0) {
+        value = -value;
+        negative = 1;
     }
-    result = (f64)(u32)(magnitude >> 32) * 65536.0 * 65536.0 + (u32)magnitude;
-    return (f32)(value < 0 ? -result : result);
+    /* Keep a sticky bit across the conversion through double precision. */
+    if ((u64)value >= (1ULL << 53) && ((u32)value & 0x7FF)) {
+        value |= 0x800;
+    }
+    result = (u32)(value >> 32);
+    result *= 65536.0;
+    result *= 65536.0;
+    result += (u32)value;
+    return negative ? -result : result;
 }
-#else
-INCLUDE_ASM("span_1000", __floatdisf);
-#endif
+
 INCLUDE_DATA("span_1000", D_80125550);
 INCLUDE_DATA("span_1000", D_80125558);
 INCLUDE_DATA("span_1000", D_80125568);

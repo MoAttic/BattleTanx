@@ -1,3 +1,4 @@
+#include "sdk/os_calls.h"
 #include "sdk/controller_io.h"
 
 s32 func_801137F0(OSPfs *pak) {

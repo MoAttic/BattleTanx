@@ -258,9 +258,6 @@ toolchain = "ido-7.1"
 [file."src/sdk/libultra/code_80119530.c"]
 toolchain = "ido-7.1"
 
-[file."src/sdk/libultra/sequence_seconds.c"]
-toolchain = "ido-7.1"
-
 [file."src/sdk/libultra/sequence_division.c"]
 toolchain = "ido-7.1"
 
@@ -655,7 +652,7 @@ toolchain = "ido-5.3"
 cflags = ["-O3"]
 omit = ["-O2"]
 
-[file."src/sdk/libultra/sequence_ticks.c"]
+[file."src/sdk/libultra/sequence_events.c"]
 toolchain = "ido-5.3"
 cflags = ["-O3"]
 omit = ["-O2"]
@@ -854,4 +851,72 @@ omit = ["-O2"]
 [file."src/sdk/libultra/pak_map_references.c"]
 toolchain = "ido-5.3"
 cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80114520_801146a0.c"]
+toolchain = "ido-5.3"
+
+[file."src/sdk/libultra/divide_short.c"]
+toolchain = "ido-7.1"
+cflags = ["-mips3", "-32", "-O1"]
+omit = ["-mips2", "-O2"]
+
+[file."src/sdk/libgcc/code_80124350.c"]
+toolchain = "gcc-2.8.1-sn64"
+cflags = ["-msplit-addresses"]
+
+[file."src/sdk/libgcc/code_80124940.c"]
+toolchain = "gcc-2.8.1-sn64"
+cflags = ["-msplit-addresses"]
+
+[file."src/sdk/libgcc/code_80124ec0.c"]
+toolchain = "gcc-2.8.1-sn64"
+cflags = ["-msplit-addresses"]
+
+[file."src/sdk/libgcc/code_801254a0.c"]
+toolchain = "gcc-2.8.1-sn64"
+cflags = ["-msplit-addresses", "-mfp32"]
+omit = ["-mfp64"]
+
+[file."src/sdk/libultra/sequence_reader.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/bank_file.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/timer_services.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_801189f0.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_801130a0.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/vi_manager.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80118860.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/sequence_player_init.c"]
+toolchain = "ido-5.3"
+
+[file."src/sdk/libultra/mix_sources.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
 omit = ["-O2"]

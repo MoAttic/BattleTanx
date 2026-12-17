@@ -1,14 +1,15 @@
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include "sdk/device_state.h"
 
-void osCreateViManager(OSPri priority) {
-    OSDevMgr *manager = &D_auto_80146190;
-    OSPri previous;
-    u32 mask;
+OSDevMgr D_auto_80146190 = { 0 };
+OSIoMesg D_auto_803C8840;
+OSIoMesg D_auto_803C8858;
 
-    if (manager->active) {
+void osCreateViManager(OSPri priority) {
+    u32 mask;
+    OSPri previous;
+    OSPri current;
+
+    if (D_auto_80146190.active) {
         return;
     }
     __osTimerServicesInit();
@@ -22,64 +23,26 @@ void osCreateViManager(OSPri priority) {
     osSetEventMesg(OS_EVENT_VI, &D_auto_803C8810, &D_auto_803C8840);
     osSetEventMesg(OS_EVENT_COUNTER, &D_auto_803C8810, &D_auto_803C8858);
 
-    previous = osGetThreadPri(NULL);
-    if (previous < priority) {
+    previous = -1;
+    current = osGetThreadPri(NULL);
+    if (current < priority) {
+        previous = current;
         osSetThreadPri(NULL, priority);
     }
     mask = __osDisableInt();
-    manager->active = 1;
-    manager->thread = &D_auto_803C7660;
-    manager->cmdQueue = &D_auto_803C8810;
-    manager->evtQueue = &D_auto_803C8810;
-    manager->acsQueue = NULL;
-    manager->dma = NULL;
-    manager->edma = NULL;
-    osCreateThread(manager->thread, 0, viMgrMain, manager,
+    D_auto_80146190.active = 1;
+    D_auto_80146190.thread = &D_auto_803C7660;
+    D_auto_80146190.cmdQueue = &D_auto_803C8810;
+    D_auto_80146190.evtQueue = &D_auto_803C8810;
+    D_auto_80146190.acsQueue = NULL;
+    D_auto_80146190.dma = NULL;
+    D_auto_80146190.edma = NULL;
+    osCreateThread(&D_auto_803C7660, 0, viMgrMain, &D_auto_80146190,
                    D_auto_803C7810 + OS_VIM_STACKSIZE, priority);
     __osViInit();
-    osStartThread(manager->thread);
+    osStartThread(&D_auto_803C7660);
     __osRestoreInt(mask);
-    if (previous < priority) {
+    if (previous != -1) {
         osSetThreadPri(NULL, previous);
     }
 }
-#else
-INCLUDE_ASM("span_1000", osCreateViManager);
-#endif
-#ifdef NON_MATCHING
-void viMgrMain(void *argument) {
-    OSDevMgr *manager = argument;
-    VideoContext *current = __osViGetCurrentContext();
-    OSMesg message = NULL;
-    u32 previous;
-
-    D_auto_803C8870 = current->retraceCount;
-    if (!D_auto_803C8870) {
-        D_auto_803C8870 = 1;
-    }
-    for (;;) {
-        osRecvMesg(manager->evtQueue, &message, OS_MESG_BLOCK);
-        switch (((OSIoMesg *)message)->hdr.type) {
-        case OS_MESG_TYPE_VRETRACE:
-            __osViSwapContext();
-            if (--D_auto_803C8870 == 0) {
-                current = __osViGetCurrentContext();
-                if (current->queue) {
-                    osSendMesg(current->queue, current->message, OS_MESG_NOBLOCK);
-                }
-                D_auto_803C8870 = current->retraceCount;
-            }
-            D_auto_803C764C++;
-            previous = D_auto_803C7648;
-            D_auto_803C7648 = osGetCount();
-            D_auto_803C7640 += D_auto_803C7648 - previous;
-            break;
-        case OS_MESG_TYPE_COUNTER:
-            __osTimerInterrupt();
-            break;
-        }
-    }
-}
-#else
-INCLUDE_ASM("span_1000", viMgrMain);
-#endif

@@ -967,61 +967,21 @@ s32 func_80109094(u32 arg0) {
     return root + (rest >= trial);
 }
 
-#ifdef NON_MATCHING
 void func_80109268(AreaBox *box, s32 x, s32 y, s32 minA, s32 maxA, s32 minB, s32 maxB, u16 flags) {
-    s32 var_a0;
-    s32 var_a3;
-    s32 var_v0;
-    s32 var_v1;
-    s32 var_v1_2;
+    s32 a, b;
 
-    var_a3 = minA;
-    var_a0 = maxB;
-    var_v1 = var_a3;
-    if (var_a3 < 0) {
-        var_v1 = -var_v1;
-    }
     box->values[1] = (s16) x;
     box->values[2] = (s16) y;
-    box->values[3] = (s16) var_a3;
+    box->values[3] = (s16) minA;
     box->values[4] = (s16) maxA;
     box->values[5] = (s16) minB;
-    box->values[6] = (s16) var_a0;
+    box->values[6] = (s16) maxB;
     box->values[8] = (s16) flags;
-    if (maxA >= 0) {
-        var_v0 = maxA < var_v1;
-    } else {
-        var_v0 = -maxA < var_v1;
-    }
-    if (var_v0 == 0) {
-        var_a3 = maxA;
-    }
-    if (var_a3 < 0) {
-        var_a3 = -var_a3;
-    }
-    var_v1_2 = minB;
-    if (minB < 0) {
-        var_v1_2 = -var_v1_2;
-    }
-    if (var_a0 >= 0) {
-        if (var_a0 >= var_v1_2) {
-
-        } else {
-            goto block_15;
-        }
-    } else if (-var_a0 < var_v1_2) {
-block_15:
-        var_a0 = minB;
-    }
-    if (var_a0 < 0) {
-        var_a0 = -var_a0;
-    }
-    box->values[7] = func_80109094((var_a3 * var_a3) + (var_a0 * var_a0));
-    box->values[0] = (u16) box->values[0] & 0xFFF0;
+    a = (minA < 0 ? -minA : minA) > (maxA < 0 ? -maxA : maxA) ? (minA < 0 ? -minA : minA) : (maxA < 0 ? -maxA : maxA);
+    b = (minB < 0 ? -minB : minB) > (maxB < 0 ? -maxB : maxB) ? (minB < 0 ? -minB : minB) : (maxB < 0 ? -maxB : maxB);
+    box->values[7] = func_80109094(a * a + b * b);
+    box->values[0] &= 0xFFF0;
 }
-#else
-INCLUDE_ASM("span_1000", func_80109268);
-#endif
 #include "shared/bt_span_1000_code_80107168.h"
 #include "span_1000/code_80107b44.h"
 #include "shared/bt_span_1000_code_80091a60.h"
@@ -1593,4 +1553,3 @@ s32 func_8010A8A8(QueryBox *a, QueryBox *b, f32 *normal) {
     }
     return 1;
 }
-

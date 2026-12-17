@@ -1,3 +1,4 @@
+#include "sdk/os_calls.h"
 #include "sdk/device_state.h"
 
 void __osLeoResume(void) {

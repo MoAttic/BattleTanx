@@ -1631,7 +1631,7 @@ SECTIONS
         . = MAX(., 0x4624);
         src/game/sys_80076000/code_8010df90.c.o(.data.D_80075624);
         . = MAX(., 0x4930);
-        src/span_1000/data_80075930.c.o(.rodata.D_80075930 .rdata.D_80075930);
+        src/sdk/libgcc/code_801254a0.c.o(.rodata .rdata);
         . = MAX(., 0x4948);
         src/span_1000/data_80075930.c.o(.data.D_80075948);
         . = MAX(., 0x4958);
@@ -2290,13 +2290,17 @@ SECTIONS
         src/sdk/libultra/bcopy.s.o(.text);
         src/sdk/libultra/bcopy.s.o(.rodata .rdata);
         . = MAX(., 0x9F9B8);
-        src/sdk/libultra/code_801106a0.c.o(.text);
-        src/sdk/libultra/code_801106a0.c.o(.rodata .rdata);
+        /* IDO omits symbols for the local sound, instrument and bank routines. */
+        func_801109B8 = .;
+        func_801109C0 = . + 8;
+        func_80110AAC = . + 0xF4;
+        src/sdk/libultra/bank_file.c.o(.text);
+        src/sdk/libultra/bank_file.c.o(.rodata .rdata);
         src/sdk/libultra/relocate_entries.c.o(.text);
         src/sdk/libultra/relocate_entries.c.o(.rodata .rdata);
         . = MAX(., 0x9FC00);
-        src/sdk/libultra/code_80110c00.c.o(.text);
-        src/sdk/libultra/code_80110c00.c.o(.rodata .rdata);
+        src/sdk/libultra/bzero.s.o(.text);
+        src/sdk/libultra/bzero.s.o(.rodata .rdata);
         . = MAX(., 0x9FCA0);
         src/sdk/libultra/code_80110ca0.c.o(.text);
         src/sdk/libultra/code_80110ca0.c.o(.rodata .rdata);
@@ -2334,8 +2338,8 @@ SECTIONS
         src/sdk/libultra/__osEnqueueAndYield.s.o(.text);
         src/sdk/libultra/__osEnqueueAndYield.s.o(.rodata .rdata);
         . = MAX(., 0xA0DBC);
-        src/sdk/libultra/code_80111dbc.c.o(.text);
-        src/sdk/libultra/code_80111dbc.c.o(.rodata .rdata);
+        src/sdk/libultra/thread_queue.s.o(.text);
+        src/sdk/libultra/thread_queue.s.o(.rodata .rdata);
         . = MAX(., 0xA0FA0);
         src/sdk/libultra/code_80111fa0.c.o(.text);
         src/sdk/libultra/code_80111fa0.c.o(.rodata .rdata);
@@ -2525,14 +2529,16 @@ SECTIONS
         . = MAX(., 0xA854C);
         src/sdk/libultra/code_80119530_8011954c.c.o(.text);
         src/sdk/libultra/code_80119530_8011954c.c.o(.rodata .rdata);
-        . = MAX(., 0xA8578);
-        src/sdk/libultra/code_80119530_80119578.c.o(.text);
-        src/sdk/libultra/code_80119530_80119578.c.o(.rodata .rdata);
-        src/sdk/libultra/sequence_seconds.c.o(.text);
-        src/sdk/libultra/sequence_seconds.c.o(.rodata .rdata);
-        src/sdk/libultra/sequence_ticks.c.o(.text);
+        . = MAX(., 0xA8570);
+        /* The two local readers precede the exported event routines. */
+        func_80119570 = .;
+        sequenceReadVarLen = . + 8;
+        src/sdk/libultra/sequence_events.c.o(.text);
+        src/sdk/libultra/sequence_events.c.o(.rodata .rdata);
+        /* IDO strips the two local MIDI readers from its symbol table. */
+        sequenceReadWord = .;
+        sequenceReadHalfword = . + 0x50;
         src/sdk/libultra/sequence_reader.c.o(.text);
-        src/sdk/libultra/sequence_ticks.c.o(.rodata .rdata);
         src/sdk/libultra/sequence_reader.c.o(.rodata .rdata);
         src/sdk/libultra/sequence_division.c.o(.text);
         src/sdk/libultra/sequence_division.c.o(.rodata .rdata);
@@ -2856,6 +2862,8 @@ SECTIONS
         src/sdk/libultra/code_80121b60.c.o(.rodata .rdata);
         src/sdk/libultra/vi_manager.c.o(.text);
         src/sdk/libultra/vi_manager.c.o(.rodata .rdata);
+        src/sdk/libultra/vi_manager_main.c.o(.text);
+        src/sdk/libultra/vi_manager_main.c.o(.rodata .rdata);
         . = MAX(., 0xB0F00);
         src/sdk/libultra/code_80121f00.c.o(.text);
         src/sdk/libultra/code_80121f00.c.o(.rodata .rdata);
@@ -2924,7 +2932,6 @@ SECTIONS
         src/sdk/libgcc/code_80125450.c.o(.data.D_8012549C);
         . = MAX(., 0xB44A0);
         src/sdk/libgcc/code_801254a0.c.o(.text);
-        src/sdk/libgcc/code_801254a0.c.o(.rodata .rdata);
         . = MAX(., 0xB4550);
         src/sdk/libgcc/code_801254a0.c.o(.data.D_80125550);
         . = MAX(., 0xB4558);
@@ -3562,7 +3569,9 @@ SECTIONS
         . = MAX(., 0xD4DAC);
         src/span_1000/data_80142cb0.c.o(.data.D_80145DAC);
         . = MAX(., 0xD4DB0);
-        src/span_1000/data_80142cb0.c.o(.data.D_80145DB0);
+        src/sdk/libultra/code_80119380.c.o(.data);
+        . = MAX(., 0xD4DC0);
+        src/sdk/libultra/code_80118860.c.o(.data);
         . = MAX(., 0xD4DE0);
         src/span_1000/data_80142cb0.c.o(.data.D_80145DE0);
         . = MAX(., 0xD4DF0);
@@ -3580,7 +3589,11 @@ SECTIONS
         . = MAX(., 0xD5110);
         src/span_1000/data_80142cb0.c.o(.data.D_80146110);
         . = MAX(., 0xD5154);
-        src/span_1000/data_80142cb0.c.o(.data.D_80146154);
+        D_80146154 = .;
+        . = MAX(., 0xD5180);
+        src/sdk/libultra/code_80121f00.c.o(.data);
+        . = MAX(., 0xD5190);
+        src/sdk/libultra/vi_manager.c.o(.data);
         . = MAX(., 0xD51B0);
         src/span_1000/data_80142cb0.c.o(.data.D_801461B0);
         . = MAX(., 0xD5FC0);
@@ -3596,6 +3609,12 @@ SECTIONS
         . = MAX(., 0xD6038);
         src/span_1000/data_80147038.c.o(.data.D_80147038);
     }
+    /* Device handles and system clock in SDK BSS. */
+    D_auto_803C5FD0 = 0x803C5FD0;
+    D_auto_803C74A0 = 0x803C74A0;
+    D_auto_803C7640 = 0x803C7640;
+    D_auto_803C8840 = 0x803C8840;
+    D_auto_803C8858 = 0x803C8858;
     .span_1000.bss (NOLOAD) :
     {
         src/span_1000/data_80071000.c.o(.bss .sbss COMMON);
@@ -3944,9 +3963,9 @@ SECTIONS
         src/sdk/libultra/code_80110490.c.o(.bss .sbss COMMON);
         src/sdk/libultra/ai_next_buffer.c.o(.bss .sbss COMMON);
         src/sdk/libultra/bcopy.s.o(.bss .sbss COMMON);
-        src/sdk/libultra/code_801106a0.c.o(.bss .sbss COMMON);
+        src/sdk/libultra/bank_file.c.o(.bss .sbss COMMON);
         src/sdk/libultra/relocate_entries.c.o(.bss .sbss COMMON);
-        src/sdk/libultra/code_80110c00.c.o(.bss .sbss COMMON);
+        src/sdk/libultra/bzero.s.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80110ca0.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80110ca0_80110d24.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80110d50.c.o(.bss .sbss COMMON);
@@ -3960,7 +3979,7 @@ SECTIONS
         src/sdk/libultra/__osException.s.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80111690.c.o(.bss .sbss COMMON);
         src/sdk/libultra/__osEnqueueAndYield.s.o(.bss .sbss COMMON);
-        src/sdk/libultra/code_80111dbc.c.o(.bss .sbss COMMON);
+        src/sdk/libultra/thread_queue.s.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80111fa0.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_801120a0.c.o(.bss .sbss COMMON);
         src/sdk/libgultra/osGetCount.s.o(.bss .sbss COMMON);
@@ -4030,9 +4049,7 @@ SECTIONS
         src/sdk/libultra/code_801193e0.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80119530.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80119530_8011954c.c.o(.bss .sbss COMMON);
-        src/sdk/libultra/code_80119530_80119578.c.o(.bss .sbss COMMON);
-        src/sdk/libultra/sequence_seconds.c.o(.bss .sbss COMMON);
-        src/sdk/libultra/sequence_ticks.c.o(.bss .sbss COMMON);
+        src/sdk/libultra/sequence_events.c.o(.bss .sbss COMMON);
         src/sdk/libultra/sequence_reader.c.o(.bss .sbss COMMON);
         src/sdk/libultra/sequence_division.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80119b60.c.o(.bss .sbss COMMON);
@@ -4153,6 +4170,7 @@ SECTIONS
         src/sdk/libultra/vi_init.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80121b60.c.o(.bss .sbss COMMON);
         src/sdk/libultra/vi_manager.c.o(.bss .sbss COMMON);
+        src/sdk/libultra/vi_manager_main.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80121f00.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80121f10.c.o(.bss .sbss COMMON);
         src/span_1000/data_80121f8c.c.o(.bss .sbss COMMON);

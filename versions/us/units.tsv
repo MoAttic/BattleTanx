@@ -184,9 +184,9 @@ sdk/libultra/code_80110480.c	main	0x80110480	0x8011048c	code
 sdk/libultra/code_80110490.c	main	0x80110490	0x801105f0	code
 sdk/libultra/ai_next_buffer.c	main	0x801105f0	0x801106a0	code
 sdk/libultra/bcopy.s	main	0x801106a0	0x801109b8	code
-sdk/libultra/code_801106a0.c	main	0x801109b8	0x80110bb8	code
+sdk/libultra/bank_file.c	main	0x801109b8	0x80110bb8	code
 sdk/libultra/relocate_entries.c	main	0x80110bb8	0x80110c00	code
-sdk/libultra/code_80110c00.c	main	0x80110c00	0x80110ca0	code
+sdk/libultra/bzero.s	main	0x80110c00	0x80110ca0	code
 sdk/libultra/code_80110ca0.c	main	0x80110ca0	0x80110d24	code
 sdk/libultra/code_80110ca0_80110d24.c	main	0x80110d24	0x80110d50	code
 sdk/libultra/code_80110d50.c	main	0x80110d50	0x80110d80	code
@@ -200,7 +200,7 @@ sdk/libultra/code_80111540.c	main	0x80111540	0x80111690	code
 sdk/libultra/__osException.s	main	0x80111690	0x80111bd4	code
 sdk/libultra/code_80111690.c	main	0x80111bd4	0x80111cbc	code
 sdk/libultra/__osEnqueueAndYield.s	main	0x80111cbc	0x80111dbc	code
-sdk/libultra/code_80111dbc.c	main	0x80111dbc	0x80111fa0	code
+sdk/libultra/thread_queue.s	main	0x80111dbc	0x80111fa0	code
 sdk/libultra/code_80111fa0.c	main	0x80111fa0	0x801120a0	code
 sdk/libultra/code_801120a0.c	main	0x801120a0	0x80112130	code
 sdk/libgultra/osGetCount.s	main	0x80112130	0x80112140	code
@@ -269,11 +269,9 @@ sdk/libultra/code_80119240.c	main	0x80119240	0x80119380	code
 sdk/libultra/code_80119380.c	main	0x80119380	0x801193e0	code
 sdk/libultra/code_801193e0.c	main	0x801193e0	0x80119530	code
 sdk/libultra/code_80119530.c	main	0x80119530	0x8011954c	code
-sdk/libultra/code_80119530_8011954c.c	main	0x8011954c	0x80119578	code
-sdk/libultra/code_80119530_80119578.c	main	0x80119578	0x80119868	code
-sdk/libultra/sequence_seconds.c	main	0x80119868	0x8011994c	code
-sdk/libultra/sequence_ticks.c	main	0x8011994c	0x801199a0	code
-sdk/libultra/sequence_reader.c	main	0x801199a0	0x80119b50	code
+sdk/libultra/code_80119530_8011954c.c	main	0x8011954c	0x80119570	code
+sdk/libultra/sequence_events.c	main	0x80119570	0x801199f8	code
+sdk/libultra/sequence_reader.c	main	0x801199f8	0x80119b50	code
 sdk/libultra/sequence_division.c	main	0x80119b50	0x80119b60	code
 sdk/libultra/code_80119b60.c	main	0x80119b60	0x80119c34	code
 sdk/libultra/code_80119b60_80119c34.c	main	0x80119c34	0x80119ce8	code
@@ -391,7 +389,8 @@ sdk/libultra/__osSetCompare.s	main	0x801219a0	0x801219b0	code
 sdk/libultra/code_801219b0.c	main	0x801219b0	0x80121a20	code
 sdk/libultra/vi_init.c	main	0x80121a20	0x80121b60	code
 sdk/libultra/code_80121b60.c	main	0x80121b60	0x80121ba0	code
-sdk/libultra/vi_manager.c	main	0x80121ba0	0x80121f00	code
+sdk/libultra/vi_manager.c	main	0x80121ba0	0x80121d28	code
+sdk/libultra/vi_manager_main.c	main	0x80121d28	0x80121f00	code
 sdk/libultra/code_80121f00.c	main	0x80121f00	0x80121f10	code
 sdk/libultra/code_80121f10.c	main	0x80121f10	0x80121f8c	code
 sdk/libultra/__osProbeTLB.s	main	0x80121f90	0x80122050	code

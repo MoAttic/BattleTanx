@@ -1,3 +1,4 @@
+#include "sdk/audio_calls.h"
 #include "game/sys_8011C210.h"
 
 void func_8011B8B0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {

@@ -1,3 +1,4 @@
+#include "game/object_calls.h"
 #include <ultra64.h>
 #include "game/mapped_data.h"
 #include "shared/bt_span_1000_code_800f29f0.h"

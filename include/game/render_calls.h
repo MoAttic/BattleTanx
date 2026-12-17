@@ -1,0 +1,32 @@
+#ifndef GAME_RENDER_CALLS_H
+#define GAME_RENDER_CALLS_H
+
+#include <ultra64.h>
+
+/* code_800ec3f0 */
+s32 func_800EC3F0(void);
+s32 func_800EC654(void);
+s32 func_800EC668(s32 arg0);
+u8 func_800EC738(s32 kind);
+void func_800ECB34(void);
+
+/* code_800f3ae0 */
+s32 func_800F3BA8(f32 radians);
+
+/* code_800f45c8 */
+void func_800F4794(s32 arg0);
+
+/* code_8010527c */
+void func_80105290(void **gfxp);
+
+/* code_80105d90 */
+void func_80105F24(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
+
+/* code_8010cb60 */
+s32 func_8010D480(void *arg0, s32 arg1, f32 arg2, f32 arg3, u16 arg4, u8 arg5);
+
+/* code_8010d850 */
+void func_8010D850(void);
+void func_8010D9A0(void);
+
+#endif

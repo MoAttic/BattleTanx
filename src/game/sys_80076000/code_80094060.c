@@ -12,51 +12,32 @@ void func_80094060(ViewCone *cone, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 a
     cone->m11 = (f32) (arg4 * arg5);
 }
 
-#ifdef NON_MATCHING
-#include <ultra64.h>
+s32 func_800940AC(f32 z, f32 x, void *arg2) {
+    ViewCone *cone = arg2;
+    f32 dz;
+    f32 forward;
+    f32 dx;
+    register f32 side __asm__("$f0");
 
-typedef struct Record800940ACA {
-    f32 value00;
-    f32 value04;
-    f32 value08;
-    f32 value0C;
-    f32 value10;
-    f32 value14;
-    u8 value18;
-} Record800940ACA;
-
-s32 func_800940AC(f32 arg0, f32 arg1, void *arg2) {
-    Record800940ACA *arg2Record = arg2;
-    f32 temp_f0;
-    f32 temp_f6;
-    f32 temp_f8;
-    f32 var_f0;
-    s32 var_v0;
-
-    if (arg2Record->value18 != 0) {
-        return 0;
+    if (cone->disabled) {
+        goto outside;
     }
-    temp_f8 = arg1 + arg2Record->value14;
-    temp_f0 = arg0 + arg2Record->value10;
-    temp_f6 = (arg2Record->value00 * temp_f8) + (arg2Record->value04 * temp_f0);
-    var_f0 = (arg2Record->value08 * temp_f0) - (arg2Record->value0C * temp_f8);
-    if (!(temp_f6 <= 0.0f)) {
-        if (!(var_f0 > 0.0f)) {
-            var_f0 = -var_f0;
-        }
-        var_v0 = 0;
-        if (temp_f6 <= var_f0) {
-            goto block_7;
-        }
-    } else {
-block_7:
-        var_v0 = 1;
+    dx = x + cone->offsetX;
+    dz = z + cone->offsetZ;
+    forward = cone->m00 * dx + cone->m01 * dz;
+    side = cone->m10 * dz - cone->m11 * dx;
+    if (forward <= 0.0f) {
+        return 1;
     }
-    return var_v0;
+    if (!(side > 0.0f)) {
+        side = -side;
+    }
+    if (forward <= side) {
+        return 1;
+    }
+outside:
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800940AC);
-#endif
 
 #include "game/sys_80076000.h"
 s32 func_8009412C(f32 x, f32 z, ViewCone *probe)

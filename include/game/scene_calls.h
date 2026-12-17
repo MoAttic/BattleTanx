@@ -1,0 +1,20 @@
+#ifndef GAME_SCENE_CALLS_H
+#define GAME_SCENE_CALLS_H
+
+#include <ultra64.h>
+
+/* code_80083394 */
+void func_8008463C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, s32 arg6);
+void func_80085470(void *arg0, void *arg1, s32 arg2);
+s32 func_80085D84(f32 arg0, f32 arg1);
+
+/* code_80088590 */
+s32 func_80088CF0(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, u32 arg4, void *arg5, u32 arg6, s32 arg7);
+
+/* code_8008ade0 */
+void func_8008B2C8(s32 mode);
+void func_8008B66C(void);
+void func_8008B9E8(void);
+void func_8008C8D0(f32 x, f32 z, s16 angle);
+
+#endif

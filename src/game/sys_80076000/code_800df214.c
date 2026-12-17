@@ -1,3 +1,4 @@
+#include "game/world_calls.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -282,7 +283,6 @@ INCLUDE_ASM("span_1000", func_800DF7D0);
 #endif
 
 #ifdef NON_MATCHING
-s32 func_800DEE8C(Unknown800DF6F4Part1 *, s32, s32, s32, s32, s32 *);
 extern f32 D_80074404;
 extern Unknown800DF6F4Part1 *D_80135830;
 extern f32 D_auto_80074408;

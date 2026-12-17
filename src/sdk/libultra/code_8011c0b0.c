@@ -1,3 +1,4 @@
+#include "sdk/serial_calls.h"
 #include "sdk/device_state.h"
 
 s32 __osSiRawReadIo(u32 address, u32 *value) {

@@ -1,0 +1,32 @@
+#ifndef GAME_NAVIGATION_CALLS_H
+#define GAME_NAVIGATION_CALLS_H
+
+#include <ultra64.h>
+
+/* code_800e0b00 */
+u16 meshCornerNeighbor(u16 index);
+
+/* code_800e1a20 */
+f32 func_800E1ED0(void);
+void func_800E1F14(s16 firstId, s16 secondId, f32 distance);
+
+/* code_800e2acc */
+void func_800E30F8(void *arg0, void *arg1);
+
+/* code_800e3c34 */
+void func_800E4104(s16 arg0, s32 arg1, s8 arg2);
+
+/* code_800e4820 */
+void func_800E4DF8(void);
+s32 func_800E51A0(s32 index);
+
+/* code_800e9da4 */
+void func_800EA89C(s16 arg0);
+
+/* code_800eabb0 */
+int func_800EC3D0(void);
+
+/* mesh_edges */
+void meshDisableKind(u8 kind);
+
+#endif
