@@ -102,7 +102,18 @@ void func_80098780(void *arg0) {
 }
 INCLUDE_ASM("span_1000", func_800987D8);
 INCLUDE_ASM("span_1000", func_80099A08);
-INCLUDE_ASM("span_1000", func_80099CD8);
+
+void func_80099CD8(CombatUnit *unit, s32 sound) {
+    s32 handle;
+
+    if (!unit->value464 && unit->value3B4 > D_800723B0 && func_800E3470(unit)) {
+        handle = func_800796F0(sound, 0);
+        if (unit->value3B4 < D_auto_800723B8) {
+            func_800799D0(handle, (s16)((unit->value3B4 + unit->value3B4) * D_auto_800723BC));
+        }
+        unit->value464 = 32;
+    }
+}
 INCLUDE_ASM("span_1000", func_80099D90);
 #ifdef NON_MATCHING
 #include "game/sys_80076000.h"
@@ -202,7 +213,7 @@ void func_8009BB5C(Unknown8009BB5C *unit)
         func_800798C0(unit->value45C);
         unit->value45C = -1;
     }
-    func_800A51E8(playerGetRecord(unit->value04), 0x24, 3.0f);
+    playerShowTimedMessage(playerGetRecord(unit->value04), 0x24, 3.0f);
 }
 INCLUDE_ASM("span_1000", func_8009BBC0);
 

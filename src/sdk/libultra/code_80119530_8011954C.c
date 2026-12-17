@@ -22,7 +22,7 @@ struct Src;
 
 
 
-void func_8011954C(Dest *dst, Src *src) {
+void sequenceRestorePosition(Dest *dst, Src *src) {
     dst->unk8 = src->unk0;
     dst->unk1A = src->unkC;
     dst->unkC = src->unk4;
@@ -30,7 +30,7 @@ void func_8011954C(Dest *dst, Src *src) {
 
               /* size 0x0 */
 
-s32 func_80119568(s32 arg0) {
+s32 sequenceGetTicks(s32 arg0) {
     return ((CallbackValue *)arg0)->value;
 }
 

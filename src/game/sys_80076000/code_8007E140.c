@@ -544,7 +544,7 @@ s32 func_8007F040(void) {
 #include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_span_1000_code_8007EBA0.h"
 
-void *func_8007F060(void) {
+void *frameGetState(void) {
     return D_801257D0 + 0xD8;
 }
 

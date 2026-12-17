@@ -309,7 +309,28 @@ void func_800E10D0(f32 *source, f32 *target)
 }
 
 INCLUDE_ASM("span_1000", func_800E1118);
-INCLUDE_ASM("span_1000", func_800E1648);
+
+#ifdef NON_MATCHING
+void meshCellCentroid(const MeshCorner *cell, struct PolygonPoint *out) {
+    NavigationMesh *mesh = D_80135834;
+    struct PolygonPoint center;
+    u16 i;
+
+    center.x = center.y = 0.0f;
+    for (i = 0; i < 3; i++) {
+        struct PolygonPoint *vertex = &mesh->vertices[cell[i].vertex];
+
+        center.x += vertex->x;
+        center.y += vertex->y;
+    }
+    center.x /= 3.0f;
+    center.y /= 3.0f;
+    out->x = center.x;
+    out->y = center.y;
+}
+#else
+INCLUDE_ASM("span_1000", meshCellCentroid);
+#endif
 #ifdef NON_MATCHING
 void meshMidpoint(const PlayerPoint *a, const PlayerPoint *b, PlayerPoint *middle) {
     middle->x = (a->x + b->x) / 2.0f;

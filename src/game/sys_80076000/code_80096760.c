@@ -9,7 +9,7 @@ int func_80096760(void) {
     return 0;
 }
 
-void *func_80096768(s32 index)
+void *controllerGetPreset(s32 index)
 {
     return D_80125D50 + index * 68;
 }

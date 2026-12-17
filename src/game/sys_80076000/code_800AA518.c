@@ -9,7 +9,7 @@
 #include "game/sys_80076000.h"
 void func_800AA518(u32 table, u16 index)
 {
-    RenderFrame *frame = func_8007F060();
+    RenderFrame *frame = frameGetState();
     void *texture = func_800AB520(table, index);
     TextureInfo *info;
     if (texture != 0) {
@@ -72,7 +72,7 @@ static inline void load_tile_8b(RenderFrame *frame, TextureInfo *info, void *tex
 
 void func_800AACCC(u32 table, u16 index, s32 tile)
 {
-    RenderFrame *frame = func_8007F060();
+    RenderFrame *frame = frameGetState();
     void *texture = func_800AB520(table, index);
     TextureInfo *info;
 
@@ -95,7 +95,7 @@ void func_800AACCC(u32 table, u16 index, s32 tile)
 #include "shared/bt_externs.h"
 
 void func_800AB0A4(f32 scaleX, f32 scaleY) {
-    Unknown800AB0A4_1 *frame = func_8007F060();
+    Unknown800AB0A4_1 *frame = frameGetState();
     Unknown800AB0A4 *source = frame->value28;
 
     if (source != 0) {
@@ -108,14 +108,14 @@ void func_800AB0A4(f32 scaleX, f32 scaleY) {
 }
 void func_800AB128(void)
 {
-    Unknown80078CF8 *record = func_8007F060();
+    Unknown80078CF8 *record = frameGetState();
     Unknown800AB128 *command = record->value04++;
     command->value00 = 0xE7000000;
     command->value04 = 0;
 }
 Unknown800AB15C *func_800AB15C(void)
 {
-    Unknown800AB15C_1 *record = func_8007F060();
+    Unknown800AB15C_1 *record = frameGetState();
 
     if (record->value24 == 0) {
         record->value24 = record->value04++;
@@ -146,7 +146,7 @@ void func_800AB1A0(void) {
     void *temp_v1;
     Record800AB1A0C *temp_v1_2;
 
-    temp_v0 = func_8007F060();
+    temp_v0 = frameGetState();
     if (temp_v0->value24 != NULL) {
         temp_v1 = temp_v0->value04;
         temp_v0->value04 = (void *) (temp_v1 + 8);

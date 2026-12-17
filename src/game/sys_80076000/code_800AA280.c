@@ -33,7 +33,7 @@ void func_800AA280(s32 arg0, s32 arg1, s32 arg2) {
     FrameState *temp_v0;
     Gfx *temp_v1;
 
-    temp_v0 = func_8007F060();
+    temp_v0 = frameGetState();
     if (temp_v0->overflow == 0) {
         temp_v1 = temp_v0->main;
         temp_v0->main = temp_v1 + 1;
@@ -65,7 +65,7 @@ void func_800AA328(s32 arg0, s32 arg1, s32 arg2) {
     FrameState *temp_v0;
     Gfx *temp_v1;
 
-    temp_v0 = func_8007F060();
+    temp_v0 = frameGetState();
     if (temp_v0->overflow == 0) {
         temp_v1 = temp_v0->overlay;
         temp_v0->overlay = temp_v1 + 1;

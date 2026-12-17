@@ -21,7 +21,7 @@ typedef struct ButtonState {
     u8 reserved2[2];
     s32 buttons;
 } ButtonState;
-extern ButtonState *func_80096784(s32 arg0);
+extern ButtonState *controllerReadMirrored(s32 arg0);
 
 
 

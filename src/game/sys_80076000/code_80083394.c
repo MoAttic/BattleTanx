@@ -118,7 +118,7 @@ void func_80083394(Scene *scene)
     }
 collected:
     for (view = 0; view < views; view++) {
-        found = func_80095C1C(ids, view);
+        found = sceneCollectUniqueIds(ids, view);
         for (index = 0; index < found; index++) {
             object = &objects[ids[index]];
             func_800824E4(scene, object->model, 0, object->transform, 2,
@@ -284,7 +284,7 @@ void func_80083F04(Scene *level)
         }
     }
     for (i = 0; i < views; i++) {
-        count = func_80095C1C(slots, i);
+        count = sceneCollectUniqueIds(slots, i);
         for (k = 0; k < count; k++) {
             obj = &objects[slots[k]];
             func_800824E4(level, obj->model, 0, obj->transform, 2, ((((obj)->flags & 0xF) < 14) ? ((obj)->flags & 0xF) : ((obj)->flags & 0xF) - 16), i);

@@ -11,7 +11,7 @@ void func_800A9CC4(void)
     u32 count;
     u32 first;
 
-    frame = func_8007F060();
+    frame = frameGetState();
     if (frame->overflow == 0) {
         command = frame->overlay;
         count = frame->totalVertices;

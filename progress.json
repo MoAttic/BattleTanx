@@ -5,20 +5,20 @@
  "versions": [
   {
    "code": {
-    "exact": 165652,
-    "fuzzy": 93832,
+    "exact": 166268,
+    "fuzzy": 100996,
     "total": 718160,
-    "unmatched": 445952
+    "unmatched": 438172
    },
    "data": {
     "exact": 0,
     "total": 142064
    },
    "functions": {
-    "exact": 919,
-    "fuzzy": 403,
+    "exact": 923,
+    "fuzzy": 441,
     "total": 1736,
-    "unmatched": 414
+    "unmatched": 372
    },
    "hash": {
     "algorithm": "sha1",

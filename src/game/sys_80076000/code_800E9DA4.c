@@ -93,8 +93,77 @@ void func_800EA1FC(AiUnitContext *arg0, u32 arg1) {
     }
 }
 
-INCLUDE_ASM("span_1000", func_800EA2A4);
-INCLUDE_ASM("span_1000", func_800EA3D0);
+
+#ifdef NON_MATCHING
+s32 aiChooseAction(AiUnitContext *context) {
+    S *settings = func_8007AAF4();
+
+    switch (context->mode) {
+    case 1:
+        if (!context->player->isAi) {
+            return settings->unk0 == 2 ? 26 : 10;
+        }
+        switch (settings->unk0) {
+        case 0:
+        case 1:
+        case 3:
+        case 6:
+            return 15;
+        case 2:
+            return 25;
+        case 4:
+        case 5:
+        case 7:
+        case 9:
+            return 2;
+        default:
+            return 12;
+        }
+    case 2:
+        switch (context->unit->value357) {
+        case 66:
+        case 70:
+            return 3;
+        case 65:
+        case 67:
+        case 69:
+            return 5;
+        }
+        if (context->unit->flags & 4) {
+            return 1;
+        }
+        return func_800E3470(context->unit) ? 11 : 5;
+    default:
+        return 12;
+    }
+}
+#else
+INCLUDE_ASM("span_1000", aiChooseAction);
+#endif
+
+#ifdef NON_MATCHING
+void aiPushAction(AiUnitContext *context) {
+    struct CallbackDescriptor *action = D_80137888[aiChooseAction(context)];
+    u32 *queue = context->queue;
+    struct CallbackQueueSlot *slots = (struct CallbackQueueSlot *)queue;
+    u32 kind = action->nextKind;
+    s32 result;
+
+    slots[*queue + 1].kind = kind;
+    slots[*queue + 1].payload = D_80137888[kind]->payload;
+    (*queue)++;
+    if (action->enter) {
+        result = action->enter(context);
+        if (result != -1) {
+            queue = context->queue;
+            slots = (struct CallbackQueueSlot *)queue;
+            slots[*queue + 1].payload = result;
+        }
+    }
+}
+#else
+INCLUDE_ASM("span_1000", aiPushAction);
+#endif
 INCLUDE_ASM("span_1000", func_800EA478);
 void func_800EA828(s32 arg0, void *arg1, s8 arg2, s32 arg3) {
     struct {

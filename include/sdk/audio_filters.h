@@ -2,9 +2,45 @@
 #define SDK_AUDIO_FILTERS_H
 
 #include <ultra64.h>
+#include <PR/abi.h>
+
+typedef struct AudioSource {
+    void *input;
+    Acmd *(*pull)(struct AudioSource *, s32, s32, s32, Acmd *);
+    s32 (*setParameter)(struct AudioSource *, s32, void *);
+} AudioSource;
+
+typedef struct AudioVoice {
+    u8 reserved00[12];
+    AudioSource *filter;
+    u8 reserved10[0xC8];
+    s32 offset;
+} AudioVoice;
+
+typedef struct AudioUpdate {
+    struct AudioUpdate *next;
+    s32 time;
+    s16 type;
+    s32 value;
+    s32 duration;
+} AudioUpdate;
+
+typedef struct AudioClock {
+    u8 reserved00[0x1C];
+    s32 time;
+} AudioClock;
+
+enum {
+    MIX_LEFT = 0x440,
+    MIX_RIGHT = 0x580,
+    AUX_LEFT = 0x6C0,
+    AUX_RIGHT = 0x800
+};
 
 typedef struct AudioParameter {
-    u8 reserved[22];
+    u8 reserved[8];
+    AudioVoice *voice;
+    u8 reserved0C[10];
     s16 value;
 } AudioParameter;
 
@@ -22,10 +58,12 @@ typedef struct AudioBufferList {
 } AudioBufferList;
 
 typedef struct SequenceCursor {
-    u8 reserved00[8];
+    u8 *start;
+    u32 reserved04;
     u8 *cursor;
     s32 ticks;
-    u8 reserved10[10];
+    u32 length;
+    u8 reserved14[6];
     s16 status;
     u8 reserved1C[22];
     s16 division;

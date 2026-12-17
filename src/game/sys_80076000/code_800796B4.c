@@ -13,7 +13,7 @@
 #include "span_1000/code_8007963C.h"
 s32 func_800796B4(s16 value)
 {
-    func_8011CB90(D_80150380, value);
+    soundPlayerSelectSlot(D_80150380, value);
     return func_8011C300(D_80150380) != 0;
 }
 
@@ -36,7 +36,7 @@ loop_2:
             var_s0 += 1;
             goto block_9;
         }
-        func_8011CB90(D_80150380, var_s0);
+        soundPlayerSelectSlot(D_80150380, var_s0);
         if (func_8011C300(D_80150380) != 0) {
             var_s0 += 1;
 block_9:
@@ -55,7 +55,7 @@ block_9:
     } else {
 block_11:
         D_801B4A58[var_s3] = 0;
-        func_8011CB90(D_80150380, var_s3);
+        soundPlayerSelectSlot(D_80150380, var_s3);
         func_8011CB60(D_80150380, var_s3, (arg1 + 5) & 0xFF);
         var_a1 = D_80125774;
         if ((u32) arg0 >= 0x2BU) {

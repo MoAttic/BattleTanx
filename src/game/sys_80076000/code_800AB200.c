@@ -13,7 +13,7 @@ void func_800AB208(s32 value) {
     FrameState *frame;
     Gfx *command;
 
-    frame = func_8007F060();
+    frame = frameGetState();
     command = frame->overlay;
     frame->overlay = command + 1;
     gSPSetOtherMode(command, G_SETOTHERMODE_H, G_MDSFT_ALPHADITHER, 2, value);
@@ -100,7 +100,7 @@ void func_800AB3C4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 
     void *temp_a0_4;
     Record800AB3C4A *temp_v0;
 
-    temp_v0 = func_8007F060();
+    temp_v0 = frameGetState();
     temp_a0 = temp_v0->value04;
     temp_v0->value04 = (void *) (temp_a0 + 8);
     ((Record800AB3C4B *)temp_a0)->value00 = 0xFA000101;

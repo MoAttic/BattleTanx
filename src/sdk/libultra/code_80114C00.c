@@ -18,7 +18,7 @@ s32 func_801152E8(Ctx *arg0, s32 arg1, void *arg2, u8 arg3) {
 
     sp20 = 0;
     arg0->unk_65 = arg3;
-    sp20 = func_8011609C(arg0);
+    sp20 = pakSelectBank(arg0);
     if (sp20 != 0) {
         return sp20;
     }
@@ -33,7 +33,7 @@ loop_3:
         }
     }
     arg0->unk_65 = 0;
-    temp_v0 = func_8011609C(arg0);
+    temp_v0 = pakSelectBank(arg0);
     sp20 = temp_v0;
     return temp_v0;
 }

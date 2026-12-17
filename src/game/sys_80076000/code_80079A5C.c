@@ -14,8 +14,8 @@
 
 void func_80079A5C(int a, float b) {
     if (a != -1) {
-        func_8011CB90(D_80150380, a);
-        func_8011CB00(D_80150380, b);
+        soundPlayerSelectSlot(D_80150380, a);
+        soundPlayerSetPitch(D_80150380, b);
     }
 }
 
@@ -24,7 +24,7 @@ s32 func_80079AB4(s32 arg0, s32 arg1) {
 
     var_v0 = -1;
     if (arg0 != -1) {
-        func_8011CB90(D_80150380, (s16) arg0);
+        soundPlayerSelectSlot(D_80150380, (s16) arg0);
         var_v0 = func_8011CAA0(D_80150380, arg1 & 0xFF);
     }
     return var_v0;
@@ -40,7 +40,7 @@ void func_80079B08(void) {
     audioAllocateFrames();
     audioDrainQueues();
     func_80079EFC();
-    func_80079FA4();
+    audioInitSoundPlayer();
     osStartThread(&D_80152A38);
 }
 

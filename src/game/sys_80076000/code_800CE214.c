@@ -219,7 +219,7 @@ void func_800D05DC(void) {
     ((Record800D05DCA *)D_80134E78)->value19 = 0;
     temp_s0 = D_80134E78;
     ((Record800D05DCA *)D_80134E78)->value10 = 9;
-    var_a2 = func_80096768(0);
+    var_a2 = controllerGetPreset(0);
     temp_a3 = var_a2 + 0x40;
     var_s0 = temp_s0 + 0x24;
     do {

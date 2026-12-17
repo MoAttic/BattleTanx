@@ -23,7 +23,7 @@
 
 
 /* Extracts and transforms values from data tables, storing the results in global variables. */
-ButtonState *func_80096784(s32 arg0) {
+ButtonState *controllerReadMirrored(s32 arg0) {
     s32 temp_a0;
     s32 temp_a1;
     s32 temp_v1;

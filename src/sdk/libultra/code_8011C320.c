@@ -26,7 +26,7 @@ void func_8011C3A4(void) {
 
 INCLUDE_ASM("span_1000", func_8011C3AC);
 #ifdef NON_MATCHING
-void func_8011C8F4(void *arg0, void *arg1) {
+void soundPlayerInit(void *arg0, void *arg1) {
     struct {
         void *sp28;
         u8 reserved2C[0x8];
@@ -42,7 +42,7 @@ void func_8011C8F4(void *arg0, void *arg1) {
     (*(s32 *)((u8 *)(arg0) + 0x3C)) = -1;
     (*(s32 *)((u8 *)(arg0) + 0x48)) = 0x3E80;
     (*(u32 *)((u8 *)(arg0) + 0x44)) = (u32) (*(u32 *)((u8 *)(arg1) + 0));
-    temp_v0 = func_80112140(0, 0, (*(s32 *)((u8 *)(arg1) + 8)), 1, (*(u32 *)((u8 *)(arg1) + 0)) * 0x30);
+    temp_v0 = audioHeapAllocate(0, 0, (*(s32 *)((u8 *)(arg1) + 8)), 1, (*(u32 *)((u8 *)(arg1) + 0)) * 0x30);
     (*(void **)((u8 *)(arg0) + 0x40)) = temp_v0;
     var_v1 = 0;
     var_a0 = temp_v0;
@@ -54,7 +54,7 @@ void func_8011C8F4(void *arg0, void *arg1) {
         } while (var_v1 < (u32) (*(u32 *)((u8 *)(arg1) + 0)));
     }
     temp_a0 = arg0 + 0x14;
-    temp_a1 = func_80112140(0, 0, (*(s32 *)((u8 *)(arg1) + 8)), 1, (*(s32 *)((u8 *)(arg1) + 4)) * 0x1C);
+    temp_a1 = audioHeapAllocate(0, 0, (*(s32 *)((u8 *)(arg1) + 8)), 1, (*(s32 *)((u8 *)(arg1) + 4)) * 0x1C);
     local.sp28 = temp_a0;
     func_8011B7BC(temp_a0, temp_a1, (*(s32 *)((u8 *)(arg1) + 4)));
     (*(s32 *)((u8 *)(arg0) + 0)) = 0;
@@ -67,5 +67,5 @@ void func_8011C8F4(void *arg0, void *arg1) {
     (*(s32 *)((u8 *)(arg0) + 0x4C)) = func_8011B730(local.sp28, arg0 + 0x28);
 }
 #else
-INCLUDE_ASM("span_1000", func_8011C8F4);
+INCLUDE_ASM("span_1000", soundPlayerInit);
 #endif

@@ -186,16 +186,35 @@ INCLUDE_ASM("span_1000", func_800A4F44);
 #endif
 
 INCLUDE_ASM("span_1000", func_800A5050);
-INCLUDE_ASM("span_1000", func_800A51E8);
+
 #include "shared/bt_span_1000_code_8010BFDC.h"
 #include "shared/bt_player.h"
+
+#include "game/mapped_data.h"
+
+void playerShowTimedMessage(void *owner, s32 key, f32 seconds) {
+    PlayerRecord *player = owner;
+
+    if (player->isAi) {
+        return;
+    }
+    if (player->messageTicks[key] && player->messageTicks[key] + D_801260A8[key] >= D_801B4AA8) {
+        return;
+    }
+    if (key == 1) {
+        func_800796F0(44, 0);
+    }
+    player->messageColor = key;
+    player->messageExpireTick = D_801B4AA8 + (s32)(seconds * D_80072DE4);
+    player->messageTicks[key] = D_801B4AA8;
+}
 
 void func_800A52AC(PlayerRecord *owner, char *text0, char *text1, f32 seconds) {
     if (owner->isAi == 0) {
         owner->messageExpireTick = D_801B4AA8 + (s32)(seconds * D_80072DEC);
         owner->messageColor = 0x27;
-        func_8011CC84(owner->messageLine0, D_80072DE8, text0);
-        func_8011CC84(owner->messageLine1, D_80072DE8, text1);
+        formatString(owner->messageLine0, D_80072DE8, text0);
+        formatString(owner->messageLine1, D_80072DE8, text1);
     }
 }
 INCLUDE_ASM("span_1000", func_800A5348);
@@ -362,8 +381,8 @@ static inline void show_entity_message(PlayerRecord *entity, char *text0, char *
     if (entity->isAi == 0) {
         entity->messageColor = 0x27;
         entity->messageExpireTick = D_801B4AA8 + 0x5A;
-        func_8011CC84(entity->messageLine0, D_80072DE8, text0);
-        func_8011CC84(entity->messageLine1, D_80072DE8, text1);
+        formatString(entity->messageLine0, D_80072DE8, text0);
+        formatString(entity->messageLine1, D_80072DE8, text1);
     }
 }
 void func_800A5B6C(u16 index, s32 delta) {
@@ -403,7 +422,7 @@ void func_800A5B6C(u16 index, s32 delta) {
         entity->state = 2;
         return;
     }
-    func_8011CC84(line0, D_80072DFC, count, (count != 1) ? 'S' : ' ');
+    formatString(line0, D_80072DFC, count, (count != 1) ? 'S' : ' ');
     line1[0] = 0;
     show_entity_message(entity, line0, line1);
 }
@@ -446,8 +465,8 @@ static inline void set_notice_lines(PlayerRecord *entity, char *text0, char *tex
     if (entity->isAi == 0) {
         entity->messageColor = 0x27;
         entity->messageExpireTick = D_801B4AA8 + ticks;
-        func_8011CC84(entity->messageLine0, D_80072DE8, text0);
-        func_8011CC84(entity->messageLine1, D_80072DE8, text1);
+        formatString(entity->messageLine0, D_80072DE8, text0);
+        formatString(entity->messageLine1, D_80072DE8, text1);
     }
 }
 void func_800A5DD8(PlayerRecord *entity, s32 threshold) {
@@ -465,8 +484,8 @@ void func_800A5DD8(PlayerRecord *entity, s32 threshold) {
         return;
     }
      
-    func_8011CC84(killText, D_80072E08, threshold);
-    func_8011CC84(pointsText, D_80072E14);
+    formatString(killText, D_80072E08, threshold);
+    formatString(pointsText, D_80072E14);
     set_notice_lines(entity, killText, pointsText, 90);
 }
 

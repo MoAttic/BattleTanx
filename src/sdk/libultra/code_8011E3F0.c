@@ -18,7 +18,7 @@ struct Shape_func_8011E3F0;
 
 
 void func_8011E3F0(Shape_func_8011E3F0 *obj) {
-    func_8011F7F0(obj, func_80121434, func_80121400, 3);
+    func_8011F7F0(obj, audioSaveStereo, func_80121400, 3);
     obj->unk14 = 0;
     obj->unk18 = 1;
 }
@@ -32,7 +32,7 @@ void func_8011E3F0(Shape_func_8011E3F0 *obj) {
 
 
 void func_8011E434(int *arg0, int arg1, int arg2) {
-    func_8011F7F0(arg0, func_80120390, func_80120360, 7);
+    func_8011F7F0(arg0, audioMixSources, func_80120360, 7);
     arg0[5] = 0;
     arg0[6] = arg2;
     arg0[7] = arg1;
@@ -47,7 +47,7 @@ void func_8011E434(int *arg0, int arg1, int arg2) {
 
 
 void func_8011E488(int *arg0, int arg1, int arg2) {
-    func_8011F7F0(arg0, func_8011E310, func_8011E2E0, 6);
+    func_8011F7F0(arg0, audioAuxPull, audioAuxAddSource, 6);
     arg0[5] = 0;
     arg0[6] = arg2;
     arg0[7] = arg1;

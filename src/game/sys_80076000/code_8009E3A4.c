@@ -49,7 +49,14 @@ void func_8009EDD0(void *arg0) {
 INCLUDE_ASM("span_1000", func_8009EDD0);
 #endif
 INCLUDE_ASM("span_1000", func_8009EEC0);
-INCLUDE_ASM("span_1000", func_8009F100);
+
+void func_8009F100(Unknown8009F100_1 *context, void *unused, Unknown8009F100_2 *event) {
+    Unknown8009F100 *unit = context->value0C;
+
+    func_800983E0((CombatUnit *)unit, event->value08, event->value0C, 0);
+    unit->value3E0 += event->value08 / 4;
+    unit->value3E4 += event->value08 / 4;
+}
 #ifdef NON_MATCHING
 void func_8009F18C(void *arg0, s32 unused1, s32 *arg2, f32 (*arg3)[4]) {
     struct {

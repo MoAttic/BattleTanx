@@ -32,7 +32,7 @@ extern void func_8007EF40(void *);
 
 
 
-extern void * func_8007F060(void);
+extern void * frameGetState(void);
 
 
 

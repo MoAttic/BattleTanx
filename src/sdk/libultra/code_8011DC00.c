@@ -19,12 +19,12 @@ typedef struct Record8011DC08A {
     s32 value44;
 } Record8011DC08A;
 
-s32 func_8011DC08(void *arg0, s32 arg1) {
+s32 audioDurationToSamples(void *arg0, s32 arg1) {
     Record8011DC08A *arg0Record = arg0;
     return (s32) (f32) (((f64) ((f32) arg1 * (f32) arg0Record->value44) / D_80075DA0) + 0.5) & ~0xF;
 }
 #else
-INCLUDE_ASM("span_1000", func_8011DC08);
+INCLUDE_ASM("span_1000", audioDurationToSamples);
 #endif
 
 #ifdef NON_MATCHING
@@ -109,5 +109,32 @@ void func_8011DD40(void) {
 
 INCLUDE_ASM("span_1000", func_8011DD48);
 INCLUDE_ASM("span_1000", func_8011DFE0);
-INCLUDE_ASM("span_1000", func_8011E2E0);
-INCLUDE_ASM("span_1000", func_8011E310);
+
+#ifdef NON_MATCHING
+s32 audioAuxAddSource(AudioBufferList *list, s32 parameter, void *buffer) {
+    if (parameter == 2) {
+        list->buffers[list->count++] = buffer;
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("span_1000", audioAuxAddSource);
+#endif
+
+#ifdef NON_MATCHING
+Acmd *audioAuxPull(AudioBufferList *list, s32 offset, s32 samples, s32 time, Acmd *commands) {
+    void **buffers = list->buffers;
+    s32 i;
+
+    aClearBuffer(commands++, AUX_LEFT, samples * 2);
+    aClearBuffer(commands++, AUX_RIGHT, samples * 2);
+    for (i = 0; i < list->count; i++) {
+        AudioSource *source = buffers[i];
+
+        commands = source->pull(source, offset, samples, time, commands);
+    }
+    return commands;
+}
+#else
+INCLUDE_ASM("span_1000", audioAuxPull);
+#endif

@@ -18,6 +18,10 @@ INCLUDE_ASM("span_1000", func_80119D14);
 #ifdef NON_MATCHING
 void func_80119D9C(void *arg0, void *arg1, s32 arg2) {
     struct {
+        u8 reserved00[0x14];
+        struct AudioClock *clock;
+    } *player = arg0;
+    struct {
         s16 sp50;
         u8 reserved52[0x2];
         void *sp54;
@@ -47,8 +51,8 @@ void func_80119D9C(void *arg0, void *arg1, s32 arg2) {
     (*(u8 *)((u8 *)(temp_s6) + 0x34)) = 3U;
     (*(s8 *)((u8 *)(temp_s6) + 0x30)) = 0;
     (*(s32 *)((u8 *)(temp_s6) + 0x24)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x1C)) + arg2);
-    func_8011D950((*(s32 *)((u8 *)(arg0) + 0x14)), arg1, 0);
-    func_8011D960((*(s32 *)((u8 *)(arg0) + 0x14)), arg1, 0, arg2);
+    func_8011D950(player->clock, arg1, 0);
+    audioScheduleVolume(player->clock, arg1, 0, arg2);
     local.sp50 = 5;
     local.sp54 = arg1;
     func_8011B60C(arg0 + 0x48, &local.sp50, arg2);

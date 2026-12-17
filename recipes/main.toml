@@ -277,3 +277,178 @@ to = "matrixMultiply4x4"
 op = "name"
 from = "func_800A7FC0"
 to = "matrixMultiply3x3"
+
+[[step]]
+op = "name"
+from = "func_80079FA4"
+to = "audioInitSoundPlayer"
+
+[[step]]
+op = "name"
+from = "func_8007F060"
+to = "frameGetState"
+
+[[step]]
+op = "name"
+from = "func_800A9EE0"
+to = "frameSetOverlayEnvColor"
+
+[[step]]
+op = "name"
+from = "func_800A9F48"
+to = "frameSetVertexColor"
+
+[[step]]
+op = "name"
+from = "func_80112140"
+to = "audioHeapAllocate"
+
+[[step]]
+op = "name"
+from = "func_801153B0"
+to = "pakSumBytes"
+
+[[step]]
+op = "name"
+from = "func_8011540C"
+to = "pakChecksumId"
+
+[[step]]
+op = "name"
+from = "func_8011609C"
+to = "pakSelectBank"
+
+[[step]]
+op = "name"
+from = "func_80119530"
+to = "sequenceSavePosition"
+
+[[step]]
+op = "name"
+from = "func_8011954C"
+to = "sequenceRestorePosition"
+
+[[step]]
+op = "name"
+from = "func_80119568"
+to = "sequenceGetTicks"
+
+[[step]]
+op = "name"
+from = "func_80119578"
+to = "sequenceReadVarLen"
+
+[[step]]
+op = "name"
+from = "func_801199A0"
+to = "sequencePeekDelta"
+
+[[step]]
+op = "name"
+from = "func_801199F8"
+to = "sequenceReadWord"
+
+[[step]]
+op = "name"
+from = "func_8011C8F4"
+to = "soundPlayerInit"
+
+[[step]]
+op = "name"
+from = "func_8011CB00"
+to = "soundPlayerSetPitch"
+
+[[step]]
+op = "name"
+from = "func_8011CB90"
+to = "soundPlayerSelectSlot"
+
+[[step]]
+op = "name"
+from = "func_8011CC60"
+to = "formatAppendBytes"
+
+[[step]]
+op = "name"
+from = "func_8011CC84"
+to = "formatString"
+
+[[step]]
+op = "name"
+from = "func_80096768"
+to = "controllerGetPreset"
+
+[[step]]
+op = "name"
+from = "func_80096784"
+to = "controllerReadMirrored"
+
+[[step]]
+op = "name"
+from = "func_8009686C"
+to = "controllerReadRaw"
+
+[[step]]
+op = "name"
+from = "func_800D4410"
+to = "controllerInitBindings"
+
+[[step]]
+op = "name"
+from = "func_800E1648"
+to = "meshCellCentroid"
+
+[[step]]
+op = "name"
+from = "func_800EA2A4"
+to = "aiChooseAction"
+
+[[step]]
+op = "name"
+from = "func_800EA3D0"
+to = "aiPushAction"
+
+[[step]]
+op = "name"
+from = "func_8011D960"
+to = "audioScheduleVolume"
+
+[[step]]
+op = "name"
+from = "func_8011DC08"
+to = "audioDurationToSamples"
+
+[[step]]
+op = "name"
+from = "func_8011E2E0"
+to = "audioAuxAddSource"
+
+[[step]]
+op = "name"
+from = "func_8011E310"
+to = "audioAuxPull"
+
+[[step]]
+op = "name"
+from = "func_80120390"
+to = "audioMixSources"
+
+[[step]]
+op = "name"
+from = "func_80121434"
+to = "audioSaveStereo"
+
+[[step]]
+op = "name"
+from = "func_80095C1C"
+to = "sceneCollectUniqueIds"
+
+[[step]]
+op = "name"
+from = "func_800A51E8"
+to = "playerShowTimedMessage"
+
+[[step]]
+op = "name"
+from = "func_800CA8C0"
+to = "loadMenuAssetOnce"

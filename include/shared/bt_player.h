@@ -50,7 +50,7 @@ typedef struct PlayerRecord {
     s32 value208, value20C, value210, value214;
     s32 messageColor, messageExpireTick;
     char messageLine0[32], messageLine1[32];
-    u8 reserved260[0xA0];
+    s32 messageTicks[40];
     s32 respawnTick, respawnDelay;
     u8 value308, value309;
     u16 reserved30A;

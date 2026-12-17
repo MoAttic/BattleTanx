@@ -39,7 +39,7 @@ int func_80115474(Ctx *ctx, Header *src, Header *dst) {
     flag = 0;
     if (ctx->unk_65 != 0) {
         ctx->unk_65 = 0;
-        ret = func_8011609C(ctx);
+        ret = pakSelectBank(ctx);
         if (ret != 0) {
             return ret;
         }
@@ -51,7 +51,7 @@ int func_80115474(Ctx *ctx, Header *src, Header *dst) {
     page = 0;
     do {
         ctx->unk_65 = page;
-        ret = func_8011609C(ctx);
+        ret = pakSelectBank(ctx);
         if (ret != 0) {
             return ret;
         }
@@ -81,7 +81,7 @@ int func_80115474(Ctx *ctx, Header *src, Header *dst) {
         }
         if (page > 0) {
             ctx->unk_65 = 0;
-            ret = func_8011609C(ctx);
+            ret = pakSelectBank(ctx);
             if (ret != 0) {
                 return ret;
             }
@@ -96,7 +96,7 @@ int func_80115474(Ctx *ctx, Header *src, Header *dst) {
         page++;
     } while (page < 0x3E);
     ctx->unk_65 = 0;
-    ret = func_8011609C(ctx);
+    ret = pakSelectBank(ctx);
     if (ret != 0) {
         return ret;
     }
@@ -108,7 +108,7 @@ int func_80115474(Ctx *ctx, Header *src, Header *dst) {
     dst->unk_18 = (src->unk_18 & 0xFFFE) | flag;
     dst->unk_1A = page;
     dst->unk_1B = src->unk_1B;
-    func_8011540C(dst, &dst->unk_1C, &dst->unk_1E);
+    pakChecksumId(dst, &dst->unk_1C, &dst->unk_1E);
     cmds[0] = 1;
     cmds[1] = 3;
     cmds[2] = 4;
@@ -141,7 +141,7 @@ int func_80115474(Ctx *ctx, Header *src, Header *dst) {
 /* NOTE: byte-identical only when compiled at -O1.
  *
  * func_8011588C -- reprobes a display device: it first flushes any pending change, then walks the
- * mode list {1,3,4,6} from index 1 asking __osContRamWrite to set each mode until func_8011540C
+ * mode list {1,3,4,6} from index 1 asking __osContRamWrite to set each mode until pakChecksumId
  * reports the target's own width and height back, returning 10 if no mode fits, and finally asks
  * __osContRamRead to tear down every mode it tried except the one that stuck. The lhu loads fix the
  * mode list and the two readback values as unsigned halfwords and the lbu/sb at 0x65 fixes the
@@ -163,7 +163,7 @@ int func_8011588C(Ctx *obj, Header *target) {
     result = 0;
     if (obj->unk_65 != 0) {
         obj->unk_65 = 0;
-        result = func_8011609C(obj);
+        result = pakSelectBank(obj);
         if (result != 0) {
             return result;
         }
@@ -177,7 +177,7 @@ int func_8011588C(Ctx *obj, Header *target) {
         if (result != 0) {
             return result;
         }
-        func_8011540C(target, &h1, &h2);
+        pakChecksumId(target, &h1, &h2);
         if (target->unk_1C == h1 && target->unk_1E == h2) {
             break;
         }

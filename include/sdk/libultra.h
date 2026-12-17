@@ -39,14 +39,14 @@ struct Header {
     unsigned short unk_1E;
 };
 
-extern int func_8011609C(Ctx *ctx);
+extern int pakSelectBank(Ctx *ctx);
 
 
 extern int __osContRamWrite(int a, int b, int mode, unsigned char *buf);
 
 extern int __osContRamRead(int a, int b, unsigned short page, void *buf, int mode);
 
-extern void func_8011540C(Header *h, unsigned short *a, unsigned short *b);
+extern void pakChecksumId(Header *h, unsigned short *a, unsigned short *b);
 
 
 #pragma once
@@ -175,7 +175,8 @@ struct Shape_func_8011E3F0 {
     int unk18;
 };
 
-extern void func_80121434(void);
+#include "sdk/audio_filters.h"
+Acmd *audioSaveStereo(FilterState *filter, s32 offset, s32 samples, s32 time, Acmd *commands);
 
 extern void func_80121400(void);
 
@@ -183,7 +184,7 @@ struct CallbackRecord;
 
 extern void func_8011F7F0(struct CallbackRecord *arg0, int (*arg1)(), int (*arg2)(), int arg3);
 
-extern void func_80120390(void);
+Acmd *audioMixSources(AudioBufferList *list, s32 offset, s32 samples, s32 time, Acmd *commands);
 
 extern void func_80120360(void);
 

@@ -205,7 +205,7 @@ block_15:
                 temp_s2 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg1) + 0xC)));
                 temp_v0_2 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 4)));
                 if (temp_s2->team != temp_v0_2->team) {
-                    func_800A51E8(temp_s2, 4, 3.0f);
+                    playerShowTimedMessage(temp_s2, 4, 3.0f);
                     func_800A59E8(temp_v0_2, 0x3E8);
                 }
                 var_a0 = 0x2F;
@@ -213,7 +213,7 @@ block_15:
                     var_a0 = 0x2E;
                 }
                 func_800796F0(var_a0, 0);
-                func_800A51E8(temp_v0_2, 0x23, 3.0f);
+                playerShowTimedMessage(temp_v0_2, 0x23, 3.0f);
                 if (!((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x100)) {
                     temp_s2->value023 |= 1;
                 }

@@ -18,7 +18,7 @@ s32 func_80116628(Ctx *arg0, u8 arg1, u16 *arg2, u8 arg3) {
 
     sp38 = 0;
     arg0->unk_65 = arg3;
-    sp38 = func_8011609C(arg0);
+    sp38 = pakSelectBank(arg0);
     if (sp38 != 0) {
         return sp38;
     }
@@ -27,14 +27,14 @@ loop_3:
     sp38 = __osContRamWrite(arg0->unk_4, arg0->unk_8, (arg1 * 8) + sp3C, &sp18);
     if (sp38 != 0) {
         arg0->unk_65 = 0;
-        func_8011609C(arg0);
+        pakSelectBank(arg0);
     } else {
-        *arg2 += func_801153B0(&sp18, 0x20);
+        *arg2 += pakSumBytes(&sp18, 0x20);
         temp_t9 = sp3C + 1;
         sp3C = temp_t9;
         if (temp_t9 >= 8) {
             arg0->unk_65 = 0;
-            sp38 = func_8011609C(arg0);
+            sp38 = pakSelectBank(arg0);
         } else {
             goto loop_3;
         }

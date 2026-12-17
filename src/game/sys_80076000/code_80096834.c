@@ -13,7 +13,23 @@ int func_80096834(s32 arg0) {
     return (D_802E17D8[D_802E17A8[arg0]].buttons & 0xF) == 0xF;
 }
 
-INCLUDE_ASM("span_1000", func_8009686C);
+
+#ifdef NON_MATCHING
+ButtonState *controllerReadRaw(s32 player) {
+    s32 index = D_802E17A8[player];
+    ButtonBinding *current = &D_802E17D8[index];
+    ButtonBinding *previous = &D_802E17B8[index];
+
+    D_802D8144 = current->buttons;
+    D_802D8148 = current->buttons & ~previous->buttons;
+    D_802D814C = previous->buttons & ~current->buttons;
+    D_802D8140.mode = current->mode;
+    D_802D8141 = current->channel;
+    return &D_802D8140;
+}
+#else
+INCLUDE_ASM("span_1000", controllerReadRaw);
+#endif
 #include "shared/bt_span_1000_code_80094704.h"
 #include "shared/bt_span_1000_code_800A8940.h"
 /* func_800968FC -- forwards its two arguments to func_800A8EF8 with the second repeated and a zero fourth. */

@@ -23,9 +23,9 @@ void func_80119FE0(void *arg0) {
     temp_a2 = (*(s32 *)((u8 *)(arg0) + 0x18));
     if (((*(s32 *)((u8 *)(arg0) + 0x2C)) == 1) && (temp_a2 != 0)) {
         local.sp20 = temp_a2;
-        if (func_801199A0(temp_a2, &local.sp24, temp_a2, arg0) != 0) {
-            if (((*(s32 *)((u8 *)(arg0) + 0x84)) != 0) && ((func_80119568(local.sp20) + local.sp24) >= (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x80))) + 8)))) {
-                func_8011954C(local.sp20, (*(s32 *)((u8 *)(arg0) + 0x7C)));
+        if (sequencePeekDelta(temp_a2, &local.sp24, temp_a2, arg0) != 0) {
+            if (((*(s32 *)((u8 *)(arg0) + 0x84)) != 0) && ((sequenceGetTicks(local.sp20) + local.sp24) >= (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x80))) + 8)))) {
+                sequenceRestorePosition(local.sp20, (*(s32 *)((u8 *)(arg0) + 0x7C)));
                 temp_v0 = (*(s32 *)((u8 *)(arg0) + 0x84));
                 if (temp_v0 != -1) {
                     (*(s32 *)((u8 *)(arg0) + 0x84)) = (s32) (temp_v0 - 1);

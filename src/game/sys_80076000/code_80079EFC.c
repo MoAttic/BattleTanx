@@ -45,13 +45,26 @@ void func_80079EFC(void) {
     arg.tail.values[2] = 0;
     arg.tail.values[3] = 0;
     arg.unk9 = 0;
-    temp_v0 = func_80112140(0, 0, &D_80150340, 1, 0x88);
+    temp_v0 = audioHeapAllocate(0, 0, &D_80150340, 1, 0x88);
     D_80150350 = temp_v0;
     func_8011B314(temp_v0, &arg);
-    D_80150354 = func_80112140(0, 0, &D_80150340, 1, 0x1C);
+    D_80150354 = audioHeapAllocate(0, 0, &D_80150340, 1, 0x1C);
 }
 
-INCLUDE_ASM("span_1000", func_80079FA4);
+
+void audioInitSoundPlayer(void) {
+    struct {
+        s32 slots;
+        s32 events;
+        void *heap;
+    } config;
+
+    config.slots = 32;
+    config.events = 64;
+    config.heap = &D_80150340;
+    D_80150380 = audioHeapAllocate(0, 0, &D_80150340, 1, 84);
+    soundPlayerInit((void *)D_80150380, &config);
+}
 #ifdef NON_MATCHING
 s32 func_8007A004(void) {
     s32 *var_a0;
@@ -66,13 +79,13 @@ s32 func_8007A004(void) {
     void *temp_v0_3;
 
     temp_s0 = &D_auto_B0217EC0 - &D_auto_B0215620;
-    temp_v0_2 = func_80112140(0, 0, &D_80150340, 1, temp_s0);
+    temp_v0_2 = audioHeapAllocate(0, 0, &D_80150340, 1, temp_s0);
     D_auto_80150388 = temp_v0_2;
     cartDmaRead(&D_auto_B0215620, temp_v0_2, temp_s0);
     func_80110AB4(D_auto_80150388, &D_auto_B0100000);
     temp_s0_2 = &D_auto_B029A710 - &D_auto_B0298D60;
     D_auto_80150390 = (*(s32 *)((u8 *)((*(void **)((u8 *)(D_auto_80150388) + 4))) + 0xC));
-    temp_v0_3 = func_80112140(0, 0, &D_80150340, 1, temp_s0_2);
+    temp_v0_3 = audioHeapAllocate(0, 0, &D_80150340, 1, temp_s0_2);
     D_auto_8015038C = temp_v0_3;
     cartDmaRead(&D_auto_B0298D60, temp_v0_3, temp_s0_2);
     func_80110AB4(D_auto_8015038C, &D_auto_B0217EC0);
@@ -90,7 +103,7 @@ s32 func_8007A004(void) {
         var_a2 += 1;
         var_a0 += 1;
     } while (var_a2 < 0x13);
-    temp_v0 = func_80112140(0, 0, &D_80150340, 1, var_t0);
+    temp_v0 = audioHeapAllocate(0, 0, &D_80150340, 1, var_t0);
     D_auto_80150384 = temp_v0;
     return (s32) temp_v0;
 }
@@ -115,11 +128,11 @@ s32 func_8007A178(void) {
         func_8011C180((ListNode *) var_s2, (ListNode *) var_s3);
         var_s3 += 5;
         var_s2 += 5;
-        *(&D_801503A8 + var_s1) = func_80112140(0, 0, &D_80150340, 1, 0xA00);
+        *(&D_801503A8 + var_s1) = audioHeapAllocate(0, 0, &D_80150340, 1, 0xA00);
         var_s0 += 1;
         var_s1 += 0x14;
     } while (var_s0 < 0x4FU);
-    temp_v0 = func_80112140(0, 0, &D_80150340, 1, 0xA00);
+    temp_v0 = audioHeapAllocate(0, 0, &D_80150340, 1, 0xA00);
     *(&D_801503A8 + (var_s0 * 0x14)) = temp_v0;
     D_80152F80 = 0;
     return temp_v0;
@@ -134,14 +147,14 @@ int audioAllocateFrames(void) {
     u32 i;
 
     for (i = 0; i < 2; i++) {
-        D_80152EF0[i] = (u64 *)func_80112140(0, 0, &D_80150340, 1, 0x8000);
+        D_80152EF0[i] = (u64 *)audioHeapAllocate(0, 0, &D_80150340, 1, 0x8000);
     }
     for (i = 0; i < 3; i++) {
-        frame = (AudioFrameInfo *)func_80112140(0, 0, &D_80150340, 1, 0x50);
+        frame = (AudioFrameInfo *)audioHeapAllocate(0, 0, &D_80150340, 1, 0x50);
         D_801B4A48[i] = frame;
         frame->message.type = 2;
         frame->message.frame = frame;
-        frame->outputBuffer = (s16 *)func_80112140(0, 0, &D_80150340, 1, D_auto_80152EF8 * 4);
+        frame->outputBuffer = (s16 *)audioHeapAllocate(0, 0, &D_80150340, 1, D_auto_80152EF8 * 4);
     }
     return 0;
 }

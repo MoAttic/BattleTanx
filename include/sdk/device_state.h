@@ -6,9 +6,36 @@
 
 typedef struct VideoContext {
     u16 state;
-    u16 reserved;
+    u16 retraceCount;
     void *framebuffer;
+    OSViMode *mode;
+    u32 control;
+    OSMesgQueue *queue;
+    OSMesg message;
 } VideoContext;
+
+typedef struct EventBinding {
+    OSMesgQueue *queue;
+    OSMesg message;
+} EventBinding;
+
+extern EventBinding D_auto_803C7540[];
+extern u32 D_80000308;
+extern OSTimer *D_80146110;
+extern OSTime D_auto_803C7640;
+extern u32 D_auto_803C7648;
+extern u32 D_auto_803C764C;
+extern u32 D_auto_803C7650;
+extern OSTask D_auto_803C75E0;
+s32 __osSpSetPc(u32 address);
+s32 __osSpRawStartDma(s32 direction, u32 address, void *buffer, u32 size);
+void __osSetCompare(u32 count);
+void __osSetTimerIntr(OSTime delay);
+OSTime __osInsertTimer(OSTimer *timer);
+OSThread *__osPopThread(OSThread **queue);
+void __osDispatchThread(void);
+void __osEnqueueThread(OSThread **queue, OSThread *thread);
+void __osDequeueThread(OSThread **queue, OSThread *thread);
 
 extern VideoContext *D_auto_80146180;
 extern VideoContext *D_auto_80146184;

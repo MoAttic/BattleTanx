@@ -99,7 +99,7 @@ void func_800D39A4(s32 level, s32 value)
     func_8010555C(0xFA, 0x1E, 0x1E, 0xFF);
     func_8010698C(&D_8037A174);
     func_801054E0(2);
-    func_8011CC84(buffer, D_80073D70, value);
+    formatString(buffer, D_80073D70, value);
     func_8010552C(0x49, 0x50);
     func_80105A50(&D_8037A174, buffer, 0, 0x140);
     func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -143,13 +143,13 @@ void func_800D3B2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     func_8010555C(0xFF, 0, 0, 0xFF);
     func_8010698C(&D_8037A174);
     func_801054E0(2);
-    func_8011CC84(title, D_80073D90);
+    formatString(title, D_80073D90);
     func_8010552C(0x49, 0x1E);
     func_80105A50(&D_8037A174, title, 0, 0x140);
     func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
     func_801054E0(4);
     func_800DD310(arg0, arg1, arg2, arg3, D_80134E64, value);
-    func_8011CC84(line, D_80073C80, value);
+    formatString(line, D_80073C80, value);
     func_8010552C(0, 0xBE);
     func_80105A50(&D_8037A174, line, 0, 0x140);
 }
@@ -158,7 +158,7 @@ void func_800D3B2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 void func_800D3C84(s32 value)
 {
     char text[32];
-    func_8011CC84(text, D_80073D9C, value);
+    formatString(text, D_80073D9C, value);
     func_8010552C(0, 0x3E);
     func_80105A50(&D_8037A174, text, 0, 0x140);
 }
@@ -174,7 +174,27 @@ void func_800D3CD4(void) {
 INCLUDE_ASM("span_1000", func_800D3D10);
 INCLUDE_ASM("span_1000", func_800D3E28);
 INCLUDE_ASM("span_1000", func_800D4408);
-INCLUDE_ASM("span_1000", func_800D4410);
+
+#ifdef NON_MATCHING
+#include "shared/bt_span_1000_code_80094704.h"
+
+void controllerInitBindings(void) {
+    s32 player;
+
+    for (player = 0; player < 4; player++) {
+        const u32 *bindings;
+        s32 i;
+
+        D_803283B8[player] = D_803282A0[player] = func_80096760();
+        bindings = controllerGetPreset(D_803283B8[player]);
+        for (i = 0; i < 17; i++) {
+            D_803282A8[player][i] = bindings[i];
+        }
+    }
+}
+#else
+INCLUDE_ASM("span_1000", controllerInitBindings);
+#endif
 void func_800D44CC(void) {
     u32 temp_s0;
 

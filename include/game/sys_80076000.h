@@ -489,10 +489,12 @@ extern Gfx *D_8037A174;
 extern s32 D_80073DB0;
 
 s32 func_800E09B0(s32);
-s32 func_800E1648(s32, s32 *);
+struct MeshCorner;
+struct PolygonPoint;
+void meshCellCentroid(const struct MeshCorner *cell, struct PolygonPoint *out);
 extern s16 D_80135838;
 extern s32 D_8013583C;
-extern s32 D_80328450;
+extern struct PolygonPoint D_80328450;
 
 extern s32 D_80073D08;
 
@@ -641,7 +643,8 @@ int func_8007A004();
 int audioAllocateFrames(void);
 void audioDrainQueues(void);
 s32 func_80079DC8();
-s32 func_80079FA4();
+void audioInitSoundPlayer(void);
+void soundPlayerInit(void *player, void *config);
 s32 func_8007A178();
 extern s32 D_80125768;
 extern s32 D_8012576C;
@@ -747,7 +750,7 @@ void func_800F1BB4(f32 *origin, u8 byte0, u8 byte1, u8 byte2);
 extern u8 D_80134E68;
 s32 func_80088590(s32 kind);
 
-extern s32 func_8011CC84(char *out, const char *format, ...);
+extern s32 formatString(char *out, const char *format, ...);
 extern void func_80105750(void **displayList, char *text);
 extern char D_80073D14[];
 extern char D_80073D18[];
@@ -844,7 +847,7 @@ extern s16 D_801B4A96[];
 void func_8007968C(void);
 
 extern u8 D_80125D50[];
-void *func_80096768(s32 index);
+void *controllerGetPreset(s32 index);
 
 extern u8 D_801262D8[];
 void *func_800A68C0(s32 index);
@@ -1020,7 +1023,7 @@ void func_800F0DE0(EffectKind0C *effect, s32 *state);
 
 void func_800A9DA8(u8 color[4]);
 
-void func_800A9EE0(u8 color[4]);
+void frameSetOverlayEnvColor(u8 color[4]);
 
 extern void func_80105688(void **displayList, s64 value);
 void func_800D1998(s32 value);
@@ -1042,7 +1045,7 @@ void func_800A841C(f32 src[4][4], f32 dst[4][4], u16 angle);
 extern s32 D_801C9178;
 extern int func_800A5EB0(s32);
 extern void func_8009491C(void);
-extern s32 func_80095C1C(s32 *, s32);
+extern s32 sceneCollectUniqueIds(s32 *, s32);
 extern void func_80095768(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_800962B4(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_800827AC(Scene *, s32, void *, void *, s32, s32, s32, s32);
@@ -1094,6 +1097,7 @@ extern S *func_8007AAF4(void);
 extern s16 D_80125A30[];
 
 extern u32 D_803282A8[][17];
+extern u8 D_803282A0[];
 extern u8 D_803283B8[];
 extern s32 D_80135034[];
 void func_800D6274(s32 player, s32 n, u32 value);
@@ -1462,7 +1466,7 @@ extern const char D_80072DE8[];
 extern const char D_80072E08[];
 extern const char D_80072E14[];
 
-extern s32 func_800983E0(CombatUnit *unit, s32 amount, u8 entityId, s32 arg3);
+extern s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 arg3);
 
 extern int func_80077E94(void *camera);
 

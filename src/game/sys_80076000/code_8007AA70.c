@@ -70,12 +70,12 @@ s32 func_8007AB04(void) {
     }
     func_80078E30(3, 0x1E, var_a2, 1);
     func_800865E0();
-    func_800D4410();
+    controllerInitBindings();
     func_800D05DC();
     func_800F3A14((s32) (u32) osGetTime());
     func_800A8ECC();
     func_800A8EE0();
-    temp_v0 = func_80096784(0);
+    temp_v0 = controllerReadMirrored(0);
     if (D_80126714 == 0) {
         var_v0 = 0xE;
         D_801B4AE0 = 0xE;

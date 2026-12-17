@@ -30,10 +30,6 @@
 #ifndef _OS_THREAD_H_
 #define	_OS_THREAD_H_
 
-#ifdef _LANGUAGE_C_PLUS_PLUS
-extern "C" {
-#endif
-
 #include <PR/ultratypes.h>
 
 #if defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS)
@@ -142,20 +138,24 @@ typedef struct OSThread_s {
 
 /* Thread operations */
 
-extern void     osCreateThread(OSThread *, OSId, void (*)(void *), void *, void *, OSPri);
-extern void     osDestroyThread(OSThread *);
-extern void     osYieldThread(void);
-extern void     osStartThread(OSThread *);
-extern void     osStopThread(OSThread *);
-extern OSId     osGetThreadId(OSThread *);
-extern void     osSetThreadPri(OSThread *, OSPri);
-extern OSPri    osGetThreadPri(OSThread *);
+#ifdef _LANGUAGE_C_PLUS_PLUS
+#define OS_THREAD_API extern "C"
+#else
+#define OS_THREAD_API extern
+#endif
+
+OS_THREAD_API void     osCreateThread(OSThread *, OSId, void (*)(void *), void *, void *, OSPri);
+OS_THREAD_API void     osDestroyThread(OSThread *);
+OS_THREAD_API void     osYieldThread(void);
+OS_THREAD_API void     osStartThread(OSThread *);
+OS_THREAD_API void     osStopThread(OSThread *);
+OS_THREAD_API OSId     osGetThreadId(OSThread *);
+OS_THREAD_API void     osSetThreadPri(OSThread *, OSPri);
+OS_THREAD_API OSPri    osGetThreadPri(OSThread *);
+
+#undef OS_THREAD_API
 
 
 #endif  /* defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS) */
-
-#ifdef _LANGUAGE_C_PLUS_PLUS
-}
-#endif
 
 #endif /* !_OS_THREAD_H_ */

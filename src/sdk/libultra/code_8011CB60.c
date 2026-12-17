@@ -10,9 +10,9 @@ void func_8011CB60(SlotTable *bank, s16 index, u8 value) {
 INCLUDE_ASM("span_1000", func_8011CB60);
 #endif
 #ifdef NON_MATCHING
-void func_8011CB90(SlotTable *bank, s16 value) {
+void soundPlayerSelectSlot(SlotTable *bank, s16 value) {
     bank->current = value;
 }
 #else
-INCLUDE_ASM("span_1000", func_8011CB90);
+INCLUDE_ASM("span_1000", soundPlayerSelectSlot);
 #endif

@@ -137,4 +137,35 @@ void func_8007C770(GameSettings *src, GameSettings *dst) {
 
 INCLUDE_ASM("span_1000", debugDumpTeamSettings);
 INCLUDE_ASM("span_1000", func_8007CCD0);
+
+#ifdef NON_MATCHING
+s32 func_8007D1F8(S *settings, s32 index) {
+    s32 selection;
+    const u8 *record;
+
+    switch (settings->unk0) {
+    case 0:
+    case 1:
+    case 2:
+    case 9:
+        return settings->values1D4[index];
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+        selection = settings->selections[index];
+        if (index && selection == settings->selections[0]) {
+            selection = 9;
+        }
+        record = func_800A68C0(selection);
+        return record[60];
+    case 8:
+        return index ? 7 : 5;
+    default:
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8007D1F8);
+#endif

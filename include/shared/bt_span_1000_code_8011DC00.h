@@ -8,10 +8,9 @@ extern void func_8011DC00(void);
 extern void func_8011DD40(void);
 
 
-extern void func_8011E2E0(void);
-
-
-extern void func_8011E310(void);
+#include "sdk/audio_filters.h"
+s32 audioAuxAddSource(AudioBufferList *list, s32 parameter, void *buffer);
+Acmd *audioAuxPull(AudioBufferList *list, s32 offset, s32 samples, s32 time, Acmd *commands);
 
 
 

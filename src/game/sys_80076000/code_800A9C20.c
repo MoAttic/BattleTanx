@@ -6,7 +6,7 @@
 
 void func_800A9C20(void)
 {
-    FrameState *record = func_8007F060();
+    FrameState *record = frameGetState();
     record->firstVertex = record->vertexCount;
     record->totalVertices = 0;
 }
@@ -34,7 +34,7 @@ void func_800A9C48(void) {
     void *temp_a2;
     Record800A9C48A *temp_v0;
 
-    temp_v0 = func_8007F060();
+    temp_v0 = frameGetState();
     if (temp_v0->value14 == 0) {
         temp_a2 = temp_v0->value00;
         temp_v1 = temp_v0->value18;

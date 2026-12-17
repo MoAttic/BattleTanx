@@ -26,7 +26,7 @@ int func_80115C80(Ctx *obj) {
 
     if (obj->unk_65 != 0) {
         obj->unk_65 = 0;
-        result = func_8011609C(obj);
+        result = pakSelectBank(obj);
         if (result != 0) {
             return result;
         }

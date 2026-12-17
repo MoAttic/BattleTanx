@@ -9,7 +9,7 @@
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
-void func_8011CB00(void *arg0, f32 arg1) {
+void soundPlayerSetPitch(void *arg0, f32 arg1) {
     AudioQueueEvent event;
 
     event.type = 4;
@@ -18,5 +18,5 @@ void func_8011CB00(void *arg0, f32 arg1) {
     func_8011B60C((u8 *)arg0 + 0x14, &event.type, 0);
 }
 #else
-INCLUDE_ASM("span_1000", func_8011CB00);
+INCLUDE_ASM("span_1000", soundPlayerSetPitch);
 #endif

@@ -16,7 +16,7 @@ extern Unknown8008FC9C D_80071C04;
 extern void func_800A86E4(Unknown8008FC9C *out, void *a, void *b, u16 c, s32 d, s32 e);
 extern void func_80085978(s32 session, s32 model, Unknown8008FC9C *xf, void *b, s32 e);
 extern f32 D_80071E9C;
-extern void func_800A51E8(void *owner, s32 key, f32 value);
+extern void playerShowTimedMessage(void *owner, s32 key, f32 value);
 extern void func_8009D4DC(void *member);
 extern f32 D_80072C84;
 extern s32 func_800A0218(CombatUnit *unit);

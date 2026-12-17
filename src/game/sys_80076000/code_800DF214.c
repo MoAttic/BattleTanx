@@ -225,7 +225,7 @@ void func_800E055C(s16 arg0) {
     D_80135838 = arg0;
     temp_v0 = func_800E09B0(arg0 & 0xFFFF);
     D_8013583C = temp_v0;
-    func_800E1648(temp_v0, &D_80328450);
+    meshCellCentroid((const struct MeshCorner *)temp_v0, &D_80328450);
 }
 
 INCLUDE_ASM("span_1000", func_800E05A4);

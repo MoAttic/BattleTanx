@@ -68,5 +68,34 @@ void func_800953AC(s32 x0, s32 z0, s32 x1, s32 z1, s32 arg4, s32 arg5, s32 key) 
 }
 
 INCLUDE_ASM("span_1000", func_80095768);
-INCLUDE_ASM("span_1000", func_80095C1C);
+
+#ifdef NON_MATCHING
+s32 sceneCollectUniqueIds(s32 *ids, s32 view) {
+    s32 count = 0;
+    s32 group;
+    s32 slot;
+    s32 i;
+
+    for (group = 0; group < 3; group++) {
+        for (slot = 0; slot < 100; slot++) {
+            s32 *entry = D_802D5BC0[view][group][slot];
+
+            if (entry[0] == 0x8FFF) {
+                continue;
+            }
+            for (i = 0; i < count; i++) {
+                if (ids[i] == entry[1]) {
+                    break;
+                }
+            }
+            if (i == count) {
+                ids[count++] = entry[1];
+            }
+        }
+    }
+    return count;
+}
+#else
+INCLUDE_ASM("span_1000", sceneCollectUniqueIds);
+#endif
 INCLUDE_ASM("span_1000", func_80095CDC);

@@ -6,7 +6,7 @@
 
 #include "sdk/audio_filters.h"
 
-u32 func_80119578(SequenceCursor *sequence) {
+u32 sequenceReadVarLen(SequenceCursor *sequence) {
     u32 value = 0;
     u8 byte;
 
@@ -17,7 +17,7 @@ u32 func_80119578(SequenceCursor *sequence) {
     return value;
 }
 #else
-INCLUDE_ASM("span_1000", func_80119578);
+INCLUDE_ASM("span_1000", sequenceReadVarLen);
 #endif
 INCLUDE_ASM("span_1000", func_801195C4);
 INCLUDE_ASM("span_1000", func_80119748);
@@ -43,9 +43,23 @@ f32 func_8011994C(void *arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("span_1000", func_8011994C);
 #endif
 
-INCLUDE_ASM("span_1000", func_801199A0);
+
 #ifdef NON_MATCHING
-u32 func_801199F8(SequenceCursor *sequence) {
+s32 sequencePeekDelta(SequenceCursor *sequence, u32 *delta) {
+    u8 *saved = sequence->cursor;
+
+    if (saved >= sequence->start + sequence->length) {
+        return 0;
+    }
+    *delta = sequenceReadVarLen(sequence);
+    sequence->cursor = saved;
+    return 1;
+}
+#else
+INCLUDE_ASM("span_1000", sequencePeekDelta);
+#endif
+#ifdef NON_MATCHING
+u32 sequenceReadWord(SequenceCursor *sequence) {
     u32 value = (u32)*sequence->cursor++ << 24;
 
     value |= (u32)*sequence->cursor++ << 16;
@@ -53,7 +67,7 @@ u32 func_801199F8(SequenceCursor *sequence) {
     return value | *sequence->cursor++;
 }
 #else
-INCLUDE_ASM("span_1000", func_801199F8);
+INCLUDE_ASM("span_1000", sequenceReadWord);
 #endif
 #ifdef NON_MATCHING
 #include "sdk/audio_filters.h"

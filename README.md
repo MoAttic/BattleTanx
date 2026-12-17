@@ -13,12 +13,12 @@ A matching decompilation of *BattleTanx* for the Nintendo 64.
 ## Progress
 
 <!-- progress -->
-<pre><code>all  [███░░░░░░░░░░░░░░░░░]  19.26%  165,652 of 860,224 bytes exact</code><br><code>us   [███░░░░░░░░░░░░░░░░░]  19.26%  165,652 of 860,224 bytes exact</code></pre>
+<pre><code>all  [███░░░░░░░░░░░░░░░░░]  19.33%  166,268 of 860,224 bytes exact</code><br><code>us   [███░░░░░░░░░░░░░░░░░]  19.33%  166,268 of 860,224 bytes exact</code></pre>
 
 <img src="docs/overview-us.svg" width="720" alt="byte map of us">
 
 us (NUS-NBXE-0, North America). NTSC release. SHA1 `535860d941738ac1210c20a9b80114fea0e0ff17`
-<pre><code>exact      [██████████░░░░░░░░░░]  52.94%  919 of 1,736 functions</code><br><code>fuzzy      [████░░░░░░░░░░░░░░░░]  23.21%  403 of 1,736 functions</code><br><code>unmatched  [████░░░░░░░░░░░░░░░░]  23.85%  414 of 1,736 functions</code><br><code>code       [████░░░░░░░░░░░░░░░░]  23.07%  165,652 of 718,160 bytes exact</code><br><code>data       [░░░░░░░░░░░░░░░░░░░░]   0.00%  0 of 142,064 bytes exact</code></pre>
+<pre><code>exact      [██████████░░░░░░░░░░]  53.17%  923 of 1,736 functions</code><br><code>fuzzy      [█████░░░░░░░░░░░░░░░]  25.40%  441 of 1,736 functions</code><br><code>unmatched  [████░░░░░░░░░░░░░░░░]  21.43%  372 of 1,736 functions</code><br><code>code       [████░░░░░░░░░░░░░░░░]  23.15%  166,268 of 718,160 bytes exact</code><br><code>data       [░░░░░░░░░░░░░░░░░░░░]   0.00%  0 of 142,064 bytes exact</code></pre>
 <!-- /progress -->
 
 ## Development & Contributions

@@ -3,11 +3,11 @@
 #ifdef NON_MATCHING
 #include "sdk/audio_filters.h"
 
-void func_80119530(SequenceCursor *sequence, SequenceMark *mark) {
+void sequenceSavePosition(SequenceCursor *sequence, SequenceMark *mark) {
     mark->cursor = sequence->cursor;
     mark->status = sequence->status;
     mark->ticks = sequence->ticks;
 }
 #else
-INCLUDE_ASM("span_1000", func_80119530);
+INCLUDE_ASM("span_1000", sequenceSavePosition);
 #endif

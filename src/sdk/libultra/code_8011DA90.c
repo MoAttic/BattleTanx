@@ -30,7 +30,7 @@ void func_8011DA90(void *arg0, void *arg1, s32 arg2, f32 arg3, s16 arg4, u8 arg5
             (*(s16 *)((u8 *)(temp_v0) + 0x10)) = arg4;
             (*(f32 *)((u8 *)(temp_v0) + 0xC)) = arg3;
             sp1C = temp_v0;
-            (*(s32 *)((u8 *)(temp_v0) + 0x14)) = func_8011DC08(arg0, arg7);
+            (*(s32 *)((u8 *)(temp_v0) + 0x14)) = audioDurationToSamples(arg0, arg7);
             (*(s32 *)((u8 *)(temp_v0) + 0x18)) = arg2;
             temp_a0 = (*(void **)((u8 *)((*(void **)((u8 *)(arg1) + 8))) + 0xC));
             (*(void (**)())((u8 *)temp_a0 + 8))(temp_a0, 3, temp_v0, arg1);

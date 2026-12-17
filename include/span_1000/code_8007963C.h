@@ -6,10 +6,10 @@
 extern u16 D_80125774;
 
 extern int D_80150380;
-extern void func_8011CB90(int, short);
-extern void func_8011CB00(int, float);
+extern void soundPlayerSelectSlot(int, short);
+extern void soundPlayerSetPitch(int, float);
 
-s32 func_80112140();
+s32 audioHeapAllocate();
 s32 func_8011B314();
 extern s32 D_80150340;
 extern s32 D_80150350;

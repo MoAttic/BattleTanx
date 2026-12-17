@@ -8,7 +8,7 @@
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
-s32 func_80112140(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
+s32 audioHeapAllocate(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     s32 temp_a0;
     s32 temp_t7;
     s32 var_v1;
@@ -23,5 +23,5 @@ s32 func_80112140(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     return var_v1;
 }
 #else
-INCLUDE_ASM("span_1000", func_80112140);
+INCLUDE_ASM("span_1000", audioHeapAllocate);
 #endif

@@ -10,6 +10,7 @@ struct Best {
     void *owner;
 };
 
+extern ButtonState D_802D8140;
 extern u8 D_802D8141;
 extern s32 D_802D8144;
 extern s32 D_802D8148;

@@ -38,8 +38,8 @@ void func_8010595C(s32 ctx, s32 unused, s64 total) {
 
     seconds = total % 60;
     minutes = total / 60;
-    func_8011CC84(secondsText, D_80075424, seconds + 100);
-    func_8011CC84(text, D_80075428, minutes, secondsText + 1);
+    formatString(secondsText, D_80075424, seconds + 100);
+    formatString(text, D_80075428, minutes, secondsText + 1);
     len = func_8011D3DC(text);
     D_803B75A0 = -1;
     for (i = 0; i < len; i++) {

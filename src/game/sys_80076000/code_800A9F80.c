@@ -4,7 +4,7 @@
 #include "shared/bt_span_1000_code_8007EBA0.h"
 #include "game/sys_80076000.h"
 void func_800A9F80(s32 s, s32 t) {
-    FrameState *frame = func_8007F060();
+    FrameState *frame = frameGetState();
     frame->s = s << 6;
     frame->t = t << 6;
 }
@@ -13,7 +13,7 @@ void func_800A9FC4(f32 x, f32 y, f32 z) {
     u16 count;
     FrameState *frame;
     FrameVertex *vertex;
-    frame = func_8007F060();
+    frame = frameGetState();
     count = frame->vertexCount;
     if (count == 32) {
         frame->overflow = 1;
@@ -38,7 +38,7 @@ void func_800AA098(FrameVertexInput *source) {
     FrameState *frame;
     FrameVertex *vertex;
 
-    frame = func_8007F060();
+    frame = frameGetState();
     index = frame->vertexCount;
     if (index == 32) {
         frame->overflow = 1;

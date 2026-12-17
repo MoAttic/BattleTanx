@@ -11,7 +11,7 @@ void func_800AA168(u16 count, FrameVertexSource *source)
     FrameVertex *vertex;
     s32 i;
     u8 *color;
-    record = func_8007F060();
+    record = frameGetState();
     if (record->vertexCount + count >= 0x20) {
         record->overflow = 1;
         return;
