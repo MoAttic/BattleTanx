@@ -23,7 +23,31 @@ void func_80105750(void **displayList, char *text) {
     D_803B75A9 = 0;
 }
 
+#ifdef NON_MATCHING
+void func_801057DC(void *context, s32 unused, s64 value) {
+    s64 remaining = value;
+    s32 width = 0;
+    u8 glyph;
+
+    do {
+        glyph = D_803AAD98[0x48 + remaining % 10];
+        width += (s32)(D_803AAD98[0x9A + glyph * 4] * D_803AAD90);
+        remaining /= 10;
+    } while (remaining != 0);
+    D_803AAD88 += width / 2;
+    if (value < 0) {
+        value = -value;
+    }
+    D_803B75A0 = -1;
+    do {
+        func_80106010(context, '0' + value % 10);
+        value /= 10;
+    } while (value != 0);
+    D_803B75A0 = 1;
+}
+#else
 INCLUDE_ASM("span_1000", func_801057DC);
+#endif
 #include "shared/bt_span_1000_code_8011D1A0.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"

@@ -707,7 +707,68 @@ loop_17:
 INCLUDE_ASM("span_1000", func_800FFF78);
 #endif
 
+#ifdef NON_MATCHING
+#include "shared/bt_unit.h"
+#include "shared/bt_player.h"
+#include "shared/bt_span_1000_code_8007A470.h"
+
+void func_80100550(s32 views) {
+    s32 i, j, k, players, x, y;
+    PlayerRecord *player;
+    CombatUnit *unit;
+    EffectContact *contact;
+    f32 point[3], screen[3];
+    u8 *texture = (u8 *)&D_auto_8037FD80 + D_auto_8037FD90;
+
+    gDPLoadTextureTile(D_8037A174++, texture, G_IM_FMT_IA, G_IM_SIZ_16b, 5, 5,
+                       0, 0, 5, 5, 0, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
+    gDPSetRenderMode(D_8037A174++, 0x504240, 0);
+    gDPSetCombine(D_8037A174++, 0x119623, 0xFF2FFFFF);
+    gDPSetTextureLUT(D_8037A174++, G_TT_NONE);
+    func_8007AAA0();
+    players = playerGetCount();
+    for (i = 0; i < views; i++) {
+        if (!D_auto_8037A150[i]) {
+            continue;
+        }
+        player = playerGetRecord(i);
+        contact = (EffectContact *)player->value0EC;
+        if (contact->header.kind || !(contact->unit->flags & 0x80)) {
+            continue;
+        }
+        gSPDisplayList(D_8037A174++, player->value0F4);
+        if (func_8007C6D8()) {
+            gDPSetPrimColor(D_8037A174++, 1, 1, D_auto_8014160F[0], D_auto_8014160F[1], D_auto_8014160F[2], 255);
+        }
+        for (j = 0; j < players; j++) {
+            if (i == j) {
+                continue;
+            }
+            player = playerGetRecord(j);
+            if (!func_8007C6D8()) {
+                gDPSetPrimColor(D_8037A174++, 1, 1, player->value1BC, player->value1BD, player->value1BE, 255);
+            }
+            for (k = 0; k < 5; k++) {
+                unit = unitGetRecord(player->unitIds[k]);
+                if (unit->visible && !unit->value0C) {
+                    point[0] = unit->position[0];
+                    point[1] = D_80075078;
+                    point[2] = unit->position[2];
+                    if (!func_8009453C(point, screen, i)) {
+                        x = (s32)screen[0] * 4;
+                        y = (s32)screen[1] * 4;
+                        gSPTextureRectangle(D_8037A174++, x, y, x + 20, y + 20,
+                                            G_TX_RENDERTILE, 0, 0, 1024, 1024);
+                    }
+                }
+            }
+        }
+    }
+    gSPDisplayList(D_8037A174++, D_auto_01000138);
+}
+#else
 INCLUDE_ASM("span_1000", func_80100550);
+#endif
 INCLUDE_ASM("span_1000", func_801009E8);
 #ifdef NON_MATCHING
 void func_80101E9C(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {

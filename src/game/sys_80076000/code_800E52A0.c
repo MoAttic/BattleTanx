@@ -34,7 +34,55 @@ UnitPairing *unitFindPairing(s32 first, s32 second) {
 #else
 INCLUDE_ASM("span_1000", unitFindPairing);
 #endif
+#ifdef NON_MATCHING
+static void unitAddPairing(s16 a, s16 b, u8 connected) {
+    s16 first = a < b ? a : b;
+    s16 second = a < b ? b : a;
+    u8 *index = &D_auto_8033B450[first][second];
+
+    if (*index == 0xFF) {
+        *index = D_8033B448;
+        func_800E5688(&D_8033AAE8[*index], first, second, connected);
+        D_8033B448++;
+    }
+}
+
+void func_800E5328(u16 teamCount, AiTeam *teams) {
+    CombatUnit *unit;
+    AiGroup *own, *allies;
+    s32 i, j, team;
+
+    D_auto_8033B5E0 = 0;
+    D_8033B448 = 0;
+    for (i = 0; i < 20; i++) {
+        unit = unitGetRecord(i);
+        unit->value354 = i;
+    }
+    for (i = 0; i < 20; i++) {
+        for (j = 0; j < 20; j++) {
+            D_auto_8033B450[i][j] = 0xFF;
+        }
+    }
+    for (team = 0; team < teamCount; team++) {
+        own = &teams[team].own;
+        allies = &teams[team].allies;
+        for (i = 0; i < own->unitCount; i++) {
+            for (j = 0; j < own->unitCount; j++) {
+                if (i != j) {
+                    unitAddPairing(own->unitIds[i], own->unitIds[j], 1);
+                }
+            }
+        }
+        for (i = 0; i < own->unitCount; i++) {
+            for (j = 0; j < allies->unitCount; j++) {
+                unitAddPairing(own->unitIds[i], allies->unitIds[j], 0);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800E5328);
+#endif
 #include "shared/bt_span_1000_code_800E5328.h"
 #include <ultra64.h>
 #include "span_1000/code_800E5328.h"
@@ -226,7 +274,31 @@ void func_800E5BA0(s32 arg0, s32 arg1) {
     }
 }
 
+#ifdef NON_MATCHING
+void func_800E5DE4(s32 id) {
+    CombatUnit *unit = unitGetRecord((s16)id);
+    AiGroup *group = &D_8033A980[playerGetRecord(unit->player)->team].own;
+    f32 best = D_80074658;
+    u8 nearest = 0xFF;
+    UnitPairing *pair;
+    s32 i;
+    s16 other;
+
+    for (i = 0; i < group->unitCount; i++) {
+        other = group->unitIds[i];
+        if (other != (s16)id) {
+            pair = unitFindPairing(id, other);
+            if (pair->flags[0] && pair->value < best) {
+                best = pair->value;
+                nearest = other;
+            }
+        }
+    }
+    unit->nearestMember = nearest;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E5DE4);
+#endif
 #include "shared/bt_unit.h"
 #include "game/sys_80076000.h"
 void func_800E5F30(CombatUnit *unit)

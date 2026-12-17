@@ -410,7 +410,92 @@ void func_800CA980(void)
 }
 
 INCLUDE_ASM("span_1000", func_800CAA04);
+#ifdef NON_MATCHING
+#include "shared/bt_menu_render.h"
+void func_800CAA04(s32);
+
+s32 func_800CBDBC(void) {
+    s32 i;
+    u8 done;
+    u8 *settings;
+
+    func_800CA980();
+    do {
+        func_800A8ECC();
+        func_800A8EE0();
+        done = func_800CC1A8();
+        func_8007D850();
+        D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
+        func_800CAA04(D_803276D8);
+        gSPEndDisplayList(D_803276D4++);
+        func_8007EEF8(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
+        D_803276D8 = (D_803276D8 + 1) % 3;
+        func_8007968C();
+        func_8007D998();
+    } while (!done);
+    for (i = 0; i < 3; i++) {
+        func_8007D850();
+        D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
+        func_800CAA04(D_803276D8);
+        gSPEndDisplayList(D_803276D4++);
+        func_8007EEF8(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
+        D_803276D8 = (D_803276D8 + 1) % 3;
+        func_8007968C();
+        func_8007D998();
+    }
+    switch (D_80134E54) {
+    case 2:
+        return 5;
+    case 3:
+        func_800EC380(11);
+        func_8010527C();
+        D_80327B4C = 2;
+        return 13;
+    case 4:
+        func_800DAD60();
+        return 9;
+    case 5:
+        if (func_800D0994()) {
+            D_80134E75 = 2;
+            return 10;
+        }
+        if (!D_8012579D) {
+            settings = D_80134E78;
+            D_803283B8[0] = settings[0x19];
+            memcpy(D_803282A8[0], settings + 0x24, sizeof(D_803282A8[0]));
+        }
+        return 11;
+    case 6:
+        if (D_80134E5C) {
+            return 7;
+        }
+        if (D_auto_8012579A) {
+            return 3;
+        }
+        settings = D_80134E78;
+        if (!D_auto_80135774) {
+            func_800D05DC();
+        } else {
+            D_80134E64 = settings[0x16];
+        }
+        D_auto_80135774 = 0;
+        if (D_auto_80135767) {
+            return 8;
+        }
+        if (D_auto_80135769 != 0xFF) {
+            ((u8 *)D_80134E78)[8] = D_auto_80135769;
+        }
+        if (D_80135768) {
+            return 11;
+        }
+        return D_auto_8013576F ? 19 : 12;
+    default:
+        return 2;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800CBDBC);
+#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007A470.h"
 #include "span_1000/code_800ABFD0.h"

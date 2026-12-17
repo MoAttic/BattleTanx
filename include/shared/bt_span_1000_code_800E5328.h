@@ -50,5 +50,5 @@ extern s32 func_800E6A70(void);
 
 
 
-typedef struct UnitPairing { u8 first, second, connected, state; u8 flags[4]; s32 value; } UnitPairing;
+typedef struct UnitPairing { u8 first, second, connected, state; u8 flags[4]; f32 value; } UnitPairing;
 #endif

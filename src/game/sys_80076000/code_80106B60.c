@@ -563,7 +563,53 @@ s32 func_80107F14(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *
     }
     return 0;
 }
+#ifdef NON_MATCHING
+s32 func_8010823C(s32 x, s32 z, s32 radius, s32 mask, u32 *results, s32 *count) {
+    SpatialRecord *other;
+    s32 layer, row, col, i, n = 0;
+    s16 id;
+    f32 dx, dz;
+
+    for (layer = 0; layer < 5; layer++) {
+        if (layer == 4) {
+            id = D_803B8230;
+        } else {
+            row = ((u32)x + D_803B8238 + D_80142B50[layer]) >> 11;
+            col = ((u32)z + D_803B823C + D_80142B60[layer]) >> 11;
+            if ((u32)row >= 20 || (u32)col >= 20) {
+                continue;
+            }
+            id = D_803B75B0[layer][row][col];
+        }
+        for (; id != -1; id = other->cellLinks[layer & 3]) {
+            other = &D_803B8248[id];
+            dx = x - other->body.values[1];
+            dz = z - other->body.values[2];
+            if ((other->mode & mask) && sqrtf(dx * dx + dz * dz) < radius + other->body.values[7]) {
+                if (other->owner) {
+                    for (i = 0; i < n; i++) {
+                        if (results[2 * i] == (u32)other->owner) {
+                            break;
+                        }
+                    }
+                    if (i < n) {
+                        continue;
+                    }
+                }
+                results[2 * n++] = other->owner;
+                if (n == 32) {
+                    *count = n;
+                    return 1;
+                }
+            }
+        }
+    }
+    *count = n;
+    return n != 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_8010823C);
+#endif
 #ifdef NON_MATCHING
 typedef struct SpatialHit {
     s32 owner;
@@ -609,7 +655,70 @@ s32 func_80108538(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
 INCLUDE_ASM("span_1000", func_80108538);
 #endif
 
+#ifdef NON_MATCHING
+s32 func_8010874C(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
+    f32 best = D_80075494;
+    f32 dx = end[1] - start[1];
+    f32 dz = end[0] - start[0];
+    f32 across = dx < 0 ? -dx / D_auto_80075498 : dx / D_auto_8007549C;
+    f32 down = dz < 0 ? -dz / D_auto_800754A0 : dz / D_auto_800754A4;
+    f32 steps, point[2], normal[2], sx, sz, distance;
+    s32 x, z, row, col, i, layer, found = 0;
+    s16 id;
+    SpatialRecord *other;
+
+    if (across < D_auto_800754A8) {
+        across = D_auto_800754A8;
+    }
+    if (down < D_auto_800754A8) {
+        down = D_auto_800754A8;
+    }
+    steps = across >= down ? across : down;
+    if (steps != 0.0f) {
+        dx /= steps;
+        dz /= steps;
+    }
+    x = (s32)(start[1] + dx / D_auto_800754AC) + D_803B8238;
+    z = (s32)(start[0] + dz / D_auto_800754AC) + D_803B823C;
+    for (i = 0; i <= (s32)steps; i++) {
+        for (layer = 0; layer < 5; layer++) {
+            if (layer == 4) {
+                id = D_803B8230;
+            } else {
+                row = ((u32)x + D_80142B50[layer]) >> 11;
+                col = ((u32)z + D_80142B60[layer]) >> 11;
+                if ((u32)row >= 20 || (u32)col >= 20) {
+                    continue;
+                }
+                id = D_803B75B0[layer][row][col];
+            }
+            for (; id != -1; id = other->cellLinks[layer & 3]) {
+                other = &D_803B8248[id];
+                if ((other->mode & mask) && other->owner != ignore &&
+                    (u8)func_801095D0(start, end, &other->body, point, normal)) {
+                    sx = start[1] - point[1];
+                    sz = start[0] - point[0];
+                    distance = sx * sx + sz * sz;
+                    found = 1;
+                    if (distance < best) {
+                        hit->owner = other->owner;
+                        hit->x = point[1];
+                        hit->z = point[0];
+                        hit->normal[1] = normal[1];
+                        hit->normal[0] = normal[0];
+                        best = distance;
+                    }
+                }
+            }
+        }
+        x = (s32)(x + dx);
+        z = (s32)(z + dz);
+    }
+    return found;
+}
+#else
 INCLUDE_ASM("span_1000", func_8010874C);
+#endif
 #include "shared/bt_span_1000_code_80091A60.h"
 #include "game/sys_80076000.h"
 

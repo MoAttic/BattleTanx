@@ -96,7 +96,42 @@ void func_800C5580(void) {
 #else
 INCLUDE_ASM("span_1000", func_800C5580);
 #endif
+#ifdef NON_MATCHING
+s32 func_800C5B64(void);
+
+s32 func_800C5848(void) {
+    u64 deadline;
+
+    func_800C54F0();
+    deadline = osGetTime() * 1000000 / D_80145DA0 + 7000000;
+    D_auto_80327EC0 = 0;
+    while (osGetTime() * 1000000 / D_80145DA0 < deadline) {
+        func_800A8ECC();
+        func_800A8EE0();
+        D_auto_80327EC0 = func_800C5B64();
+        func_8007D850();
+        D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
+        func_800C5580();
+        gSPEndDisplayList(D_803276D4++);
+        func_8007EEF8(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
+        D_803276D8 = (D_803276D8 + 1) % 3;
+        func_8007968C();
+        func_8007D998();
+        if (D_auto_80327EC0 && ++D_auto_80327EC0) {
+            break;
+        }
+    }
+    func_800796F0(1, 0);
+    if (D_auto_80327EC0) {
+        D_80134E75 = 1;
+        return 10;
+    }
+    D_80327B4C = 1;
+    return 13;
+}
+#else
 INCLUDE_ASM("span_1000", func_800C5848);
+#endif
 #ifdef NON_MATCHING
 #include "span_1000/code_800ABFD0.h"
 

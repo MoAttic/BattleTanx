@@ -1210,6 +1210,17 @@ void func_800DADBC(void);
 extern void func_800ED8C0(Unknown800ED8C0 *position, s32 variant);
 extern void func_800902BC(f32 *position, s32 arg1);
 extern void func_8009F958(void *sender, PointZX *center, f32 radius, f32 damage, u8 owner);
+void func_80085C68(s32, f32, f32, f32);
+s32 func_800911A0(struct PolygonPoint *, s32, s32, s32);
+s32 func_800A0400(u32, f32 *, u16, s8, s32, u8);
+struct PlayerRecord;
+void func_800A52AC(struct PlayerRecord *, char *, char *, f32);
+void func_800A5AA4(u16, s32);
+void func_800A5B6C(u16, s32);
+s32 func_800A5D5C(void);
+void func_800A6FC0(EffectKind15 *, f32, f32, s32);
+struct CombatUnit;
+void func_800E445C(struct CombatUnit *);
 extern s32 func_80085B4C(s32 soundId, f32 x, f32 z);
 void func_800F3490(GrenadeEffect *e, s32 *status);
 
@@ -1520,6 +1531,7 @@ extern u32 D_801B4AA0;
 
 extern void func_80080C60(s32 bucket, void *matrices, u16 *indices);
 extern void *memcpy(void *dest, const void *source, unsigned int size);
+extern ViewMatrix D_auto_801C8F40[];
 extern ViewMatrix D_801C9058[];
 extern u16 D_801C9050[];
 

@@ -8,6 +8,20 @@
  * reads. Existing scalar return contracts are retained when this caller
  * ignores their result. The timer returns its 64-bit O32 v0/v1 pair. */
 s32 func_800798C0(s32);
+void func_800AB9FC(s32 previous, s32 next);
+s32 func_800AC070(void);
+s32 func_800B850C(void);
+s32 func_800BFDB4(void);
+s32 func_800C4AE0(void);
+s32 func_800C5848(void);
+s32 func_800C7D74(void);
+s32 func_800CBDBC(void);
+s32 func_800CDFFC(void);
+s32 func_800D11B0(void);
+s32 func_800D6060(void);
+s32 func_800D89F4(void);
+s32 func_800DA9B4(void);
+void func_8010527C(void);
 void func_80079BB4(s32);
 int func_80079BD4(void);
 void func_80079BF4(int);
@@ -19,8 +33,8 @@ void func_800AE2B8(void);
 void func_800AE800(void);
 void func_800AEA50(void);
 void func_800AEF98(void);
-int func_800AF534(void);
-int func_800AFB08(void);
+void func_800AF534(void);
+void func_800AFB08(void);
 void func_800B0210(void);
 void func_800B0440(void);
 void func_800B098C(void);

@@ -86,6 +86,7 @@ typedef struct AudioQueueEvent {
             int slot;
             union {
                 float pitch;
+                unsigned char pan;
                 short volume;
             } value;
         } sound;

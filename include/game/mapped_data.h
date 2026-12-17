@@ -3,6 +3,41 @@
 
 #include <ultra64.h>
 
+extern f32 D_800749F4, D_auto_800749F8, D_auto_800749FC, D_auto_80074A00;
+extern f32 D_80072AD4;
+extern u8 *D_auto_80327604;
+extern u8 D_auto_B04C1930, D_auto_B04E46E0, D_auto_B050D930, D_auto_B0533870;
+extern f32 D_800731F8, D_800731FC;
+extern s8 D_auto_801B4BF8;
+extern s32 D_auto_801B4AB0[];
+extern f32 D_800735AC;
+extern u8 D_auto_80327EC0;
+extern u8 D_80135768, D_auto_8012579A, D_auto_80135769, D_auto_8013576F, D_auto_80135774;
+extern char D_800738F0[], D_auto_80073910[], D_80073934[], D_auto_80073954[];
+extern char D_8007397C[], D_80073998[], D_auto_800739B8[], D_800739D4[];
+extern char D_auto_800739E8[], D_auto_800739F8[], D_80073A10[], D_80073A1C[];
+extern char D_80073A34[], D_80073A4C[], D_auto_80073A64[], D_auto_80073A7C[];
+extern char D_80073A98[], D_80073AC4[], D_80073AE4[], D_auto_80073B04[];
+extern char D_auto_80073B1C[], D_80073B40[], D_80073B58[];
+extern f32 D_80073B7C, D_auto_80073B80;
+extern s32 D_auto_803275F8, D_auto_80327674;
+extern char D_80073C48[], D_80073C50[], D_80073C58[], D_80073C60[];
+extern f32 D_80073C64;
+extern u32 D_auto_80134E70;
+extern f32 D_80075078;
+extern Gfx D_auto_01000138[];
+extern u8 D_auto_8014160F[];
+extern s32 D_auto_8037A150[];
+extern u32 D_auto_8037FD90;
+extern f32 D_80075494, D_auto_80075498, D_auto_8007549C;
+extern f32 D_auto_800754A0, D_auto_800754A4, D_auto_800754A8, D_auto_800754AC;
+extern char D_800721E0[], D_auto_800721E8[], D_800721F8[], D_80072204[];
+extern f32 D_80072214, D_auto_8007221C, D_auto_80072224;
+extern Gfx D_auto_80126770[], D_auto_801267D8[], D_auto_80126838[];
+extern Gfx D_auto_801268A0[], D_auto_80126900[], D_auto_80126968[], D_auto_801269E0[];
+extern const char D_80074314[], D_80074320[];
+extern f32 D_80074658;
+
 extern s32 D_auto_010001E0;
 extern s32 D_auto_80000300;
 extern u16 D_auto_80000400;

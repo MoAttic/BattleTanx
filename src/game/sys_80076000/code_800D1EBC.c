@@ -205,7 +205,64 @@ void func_800D3D10(s32 kind) {
 INCLUDE_ASM("span_1000", func_800D3D10);
 #endif
 
+#ifdef NON_MATCHING
+void func_800D3E28(s32 tick, s32 kind, s32 points, s32 bonus, s32 level, s32 time, s32 mode) {
+    s32 exact, offset, phase, count;
+    s32 *message;
+
+    if (tick == 0) {
+        func_800D3A7C(points, bonus);
+    }
+    phase = func_800D3AC4(tick, points, bonus, &exact, &offset);
+    func_800D3B2C(level, points + bonus - 1, time, mode);
+    if (phase < 2) {
+        return;
+    }
+    if (phase <= 3) {
+        if (exact) {
+            func_800796F0(0x26, 0);
+        }
+        func_800D3C84(kind);
+        if (phase == 3) {
+            func_800D3CD4();
+        }
+        return;
+    }
+    if (phase == 5 || phase == 6) {
+        func_8010555C(255, 255, 255, 255);
+        func_8010552C(46, 106);
+        func_80105584((s32 *)&D_8037A174, &D_80073CA8);
+    }
+    func_800D3C84(kind);
+    func_800D3D10(kind);
+    if (phase == 6) {
+        count = offset / 6;
+        if (count > points) {
+            count = points;
+        } else if (offset && offset == count * 6) {
+            func_800796F0(1, 0);
+        }
+        func_800D1BA0(count);
+    } else if (phase >= 7) {
+        message = phase == 8 ? &D_80073CBC : (bonus ? &D_80073CC8 : &D_80073CDC);
+        func_8010555C(255, 255, 255, 255);
+        func_8010552C(46, 106);
+        func_80105584((s32 *)&D_8037A174, message);
+        count = bonus;
+        if (phase == 7) {
+            count = offset / 40;
+            if (count > bonus) {
+                count = bonus;
+            } else if (offset && offset == count * 40) {
+                func_800796F0(3, 0);
+            }
+        }
+        func_800D1BA0(points + count);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800D3E28);
+#endif
 INCLUDE_ASM("span_1000", func_800D4408);
 
 #ifdef NON_MATCHING

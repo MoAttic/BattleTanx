@@ -1,0 +1,105 @@
+#ifndef GAME_EFFECT_CALLBACKS_H
+#define GAME_EFFECT_CALLBACKS_H
+
+#include "shared/bt_records.h"
+#include "shared/bt_span_1000_code_8008F248.h"
+#include "shared/bt_span_1000_code_800A6864.h"
+
+struct SequenceContact;
+struct PulseEffect;
+struct Data80135834Ptr;
+struct Obj80137A3C;
+struct OffsetEffect;
+struct Func800DD970State;
+
+typedef void (*EffectUpdate)(void *, s32 *);
+typedef void (*EffectEvent)(void *, void *, s32, void *, void *);
+typedef void (*EffectDraw)(void *);
+
+extern u8 D_auto_800A0CE0[];
+extern u8 D_auto_800DD8B8[];
+extern u8 D_auto_800ECC10[];
+extern void func_800788EC();
+void func_80078D90(Unknown80078CF8 *record, s32 unused, s32 enabled, Unknown80078CF8_1 *source, void *target);
+void func_8008C9E4(void *arg0, s32 *arg1);
+void func_8008CDB0(void *arg0);
+void func_8008CE9C(Unknown8008CE9C *effect, Unknown8010DAA0_1 *contact, s32 event, s32 data, s32 *result);
+extern void func_8008CF40();
+void func_8008D588(void *arg0);
+extern void func_8008D768();
+void func_8008DDCC(void *arg0);
+void func_8008E228(Unknown8008E1BC *record, s32 unused, s32 enabled, s32 unused3, void *target);
+extern void func_8008E480();
+void func_8008EBA0(void *arg0);
+void func_8008EC80(void *arg0, s32 *arg1);
+void func_8008EE04(void *arg0);
+void func_8008FB1C(Unknown8008FB1C *d, s32 *state);
+void func_8008FC9C(Unknown8008FC9C_1 *obj);
+extern void func_8008FD6C();
+extern void func_80090BE0();
+void func_80090F94(void *arg0);
+void func_800913AC(void *arg0, s32 *arg1);
+void func_80091D10(struct Data80135834Ptr *arg0);
+void func_8009201C(Unknown80091D6C *effect, s32 *result);
+extern void func_80092734();
+void func_8009345C(void *arg0, EffectContact *sender, u32 arg2, void *arg3, void *arg4);
+void func_80093A5C(struct SequenceContact *contact, EffectContact *sender, u32 event, void *data, void *result);
+int func_80093EF8(EffectKind04 *, s32 *);
+extern void func_8009E3A4();
+void func_8009EDAC(Unknown8009EDAC *context);
+extern void func_8009F5E0();
+void func_800A04F0(struct Obj80137A3C *arg0, s32 *arg1);
+void func_800A05A0(void *arg0);
+void func_800A0B8C(ShotEffect *effect, s32 arg1, u32 message, s32 arg3, PositionReport *report);
+extern void func_800A16C0();
+void func_800A2EA4(EffectKind1B *arg0, s32 arg1, u32 arg2, s32 arg3, PositionReport *arg4);
+int func_800A6900(EffectKind15 *, s32 *);
+void func_800A6BE0(EffectKind15 *node);
+void func_800A739C(s32 arg0, void *arg1, s32 arg2, s32 unused3, s32 *arg4);
+void func_800A74AC(EffectKind14 *arg0, HandlerSender *arg1, s32 arg2);
+void func_800A7614(void *arg0, Unknown800A75EC_1 *context, s32 inhibited, void *arg3, s32 *result);
+void func_800DD9E8(struct Func800DD970State *state, s32 *result);
+void func_800E6754(void *arg0, s32 *arg1);
+void func_800ED810(EffectKind10 *arg0, s32 arg1, u32 arg2, s32 arg3, PositionReport *arg4);
+void func_800EDC64(struct OffsetEffect *effect, s32 *result);
+void func_800EDE64(struct OffsetEffect *effect);
+void func_800EE164(struct OffsetEffect *effect, s32 *result);
+extern void func_800EE28C();
+void func_800EE75C(struct PulseEffect *effect);
+extern void func_800EE8B4();
+void func_800EECA0(void *arg0, void *arg1, s32 arg2, s32 unused3, void *arg4);
+void func_800EEE58(struct OffsetEffect *effect);
+void func_800EF380(void *arg0);
+extern void func_800EF440();
+extern void func_800EFFC8();
+void func_800F0294(EffectKind21 *effect);
+void func_800F03B4(void *arg0, s32 *arg1);
+void func_800F0CF0(EffectKind21 *effect, void *sender, u32 message, void *input, PositionReport *report);
+extern void func_800F0E4C();
+void func_800F1670(Unknown800F1670 *spawn, s32 *state);
+void func_800F16E4(EffectKind23 *effect, s32 *state);
+extern void func_800F1708();
+void func_800F1CA0(void *arg0, s32 *arg1);
+void func_800F2010(EffectKind20 *arg0, s32 *arg1);
+void func_800F2478(EffectKind17 *effect, void *sender, u32 event, s32 *index, void *output);
+int func_800F2614(EffectKind18 *, s32 *);
+extern void func_800F26B4();
+extern void func_800F2AE4();
+void func_800F2D58(void *arg0);
+void func_800F2ED4(EffectKind19 *effect, s32 *state);
+void func_800F2EFC(void *arg0);
+void func_800F30C8(Unknown800F30C8 *effect, s32 *state);
+void func_800F3770(void *arg0);
+void func_8010CAE8(Unknown8010CAE8 *obj);
+void func_8010CC44(EffectKind2D *effect);
+void func_8010D388(Unknown8010D388 *line);
+extern void func_8010D59C();
+void func_8010D9B0(EffectKind1D *effect);
+void func_8010DC0C(EffectKind1D *effect, s32 *state);
+void func_8010DDD4(EffectKind1D *effect, HandlerSender *sender, u32 action, void *unused, EffectMessage *result);
+void func_8010DF90(void *arg, s32 *state);
+void videoInterpolateFadeColor(Unknown800F3234 *fade);
+void func_80093D30(void);
+void func_800EE4BC(void);
+
+#endif

@@ -77,4 +77,25 @@ void func_800AA328(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
+#ifdef NON_MATCHING
+#include "game/mapped_data.h"
+
+void func_800AA3D0(u16 index) {
+    Gfx **cursor = (Gfx **)frameGetState() + 1;
+    Gfx *list;
+
+    switch (index) {
+    case 0: list = D_auto_80126770; break;
+    case 1: list = D_auto_801267D8; break;
+    case 2: list = D_auto_80126838; break;
+    case 3: list = D_auto_801268A0; break;
+    case 4: list = D_auto_80126900; break;
+    case 5: list = D_auto_80126968; break;
+    case 6: list = D_auto_801269E0; break;
+    default: return;
+    }
+    gSPDisplayList((*cursor)++, list);
+}
+#else
 INCLUDE_ASM("span_1000", func_800AA3D0);
+#endif

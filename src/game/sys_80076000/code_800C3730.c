@@ -122,7 +122,49 @@ INCLUDE_ASM("span_1000", func_800C4090);
 #endif
 
 INCLUDE_ASM("span_1000", func_800C4254);
+#ifdef NON_MATCHING
+#include "shared/bt_span_1000_code_800ABFD0.h"
+void func_800C4254(f32);
+s32 func_800C4DFC(void);
+
+s32 func_800C4AE0(void) {
+    func_800C3F00();
+    while (!D_80327EB1) {
+        func_800A8ECC();
+        func_800A8EE0();
+        D_80327EB1 = func_800C4DFC();
+        func_8007D850();
+        D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
+        if (!D_80327EB1) {
+            func_800C4254(D_800735AC);
+        }
+        gSPEndDisplayList(D_803276D4++);
+        func_8007EEF8(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
+        D_803276D8 = (D_803276D8 + 1) % 3;
+        func_8007968C();
+        func_8007D998();
+    }
+    func_80079BD4();
+    func_80079064();
+    D_80132EF0 = 0;
+    if (D_80327E50 == 4) {
+        D_80132EF0 = 1;
+        D_80327B4C = 19;
+        func_800EC380(9);
+        return 13;
+    }
+    if (!D_80135770) {
+        func_800EC380(11);
+        func_8010527C();
+        D_80327B4C = 2;
+        return 13;
+    }
+    func_800AC2D0();
+    return 15;
+}
+#else
 INCLUDE_ASM("span_1000", func_800C4AE0);
+#endif
 #include "span_1000/code_800ABFD0.h"
 #include "game/sys_80076000.h"
 

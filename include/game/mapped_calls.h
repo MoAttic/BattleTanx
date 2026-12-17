@@ -3,6 +3,10 @@
 
 #include <ultra64.h>
 
+void func_800A9564(u8 *name, u8 *entry);
+s32 func_800D0994(void);
+void func_800D1BA0(s32 count);
+
 struct Unknown800E9854;
 void *func_80078834(f32 x, f32 z, s16 angle, s8 mode, u8 index);
 void func_800AB24C(void *, void *, void *, f32);
@@ -96,7 +100,8 @@ void func_80084A74(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5)
 void func_8008F248(void *arg0, s32 arg1, u16 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
 void func_8008F4EC();
 void func_80090428(s32 arg0, f32 *arg1, u16 arg2, s32 arg3, u16 arg4, u16 arg5, s32 arg6);
-s32 func_80093080();
+struct EffectContact;
+void func_80093080(void *, struct EffectContact *, void *, s32 *);
 s32 func_80094774(f32 *arg0, f32 *arg1);
 s32 func_80097038();
 s32 func_80097DD0();
@@ -110,7 +115,7 @@ void func_800A76BC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_800A7D10(f32 m[4][4], struct Vec3f *in, struct Vec3f *out);
 void func_800A8580(f32 source[4][4], f32 output[4][4], u16 angle);
 s32 func_800A9920(s32 arg0, s32 arg1, s32 *arg2);
-s32 func_800AC2E0();
+void func_800AC2E0(void);
 void func_800B1520();
 s32 func_800BD20C();
 s32 func_800BE99C();
@@ -137,7 +142,7 @@ void func_800E3A64();
 void func_800E3AB0(struct TargetSelection *selection, s16 sourceId, s16 targetId);
 s16 func_800E3CF0();
 s32 func_800E4AA4();
-s32 func_800E5DE4();
+void func_800E5DE4(s32 id);
 void func_800E63F4(s32 unused0, s32 unused1, s32 *arg2);
 s32 func_800EA478();
 void func_800EA828(s32 arg0, void *arg1, s8 arg2, s32 arg3);
@@ -153,7 +158,7 @@ struct QueryBox;
 s32 func_801095D0(f32 *, f32 *, struct QueryBox *, f32 *, f32 *);
 void func_80108E74();
 void func_80109354();
-s32 func_80110AB4();
+void func_80110AB4(ALBankFile *, u8 *);
 void func_801121A0();
 s32 func_80114C00();
 s32 func_80116720();

@@ -48,7 +48,9 @@ typedef struct CombatUnit {
     u8 reserved34B;
     void *tracked;
     u8 value350;
-    u8 reserved351[6];
+    u8 reserved351[3];
+    u8 value354;
+    u8 reserved355[2];
     u8 value357;
     u8 tracking;
     u8 nearestMember;

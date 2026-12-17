@@ -90,5 +90,32 @@ void func_800D0DAC(void) {
 INCLUDE_ASM("span_1000", func_800D0DAC);
 #endif
 
+#ifdef NON_MATCHING
+s32 func_800D11B0(void) {
+    u64 start = osGetTime();
+    u64 elapsed;
+    Gfx *list;
+
+    func_800D0D30();
+    func_800796F0(0x30, 0);
+    do {
+        func_8007D850();
+        list = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
+        D_803276D4 = list;
+        func_800D0DAC();
+        gSPEndDisplayList(D_803276D4++);
+        func_8007EEF8(list);
+        D_803276D8 = (D_803276D8 + 1) % 3;
+        func_8007968C();
+        func_8007D998();
+        elapsed = (osGetTime() - start) * 1000000 / D_80145DA0;
+        if (elapsed > 2000000) {
+            D_auto_80328280 = 1;
+        }
+    } while (elapsed <= 4000000);
+    return 1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800D11B0);
+#endif
 INCLUDE_DATA("span_1000", D_800D1404);

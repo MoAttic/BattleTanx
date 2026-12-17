@@ -654,7 +654,7 @@ typedef struct Unknown80091D6C {
     s32 value14;
     s32 value18;
     s16 value1C;
-    u8 reserved1E[0x2];
+    u16 value1E;
 } Unknown80091D6C;
 
 typedef struct Unknown80091D6C_1 {

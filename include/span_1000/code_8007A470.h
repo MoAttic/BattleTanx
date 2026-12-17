@@ -11,6 +11,7 @@ struct S {
     s32 values1D4[4];
     char reserved1E4[0x204 - 0x1E4];
     int unk204;
+    s32 value208;
 };
 extern S *D_801B4ABC;
 

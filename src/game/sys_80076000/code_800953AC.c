@@ -98,4 +98,31 @@ s32 sceneCollectUniqueIds(s32 *ids, s32 view) {
 #else
 INCLUDE_ASM("span_1000", sceneCollectUniqueIds);
 #endif
+#ifdef NON_MATCHING
+s32 func_80095CDC(s32 x0, s32 y0, s32 x1, s32 y1, s32 group, s32 view) {
+    s32 (*entries)[2] = D_802D5BC0[view][group - 1];
+    s32 width = x1 - x0;
+    s32 x;
+
+    if (!width) {
+        return y0 < entries[x0][0];
+    }
+    if (y0 < entries[x0][0] || y1 < entries[x1][0]) {
+        return 1;
+    }
+    if (entries[x0][1] == entries[x1][1]) {
+        return 0;
+    }
+    if (width < 10) {
+        return (y0 + y1) / 2 < entries[x0 + width / 2][0];
+    }
+    for (x = x0 + 1; x < x1; x++) {
+        if (y0 + (x - x0) * (y1 - y0) / width < entries[x][0]) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_80095CDC);
+#endif

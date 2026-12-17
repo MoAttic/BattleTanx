@@ -178,7 +178,34 @@ s32 func_800A0134(Unknown800A75EC *entity)
     }
     return -1;
 }
+#ifdef NON_MATCHING
+#include "shared/bt_span_1000_code_80107168.h"
+
+s32 func_800A0218(CombatUnit *unit) {
+    AreaBox box;
+    struct QueryResult *hits[16];
+    s32 count, x, z;
+    u16 heading = (u32)(unit->heading * D_80072AD4);
+
+    x = unit->position[0];
+    z = unit->position[2];
+    switch (unit->kind) {
+        case 0:
+            func_80109268(&box, x, z, -35, 35, -73, 81, heading);
+            break;
+        case 1:
+            func_80109268(&box, x, z, -26, 26, -38, 26, heading);
+            break;
+        case 2:
+            func_80109268(&box, x, z, -60, 60, -75, 81, heading);
+            break;
+    }
+    func_80107A14(&box, 0x10, hits, &count);
+    return count == 0 || (count == 1 && hits[0] == unit->effect);
+}
+#else
 INCLUDE_ASM("span_1000", func_800A0218);
+#endif
 INCLUDE_ASM("span_1000", func_800A037C);
 #include "game/sys_80076000.h"
 #include "shared/bt_unit.h"

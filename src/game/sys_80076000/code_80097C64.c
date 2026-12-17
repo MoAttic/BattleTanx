@@ -85,7 +85,132 @@ void func_80097C64(void *arg0, f32 arg1) {
 INCLUDE_ASM("span_1000", func_80097C64);
 #endif
 
+#ifdef NON_MATCHING
+#include "shared/bt_unit.h"
+#include "shared/bt_player.h"
+#include "shared/bt_menu_render.h"
+#include "shared/bt_callback_control.h"
+#include "span_1000/code_8008F4EC.h"
+
+static void unitStopSound(s32 *handle) {
+    if (*handle != -1) {
+        func_800798C0(*handle);
+        *handle = -1;
+    }
+}
+
+s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
+    PlayerRecord *player = playerGetRecord(unit->player);
+    EffectKind15 *node, *next;
+    QueryResult *shield;
+    struct PolygonPoint point;
+    char text[32], label[32];
+    s32 count, i, mode;
+    f32 scale;
+    void *camera;
+
+    if (!unit->visible) {
+        return (s32)player;
+    }
+    if (D_8012578C == 6 || D_8012578C == 7) {
+        unit->health = 1;
+        return 1;
+    }
+    if (!func_8007C6D8() || !(unit->flags & 0x900)) {
+        player->value030++;
+    }
+    if (attacker < 4) {
+        if (player->team == playerGetRecord(attacker)->team) {
+            player->value02C++;
+        } else {
+            func_800A5B6C(attacker, 1);
+            switch (unit->kind) {
+            case 1:
+                func_800A5AA4(attacker, 500);
+                break;
+            case 0:
+                count = 1;
+                if (func_8007AAF4()->unk0 == 7) {
+                    count += (func_8007AAF4()->value208 - 5) / 3;
+                }
+                func_800A5AA4(attacker, count * 1000);
+                break;
+            case 2:
+                func_800A5AA4(attacker, (unit->flags & 4) ? 5000 : 3000);
+                break;
+            }
+        }
+    }
+    if (unit->flags & 0x10) {
+        func_80085B4C(31, unit->position[0], unit->position[2]);
+    } else {
+        func_80085C68(13, unit->position[0], unit->position[2], 0.75f);
+    }
+    func_800ED8C0((Unknown800ED8C0 *)unit->position, unit->kind == 1 ? 5 : 14);
+    if (!(unit->flags & 0x100) && !player->isAi) {
+        if (unit->flags & 0x800) {
+            player->value025 = 0;
+        } else {
+            player->value024 = 0;
+        }
+    }
+    player->count--;
+    if ((func_8007AAF4()->unk0 == 5 || func_8007AAF4()->unk0 == 7) && unit->player) {
+        count = func_800A5D5C();
+        if (count > 0) {
+            formatString(text, count == 1 ? D_800721E0 : D_800721F8, count);
+            formatString(label, count == 1 ? D_auto_800721E8 : D_80072204);
+            func_800A52AC(playerGetRecord(0), text, label, 3.0f);
+        }
+    }
+    if ((unit->flags & 0x800) && player->maxUnits >= 2) {
+        player->maxUnits--;
+    }
+    if (player->count >= 6) {
+        player->count = 0;
+    }
+    unitStopSound(&unit->value458);
+    unitStopSound(&unit->value45C);
+    unitStopSound(&unit->value4F0);
+    shield = (QueryResult *)unit->value4FC;
+    if (shield && D_802C3804[shield->kind].callback) {
+        D_802C3804[shield->kind].callback(shield, unit->effect, 4, NULL, NULL);
+    }
+    i = 0;
+    while (unit->value98) {
+        node = unit->value98;
+        next = node->next;
+        func_800A6FC0(node, unit->position[0], unit->position[2], i++);
+        unit->value98 = next;
+    }
+    unit->visible = 0;
+    func_800E445C(unit);
+    if (!func_800EC644()) {
+        func_800A424C(player);
+        if (unit->primary) {
+            func_800A4368((s32)player);
+            if (!player->isAi) {
+                mode = player->count || player->roundKills || player->value308 ? 3 : 2;
+                scale = mode == 3 ? D_80072214 : D_auto_8007221C;
+                camera = func_80078834(unit->position[0], unit->position[2],
+                                       (u16)(u32)(unit->value3FC * scale), mode, unit->player);
+                if (camera) {
+                    func_800A4E40(player, camera);
+                }
+            }
+        }
+    }
+    if (!spawn || func_800A0400(unit->kind, unit->position, (u16)(u32)(unit->heading * D_auto_80072224),
+                                unit->player, unit->value4A4, unit->flags & 0x10) < 0) {
+        func_80107170(unit->value4A4);
+    }
+    point.x = unit->position[0];
+    point.y = unit->position[2];
+    return func_800911A0(&point, 11, 210, func_8009FBE4(unit));
+}
+#else
 INCLUDE_ASM("span_1000", func_80097DD0);
+#endif
 #ifdef NON_MATCHING
 #include "span_1000/code_8008F4EC.h"
 #include "shared/bt_span_1000_code_8010BFDC.h"

@@ -148,7 +148,99 @@ void func_800AC2D0(void) {
     D_803276E0 = 0;
 }
 
+#ifdef NON_MATCHING
+#include "game/cart_boot.h"
+
+static void menuLoadScene(u8 *start, u8 *end, u32 capacity) {
+    u32 size = end - start;
+
+    cartDmaRead(start, D_auto_80327604, size);
+    func_800F4F60(size, D_auto_80327604, capacity, D_803275F4);
+}
+
+static u64 menuTimeUsec(void) {
+    return osGetTime() * 1000000ULL / D_80145DA0;
+}
+
+void func_800AC2E0(void) {
+    s32 music;
+
+    D_80327B44 = 0;
+    switch (D_803276E0) {
+    case 0: menuLoadScene(&D_auto_B04B4B00, &D_auto_B04C1930, 240000); break;
+    case 4: menuLoadScene(&D_auto_B04C1930, &D_auto_B04E46E0, 240000); break;
+    case 9: menuLoadScene(&D_auto_B04E46E0, &D_auto_B050D930, 300000); break;
+    case 14: menuLoadScene(&D_auto_B050D930, &D_auto_B0533870, 240000); break;
+    }
+    func_801053B0(1);
+    D_80327B21 = D_80327B20 = 0;
+    switch (D_803276E0) {
+    case 0:
+        func_80079BD4();
+        D_80327708 = 0;
+        D_803276E1 = 0xFF;
+        D_803276F0 = 0;
+        D_803276F8 = menuTimeUsec() + 7000000;
+        D_803276E8 = menuTimeUsec() + 2000000;
+        D_80327700 = menuTimeUsec() + 5000000;
+        return;
+    case 4:
+        D_803276E0 = 5;
+        D_8032780C = 0;
+        D_803277E0 = menuTimeUsec() + 12000000;
+        D_803277E8 = menuTimeUsec();
+        D_803277F0 = menuTimeUsec() + 4000000;
+        D_803277F8 = menuTimeUsec() + 8000000;
+        D_80327800 = menuTimeUsec() + 9000000;
+        D_8032780B = D_8032780A = D_80327809 = D_80327808 = 0;
+        D_80327810 = func_800B9C0C((u8 *)&D_80132634);
+        D_80327814 = func_800B9C0C((u8 *)&D_80132660);
+        D_80327818 = func_800B9C0C((u8 *)&D_8013269C);
+        D_80327B30 = 0;
+        if (D_80327B34 != -1) {
+            func_800798C0(D_80327B34);
+        }
+        D_80327B38 = func_800B9C34(40, 0x7000);
+        D_80327B34 = func_800B9C34(36, 0x7000);
+        return;
+    case 9:
+        D_803276E0 = 10;
+        D_803278E8 = menuTimeUsec();
+        D_803278E0 = menuTimeUsec() + 9000000;
+        D_80327900 = menuTimeUsec();
+        D_80327908 = menuTimeUsec() + 3000000;
+        D_80327910 = menuTimeUsec() + 6000000;
+        D_80327918 = menuTimeUsec() + 6000000;
+        D_80327920 = D_80327921 = D_80327922 = 0;
+        D_803278F0 = 0;
+        if (D_80327B34 != -1) {
+            func_800798C0(D_80327B34);
+            D_80327B34 = -1;
+        }
+        music = 11;
+        break;
+    case 14:
+        D_803276E0 = 15;
+        D_80327A6C = func_800B9C0C((u8 *)&D_80132C9C);
+        D_80327A60 = menuTimeUsec();
+        D_80327A58 = menuTimeUsec() + 9000000;
+        D_80327A78 = menuTimeUsec();
+        D_80327A80 = menuTimeUsec() + 3000000;
+        D_80327A88 = menuTimeUsec() + 6000000;
+        D_80327A92 = D_80327A91 = D_80327A90 = 0;
+        D_80327A68 = 0;
+        music = 6;
+        break;
+    default:
+        return;
+    }
+    func_80079BD4();
+    func_80079BB4(music);
+    func_80079BF4((s16)((u32)D_80125794 << 12));
+}
+#else
 INCLUDE_ASM("span_1000", func_800AC2E0);
+#endif
 #ifdef NON_MATCHING
 void func_800AD340(void) {
     Gfx *temp_v0;
@@ -749,8 +841,61 @@ block_10:
 INCLUDE_ASM("span_1000", func_800AEF98);
 #endif
 
+#ifdef NON_MATCHING
+static void menuBeginPanels(void) {
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+}
+
+static void menuDrawPanel(s32 index, u8 alpha, s32 x, s32 width, f32 scale) {
+    u8 *palette = D_803275F4 + ((u32 *)D_803275F4)[index];
+
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, alpha);
+    gDPLoadTLUT_pal256(D_803276D4++, palette);
+    func_800F3D40(&D_803276D4, palette + 512, 2, 1, width, 114, 32, 32,
+                  x, 19, width, 114, 0, 0, scale, scale);
+}
+
+void func_800AF534(void) {
+    char *text;
+
+    menuBeginPanels();
+    menuDrawPanel(4, D_80327970, 34, 84, D_800731F8);
+    menuDrawPanel(5, D_80327971, 118, 84, D_800731F8);
+    menuDrawPanel(6, D_80327972, 202, 84, D_800731F8);
+    if ((u32)D_80327948 <= 2) {
+        func_8010698C((Unknown800AB128 **)&D_803276D4);
+        func_8010555C(200, 200, 200, 255);
+        func_8010552C(40, 150);
+        text = D_80327948 == 0 ? D_80132A34 : (D_80327948 == 1 ? D_80132A78 : D_80132AA8);
+        func_80105D90(&D_803276D4, (u8 *)text, D_80327948 == 2 ? 1 : 2, 12, 0, 320);
+        if (D_80327948 == 2) {
+            func_800F4DFC(&D_803276D4, 0, 0, 320, 240, 0, 0, 0, D_80327978);
+        }
+    }
+    func_800F4DFC(&D_803276D4, 0, 0, 320, 240, 0, 0, 0, D_80327974);
+}
+#else
 INCLUDE_ASM("span_1000", func_800AF534);
+#endif
+#ifdef NON_MATCHING
+void func_800AFB08(void) {
+    menuBeginPanels();
+    menuDrawPanel(7, D_803279D8, 34, 252, D_800731FC);
+    menuDrawPanel(8, D_803279D9, 34, 252, D_800731FC);
+    menuDrawPanel(9, D_803279DA, 34, 252, D_800731FC);
+    menuDrawPanel(10, D_803279DB, 34, 252, D_800731FC);
+    menuDrawPanel(11, D_803279DC, 34, 252, D_800731FC);
+    if (D_803279E8) {
+        func_800F4DFC(&D_803276D4, 0, 0, 320, 240, 255, 255, 255, 255);
+        D_803279E9 = D_803279E8 = 0;
+    }
+    func_800F4DFC(&D_803276D4, 0, 0, 320, 240, 0, 0, 0, D_803279E4);
+}
+#else
 INCLUDE_ASM("span_1000", func_800AFB08);
+#endif
 #ifdef NON_MATCHING
 void func_800B0210(void) {
     Gfx *temp_v0;

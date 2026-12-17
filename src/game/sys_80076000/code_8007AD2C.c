@@ -135,4 +135,43 @@ int func_8007C33C(void) {
     return 11;
 }
 
+#ifdef NON_MATCHING
+s32 func_8007C344(s32 mode) {
+    u8 previous;
+
+    D_auto_801B4BF9 = 0;
+    D_auto_801B4BF8 = 1;
+    func_80079064();
+    func_800AB690();
+    while (D_801B4AE0 != 11 && D_801B4AE0 != 13 && D_801B4AE0 != 20) {
+        previous = D_801B4AE0;
+        switch (previous) {
+        case 0: D_801B4AE0 = func_800D11B0(); break;
+        case 1: D_801B4AE0 = func_800C5848(); break;
+        case 2: D_801B4AE0 = func_800CBDBC(); break;
+        case 3: D_801B4AE0 = func_800C7D74(); break;
+        case 4: D_801B4AE0 = func_800CA398(); break;
+        case 5: D_801B4AE0 = func_800CDFFC(); break;
+        case 6: D_801B4AE0 = func_800D6060(); break;
+        case 7: D_801B4AE0 = func_800D89F4(); break;
+        case 8: D_801B4AE0 = func_800DA9B4(); break;
+        case 9: D_801B4AE0 = func_800DC93C(); break;
+        case 10: D_801B4AE0 = func_800CEE2C(); break;
+        case 12: D_801B4AE0 = 11; break;
+        case 14: D_801B4AE0 = func_800AC070(); break;
+        case 15: D_801B4AE0 = func_800B850C(); break;
+        case 16: D_801B4AE0 = func_800BC214(); break;
+        case 17: D_801B4AE0 = func_800BFDB4(); break;
+        case 18: D_801B4AE0 = func_800C3534(); break;
+        case 19: D_801B4AE0 = func_800C4AE0(); break;
+        }
+        func_800AB9FC(previous, (u8)D_801B4AE0);
+    }
+    func_80079064();
+    D_auto_801B4BF8 = 0;
+    D_auto_801B4AB0[1] = D_80134E58;
+    return D_801B4AE0 == 11 ? 1 : (D_801B4AE0 != 20) * 2;
+}
+#else
 INCLUDE_ASM("span_1000", func_8007C344);
+#endif

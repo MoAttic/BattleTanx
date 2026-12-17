@@ -479,7 +479,27 @@ u32 func_800DD2A8(u32 value)
     return value;
 }
 
+#ifdef NON_MATCHING
+void func_800DD310(s32 level, s32 score, s32 time, s32 mode, s32 flags, char *out) {
+    u32 packed;
+
+    if (level == -1) {
+        formatString(out, time > 1750000 ? D_80074314 : D_80074320);
+        return;
+    }
+    if (time > 32767000) {
+        time = 32767000;
+    }
+    if (score >= 64) {
+        score = 63;
+    }
+    packed = ((u32)mode << 28) + ((u32)flags << 26) + ((u32)(time / 1000) << 11)
+           + ((u32)score << 5) + level;
+    func_800DCFCC(func_800DD244(packed), (u8 *)out);
+}
+#else
 INCLUDE_ASM("span_1000", func_800DD310);
+#endif
 #include "shared/bt_span_1000_code_800D1AD0.h"
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8011D1A0.h"

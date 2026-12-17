@@ -88,7 +88,47 @@ void func_80091108(struct PolygonPoint *origin, struct PolygonPoint *out) {
     }
 }
 
+#ifdef NON_MATCHING
+typedef struct PickupEffect {
+    EffectHeader header;
+    struct PolygonPoint position;
+    s32 reserved14;
+    s32 kind, motion;
+    u8 state, reserved21[3];
+    s32 value24, deadline, owner;
+    u8 value30, reserved31[3];
+} PickupEffect;
+
+s32 func_800911A0(struct PolygonPoint *position, s32 kind, s32 duration, s32 owner) {
+    PickupEffect *effect;
+    struct PolygonPoint corners[4];
+
+    if (kind == 5 ? D_80134E69 : (kind && !D_80134E65)) {
+        return 0;
+    }
+    effect = func_8008AD10(duration > 0, 3, sizeof(PickupEffect));
+    if (!effect) {
+        return -1;
+    }
+    if (kind != 1 && duration == 0) {
+        D_802D5BA0[kind]++;
+        D_802D5BB7++;
+    }
+    effect->kind = kind;
+    effect->state = 0;
+    effect->position = *position;
+    func_80091108(&effect->position, corners);
+    effect->motion = func_80106D18((s32)effect, (s32)position->x, (s32)position->y,
+                                   -35, 35, -35, 35, 2, 0);
+    effect->deadline = duration > 0 ? D_801B4AA8 + duration : 0;
+    effect->value24 = 0;
+    effect->owner = owner;
+    effect->value30 = 0xFF;
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800911A0);
+#endif
 #ifdef NON_MATCHING
 void func_800913AC(void *arg0, s32 *arg1) {
     struct {

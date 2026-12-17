@@ -33,7 +33,32 @@ void func_800ECC1C(s32 arg0, s32 x, s32 z, s32 arg3, s32 arg4, s32 arg5, s32 arg
         effect->value20 = func_80106D18(effect, x, z, arg3, arg4, arg5, arg6, 0xF85F, (u16)arg7);
     }
 }
+#ifdef NON_MATCHING
+void func_800ECD30(Unknown800ECC1C *effect) {
+    Unknown80108E74_1 corners[4];
+    Unknown800F1DC4 center, point;
+    s32 i;
+
+    func_80108E74(effect->value20, corners);
+    center.value00 = (corners[0].value04 + corners[2].value04) / D_800749F4;
+    center.value04 = D_auto_800749F8;
+    center.value08 = (corners[0].value00 + corners[2].value00) / D_800749F4;
+    if (effect->value24) {
+        func_800F2E50((s8)0x84, -1, 0, 12, -1);
+        for (i = 0; i < 4; i++) {
+            point.value00 = center.value00 + func_800F3880(D_auto_800749FC) - D_auto_80074A00;
+            point.value04 = center.value04;
+            point.value08 = center.value08 + func_800F3880(D_auto_800749FC) - D_auto_80074A00;
+            func_800F1E74(&point);
+        }
+        func_800ED8C0((Unknown800ED8C0 *)&center, 27);
+    } else {
+        func_800ED8C0((Unknown800ED8C0 *)&center, 7);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800ECD30);
+#endif
 INCLUDE_ASM("span_1000", func_800ECE4C);
 #include "game/sys_80076000.h"
 #include "shared/bt_records.h"

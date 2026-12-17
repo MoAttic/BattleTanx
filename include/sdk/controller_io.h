@@ -4,6 +4,10 @@
 #include <ultra64.h>
 #include "shared/bt_span_1000_code_8011BD50.h"
 
+extern s32 D_auto_803C6050[][16];
+extern s32 D_auto_803C6150[][16];
+extern u8 D_auto_803C6250[];
+extern u8 D_auto_803C6270[];
 extern u8 D_803C4DC0;
 extern u8 D_auto_803C4DC1;
 extern s32 D_803C4D80[];
@@ -19,6 +23,7 @@ u8 __osContAddressCrc(u16 address);
 void pakPackStatusRequest(u8 command);
 void pakDecodeStatus(u8 *pattern, OSContStatus *status);
 s32 pakCheckStatus(OSMesgQueue *queue, s32 channel);
+s32 pakVerifyId(OSPfs *pak);
 s32 pakTransferInode(OSPfs *pak, u16 *inode, u8 direction, u8 bank);
 s32 pakSumBytes(const u8 *bytes, s32 count);
 s32 pakReadPage(OSMesgQueue *queue, s32 channel, s32 page, void *buffer);

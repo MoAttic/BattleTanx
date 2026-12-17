@@ -166,7 +166,6 @@ extern void func_8011F7F0(struct CallbackRecord *arg0, int (*arg1)(), int (*arg2
 
 Acmd *audioMixSources(AudioBufferList *list, s32 offset, s32 samples, s32 time, Acmd *commands);
 
-extern void func_80120360(void);
 
 #include <ultra64.h>
 #pragma once

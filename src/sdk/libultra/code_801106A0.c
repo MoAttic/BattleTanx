@@ -239,7 +239,38 @@ void func_80110AAC(void) {
 
 }
 
+#ifdef NON_MATCHING
+void func_80110AB4(ALBankFile *file, u8 *table) {
+    ALBank *bank;
+    ALInstrument *instrument;
+    s32 i, j;
+
+    if (file->revision != 0x4231) {
+        return;
+    }
+    for (i = 0; i < file->bankCount; i++) {
+        bank = (ALBank *)((u8 *)file + (u32)file->bankArray[i]);
+        file->bankArray[i] = bank;
+        if (!bank || bank->flags) {
+            continue;
+        }
+        bank->flags = 1;
+        if (bank->percussion) {
+            bank->percussion = (ALInstrument *)((u8 *)file + (u32)bank->percussion);
+            func_801109C0(bank->percussion, (s32)file, 0, (s32)table);
+        }
+        for (j = 0; j < bank->instCount; j++) {
+            instrument = (ALInstrument *)((u8 *)file + (u32)bank->instArray[j]);
+            bank->instArray[j] = instrument;
+            if (instrument) {
+                func_801109C0(instrument, (s32)file, 0, (s32)table);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80110AB4);
+#endif
 #ifdef NON_MATCHING
 void func_80110BB8(void *arg0, s32 arg1) {
     s32 temp_t7;

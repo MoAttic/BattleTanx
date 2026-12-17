@@ -271,7 +271,130 @@ void func_8008B89C(void *object) {
 INCLUDE_ASM("span_1000", func_8008B89C);
 #endif
 
+#ifdef NON_MATCHING
+#include "game/effect_callbacks.h"
+
+void func_8008B9E8(void) {
+    s32 i;
+
+    bzero(D_802C3800, 46 * sizeof(EffectKind));
+    bzero(D_802C3A30, 1024 * sizeof(EffectSlot));
+    D_802C3800[1].update = (EffectUpdate)func_8008C9E4;
+    D_802C3800[1].draw = (EffectDraw)func_8008CDB0;
+    D_802C3800[1].event = (EffectEvent)func_8008CE9C;
+    D_802C3800[22].update = (EffectUpdate)func_8008D768;
+    D_802C3800[22].event = (EffectEvent)func_8008E228;
+    D_802C3800[22].draw = (EffectDraw)func_8008DDCC;
+    D_802C3800[2].update = (EffectUpdate)func_8008CF40;
+    D_802C3800[2].draw = (EffectDraw)func_8008D588;
+    D_802C3800[34].update = (EffectUpdate)func_8008E480;
+    D_802C3800[34].draw = (EffectDraw)func_8008EBA0;
+    D_802C3800[12].update = (EffectUpdate)func_800F0DE0;
+    D_802C3800[12].draw = (EffectDraw)func_800F0E4C;
+    D_802C3800[35].update = (EffectUpdate)func_800F16E4;
+    D_802C3800[35].draw = (EffectDraw)func_800F1708;
+    D_802C3800[36].update = (EffectUpdate)func_800F1CA0;
+    D_802C3800[13].update = (EffectUpdate)func_800F1670;
+    D_802C3800[24].update = (EffectUpdate)func_800F2614;
+    D_802C3800[24].draw = (EffectDraw)func_800F26B4;
+    D_802C3800[14].update = (EffectUpdate)func_800F2AE4;
+    D_802C3800[14].draw = (EffectDraw)func_800F2D58;
+    D_802C3800[15].update = (EffectUpdate)func_800F3490;
+    D_802C3800[15].draw = (EffectDraw)func_800F3770;
+    D_802C3800[25].update = (EffectUpdate)func_800F2ED4;
+    D_802C3800[25].draw = (EffectDraw)func_800F2EFC;
+    D_802C3800[32].update = (EffectUpdate)func_800F30C8;
+    D_802C3800[32].draw = (EffectDraw)videoInterpolateFadeColor;
+    D_802C3800[38].update = (EffectUpdate)func_800ED994;
+    D_802C3800[28].update = (EffectUpdate)func_8010D59C;
+    D_802C3800[39].draw = (EffectDraw)func_800EDE64;
+    D_802C3800[42].draw = (EffectDraw)func_800EEE58;
+    D_802C3800[40].update = (EffectUpdate)func_800EE164;
+    D_802C3800[39].update = (EffectUpdate)func_800EDC64;
+    D_802C3800[42].update = (EffectUpdate)func_800EDC64;
+    D_802C3800[40].draw = (EffectDraw)func_800EE28C;
+    D_802C3800[41].update = (EffectUpdate)func_800EE75C;
+    D_802C3800[41].draw = (EffectDraw)func_800EE8B4;
+    D_802C3800[41].event = (EffectEvent)func_800EECA0;
+    D_802C3800[8].update = (EffectUpdate)func_8008EC80;
+    D_802C3800[8].draw = (EffectDraw)func_8008EE04;
+    D_802C3800[17].update = (EffectUpdate)func_8008FB1C;
+    D_802C3800[17].draw = (EffectDraw)func_8008FC9C;
+    D_802C3800[5].update = (EffectUpdate)func_80092734;
+    D_802C3800[5].event = (EffectEvent)func_8009345C;
+    D_802C3800[23].update = (EffectUpdate)func_800F2010;
+    D_802C3800[23].event = (EffectEvent)func_800F2478;
+    D_802C3800[18].update = (EffectUpdate)func_8008FD6C;
+    D_802C3800[18].event = (EffectEvent)func_80090BE0;
+    D_802C3800[0].update = (EffectUpdate)func_8009E3A4;
+    D_802C3800[0].draw = (EffectDraw)func_8009EDAC;
+    D_802C3800[0].event = (EffectEvent)func_8009F5E0;
+    D_802C3800[26].update = (EffectUpdate)func_800A04F0;
+    D_802C3800[26].draw = (EffectDraw)func_800A05A0;
+    D_802C3800[26].event = (EffectEvent)func_800A0B8C;
+    D_802C3800[27].update = (EffectUpdate)func_800A16C0;
+    D_802C3800[27].draw = (EffectDraw)D_auto_800A0CE0;
+    D_802C3800[27].event = (EffectEvent)func_800A2EA4;
+    D_802C3800[3].update = (EffectUpdate)func_800913AC;
+    if (func_8007AAF4()->unk0 != 8) {
+        D_802C3800[3].draw = (EffectDraw)func_80090F94;
+    }
+    D_802C3800[3].event = (EffectEvent)func_800916B8;
+    D_802C3800[6].update = (EffectUpdate)func_800EF440;
+    D_802C3800[6].draw = (EffectDraw)func_800EF380;
+    D_802C3800[6].event = (EffectEvent)func_800EFFC8;
+    D_802C3800[4].update = (EffectUpdate)func_80093EF8;
+    D_802C3800[4].draw = (EffectDraw)func_80093F34;
+    D_802C3800[19].update = (EffectUpdate)func_80091D04;
+    D_802C3800[19].draw = (EffectDraw)func_80091D10;
+    D_802C3800[7].update = (EffectUpdate)func_800788EC;
+    D_802C3800[7].event = (EffectEvent)func_80078D90;
+    D_802C3800[30].update = (EffectUpdate)func_8010DF90;
+    D_802C3800[29].update = (EffectUpdate)func_8010DC0C;
+    D_802C3800[29].event = (EffectEvent)func_8010DDD4;
+    D_802C3800[29].draw = (EffectDraw)func_8010D9B0;
+    D_802C3800[9].update = (EffectUpdate)func_8009201C;
+    D_802C3800[9].event = (EffectEvent)func_80093A5C;
+    D_802C3800[33].update = (EffectUpdate)func_800F03B4;
+    D_802C3800[33].event = (EffectEvent)func_800F0CF0;
+    D_802C3800[33].draw = (EffectDraw)func_800F0294;
+    D_802C3800[10].update = (EffectUpdate)func_800DD9E8;
+    D_802C3800[10].draw = (EffectDraw)D_auto_800DD8B8;
+    D_802C3800[11].update = (EffectUpdate)func_800E6754;
+    D_802C3800[16].update = (EffectUpdate)D_auto_800ECC10;
+    D_802C3800[16].event = (EffectEvent)func_800ED810;
+    D_802C3800[20].event = (EffectEvent)func_800A74AC;
+    D_802C3800[21].event = (EffectEvent)func_800A739C;
+    D_802C3800[21].draw = (EffectDraw)func_800A6BE0;
+    D_802C3800[21].update = (EffectUpdate)func_800A6900;
+    D_802C3800[31].event = (EffectEvent)func_800A7614;
+    D_802C3800[31].update = (EffectUpdate)func_800A7548;
+    D_802C3800[43].update = (EffectUpdate)func_8010BEFC;
+    D_802C3800[43].draw = (EffectDraw)func_8010CAE8;
+    D_802C3800[45].update = (EffectUpdate)func_8010CC44;
+    D_802C3800[45].draw = (EffectDraw)func_8010D388;
+
+    D_802C3800[11].draw = NULL;
+    D_802C3800[11].event = NULL;
+    D_802C3800[44].update = NULL;
+    D_802C3800[44].draw = NULL;
+    func_80093D30();
+    func_800A68E0();
+    func_800EE4BC();
+    for (i = 0; i < 1023; i++) {
+        D_802C3A30[i].header.next = i + 1;
+    }
+    D_802C3A30[1023].header.next = -1;
+    D_802C3A28 = -1;
+    D_802C13F4 = -1;
+    D_802C13E2 = -1;
+    D_802C13F6 = -1;
+    D_802C13E0 = 0;
+    D_80125C40 = 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_8008B9E8);
+#endif
 #ifdef NON_MATCHING
 void func_8008C09C(EffectSortEntry *entries, s32 count) {
     EffectSortEntry temp;

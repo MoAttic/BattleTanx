@@ -1005,9 +1005,66 @@ void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms)
     }
 }
 
+#ifdef NON_MATCHING
+void func_80080C60(s32 bucket, void *matrices, u16 *indices) {
+    FrameSlot *slot = func_8007F00C();
+    FrameState *state = func_8007F030();
+    AttachedCamera *camera = NULL;
+    ViewMatrix *views = matrices;
+    EffectMatrix16 scale, model;
+    BillboardGroup *group;
+    BillboardItem *item;
+    PlayerRecord *record;
+    Vec3f position;
+    s32 count = func_8007AAA0();
+    s32 last = -1;
+    s32 i, player;
+
+    for (i = 0; i < 32; i++) {
+        for (group = D_auto_801C2EC0[bucket][i]; group; group = group->next) {
+            func_8007EEF8((Gfx *)group->key);
+            for (player = 0; player < count; player++) {
+                for (item = group->perPlayer[player]; item; item = item->next) {
+                    if (player != last) {
+                        record = playerGetRecord(player);
+                        camera = func_800A424C(record);
+                        func_8007EEF8((Gfx *)func_800A42A4(record));
+                        last = player;
+                        func_8007E8EC(&views[player], indices[player]);
+                    }
+                    func_800A7650(scale.m);
+                    scale.m[0][0] = item->scaleX;
+                    scale.m[1][1] = item->scaleY;
+                    if (item->angle) {
+                        func_800A82B8(&scale, &model, item->angle);
+                    } else {
+                        model = scale;
+                    }
+                    func_800A7D10((f32 (*)[4])&camera->view, (Vec3f *)item->position, &position);
+                    func_800A76A0(&model, &position);
+                    if ((u32)state->matrices >= slot->words[5] + 0xC000) {
+                        return;
+                    }
+                    matrixPackFixed(&model, state->matrices);
+                    func_8007EB64((u32)state->matrices++, 2);
+                    func_8007EEF8((Gfx *)item->commands);
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80080C60);
+#endif
 INCLUDE_ASM("span_1000", func_80080EEC);
+#ifdef NON_MATCHING
+s32 func_80081788(void) {
+    func_80080AA8(4, D_auto_801C8F40, D_801C9050);
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_80081788);
+#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
 #include "span_1000/code_8007EBA0.h"

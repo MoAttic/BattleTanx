@@ -180,7 +180,44 @@ void func_8009196C(s32 arg0, s32 arg1, void *arg2, void *arg3, void *arg4) {
 INCLUDE_ASM("span_1000", func_8009196C);
 #endif
 
+#ifdef NON_MATCHING
+/* Intermediate frames keep the destination texture coordinates and alpha.
+ * The low half of the shifted product also handles descending components. */
+static s16 sceneBlendComponent(s32 from, s32 to, s32 weight) {
+    return from + (((u32)(to - from) * weight) >> 8);
+}
+
+void func_80091A60(s32 weight, Gfx *start, Gfx *end, Gfx *output) {
+    Gfx *source = weight == 256 ? end : start;
+    Vtx *from, *to, *dst;
+    u32 command, offset, count;
+    s32 i, axis;
+
+    for (i = 0; start[i].words.w0 != ((u32)G_ENDDL << 24); i++) {
+        command = source[i].words.w0;
+        if ((command >> 24) != G_VTX) {
+            continue;
+        }
+        from = (Vtx *)source[i].words.w1;
+        offset = (u8 *)from - (u8 *)source;
+        dst = (Vtx *)((u8 *)output + offset);
+        count = (command >> 10) & 63;
+        if (weight == 0 || weight == 256) {
+            bcopy(from, dst, count * sizeof(Vtx));
+            continue;
+        }
+        to = (Vtx *)((u8 *)end + offset);
+        for (; count != 0; count--, from++, to++, dst++) {
+            for (axis = 0; axis < 3; axis++) {
+                dst->v.ob[axis] = sceneBlendComponent(from->v.ob[axis], to->v.ob[axis], weight);
+                dst->v.cn[axis] = sceneBlendComponent(from->v.cn[axis], to->v.cn[axis], weight);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80091A60);
+#endif
 Unknown80091CA4 *func_80091CA4(s32 value0C, s32 value10, s32 value14)
 {
     Unknown80091CA4 *effect;
@@ -273,7 +310,91 @@ Unknown80091E98_3 *func_80091E98(s32 group, s32 arg1, s32 arg2, s32 arg3, s32 ar
     effect->value16 = arg9;
     return effect;
 }
+#ifdef NON_MATCHING
+typedef struct SceneModelRange {
+    u8 count, reserved01;
+    u16 first;
+} SceneModelRange;
+
+typedef struct SceneModelRef {
+    u16 reserved00, group;
+    u8 reserved04[8];
+} SceneModelRef;
+
+void func_8009201C(Unknown80091D6C *effect, s32 *result) {
+    Scene *scene;
+    SceneObject *object;
+    SceneModelRef *refs;
+    SceneModelRange *models, *groups, *current, *start, *end;
+    SceneModelPart *parts;
+    Gfx *lists;
+    f32 position[3];
+    u16 model;
+    s32 i, left;
+    s16 weight;
+
+    if (effect->value0C & 2) {
+        scene = func_800821C0();
+        object = &scene->objects[effect->value12];
+        models = (SceneModelRange *)scene->reserved56C + object->alternateModel;
+        position[0] = object->x;
+        position[1] = 0;
+        position[2] = object->z;
+        model = models->first + (models->count >= 3 ? 2 : 0);
+        if (effect->value0C & 8) {
+            func_80090428(model, position, 0, object->heading, 0, effect->value1E, object->flags & 15);
+        } else {
+            func_800905D8(model, position, 0, object->heading, 0, object->flags & 15, 0);
+        }
+        object->flags &= 15;
+        func_80107170(effect->value14);
+        *result = 2;
+        return;
+    }
+
+    left = 15 - ++effect->value10;
+    weight = (225 - left * left) * 256 / 225;
+    scene = func_800821C0();
+    object = &scene->objects[effect->value12];
+    models = (SceneModelRange *)scene->reserved56C + object->alternateModel;
+    refs = scene->modelRefs;
+    groups = scene->modelGroups;
+    model = models->first + (u8)effect->value0E;
+    current = &groups[refs[object->model].group];
+    start = &groups[refs[model].group];
+    end = &groups[refs[model + 1].group];
+    if (current->count != start->count || current->count != end->count) {
+        return;
+    }
+    if (effect->value10 == 1) {
+        func_80085B4C(2, object->x, object->z);
+        position[0] = object->x;
+        position[1] = 0;
+        position[2] = object->z;
+        func_800ED8C0((Unknown800ED8C0 *)position, 7);
+        parts = scene->modelParts;
+        for (i = 0; i < current->count; i++) {
+            parts[current->first + i].frame = parts[end->first + i].frame;
+            parts[current->first + i].animation = parts[end->first + i].animation;
+        }
+    }
+    lists = scene->parts;
+    parts = scene->modelParts;
+    for (i = 0; i < current->count; i++) {
+        func_80091A60(weight, &lists[parts[start->first + i].part],
+                      &lists[parts[end->first + i].part], &lists[parts[current->first + i].part]);
+    }
+    if (effect->value10 == 15) {
+        effect->value10 = 0;
+        effect->value0E++;
+        func_80106CCC(effect->value14, 0x44);
+        *result = 1;
+        object->kind = 0x1C;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8009201C);
+#endif
 
 #ifdef NON_MATCHING
 typedef struct Record80092408A {
@@ -346,7 +467,78 @@ void func_80092534(QueryObject *object) {
 }
 
 INCLUDE_ASM("span_1000", func_80092734);
+#ifdef NON_MATCHING
+#include "shared/bt_externs.h"
+#include "shared/bt_span_1000_code_800824E4.h"
+
+typedef struct SequenceDamage {
+    SequenceEffect sequence;
+    u16 reserved10;
+    s16 remaining;
+    s16 object;
+} SequenceDamage;
+
+typedef struct SequenceHit {
+    u8 reserved00[16];
+    s32 damage;
+    u16 reserved14;
+    u16 player;
+    u8 value18;
+} SequenceHit;
+
+void func_80093080(void *target, EffectContact *sender, void *data, s32 *result) {
+    SequenceDamage *effect = target;
+    SequenceHit *hit = data;
+    SceneObject *object;
+    PlayerRecord *owner, *attacker;
+
+    switch (sender->header.kind) {
+    case 2:
+    case 12:
+    case 22:
+    case 34:
+        object = &func_800821C0()->objects[effect->object];
+        if (object->kind == 20 && !hit->value18) {
+            hit->damage = 0;
+        }
+        effect->remaining -= hit->damage;
+        if (effect->remaining < 0) {
+            effect->remaining = 0;
+        }
+        if (effect->sequence.flags & 0x80) {
+            *result = 0;
+            return;
+        }
+        if (object->kind >= 11 && object->kind <= 14) {
+            playerShowTimedMessage(playerGetRecord(D_801260A4[object->kind - 11]), 1, 3.0f);
+        }
+        if (effect->remaining) {
+            *result = 2;
+            return;
+        }
+        func_8008B89C(effect);
+        effect->sequence.flags |= 0x80;
+        *result = 0;
+        func_80093F3C(effect);
+        effect->remaining = (effect->sequence.flags & 0x20) ? 1 : 17;
+        if (effect->sequence.step == effect->sequence.stepCount - 2 &&
+            object->kind >= 11 && object->kind <= 14) {
+            owner = playerGetRecord(D_801260A4[object->kind - 11]);
+            attacker = playerGetRecord(hit->player);
+            if (owner->team != attacker->team) {
+                func_800A59E8(attacker, 1000);
+            }
+        }
+        return;
+    case 0:
+        func_80099CD8(sender->unit, 0x11);
+        break;
+    }
+    *result = 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_80093080);
+#endif
 void func_80093338(void *arg0, s32 unused1, s32 unused2, void *arg3) {
     void *temp_v0;
 
@@ -376,12 +568,12 @@ void func_80093410(SequenceEffect *effect)
     }
 }
 #ifdef NON_MATCHING
-void func_8009345C(void *arg0, s32 unused1, u32 arg2, s32 arg3, void *arg4) {
+void func_8009345C(void *arg0, EffectContact *sender, u32 arg2, void *arg3, void *arg4) {
     void *temp_v0;
 
     switch (arg2) {
     case 0:
-        func_80093080(arg0, arg3, arg4);
+        func_80093080(arg0, sender, arg3, arg4);
         return;
     case 2:
         if ((s32) (*(u8 *)((u8 *)(arg0) + 0xE)) < ((*(u8 *)((u8 *)(arg0) + 0xD)) - 1)) {
@@ -593,5 +785,24 @@ void func_8009390C(void *arg0, s32 unused1, void *arg2) {
 #else
 INCLUDE_ASM("span_1000", func_8009390C);
 #endif
+#ifdef NON_MATCHING
+void func_80093A5C(SequenceContact *contact, EffectContact *sender, u32 event, void *data, void *result) {
+    switch (event) {
+    case 0:
+        func_80093590(contact, sender, data, result);
+        break;
+    case 2:
+        func_80093744(contact, 0, 0, result);
+        break;
+    case 3:
+        func_800937BC(contact, 0, data);
+        break;
+    case 7:
+        func_8009390C(contact, 0, data);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80093A5C);
+#endif
 INCLUDE_DATA("span_1000", D_80093D2C);
