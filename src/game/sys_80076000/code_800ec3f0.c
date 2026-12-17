@@ -1,12 +1,4 @@
 #include "game/render_calls.h"
-#ifdef NON_MATCHING
-#include "ultra64.h"
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#include "game/cart_boot.h"
-#endif
 #include "include_asm.h"
 
 #include <ultra64.h>

@@ -1,14 +1,12 @@
 #include "sdk/audio_calls.h"
+#include "include_asm.h"
+
 #ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
-#endif
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 void func_8011DA90(void *arg0, void *arg1, s32 arg2, f32 arg3, s16 arg4, u8 arg5, u8 arg6, s32 arg7) {
     void *sp1C;
     u8 var_v1;

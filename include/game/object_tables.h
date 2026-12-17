@@ -19,7 +19,7 @@ extern u8 D_auto_80135771;
 
 s16 func_80088360(void *, u8 *, s16);
 s32 func_8007D1F8(S *, u8);
-s32 func_80081A30();
+s32 func_80081A30(void);
 s32 func_80081A40(s32);
 s32 func_80086DC0(s32, s32);
 s32 func_8008785C(void *, s32);

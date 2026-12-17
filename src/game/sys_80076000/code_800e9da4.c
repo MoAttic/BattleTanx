@@ -227,29 +227,32 @@ s32 aiChooseAction(AiUnitContext *context) {
 INCLUDE_ASM("span_1000", aiChooseAction);
 #endif
 
-#ifdef NON_MATCHING
 void aiPushAction(AiUnitContext *context) {
+    struct ActionQueue {
+        u32 count;
+        u32 reserved;
+        struct CallbackQueueSlot slots[7];
+    };
     struct CallbackDescriptor *action = D_80137888[aiChooseAction(context)];
-    u32 *queue = context->queue;
-    struct CallbackQueueSlot *slots = (struct CallbackQueueSlot *)queue;
+    struct ActionQueue *queue = (struct ActionQueue *)context->queue;
     u32 kind = action->nextKind;
+    struct CallbackDescriptor *next = D_80137888[kind];
+    u32 count = queue->count;
     s32 result;
+    s32 (*enter)(void *);
 
-    slots[*queue + 1].kind = kind;
-    slots[*queue + 1].payload = D_80137888[kind]->payload;
-    (*queue)++;
-    if (action->enter) {
-        result = action->enter(context);
+    queue->slots[count].kind = kind;
+    queue->slots[count].payload = next->payload;
+    queue->count = count + 1;
+    enter = action->enter;
+    if (enter) {
+        result = enter(context);
         if (result != -1) {
-            queue = context->queue;
-            slots = (struct CallbackQueueSlot *)queue;
-            slots[*queue + 1].payload = result;
+            struct ActionQueue *current = (struct ActionQueue *)context->queue;
+            current->slots[current->count].payload = result;
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", aiPushAction);
-#endif
 #ifdef NON_MATCHING
 void func_800EA478(void *data) {
     AiUnitContext *context = data;
@@ -318,7 +321,7 @@ void func_800EA478(void *data) {
 #else
 INCLUDE_ASM("span_1000", func_800EA478);
 #endif
-void func_800EA828(s32 arg0, void *arg1, s8 arg2, s32 arg3) {
+void func_800EA828(s32 arg0, void *arg1, u16 arg2, s32 arg3) {
     struct {
         s32 sp10;
         PlayerRecord *sp14;
@@ -349,7 +352,7 @@ void func_800EA828(s32 arg0, void *arg1, s8 arg2, s32 arg3) {
     local.sp54 = 0;
     func_800EA478(&local.sp10);
 }
-void func_800EA89C(s16 arg0) {
+void func_800EA89C(u16 arg0) {
     struct {
         AiTeam *sp10;
         PlayerRecord *sp14;

@@ -466,117 +466,49 @@ void func_800849B0(Scene *level, s32 arg1, void *arg2, s32 arg3, s32 arg4, u8 ma
     }
 }
 
-#ifdef NON_MATCHING
-typedef struct Record80084A74A {
-    f32 value00;
-    f32 value04;
-} Record80084A74A;
-
-typedef struct Record80084A74B {
-    u8 reserved00[0x20];
-    f32 value20;
-    f32 value24;
-} Record80084A74B;
-
-void func_80084A74(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) {
-    Record80084A74A *arg5Record = arg5;
-    f32 temp_f0;
-    f32 temp_f12;
-    f32 temp_f14;
-    f32 temp_f2;
-    s32 temp_v0;
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_v0;
-    Record80084A74B *temp_a2;
-
-    temp_v0 = func_8007AAA0();
-    var_s0 = 0;
-    if (temp_v0 > 0) {
-        var_s1 = 0x584;
-        do {
-            temp_f12 = arg5Record->value04;
-            temp_a2 = arg0 + var_s1;
-            temp_f0 = temp_a2->value24 - temp_f12;
-            temp_f14 = arg5Record->value00;
-            temp_f2 = temp_a2->value20 - temp_f14;
-            var_v0 = 0;
-            if (((temp_f0 * temp_f0) + (temp_f2 * temp_f2)) < (f32) D_801C9174) {
-                var_v0 = 1;
-            }
-            if ((var_v0 != 0) && (func_800940AC(temp_f12, temp_f14, temp_a2) == 0)) {
-                func_800824E4(arg0, arg1, arg2, 0, arg3, arg4, var_s0);
-            }
-            var_s0 += 1;
-            var_s1 += 0x2C;
-        } while (var_s0 < temp_v0);
-    }
-}
-#else
-INCLUDE_ASM("span_1000", func_80084A74);
-#endif
-
-#ifdef NON_MATCHING
-typedef struct Record80084B90A {
-    f32 value00;
-    f32 value04;
-} Record80084B90A;
-
-typedef struct Record80084B90B {
-    u8 reserved00[0x20];
-    f32 value20;
-    f32 value24;
-} Record80084B90B;
-
-void func_80084B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, u8 arg6) {
-    Record80084B90A *arg5Record = arg5;
-    f32 temp_f0;
-    f32 temp_f12;
-    f32 temp_f14;
-    f32 temp_f2;
-    s32 temp_v0;
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_v0;
-    Record80084B90B *temp_a2;
-
-    temp_v0 = func_8007AAA0();
-    var_s0 = 0;
-    if (temp_v0 > 0) {
-        var_s1 = 0x584;
-        do {
-            if (arg6 & 0xFF) {
-                temp_a2 = arg0 + var_s1;
-                if ((1 << var_s0) != 0) {
-                    temp_f12 = arg5Record->value04;
-                    temp_f0 = temp_a2->value24 - temp_f12;
-                    temp_f14 = arg5Record->value00;
-                    temp_f2 = temp_a2->value20 - temp_f14;
-                    var_v0 = 0;
-                    if (((temp_f0 * temp_f0) + (temp_f2 * temp_f2)) < (f32) D_801C9174) {
-                        var_v0 = 1;
-                    }
-                    if ((var_v0 != 0) && (func_800940AC(temp_f12, temp_f14, temp_a2) == 0)) {
-                        func_800824E4(arg0, arg1, arg2, 0, arg3, arg4, var_s0);
-                    }
-                }
-            }
-            var_s0 += 1;
-            var_s1 += 0x2C;
-        } while (var_s0 < temp_v0);
-    }
-}
-#else
-INCLUDE_ASM("span_1000", func_80084B90);
-#endif
-
-#include "game/sys_80076000.h"
 static inline s32 levelPointInRadius(f32 y, f32 x, SceneView *view) {
     f32 dy = view->x - y;
     f32 dx = view->z - x;
     if (dy * dy + dx * dx < (f32)D_801C9174) return 1;
     return 0;
 }
+
+void func_80084A74(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void *point) {
+    s32 count = func_8007AAA0();
+    s32 i;
+    SceneView *view;
+    f32 x, y;
+
+    for (i = 0; i < count; i++) {
+        y = ((f32 *)point)[1];
+        x = ((f32 *)point)[0];
+        view = &((Scene *)scene)->views[i];
+        if (levelPointInRadius(y, x, view) && func_800940AC(y, x, view) == 0) {
+            func_800824E4((Scene *)scene, model, (void *)matrix, 0, layer, phase, i);
+        }
+    }
+}
+
+void func_80084B90(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void *point, u8 enabled) {
+    s32 count = func_8007AAA0();
+    s32 i;
+    SceneView *view;
+    f32 x, y;
+
+    for (i = 0; i < count; i++) {
+        if (!(enabled && (1U << i))) {
+            continue;
+        }
+        y = ((f32 *)point)[1];
+        x = ((f32 *)point)[0];
+        view = &((Scene *)scene)->views[i];
+        if (levelPointInRadius(y, x, view) && func_800940AC(y, x, view) == 0) {
+            func_800824E4((Scene *)scene, model, (void *)matrix, 0, layer, phase, i);
+        }
+    }
+}
+
+#include "game/sys_80076000.h"
 void func_80084CC4(Scene *scene, s32 model, void *matrix, void *anchor, s32 layer, s32 phase, f32 *pos, f32 radius)
 {
     f32 y;
@@ -592,64 +524,25 @@ void func_80084CC4(Scene *scene, s32 model, void *matrix, void *anchor, s32 laye
     }
 }
 
-#ifdef NON_MATCHING
-typedef struct Record80084DF4A {
-    f32 value00;
-    f32 value04;
-} Record80084DF4A;
+void func_80084DF4(s32 scene, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, void *point, f32 radius) {
+    u8 mask = 0;
+    s32 count = func_8007AAA0();
+    s32 i;
+    SceneView *view;
+    f32 x, y;
 
-typedef struct Record80084DF4B {
-    u8 reserved00[0x20];
-    f32 value20;
-    f32 value24;
-} Record80084DF4B;
-
-void func_80084DF4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, void *arg8, f32 arg9) {
-    Record80084DF4A *arg8Record = arg8;
-    s32 sp2C;
-    f32 temp_f0;
-    f32 temp_f12;
-    f32 temp_f14;
-    f32 temp_f2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_v0;
-    Record80084DF4B *temp_a3;
-
-    var_s2 = 0;
-    sp2C = arg1;
-    temp_v0 = func_8007AAA0();
-    var_s0 = 0;
-    if (temp_v0 > 0) {
-        var_s1 = 0x584;
-        do {
-            temp_f12 = arg8Record->value04;
-            temp_a3 = arg0 + var_s1;
-            temp_f0 = temp_a3->value24 - temp_f12;
-            temp_f14 = arg8Record->value00;
-            temp_f2 = temp_a3->value20 - temp_f14;
-            var_v0 = 0;
-            if (((temp_f0 * temp_f0) + (temp_f2 * temp_f2)) < (f32) D_801C9174) {
-                var_v0 = 1;
-            }
-            if ((var_v0 != 0) && (func_800941E0(temp_f12, temp_f14, arg9, temp_a3) == 0)) {
-                var_s2 |= 1 << var_s0;
-            }
-            var_s0 += 1;
-            var_s1 += 0x2C;
-        } while (var_s0 < temp_v0);
+    for (i = 0; i < count; i++) {
+        y = ((f32 *)point)[1];
+        x = ((f32 *)point)[0];
+        view = &((Scene *)scene)->views[i];
+        if (levelPointInRadius(y, x, view) && func_800941E0(y, x, radius, view) == 0) {
+            mask |= 1 << i;
+        }
     }
-    temp_v0_2 = var_s2 & 0xFF;
-    if (temp_v0_2 != 0) {
-        func_80082D60(arg0, sp2C, arg2, arg3, arg4, arg5, arg6, arg7, temp_v0_2);
+    if ((u8)mask) {
+        func_80082D60(scene, arg1, arg2, arg3, arg4, arg5, arg6, arg7, (u8)mask);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_80084DF4);
-#endif
 
 #include "game/sys_80076000.h"
 
@@ -834,46 +727,45 @@ nextCommand:
     }
 }
 
-#ifdef NON_MATCHING
-typedef struct Record800853C8A {
-    s32 value00;
-    s32 value04;
-} Record800853C8A;
+void func_800853C8(void *list, s32 count) {
+    const Gfx *pattern;
+    const Gfx *replacement;
+    s32 end;
+    s32 index;
+    Gfx *command = list;
+    Gfx *entry;
 
-void func_800853C8(void *arg0, s32 arg1) {
-    s32 *var_a1;
-    s32 *var_a2;
-    s32 temp_t1;
-    s32 var_t0;
-    void *var_a0;
+    if (count > 0) {
+        u32 endCommand = (u32)G_ENDDL << 24;
+        const Gfx *patterns = D_801258D8;
+        const Gfx *replacements = D_80125860;
 
-    var_a0 = arg0;
-    if (arg1 > 0) {
-        temp_t1 = (arg1 * 8) + var_a0;
-loop_2:
-        if (((Record800853C8A *)var_a0)->value00 != 0xB8000000) {
-            var_t0 = 0;
-            var_a2 = &D_80125860;
-            var_a1 = &D_801258D8;
+        end = (count << 3) + (u32)command;
+nextCommand:
+        if (command->words.w0 != endCommand) {
+            index = 0;
+            entry = command;
+            replacement = replacements;
+            pattern = patterns;
             do {
-                if ((((Record800853C8A *)var_a1)->value00 == ((Record800853C8A *)var_a0)->value00) && (((Record800853C8A *)var_a1)->value04 == ((Record800853C8A *)var_a0)->value04)) {
-                    ((Record800853C8A *)var_a0)->value00 = (s32) ((Record800853C8A *)var_a2)->value00;
-                    ((Record800853C8A *)var_a0)->value04 = (s32) ((Record800853C8A *)var_a2)->value04;
+                if (pattern->words.w0 == entry->words.w0 && pattern->words.w1 == entry->words.w1) {
+                    u32 first = replacement->words.w0;
+                    u32 second = replacement->words.w1;
+
+                    entry->words.w0 = first;
+                    entry->words.w1 = second;
                 }
-                var_a2 += 2;
-                var_t0 += 1;
-                var_a1 += 2;
-            } while (var_t0 < 0xF);
-            var_a0 += 8;
-            if ((s32) var_a0 < temp_t1) {
-                goto loop_2;
+                replacement++;
+                index++;
+                pattern++;
+            } while (index < 15);
+            command++;
+            if ((s32)command < end) {
+                goto nextCommand;
             }
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800853C8);
-#endif
 
 #include "shared/bt_span_1000_code_800824e4.h"
 

@@ -1,14 +1,12 @@
 #include "sdk/os_calls.h"
+#include "include_asm.h"
+
 #ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
-#endif
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 void matrixUnpackFixed(f32 *values, u32 *packed) {
     s32 i;
     u32 high;

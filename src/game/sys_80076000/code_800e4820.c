@@ -1,12 +1,5 @@
 #include "game/unit_actions.h"
 #include "game/navigation_calls.h"
-#ifdef NON_MATCHING
-#include "ultra64.h"
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#endif
 #include "include_asm.h"
 
 #include <ultra64.h>
@@ -45,34 +38,25 @@ void func_800E4820(u16 slot)
         }
     }
 }
-#ifdef NON_MATCHING
-void func_800E493C(s32 arg0) {
-    AiTeam *temp_s2;
-    s16 temp_s1;
-    s32 var_s0;
-    s32 var_v0;
-    void *temp_v0;
+#include "game/mapped_calls.h"
+#include "shared/bt_ai_team.h"
 
-    temp_s2 = &D_8033A980[arg0 & 0xFFFF];
-    if (temp_s2->active != 0) {
-        var_s0 = 0;
-        if (temp_s2->own.unitCount != 0) {
-            var_v0 = 0 & 0xFFFF;
-            do {
-                temp_s1 = (*(s16 *)((u8 *)(&temp_s2->own.entityIds[var_v0]) + 8));
-                temp_v0 = unitGetRecord(temp_s1);
-                if (((*(u8 *)((u8 *)(temp_v0) + 1)) != 0) && ((*(u8 *)((u8 *)(temp_v0) + 0x350)) == 2)) {
-                    func_800EA828(temp_s2, temp_v0, arg0 & 0xFFFF, temp_s1);
-                }
-                var_s0 += 1;
-                var_v0 = var_s0 & 0xFFFF;
-            } while ((u32) (var_s0 & 0xFFFF) < (u16) temp_s2->own.unitCount);
+void func_800E493C(s32 index) {
+    AiTeam *team = &D_8033A980[(u16)index];
+    CombatUnit *unit;
+    s16 id;
+    u16 i;
+
+    if (team->active) {
+        for (i = 0; i < team->own.unitCount; i++) {
+            id = team->own.unitIds[i];
+            unit = unitGetRecord(id);
+            if (unit->visible && unit->value350 == 2) {
+                func_800EA828((s32)team, unit, index, id);
+            }
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800E493C);
-#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007a470.h"
 
@@ -88,13 +72,12 @@ void func_800E4A38(void) {
     }
 }
 
-#ifdef NON_MATCHING
-#include "shared/bt_ai_team.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800e9538.h"
 
 #include "game/world_data.h"
-void func_800EA89C(s16);
 
-s32 func_800E4AA4(void) {
+void func_800E4AA4(void) {
     Unknown800E26DCPart2 context;
     PlayerRecord *player;
     CombatUnit *unit;
@@ -103,8 +86,9 @@ s32 func_800E4AA4(void) {
     s16 id;
 
     if (D_auto_80135896 <= 0) {
-        for (i = 0; i < playerGetCount(); i++) {
-            D_8033AAC8[i] = 1;
+        u16 k;
+        for (k = 0; k < playerGetCount(); k++) {
+            D_8033AAC8[k] = 1;
         }
         D_auto_80135896 = 100;
     } else {
@@ -115,16 +99,18 @@ s32 func_800E4AA4(void) {
         for (j = 0; j < 5; j++) {
             id = player->unitIds[j];
             unit = unitGetRecord(id);
-            if (unit->visible && !func_800E3470(unit) && unit->callbackQueue) {
-                s32 play = unit->firstAction;
-                if (!unit->value98 && play == 16) {
+            if (!unit->visible || func_800E3470(unit)) {
+                continue;
+            }
+            if (!unit->value98) {
+                if (unit->callbackQueue && unit->firstAction == 16) {
                     func_800E9894(&context, id);
                     func_800EA1FC(&context, 0);
-                } else if (unit->value98 && play != 16) {
-                    func_800E9894(&context, id);
-                    func_800EA1FC(&context, 0);
-                    func_800EA1B8(context.value10, 16);
                 }
+            } else if (unit->callbackQueue && unit->firstAction != 16) {
+                func_800E9894(&context, id);
+                func_800EA1FC(&context, 0);
+                func_800EA1B8(context.value10, 16);
             }
         }
         if (D_8033AAC8[i]) {
@@ -133,22 +119,21 @@ s32 func_800E4AA4(void) {
         }
     }
     for (i = 0; i < D_auto_80135894; i++) {
+        CombatUnit *member;
+        s16 memberId;
+        u16 slot;
         team = &D_8033A980[i];
         if (team->active) {
-            for (j = 0; j < team->own.unitCount; j++) {
-                id = team->own.unitIds[j];
-                unit = unitGetRecord(id);
-                if (unit->visible && unit->value350 == 2) {
-                    func_800EA828((s32)team, unit, i, id);
+            for (slot = 0; slot < team->own.unitCount; slot++) {
+                memberId = team->own.unitIds[slot];
+                member = unitGetRecord(memberId);
+                if (member->visible && member->value350 == 2) {
+                    func_800EA828((s32)team, member, i, memberId);
                 }
             }
         }
     }
-    return i;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E4AA4);
-#endif
 void func_800E4D2C(Unknown800E4D2C *fields)
 {
     fields->value2E = 0;

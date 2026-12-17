@@ -21,7 +21,9 @@ void func_800E4DF8(void);
 s32 func_800E51A0(s32 index);
 
 /* code_800e9da4 */
-void func_800EA89C(s16 arg0);
+struct AiUnitContext;
+s32 aiChooseAction(struct AiUnitContext *context);
+void func_800EA89C(u16 arg0);
 
 /* code_800eabb0 */
 int func_800EC3D0(void);

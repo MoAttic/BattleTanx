@@ -2,6 +2,7 @@
 #define GAME_MAPPED_CALLS_H
 
 #include <ultra64.h>
+#include "sdk/voice_lists.h"
 
 void func_800A9564(u8 *name, u8 *entry);
 s32 func_800D0994(void);
@@ -53,16 +54,16 @@ void func_800AB3C4(s16, s16, s16, s16, u8, u8, u8, u8);
 s32 func_800A9850();
 u8 func_800BFF68(void);
 void func_800D05DC(void);
-s32 func_800D0690();
+s32 func_800D0690(void);
 void func_800D0940(void);
 void controllerInitBindings();
 s32 func_800DDE88();
 void historyTruncate(void *data, u16 length);
 s32 func_800E05A4();
-void *func_800E1C00();
+void *func_800E1C00(struct CombatUnit *unit);
 void func_800E349C();
-void func_800E360C();
-void func_800E36FC(void *arg0, s16 arg1, s16 arg2);
+void func_800E360C(void *data);
+void func_800E36FC(void *data, s16 index, s16 sourceId);
 void *func_800E377C();
 void func_800E3B38(void *arg0, s16 arg1, s16 arg2);
 s16 func_800E3F90();
@@ -104,7 +105,7 @@ void func_80090428(s32 arg0, f32 *arg1, u16 arg2, s32 arg3, u16 arg4, u16 arg5, 
 struct EffectContact;
 void func_80093080(void *, struct EffectContact *, void *, s32 *);
 s32 func_80094774(f32 *arg0, f32 *arg1);
-s32 func_80097038();
+s32 func_80097038(s32 arg0, void *arg1);
 s32 func_80097DD0();
 void func_8009FA70(s16 arg0, u16 arg1, void *arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6);
 s32 func_800A4610(s16 *arg0);
@@ -117,19 +118,19 @@ void func_800A7D10(f32 m[4][4], struct Vec3f *in, struct Vec3f *out);
 void func_800A8580(f32 source[4][4], f32 output[4][4], u16 angle);
 s32 func_800A9920(s32 arg0, s32 arg1, s32 *arg2);
 void func_800AC2E0(void);
-void func_800B1520();
-s32 func_800BD20C();
-void func_800BE99C();
+void func_800B1520(f32 unused);
+s32 func_800BD20C(void);
+void func_800BE99C(f32 unused);
 s32 func_800C5C60();
 s32 func_800C7FC0();
 void loadMenuAssetOnce(s32 index);
-s32 func_800CC4E4();
-s32 func_800D455C();
+s32 func_800CC4E4(s32 unused);
+s32 func_800D455C(s32 unused);
 s32 func_800D64CC();
 void func_800D68D0();
-void func_800D6A54();
-s32 func_800D6BC0();
-s32 func_800D8C20();
+void func_800D6A54(void);
+s32 func_800D6BC0(s32 unused);
+s32 func_800D8C20(void);
 s32 func_800D9134();
 float func_800DDC68();
 s32 func_800DE1B4(struct U16HistoryQueue *queue, u16 value);
@@ -142,11 +143,11 @@ void func_800E3A38();
 void func_800E3A64();
 void func_800E3AB0(struct TargetSelection *selection, s16 sourceId, s16 targetId);
 s16 func_800E3CF0();
-s32 func_800E4AA4();
+void func_800E4AA4(void);
 void func_800E5DE4(s32 id);
 void func_800E63F4(s32 unused0, s32 unused1, s32 *arg2);
 void func_800EA478(void *data);
-void func_800EA828(s32 arg0, void *arg1, s8 arg2, s32 arg3);
+void func_800EA828(s32 arg0, void *arg1, u16 arg2, s32 arg3);
 void func_800F1E74();
 void *func_800F2044(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_800F2630(struct EffectHeader *owner, struct Vec3f *position, u16 angle);
@@ -180,8 +181,6 @@ struct AudioClock;
 struct AudioParameter;
 void audioScheduleVolume(struct AudioClock *clock, struct AudioParameter *parameter, s16 value, s32 duration);
 s32 audioDurationToSamples(void *arg0, s32 arg1);
-void func_8011DC60(s32 arg0, struct ListNode *arg1);
-s32 *func_8011DD10();
 struct InlineBuffer;
 struct InlineBuffer *func_800DDCA4(struct InlineBuffer *buffer);
 

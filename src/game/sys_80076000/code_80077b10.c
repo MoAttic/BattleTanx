@@ -1,4 +1,6 @@
 #include "game/unit_actions.h"
+#include "include_asm.h"
+
 #ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
@@ -7,10 +9,6 @@
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
 #include "span_1000/code_80078e30.h"
-#endif
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 void func_80077B10(QueryObject *arg0, s32 arg1, QueryResult *arg2, s32 arg3) {
     f32 sp30[16];
     struct {

@@ -1,11 +1,3 @@
-#ifdef NON_MATCHING
-#include "ultra64.h"
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#include "shared/bt_span_1000_code_800f29f0.h"
-#endif
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_800f29f0.h"
@@ -94,6 +86,9 @@ void func_800A8580(f32 source[4][4], f32 output[4][4], u16 angle) {
 }
 
 #ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800e9538.h"
 void func_800A86E4(void *arg0, void *arg1, void *arg2, s32 arg3, u16 arg4, u16 arg5) {
     f32 sp14;
     f32 sp18;

@@ -3,12 +3,6 @@
 
 #include <ultra64.h>
 
-typedef struct DepthSample {
-    s32 depth;
-    s32 owner;
-} DepthSample;
-
-extern DepthSample D_802D5BC0[][3][100];
 typedef struct MenuRepeat {
     u32 up, left, right, down;
     s8 x, y;

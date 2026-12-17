@@ -1,12 +1,4 @@
 #include "game/object_calls.h"
-#ifdef NON_MATCHING
-#include "ultra64.h"
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#include "span_1000/code_8008f4ec.h"
-#endif
 #include "include_asm.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
@@ -21,6 +13,10 @@ void func_80093D30(void) {
 }
 
 #ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800e9538.h"
+#include "span_1000/code_8008f4ec.h"
 void func_80093D50(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
     struct {
         s32 sp10;

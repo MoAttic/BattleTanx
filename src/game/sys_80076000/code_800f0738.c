@@ -86,126 +86,50 @@ void func_800F0958(void *arg0, s32 unused1, s32 unused2, void *arg3) {
         (*(f32 *)((u8 *)(arg3) + 4)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x48));
     }
 }
-#ifdef NON_MATCHING
 void func_800F09D0(EffectKind21 *effect, void *sender, void *input, void *output) {
-    f32 temp_f12;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f4;
-    f32 var_f0;
-    f32 var_f0_2;
-    s16 var_v0_2;
-    s32 var_v0;
-    s32 var_v1;
-    u8 *temp_a1;
-    u8 temp_a0;
-    u8 temp_v1;
-    void *temp_v0;
+    SceneObject *object;
+    f32 *point = input;
+    f32 dx, dz;
 
-    temp_v1 = effect->flags;
-    if (!(temp_v1 & 4)) {
-        effect->flags = temp_v1 | 3;
-        temp_v0 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + (effect->slot * 0x58);
-        temp_f4 = (*(f32 *)((u8 *)(input) + 4)) - (*(f32 *)((u8 *)(temp_v0) + 0x4C));
-        var_v0 = 1;
-        temp_f12 = (*(f32 *)((u8 *)(input) + 0)) - (*(f32 *)((u8 *)(temp_v0) + 0x48));
-        if (temp_f4 == 0.0f) {
-            var_v0 = 0;
-        }
-        var_v1 = 1;
-        if (temp_f12 == 0.0f) {
-            var_v1 = 0;
-        }
-        if ((var_v0 | var_v1) != 0) {
-            effect->flags |= 8;
-            if (-temp_f4 < 0.0f) {
-                temp_f2 = (temp_f4 * temp_f4) + (temp_f12 * temp_f12);
-                var_f0 = sqrtf(temp_f2);
-                if (var_f0 != var_f0) {
-                    var_f0 = sqrtf(temp_f2);
-                }
-                var_v0_2 = -func_800F3BE4(-temp_f12 / var_f0);
-            } else {
-                temp_f2_2 = (temp_f4 * temp_f4) + (temp_f12 * temp_f12);
-                var_f0_2 = sqrtf(temp_f2_2);
-                if (var_f0_2 != var_f0_2) {
-                    var_f0_2 = sqrtf(temp_f2_2);
-                }
-                var_v0_2 = func_800F3BE4(-temp_f12 / var_f0_2);
-            }
-            effect->heading = var_v0_2;
-        }
-        temp_a1 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + (effect->slot * 0x58);
-        temp_a0 = *temp_a1;
-        if ((temp_a0 & 0xF) == 0xF) {
-            *temp_a1 = temp_a0 & 0xF0;
-        }
-        func_8008B89C(effect);
+    if (effect->flags & 4) {
+        return;
     }
+    effect->flags |= 3;
+    object = &func_800821C0()->objects[effect->slot];
+    dx = point[1] - object->x;
+    dz = point[0] - object->z;
+    if ((dx != 0.0f) | (dz != 0.0f)) {
+        effect->flags |= 8;
+        if (-dx < 0.0f) {
+            effect->heading = -func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+        } else {
+            effect->heading = func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+        }
+    }
+    releaseGate(effect);
 }
-#else
-INCLUDE_ASM("span_1000", func_800F09D0);
-#endif
-#ifdef NON_MATCHING
 void func_800F0B60(EffectKind21 *effect, void *sender, void *input) {
-    f32 temp_f12;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f4;
-    f32 var_f0;
-    f32 var_f0_2;
-    s16 var_v0_2;
-    s32 var_v0;
-    s32 var_v1;
-    u8 *temp_a1;
-    u8 temp_a0;
-    u8 temp_v1;
-    void *temp_v0;
+    SceneObject *object;
+    f32 *point = input;
+    f32 dx, dz;
 
-    temp_v1 = effect->flags;
-    if (!(temp_v1 & 4)) {
-        effect->flags = temp_v1 | 3;
-        temp_v0 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + (effect->slot * 0x58);
-        temp_f4 = (*(f32 *)((u8 *)(input) + 4)) - (*(f32 *)((u8 *)(temp_v0) + 0x4C));
-        var_v0 = 1;
-        temp_f12 = (*(f32 *)((u8 *)(input) + 0)) - (*(f32 *)((u8 *)(temp_v0) + 0x48));
-        if (temp_f4 == 0.0f) {
-            var_v0 = 0;
-        }
-        var_v1 = 1;
-        if (temp_f12 == 0.0f) {
-            var_v1 = 0;
-        }
-        if ((var_v0 | var_v1) != 0) {
-            effect->flags |= 8;
-            if (-temp_f4 < 0.0f) {
-                temp_f2 = (temp_f4 * temp_f4) + (temp_f12 * temp_f12);
-                var_f0 = sqrtf(temp_f2);
-                if (var_f0 != var_f0) {
-                    var_f0 = sqrtf(temp_f2);
-                }
-                var_v0_2 = -func_800F3BE4(-temp_f12 / var_f0);
-            } else {
-                temp_f2_2 = (temp_f4 * temp_f4) + (temp_f12 * temp_f12);
-                var_f0_2 = sqrtf(temp_f2_2);
-                if (var_f0_2 != var_f0_2) {
-                    var_f0_2 = sqrtf(temp_f2_2);
-                }
-                var_v0_2 = func_800F3BE4(-temp_f12 / var_f0_2);
-            }
-            effect->heading = var_v0_2;
-        }
-        temp_a1 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + (effect->slot * 0x58);
-        temp_a0 = *temp_a1;
-        if ((temp_a0 & 0xF) == 0xF) {
-            *temp_a1 = temp_a0 & 0xF0;
-        }
-        func_8008B89C(effect);
+    if (effect->flags & 4) {
+        return;
     }
+    effect->flags |= 3;
+    object = &func_800821C0()->objects[effect->slot];
+    dx = point[1] - object->x;
+    dz = point[0] - object->z;
+    if ((dx != 0.0f) | (dz != 0.0f)) {
+        effect->flags |= 8;
+        if (-dx < 0.0f) {
+            effect->heading = -func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+        } else {
+            effect->heading = func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+        }
+    }
+    releaseGate(effect);
 }
-#else
-INCLUDE_ASM("span_1000", func_800F0B60);
-#endif
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"

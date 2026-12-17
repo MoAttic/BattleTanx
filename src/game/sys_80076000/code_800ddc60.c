@@ -89,11 +89,7 @@ void historyCheckBlocked(U16HistoryQueue *queue) {
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", historyCheckBlocked);
-#endif
 
-#ifdef NON_MATCHING
 s32 func_800DDE88(U16HistoryQueue *queue, s32 amount) {
     u16 skip = amount;
 
@@ -111,6 +107,7 @@ s32 func_800DDE88(U16HistoryQueue *queue, s32 amount) {
     return 1;
 }
 #else
+INCLUDE_ASM("span_1000", historyCheckBlocked);
 INCLUDE_ASM("span_1000", func_800DDE88);
 #endif
 
@@ -167,29 +164,29 @@ u16 func_800DE280(U16HistoryQueue *queue) {
     return value;
 }
 
-#ifdef NON_MATCHING
 #include "shared/bt_navigation_mesh.h"
 
 s32 func_800DE2FC(struct PolygonPoint *point, u16 id) {
-    MeshCorner *cell = (MeshCorner *)func_800E09B0(id);
+    struct Triangle { MeshCorner corners[3]; } *cell = (struct Triangle *)func_800E09B0(id);
     struct PolygonPoint *vertices;
     s32 outside = 0;
     u16 i;
-
-    if (cell == NULL) {
+    u32 first, second;
+    u16 next;
+    if (cell == 0) {
         return 0;
     }
     for (i = 0; i < 3; i++) {
+        first = cell->corners[i].vertex;
+        next = (i + 1) % 3;
         vertices = D_80135834->vertices;
-        if (!func_800E0EA8(&vertices[cell[i].vertex], &vertices[cell[(i + 1) % 3].vertex], point)) {
+        second = cell->corners[next].vertex;
+        if (!func_800E0EA8(&vertices[first], &vertices[second], point)) {
             outside = 1;
         }
     }
     return !outside;
 }
-#else
-INCLUDE_ASM("span_1000", func_800DE2FC);
-#endif
 
 #ifdef NON_MATCHING
 s16 func_800DE3EC(U16HistoryQueue *queue, struct PolygonPoint *point) {
@@ -198,11 +195,7 @@ s16 func_800DE3EC(U16HistoryQueue *queue, struct PolygonPoint *point) {
     func_800DE664(queue, &D_80328450, point, 0, 1);
     return historyPeekLast(queue) / 3;
 }
-#else
-INCLUDE_ASM("span_1000", func_800DE3EC);
-#endif
 
-#ifdef NON_MATCHING
 s32 meshCornerNeighbor(u16);
 
 s32 func_800DE664(void *arg0, struct PolygonPoint *arg1, struct PolygonPoint *arg2, s32 arg3, s32 arg4) {
@@ -376,6 +369,7 @@ loop_34:
     return (s32) local.sp36;
 }
 #else
+INCLUDE_ASM("span_1000", func_800DE3EC);
 INCLUDE_ASM("span_1000", func_800DE664);
 #endif
 #include "game/sys_80076000.h"
@@ -468,10 +462,7 @@ void func_800DED28(s32 arg0, s32 arg1, void *arg2) {
         } while (var_s1 < (s32) (*(u16 *)((u8 *)(arg2) + 0x26)));
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800DED28);
-#endif
-#ifdef NON_MATCHING
+
 #include "game/navigation_data.h"
 
 void func_800DEE8C(void *arg0, s32 unused1, void *arg2, s32 unused3, void *arg4, s32 arg5) {
@@ -562,5 +553,6 @@ void func_800DEE8C(void *arg0, s32 unused1, void *arg2, s32 unused3, void *arg4,
     (*(void **)((u8 *)(arg0) + 0x1195C)) = arg4;
 }
 #else
+INCLUDE_ASM("span_1000", func_800DED28);
 INCLUDE_ASM("span_1000", func_800DEE8C);
 #endif

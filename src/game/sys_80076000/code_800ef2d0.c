@@ -396,67 +396,34 @@ void func_800EFCD0(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos)
         effect->value1C = -1;
     }
 }
-#ifdef NON_MATCHING
-void func_800EFE4C(void *arg0, s32 unused1, void *arg2) {
-    f32 temp_f12;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f4;
-    f32 var_f0;
-    f32 var_f0_2;
-    s32 temp_a0;
-    s32 var_v0;
-    s32 var_v1;
-    u8 *temp_v0;
-    void *temp_s2;
+void func_800EFE4C(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos) {
+    Unknown800EFCD0Part2 *session;
+    f32 dz;
+    f32 dx;
 
-    if ((*(u16 *)((u8 *)(arg0) + 0x18)) == 0) {
-        temp_s2 = func_800821C0();
-        func_8008B89C(arg0);
-        (*(u16 *)((u8 *)(arg0) + 0x18)) = 1U;
-        temp_f4 = (*(f32 *)((u8 *)(arg2) + 4)) - (*(f32 *)((u8 *)(arg0) + 0x10));
-        var_v0 = 1;
-        temp_f12 = (*(f32 *)((u8 *)(arg2) + 0)) - (*(f32 *)((u8 *)(arg0) + 0xC));
-        if (temp_f4 == 0.0f) {
-            var_v0 = 0;
-        }
-        var_v1 = 1;
-        if (temp_f12 == 0.0f) {
-            var_v1 = 0;
-        }
-        if ((var_v0 | var_v1) == 0) {
-            (*(s16 *)((u8 *)(arg0) + 0x16)) = 0;
+    if (effect->value18 != 0) {
+        return;
+    }
+    session = func_800821C0();
+    func_8008B89C(effect);
+    effect->value18 = 1;
+    dz = pos->value04 - effect->value10;
+    dx = pos->value00 - effect->value0C;
+    if ((dz != 0.0f) | (dx != 0.0f)) {
+        if (-dz < 0.0f) {
+            effect->value16 = -func_800F3BE4(-dx / sqrtf(dz * dz + dx * dx));
         } else {
-            temp_f2 = temp_f4 * temp_f4;
-            if (-temp_f4 < 0.0f) {
-                temp_f2_2 = temp_f2 + (temp_f12 * temp_f12);
-                var_f0 = sqrtf(temp_f2_2);
-                if (var_f0 != var_f0) {
-                    var_f0 = sqrtf(temp_f2_2);
-                }
-                (*(s16 *)((u8 *)(arg0) + 0x16)) = (s16) -func_800F3BE4(-temp_f12 / var_f0);
-            } else {
-                temp_f2_3 = temp_f2 + (temp_f12 * temp_f12);
-                var_f0_2 = sqrtf(temp_f2_3);
-                if (var_f0_2 != var_f0_2) {
-                    var_f0_2 = sqrtf(temp_f2_3);
-                }
-                (*(s16 *)((u8 *)(arg0) + 0x16)) = func_800F3BE4(-temp_f12 / var_f0_2);
-            }
+            effect->value16 = func_800F3BE4(-dx / sqrtf(dz * dz + dx * dx));
         }
-        temp_v0 = ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58) + (*(s32 *)((u8 *)(temp_s2) + 0x568));
-        *temp_v0 &= 0xF;
-        temp_a0 = (*(s32 *)((u8 *)(arg0) + 0x1C));
-        if (temp_a0 >= 0) {
-            func_80107170(temp_a0);
-            (*(s32 *)((u8 *)(arg0) + 0x1C)) = -1;
-        }
+    } else {
+        effect->value16 = 0;
+    }
+    session->value568[effect->value20].value00 &= 0xF;
+    if (effect->value1C >= 0) {
+        func_80107170(effect->value1C);
+        effect->value1C = -1;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800EFE4C);
-#endif
 #ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_800824e4.h"
 

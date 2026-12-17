@@ -212,18 +212,18 @@ s32 sceneCollectUniqueIds(s32 *ids, s32 view) {
 
     for (group = 0; group < 3; group++) {
         for (slot = 0; slot < 100; slot++) {
-            s32 *entry = D_802D5BC0[view][group][slot];
+            DepthSample *entry = &D_802D5BC0[view][group][slot];
 
-            if (entry[0] == 0x8FFF) {
+            if (entry->depth == 0x8FFF) {
                 continue;
             }
             for (i = 0; i < count; i++) {
-                if (ids[i] == entry[1]) {
+                if (ids[i] == entry->owner) {
                     break;
                 }
             }
             if (i == count) {
-                ids[count++] = entry[1];
+                ids[count++] = entry->owner;
             }
         }
     }
@@ -234,24 +234,24 @@ INCLUDE_ASM("span_1000", sceneCollectUniqueIds);
 #endif
 #ifdef NON_MATCHING
 s32 func_80095CDC(s32 x0, s32 y0, s32 x1, s32 y1, s32 group, s32 view) {
-    s32 (*entries)[2] = D_802D5BC0[view][group - 1];
+    DepthSample *entries = D_802D5BC0[view][group - 1];
     s32 width = x1 - x0;
     s32 x;
 
     if (!width) {
-        return y0 < entries[x0][0];
+        return y0 < entries[x0].depth;
     }
-    if (y0 < entries[x0][0] || y1 < entries[x1][0]) {
+    if (y0 < entries[x0].depth || y1 < entries[x1].depth) {
         return 1;
     }
-    if (entries[x0][1] == entries[x1][1]) {
+    if (entries[x0].owner == entries[x1].owner) {
         return 0;
     }
     if (width < 10) {
-        return (y0 + y1) / 2 < entries[x0 + width / 2][0];
+        return (y0 + y1) / 2 < entries[x0 + width / 2].depth;
     }
     for (x = x0 + 1; x < x1; x++) {
-        if (y0 + (x - x0) * (y1 - y0) / width < entries[x][0]) {
+        if (y0 + (x - x0) * (y1 - y0) / width < entries[x].depth) {
             return 1;
         }
     }

@@ -41,7 +41,7 @@ s32 func_800AB690(void) {
     D_auto_80327678[2] = func_800CA980;
     D_auto_80327620[2] = func_800CAA04;
     D_auto_80327678[5] = func_800CC470;
-    D_auto_80327620[5] = func_800CC4E4;
+    D_auto_80327620[5] = (MenuCallback)func_800CC4E4;
     D_auto_80327678[3] = func_800C5B90;
     D_auto_80327620[3] = (MenuCallback)func_800C5C60;
     D_auto_80327678[3] = func_800C8210;
@@ -51,9 +51,9 @@ s32 func_800AB690(void) {
     D_auto_80327678[10] = func_800CE4B0;
     D_auto_80327620[10] = func_800CE554;
     D_auto_80327678[6] = func_800D44CC;
-    D_auto_80327620[6] = func_800D455C;
+    D_auto_80327620[6] = (MenuCallback)func_800D455C;
     D_auto_80327678[8] = func_800D9080;
-    D_auto_80327620[8] = func_800D9134;
+    D_auto_80327620[8] = (MenuCallback)func_800D9134;
     D_auto_80327674 = 1;
     func_800AB95C(0);
     length = (u32)&D_auto_B02E2CD0 - (u32)D_B02D2790;

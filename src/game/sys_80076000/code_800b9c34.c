@@ -1,11 +1,3 @@
-#ifdef NON_MATCHING
-#include "ultra64.h"
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#include "shared/bt_span_1000_code_800f29f0.h"
-#endif
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
@@ -25,8 +17,12 @@ void func_800B9C80(void) {
 }
 
 #ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include "game/menu_timing.h"
-s32 cartDmaRead(s32 *, u8 *, u32);
+#include "game/cart_boot.h"
 
 void func_800B9C9C(void) {
     u32 temp_s0;
@@ -133,11 +129,7 @@ void func_800B9C9C(void) {
     }
     D_80132EF0 = 1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800B9C9C);
-#endif
 
-#ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "shared/bt_menu_render.h"
@@ -156,11 +148,7 @@ void func_800BA764(void) {
     func_8010552C(0, 0x96);
     func_80105D90(&D_803276D4, &D_80132FE0, 3, 0xC, 0, 0x140);
 }
-#else
-INCLUDE_ASM("span_1000", func_800BA764);
-#endif
 
-#ifdef NON_MATCHING
 void func_800BA960(void) {
     u32 *offsets = (u32 *)D_803275F4;
     u8 *palette = D_803275F4 + offsets[2];
@@ -176,6 +164,8 @@ void func_800BA960(void) {
     func_80105D90(&D_803276D4, &D_80133030, 2, 0xC, 0, 0x140);
 }
 #else
+INCLUDE_ASM("span_1000", func_800B9C9C);
+INCLUDE_ASM("span_1000", func_800BA764);
 INCLUDE_ASM("span_1000", func_800BA960);
 #endif
 
@@ -194,11 +184,7 @@ void func_800BAB5C(void) {
     func_8010552C(0, 0x96);
     func_80105D90(&D_803276D4, &D_80133070, 3, 0xC, 0, 0x140);
 }
-#else
-INCLUDE_ASM("span_1000", func_800BAB5C);
-#endif
 
-#ifdef NON_MATCHING
 void func_800BAD58(void) {
     s32 *var_a1;
     s32 var_a2;
@@ -288,12 +274,7 @@ block_12:
         goto block_11;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800BAD58);
-#endif
 
-
-#ifdef NON_MATCHING
 void func_800BB254(void) {
     u32 *offsets = (u32 *)D_803275F4;
     u8 *palette = D_803275F4 + offsets[7];
@@ -309,6 +290,8 @@ void func_800BB254(void) {
     func_80105D90(&D_803276D4, &D_80133298, 3, 0xC, 0, 0x140);
 }
 #else
+INCLUDE_ASM("span_1000", func_800BAB5C);
+INCLUDE_ASM("span_1000", func_800BAD58);
 INCLUDE_ASM("span_1000", func_800BB254);
 #endif
 
@@ -366,10 +349,7 @@ block_5:
         goto block_5;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800BB450);
-#endif
-#ifdef NON_MATCHING
+
 #include "game/menu_timing.h"
 s32 func_800BD19C(s32, s32);
 void func_800BB69C(f32 arg0) {
@@ -629,5 +609,6 @@ block_96:
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_800BB450);
 INCLUDE_ASM("span_1000", func_800BB69C);
 #endif

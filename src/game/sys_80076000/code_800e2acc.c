@@ -246,11 +246,7 @@ block_9:
         func_800E986C(arg0, 0x1009, 0.0f);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800E2DE8);
-#endif
 
-#ifdef NON_MATCHING
 
 void func_800E30F8(void *arg0, void *arg1) {
     f32 point[2];
@@ -404,6 +400,7 @@ block_52:
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_800E2DE8);
 INCLUDE_ASM("span_1000", func_800E30F8);
 #endif
 
@@ -538,7 +535,8 @@ typedef struct FollowSelection {
     f32 *target;
     PointZX point;
     u8 index;
-    u8 reserved[3];
+    u8 status;
+    u8 reserved[2];
     CombatUnit *source;
 } FollowSelection;
 
@@ -579,40 +577,20 @@ void func_800E360C(void *data) {
     unit->value34A = 0;
     unit->value348 = 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E360C);
-#endif
 
+void func_800E36FC(void *data, s16 index, s16 sourceId) {
+    FollowSelection *selection = data;
+    CombatUnit *unit = unitGetRecord(index);
 
-#ifdef NON_MATCHING
-typedef struct Record800E36FCA {
-    s32 value00;
-    s32 value04;
-    u8 reserved08[0x8];
-    s8 value10;
-    s8 value11;
-    u8 reserved12[0x2];
-    s32 value14;
-} Record800E36FCA;
-
-void func_800E36FC(void *arg0, s16 arg1, s16 arg2) {
-    Record800E36FCA *arg0Record = arg0;
-    s32 temp_s0;
-
-    temp_s0 = unitGetRecord(arg1, arg1 << 0x10);
-    arg0Record->value14 = unitGetRecord(arg2);
-    arg0Record->value10 = (s8) arg1;
-    arg0Record->value11 = 0;
-    arg0Record->value04 = 0;
-    arg0Record->value00 = 8;
-    func_800E360C(arg0);
-    func_800E5F30(temp_s0);
+    selection->source = unitGetRecord(sourceId);
+    selection->index = index;
+    selection->status = 0;
+    selection->target = NULL;
+    selection->mode = 8;
+    func_800E360C(selection);
+    func_800E5F30(unit);
 }
-#else
-INCLUDE_ASM("span_1000", func_800E36FC);
-#endif
 
-#ifdef NON_MATCHING
 void *func_800E377C(s32 arg0, void *arg1, s32 arg2) {
     struct {
         f32 sp18;
@@ -704,6 +682,8 @@ block_7:
     return (void *) var_s2;
 }
 #else
+INCLUDE_ASM("span_1000", func_800E360C);
+INCLUDE_ASM("span_1000", func_800E36FC);
 INCLUDE_ASM("span_1000", func_800E377C);
 #endif
 

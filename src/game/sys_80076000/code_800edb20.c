@@ -32,11 +32,7 @@ s32 func_800EDB20(void *source, u32 indexX, u32 yz) {
     effect->spin = (effect->angle & 1) ? -100 : 100;
     return 1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800EDB20);
-#endif
 
-#ifdef NON_MATCHING
 void func_800EDC64(OffsetEffect *effect, s32 *result) {
     Vec3f offset;
     EffectProfile *profile = D_auto_80137940[effect->index];
@@ -75,11 +71,7 @@ void func_800EDC64(OffsetEffect *effect, s32 *result) {
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800EDC64);
-#endif
 
-#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_8008011c.h"
 
 
@@ -104,6 +96,8 @@ void func_800EDE64(OffsetEffect *effect) {
                   scale, scale, effect->angle, commands, 2, scale);
 }
 #else
+INCLUDE_ASM("span_1000", func_800EDB20);
+INCLUDE_ASM("span_1000", func_800EDC64);
 INCLUDE_ASM("span_1000", func_800EDE64);
 #endif
 
@@ -131,11 +125,7 @@ s32 func_800EE000(void *source, u32 indexX, u32 yz) {
     }
     return 1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800EE000);
-#endif
 
-#ifdef NON_MATCHING
 void func_800EE164(OffsetEffect *effect, s32 *result) {
     EffectProfile *profile = D_auto_80137940[effect->index];
 
@@ -152,11 +142,7 @@ void func_800EE164(OffsetEffect *effect, s32 *result) {
         func_8008C6F0(effect->size);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800EE164);
-#endif
 
-#ifdef NON_MATCHING
 static void effectBlendColors(EffectProfile *profile, f32 phase, s32 reverse,
                               s32 countdown, u32 *commands) {
     u8 prim[4], env[4];
@@ -192,6 +178,8 @@ void func_800EE28C(OffsetEffect *effect) {
     func_80084F4C(func_800821C0(), D_auto_802D5ABE, (s32)&matrix, 0, 3, 0, (s32)commands, 2);
 }
 #else
+INCLUDE_ASM("span_1000", func_800EE000);
+INCLUDE_ASM("span_1000", func_800EE164);
 INCLUDE_ASM("span_1000", func_800EE28C);
 #endif
 #include <ultra64.h>
@@ -250,10 +238,7 @@ s32 func_800EE4D4(void *source, u32 indexX, u32 yz) {
     func_80106D18((s32)effect, effect->position.x, effect->position.z, -50, 50, -50, 50, 0x400, 0);
     return 1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800EE4D4);
-#endif
-#ifdef NON_MATCHING
+
 void func_800EE75C(PulseEffect *effect) {
     EffectProfile *profile = D_auto_80137940[effect->index];
     u32 period;
@@ -278,11 +263,7 @@ void func_800EE75C(PulseEffect *effect) {
         effect->angles[i] += effect->steps[i];
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800EE75C);
-#endif
 
-#ifdef NON_MATCHING
 void func_800EE8B4(PulseEffect *effect) {
     EffectProfile *profile = D_auto_80137940[effect->index];
     u32 period = ((u32)profile->duration << 16) | profile->reserved06;
@@ -307,6 +288,8 @@ void func_800EE8B4(PulseEffect *effect) {
                   (s32)commands, 2, point, D_auto_80074BDC);
 }
 #else
+INCLUDE_ASM("span_1000", func_800EE4D4);
+INCLUDE_ASM("span_1000", func_800EE75C);
 INCLUDE_ASM("span_1000", func_800EE8B4);
 #endif
 void func_800EEBEC(void *arg0, void *arg1, s32 unused2, void *arg3) {
@@ -388,11 +371,7 @@ void func_800EED5C(u8 *owner) {
     effect->angle = func_800F38F4();
     effect->spin = (effect->angle & 1) ? -100 : 100;
 }
-#else
-INCLUDE_ASM("span_1000", func_800EED5C);
-#endif
 
-#ifdef NON_MATCHING
 void func_800EEE58(OffsetEffect *effect) {
     Gfx commands[2];
     Scene *scene;
@@ -410,11 +389,7 @@ void func_800EEE58(OffsetEffect *effect) {
     func_80084DF4((s32)scene, model, (s32)((u8 *)unit + 0x40C), 0, 4, 0,
                   (s32)commands, 2, &position, D_auto_80074BF0);
 }
-#else
-INCLUDE_ASM("span_1000", func_800EEE58);
-#endif
 
-#ifdef NON_MATCHING
 s32 func_800EF020(Vec3f *position, Vec3f *velocity) {
     OffsetEffect *effect = func_8008AD10(1, 39, 64);
 
@@ -437,6 +412,8 @@ s32 func_800EF020(Vec3f *position, Vec3f *velocity) {
     return 1;
 }
 #else
+INCLUDE_ASM("span_1000", func_800EED5C);
+INCLUDE_ASM("span_1000", func_800EEE58);
 INCLUDE_ASM("span_1000", func_800EF020);
 #endif
 

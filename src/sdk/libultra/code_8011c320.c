@@ -1,4 +1,6 @@
 #include "sdk/voice_commands.h"
+#include "include_asm.h"
+
 #ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
@@ -7,10 +9,6 @@
 #include "span_1000/code_800e9538.h"
 #include "span_1000/code_8007963c.h"
 #include "game/sys_8011C210.h"
-#endif
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 typedef struct SoundEvent {
     ListNode link;
     s32 delta;

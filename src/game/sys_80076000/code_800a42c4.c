@@ -1,14 +1,5 @@
 #include "game/unit_actions.h"
 #include "game/object_calls.h"
-#ifdef NON_MATCHING
-#include "ultra64.h"
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#include "shared/bt_navigation_mesh.h"
-#include "shared/bt_span_1000_code_8008011c.h"
-#endif
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_800a27d0.h"
@@ -39,6 +30,11 @@ void func_800A4368(s32 arg0) {
 }
 
 #ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_navigation_mesh.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 void *func_800A4374(s16 *arg0, s32 arg1) {
     s16 *var_s1;
     s32 temp_s2;

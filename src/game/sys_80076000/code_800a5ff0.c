@@ -1,14 +1,12 @@
 #include "game/object_calls.h"
+#include "include_asm.h"
+
 #ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
-#endif
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 u8 func_8007D1F8(void *, u16, void *);
 void *func_800821C0();
 s32 func_800A31C0(PlayerRecord *, s16 *);
@@ -338,38 +336,20 @@ s32 func_800A66B0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
 void func_800A66C0(void) {
 }
 
-#ifdef NON_MATCHING
+#include "game/mapped_data.h"
 void func_800A66C8(void) {
-    s32 temp_v0;
-    s32 var_a1;
-    s32 var_a1_2;
-    s32 var_v0;
-    s32 var_v1;
-    u8 temp_a0;
-    void *temp_v1;
+    u16 i;
+    s32 count;
+    PlayerRecord *player;
 
-    var_a1 = 0;
-    var_v0 = 0 & 0xFFFF;
-    do {
-        D_802DF344[var_v0] = 0;
-        var_a1 += 1;
-        var_v0 = var_a1 & 0xFFFF;
-    } while ((u32) (var_a1 & 0xFFFF) < 4U);
+    for (i = 0; i < 4; i++) {
+        D_802DF344[i] = 0;
+    }
     D_auto_802DF340 = 0;
-    temp_v0 = playerGetCount();
-    var_a1_2 = 0;
-    if (temp_v0 > 0) {
-        var_v1 = 0 & 0xFFFF;
-        do {
-            temp_v1 = (var_v1 * 0x348) + (u8 *)D_auto_802DE620;
-            D_auto_802DF340 += (*(u8 *)((u8 *)(temp_v1) + 0x1AF));
-            temp_a0 = (*(u8 *)((u8 *)(temp_v1) + 0x1AE));
-            var_a1_2 += 1;
-            D_802DF344[temp_a0] = D_802DF344[temp_a0] + (*(u8 *)((u8 *)(temp_v1) + 0x1AF));
-            var_v1 = var_a1_2 & 0xFFFF;
-        } while ((var_a1_2 & 0xFFFF) < temp_v0);
+    count = playerGetCount();
+    for (i = 0; i < count; i++) {
+        player = &D_auto_802DE620[i];
+        D_auto_802DF340 += player->pointCount;
+        D_802DF344[player->team] += player->pointCount;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800A66C8);
-#endif

@@ -1,11 +1,3 @@
-#ifdef NON_MATCHING
-#include "ultra64.h"
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#include "shared/bt_menu_render.h"
-#endif
 #include "include_asm.h"
 
 #include <ultra64.h>
@@ -18,8 +10,12 @@ void func_800BD1F0(void) {
 }
 
 #ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_menu_render.h"
 #include "game/menu_timing.h"
-s32 cartDmaRead(s32 *, u8 *, u32);
+#include "game/cart_boot.h"
 
 s32 func_800BD20C(void) {
     u32 temp_s0;
@@ -94,10 +90,7 @@ s32 func_800BD20C(void) {
     D_80132EF0 = 1;
     return 1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800BD20C);
-#endif
-#ifdef NON_MATCHING
+
 void func_800BD994(void) {
     s32 *var_a1;
     s32 var_a2;
@@ -189,11 +182,7 @@ block_11:
     func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, (s32) D_auto_80327CAF);
     func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_auto_80327CC0);
 }
-#else
-INCLUDE_ASM("span_1000", func_800BD994);
-#endif
 
-#ifdef NON_MATCHING
 void func_800BDEF8(void) {
     s32 *var_a1;
     s32 var_a2;
@@ -286,6 +275,8 @@ block_11:
     func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_auto_80327D00);
 }
 #else
+INCLUDE_ASM("span_1000", func_800BD20C);
+INCLUDE_ASM("span_1000", func_800BD994);
 INCLUDE_ASM("span_1000", func_800BDEF8);
 #endif
 
@@ -374,15 +365,11 @@ block_11:
         goto block_11;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800BE45C);
-#endif
 
-#ifdef NON_MATCHING
 s32 func_800C082C(s32, s32);
 #include "game/menu_transitions.h"
 
-void func_800BE99C(void) {
+void func_800BE99C(f32 unused) {
     Gfx *temp_v0;
     f32 temp_f2;
     f32 temp_f2_2;
@@ -677,35 +664,40 @@ block_114:
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_800BE45C);
 INCLUDE_ASM("span_1000", func_800BE99C);
 #endif
-#ifdef NON_MATCHING
-s32 func_800BFDB4(void) {
-    Gfx *temp_v1;
-    s32 temp_v1_2;
-    s32 var_v0;
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "shared/bt_menu_render.h"
+
+s32 func_800BFDB4(void)
+{
+    Gfx *dl;
+    Gfx *cmd;
+    s32 next;
+    s32 mask;
 
     func_800BD20C();
-    if (D_80327D2C == 0) {
-        do {
-            func_800A8ECC();
-            func_800A8EE0();
-            D_80327D2C = func_800BFF68();
-            func_8007D850();
-            D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
-            if (D_80327D2C == 0) {
-                func_800BE99C();
-            }
-            temp_v1 = D_803276D4;
-            D_803276D4 = temp_v1 + 8;
-            temp_v1->words.w0 = 0xB8000000;
-            temp_v1->words.w1 = 0;
-            func_8007EEF8(D_803276D0 + (D_803276D8 * 0x11000));
-            temp_v1_2 = D_803276D8 + 1;
-            D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
-            func_8007968C();
-            func_8007D998();
-        } while (D_80327D2C == 0);
+    while (D_80327D2C == 0) {
+        func_800A8ECC();
+        func_800A8EE0();
+        D_80327D2C = func_800BFF68();
+        func_8007D850();
+        D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
+        if (D_80327D2C == 0) {
+            func_800BE99C(D_800734D0);
+        }
+        cmd = D_803276D4;
+        dl = D_803276D0 + D_803276D8 * 0x2200;
+        D_803276D4 = cmd + 1;
+        gSPEndDisplayList(cmd);
+        func_8007EEF8(dl);
+        next = D_803276D8 + 1;
+        mask = -(next < 3);
+        D_803276D8 = next & mask;
+        func_8007968C();
+        func_8007D998();
     }
     if (D_auto_80327D38 != -1) {
         func_800798C0(D_auto_80327D38);
@@ -720,13 +712,9 @@ s32 func_800BFDB4(void) {
         func_800EC380(7);
         return 0xD;
     }
-    var_v0 = 0xB;
     if (D_80135770 != 0) {
         func_800C0880();
-        var_v0 = 0x12;
+        return 0x12;
     }
-    return var_v0;
+    return 0xB;
 }
-#else
-INCLUDE_ASM("span_1000", func_800BFDB4);
-#endif

@@ -1,11 +1,3 @@
-#ifdef NON_MATCHING
-#include "ultra64.h"
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#include "shared/bt_span_1000_code_8011d1a0.h"
-#endif
 #include "include_asm.h"
 
 #include <ultra64.h>
@@ -24,6 +16,10 @@ void func_80105750(void **displayList, char *text) {
 }
 
 #ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_8011d1a0.h"
 void func_801057DC(void *context, s32 unused, s64 value) {
     s64 remaining = value;
     s32 width = 0;

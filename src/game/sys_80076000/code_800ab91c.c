@@ -1,11 +1,3 @@
-#ifdef NON_MATCHING
-#include "ultra64.h"
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#include "shared/bt_span_1000_code_800f29f0.h"
-#endif
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
@@ -40,6 +32,10 @@ s32 func_800AB95C(u32 a) {
 
 INCLUDE_DATA("span_1000", D_80073124);
 #ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 void func_800ABAB8(s32 previous, s32 next);
 
 void func_800AB9FC(s32 previous, s32 next) {

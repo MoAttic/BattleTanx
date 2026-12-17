@@ -1,11 +1,4 @@
 #include "game/object_calls.h"
-#ifdef NON_MATCHING
-#include "ultra64.h"
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#endif
 #include "include_asm.h"
 
 #include <ultra64.h>
@@ -16,6 +9,10 @@ int func_80096834(s32 arg0) {
 
 
 #ifdef NON_MATCHING
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800e9538.h"
 ButtonState *controllerReadRaw(s32 player) {
     s32 index = D_802E17A8[player];
     ButtonBinding *current = &D_802E17D8[index];

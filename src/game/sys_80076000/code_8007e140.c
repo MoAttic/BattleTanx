@@ -166,35 +166,26 @@ u32 func_8007E4F4(u32 source, u8 flags, u16 perspNorm)
     }
     return matrix;
 }
-#ifdef NON_MATCHING
-void func_8007E5CC(void *arg0, s32 arg1) {
-    s32 var_a2;
-    u32 temp_a1;
-    void *temp_s0;
-    void *temp_v1;
+void func_8007E5CC(Unknown8007E75CPart1 *source, u8 flags) {
+    Unknown8007E75C *state = D_801257D0;
+    Unknown8007E41C *bank = &state->value90[state->valueD0];
+    u32 matrix = source->value40;
+    u32 *cmd;
 
-    temp_s0 = D_801257D0;
-    var_a2 = (*(s32 *)((u8 *)(arg0) + 0x40));
-    if (var_a2 == 0) {
-        temp_a1 = (*(u32 *)((u8 *)(temp_s0) + 0xE8));
-        if (temp_a1 < (u32) ((*(s32 *)((u8 *)((temp_s0 + (((*(u16 *)((u8 *)(temp_s0) + 0xD0)) * 0x18) + 0x90))) + 0x14)) + 0xC000)) {
-            matrixPackFixed(temp_a1, var_a2);
-            var_a2 = (*(s32 *)((u8 *)(temp_s0) + 0xE8));
-            (*(s32 *)((u8 *)(arg0) + 0x40)) = var_a2;
-            (*(s32 *)((u8 *)(temp_s0) + 0xE8)) = (s32) ((*(s32 *)((u8 *)(temp_s0) + 0xE8)) + 0x40);
-            goto block_3;
+    if (matrix == 0) {
+        if (state->valueE8 >= bank->value14 + 0xC000) {
+            return;
         }
-    } else {
-block_3:
-        temp_v1 = (*(void **)((u8 *)(temp_s0) + 0xD8));
-        (*(void **)((u8 *)(temp_s0) + 0xD8)) = (void *) (temp_v1 + 8);
-        (*(s32 *)((u8 *)(temp_v1) + 0)) = (s32) (((arg1 & 0xFF) << 0x10) | 0x01000040);
-        (*(s32 *)((u8 *)(temp_v1) + 4)) = (s32) (var_a2 - 0x80000000);
+        matrixPackFixed(source->value00, (s32 *)state->valueE8);
+        matrix = state->valueE8;
+        source->value40 = matrix;
+        state->valueE8 += 0x40;
     }
+    cmd = state->valueD8;
+    state->valueD8 = cmd + 2;
+    cmd[0] = (flags << 16) | 0x01000040;
+    cmd[1] = matrix - 0x80000000;
 }
-#else
-INCLUDE_ASM("span_1000", func_8007E5CC);
-#endif
 void func_8007E694(Unknown8007E694Part1 *matrix, u8 params) {
     Unknown8007E694 *ctx = D_801257D0;
     Unknown8007E41C *bank = &ctx->value90[ctx->valueD0];
@@ -225,7 +216,7 @@ void func_8007E75C(Unknown8007E75CPart1 *source, u8 flags) {
         if (state->valueE8 >= bank->value14 + 0xC000) {
             return;
         }
-        matrixPackFixed(source, state->valueE8);
+        matrixPackFixed(source->value00, (s32 *)state->valueE8);
         matrix = state->valueE8;
         source->value40 = matrix;
         state->valueE8 += 0x40;
@@ -255,44 +246,32 @@ void func_8007E824(Unknown8007E694Part1 *matrix, u8 params) {
     cmd[0] = (params << 16) | 0x01000040;
     cmd[1] = addr - 0x80000000;
 }
-#ifdef NON_MATCHING
-s32 func_8007E8EC(void *view, s32 perspNorm) {
-    s32 var_a2;
-    s32 var_v0;
-    u32 temp_a1;
-    void *temp_s0;
-    void *temp_v1;
-    void *temp_v1_2;
+void func_8007E8EC(void *view, u16 perspNorm) {
+    Unknown8007E75CPart1 *proj = view;
+    Unknown8007E75C *state = D_801257D0;
+    Unknown8007E41C *bank = &state->value90[state->valueD0];
+    u32 matrix = proj->value40;
+    u32 *cmd;
+    u32 *cmd2;
 
-    temp_s0 = D_801257D0;
-    var_a2 = (*(s32 *)((u8 *)(view) + 0x40));
-    if (var_a2 == 0) {
-        temp_a1 = (*(u32 *)((u8 *)(temp_s0) + 0xE8));
-        var_v0 = temp_a1 < (u32) ((*(s32 *)((u8 *)((temp_s0 + (((*(u16 *)((u8 *)(temp_s0) + 0xD0)) * 0x18) + 0x90))) + 0x14)) + 0xC000);
-        if (var_v0 != 0) {
-            matrixPackFixed(temp_a1, var_a2);
-            var_a2 = (*(s32 *)((u8 *)(temp_s0) + 0xE8));
-            (*(s32 *)((u8 *)(view) + 0x40)) = var_a2;
-            (*(s32 *)((u8 *)(temp_s0) + 0xE8)) = (s32) ((*(s32 *)((u8 *)(temp_s0) + 0xE8)) + 0x40);
-            goto block_3;
+    if (matrix == 0) {
+        if (state->valueE8 >= bank->value14 + 0xC000) {
+            return;
         }
-    } else {
-block_3:
-        temp_v1 = (*(void **)((u8 *)(temp_s0) + 0xD8));
-        (*(void **)((u8 *)(temp_s0) + 0xD8)) = (void *) (temp_v1 + 8);
-        (*(s32 *)((u8 *)(temp_v1) + 0)) = 0xBC00000E;
-        (*(s32 *)((u8 *)(temp_v1) + 4)) = (s32) (perspNorm & 0xFFFF);
-        temp_v1_2 = (*(void **)((u8 *)(temp_s0) + 0xD8));
-        (*(void **)((u8 *)(temp_s0) + 0xD8)) = (void *) (temp_v1_2 + 8);
-        var_v0 = var_a2 - 0x80000000;
-        (*(s32 *)((u8 *)(temp_v1_2) + 0)) = 0x01030040;
-        (*(s32 *)((u8 *)(temp_v1_2) + 4)) = var_v0;
+        matrixPackFixed(proj->value00, (s32 *)state->valueE8);
+        matrix = state->valueE8;
+        proj->value40 = matrix;
+        state->valueE8 += 0x40;
     }
-    return var_v0;
+    cmd = state->valueD8;
+    state->valueD8 = cmd + 2;
+    cmd[0] = 0xBC00000E;
+    cmd[1] = perspNorm;
+    cmd2 = state->valueD8;
+    state->valueD8 = cmd2 + 2;
+    cmd2[0] = 0x01030040;
+    cmd2[1] = matrix - 0x80000000;
 }
-#else
-INCLUDE_ASM("span_1000", func_8007E8EC);
-#endif
 void func_8007E9C8(Unknown8007E9C8Part1 *proj, u16 perspNorm) {
     Unknown8007E9C8 *state = D_801257D0;
     Unknown8007E41C *bank = &state->value90[state->valueD0];

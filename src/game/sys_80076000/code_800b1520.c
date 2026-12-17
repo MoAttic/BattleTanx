@@ -13,7 +13,7 @@
 /* Shared scale immediately before this routine's literal pool. */
 const f32 D_80073210 = 1.0f;
 
-void func_800B1520(void) {
+void func_800B1520(f32 unused) {
     char *text;
     u64 now;
     u64 delta;

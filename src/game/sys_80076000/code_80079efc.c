@@ -1,11 +1,3 @@
-#ifdef NON_MATCHING
-#include "ultra64.h"
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#include "game/cart_boot.h"
-#endif
 #include <ultra64.h>
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
@@ -66,6 +58,8 @@ void audioInitSoundPlayer(void) {
     soundPlayerInit((void *)D_80150380, &config);
 }
 #ifdef NON_MATCHING
+#include "span_1000/code_800e9538.h"
+#include "game/cart_boot.h"
 s32 func_8007A004(void) {
     s32 *var_a0;
     s32 *var_a1;

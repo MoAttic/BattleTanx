@@ -1,4 +1,6 @@
 #include "sdk/audio_calls.h"
+#include "include_asm.h"
+
 #ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
@@ -7,10 +9,6 @@
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_80119530.h"
 #include "game/sys_8011C210.h"
-#endif
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include <ultra64.h>
 
 typedef struct Record8011A0BCA {

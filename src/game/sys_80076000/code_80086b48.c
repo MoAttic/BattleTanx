@@ -194,56 +194,26 @@ s32 func_80086F3C(Unknown80086F3CPart2 *owner, s32 key, s32 value, s32 addRef) {
     table->value9370[table->value936C++].value04 = value;
     return 0;
 }
-#ifdef NON_MATCHING
-#include "game/sys_8011C210.h"
+s32 func_80087054(Unknown80086F3CPart2 *owner, s32 key, s32 value, s32 addRef) {
+    Unknown80086F3CPart1 *table = owner->value28;
+    s32 i;
 
-s32 func_80087054(struct Slot *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_t0;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 var_a0;
-    s32 var_v0;
-    s32 var_v1;
-
-    temp_t0 = arg0->unk28;
-    var_a0 = 0;
-    if (*(temp_t0 + &D_0000A374) > 0) {
-        var_v1 = temp_t0;
-loop_2:
-        if (*(var_v1 + &D_0000A378) != arg1) {
-            var_a0 += 1;
-            var_v1 += 0x10;
-            if (var_a0 >= *(temp_t0 + &D_0000A374)) {
-                goto block_10;
+    for (i = 0; i < table->valueA374; i++) {
+        if (table->valueA378[i].value00 == key) {
+            if (addRef != 0) {
+                table->valueA378[i].value0C++;
             }
-            goto loop_2;
-        }
-        if (arg3 == 0) {
             return 0;
         }
-        *(var_v1 + &D_0000A384) = *(var_v1 + &D_0000A384) + 1;
-        return 0;
     }
-block_10:
-    temp_v1 = *(temp_t0 + &D_0000A374);
-    if (temp_v1 == 0x708) {
+    if (table->valueA374 == 1800) {
         return -1;
     }
-    if (arg3 != 0) {
-        var_v0 = 2;
-    } else {
-        var_v0 = 1;
-    }
-    *(temp_t0 + (temp_v1 * 0x10) + &D_0000A384) = var_v0;
-    *(temp_t0 + (*(temp_t0 + &D_0000A374) * 0x10) + &D_0000A378) = arg1;
-    temp_v1_2 = *(temp_t0 + &D_0000A374);
-    *(temp_t0 + &D_0000A374) = temp_v1_2 + 1;
-    *(temp_t0 + (temp_v1_2 * 0x10) + &D_0000A37C) = arg2;
+    table->valueA378[table->valueA374].value0C = addRef ? 2 : 1;
+    table->valueA378[table->valueA374].value00 = key;
+    table->valueA378[table->valueA374++].value04 = value;
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_80087054);
-#endif
 #ifdef NON_MATCHING
 typedef struct ModelSource {
     s32 vertexKey;

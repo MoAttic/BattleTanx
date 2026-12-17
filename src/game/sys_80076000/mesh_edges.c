@@ -1,4 +1,5 @@
 #include "game/navigation_calls.h"
+#include "game/horizontal_length.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -11,57 +12,33 @@
 #include <ultra64.h>
 
 
-#ifdef NON_MATCHING
-typedef struct Record800E1710A {
-    f32 value00;
-    f32 value04;
-} Record800E1710A;
-
-void func_800E1710(void *arg0, void *arg1, f32 arg2, void *arg3) {
-    Record800E1710A *arg0Record = arg0;
-    Record800E1710A *arg1Record = arg1;
-    Record800E1710A *arg3Record = arg3;
-    f32 sp0;
-    f32 sp4;
-    f32 sp8;
-    f32 spC;
-    f32 var_f0;
-    f32 var_f2;
-    f32 var_f4;
-    f32 var_f4_2;
-    f32 var_f6;
-
-    sp4 = arg1Record->value04 - arg0Record->value04;
-    sp0 = arg1Record->value00 - arg0Record->value00;
-    var_f4 = arg1Record->value04 - arg0Record->value04;
-    if (!(var_f4 > 0.0f)) {
-        var_f4 = -var_f4;
+static inline f32 edgeLength(f32 *a, f32 *b) {
+    f32 offset[2];
+    f32 dz;
+    f32 dx;
+    dz = a[1] - b[1];
+    if (!(dz > 0.0f)) {
+        dz = -dz;
     }
-    spC = var_f4;
-    var_f0 = arg1Record->value00 - arg0Record->value00;
-    if (!(var_f0 > 0.0f)) {
-        var_f0 = -var_f0;
+    offset[1] = dz;
+    dx = a[0] - b[0];
+    if (!(dx > 0.0f)) {
+        dx = -dx;
     }
-    var_f6 = var_f4;
-    sp8 = var_f0;
-    if (!(var_f6 > 0.0f)) {
-        var_f6 = -var_f6;
-    }
-    var_f4_2 = var_f0;
-    if (!(var_f4_2 > 0.0f)) {
-        var_f4_2 = -var_f4_2;
-    }
-    if (var_f4_2 < var_f6) {
-        var_f2 = var_f6 + ((var_f4_2 * D_800744B8) / 8.0f);
-    } else {
-        var_f2 = var_f4_2 + ((var_f6 * 3.0f) / 8.0f);
-    }
-    arg3Record->value04 = (f32) ((sp4 * arg2) / var_f2);
-    arg3Record->value00 = (f32) ((sp0 * arg2) / var_f2);
+    offset[0] = dx;
+    return approxHorizontalLength(offset, &D_800744B8, &D_auto_800744BC, &D_auto_800744C0, &D_auto_800744C4);
 }
-#else
-INCLUDE_ASM("span_1000", func_800E1710);
-#endif
+
+void func_800E1710(f32 *from, f32 *to, f32 scale, f32 *out) {
+    f32 delta[2];
+    f32 length;
+
+    delta[1] = to[1] - from[1];
+    delta[0] = to[0] - from[0];
+    length = edgeLength(to, from);
+    out[1] = delta[1] * scale / length;
+    out[0] = delta[0] * scale / length;
+}
 
 void func_800E1818(s32 index, u16 *first, u16 *second) {
     u16 corner = (u16)index % 3;

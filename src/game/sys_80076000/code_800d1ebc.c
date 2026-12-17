@@ -598,11 +598,7 @@ void func_800D3D10(s32 kind) {
     func_8010552C(0x2E, 0x56);
     func_80105584((s32 *)&D_8037A174, buffer);
 }
-#else
-INCLUDE_ASM("span_1000", func_800D3D10);
-#endif
 
-#ifdef NON_MATCHING
 void func_800D3E28(s32 tick, s32 kind, s32 points, s32 bonus, s32 level, s32 time, s32 mode) {
     s32 exact, offset, phase, count;
     s32 *message;
@@ -658,6 +654,7 @@ void func_800D3E28(s32 tick, s32 kind, s32 points, s32 bonus, s32 level, s32 tim
     }
 }
 #else
+INCLUDE_ASM("span_1000", func_800D3D10);
 INCLUDE_ASM("span_1000", func_800D3E28);
 #endif
 INCLUDE_ASM("span_1000", func_800D4408);
@@ -1424,69 +1421,35 @@ void func_800D6908(void)
     D_803283C0 = func_800D9024();
 }
 
-#ifdef NON_MATCHING
 void func_800D6A54(void) {
-    s32 *var_a0;
-    s32 *var_a2;
-    s32 *var_a3;
-    s32 *var_t0;
-    s32 *var_v1_2;
-    s32 temp_a0;
-    s32 var_a1;
-    s32 var_t1;
-    s32 var_v1;
-    u32 temp_s0;
+    u32 size = D_B03D6940 - D_B03D16D0;
+    s32 i;
 
-    temp_s0 = D_B03D6940 - D_B03D16D0;
-    cartDmaRead(D_B03D16D0, D_803DA800, temp_s0);
-    func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
-    temp_a0 = D_80134E58 < 2;
-    var_v1 = 2;
-    if (temp_a0 == 0) {
-        var_v1 = D_80134E58;
-    }
-    D_803283C4 = var_v1;
-    var_t1 = 2;
-    if (temp_a0 == 0) {
-        var_t1 = D_80134E58;
-    }
-    var_a1 = 0;
-    var_a2 = D_801262C0;
-    var_a0 = D_803283D8;
-    var_v1_2 = D_80328400;
-    var_t0 = D_803283C8;
-    var_a3 = D_803283F0;
-    D_803283C0 = var_t1;
+    cartDmaRead((u32)D_B03D16D0, (s32)D_803DA800, size);
+    func_800F4F60(size, D_803DA800, 0x25800, D_803275F4);
+    D_803283C4 = D_80134E58 < 2 ? 2 : D_80134E58;
+    D_803283C0 = D_80134E58 < 2 ? 2 : D_80134E58;
     D_803283E8 = -2;
-    do {
-        *var_a3 = 0;
-        if (var_a1 < D_80134E58) {
-            *var_v1_2 = var_a1;
-            *var_a0 = 0;
-            *var_t0 = 0;
-            *var_a2 = 1;
+    for (i = 0; i < 4; i++) {
+        D_803283F0[i] = 0;
+        if (i < D_80134E58) {
+            D_80328400[i] = i;
+            D_803283D8[i] = 0;
+            D_803283C8[i] = 0;
+            D_801262C0[i] = 1;
         } else {
-            *var_v1_2 = 4;
-            *var_a0 = 2;
-            *var_a2 = 4;
+            D_80328400[i] = 4;
+            D_803283D8[i] = 2;
+            D_801262C0[i] = 4;
         }
-        var_a2 += 1;
-        var_a0 += 1;
-        var_v1_2 += 1;
-        var_t0 += 1;
-        var_a1 += 1;
-        var_a3 += 1;
-    } while (var_a1 < 4);
+    }
     if (D_80134E58 == 1) {
         D_803283C0 = 2;
-        D_auto_803283DC = D_80134E58;
-        D_80328404 = D_80134E58;
-        D_801262C4 = 3;
+        D_803283D8[1] = 1;
+        D_80328400[1] = 1;
+        D_801262C0[1] = 3;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800D6A54);
-#endif
 #ifdef NON_MATCHING
 
 s32 func_800D6BC0(s32 unused) {
@@ -2096,71 +2059,55 @@ block_14:
 #else
 INCLUDE_ASM("span_1000", func_800D6BC0);
 #endif
-#ifdef NON_MATCHING
-s32 func_800D89F4(void) {
-    Gfx *temp_v1;
-    Gfx *temp_v1_3;
-    s32 temp_v1_2;
-    s32 temp_v1_4;
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_v0;
+#include "shared/bt_span_1000_code_8007a470.h"
+static inline void drawMenuFrame(s32 (*draw)(s32))
+{
+    Gfx *dl;
+    Gfx *cmd;
+    s32 next;
+    s32 mask;
+    func_8007D850();
+    D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
+    draw(D_803276D8);
+    cmd = D_803276D4;
+    dl = D_803276D0 + D_803276D8 * 0x2200;
+    D_803276D4 = cmd + 1;
+    gSPEndDisplayList(cmd);
+    func_8007EEF8(dl);
+    next = D_803276D8 + 1;
+    mask = -(next < 3);
+    D_803276D8 = next & mask;
+    func_8007968C();
+    func_8007D998();
+}
 
-    var_s1 = 0;
+s32 func_800D89F4(void) {
+    u8 result = 0;
+    s32 i;
+
     if (D_80134E58 == D_801352A4) {
         func_800D6908();
     } else {
         func_800D6A54();
     }
     D_801352A4 = D_80134E58;
-    var_s0 = 0;
-    if (!(0 & 0xFF)) {
-        do {
-            func_800A8ECC();
-            func_800A8EE0();
-            var_s1 = func_800D8C20();
-            func_8007D850();
-            D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
-            func_800D6BC0(D_803276D8);
-            temp_v1 = D_803276D4;
-            D_803276D4 = temp_v1 + 8;
-            temp_v1->words.w0 = 0xB8000000;
-            temp_v1->words.w1 = 0;
-            func_8007EEF8(D_803276D0 + (D_803276D8 * 0x11000));
-            temp_v1_2 = D_803276D8 + 1;
-            D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
-            func_8007968C();
-            func_8007D998();
-        } while (!(var_s1 & 0xFF));
-        var_s0 = 0;
+    while (!result) {
+        func_800A8ECC();
+        func_800A8EE0();
+        result = func_800D8C20();
+        drawMenuFrame(func_800D6BC0);
     }
-    do {
-        var_s0 += 1;
-        func_8007D850();
-        D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
-        func_800D6BC0(D_803276D8);
-        temp_v1_3 = D_803276D4;
-        D_803276D4 = temp_v1_3 + 8;
-        temp_v1_3->words.w0 = 0xB8000000;
-        temp_v1_3->words.w1 = 0;
-        func_8007EEF8(D_803276D0 + (D_803276D8 * 0x11000));
-        temp_v1_4 = D_803276D8 + 1;
-        D_803276D8 = temp_v1_4 & -(temp_v1_4 < 3);
-        func_8007968C();
-        func_8007D998();
-    } while (var_s0 < 3);
-    if ((var_s1 & 0xFF) != 1) {
-        return 2;
+    for (i = 0; i < 3; i++) {
+        drawMenuFrame(func_800D6BC0);
     }
-    var_v0 = 4;
-    if (D_80134E5C == 4) {
-        var_v0 = 8;
+    if (result == 1) {
+        if (D_80134E5C == 4) {
+            return 8;
+        }
+        return 4;
     }
-    return var_v0;
+    return 2;
 }
-#else
-INCLUDE_ASM("span_1000", func_800D89F4);
-#endif
 #ifdef NON_MATCHING
 #include "span_1000/code_800abfd0.h"
 

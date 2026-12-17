@@ -358,6 +358,9 @@ typedef struct Unknown80086F3CPart1 {
     u8 reserved00[0x936C];
     s32 value936C;
     Unknown80086F3C value9370[256];
+    u8 reservedA370[4];
+    s32 valueA374;
+    Unknown80086F3C valueA378[1800];
 } Unknown80086F3CPart1;
 
 typedef struct Unknown80086F3CPart2 {

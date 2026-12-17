@@ -25,11 +25,17 @@ void func_80096E80(f32 x, f32 y, u16 flags, u32 shape, AreaBox *box, f32 scale)
 }
 
 s32 func_80096FC8(void *arg0, s32 arg1) {
-    u8 index = D_801260A0[*(u16 *)((u8 *)arg0 + 0x16)];
+    struct ViewObject {
+        u8 reserved00[0x16];
+        u16 kind;
+        u8 reserved18[0xB];
+        u8 flags;
+    } *object = arg0;
+    u8 index = D_801260A0[object->kind];
 
     arg1 += index * 20;
     if (*(u8 *)(arg1 + 0xC8)) {
-        if (!(*(u8 *)((u8 *)arg0 + 0x23) & 2)) {
+        if (!(object->flags & 2)) {
             if (func_8007AAF4()->unk0 != 9U) {
                 return 1;
             }

@@ -253,7 +253,7 @@ INCLUDE_ASM("span_1000", func_80088670);
 #endif
 #ifdef NON_MATCHING
 #include "game/object_tables.h"
-s32 cartDmaRead(u8 *, u8 *, s32);
+#include "game/cart_boot.h"
 s32 matrixPackFixed(f32 *, s32);
 s32 meshDisableKind(s32);
 s32 videoGetFadeColor(u8 *, u8 *, u8 *);

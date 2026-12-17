@@ -9,6 +9,8 @@ struct CombatUnit;
 #define GAME_SYS_80076000_H
 
 #include <ultra64.h>
+#include "game/depth_samples.h"
+#include "sdk/voice_lists.h"
 #include "shared/bt_span_1000_code_800a8940.h"
 #include "shared/bt_span_1000_code_8007c700.h"
 #include "shared/bt_span_1000_code_800a9fc4.h"
@@ -1367,7 +1369,6 @@ s32 func_800C3534(void);
 extern void func_800DAE30(s32 index);
 s32 func_800DC93C(void);
 
-extern void func_8011C150(ListNode *node);
 extern u8 D_801529D8;
 void func_8007A968(void);
 
@@ -1424,7 +1425,6 @@ extern f32 aiEvaluateScore(struct ResetState *context, s32 key);
 
 extern s32 D_80125C40;
 
-extern s32 D_802D5BC0[][3][100][2];
 
 extern s32 D_80125778;
 void func_8007A758(AudioFrameInfo *frame);
@@ -1432,7 +1432,7 @@ void func_8007A758(AudioFrameInfo *frame);
 extern s32 func_801181B0(OSPfs *pfs);
 
 extern DrawGroup *D_801C0840[][32];
-extern s32 func_8007E8EC(void *view, s32 perspNorm);
+extern void func_8007E8EC(void *view, u16 perspNorm);
 extern void func_8007EB64(u32 address, s32 params);
 extern void func_8007EF64(u32 count, const Gfx *commands);
 void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms);

@@ -1,4 +1,5 @@
 #include "game/navigation_calls.h"
+#include "game/horizontal_length.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -103,21 +104,6 @@ f32 func_800E0C44(f32 *offset) {
     return sqrtf(offset[1] * offset[1] + offset[0] * offset[0]);
 }
 #include "game/sys_80076000.h"
-static inline f32 approxHorizontalLength(f32 *v) {
-    f32 a = v[1];
-    f32 b;
-    if (!(a > 0.0f)) {
-        a = -a;
-    }
-    b = v[0];
-    if (!(b > 0.0f)) {
-        b = -b;
-    }
-    if (b < a) {
-        return a + (b * D_8007443C) / D_80074440;
-    }
-    return b + (a * D_80074444) / D_80074448;
-}
 f32 func_800E0C8C(f32 *a, f32 *b) {
     f32 offset[2];
     f32 dz;
@@ -132,54 +118,29 @@ f32 func_800E0C8C(f32 *a, f32 *b) {
         dx = -dx;
     }
     offset[0] = dx;
-    return approxHorizontalLength(offset);
+    return approxHorizontalLength(offset, &D_8007443C, &D_80074440, &D_80074444, &D_80074448);
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_data.h"
 
-typedef struct Record800E0D54A {
-    f32 value00;
-    u8 reserved04[0x4];
-    f32 value08;
-} Record800E0D54A;
-
 f32 func_800E0D54(void *from, void *to) {
-    Record800E0D54A *fromRecord = from;
-    Record800E0D54A *toRecord = to;
-    f32 sp0;
-    f32 sp4;
-    f32 var_f0;
-    f32 var_f4;
-    f32 var_f4_2;
-    f32 var_f6;
-
-    var_f4_2 = fromRecord->value00 - toRecord->value00;
-    if (!(var_f4_2 > 0.0f)) {
-        var_f4_2 = -var_f4_2;
+    f32 *a = from;
+    f32 *b = to;
+    f32 offset[2];
+    f32 dz;
+    f32 dx;
+    dx = a[0] - b[0];
+    if (!(dx > 0.0f)) {
+        dx = -dx;
     }
-    sp4 = var_f4_2;
-    var_f0 = fromRecord->value08 - toRecord->value08;
-    if (!(var_f0 > 0.0f)) {
-        var_f0 = -var_f0;
+    offset[1] = dx;
+    dz = a[2] - b[2];
+    if (!(dz > 0.0f)) {
+        dz = -dz;
     }
-    var_f6 = var_f4_2;
-    sp0 = var_f0;
-    if (!(var_f6 > 0.0f)) {
-        var_f6 = -var_f6;
-    }
-    var_f4 = var_f0;
-    if (!(var_f4 > 0.0f)) {
-        var_f4 = -var_f4;
-    }
-    if (var_f4 < var_f6) {
-        return var_f6 + ((var_f4 * D_8007444C) / 8.0f);
-    }
-    return var_f4 + ((var_f6 * 3.0f) / 8.0f);
+    offset[0] = dz;
+    return approxHorizontalLength(offset, &D_8007444C, &D_auto_80074450, &D_auto_80074454, &D_auto_80074458);
 }
-#else
-INCLUDE_ASM("span_1000", func_800E0D54);
-#endif
 
 #include "game/sys_80076000.h"
 u16 func_800E0E1C(u16 index) {

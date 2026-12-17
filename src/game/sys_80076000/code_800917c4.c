@@ -117,69 +117,19 @@ void func_8009189C(s32 t, Unknown8009189C *start, Unknown8009189C *end, Unknown8
     out->value0E = start->value0E + (((s32)(end->value0E - start->value0E) * t) >> 8);
 }
 
-#ifdef NON_MATCHING
-typedef struct Record8009196CA {
-    s16 value00;
-    s16 value02;
-    s16 value04;
-    u8 reserved06[0x6];
-    u8 value0C;
-    u8 value0D;
-    u8 value0E;
-} Record8009196CA;
+void func_8009196C(s32 t, s32 count, Unknown8009189C *start, Unknown8009189C *end, Unknown8009189C *out)
+{
+    s32 i;
 
-typedef struct Record8009196CB {
-    s16 value00;
-    s16 value02;
-    s16 value04;
-    u8 reserved06[0x6];
-    s8 value0C;
-    s8 value0D;
-    s8 value0E;
-} Record8009196CB;
-
-void func_8009196C(s32 arg0, s32 arg1, void *arg2, void *arg3, void *arg4) {
-    s16 temp_v1;
-    s16 temp_v1_2;
-    s16 temp_v1_3;
-    s32 temp_v0;
-    s32 var_t1;
-    u8 temp_v1_4;
-    u8 temp_v1_5;
-    u8 temp_v1_6;
-    void *var_a2;
-    void *var_a3;
-    void *var_t0;
-
-    var_a2 = arg2;
-    var_a3 = arg3;
-    var_t1 = 0;
-    if (arg1 > 0) {
-        var_t0 = arg4;
-        do {
-            temp_v1 = ((Record8009196CA *)var_a2)->value00;
-            ((Record8009196CB *)var_t0)->value00 = (s16) (temp_v1 + ((s32) ((((Record8009196CA *)var_a3)->value00 - temp_v1) * arg0) >> 8));
-            temp_v1_2 = ((Record8009196CA *)var_a2)->value02;
-            ((Record8009196CB *)var_t0)->value02 = (s16) (temp_v1_2 + ((s32) ((((Record8009196CA *)var_a3)->value02 - temp_v1_2) * arg0) >> 8));
-            temp_v1_3 = ((Record8009196CA *)var_a2)->value04;
-            ((Record8009196CB *)var_t0)->value04 = (s16) (temp_v1_3 + ((s32) ((((Record8009196CA *)var_a3)->value04 - temp_v1_3) * arg0) >> 8));
-            temp_v1_4 = ((Record8009196CA *)var_a2)->value0C;
-            ((Record8009196CB *)var_t0)->value0C = (s8) (temp_v1_4 + ((s32) ((((Record8009196CA *)var_a3)->value0C - temp_v1_4) * arg0) >> 8));
-            temp_v1_5 = ((Record8009196CA *)var_a2)->value0D;
-            ((Record8009196CB *)var_t0)->value0D = (s8) (temp_v1_5 + ((s32) ((((Record8009196CA *)var_a3)->value0D - temp_v1_5) * arg0) >> 8));
-            temp_v1_6 = ((Record8009196CA *)var_a2)->value0E;
-            temp_v0 = (((Record8009196CA *)var_a3)->value0E - temp_v1_6) * arg0;
-            var_t1 += 1;
-            var_a2 += 0x10;
-            var_a3 += 0x10;
-            ((Record8009196CB *)var_t0)->value0E = (s8) (temp_v1_6 + (temp_v0 >> 8));
-            var_t0 += 0x10;
-        } while (var_t1 < arg1);
+    for (i = 0; i < count; i++) {
+        out[i].value00 = start[i].value00 + (((end[i].value00 - start[i].value00) * t) >> 8);
+        out[i].value02 = start[i].value02 + (((end[i].value02 - start[i].value02) * t) >> 8);
+        out[i].value04 = start[i].value04 + (((end[i].value04 - start[i].value04) * t) >> 8);
+        out[i].value0C = start[i].value0C + (((s32)(end[i].value0C - start[i].value0C) * t) >> 8);
+        out[i].value0D = start[i].value0D + (((s32)(end[i].value0D - start[i].value0D) * t) >> 8);
+        out[i].value0E = start[i].value0E + (((s32)(end[i].value0E - start[i].value0E) * t) >> 8);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8009196C);
-#endif
 
 #ifdef NON_MATCHING
 /* Intermediate frames keep the destination texture coordinates and alpha.

@@ -1431,25 +1431,21 @@ block_99:
 #else
 INCLUDE_ASM("span_1000", func_801095D0);
 #endif
-#ifdef NON_MATCHING
 void func_8010A474(void *source, void *output) {
-    QueryBox *box = source;
-    Unknown80108E74Part1 *points = output;
-    f32 sine = -func_800F3AE0(box->values[8]);
-    f32 cosine = func_800F3B40(box->values[8]);
-    s32 i;
+    Unknown80108E74 *area = source;
+    Unknown80108E74Part1 *out = output;
+    f32 s = -func_800F3AE0(area->value10);
+    f32 c = func_800F3B40(area->value10);
 
-    for (i = 0; i < 4; i++) {
-        f32 x = box->values[i == 1 || i == 2 ? 4 : 3];
-        f32 z = box->values[i < 2 ? 5 : 6];
-
-        points[i].value04 = cosine * x - sine * z + box->values[1];
-        points[i].value00 = sine * x + cosine * z + box->values[2];
-    }
+    out[0].value04 = ((c * (f32)area->value06) - (s * (f32)area->value0A)) + (f32)area->value02;
+    out[0].value00 = (s * (f32)area->value06) + (c * (f32)area->value0A) + (f32)area->value04;
+    out[1].value04 = ((c * (f32)area->value08) - (s * (f32)area->value0A)) + (f32)area->value02;
+    out[1].value00 = (s * (f32)area->value08) + (c * (f32)area->value0A) + (f32)area->value04;
+    out[2].value04 = ((c * (f32)area->value08) - (s * (f32)area->value0C)) + (f32)area->value02;
+    out[2].value00 = (s * (f32)area->value08) + (c * (f32)area->value0C) + (f32)area->value04;
+    out[3].value04 = ((c * (f32)area->value06) - (s * (f32)area->value0C)) + (f32)area->value02;
+    out[3].value00 = (s * (f32)area->value06) + (c * (f32)area->value0C) + (f32)area->value04;
 }
-#else
-INCLUDE_ASM("span_1000", func_8010A474);
-#endif
 
 #include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_span_1000_code_80107168.h"

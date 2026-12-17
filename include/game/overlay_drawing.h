@@ -2,6 +2,7 @@
 #define GAME_OVERLAY_DRAWING_H
 
 #include <ultra64.h>
+#include "game/mapped_calls.h"
 
 extern f32 D_80074F88;
 extern f32 D_80074FCC;
@@ -55,6 +56,5 @@ s32 func_8007EB04(s32);
 void func_8007EF1C(void *);
 void func_800AA3D0(u16);
 void func_800AA518(u32, u16);
-void func_800AB24C(void *, void *, void *, f32);
 
 #endif

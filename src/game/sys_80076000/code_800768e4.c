@@ -174,44 +174,34 @@ s32 func_80076E34(s32 arg0) {
     return var_s0;
 }
 
-#ifdef NON_MATCHING
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_80076000.h"
-s32 func_80076E9C(s32 arg0, u32 arg1, u32 arg2) {
-    s32 temp_s4;
-    s32 temp_v0;
-    s32 var_s2;
-    u32 var_a2;
-    u32 var_s1;
-    u32 var_s3;
+s32 func_80076E9C(s32 port, u32 destination, u32 length) {
+    s32 total;
+    s32 savedStatus;
+    u32 request;
+    u32 received;
 
-    var_s3 = arg1;
-    var_s1 = arg2;
-    var_s2 = 0;
-    temp_s4 = cartDisableInterrupts();
-    if (var_s1 != 0) {
-loop_2:
-        var_a2 = var_s1;
-        if (var_s1 > 0x8000U) {
-            var_a2 = 0x8000;
+    savedStatus = cartDisableInterrupts();
+    total = 0;
+    while (length != 0) {
+        request = length;
+        if (request > 0x8000) {
+            request = 0x8000;
         }
-        temp_v0 = func_80076BF0(0x505, arg0, (s32) var_a2, 0);
-        if (temp_v0 != 0) {
-            cartReadBlock(0xB1FF0000U, (u8 *)var_s3, (u32) temp_v0);
-            var_s3 += temp_v0;
-            var_s1 -= temp_v0;
-            var_s2 += temp_v0;
-            if (var_s1 != 0) {
-                goto loop_2;
-            }
+        received = func_80076BF0(0x505, port, request, 0);
+        if (received == 0) {
+            cartRestoreInterrupts(savedStatus);
+            return total;
         }
+        cartReadBlock(0xB1FF0000, (u8 *)destination, received);
+        destination += received;
+        length -= received;
+        total += received;
     }
-    cartRestoreInterrupts(temp_s4);
-    return var_s2;
+    cartRestoreInterrupts(savedStatus);
+    return total;
 }
-#else
-INCLUDE_ASM("span_1000", func_80076E9C);
-#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_80076000.h"
 s32 func_80076F60(s32 port, u32 source, u32 length) {

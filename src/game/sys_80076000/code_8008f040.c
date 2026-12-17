@@ -1,13 +1,3 @@
-#ifdef NON_MATCHING
-#include "ultra64.h"
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#include "span_1000/code_8008f4ec.h"
-#include "shared/bt_span_1000_code_8008011c.h"
-#include "shared/bt_span_1000_code_800f29f0.h"
-#endif
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
@@ -68,6 +58,11 @@ INCLUDE_RODATA("span_1000", D_80071C68);
 INCLUDE_RODATA("span_1000", D_80071C6C);
 INCLUDE_DATA("span_1000", D_80071C70);
 #ifdef NON_MATCHING
+#include "ultra64.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 void func_8008F248(void *arg0, s32 arg1, u16 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
     f32 sp10;
     f32 sp14;

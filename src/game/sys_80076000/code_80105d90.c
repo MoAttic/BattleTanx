@@ -1,11 +1,4 @@
 #include "game/render_calls.h"
-#ifdef NON_MATCHING
-#include "ultra64.h"
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#endif
 #include "include_asm.h"
 
 #include <ultra64.h>
@@ -56,6 +49,9 @@ void func_80105D90(void *context, u8 *text, s32 lineCount, s32 lineHeight, s32 l
 }
 
 #ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800e9538.h"
 void func_80105F24(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     f32 var_f0;
     s32 var_a0;

@@ -138,7 +138,7 @@ void matrixMultiply3x3(f32 first[4][4], f32 second[4][4], f32 output[4][4]) {
     }
 }
 #include "game/sys_80076000.h"
-static inline void setIdentity(f32 matrix[4][4]) {
+static inline void setIdentity(f32 matrix[4][4], const f32 *one) {
     s32 row;
     s32 column;
     for (row = 0; row < 4; row++) {
@@ -146,7 +146,7 @@ static inline void setIdentity(f32 matrix[4][4]) {
             if (row != column) {
                 matrix[row][column] = 0.0f;
             } else {
-                matrix[row][column] = D_800730C4;
+                matrix[row][column] = *one;
             }
         }
     }
@@ -161,7 +161,7 @@ void func_800A8034(f32 src[4][4], f32 view[4][4], f32 eye[3], f32 at[3]) {
     at[0] = eye[0] + src[2][0];
     at[1] = eye[1] + src[2][1];
     at[2] = eye[2] + src[2][2];
-    setIdentity(view);
+    setIdentity(view, &D_800730C4);
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 3; j++) {
             if (i == 1) {
@@ -204,86 +204,31 @@ void func_800A823C(f32 matrix[4][4], f32 x, f32 y, f32 z) {
     matrix[2][2] *= z;
 }
 
-#ifdef NON_MATCHING
 void func_800A82B8(EffectMatrix16 *target, EffectMatrix16 *matrix, u16 angle) {
-    struct {
-        f32 sp10;
-        f32 sp14;
-        u8 reserved18[0x8];
-        f32 sp20;
-        f32 sp24;
-    } local;
-    EffectMatrix16 *var_a0_2;
-    EffectMatrix16 *var_v1_2;
-    f32 *var_a0;
-    f32 *var_a2;
-    f32 *var_a3;
-    f32 *var_t1;
-    f32 temp_f0;
-    f32 temp_f20;
-    f32 temp_f2;
-    f32 temp_f4;
-    s32 temp_s0;
-    s32 var_a1;
-    s32 var_a1_2;
-    s32 var_a3_2;
-    s32 var_v1;
-
-    var_a1 = 0;
-    var_a3 = &local.sp10;
-    var_t1 = var_a3;
-    do {
-        var_v1 = 0;
-        var_a0 = var_a3;
-loop_2:
-        if (var_a1 == var_v1) {
-            *var_t1 = D_800730C8;
-        } else {
-            *var_a0 = 0.0f;
+    f32 (*src)[4] = target->m;
+    f32 (*dst)[4] = matrix->m;
+    f32 rot[4][4];
+    f32 c;
+    f32 s;
+    s32 i;
+    s32 j;
+    setIdentity(rot, &D_800730C8);
+    c = func_800F3B40(angle);
+    s = func_800F3AE0(angle);
+    rot[0][1] = s;
+    rot[0][0] = c;
+    rot[1][1] = c;
+    rot[1][0] = -s;
+    for (j = 0; j < 3; j++) {
+        for (i = 0; i < 3; i++) {
+            dst[i][j] = src[i][0] * rot[0][j] + src[i][1] * rot[1][j] + src[i][2] * rot[2][j];
         }
-        var_v1 += 1;
-        var_a0 += 1;
-        if (var_v1 < 4) {
-            goto loop_2;
-        }
-        var_t1 += 5;
-        var_a1 += 1;
-        var_a3 += 4;
-    } while (var_a1 < 4);
-    temp_s0 = angle & 0xFFFF;
-    temp_f20 = func_800F3B40(temp_s0);
-    temp_f0 = func_800F3AE0(temp_s0);
-    var_a3_2 = 0;
-    var_a2 = &local.sp10;
-    local.sp14 = temp_f0;
-    local.sp10 = temp_f20;
-    local.sp24 = temp_f20;
-    local.sp20 = -temp_f0;
-    do {
-        var_a1_2 = 0;
-        var_v1_2 = target;
-        var_a0_2 = matrix;
-loop_10:
-        temp_f2 = var_v1_2->m[0][2] * (*(f32 *)((u8 *)(var_a2) + 0x20));
-        temp_f4 = (var_v1_2->m[0][0] * (*(f32 *)((u8 *)(var_a2) + 0))) + (var_v1_2->m[0][1] * (*(f32 *)((u8 *)(var_a2) + 0x10)));
-        var_v1_2 += 0x10;
-        var_a1_2 += 1;
-        var_a0_2->m[0][var_a3_2] = temp_f4 + temp_f2;
-        var_a0_2 += 0x10;
-        if (var_a1_2 < 3) {
-            goto loop_10;
-        }
-        var_a3_2 += 1;
-        var_a2 += 1;
-    } while (var_a3_2 < 3);
-    matrix->m[0][3] = target->m[0][3];
-    matrix->m[1][3] = target->m[1][3];
-    matrix->m[2][3] = target->m[2][3];
-    matrix->m[3][3] = target->m[3][3];
-    matrix->m[3][2] = target->m[3][2];
-    matrix->m[3][1] = target->m[3][1];
-    matrix->m[3][0] = target->m[3][0];
+    }
+    dst[0][3] = src[0][3];
+    dst[1][3] = src[1][3];
+    dst[2][3] = src[2][3];
+    dst[3][3] = src[3][3];
+    dst[3][2] = src[3][2];
+    dst[3][1] = src[3][1];
+    dst[3][0] = src[3][0];
 }
-#else
-INCLUDE_ASM("span_1000", func_800A82B8);
-#endif
