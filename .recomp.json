@@ -1,0 +1,24 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "BattleTanx",
+  "wikidata": "Q2891778",
+  "system": "N64",
+  "type": "decomp",
+  "project": "BattleTanxDecomp",
+  "status": "in-progress",
+  "toolchain": "CakeUnbakeFramework",
+  "approach": "Matching C decompilation of the Nintendo 64 ROM using GCC 2.7.2 and IDO 7.1.",
+  "original": {
+    "region": "USA",
+    "revision": "Rev 0",
+    "serial": "NUS-NBXE-USA",
+    "sha1": "535860d941738ac1210c20a9b80114fea0e0ff17"
+  },
+  "maintainers": [
+    {
+      "name": "mo",
+      "link": "https://itsmo.me"
+    }
+  ],
+  "notes": "Matching decompilation of BattleTanx (USA) for Nintendo 64."
+}
