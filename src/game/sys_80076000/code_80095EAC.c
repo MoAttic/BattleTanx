@@ -15,7 +15,7 @@ s32 func_80095EAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 key)
 }
 
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 
 s32 func_80095F30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 sp28;
@@ -143,7 +143,7 @@ INCLUDE_ASM("span_1000", func_80095F30);
 #endif
 
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 
 s32 func_800962B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     s32 sp28;

@@ -3,17 +3,17 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "span_1000/code_8008F4EC.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #endif
 #include "include_asm.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
@@ -411,8 +411,8 @@ void func_800ED5C8(void *arg0, s32 unused1, void *arg2) {
 #else
 INCLUDE_ASM("span_1000", func_800ED5C8);
 #endif
-#include "shared/bt_span_1000_code_800A27D0.h"
-#include "shared/bt_span_1000_code_800EC380.h"
+#include "shared/bt_span_1000_code_800a27d0.h"
+#include "shared/bt_span_1000_code_800ec380.h"
 
 
 
@@ -427,7 +427,7 @@ INCLUDE_ASM("span_1000", func_800ED5C8);
 
 
 
-#include "span_1000/code_800EC410.h"
+#include "span_1000/code_800ec410.h"
 
 
              /* extern */
@@ -482,7 +482,7 @@ void func_800ED8C0(Unknown800ED8C0 *position, s32 variant) {
     }
 }
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
 
 

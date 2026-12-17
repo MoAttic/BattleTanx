@@ -1,7 +1,7 @@
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "game/ai_commands.h"
 #include "include_asm.h"
 #include "game/mapped_data.h"
@@ -10,7 +10,7 @@
 #include "shared/bt_unit.h"
 #include "shared/bt_player.h"
 #include "game/ai_commands.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 
 
@@ -263,7 +263,7 @@ f32 func_800E91AC(void *arg0) {
 
 #include "game/sys_80076000.h"
 #include "shared/bt_unit.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 f32 func_800E9200(struct ResetState *context)
 {
     f32 weight;

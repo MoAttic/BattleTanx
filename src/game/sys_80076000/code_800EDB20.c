@@ -2,13 +2,13 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_8008B1F0.h"
-#include "span_1000/code_8008F4EC.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 
 #include "game/offset_effect.h"
 
@@ -80,7 +80,7 @@ INCLUDE_ASM("span_1000", func_800EDC64);
 #endif
 
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 
 
 static void effectBuildColors(OffsetEffect *effect, Gfx *commands) {
@@ -331,32 +331,37 @@ block_7:
         (*(s32 *)((u8 *)(arg3) + 0)) = 1;
     }
 }
-#ifdef NON_MATCHING
+
+typedef struct EffectResponse {
+    s32 type;
+    u8 *data;
+} EffectResponse;
+
 void func_800EECA0(void *arg0, void *arg1, s32 arg2, s32 unused3, void *arg4) {
-    if ((arg2 == 0) && ((*(s32 *)((u8 *)(arg1) + 8)) == 0)) {
-        if (func_800E3470((*(CombatUnit **)((u8 *)(arg1) + 0xC))) != 0) {
+    EffectResponse *record = arg4;
+    EffectContact *contact = arg1;
+
+    if (arg2 == 0 && contact->header.kind == 0) {
+        if (func_800E3470(contact->unit) != 0) {
             if ((*(f32 *)((u8 *)(arg0) + 0x24)) < 0.0f) {
                 if (D_8033B630 != 0) {
-                    (*(s32 *)((u8 *)(arg4) + 0)) = 0xA;
-                    (*(s32 **)((u8 *)(arg4) + 4)) = &D_auto_8013957C;
+                    record->type = 0xA;
+                    record->data = &D_auto_8013957C;
                     return;
                 }
-                goto block_8;
+                goto finish;
             }
             if (D_8033B631 != 0) {
-                (*(s32 *)((u8 *)(arg4) + 0)) = 0xA;
-                (*(s32 **)((u8 *)(arg4) + 4)) = &D_801395B8;
+                record->type = 0xA;
+                record->data = &D_801395B8;
                 return;
             }
-            goto block_8;
+            goto finish;
         }
-block_8:
-        (*(s32 *)((u8 *)(arg4) + 0)) = 1;
+finish:
+        record->type = 1;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_800EECA0);
-#endif
 #ifdef NON_MATCHING
 void func_800EED5C(u8 *owner) {
     Vec3f offset;

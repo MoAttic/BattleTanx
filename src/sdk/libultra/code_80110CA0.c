@@ -1,7 +1,7 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_80110CA0.h"
-#include "shared/bt_span_1000_code_8011BD50.h"
+#include "shared/bt_span_1000_code_80110ca0.h"
+#include "shared/bt_span_1000_code_8011bd50.h"
 #include "span_1000/code_80077930.h"
 #include "sdk/libultra.h"
 /* Shuts down the active view and returns the final teardown result. */

@@ -7,7 +7,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800ABFD0.h"
+#include "shared/bt_span_1000_code_800abfd0.h"
 s32 func_8007C58C(s32 state) {
     u16 result;
     switch (state) {
@@ -72,7 +72,7 @@ void func_8007C6C4(void) {
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_8007A470.h"
+#include "span_1000/code_8007a470.h"
 s32 func_8007C6D8(void) {
     u32 mode = D_801B4ABC->unk0;
 
@@ -83,8 +83,8 @@ s32 func_8007C6D8(void) {
     }
     return 0;
 }
-#include "span_1000/code_8007A470.h"
-#include "span_1000/code_800A51E8.h"
+#include "span_1000/code_8007a470.h"
+#include "span_1000/code_800a51e8.h"
 s32 func_8007C700(void)
 {
     u32 mode = D_801B4ABC->unk0;
@@ -96,8 +96,8 @@ s32 func_8007C700(void)
     return 0;
 }
 
-#include "span_1000/code_8007A470.h"
-#include "shared/bt_span_1000_code_8007C700.h"
+#include "span_1000/code_8007a470.h"
+#include "shared/bt_span_1000_code_8007c700.h"
 #include "game/sys_80076000.h"
 
 s32 func_8007C728(void) {

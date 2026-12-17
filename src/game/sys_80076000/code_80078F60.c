@@ -2,14 +2,14 @@
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_80078E30.h"
-#include "span_1000/code_80078E30.h"
+#include "shared/bt_span_1000_code_80078e30.h"
+#include "span_1000/code_80078e30.h"
 
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_80078E30.h"
+#include "shared/bt_span_1000_code_80078e30.h"
 #include <ultra64.h>
-#include "span_1000/code_80078E30.h"
+#include "span_1000/code_80078e30.h"
 #include "game/sys_80076000.h"
 
 /* This entry returns the address without reading the object. */
@@ -213,7 +213,7 @@ void func_800792C8(void *state) {
 INCLUDE_ASM("span_1000", func_800792C8);
 #endif
 
-#include "shared/bt_span_1000_code_80078E30.h"
+#include "shared/bt_span_1000_code_80078e30.h"
 
 
 
@@ -228,7 +228,7 @@ INCLUDE_ASM("span_1000", func_800792C8);
 
 
 
-#include "span_1000/code_80078E30.h"
+#include "span_1000/code_80078e30.h"
 
 
                       /* extern */

@@ -3,7 +3,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 f32 func_800F3AE0(u32 angle) {
     u32 index = (angle & 0xFFFF) >> 8;
     u32 next = index + 1;
@@ -18,24 +18,20 @@ f32 func_800F3B40(u32 angle) {
     return base + (D_80139620[next] - base) * (f32)(s32)(angle & 0xFF) * D_80074F54;
 }
 
-#ifdef NON_MATCHING
-s32 func_800F3BA8(f32 arg0) {
-    s32 temp_v1;
-    s32 var_a0;
+s32 func_800F3BA8(f32 radians) {
+    u32 angle;
+    u16 result;
 
-    temp_v1 = func_800F3BE4(arg0) + 0x4000;
-    var_a0 = temp_v1;
-    if ((u32) (temp_v1 & 0xFFFF) <= 0x8000U) {
-        var_a0 = 0x8000 - temp_v1;
+    angle = func_800F3BE4(radians) + 0x4000;
+    result = angle;
+    if ((angle & 0xFFFF) <= 0x8000U) {
+        result = 0x8000 - angle;
     }
-    return var_a0 & 0xFFFF;
+    return result & 0xFFFF;
 }
-#else
-INCLUDE_ASM("span_1000", func_800F3BA8);
-#endif
 
 #ifdef NON_MATCHING
-u16 func_800F3BE4(f32 radians) {
+s32 func_800F3BE4(f32 radians) {
     u32 index = 0;
     u32 step;
     f32 base;
@@ -52,7 +48,7 @@ u16 func_800F3BE4(f32 radians) {
     }
     base = D_80139720[index];
     fraction = (base - radians) * D_80074F60 / (base - D_80139720[index + 1]);
-    return (index << 8) + (u32)fraction;
+    return (u16)((index << 8) + (u32)fraction);
 }
 #else
 INCLUDE_ASM("span_1000", func_800F3BE4);

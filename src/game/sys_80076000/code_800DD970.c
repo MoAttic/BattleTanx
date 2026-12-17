@@ -1,8 +1,8 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 
 
 
@@ -27,9 +27,9 @@ EffectKind0A *func_800DD970(f32 *pos, s32 arg)
     return effect;
 }
 
-#include "shared/bt_span_1000_code_800DAD5C.h"
+#include "shared/bt_span_1000_code_800dad5c.h"
 #include <ultra64.h>
-#include "span_1000/code_800D455C.h"
+#include "span_1000/code_800d455c.h"
 
 /* func_800DD970 allocates 32 bytes, clears completion, copies two
  * coordinates, supplies the third, and stores its second argument. */
@@ -107,7 +107,7 @@ void func_800DDA08(u32 size, NavigationMesh *mesh, s32 index) {
 INCLUDE_ASM("span_1000", func_800DDA08);
 #endif
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E0B00.h"
+#include "span_1000/code_800e0b00.h"
 u32 func_800DDB94(void)
 {
     u8 previous = D_80135820;

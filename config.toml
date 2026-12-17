@@ -51,6 +51,9 @@ toolchain = "ido-7.1"
 [file."src/game/sys_80076000/code_800E99D4.c"]
 toolchain = "ido-7.1"
 
+[file."src/sdk/libgcc/code_80125450.c"]
+toolchain = "gcc-2.8.1-sn64"
+
 [file."src/sdk/libm/code_8011D190.c"]
 toolchain = "gcc-2.7.2-kmc"
 cflags = ["-ffast-math"]
@@ -575,3 +578,6 @@ toolchain = "ido-7.1"
 toolchain = "ido-7.1"
 cflags = ["-O3"]
 omit = ["-O2"]
+
+[file."src/sdk/libultra/audio_copy.c"]
+toolchain = "ido-7.1"

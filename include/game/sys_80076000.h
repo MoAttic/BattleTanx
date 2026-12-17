@@ -1,6 +1,6 @@
 #include "shared/bt_records.h"
-#include "shared/bt_span_1000_code_800EC380.h"
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_800ec380.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 #include "shared/bt_unit.h"
 #include "shared/bt_ai_team.h"
 struct ResetState;
@@ -9,16 +9,16 @@ struct CombatUnit;
 #define GAME_SYS_80076000_H
 
 #include <ultra64.h>
-#include "shared/bt_span_1000_code_800A8940.h"
-#include "shared/bt_span_1000_code_8007C700.h"
-#include "shared/bt_span_1000_code_800A9FC4.h"
-#include "shared/bt_span_1000_code_80091A60.h"
-#include "shared/bt_span_1000_code_800824E4.h"
-#include "shared/bt_span_1000_code_800D1AD0.h"
+#include "shared/bt_span_1000_code_800a8940.h"
+#include "shared/bt_span_1000_code_8007c700.h"
+#include "shared/bt_span_1000_code_800a9fc4.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_span_1000_code_800824e4.h"
+#include "shared/bt_span_1000_code_800d1ad0.h"
 #include "sdk/libultra.h"
-#include "span_1000/code_8007A470.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
-#include "shared/bt_span_1000_code_800DAD5C.h"
+#include "span_1000/code_8007a470.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
+#include "shared/bt_span_1000_code_800dad5c.h"
 
 extern s32 D_801502E0;
 
@@ -76,14 +76,14 @@ extern u64 D_801257A0;
 extern f32 D_801257B0;
 extern u64 D_801B4AC8;
 
-#include "span_1000/code_800A6864.h"
+#include "span_1000/code_800a6864.h"
 
 extern u8 D_802DF344[];
 
 extern void func_800A6E30(EffectKind15 *node, u8 player);
 
 #include "shared/bt_gfx.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 extern s32 func_800AB690(void);
 extern s32 func_800A942C(void);
 extern s32 func_800A9484(s32);
@@ -986,8 +986,8 @@ extern u8 D_801335E8[];
 void func_800BFFC8(Gfx **list);
 
 #include "shared/bt_common_types_d507c48987bb.h"
-#include "shared/bt_span_1000_code_800E5328.h"
-#include "shared/bt_span_1000_code_800E21E4.h"
+#include "shared/bt_span_1000_code_800e5328.h"
+#include "shared/bt_span_1000_code_800e21e4.h"
 extern void func_80109268(AreaBox *box, s32 x, s32 y, s32 minA, s32 maxA, s32 minB, s32 maxB, u16 flags);
 extern f32 D_80072120;
 extern f32 D_80072124;

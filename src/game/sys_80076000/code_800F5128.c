@@ -4,13 +4,13 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
 #endif
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_800F45C8.h"
-#include "span_1000/code_800F45C8.h"
+#include "shared/bt_span_1000_code_800f45c8.h"
+#include "span_1000/code_800f45c8.h"
 
 /* func_800F5128 -- shifts seventeen fresh bits from func_800F58F0 into D_8035CD24. */
 
@@ -53,7 +53,7 @@ void func_800F5178(void) {
 
 #ifdef NON_MATCHING
 #include <ultra64.h>
-#include "span_1000/code_800F45C8.h"
+#include "span_1000/code_800f45c8.h"
 #include "game/frame_state.h"
 
 void func_800F5264(s32 arg0) {
@@ -228,7 +228,7 @@ int func_800F58A0(u32 value) {
     } while (low < high);
     return low - 1;
 }
-#include "shared/bt_span_1000_code_800F45C8.h"
+#include "shared/bt_span_1000_code_800f45c8.h"
 
 int func_800F58F0(void) {
     u32 temp_v0;
@@ -245,7 +245,7 @@ INCLUDE_ASM("span_1000", func_800F5954);
 #ifdef NON_MATCHING
 #include "game/cart_boot.h"
 #include "shared/bt_rom_assets.h"
-#include "span_1000/code_8007A470.h"
+#include "span_1000/code_8007a470.h"
 
 
 void func_800F5960(void) {
@@ -3944,7 +3944,7 @@ INCLUDE_ASM("span_1000", func_800FFB58);
 #endif
 
 #ifdef NON_MATCHING
-#include "span_1000/code_800ABFD0.h"
+#include "span_1000/code_800abfd0.h"
 
 void func_800FFF78(void) {
     s32 sp44;
@@ -4098,7 +4098,7 @@ INCLUDE_ASM("span_1000", func_800FFF78);
 #ifdef NON_MATCHING
 #include "shared/bt_unit.h"
 #include "shared/bt_player.h"
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 
 void func_80100550(s32 views) {
     s32 i, j, k, players, x, y;

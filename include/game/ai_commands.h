@@ -2,7 +2,7 @@
 #define GAME_AI_COMMANDS_H
 
 #include "shared/bt_ai_team.h"
-#include "shared/bt_span_1000_code_800D1AD0.h"
+#include "shared/bt_span_1000_code_800d1ad0.h"
 
 typedef struct SelectionState {
     u8 reserved[24];

@@ -1,7 +1,7 @@
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_80107168.h"
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
 /* Does nothing and returns nothing: the whole interval is a bare `jr $ra` and its
  * empty delay slot, so there is no data touched and no type to fix. */

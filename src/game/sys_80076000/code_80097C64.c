@@ -2,13 +2,13 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include <ultra64.h>
 #include "game/mapped_data.h"
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 
 #include "include_asm.h"
 
@@ -90,7 +90,7 @@ INCLUDE_ASM("span_1000", func_80097C64);
 #include "shared/bt_player.h"
 #include "shared/bt_menu_render.h"
 #include "shared/bt_callback_control.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 
 static void unitStopSound(s32 *handle) {
     if (*handle != -1) {
@@ -212,8 +212,8 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
 INCLUDE_ASM("span_1000", func_80097DD0);
 #endif
 #ifdef NON_MATCHING
-#include "span_1000/code_8008F4EC.h"
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 
 typedef struct DamageShield {
     EffectHeader header;
@@ -1261,8 +1261,8 @@ INCLUDE_ASM("span_1000", func_80099D90);
 #endif
 #ifdef NON_MATCHING
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 #include <ultra64.h>
 #include "shared/bt_span_1000_code_80094704.h"
 void func_8009A22C(ButtonBinding *arg0, u32 arg1) {

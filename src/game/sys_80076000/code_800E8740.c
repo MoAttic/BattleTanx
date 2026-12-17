@@ -1,14 +1,14 @@
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "game/ai_commands.h"
-#include "shared/bt_span_1000_code_800A6864.h"
+#include "shared/bt_span_1000_code_800a6864.h"
 #include "include_asm.h"
 #include "game/mapped_data.h"
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 f32 func_800E8740(struct ResetState *context)
 {
     return 1.0f - aiEvaluateScore(context, 0x2001);
@@ -28,7 +28,7 @@ INCLUDE_RODATA("span_1000", D_8007480C);
 INCLUDE_RODATA("span_1000", D_80074810);
 INCLUDE_RODATA("span_1000", D_80074814);
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 #include <ultra64.h>
 
 void func_800E8768(DmaRegion *arg0) {

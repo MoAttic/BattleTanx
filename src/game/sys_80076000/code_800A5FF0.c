@@ -3,7 +3,7 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #endif
 #include "include_asm.h"
 
@@ -317,9 +317,9 @@ PlayerRecord *playerGetRecord(u16 index) {
 }
 #include "game/sys_80076000.h"
 #include "shared/audio_callbacks.h"
-#include "shared/bt_span_1000_code_800A5050.h"
+#include "shared/bt_span_1000_code_800a5050.h"
 #include <ultra64.h>
-#include "span_1000/code_800A51E8.h"
+#include "span_1000/code_800a51e8.h"
 
               /* size 0x0 */
 

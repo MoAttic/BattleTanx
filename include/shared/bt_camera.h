@@ -1,7 +1,7 @@
 #ifndef BT_CAMERA_H
 #define BT_CAMERA_H
 #include "shared/bt_gfx.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 typedef struct AttachedCamera {
     EffectHeader header;
     Vec3f *eyeOffset, *previousOffset;

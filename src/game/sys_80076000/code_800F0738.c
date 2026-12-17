@@ -2,18 +2,18 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "span_1000/code_8008F4EC.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "span_1000/code_800e9538.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_unit.h"
-#include "span_1000/code_8008F4EC.h"
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 static inline void releaseGate(EffectKind21 *effect)
 {
     SceneObject *object = &func_800821C0()->objects[effect->slot];
@@ -205,8 +205,8 @@ void func_800F0B60(EffectKind21 *effect, void *sender, void *input) {
 #else
 INCLUDE_ASM("span_1000", func_800F0B60);
 #endif
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
 void func_800F0CF0(EffectKind21 *effect, void *sender, u32 message, void *input, PositionReport *report)
 {
@@ -452,9 +452,9 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
 #else
 INCLUDE_ASM("span_1000", func_800F0FD8);
 #endif
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 
 
 
@@ -667,7 +667,7 @@ s32 func_800F1DC4(Unknown800F1DC4 *a, Unknown800F1DC4 *b, s32 arg2, s32 arg3, u8
     effect->value26 = arg4;
     return 0;
 }
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 
 void func_800F1E74(Unknown800F1DC4 *origin) {
     Unknown800F1DC4 velocity;

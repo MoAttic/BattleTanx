@@ -3,7 +3,7 @@
 #include <ultra64.h>
 #include "shared/bt_gfx.h"
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8007EBA0.h"
+#include "shared/bt_span_1000_code_8007eba0.h"
 void frameSetOverlayEnvColor(u8 color[4])
 {
     FrameState *frame = frameGetState();

@@ -2,7 +2,7 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "game/frame_lists.h"
 #include "include_asm.h"
 
@@ -10,7 +10,7 @@
 
 #ifdef NON_MATCHING
 #include "game/cart_boot.h"
-#include "shared/bt_span_1000_code_8007C700.h"
+#include "shared/bt_span_1000_code_8007c700.h"
 #include "shared/bt_span_1000_code_80114520.h"
 
 void func_8007D4E8(void) {

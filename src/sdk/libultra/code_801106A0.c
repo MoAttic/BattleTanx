@@ -2,11 +2,11 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_801106A0.h"
+#include "shared/bt_span_1000_code_801106a0.h"
 #include <ultra64.h>
 
 /* Canonical first argument is the O32 source-address word. Fast paths use
@@ -170,7 +170,7 @@ backward_bytes:
 }
 #else
 #endif
-#include "shared/bt_span_1000_code_801106A0.h"
+#include "shared/bt_span_1000_code_801106a0.h"
 
               /* size 0x0 */
 
@@ -229,7 +229,7 @@ void func_801109C0(void *arg0, s32 arg1, s32 unused2, s32 arg3) {
 #else
 INCLUDE_ASM("span_1000", func_801109C0);
 #endif
-#include "shared/bt_span_1000_code_801106A0.h"
+#include "shared/bt_span_1000_code_801106a0.h"
 
               /* size 0x0 */
 

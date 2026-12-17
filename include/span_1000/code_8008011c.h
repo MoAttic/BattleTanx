@@ -1,5 +1,5 @@
 #include <ultra64.h>
-#include "shared/bt_span_1000_code_800824E4.h"
+#include "shared/bt_span_1000_code_800824e4.h"
 #pragma once
 
 #include "shared/bt_gfx.h"

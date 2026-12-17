@@ -2,7 +2,7 @@
 #define GAME_SYS_8011C210_H
 
 #include "shared/audio_callbacks.h"
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #pragma once
 
 extern void func_8011B60C(unsigned char *, short *, int);

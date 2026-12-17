@@ -2,17 +2,17 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
 #include "shared/bt_unit.h"
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 #include "shared/bt_player.h"
-#include "span_1000/code_8007EBA0.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8007eba0.h"
+#include "span_1000/code_8008f4ec.h"
 s32 func_8009FB8C(CombatUnit *unit) {
     s32 var_v0;
 
@@ -41,7 +41,7 @@ u8 func_8009FBE4(CombatUnit *unit) {
 }
 
 #include <ultra64.h>
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
@@ -200,8 +200,8 @@ s32 func_8009FEE0(Unknown800A75EC *entity, s32 a, s32 b, u16 angle) {
 #else
 INCLUDE_ASM("span_1000", func_8009FEE0);
 #endif
-#include "shared/bt_span_1000_code_8007A470.h"
-#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_8007a470.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 
 s32 func_800A0134(Unknown800A75EC *entity)
 {

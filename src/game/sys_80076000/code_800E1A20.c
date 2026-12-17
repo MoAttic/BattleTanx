@@ -2,10 +2,10 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
-#include "shared/bt_span_1000_code_800E0B00.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
+#include "shared/bt_span_1000_code_800e0b00.h"
+#include "span_1000/code_8008f4ec.h"
 #include "include_asm.h"
 
 f32 unitDistanceToPoint(CombatUnit *unit, f32 *point) {
@@ -24,7 +24,7 @@ f32 unitDistanceToPoint(CombatUnit *unit, f32 *point) {
     offset[0] = z;
     return func_800E0BC4(offset);
 }
-#include "span_1000/code_800DDA08.h"
+#include "span_1000/code_800dda08.h"
 
 typedef struct NavigationItem {
     EffectHeader header;
@@ -97,7 +97,7 @@ INCLUDE_ASM("span_1000", func_800E1D34);
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800E0B00.h"
+#include "shared/bt_span_1000_code_800e0b00.h"
 #include "span_1000/code_80097038.h"
 
 typedef struct Record800E1D40A {
@@ -279,7 +279,7 @@ block_13:
 INCLUDE_ASM("span_1000", func_800E1F14);
 #endif
 
-#include "shared/bt_span_1000_code_800E0B00.h"
+#include "shared/bt_span_1000_code_800e0b00.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
@@ -325,7 +325,7 @@ s32 func_800E2110(void *arg0, s32 arg1) {
 #else
 INCLUDE_ASM("span_1000", func_800E2110);
 #endif
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 #include "game/sys_80076000.h"
 
 
@@ -508,7 +508,7 @@ block_50:
 INCLUDE_ASM("span_1000", func_800E21E4);
 #endif
 #include "shared/audio_callbacks.h"
-#include "shared/bt_span_1000_code_800E21E4.h"
+#include "shared/bt_span_1000_code_800e21e4.h"
 #include "shared/bt_unit.h"
 
               /* size 0x0 */
@@ -577,8 +577,8 @@ void func_800E26DC(CombatUnit *unit, u8 mode) {
     }
 }
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800E0B00.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800e0b00.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 s32 func_800E27E4(u16 angle, u16 reference) {
     u16 delta;
     if (angle > reference) {

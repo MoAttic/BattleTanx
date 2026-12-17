@@ -2,12 +2,12 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
 #include <ultra64.h>
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 
 
@@ -38,7 +38,7 @@ void func_800EAC48(s32 arg0) {
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 
 s32 func_800EAC80(s32 arg0) {
@@ -61,7 +61,7 @@ s32 func_800EACEC(struct ResetState *context)
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 
 s32 func_800EAD2C(struct ResetState *context) {
@@ -120,7 +120,7 @@ s32 func_800EAEA8(Unknown800E26DC_2 *context)
     func_800E99D4(context);
     return -1;
 }
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "game/sys_80076000.h"
 
 
@@ -157,7 +157,7 @@ void func_800EAFE4(s32 arg0) {
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 
 s32 func_800EB00C(s32 arg0) {
@@ -252,7 +252,7 @@ void func_800EB248(struct ResetState *arg0) {
     func_800EA93C(arg0, &D_auto_80136390);
 }
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 void func_800EB2A4(s32 arg0) {
     func_800EA93C(arg0, &D_801363E0);
@@ -329,8 +329,8 @@ s32 func_800EB4A4(void *context)
 }
 
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_80091A60.h"
-#include "span_1000/code_800E9538.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "span_1000/code_800e9538.h"
 
 
 s32 func_800EB4E4(struct ResetState *context) {
@@ -435,7 +435,7 @@ s32 func_800EB7AC(Unknown800E26DC_2 *context)
     return -1;
 }
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 void func_800EB818(s32 arg0) {
     func_800EA93C(arg0, &D_80136930);
@@ -470,9 +470,9 @@ void func_800EB8F8(s32 arg0) {
     func_800EA93C(arg0, &D_80136B00);
 }
 
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 
 s32 func_800EB920(s32 arg0) {
@@ -497,7 +497,7 @@ s32 func_800EB990(struct ResetState *context)
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 void func_800EB9D8(s32 arg0) {
     func_800EA93C(arg0, &D_80136D78);
@@ -527,7 +527,7 @@ s32 func_800EBA70(Unknown800E26DC_2 *context)
     return -1;
 }
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 void func_800EBAB8(struct ResetState *arg0) {
     func_800EA93C(arg0, &D_80137038);
@@ -554,8 +554,8 @@ void func_800EBB58(s32 arg0) {
 }
 
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800EB5E8.h"
-#include "span_1000/code_800E9538.h"
+#include "shared/bt_span_1000_code_800eb5e8.h"
+#include "span_1000/code_800e9538.h"
 
 s32 func_800EBB80(s32 arg0) {
     func_800E7448(arg0);
@@ -629,9 +629,9 @@ void func_800EBD4C(s32 arg0) {
     func_800EA93C(arg0, &D_80137398);
 }
 
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 
 s32 func_800EBD74(s32 arg0) {
@@ -669,9 +669,9 @@ void func_800EBE44(s32 arg0) {
     func_800EA93C(arg0, &D_801374A4);
 }
 
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 
 s32 func_800EBE6C(s32 arg0) {
@@ -744,9 +744,9 @@ void func_800EC05C(s32 arg0) {
     func_800EA93C(arg0, &D_80137670);
 }
 
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 
 s32 func_800EC084(s32 arg0) {
@@ -767,7 +767,7 @@ void func_800EC0D4(s32 arg0) {
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 
 
@@ -806,7 +806,7 @@ void func_800EC218(s32 arg0) {
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 
 
@@ -827,7 +827,7 @@ void func_800EC2C0(s32 arg0) {
     func_800EA93C(arg0, &D_auto_80137820);
 }
 
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "game/sys_80076000.h"
 
 

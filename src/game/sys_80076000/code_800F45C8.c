@@ -2,7 +2,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 void func_800F45C8(void)
 {
     u8 first;
@@ -300,7 +300,7 @@ INCLUDE_ASM("span_1000", func_800F4DFC);
 #ifdef NON_MATCHING
 #include "game/frame_state.h"
 #include "game/mapped_data.h"
-#include "shared/bt_span_1000_code_800F45C8.h"
+#include "shared/bt_span_1000_code_800f45c8.h"
 
 
 s32 func_800F4F60(u32 sourceSize, u8 *source, u32 destinationSize, u8 *destination) {

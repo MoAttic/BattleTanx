@@ -2,16 +2,16 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "span_1000/code_8008F4EC.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include "include_asm.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
-#include "shared/bt_span_1000_code_800F29F0.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 
@@ -23,7 +23,7 @@ void func_800F2010(EffectKind20 *arg0, s32 *arg1) {
 }
 
 #include "game/mapped_data.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 
 typedef struct Record800F2044A {
     u8 reserved00[0xC];
@@ -54,7 +54,7 @@ void *func_800F2044(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 #include "shared/audio_callbacks.h"
 #include "shared/bt_callback_state.h"
-#include "shared/bt_span_1000_code_800F01D0.h"
+#include "shared/bt_span_1000_code_800f01d0.h"
 #include "game/sys_80076000.h"
 
 
@@ -167,9 +167,9 @@ void func_800F2478(EffectKind17 *effect, void *sender, u32 event, s32 *index, vo
     }
 }
 
-#include "span_1000/code_800A6864.h"
+#include "span_1000/code_800a6864.h"
 #include "game/sys_80076000.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 int func_800F2614(EffectKind18 *arg0, s32 *arg1) {
     if (arg0->frame >= 0x10) {
         *arg1 = 2;
@@ -363,7 +363,7 @@ INCLUDE_ASM("span_1000", func_800F29F0);
 #endif
 
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
 typedef struct BouncingEffect {
     u8 prefix[12];
@@ -523,7 +523,7 @@ void func_800F2EFC(void *arg0) {
 #else
 INCLUDE_ASM("span_1000", func_800F2EFC);
 #endif
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 
 
 
@@ -531,7 +531,7 @@ INCLUDE_ASM("span_1000", func_800F2EFC);
 
 
 
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 
 
      /* extern */

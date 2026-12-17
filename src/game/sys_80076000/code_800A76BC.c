@@ -1,6 +1,6 @@
 #include <ultra64.h>
 #include "game/mapped_data.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 
 #include "include_asm.h"
 
@@ -94,7 +94,7 @@ void func_800A77D4(f32 matrix[4][4], f32 x, f32 y, f32 z, f32 sine, f32 cosine) 
     matrix[2][2] = cosine;
     matrix[0][2] = -sine;
 }
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include <ultra64.h>
 
 void func_800A7800(f32 matrix[4][4], u16 yaw, u16 pitch, u16 roll) {

@@ -4,7 +4,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 void func_800A30A8(void)
 {
     D_801260A0[0] = func_800F38F4() & 3;
@@ -25,7 +25,7 @@ void func_800A30A8(void)
 
 #ifdef NON_MATCHING
 #include "game/viewport_data.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 
 void func_800A31C0(void *arg0, void *arg1) {
     S *sp24;
@@ -424,7 +424,7 @@ void func_800A31C0(void *arg0, void *arg1) {
 #else
 INCLUDE_ASM("span_1000", func_800A31C0);
 #endif
-#include "shared/bt_span_1000_code_800A27D0.h"
+#include "shared/bt_span_1000_code_800a27d0.h"
 
 
 
@@ -445,9 +445,9 @@ INCLUDE_ASM("span_1000", func_800A31C0);
 
 
 
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 #include "span_1000/code_80097038.h"
-#include "span_1000/code_800A27D0.h"
+#include "span_1000/code_800a27d0.h"
 
 
                  /* extern */
@@ -629,10 +629,10 @@ loop_63:
 #else
 INCLUDE_ASM("span_1000", func_800A3DE0);
 #endif
-#include "shared/bt_span_1000_code_800A27D0.h"
-#include "span_1000/code_800A27D0.h"
+#include "shared/bt_span_1000_code_800a27d0.h"
+#include "span_1000/code_800a27d0.h"
 #include "shared/bt_callback_word.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 
 /* func_800A424C -- the camera a player record carries (no load: the argument plus 0x48). */
 AttachedCamera *func_800A424C(PlayerRecord *player) {

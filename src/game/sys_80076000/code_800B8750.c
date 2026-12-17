@@ -1,10 +1,10 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_800ABFD0.h"
+#include "shared/bt_span_1000_code_800abfd0.h"
 #include <ultra64.h>
 #include "shared/audio_callbacks.h"
 #include "shared/bt_menu_render.h"
-#include "span_1000/code_800ABFD0.h"
+#include "span_1000/code_800abfd0.h"
 #include "game/sys_80076000.h"
 
 

@@ -1,6 +1,6 @@
 #include "shared/audio_callbacks.h"
 #include <ultra64.h>
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #pragma once
 
 struct Unknown800E349C {

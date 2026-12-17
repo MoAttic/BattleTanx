@@ -3,7 +3,7 @@
 #ifdef NON_MATCHING
 #include "sdk/decoder.h"
 
-void func_8011B830(u8 *, void *, s32);
+void func_8011B830(void *, void *, s32);
 Acmd *func_8011FEBC(AudioSource *, s32, s32, s32, Acmd *);
 Acmd *func_8011F9E4(AudioSource *, s32, s32, s32, Acmd *);
 

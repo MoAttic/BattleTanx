@@ -1,9 +1,9 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_8011C150.h"
+#include "shared/bt_span_1000_code_8011c150.h"
 #include <ultra64.h>
 #include "sdk/libultra.h"
-#include "shared/bt_span_1000_code_8011D6D0.h"
+#include "shared/bt_span_1000_code_8011d6d0.h"
 
 struct ListNode;
 

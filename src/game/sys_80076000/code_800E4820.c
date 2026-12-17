@@ -3,7 +3,7 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #endif
 #include "include_asm.h"
 
@@ -72,7 +72,7 @@ void func_800E493C(s32 arg0) {
 INCLUDE_ASM("span_1000", func_800E493C);
 #endif
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 
 
 void func_800E4A18(s32 arg0) {
@@ -175,7 +175,7 @@ void func_800E4D44(Unknown800E4D44 *lists, s16 id)
     }
 }
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
 extern EffectKind11 *D_80135890;
 EffectKind11 *func_800E66BC(u16, AiTeam *);
@@ -241,7 +241,7 @@ void func_800E4DF8(void) {
 #else
 INCLUDE_ASM("span_1000", func_800E4DF8);
 #endif
-#include "shared/bt_span_1000_code_800E3BC0.h"
+#include "shared/bt_span_1000_code_800e3bc0.h"
 #include "shared/bt_rom_assets.h"
 /* func_800E5198 -- does nothing: the return and its empty delay slot. */
 
@@ -253,11 +253,11 @@ s32 func_800E51A0(s32 index)
     return D_80125A68[index].alternateStart != 0;
 }
 
-#include "shared/bt_span_1000_code_800E3BC0.h"
+#include "shared/bt_span_1000_code_800e3bc0.h"
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
 #include "shared/bt_unit.h"
-#include "span_1000/code_8007EBA0.h"
+#include "span_1000/code_8007eba0.h"
 
 void func_800E51B8(void) {
 }

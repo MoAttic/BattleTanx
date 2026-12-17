@@ -1,6 +1,6 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_8011BD50.h"
+#include "shared/bt_span_1000_code_8011bd50.h"
 #include "sdk/device_state.h"
 #include "game/sys_801121E0.h"
 /* __osSiRelAccess -- a wrapper that takes no arguments and calls osSendMesg with

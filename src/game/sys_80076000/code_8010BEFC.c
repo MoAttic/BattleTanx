@@ -1,6 +1,6 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
 
 
@@ -356,7 +356,7 @@ INCLUDE_ASM("span_1000", func_8010C450);
 #endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800A9FC4.h"
+#include "shared/bt_span_1000_code_800a9fc4.h"
 
 void func_8010C9E8(s32 unused, f32 (*v)[3]) {
     f32 one = D_8007558C;

@@ -3,11 +3,11 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_800e9538.h"
+#include "span_1000/code_8008f4ec.h"
 #endif
 #include "include_asm.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
@@ -86,7 +86,7 @@ void func_80093D50(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
 #else
 INCLUDE_ASM("span_1000", func_80093D50);
 #endif
-#include "span_1000/code_800A6864.h"
+#include "span_1000/code_800a6864.h"
 #include "game/sys_80076000.h"
 
 int func_80093EF8(EffectKind04 *arg0, s32 *arg1) {
@@ -99,7 +99,7 @@ int func_80093EF8(EffectKind04 *arg0, s32 *arg1) {
     *arg1 = 2;
 }
 
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 /* func_80093F34 -- does nothing.
  *
  * Two words: the return and an empty delay slot. The cartridge keeps the entry point, so

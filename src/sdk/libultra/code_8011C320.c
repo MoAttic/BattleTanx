@@ -3,8 +3,8 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "span_1000/code_8007963C.h"
+#include "span_1000/code_800e9538.h"
+#include "span_1000/code_8007963c.h"
 #include "game/sys_8011C210.h"
 #endif
 #include "include_asm.h"
@@ -39,7 +39,7 @@ void func_8011C320(ListNode *queue, void *sound) {
 #else
 INCLUDE_ASM("span_1000", func_8011C320);
 #endif
-#include "shared/bt_span_1000_code_8011C2B0.h"
+#include "shared/bt_span_1000_code_8011c2b0.h"
 
               /* size 0x0 */
 

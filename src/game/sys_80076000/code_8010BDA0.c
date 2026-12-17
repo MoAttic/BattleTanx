@@ -1,9 +1,9 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
-#include "span_1000/code_8008F4EC.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
+#include "span_1000/code_8008f4ec.h"
 
 
 

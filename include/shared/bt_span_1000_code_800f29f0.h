@@ -7,7 +7,7 @@ extern void func_800F3014(signed char arg0, signed char arg1, signed char arg2, 
 extern f32 func_800F3AE0(u32 angle);
 
 
-extern u16 func_800F3BE4(f32 radians);
+extern s32 func_800F3BE4(f32 radians);
 
 
 extern f32 func_800F3B40(u32 angle);

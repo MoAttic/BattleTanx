@@ -220,6 +220,8 @@ SECTIONS
         src/span_1000/80071BD0.c.o(.data.D_80071BE4);
         . = MAX(., 0xBE8);
         src/span_1000/80071BE8.c.o(.rodata.D_80071BE8 .rdata.D_80071BE8);
+        . = MAX(., 0xBF0);
+        src/game/sys_80076000/code_8008EC80.c.o(.rodata .rdata);
         . = MAX(., 0xC04);
         src/span_1000/80071BE8.c.o(.data.D_80071C04);
         . = MAX(., 0xC48);
@@ -1857,7 +1859,6 @@ SECTIONS
         src/span_1000/8008EC78.c.o(.data.D_8008EC78);
         . = MAX(., 0x1DC80);
         src/game/sys_80076000/code_8008EC80.c.o(.text);
-        src/game/sys_80076000/code_8008EC80.c.o(.rodata .rdata);
         . = MAX(., 0x1E040);
         src/game/sys_80076000/code_8008F040.c.o(.text);
         src/game/sys_80076000/effect_contact.c.o(.text);
@@ -2540,8 +2541,8 @@ SECTIONS
         src/sdk/libultra/code_8011B4A0_8011B7BC.c.o(.text);
         src/sdk/libultra/code_8011B4A0_8011B7BC.c.o(.rodata .rdata);
         . = MAX(., 0xAA830);
-        src/sdk/libultra/code_8011B4A0_8011B830.c.o(.text);
-        src/sdk/libultra/code_8011B4A0_8011B830.c.o(.rodata .rdata);
+        src/sdk/libultra/audio_copy.c.o(.text);
+        src/sdk/libultra/audio_copy.c.o(.rodata .rdata);
         . = MAX(., 0xAA8B0);
         src/sdk/libultra/code_8011B8B0.c.o(.text);
         src/sdk/libultra/code_8011B8B0.c.o(.rodata .rdata);
@@ -3979,7 +3980,7 @@ SECTIONS
         src/sdk/libultra/event_post.c.o(.bss .sbss COMMON);
         src/sdk/libultra/event_next.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011B4A0_8011B7BC.c.o(.bss .sbss COMMON);
-        src/sdk/libultra/code_8011B4A0_8011B830.c.o(.bss .sbss COMMON);
+        src/sdk/libultra/audio_copy.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011B8B0.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011B8F0.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011B920.c.o(.bss .sbss COMMON);

@@ -2,10 +2,10 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include "include_asm.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
@@ -46,7 +46,7 @@ void func_800A7C7C(f32 matrix[4][4], f32 v[3], f32 out[3])
     out[2] = v[0] * matrix[0][2] + v[1] * matrix[1][2] + v[2] * matrix[2][2];
 }
 
-#include "shared/bt_span_1000_code_800A7ABC.h"
+#include "shared/bt_span_1000_code_800a7abc.h"
 
 
 
@@ -182,7 +182,7 @@ void func_800A8034(f32 src[4][4], f32 view[4][4], f32 eye[3], f32 at[3]) {
 }
 
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800A7ABC.h"
+#include "shared/bt_span_1000_code_800a7abc.h"
 /* func_800A81F0 -- transposes the 3x3 part of a 4-float-row matrix into another. */
 
 void func_800A81F0(float src[][4], float dst[][4]) {

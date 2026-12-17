@@ -2,16 +2,16 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_800e9538.h"
+#include "span_1000/code_8008f4ec.h"
 #include "game/ai_commands.h"
-#include "span_1000/code_800E21E4.h"
+#include "span_1000/code_800e21e4.h"
 #include <ultra64.h>
 #include "game/ai_commands.h"
 #include "game/mapped_calls.h"
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8007A470.h"
-#include "shared/bt_span_1000_code_800E21E4.h"
+#include "shared/bt_span_1000_code_8007a470.h"
+#include "shared/bt_span_1000_code_800e21e4.h"
 #include "span_1000/code_80097038.h"
 
 #include "include_asm.h"
@@ -79,9 +79,9 @@ void func_800E5328(u16 teamCount, AiTeam *teams) {
 #else
 INCLUDE_ASM("span_1000", func_800E5328);
 #endif
-#include "shared/bt_span_1000_code_800E5328.h"
+#include "shared/bt_span_1000_code_800e5328.h"
 #include <ultra64.h>
-#include "span_1000/code_800E5328.h"
+#include "span_1000/code_800e5328.h"
 #include "game/sys_80076000.h"
 
 struct Rec;
@@ -262,8 +262,8 @@ INCLUDE_ASM("span_1000", func_800E5AB0);
 #endif
 
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8007A470.h"
-#include "shared/bt_span_1000_code_800E5328.h"
+#include "shared/bt_span_1000_code_8007a470.h"
+#include "shared/bt_span_1000_code_800e5328.h"
 #include "shared/bt_unit.h"
 
 
@@ -617,7 +617,7 @@ INCLUDE_ASM("span_1000", func_800E63F4);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_ai_team.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 
 EffectKind11 *func_800E66BC(u16 id, AiTeam *arg)
 {
@@ -727,7 +727,7 @@ INCLUDE_ASM("span_1000", func_800E6754);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 s32 func_800E6970(struct ResetState *context)
 {
     PlayerRecord *player = context->owner;
@@ -736,7 +736,7 @@ s32 func_800E6970(struct ResetState *context)
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 s32 func_800E69A4(struct ResetState *arg0) {
     func_800E3980(arg0->selection, arg0->unk18, arg0->unk1A, 1);
@@ -766,7 +766,7 @@ s32 func_800E6A30(void *arg0) {
     return -1;
 }
 
-#include "shared/bt_span_1000_code_800E5328.h"
+#include "shared/bt_span_1000_code_800e5328.h"
 
 s32 func_800E6A70(void) {
     return -1;
@@ -790,7 +790,7 @@ s32 func_800E6AAC(struct ResetState *context) {
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 s32 func_800E6B14(struct ResetState *arg0) {
     func_800E3554(arg0->selection + 0x18, arg0->unk18);
@@ -825,7 +825,7 @@ s32 func_800E6BBC(struct ResetState *context) {
     func_800E3980(selection->command, context->unk18, player->objectiveId, 0);
     return -1;
 }
-#include "shared/bt_span_1000_code_800E21E4.h"
+#include "shared/bt_span_1000_code_800e21e4.h"
 
 s32 func_800E6BF0(struct ResetState *context) {
     SelectionState *selection = context->selection;

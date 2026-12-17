@@ -86,7 +86,7 @@ s32 func_8009412C(f32 x, f32 z, ViewCone *probe)
     return sideDistance > 0.0f ? 1 : 2;
 }
 
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 

@@ -1,6 +1,6 @@
 #ifndef BT_NAVIGATION_MESH_H
 #define BT_NAVIGATION_MESH_H
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 typedef struct MeshCorner { u16 vertex; u16 neighbor; } MeshCorner;
 typedef struct NavigationMesh {
     u8 *end;

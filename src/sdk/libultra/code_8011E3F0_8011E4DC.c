@@ -2,8 +2,8 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "span_1000/code_8007963C.h"
+#include "span_1000/code_800e9538.h"
+#include "span_1000/code_8007963c.h"
 
 void func_8011E4DC(struct CallbackRecord *arg0, s32 arg1) {
     func_8011F7F0(arg0, func_8012059C, resamplerSetParameter, 1);

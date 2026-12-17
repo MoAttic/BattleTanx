@@ -3,16 +3,16 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "span_1000/code_8008F4EC.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "span_1000/code_800e9538.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #endif
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
-#include "span_1000/code_8008F4EC.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
+#include "span_1000/code_8008f4ec.h"
 
 static inline s32 spawnEffectKind08(Vec3f *position, Vec3f *direction, s16 arg2, s16 arg3, u16 arg4, f32 scale, s32 arg6,
                          u8 arg7, f32 arg8, s32 arg9)
@@ -380,7 +380,7 @@ void func_8008FB1C(Unknown8008FB1C *d, s32 *state) {
     }
     *state = 2;
 }
-#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 
 void func_8008FC9C(Unknown8008FC9C_1 *obj) {
     Unknown8008FC9C xf = D_80071C04;
@@ -475,7 +475,7 @@ void func_8008FD6C(QueryObject *object, s32 *state) {
 INCLUDE_ASM("span_1000", func_8008FD6C);
 #endif
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 
 void func_800902BC(f32 *arg0, s32 count) {
     s32 i;
@@ -566,10 +566,10 @@ void func_800905D8(s32 sound, f32 *position, s32 arg2, s32 arg3, s32 arg4, s32 a
 #else
 INCLUDE_ASM("span_1000", func_800905D8);
 #endif
-#include "shared/bt_span_1000_code_8008F248.h"
+#include "shared/bt_span_1000_code_8008f248.h"
 #include "shared/audio_callbacks.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
-#include "span_1000/code_8008F4EC.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
+#include "span_1000/code_8008f4ec.h"
 
 /* func_8008AD10: types.abi.declared: reuse existing C; propagated semantic conflicts remain named */
 /* func_80106D18: types.abi.declared: reuse existing C; propagated semantic conflicts remain named; types.abi.draft_words: complete O32 argument slots, including caller stack operands */

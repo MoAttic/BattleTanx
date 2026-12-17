@@ -2,17 +2,17 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include "game/ai_commands.h"
-#include "shared/bt_span_1000_code_800E0B00.h"
-#include "span_1000/code_800E21E4.h"
+#include "shared/bt_span_1000_code_800e0b00.h"
+#include "span_1000/code_800e21e4.h"
 #include "include_asm.h"
 #include "shared/bt_unit.h"
 
-#include "shared/bt_span_1000_code_800E5328.h"
+#include "shared/bt_span_1000_code_800e5328.h"
 #include <ultra64.h>
-#include "shared/bt_span_1000_code_800E0B00.h"
+#include "shared/bt_span_1000_code_800e0b00.h"
 
 
 
@@ -159,9 +159,9 @@ s32 func_800E6D58(void *arg0) {
 #else
 INCLUDE_ASM("span_1000", func_800E6D58);
 #endif
-#include "shared/bt_span_1000_code_800E5328.h"
+#include "shared/bt_span_1000_code_800e5328.h"
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 s32 func_800E6FA0(void) {
     return -1;
@@ -305,7 +305,7 @@ s32 func_800E7168(struct ResetState *context, s32 action) {
 INCLUDE_ASM("span_1000", func_800E7168);
 #endif
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 s32 func_800E72FC(struct ResetState *arg0) {
     func_80099D90(arg0->unit, 0);
@@ -313,7 +313,7 @@ s32 func_800E72FC(struct ResetState *arg0) {
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 s32 func_800E7320(struct ResetState *arg0) {
     func_800E7168(arg0, 8);
@@ -354,9 +354,9 @@ s32 func_800E73A4(struct ResetState *arg0) {
     return -1;
 }
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "shared/bt_unit.h"
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 
 s32 func_800E73BC(struct ResetState *arg0) {
     func_800E4494(arg0->unit);

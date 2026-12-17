@@ -2,13 +2,13 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_800A6864.h"
+#include "shared/bt_span_1000_code_800a6864.h"
 #include "shared/bt_player.h"
-#include "shared/bt_span_1000_code_800E9200.h"
-#include "shared/bt_span_1000_code_800E9B9C.h"
+#include "shared/bt_span_1000_code_800e9200.h"
+#include "shared/bt_span_1000_code_800e9b9c.h"
 #include <ultra64.h>
 
 
@@ -36,7 +36,7 @@
 
 
 
-#include "span_1000/code_8007EBA0.h"
+#include "span_1000/code_8007eba0.h"
 #include "span_1000/code_80097038.h"
 
 

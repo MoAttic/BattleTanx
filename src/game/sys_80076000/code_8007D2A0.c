@@ -39,7 +39,7 @@ INCLUDE_DATA("span_1000", D_800713C8);
 
 #include "game/mapped_data.h"
 #include "shared/bt_player.h"
-#include "span_1000/code_8007A470.h"
+#include "span_1000/code_8007a470.h"
 
 typedef struct Record8007D384A {
     u8 reserved00[0x218];

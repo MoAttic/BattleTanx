@@ -1,8 +1,8 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_800A6864.h"
+#include "shared/bt_span_1000_code_800a6864.h"
 #include <ultra64.h>
-#include "span_1000/code_800A6864.h"
+#include "span_1000/code_800a6864.h"
 
 struct Unknown800A76A0;
 

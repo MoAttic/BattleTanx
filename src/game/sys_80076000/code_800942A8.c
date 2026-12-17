@@ -1,11 +1,11 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "span_1000/code_8007EBA0.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "span_1000/code_8007eba0.h"
 
 s32 func_800942A8(f32 (*points)[2], s32 count, SceneView *view)
 {
@@ -139,7 +139,7 @@ s32 func_80094704(Unknown80094704 *a, Unknown80094704 *b, Unknown80094704 *point
     return off;
 }
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 
 s32 func_80094774(f32 *arg0, f32 *arg1) {
     f32 d[4];

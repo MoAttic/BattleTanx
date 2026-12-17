@@ -2,7 +2,7 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
 #include "include_asm.h"
 
@@ -706,7 +706,7 @@ void func_8009F544(Unknown8009F544 *contact)
 }
 #include "game/ai_commands.h"
 
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
 void func_8009F5BC(UnitReference *reference, f32 position[3]) {
     *(Vec3f *)position = *(Vec3f *)reference->unit->position;

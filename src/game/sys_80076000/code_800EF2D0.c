@@ -3,11 +3,11 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
-#include "span_1000/code_8008F4EC.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #endif
 #include "include_asm.h"
 
@@ -364,9 +364,9 @@ void func_800EFCA8(Unknown800EFCA8 *effect, s32 arg1, s32 arg2, Unknown800EFCA8_
         report->value04 = effect->value0C;
     }
 }
-#include "span_1000/code_8008F4EC.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
-#include "shared/bt_span_1000_code_8008011C.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 
 void func_800EFCD0(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0_3 *pos) {
     Unknown800EFCD0_2 *session;
@@ -458,7 +458,7 @@ void func_800EFE4C(void *arg0, s32 unused1, void *arg2) {
 INCLUDE_ASM("span_1000", func_800EFE4C);
 #endif
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_800824E4.h"
+#include "shared/bt_span_1000_code_800824e4.h"
 
 typedef struct SceneMarker {
     u8 prefix[12];

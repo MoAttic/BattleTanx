@@ -3,14 +3,14 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "span_1000/code_8008f4ec.h"
 #endif
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 void func_800F01D0(EffectKind21 *effect)
 {
     SceneObject *object = &func_800821C0()->objects[effect->slot];
@@ -21,8 +21,8 @@ void func_800F01D0(EffectKind21 *effect)
     }
 }
 
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 void func_800F0234(EffectKind21 *effect)
 {
     SceneObject *object;
@@ -138,7 +138,7 @@ INCLUDE_ASM("span_1000", func_800F03B4);
 #endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 

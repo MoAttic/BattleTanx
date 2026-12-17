@@ -3,11 +3,11 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include "game/ai_commands.h"
-#include "span_1000/code_800E21E4.h"
-#include "shared/bt_span_1000_code_800E9B9C.h"
+#include "span_1000/code_800e21e4.h"
+#include "shared/bt_span_1000_code_800e9b9c.h"
 #endif
 #include "include_asm.h"
 
@@ -137,7 +137,7 @@ INCLUDE_ASM("span_1000", func_800E3F90);
 #endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "span_1000/code_800E21E4.h"
+#include "span_1000/code_800e21e4.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
@@ -294,7 +294,7 @@ INCLUDE_ASM("span_1000", func_800E445C);
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
 #include "shared/bt_unit.h"
-#include "span_1000/code_8007EBA0.h"
+#include "span_1000/code_8007eba0.h"
 void func_800E4494(CombatUnit *unit)
 {
     PlayerRecord *entity;
@@ -408,7 +408,7 @@ void func_800E4660(CombatUnit *unit, void *effect, s32 unused, f32 *point) {
 #else
 INCLUDE_ASM("span_1000", func_800E4660);
 #endif
-#include "shared/bt_span_1000_code_800E3BC0.h"
+#include "shared/bt_span_1000_code_800e3bc0.h"
 
 /* func_800E480C -- does nothing.
  *

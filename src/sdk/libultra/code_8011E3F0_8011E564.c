@@ -1,6 +1,6 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_8011E3F0.h"
+#include "shared/bt_span_1000_code_8011e3f0.h"
 #include <ultra64.h>
 
 
@@ -10,8 +10,8 @@
 
 
 
-#include "shared/bt_span_1000_code_8011F7F0.h"
-#include "span_1000/code_8007963C.h"
+#include "shared/bt_span_1000_code_8011f7f0.h"
+#include "span_1000/code_8007963c.h"
 #include "sdk/libultra.h"
 
 

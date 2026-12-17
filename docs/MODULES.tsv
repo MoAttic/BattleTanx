@@ -273,13 +273,13 @@ rom	vram	bytes	symbol	module	body
 0x01B2C8	0x8008B2C8	452	func_8008B2C8	src/game/sys_80076000/code_8008ADE0.c	draft
 0x01B48C	0x8008B48C	480	func_8008B48C	src/game/sys_80076000/code_8008ADE0.c	C
 0x01B66C	0x8008B66C	560	func_8008B66C	src/game/sys_80076000/code_8008ADE0.c	draft
-0x01B89C	0x8008B89C	332	func_8008B89C	src/game/sys_80076000/code_8008ADE0.c	draft
+0x01B89C	0x8008B89C	332	func_8008B89C	src/game/sys_80076000/code_8008ADE0.c	C
 0x01B9E8	0x8008B9E8	1716	func_8008B9E8	src/game/sys_80076000/code_8008ADE0.c	C
 0x01C09C	0x8008C09C	576	func_8008C09C	src/game/sys_80076000/code_8008ADE0.c	draft
 0x01C2DC	0x8008C2DC	16	func_8008C2DC	src/game/sys_80076000/code_8008ADE0.c	C
 0x01C2EC	0x8008C2EC	1028	func_8008C2EC	src/game/sys_80076000/code_8008ADE0.c	draft
 0x01C6F0	0x8008C6F0	480	func_8008C6F0	src/game/sys_80076000/code_8008ADE0.c	draft
-0x01C8D0	0x8008C8D0	276	func_8008C8D0	src/game/sys_80076000/code_8008ADE0.c	draft
+0x01C8D0	0x8008C8D0	276	func_8008C8D0	src/game/sys_80076000/code_8008ADE0.c	C
 0x01C9E4	0x8008C9E4	972	func_8008C9E4	src/game/sys_80076000/code_8008ADE0.c	draft
 0x01CDB0	0x8008CDB0	196	func_8008CDB0	src/game/sys_80076000/code_8008ADE0.c	draft
 0x01CE74	0x8008CE74	40	func_8008CE74	src/game/sys_80076000/code_8008ADE0.c	C
@@ -297,7 +297,7 @@ rom	vram	bytes	symbol	module	body
 0x01E29C	0x8008E29C	484	func_8008E29C	src/game/sys_80076000/code_8008ADE0.c	draft
 0x01E480	0x8008E480	1824	func_8008E480	src/game/sys_80076000/code_8008ADE0.c	draft
 0x01EBA0	0x8008EBA0	216	func_8008EBA0	src/game/sys_80076000/code_8008ADE0.c	draft
-0x01EC80	0x8008EC80	388	func_8008EC80	src/game/sys_80076000/code_8008EC80.c	draft
+0x01EC80	0x8008EC80	388	func_8008EC80	src/game/sys_80076000/code_8008EC80.c	C
 0x01EE04	0x8008EE04	280	func_8008EE04	src/game/sys_80076000/code_8008EC80.c	draft
 0x01EF1C	0x8008EF1C	292	func_8008EF1C	src/game/sys_80076000/code_8008EC80.c	draft
 0x01F040	0x8008F040	520	func_8008F040	src/game/sys_80076000/code_8008F040.c	C
@@ -1249,7 +1249,7 @@ rom	vram	bytes	symbol	module	body
 0x07E75C	0x800EE75C	344	func_800EE75C	src/game/sys_80076000/code_800EDB20.c	draft
 0x07E8B4	0x800EE8B4	824	func_800EE8B4	src/game/sys_80076000/code_800EDB20.c	draft
 0x07EBEC	0x800EEBEC	180	func_800EEBEC	src/game/sys_80076000/code_800EDB20.c	C
-0x07ECA0	0x800EECA0	188	func_800EECA0	src/game/sys_80076000/code_800EDB20.c	draft
+0x07ECA0	0x800EECA0	188	func_800EECA0	src/game/sys_80076000/code_800EDB20.c	C
 0x07ED5C	0x800EED5C	252	func_800EED5C	src/game/sys_80076000/code_800EDB20.c	draft
 0x07EE58	0x800EEE58	456	func_800EEE58	src/game/sys_80076000/code_800EDB20.c	draft
 0x07F020	0x800EF020	252	func_800EF020	src/game/sys_80076000/code_800EDB20.c	draft
@@ -1316,7 +1316,7 @@ rom	vram	bytes	symbol	module	body
 0x083A24	0x800F3A24	188	func_800F3A24	src/game/sys_80076000/code_800F3A14.c	C
 0x083AE0	0x800F3AE0	96	func_800F3AE0	src/game/sys_80076000/code_800F3AE0.c	C
 0x083B40	0x800F3B40	104	func_800F3B40	src/game/sys_80076000/code_800F3AE0.c	C
-0x083BA8	0x800F3BA8	60	func_800F3BA8	src/game/sys_80076000/code_800F3AE0.c	draft
+0x083BA8	0x800F3BA8	60	func_800F3BA8	src/game/sys_80076000/code_800F3AE0.c	C
 0x083BE4	0x800F3BE4	296	func_800F3BE4	src/game/sys_80076000/code_800F3AE0.c	draft
 0x083D0C	0x800F3D0C	52	angleDistance	src/game/sys_80076000/code_800F3AE0.c	C
 0x083D40	0x800F3D40	1152	func_800F3D40	src/game/sys_80076000/code_800F3AE0.c	draft
@@ -1603,7 +1603,7 @@ rom	vram	bytes	symbol	module	body
 0x0AB60C	0x8011B60C	292	func_8011B60C	src/sdk/libultra/event_post.c	draft
 0x0AB730	0x8011B730	140	func_8011B730	src/sdk/libultra/event_next.c	C
 0x0AB7BC	0x8011B7BC	116	func_8011B7BC	src/sdk/libultra/code_8011B4A0_8011B7BC.c	C
-0x0AB830	0x8011B830	128	func_8011B830	src/sdk/libultra/code_8011B4A0_8011B830.c	draft
+0x0AB830	0x8011B830	128	func_8011B830	src/sdk/libultra/audio_copy.c	C
 0x0AB8B0	0x8011B8B0	64	func_8011B8B0	src/sdk/libultra/code_8011B8B0.c	C
 0x0AB8F0	0x8011B8F0	48	func_8011B8F0	src/sdk/libultra/code_8011B8F0.c	C
 0x0AB920	0x8011B920	64	func_8011B920	src/sdk/libultra/code_8011B920.c	C
@@ -1754,6 +1754,6 @@ rom	vram	bytes	symbol	module	body
 0x0B4350	0x80124350	1516	__divdi3	src/sdk/libgcc/code_80124350.c	draft
 0x0B4940	0x80124940	1400	__moddi3	src/sdk/libgcc/code_80124940.c	draft
 0x0B4EC0	0x80124EC0	1412	__udivdi3	src/sdk/libgcc/code_80124EC0.c	draft
-0x0B5450	0x80125450	72	__cmpdi2	src/sdk/libgcc/code_80125450.c	draft
+0x0B5450	0x80125450	72	__cmpdi2	src/sdk/libgcc/code_80125450.c	C
 0x0B5498	0x80125498	4	func_80125498	src/sdk/libgcc/code_80125450.c	fragment
 0x0B54A0	0x801254A0	176	__floatdisf	src/sdk/libgcc/code_801254A0.c	draft

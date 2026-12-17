@@ -3,7 +3,7 @@
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 void func_8007ACC4(void)
 {
     u64 now;

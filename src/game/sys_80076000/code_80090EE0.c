@@ -3,19 +3,19 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "span_1000/code_8008F4EC.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "span_1000/code_800e9538.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 #endif
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8008F248.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_8008f248.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include <ultra64.h>
 #include "span_1000/code_80077930.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 
 void func_80090EE0(void) {
     bzero((s32) D_802D5BA0, 0x17);
@@ -35,7 +35,7 @@ int func_80090F10(void) {
 }
 
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_externs.h"
 
 void func_80090F94(void *arg0) {
@@ -74,7 +74,7 @@ loop_9:
 INCLUDE_ASM("span_1000", func_80090F94);
 #endif
 
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
 
 
@@ -211,8 +211,8 @@ block_6:
 #else
 INCLUDE_ASM("span_1000", func_800913AC);
 #endif
-#include "shared/bt_span_1000_code_8008F248.h"
-#include "span_1000/code_8008F4EC.h"
+#include "shared/bt_span_1000_code_8008f248.h"
+#include "span_1000/code_8008f4ec.h"
 
 
 

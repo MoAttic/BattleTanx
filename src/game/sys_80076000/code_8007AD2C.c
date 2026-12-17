@@ -3,9 +3,9 @@
 #include "game/sys_80076000.h"
 #include "shared/audio_callbacks.h"
 #include "shared/bt_menu_render.h"
-#include "shared/bt_span_1000_code_8007A470.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "shared/bt_span_1000_code_8007a470.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 #include <ultra64.h>
 
 void func_8007AD2C(void) {
@@ -524,7 +524,7 @@ loop_23:
 #else
 INCLUDE_ASM("span_1000", debugHandleScreenshot);
 #endif
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 /* func_8007C298 -- does nothing.
  *
  * Two words: the return and an empty delay slot. The cartridge keeps the entry point, so
@@ -572,7 +572,7 @@ block_5:
 INCLUDE_ASM("span_1000", func_8007C2A0);
 #endif
 
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 /* func_8007C33C -- returns 11.
  *
  * A bare constant. What the eleven counts is not visible from here, so it is left as the number

@@ -3,7 +3,7 @@
 void func_8011C1A4(int arg0);
 
 #include "shared/audio_callbacks.h"
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #pragma once
 
 #include "sdk/controller_io.h"
@@ -50,7 +50,7 @@ struct Src {
     short unkC;
 };
 
-#include "span_1000/code_800A6864.h"
+#include "span_1000/code_800a6864.h"
 #pragma once
 
 struct Node {

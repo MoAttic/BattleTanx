@@ -2,16 +2,16 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "game/ai_commands.h"
-#include "shared/bt_span_1000_code_800E0B00.h"
-#include "span_1000/code_800E21E4.h"
+#include "shared/bt_span_1000_code_800e0b00.h"
+#include "span_1000/code_800e21e4.h"
 #include "game/mapped_calls.h"
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_800E21E4.h"
+#include "shared/bt_span_1000_code_800e21e4.h"
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 #include "shared/bt_unit.h"
 void func_800E2ACC(s32 unused, DriveCommand *command)
 {
@@ -110,7 +110,7 @@ void func_800E2CFC(Unknown800E2CFC *obj, s32 arg1)
     func_800E2AF0(obj, arg1, value);
 }
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800E0B00.h"
+#include "shared/bt_span_1000_code_800e0b00.h"
 
 
 
@@ -406,9 +406,9 @@ block_52:
 INCLUDE_ASM("span_1000", func_800E30F8);
 #endif
 
-#include "shared/bt_span_1000_code_800E21E4.h"
+#include "shared/bt_span_1000_code_800e21e4.h"
 #include "shared/bt_unit.h"
-#include "span_1000/code_800E21E4.h"
+#include "span_1000/code_800e21e4.h"
 #include "span_1000/code_80097038.h"
 
               /* size 0x0 */
@@ -801,9 +801,9 @@ void func_800E3A64(Unknown800E3A64_2 *out, Unknown800E3A64_1 *owner)
         out->value00 = 3;
     }
 }
-#include "shared/bt_span_1000_code_800E21E4.h"
+#include "shared/bt_span_1000_code_800e21e4.h"
 #include "span_1000/code_80097038.h"
-#include "span_1000/code_800E21E4.h"
+#include "span_1000/code_800e21e4.h"
 
 void func_800E3AB0(TargetSelection *selection, s16 sourceId, s16 targetId) {
     if (targetId != 0xFF) {

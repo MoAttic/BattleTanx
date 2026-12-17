@@ -3,17 +3,17 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "span_1000/code_8008F4EC.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #endif
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
-#include "span_1000/code_8008F4EC.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
+#include "span_1000/code_8008f4ec.h"
 
 
 
@@ -84,7 +84,7 @@ void func_8010CC44(EffectKind2D *effect) {
     }
 }
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 void func_8010CD4C(EffectKind2D *quad, f32 *center, f32 corners[4][3]) {
     u16 angle = quad->value18;
     f32 cosValue = func_800F3B40(angle);

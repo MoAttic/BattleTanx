@@ -2,11 +2,11 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
 #include "span_1000/code_80077930.h"
 
@@ -49,7 +49,7 @@ void func_80106C9C(s32 index, u16 flags) {
 void func_80106CCC(s32 index, s32 flags) {
     D_803B8248[index].mode &= ~flags;
 }
-#include "shared/bt_span_1000_code_8010527C.h"
+#include "shared/bt_span_1000_code_8010527c.h"
 #include <ultra64.h>
 
 /* func_80106D00 -- returns -1.
@@ -792,7 +792,7 @@ s32 func_8010874C(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
 #else
 INCLUDE_ASM("span_1000", func_8010874C);
 #endif
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
 
 
@@ -866,7 +866,7 @@ u8 func_80108B68(QueryBox *body, s32 self, u16 mask, f32 *delta, f32 *out, s32 a
     return hit;
 }
 
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 
 void func_80108E74(s32 index, Unknown80108E74_1 *out) {
     Unknown80108E74 *area = &D_803B8254[index];
@@ -1023,8 +1023,8 @@ block_15:
 INCLUDE_ASM("span_1000", func_80109268);
 #endif
 #include "shared/bt_span_1000_code_80107168.h"
-#include "span_1000/code_80107B44.h"
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "span_1000/code_80107b44.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
 
 struct Record;
@@ -1492,8 +1492,8 @@ INCLUDE_ASM("span_1000", func_8010A474);
 
 #include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_span_1000_code_80107168.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 
 /* Both callees end in add.s to f0 and jr ra. Each takes the low 16 bits
  * of a0, interpolates a single precision table, and returns f32. */

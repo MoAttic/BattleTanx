@@ -2,7 +2,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800DAD5C.h"
+#include "shared/bt_span_1000_code_800dad5c.h"
 #include "shared/bt_menu_render.h"
 
 

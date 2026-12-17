@@ -3,8 +3,8 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "shared/bt_span_1000_code_800E0B00.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_800e0b00.h"
 #endif
 #include "include_asm.h"
 
@@ -79,7 +79,7 @@ f32 func_800E9C24(void *arg0) {
 #else
 INCLUDE_ASM("span_1000", func_800E9C24);
 #endif
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 #include "game/ai_commands.h"
 
 f32 func_800E9D30(AiScoreContext *context) {

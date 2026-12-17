@@ -399,7 +399,7 @@ extern char D_80073E84[];
 extern char D_80073EA0[];
 extern char D_80073EBC[];
 extern char D_80073ED4[];
-extern f32 D_80071A70;
+extern const f32 D_80071A70;
 extern f32 D_80071A74;
 extern f32 D_80072DDC;
 extern f32 D_800731E0;

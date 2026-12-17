@@ -2,7 +2,7 @@
 
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
-#include "span_1000/code_8007EBA0.h"
+#include "span_1000/code_8007eba0.h"
 static inline PlayerRecord *barragePlayer(u16 index) {
     PlayerRecord *player = playerGetRecord(index);
     return player;

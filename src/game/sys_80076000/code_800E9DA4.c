@@ -2,12 +2,12 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "include_asm.h"
 
 #include "shared/bt_unit.h"
 #include "shared/bt_ai_team.h"
-#include "shared/bt_span_1000_code_800E0B00.h"
+#include "shared/bt_span_1000_code_800e0b00.h"
 #include "game/sys_80076000.h"
 
 f32 func_800E9DA4(AiScoreContext *context) {
@@ -40,7 +40,7 @@ INCLUDE_DATA("span_1000", D_800749A4);
 INCLUDE_RODATA("span_1000", D_800749A8);
 INCLUDE_DATA("span_1000", D_800749AC);
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_800E9B9C.h"
+#include "shared/bt_span_1000_code_800e9b9c.h"
 
 typedef struct AiPlay {
     s32 action;
@@ -129,7 +129,7 @@ void func_800E9E5C(struct ResetState *context) {
 INCLUDE_ASM("span_1000", func_800E9E5C);
 #endif
 INCLUDE_ASM("span_1000", func_800EA1AC);
-#include "shared/bt_span_1000_code_800E9B9C.h"
+#include "shared/bt_span_1000_code_800e9b9c.h"
 /* func_800EA1B0 -- clears the word the argument points at.
  *
  * The whole function is the store, which rides the return's delay slot. Nothing says the target
@@ -140,7 +140,7 @@ void func_800EA1B0(int *slot) {
     *slot = 0;
 }
 
-#include "span_1000/code_800EA1FC.h"
+#include "span_1000/code_800ea1fc.h"
 
 void func_800EA1B8(Unknown800E26DC_1 *stack, s32 play) {
     u32 count = stack->value00;
@@ -152,9 +152,9 @@ void func_800EA1B8(Unknown800E26DC_1 *stack, s32 play) {
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_callback_queue.h"
-#include "shared/bt_span_1000_code_800E9B9C.h"
+#include "shared/bt_span_1000_code_800e9b9c.h"
 #include <ultra64.h>
-#include "span_1000/code_800EA1FC.h"
+#include "span_1000/code_800ea1fc.h"
 
 void func_800EA1EC(s32 *arg0) {
     *arg0 -= 1;

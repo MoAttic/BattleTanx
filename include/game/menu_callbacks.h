@@ -2,7 +2,7 @@
 #define GAME_MENU_CALLBACKS_H
 
 #include <ultra64.h>
-#include "span_1000/code_800AA098.h"
+#include "span_1000/code_800aa098.h"
 
 typedef void (*MenuCallback)();
 extern MenuCallback D_auto_80327620[21], D_auto_80327678[21];

@@ -15,7 +15,7 @@ void func_800E9A00(Unknown800E9A00 *context, f32 value)
     context->value20[context->value40] = value;
     context->value40++;
 }
-#include "shared/bt_span_1000_code_800E9200.h"
+#include "shared/bt_span_1000_code_800e9200.h"
 
               /* size 0x0 */
 

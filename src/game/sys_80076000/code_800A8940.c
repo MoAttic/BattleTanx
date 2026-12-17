@@ -2,10 +2,10 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_800A8940.h"
+#include "shared/bt_span_1000_code_800a8940.h"
 #include "game/sys_80076000.h"
 #include "game/sys_801121E0.h"
 #include "shared/bt_menu_render.h"
@@ -154,7 +154,7 @@ void func_800A8EE0(void) {
     }
 }
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800A8940.h"
+#include "shared/bt_span_1000_code_800a8940.h"
 void func_800A8EF8(s32 slot, s32 value, s32 param, s32 period)
 {
     s32 mappedSlot;
@@ -195,7 +195,7 @@ void func_800A9010(void) {
     osSendMesg(D_802DF5B0, &D_802E17A0, 0);
 }
 
-#include "shared/bt_span_1000_code_800A8940.h"
+#include "shared/bt_span_1000_code_800a8940.h"
 #include "game/sys_80076000.h"
 #include "game/sys_801121E0.h"
 #include "span_1000/code_80077930.h"

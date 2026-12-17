@@ -2,8 +2,8 @@
 #define GAME_EFFECT_CALLBACKS_H
 
 #include "shared/bt_records.h"
-#include "shared/bt_span_1000_code_8008F248.h"
-#include "shared/bt_span_1000_code_800A6864.h"
+#include "shared/bt_span_1000_code_8008f248.h"
+#include "shared/bt_span_1000_code_800a6864.h"
 
 struct SequenceContact;
 struct PulseEffect;

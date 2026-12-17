@@ -3,9 +3,9 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
-#include "span_1000/code_80078E30.h"
+#include "span_1000/code_80078e30.h"
 #endif
 #include "include_asm.h"
 
@@ -93,7 +93,7 @@ INCLUDE_ASM("span_1000", func_80077C78);
 #endif
 #ifdef NON_MATCHING
 #include "game/camera_tables.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 
 s32 func_80077E94(void *camera) {
     f32 sp30[16], sp120[16];
@@ -380,7 +380,7 @@ void func_80078814(AttachedCamera *camera) {
 
 #ifdef NON_MATCHING
 #include "game/mapped_calls.h"
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 
 typedef struct Record80078834A {
     u8 reserved00[0xC];

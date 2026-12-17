@@ -2,9 +2,9 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 #include "game/ai_commands.h"
 #include "include_asm.h"
 #include "shared/bt_unit.h"
@@ -70,12 +70,12 @@ void *func_800A68C0(s32 index)
 
 INCLUDE_ASM("span_1000", func_800A68DC);
 #include "shared/audio_callbacks.h"
-#include "shared/bt_span_1000_code_800A6864.h"
-#include "shared/bt_span_1000_code_8008F248.h"
+#include "shared/bt_span_1000_code_800a6864.h"
+#include "shared/bt_span_1000_code_8008f248.h"
 #include "shared/bt_player.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
-#include "shared/bt_span_1000_code_8010BFDC.h"
-#include "span_1000/code_800A6864.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "span_1000/code_800a6864.h"
 #include "game/sys_80076000.h"
 
               /* size 0x0 */
@@ -175,7 +175,7 @@ INCLUDE_ASM("span_1000", func_800A6AB4);
 #endif
 
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 
 
 void func_800A6BE0(EffectKind15 *node) {
@@ -224,8 +224,8 @@ void func_800A6BE0(EffectKind15 *node) {
 INCLUDE_ASM("span_1000", func_800A6BE0);
 #endif
 
-#include "shared/bt_span_1000_code_800A6864.h"
-#include "span_1000/code_800A6864.h"
+#include "shared/bt_span_1000_code_800a6864.h"
+#include "span_1000/code_800a6864.h"
 
 struct L;
 
@@ -304,7 +304,7 @@ INCLUDE_ASM("span_1000", func_800A6FC0);
 #endif
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800A6864.h"
+#include "span_1000/code_800a6864.h"
 int func_800A70BC(EffectKind15 *arg0) {
     func_800A6E30(arg0, arg0->player);
 }
@@ -388,9 +388,9 @@ block_15:
 #else
 INCLUDE_ASM("span_1000", func_800A70E0);
 #endif
-#include "shared/bt_span_1000_code_800A6864.h"
-#include "shared/bt_span_1000_code_80091A60.h"
-#include "span_1000/code_800A6864.h"
+#include "shared/bt_span_1000_code_800a6864.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "span_1000/code_800a6864.h"
 #include "sdk/libultra.h"
 #include "game/sys_80076000.h"
 
@@ -465,9 +465,9 @@ void func_800A7418(void *arg0, void *arg1) {
     }
 }
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800A6864.h"
-#include "span_1000/code_8007EBA0.h"
-#include "span_1000/code_8008F4EC.h"
+#include "shared/bt_span_1000_code_800a6864.h"
+#include "span_1000/code_8007eba0.h"
+#include "span_1000/code_8008f4ec.h"
 
                             /* extern */
 

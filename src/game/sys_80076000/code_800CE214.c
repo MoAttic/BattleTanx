@@ -2,15 +2,15 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "game/cart_boot.h"
 #include "include_asm.h"
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
-#include "shared/bt_span_1000_code_8007963C.h"
-#include "span_1000/code_800ABFD0.h"
+#include "shared/bt_span_1000_code_8007963c.h"
+#include "span_1000/code_800abfd0.h"
 s32 func_800CE214(void)
 {
     s32 buttons;
@@ -361,7 +361,7 @@ block_5:
 
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 
 #include "game/sys_80076000.h"
 s32 func_800CF454(void) {

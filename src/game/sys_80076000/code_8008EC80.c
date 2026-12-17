@@ -1,72 +1,52 @@
 #include "include_asm.h"
 
-#ifdef NON_MATCHING
 #include <ultra64.h>
 #include "game/mapped_data.h"
 #include "game/sys_80076000.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 
-typedef struct Record8008EC80A {
+typedef struct MovingEffect {
     u8 reserved00[0xC];
-    f32 value0C;
-    f32 value10;
-    f32 value14;
-    f32 value18;
-    f32 value1C;
-    f32 value20;
-    u16 value24;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 velocityX;
+    f32 velocityY;
+    f32 velocityZ;
+    u16 angleX;
     u8 reserved26[0x2];
-    u16 value28;
+    u16 angleZ;
     u8 reserved2A[0x2];
-    f32 value2C;
+    f32 scale;
     u8 reserved30[0x4];
-    u8 value34;
-} Record8008EC80A;
+    u8 flags;
+} MovingEffect;
 
-void func_8008EC80(void *arg0, s32 *arg1) {
-    Record8008EC80A *arg0Record = arg0;
-    f32 temp_f0;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    s32 var_v1;
-    s32 var_v1_2;
+void func_8008EC80(void *object, s32 *status) {
+    MovingEffect *effect = object;
+    f32 height;
 
-    arg0Record->value1C = (f32) (arg0Record->value1C - (arg0Record->value2C * D_80071BE0));
-    arg0Record->value14 = (f32) (arg0Record->value14 + arg0Record->value20);
-    arg0Record->value0C = (f32) (arg0Record->value0C + arg0Record->value18);
-    arg0Record->value10 = (f32) (arg0Record->value10 + arg0Record->value1C);
-    if ((arg0Record->value34 & 1) && ((f64) arg0Record->value1C < D_80071BE8)) {
-        func_800ED8C0(arg0 + 0xC, 5);
-        goto block_14;
+    effect->velocityY = (f32) (effect->velocityY - (effect->scale * D_80071BE0));
+    effect->x = (f32) (effect->x + effect->velocityX);
+    effect->z = (f32) (effect->z + effect->velocityZ);
+    effect->y = (f32) (effect->y + effect->velocityY);
+    if ((effect->flags & 1) && ((f64) effect->velocityY < D_80071BE8)) {
+        func_800ED8C0((Unknown800ED8C0 *)&effect->x, 5);
+        goto finish;
     }
-    temp_f0 = arg0Record->value10 - 1.0f;
-    arg0Record->value10 = temp_f0;
-    if (temp_f0 > 0.0f) {
-        temp_f2 = arg0Record->value2C * 1.28e+03f;
-        if (2.1474836e+09f <= temp_f2) {
-            var_v1 = (s32) (temp_f2 - 2.1474836e+09f) | 0x80000000;
-        } else {
-            var_v1 = (s32) temp_f2;
-        }
-        temp_f2_2 = arg0Record->value2C * 2048.0f;
-        arg0Record->value28 = (u16) (arg0Record->value28 + var_v1);
-        if (!(2.1474836e+09f <= temp_f2_2)) {
-            var_v1_2 = (s32) temp_f2_2;
-        } else {
-            var_v1_2 = (s32) (temp_f2_2 - 2.1474836e+09f) | 0x80000000;
-        }
-        arg0Record->value24 = (u16) (arg0Record->value24 + var_v1_2);
+    height = effect->y - 1.0f;
+    effect->y = height;
+    if (height > 0.0f) {
+        effect->angleZ += (u32)(effect->scale * 1280.0f);
+        effect->angleX += (u32)(effect->scale * 2048.0f);
         return;
     }
-block_14:
-    *arg1 = 2;
+finish:
+    *status = 2;
 }
-#else
-INCLUDE_ASM("span_1000", func_8008EC80);
-#endif
 
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_externs.h"
 #include "game/mapped_calls.h"
 

@@ -2,15 +2,15 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
-#include "span_1000/code_8008F4EC.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include "include_asm.h"
 
 #include "shared/bt_player.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
 s32 func_800A0400(u32 kind, f32 *position, u16 volume, s8 player, s32 motion, u8 alternate) {
     ShotEffect *shot = func_8008AD10(0, 0x1A, sizeof(ShotEffect));
@@ -237,7 +237,7 @@ void func_800A0930(ShotEffect *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #else
 INCLUDE_ASM("span_1000", func_800A0930);
 #endif
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 
 void func_800A0AD4(Unknown800A0AD4 *object) {
     s32 value;
@@ -264,7 +264,7 @@ void func_800A0AD4(Unknown800A0AD4 *object) {
     func_8008B89C(object);
 }
 #include "game/sys_80076000.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 void func_800A0B8C(ShotEffect *effect, s32 arg1, u32 message, s32 arg3, PositionReport *report)
 {
     s32 sound;

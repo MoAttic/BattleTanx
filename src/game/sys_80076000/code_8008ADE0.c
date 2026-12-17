@@ -2,11 +2,11 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
-#include "span_1000/code_8008F4EC.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 #include "include_asm.h"
 
 #include <ultra64.h>
@@ -74,7 +74,7 @@ void *effectTakeFreeSlot(void) {
     }
     return slot;
 }
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
 
 
@@ -116,7 +116,7 @@ void func_8008B080(void) {
         index = D_802C3A30[index].header.next;
     }
 }
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
 
 
@@ -181,7 +181,7 @@ void func_8008B2C8(s32 mode) {
 INCLUDE_ASM("span_1000", func_8008B2C8);
 #endif
 
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
 
 
@@ -242,32 +242,40 @@ void func_8008B66C(void) {
 INCLUDE_ASM("span_1000", func_8008B66C);
 #endif
 
-#ifdef NON_MATCHING
 void func_8008B89C(void *object) {
     EffectSlot *slot = object;
     s16 index = slot - D_802C3A30;
     s16 *link = &D_802C3A28;
     s16 next;
+    s32 current;
 
-    while (*link != index && *link != -1) {
+    while (*link != index) {
+        if (*link == -1) {
+            goto second;
+        }
         link = &D_802C3A30[*link].header.next;
     }
-    if (*link == -1) {
-        link = &D_802C13F6;
-        while (*link != index && *link != -1) {
-            link = &D_802C3A30[*link].header.next;
-        }
-    }
+    current = *link;
     if (*link != -1) {
-        next = D_802C3A30[*link].header.next;
-        D_802C3A30[*link].header.next = D_802C13E2;
+        goto unlink;
+    }
+second:
+    link = &D_802C13F6;
+    while (*link != index) {
+        if (*link == -1) {
+            return;
+        }
+        link = &D_802C3A30[*link].header.next;
+    }
+    current = *link;
+    if (*link != -1) {
+unlink:
+        next = D_802C3A30[current].header.next;
+        D_802C3A30[current].header.next = D_802C13E2;
         D_802C13E2 = *link;
         *link = next;
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8008B89C);
-#endif
 
 #include "game/effect_callbacks.h"
 
@@ -432,9 +440,9 @@ void func_8008C09C(EffectSortEntry *entries, s32 count) {
 INCLUDE_ASM("span_1000", func_8008C09C);
 #endif
 
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "shared/audio_callbacks.h"
-#include "span_1000/code_8008B48C.h"
+#include "span_1000/code_8008b48c.h"
 
 
 
@@ -446,7 +454,7 @@ void func_8008C2DC(s32 arg0) {
 }
 
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 
 
 static void effectCollectList(s16 id) {
@@ -546,34 +554,40 @@ void func_8008C6F0(s32 radius) {
 INCLUDE_ASM("span_1000", func_8008C6F0);
 #endif
 
-#ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_800F29F0.h"
-#include "shared/bt_span_1000_code_8010527C.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
+#include "shared/bt_span_1000_code_8010527c.h"
 
-void func_8008C8D0(f32 arg0, f32 arg1, s16 arg2) {
+typedef struct EffectKind01 {
+    EffectHeader header;
+    f32 x;
+    f32 z;
+    s16 angle;
+    s32 handle;
+    s8 active;
+} EffectKind01;
+
+void func_8008C8D0(f32 x, f32 z, s16 angle) {
     f32 corners[8];
-    void *temp_v0;
+    EffectKind01 *effect;
 
-    temp_v0 = func_8008AD10(1, 1, 0x20);
-    if (temp_v0 != 0) {
-        (*(f32 *)((u8 *)(temp_v0) + 0xC)) = arg0;
-        (*(f32 *)((u8 *)(temp_v0) + 0x10)) = arg1;
-        (*(s16 *)((u8 *)(temp_v0) + 0x14)) = arg2;
-        (*(s8 *)((u8 *)(temp_v0) + 0x1C)) = 1;
-        corners[1] = (*(f32 *)((u8 *)(temp_v0) + 0xC)) - D_80071A70;
-        corners[0] = (*(f32 *)((u8 *)(temp_v0) + 0x10)) - D_80071A70;
-        corners[3] = (*(f32 *)((u8 *)(temp_v0) + 0xC)) + D_80071A70;
-        corners[2] = (*(f32 *)((u8 *)(temp_v0) + 0x10)) - D_80071A70;
-        corners[5] = (*(f32 *)((u8 *)(temp_v0) + 0xC)) + D_80071A70;
-        corners[4] = (*(f32 *)((u8 *)(temp_v0) + 0x10)) + D_80071A70;
-        corners[7] = (*(f32 *)((u8 *)(temp_v0) + 0xC)) - D_80071A70;
-        corners[6] = (*(f32 *)((u8 *)(temp_v0) + 0x10)) + D_80071A70;
-        (*(s32 *)((u8 *)(temp_v0) + 0x18)) = func_80106D00(temp_v0, (s32) (*(f32 *)((u8 *)(temp_v0) + 0xC)), (s32) (*(f32 *)((u8 *)(temp_v0) + 0x10)), 0x32, 0xF85F, 0, corners);
+    effect = func_8008AD10(1, 1, sizeof(EffectKind01));
+    if (effect != 0) {
+        effect->x = x;
+        effect->z = z;
+        effect->angle = angle;
+        effect->active = 1;
+        corners[1] = effect->x - D_80071A70;
+        corners[0] = effect->z - D_80071A70;
+        corners[3] = effect->x + D_80071A70;
+        corners[2] = effect->z - D_80071A70;
+        corners[5] = effect->x + D_80071A70;
+        corners[4] = effect->z + D_80071A70;
+        corners[7] = effect->x - D_80071A70;
+        corners[6] = effect->z + D_80071A70;
+        effect->handle = func_80106D00(effect, (s32)effect->x, (s32)effect->z,
+                                       0x32, 0xF85F, 0, corners);
     }
 }
-#else
-INCLUDE_ASM("span_1000", func_8008C8D0);
-#endif
 
 #ifdef NON_MATCHING
 void func_8008C9E4(void *arg0, s32 *arg1) {
@@ -725,7 +739,7 @@ void func_8008CE9C(Unknown8008CE9C *effect, Unknown8010DAA0_1 *contact, s32 even
 }
 INCLUDE_ASM("span_1000", func_8008CECC);
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 s32 func_8008CED0(void)
 {
     u8 *context;
@@ -967,7 +981,7 @@ void func_8008D588(void *arg0) {
 #else
 INCLUDE_ASM("span_1000", func_8008D588);
 #endif
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
@@ -1227,10 +1241,10 @@ void func_8008DDCC(void *arg0) {
 #else
 INCLUDE_ASM("span_1000", func_8008DDCC);
 #endif
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800A7ABC.h"
-#include "span_1000/code_8008F4EC.h"
+#include "shared/bt_span_1000_code_800a7abc.h"
+#include "span_1000/code_8008f4ec.h"
 
 
 

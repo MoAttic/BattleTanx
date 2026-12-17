@@ -3,13 +3,13 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "shared/bt_navigation_mesh.h"
-#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 #endif
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_800A27D0.h"
+#include "shared/bt_span_1000_code_800a27d0.h"
 #include <ultra64.h>
 #include "shared/bt_callback_word.h"
 #include "game/sys_80076000.h"
@@ -30,7 +30,7 @@ void func_800A42D0(PlayerRecord *player, s32 unused, CombatUnit *unit)
     cameraSetAnchorMode(&player->camera, 2);
 }
 
-#include "shared/bt_span_1000_code_800A27D0.h"
+#include "shared/bt_span_1000_code_800a27d0.h"
 #include "shared/bt_callback_control.h"
 void func_800A4368(s32 arg0) {
     ((CallbackControl *)arg0)->value = 0xFF;
@@ -368,10 +368,10 @@ s32 func_800A4A00(void *arg0) {
     }
     return var_v0;
 }
-#include "shared/bt_span_1000_code_800A27D0.h"
-#include "shared/bt_span_1000_code_8007A470.h"
-#include "span_1000/code_8007EBA0.h"
-#include "span_1000/code_800A27D0.h"
+#include "shared/bt_span_1000_code_800a27d0.h"
+#include "shared/bt_span_1000_code_8007a470.h"
+#include "span_1000/code_8007eba0.h"
+#include "span_1000/code_800a27d0.h"
 /* func_800A4A64 -- appends the point arg1 to the player's one-entry point list and keeps the
  * first point's id from func_800A6AB4. */
 

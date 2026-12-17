@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include "shared/bt_unit.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
-#include "shared/bt_span_1000_code_8008F248.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
+#include "shared/bt_span_1000_code_8008f248.h"
 
 #include <ultra64.h>
 #include "game/mapped_data.h"
@@ -83,8 +83,8 @@ void func_8010D9A0(void) {
 
 #ifdef NON_MATCHING
 #include "shared/bt_externs.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 
 
 void func_8010D9B0(EffectKind1D *effect) {
@@ -109,9 +109,9 @@ void func_8010D9B0(EffectKind1D *effect) {
 INCLUDE_ASM("span_1000", func_8010D9B0);
 #endif
 
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_80107168.h"
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
@@ -155,7 +155,7 @@ s32 func_8010DAA0(Unknown80090A0C_1 *pos, s32 tag) {
     return 0;
 }
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 void func_8010DC0C(EffectKind1D *effect, s32 *state)
 {
     f32 point[3];
@@ -175,7 +175,7 @@ void func_8010DC0C(EffectKind1D *effect, s32 *state)
     }
 }
 
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 
 
 
@@ -196,7 +196,7 @@ void func_8010DC0C(EffectKind1D *effect, s32 *state)
 
 
 
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 
 
                  /* extern */
@@ -248,13 +248,13 @@ void func_8010DD78(Unknown8010DD78 *effect, void *unused1, void *unused2,
     report->value08 = effect->value10;
     report->value04 = effect->value0C;
 }
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 
 void func_8010DD94(void *effect) {
     func_8008B89C(effect);
 }
 
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 void func_8010DDB4(void *effect) {
     func_8008B89C(effect);
 }

@@ -1,7 +1,7 @@
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "shared/bt_navigation_mesh.h"
 #include "include_asm.h"
 #include "game/mapped_data.h"
@@ -44,8 +44,8 @@ INCLUDE_RODATA("span_1000", D_80074404);
 INCLUDE_RODATA("span_1000", D_80074414);
 INCLUDE_RODATA("span_1000", D_8007441C);
 #include "shared/bt_path_search.h"
-#include "shared/bt_span_1000_code_800E0B00.h"
-#include "shared/bt_span_1000_code_800D1AD0.h"
+#include "shared/bt_span_1000_code_800e0b00.h"
+#include "shared/bt_span_1000_code_800d1ad0.h"
 
 typedef struct PathWork {
     PathSearchNode nodes[3000];
@@ -717,7 +717,7 @@ u8 *func_800E0954(u32 size) {
     D_80135834->section04 = cursor + ((size & 7) + size);
     return cursor;
 }
-#include "span_1000/code_800E0B00.h"
+#include "span_1000/code_800e0b00.h"
 #include "game/sys_80076000.h"
 void func_800E097C(s32 arg0) {
     D_80135834->unk20 = arg0;

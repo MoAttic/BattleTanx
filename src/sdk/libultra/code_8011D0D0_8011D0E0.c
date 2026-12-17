@@ -1,6 +1,6 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_8011D0D0.h"
+#include "shared/bt_span_1000_code_8011d0d0.h"
 #include "shared/bt_span_1000_code_80077930.h"
 #include <ultra64.h>
 /* Calls __osSpSetStatus with a literal 0x400 and nothing else; the frame exists only to

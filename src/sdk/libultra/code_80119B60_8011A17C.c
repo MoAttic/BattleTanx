@@ -2,7 +2,7 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
@@ -432,7 +432,7 @@ void func_8011A35C(void *arg0, void *player) {
 #else
 INCLUDE_ASM("span_1000", func_8011A35C);
 #endif
-#include "shared/bt_span_1000_code_80119B60.h"
+#include "shared/bt_span_1000_code_80119b60.h"
 
               /* size 0x0 */
 

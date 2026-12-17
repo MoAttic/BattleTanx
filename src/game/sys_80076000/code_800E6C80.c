@@ -2,7 +2,7 @@
 
 #include "game/sys_80076000.h"
 #include <ultra64.h>
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 
 s32 func_800E6C80(struct ResetState *arg0) {
     func_800E5F30(arg0->unit);

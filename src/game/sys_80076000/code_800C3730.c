@@ -265,7 +265,7 @@ block_18:
 INCLUDE_ASM("span_1000", func_800C4254);
 #endif
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_800ABFD0.h"
+#include "shared/bt_span_1000_code_800abfd0.h"
 void func_800C4254(f32);
 s32 func_800C4DFC(void);
 
@@ -307,7 +307,7 @@ s32 func_800C4AE0(void) {
 #else
 INCLUDE_ASM("span_1000", func_800C4AE0);
 #endif
-#include "span_1000/code_800ABFD0.h"
+#include "span_1000/code_800abfd0.h"
 #include "game/sys_80076000.h"
 
 s32 func_800C4DFC(void) {

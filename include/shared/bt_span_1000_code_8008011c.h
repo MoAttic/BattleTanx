@@ -1,7 +1,7 @@
 #ifndef SHARED_BT_SPAN_1000_CODE_8008011C_H
 #define SHARED_BT_SPAN_1000_CODE_8008011C_H
 #include <ultra64.h>
-#include "shared/bt_span_1000_code_800824E4.h"
+#include "shared/bt_span_1000_code_800824e4.h"
 
 
 extern void func_80081A40(s32 arg0);

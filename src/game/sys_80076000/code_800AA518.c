@@ -1,11 +1,11 @@
 #include <ultra64.h>
-#include "shared/bt_span_1000_code_8007EBA0.h"
+#include "shared/bt_span_1000_code_8007eba0.h"
 
 #include "include_asm.h"
 
 #include <ultra64.h>
-#include "shared/bt_span_1000_code_800A9FC4.h"
-#include "shared/bt_span_1000_code_8007EBA0.h"
+#include "shared/bt_span_1000_code_800a9fc4.h"
+#include "shared/bt_span_1000_code_8007eba0.h"
 #include "game/sys_80076000.h"
 void func_800AA518(u32 table, u16 index)
 {

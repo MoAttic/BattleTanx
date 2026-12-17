@@ -1,6 +1,6 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_800ABFD0.h"
+#include "shared/bt_span_1000_code_800abfd0.h"
 #include <PR/abi.h>
 #include <ultra64.h>
 #include "shared/bt_common_types_d507c48987bb.h"
@@ -8,7 +8,7 @@
 #include "shared/bt_menu_render.h"
 #include "game/sys_80076000.h"
 
-#include "span_1000/code_800ABFD0.h"
+#include "span_1000/code_800abfd0.h"
 
 /* Shared scale immediately before this routine's literal pool. */
 const f32 D_80073210 = 1.0f;

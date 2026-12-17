@@ -2,10 +2,10 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include <ultra64.h>
 #include "game/mapped_calls.h"
-#include "shared/bt_span_1000_code_800D1AD0.h"
+#include "shared/bt_span_1000_code_800d1ad0.h"
 
 #include "include_asm.h"
 
@@ -29,9 +29,9 @@ float func_800DDC68(void) {
     return var_fv0;
 }
 
-#include "shared/bt_span_1000_code_800DAD5C.h"
-#include "span_1000/code_800DDA08.h"
-#include "shared/bt_span_1000_code_800D1AD0.h"
+#include "shared/bt_span_1000_code_800dad5c.h"
+#include "span_1000/code_800dda08.h"
+#include "shared/bt_span_1000_code_800d1ad0.h"
 #include "game/sys_80076000.h"
 
 struct InlineBuffer;
@@ -131,7 +131,7 @@ void historyTruncate(void *data, u16 length) {
 INCLUDE_ASM("span_1000", historyTruncate);
 #endif
 
-#include "shared/bt_span_1000_code_800D1AD0.h"
+#include "shared/bt_span_1000_code_800d1ad0.h"
 
 s32 func_800DE1B4(U16HistoryQueue *queue, u16 value) {
     u16 index;
@@ -379,7 +379,7 @@ INCLUDE_ASM("span_1000", func_800DE664);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_ai_team.h"
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 #include "shared/bt_unit.h"
 
 

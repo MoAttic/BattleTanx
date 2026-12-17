@@ -2,11 +2,11 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "include_asm.h"
 
 #include "sdk/audio_data.h"
-#include "shared/bt_span_1000_code_80119B60.h"
+#include "shared/bt_span_1000_code_80119b60.h"
 
 #ifdef NON_MATCHING
 s32 audioHeapAllocate(s32, s32, void *, s32, s32);

@@ -3,15 +3,15 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #endif
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800A9FC4.h"
+#include "shared/bt_span_1000_code_800a9fc4.h"
 #include <ultra64.h>
-#include "span_1000/code_800AA098.h"
+#include "span_1000/code_800aa098.h"
 
 struct M;
 
@@ -251,7 +251,7 @@ block_17:
 INCLUDE_ASM("span_1000", func_800ABAB8);
 #endif
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800A9FC4.h"
+#include "shared/bt_span_1000_code_800a9fc4.h"
 
 void func_800ABF1C(void) {
     func_800796F0(0x26, 0);
@@ -324,8 +324,8 @@ INCLUDE_ASM("span_1000", func_800AC070);
 
 INCLUDE_ASM("span_1000", func_800AC2C8);
 #include "shared/audio_callbacks.h"
-#include "shared/bt_span_1000_code_800ABFD0.h"
-#include "span_1000/code_800ABFD0.h"
+#include "shared/bt_span_1000_code_800abfd0.h"
+#include "span_1000/code_800abfd0.h"
 
 
 

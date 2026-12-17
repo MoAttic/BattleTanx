@@ -40,7 +40,7 @@ INCLUDE_RODATA("span_1000", D_80071700);
 #ifdef NON_MATCHING
 #include "game/mapped_data.h"
 
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include "game/view_transform.h"
 
 void func_80086C84(s32 arg0, FrameVertex *arg1, f32 arg2) {
@@ -583,7 +583,7 @@ block_21:
 #else
 INCLUDE_ASM("span_1000", func_8008785C);
 #endif
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 
 void func_80087D30(Unknown80087D30_6 *ctx, s32 player, u32 *slots) {
     u32 swap[2][4];

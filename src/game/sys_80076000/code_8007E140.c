@@ -2,16 +2,16 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
 #include "game/frame_lists.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "shared/bt_span_1000_code_80078E30.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "shared/bt_span_1000_code_80078e30.h"
 #include "include_asm.h"
 
 #include "shared/audio_callbacks.h"
 #include "shared/bt_common_types_d507c48987bb.h"
-#include "shared/bt_span_1000_code_8007C700.h"
+#include "shared/bt_span_1000_code_8007c700.h"
 
 
 
@@ -499,7 +499,7 @@ FrameSlot *func_8007F00C(void) {
 }
 #include "shared/audio_callbacks.h"
 #include "shared/bt_common_types_d507c48987bb.h"
-#include "shared/bt_span_1000_code_8007EBA0.h"
+#include "shared/bt_span_1000_code_8007eba0.h"
 
 
 
@@ -519,7 +519,7 @@ s32 func_8007F040(void) {
 }
 #include "shared/audio_callbacks.h"
 #include "shared/bt_common_types_d507c48987bb.h"
-#include "shared/bt_span_1000_code_8007EBA0.h"
+#include "shared/bt_span_1000_code_8007eba0.h"
 
 void *frameGetState(void) {
     return D_801257D0 + 0xD8;
@@ -1126,7 +1126,7 @@ block_162:
 #else
 INCLUDE_ASM("span_1000", func_8007F2A0);
 #endif
-#include "shared/bt_span_1000_code_8007EBA0.h"
+#include "shared/bt_span_1000_code_8007eba0.h"
 
 
 
@@ -1139,9 +1139,9 @@ INCLUDE_ASM("span_1000", func_8007F2A0);
 
 
 
-#include "shared/bt_span_1000_code_8007A470.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "span_1000/code_8007EBA0.h"
+#include "shared/bt_span_1000_code_8007a470.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "span_1000/code_8007eba0.h"
 
 
                                 /* extern */
@@ -1183,12 +1183,12 @@ void func_8007FF68(void) {
 }
 
 #include "shared/bt_common_types_d507c48987bb.h"
-#include "shared/bt_span_1000_code_8007EBA0.h"
-#include "shared/bt_span_1000_code_800F45C8.h"
+#include "shared/bt_span_1000_code_8007eba0.h"
+#include "shared/bt_span_1000_code_800f45c8.h"
 #include "shared/bt_gfx.h"
 #undef F3DEX_GBI_2
 
-#include "span_1000/code_8007EBA0.h"
+#include "span_1000/code_8007eba0.h"
 #include "game/sys_80076000.h"
 
 
@@ -1322,8 +1322,8 @@ INCLUDE_ASM("span_1000", func_800803A4);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/audio_callbacks.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "span_1000/code_8008011C.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "span_1000/code_8008011c.h"
 
 void func_8008054C(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     D_801257F0 = arg0;
@@ -1482,8 +1482,8 @@ INCLUDE_ASM("span_1000", func_80080910);
 #endif
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_8007EBA0.h"
-#include "span_1000/code_800A27D0.h"
+#include "span_1000/code_8007eba0.h"
+#include "span_1000/code_800a27d0.h"
 void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms)
 {
     s32 lastPlayer;
@@ -2040,7 +2040,7 @@ INCLUDE_ASM("span_1000", func_80081788);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
-#include "span_1000/code_8007EBA0.h"
+#include "span_1000/code_8007eba0.h"
 void func_80081934(void)
 {
     s32 count = func_8007AAA0();
@@ -2054,7 +2054,7 @@ void func_80081934(void)
     func_80080C60(0, D_801C9058, D_801C9050);
 }
 
-#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/audio_callbacks.h"
 #include "game/sys_80076000.h"
 
@@ -2086,9 +2086,9 @@ u8 *func_80081A78(s32 size)
     return result;
 }
 
-#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/audio_callbacks.h"
-#include "span_1000/code_8008011C.h"
+#include "span_1000/code_8008011c.h"
 
 
 
@@ -2312,9 +2312,9 @@ INCLUDE_ASM("span_1000", func_80081AD0);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/audio_callbacks.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "shared/bt_span_1000_code_80091A60.h"
-#include "span_1000/code_8008011C.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "span_1000/code_8008011c.h"
 
 
 

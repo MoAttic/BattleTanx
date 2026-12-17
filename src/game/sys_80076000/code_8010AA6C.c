@@ -1,6 +1,6 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 static inline s32 intersectSegments2d(struct PolygonPoint a, struct PolygonPoint b, struct PolygonPoint c, struct PolygonPoint d, struct PolygonPoint *out) {
@@ -344,7 +344,7 @@ block_59:
 #else
 INCLUDE_ASM("span_1000", func_8010AC90);
 #endif
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 

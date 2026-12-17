@@ -2,7 +2,7 @@
 #define SDK_CONTROLLER_IO_H
 
 #include <ultra64.h>
-#include "shared/bt_span_1000_code_8011BD50.h"
+#include "shared/bt_span_1000_code_8011bd50.h"
 
 extern s32 D_auto_803C6050[][16];
 extern s32 D_auto_803C6150[][16];

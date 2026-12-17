@@ -37,8 +37,8 @@ f32 func_8011BE10(f32 angle) {
 INCLUDE_ASM("span_1000", func_8011BE10);
 #endif
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_8011BD50.h"
-#include "shared/bt_span_1000_code_80121F10.h"
+#include "shared/bt_span_1000_code_8011bd50.h"
+#include "shared/bt_span_1000_code_80121f10.h"
 #include <ultra64.h>
 #include "span_1000/code_80077930.h"
 int __osSiDeviceBusy();

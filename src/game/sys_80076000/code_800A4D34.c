@@ -3,16 +3,16 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
-#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_span_1000_code_80107168.h"
 #endif
 #include "include_asm.h"
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "span_1000/code_800A27D0.h"
+#include "span_1000/code_800a27d0.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
@@ -23,7 +23,7 @@ void func_800A4D34(Unknown800A4D34 *entity, s32 value) { entity->valueF0 = 0; ca
 #include "game/mapped_data.h"
 #include "shared/bt_camera.h"
 #include "shared/bt_player.h"
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 
 typedef struct Record800A4D58A {
     u8 reserved00[0x44];
@@ -252,7 +252,7 @@ INCLUDE_ASM("span_1000", func_800A5050);
 #endif
 
 
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 #include "shared/bt_player.h"
 
 #include "game/mapped_data.h"
@@ -463,7 +463,7 @@ block_26:
 #else
 INCLUDE_ASM("span_1000", func_800A5784);
 #endif
-#include "shared/bt_span_1000_code_800A5050.h"
+#include "shared/bt_span_1000_code_800a5050.h"
 
 
 
@@ -472,7 +472,7 @@ INCLUDE_ASM("span_1000", func_800A5784);
 
 
 
-#include "span_1000/code_800A51E8.h"
+#include "span_1000/code_800a51e8.h"
 /* Adds to the counter at offset 0x210 and, when its 50000-unit quotient increases and the mode check succeeds, calls func_800A5DD8 with the new quotient scaled by 50000. */
 
 
@@ -518,8 +518,8 @@ void func_800A5AA4(u16 id, s32 amount)
 #include "game/sys_80076000.h"
 #include "shared/bt_ai_team.h"
 #include "shared/bt_player.h"
-#include "span_1000/code_8007EBA0.h"
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "span_1000/code_8007eba0.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 static inline void showEntityMessage(PlayerRecord *entity, char *text0, char *text1) {
     if (entity->isAi == 0) {
         entity->messageColor = 0x27;
@@ -583,7 +583,7 @@ void func_800A5CD0(Unknown800A5CD0_1 *squad) {
         }
     }
 }
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 
 s32 func_800A5D5C(void)
 {
@@ -602,8 +602,8 @@ s32 func_800A5D5C(void)
 #include "shared/bt_player.h"
 #include "shared/bt_ai_team.h"
 #include "game/sys_80076000.h"
-#include "span_1000/code_800A51E8.h"
-#include "shared/bt_span_1000_code_8010BFDC.h"
+#include "span_1000/code_800a51e8.h"
+#include "shared/bt_span_1000_code_8010bfdc.h"
 static inline void setNoticeLines(PlayerRecord *entity, char *text0, char *text1, s32 ticks) {
     if (entity->isAi == 0) {
         entity->messageColor = 0x27;

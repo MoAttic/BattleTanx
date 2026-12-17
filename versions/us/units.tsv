@@ -268,7 +268,7 @@ sdk/libultra/event_flush.c	main	0x8011b59c	0x8011b60c	code
 sdk/libultra/event_post.c	main	0x8011b60c	0x8011b730	code
 sdk/libultra/event_next.c	main	0x8011b730	0x8011b7bc	code
 sdk/libultra/code_8011B4A0_8011B7BC.c	main	0x8011b7bc	0x8011b830	code
-sdk/libultra/code_8011B4A0_8011B830.c	main	0x8011b830	0x8011b8b0	code
+sdk/libultra/audio_copy.c	main	0x8011b830	0x8011b8b0	code
 sdk/libultra/code_8011B8B0.c	main	0x8011b8b0	0x8011b8f0	code
 sdk/libultra/code_8011B8F0.c	main	0x8011b8f0	0x8011b920	code
 sdk/libultra/code_8011B920.c	main	0x8011b920	0x8011b960	code

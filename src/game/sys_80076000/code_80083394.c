@@ -2,20 +2,20 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include <ultra64.h>
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8007A470.h"
-#include "span_1000/code_8008011C.h"
-#include "span_1000/code_800824E4.h"
+#include "shared/bt_span_1000_code_8007a470.h"
+#include "span_1000/code_8008011c.h"
+#include "span_1000/code_800824e4.h"
 
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_800824E4.h"
+#include "shared/bt_span_1000_code_800824e4.h"
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 
 
 static inline void drawSceneObject(Scene *scene, SceneObject *object, s32 view)
@@ -200,11 +200,11 @@ unsorted:
 }
 
 INCLUDE_DATA("span_1000", D_800714E8);
-#include "shared/bt_span_1000_code_800824E4.h"
+#include "shared/bt_span_1000_code_800824e4.h"
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8007A470.h"
-#include "span_1000/code_8007EBA0.h"
+#include "shared/bt_span_1000_code_8007a470.h"
+#include "span_1000/code_8007eba0.h"
 
 
 
@@ -453,7 +453,7 @@ u8 func_8008488C(Unknown8008488C_1 *table, f32 x, f32 y, f32 radius) {
     return mask;
 }
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 void func_800849B0(Scene *level, s32 arg1, void *arg2, s32 arg3, s32 arg4, u8 mask) {
     s32 i = 0;
     s32 count = func_8007AAA0();
@@ -774,11 +774,11 @@ void func_800852E0(Gfx *commands, s32 count, s32 offset) {
     }
 }
 
-#include "shared/bt_span_1000_code_800824E4.h"
+#include "shared/bt_span_1000_code_800824e4.h"
 /* Original packets use the classic F3DEX command encoding. */
 #undef F3DEX_GBI_2
 
-#include "span_1000/code_800824E4.h"
+#include "span_1000/code_800824e4.h"
 
 
                           /* unable to generate initializer: unknown type */
@@ -873,7 +873,7 @@ loop_2:
 INCLUDE_ASM("span_1000", func_800853C8);
 #endif
 
-#include "shared/bt_span_1000_code_800824E4.h"
+#include "shared/bt_span_1000_code_800824e4.h"
 
 /* func_80085460 -- does nothing.
  *

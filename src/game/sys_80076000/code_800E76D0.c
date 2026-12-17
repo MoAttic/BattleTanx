@@ -2,7 +2,7 @@
 #include "game/ai_commands.h"
 #include "game/mapped_data.h"
 #include "shared/bt_player.h"
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 #include "span_1000/code_80097038.h"
 
 #include "include_asm.h"
@@ -42,7 +42,7 @@ INCLUDE_RODATA("span_1000", D_8007478C);
 INCLUDE_RODATA("span_1000", D_80074794);
 INCLUDE_RODATA("span_1000", D_8007479C);
 INCLUDE_RODATA("span_1000", D_800747A4);
-#include "shared/bt_span_1000_code_800E6FB0.h"
+#include "shared/bt_span_1000_code_800e6fb0.h"
 #include "shared/audio_callbacks.h"
 #include <ultra64.h>
 #include "game/sys_80076000.h"
@@ -112,9 +112,9 @@ f32 aiScoreVisibleUnit(u16 index) {
 INCLUDE_ASM("span_1000", aiScoreVisibleUnit);
 #endif
 
-#include "shared/bt_span_1000_code_800E6FB0.h"
+#include "shared/bt_span_1000_code_800e6fb0.h"
 #include "shared/audio_callbacks.h"
-#include "shared/bt_span_1000_code_800E78C8.h"
+#include "shared/bt_span_1000_code_800e78c8.h"
 
 
 

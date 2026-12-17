@@ -154,7 +154,7 @@ void func_800865E0(void) {
 INCLUDE_ASM("span_1000", func_800865E0);
 #endif
 
-#include "span_1000/code_8007A470.h"
+#include "span_1000/code_8007a470.h"
 #include "game/sys_80076000.h"
 s16 func_80086AE8(void)
 {

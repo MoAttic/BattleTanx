@@ -1582,7 +1582,7 @@ func_8011B59C	0x8011b59c	112	func	sdk/libultra/event_flush.c
 func_8011B60C	0x8011b60c	292	func	sdk/libultra/event_post.c
 func_8011B730	0x8011b730	140	func	sdk/libultra/event_next.c
 func_8011B7BC	0x8011b7bc	116	func	sdk/libultra/code_8011B4A0_8011B7BC.c
-func_8011B830	0x8011b830	128	func	sdk/libultra/code_8011B4A0_8011B830.c
+func_8011B830	0x8011b830	128	func	sdk/libultra/audio_copy.c
 func_8011B8B0	0x8011b8b0	64	func	sdk/libultra/code_8011B8B0.c
 func_8011B8F0	0x8011b8f0	48	func	sdk/libultra/code_8011B8F0.c
 func_8011B920	0x8011b920	64	func	sdk/libultra/code_8011B920.c

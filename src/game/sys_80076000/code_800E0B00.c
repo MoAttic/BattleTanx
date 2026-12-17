@@ -2,13 +2,13 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "shared/bt_navigation_mesh.h"
 #include "include_asm.h"
 #include "shared/bt_navigation_mesh.h"
 
-#include "shared/bt_span_1000_code_80091A60.h"
-#include "shared/bt_span_1000_code_800E0B00.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_span_1000_code_800e0b00.h"
 #include <ultra64.h>
 
 
@@ -34,7 +34,7 @@
 
 
 
-#include "span_1000/code_800E0B00.h"
+#include "span_1000/code_800e0b00.h"
 
 
            /* extern */
@@ -79,7 +79,7 @@ INCLUDE_RODATA("span_1000", D_800744B4);
 INCLUDE_RODATA("span_1000", D_800744B8);
 INCLUDE_DATA("span_1000", D_800744C8);
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800E0B00.h"
+#include "shared/bt_span_1000_code_800e0b00.h"
 f32 func_800E0BC4(f32 *offset)
 {
     f32 z;
@@ -192,7 +192,7 @@ u16 func_800E0E1C(u16 index) {
 u16 meshCornerNeighbor(u16 index) {
     return D_80135834->corners[index].neighbor;
 }
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
 
 s32 func_800E0EA8(struct PolygonPoint *a, struct PolygonPoint *origin, struct PolygonPoint *c)
@@ -284,7 +284,7 @@ block_25:
 INCLUDE_ASM("span_1000", func_800E0EFC);
 #endif
 
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
 s32 func_800E1098(struct PolygonPoint *arg0, struct PolygonPoint *arg1) {
     s32 var_v0;
@@ -661,7 +661,7 @@ u8 meshCellEnabled(u16 cell) {
     return D_80135834->enabled[D_80135834->kinds[cell]];
 }
 #include "shared/audio_callbacks.h"
-#include "shared/bt_span_1000_code_800E0B00.h"
+#include "shared/bt_span_1000_code_800e0b00.h"
 
 
 

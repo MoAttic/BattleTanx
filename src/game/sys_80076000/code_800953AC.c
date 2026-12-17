@@ -1,8 +1,8 @@
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800824E4.h"
-#include "shared/bt_span_1000_code_8008011C.h"
+#include "shared/bt_span_1000_code_800824e4.h"
+#include "shared/bt_span_1000_code_8008011c.h"
 
 void func_800953AC(s32 x0, s32 z0, s32 x1, s32 z1, s32 arg4, s32 arg5, s32 key) {
     SceneView *zone;

@@ -1,7 +1,7 @@
 #ifndef SHARED_BT_SPAN_1000_CODE_8008F248_H
 #define SHARED_BT_SPAN_1000_CODE_8008F248_H
 #include <ultra64.h>
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "shared/bt_unit.h"
 
 

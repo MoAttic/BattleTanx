@@ -1,7 +1,7 @@
 #ifndef GAME_OFFSET_EFFECT_H
 #define GAME_OFFSET_EFFECT_H
 
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
 typedef struct EffectProfile {
     u8 reserved[4];

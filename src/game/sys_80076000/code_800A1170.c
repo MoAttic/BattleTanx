@@ -1,5 +1,5 @@
 #include "include_asm.h"
-#include "shared/bt_span_1000_code_8008B1F0.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
 #ifdef NON_MATCHING
 #include <ultra64.h>
@@ -7,7 +7,7 @@
 #include "game/mapped_data.h"
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 #include "span_1000/code_80097038.h"
 
 typedef struct Record800A1170A {
@@ -125,7 +125,7 @@ s32 func_800A137C(f32 x, f32 y, s32 unused2, s32 unused3, s32 sizeIndex)
     return !func_80107A14(&box, 16, results, &count);
 }
 #ifdef NON_MATCHING
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 
 
 typedef struct PlacedEffect {
@@ -184,7 +184,7 @@ INCLUDE_ASM("span_1000", func_800A1408);
 #endif
 #ifdef NON_MATCHING
 #include "game/effect_tables.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 
 void func_800A16C0(void *arg0, s32 *arg1) {
     struct {
@@ -852,7 +852,7 @@ void func_800A2A28(Unknown800A2A28 *object, s32 arg1, s32 arg2, Unknown800A2A28_
     report->value04 = object->value1C;
 }
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 
 
 typedef struct EffectImpact {
@@ -933,7 +933,7 @@ void func_800A2DC0(EffectKind1B *effect) {
 INCLUDE_ASM("span_1000", func_800A2DC0);
 #endif
 
-#include "shared/bt_span_1000_code_800A27D0.h"
+#include "shared/bt_span_1000_code_800a27d0.h"
 
 
 
@@ -948,7 +948,7 @@ INCLUDE_ASM("span_1000", func_800A2DC0);
 
 
 
-#include "span_1000/code_800A27D0.h"
+#include "span_1000/code_800a27d0.h"
 
 
              /* extern */

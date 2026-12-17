@@ -2,8 +2,8 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "shared/bt_span_1000_code_8011D1A0.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_8011d1a0.h"
 #include "game/cart_boot.h"
 #include "include_asm.h"
 
@@ -590,7 +590,7 @@ INCLUDE_ASM("span_1000", func_800DA9B4);
 #endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "span_1000/code_800ABFD0.h"
+#include "span_1000/code_800abfd0.h"
 s32 func_800DAC4C(void)
 {
     s32 buttons;
@@ -1266,7 +1266,7 @@ void func_800DCA7C(void) {
 INCLUDE_ASM("span_1000", func_800DCA7C);
 #endif
 #include "game/sys_80076000.h"
-#include "span_1000/code_800ABFD0.h"
+#include "span_1000/code_800abfd0.h"
 s32 func_800DCCC0(void) {
     s32 count = 0;
     s32 buttons;
@@ -1449,7 +1449,7 @@ block_14:
 #else
 INCLUDE_ASM("span_1000", func_800DD0DC);
 #endif
-#include "shared/bt_span_1000_code_800D1AD0.h"
+#include "shared/bt_span_1000_code_800d1ad0.h"
 #include "game/sys_80076000.h"
 
 
@@ -1530,9 +1530,9 @@ void func_800DD310(s32 level, s32 score, s32 time, s32 mode, s32 flags, char *ou
 #else
 INCLUDE_ASM("span_1000", func_800DD310);
 #endif
-#include "shared/bt_span_1000_code_800D1AD0.h"
+#include "shared/bt_span_1000_code_800d1ad0.h"
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8011D1A0.h"
+#include "shared/bt_span_1000_code_8011d1a0.h"
 
 static inline s32 decodePassword(unsigned char *password, u32 *outValue)
 {

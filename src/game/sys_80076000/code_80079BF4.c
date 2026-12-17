@@ -2,7 +2,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "span_1000/code_8007963C.h"
+#include "span_1000/code_8007963c.h"
 
 
 void func_80079BF4(s16 arg0) {

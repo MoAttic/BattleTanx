@@ -4,7 +4,7 @@
 #include "game/sys_80076000.h"
 #include "game/sys_8011C210.h"
 #include "shared/bt_menu_render.h"
-#include "span_1000/code_8007963C.h"
+#include "span_1000/code_8007963c.h"
 s32 func_800798C0(s32 id)
 {
     if (id != -1) {

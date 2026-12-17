@@ -1,14 +1,14 @@
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "game/ai_commands.h"
 #include "include_asm.h"
 #include "game/mapped_data.h"
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8007A470.h"
+#include "shared/bt_span_1000_code_8007a470.h"
 #include "shared/bt_unit.h"
 f32 func_800E95A8(s32 startTime)
 {

@@ -3,8 +3,8 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "shared/bt_span_1000_code_8011D1A0.h"
+#include "span_1000/code_800e9538.h"
+#include "shared/bt_span_1000_code_8011d1a0.h"
 #endif
 #include "include_asm.h"
 
@@ -48,7 +48,7 @@ void func_801057DC(void *context, s32 unused, s64 value) {
 #else
 INCLUDE_ASM("span_1000", func_801057DC);
 #endif
-#include "shared/bt_span_1000_code_8011D1A0.h"
+#include "shared/bt_span_1000_code_8011d1a0.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 

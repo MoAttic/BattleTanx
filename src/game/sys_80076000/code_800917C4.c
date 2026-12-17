@@ -2,15 +2,15 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
-#include "span_1000/code_8008F4EC.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "shared/bt_span_1000_code_800F29F0.h"
+#include "span_1000/code_800e9538.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_8008F248.h"
+#include "shared/bt_span_1000_code_8008f248.h"
 #include <ultra64.h>
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 
 struct Unknown800917C4;
 
@@ -231,9 +231,9 @@ Unknown80091CA4 *func_80091CA4(s32 value0C, s32 value10, s32 value14)
     effect->value14 = value14;
     return effect;
 }
-#include "shared/bt_span_1000_code_80091A60.h"
-#include "shared/bt_span_1000_code_8008011C.h"
-#include "span_1000/code_800E0B00.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "span_1000/code_800e0b00.h"
 #include "game/sys_80076000.h"
 /* func_80091D04 -- stores 2 through its second argument and returns 2. */
 
@@ -440,7 +440,7 @@ void func_8009249C(Unknown8009249C *effect)
     effect->value0C = (s32)(effect->value0C * scale);
     effect->value0E = (s32)(effect->value0E * scale);
 }
-#include "shared/bt_span_1000_code_80091A60.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_span_1000_code_80107168.h"
 /* Scale the query box, collect nearby results, and dispatch their callbacks. */
 void func_80092534(QueryObject *object) {
@@ -792,7 +792,7 @@ INCLUDE_ASM("span_1000", func_80092734);
 #endif
 #ifdef NON_MATCHING
 #include "shared/bt_externs.h"
-#include "shared/bt_span_1000_code_800824E4.h"
+#include "shared/bt_span_1000_code_800824e4.h"
 
 typedef struct SequenceDamage {
     SequenceEffect sequence;
@@ -873,7 +873,7 @@ void func_80093338(void *arg0, s32 unused1, s32 unused2, void *arg3) {
     }
 }
 #include "game/sys_80076000.h"
-#include "span_1000/code_8008F4EC.h"
+#include "span_1000/code_8008f4ec.h"
 void func_800933B8(SequenceEffect *effect)
 {
     if (effect->step < effect->stepCount - 1) {

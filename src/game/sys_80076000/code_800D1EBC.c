@@ -2,7 +2,7 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #include "game/cart_boot.h"
 #include "include_asm.h"
 
@@ -1293,7 +1293,7 @@ void func_800D6274(s32 player, s32 n, u32 value) {
 }
 
 #ifdef NON_MATCHING
-#include "span_1000/code_800ABFD0.h"
+#include "span_1000/code_800abfd0.h"
 #include "shared/bt_span_1000_code_80094704.h"
 
 static void controllerApplyPreset(s32 player, s32 step) {
@@ -2162,7 +2162,7 @@ s32 func_800D89F4(void) {
 INCLUDE_ASM("span_1000", func_800D89F4);
 #endif
 #ifdef NON_MATCHING
-#include "span_1000/code_800ABFD0.h"
+#include "span_1000/code_800abfd0.h"
 
 s32 func_800D8C20(void) {
     s32 buttons = func_80096920(0, 0);

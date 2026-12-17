@@ -3,7 +3,7 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800E9538.h"
+#include "span_1000/code_800e9538.h"
 #endif
 #include "include_asm.h"
 
@@ -31,7 +31,7 @@ ButtonState *controllerReadRaw(s32 player) {
 INCLUDE_ASM("span_1000", controllerReadRaw);
 #endif
 #include "shared/bt_span_1000_code_80094704.h"
-#include "shared/bt_span_1000_code_800A8940.h"
+#include "shared/bt_span_1000_code_800a8940.h"
 /* func_800968FC -- forwards its two arguments to func_800A8EF8 with the second repeated and a zero fourth. */
 
 void func_800968FC(int a, int b) {

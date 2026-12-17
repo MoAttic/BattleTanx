@@ -98,7 +98,7 @@ void __osContGetInitData(u8 *pattern, OSContStatus *status);
 s32 __osSpDeviceBusy(void);
 s32 __osSiDeviceBusy(void);
 void __osEnqueueAndYield(OSThread **queue);
-#include "shared/bt_span_1000_code_8011D0D0.h"
+#include "shared/bt_span_1000_code_8011d0d0.h"
 u8 *func_8011D3B0(u8 *destination, const u8 *source, u32 size);
 
 extern OSPiHandle *D_803C6044;

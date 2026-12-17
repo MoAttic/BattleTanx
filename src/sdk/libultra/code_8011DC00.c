@@ -1,6 +1,6 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_8011DC00.h"
+#include "shared/bt_span_1000_code_8011dc00.h"
 
               /* size 0x0 */
 
