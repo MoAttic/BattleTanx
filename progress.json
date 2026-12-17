@@ -1,24 +1,29 @@
 {
- "plugin": "n64",
- "project": "BattleTanx",
- "schema": 3,
- "versions": [
+ "carts": [
   {
+   "blobs": {
+    "decoded": 0,
+    "total": 7528384
+   },
+   "cartridge_id": "NUS-NBXE-0",
    "code": {
     "exact": 232536,
     "fuzzy": 461572,
-    "total": 718160,
-    "unmatched": 11304
+    "matched": 694108,
+    "total": 718160
    },
    "data": {
     "exact": 0,
-    "total": 142064
+    "fuzzy": 0,
+    "matched": 0,
+    "total": 137968
    },
+   "description": "NTSC release.",
    "functions": {
     "exact": 1272,
     "fuzzy": 460,
-    "total": 1736,
-    "unmatched": 4
+    "matched": 1732,
+    "total": 1736
    },
    "hash": {
     "algorithm": "sha1",
@@ -26,14 +31,37 @@
     "expected": "535860d941738ac1210c20a9b80114fea0e0ff17",
     "match": true
    },
+   "header": {
+    "bytes": 4096,
+    "clock_rate": 15,
+    "country": "North America",
+    "crc1": 1789189607,
+    "crc2": 3823301863,
+    "entry_point": 2147946496,
+    "game_id": "NBXE",
+    "name": "BATTLETANX",
+    "pi": {
+     "latency": 64,
+     "page_size": 7,
+     "pulse_width": 18,
+     "release": 3
+    },
+    "release": "2.0D",
+    "version": 0
+   },
+   "id": "NBXE",
    "image": "us.z64",
-   "plugin": "n64",
-   "size": 8388608,
+   "region": "North America",
+   "rom_size": 8388608,
+   "sha256": "c5b7cf3523de025e3f18e2c8df2deb0eced5613e7c46cb8c6c5a4f22644ead3f",
    "units": {
     "total": 413,
     "unmapped": 0
    },
    "version": "us"
   }
- ]
+ ],
+ "plugin": "n64",
+ "project": "BattleTanx",
+ "schema": 2
 }

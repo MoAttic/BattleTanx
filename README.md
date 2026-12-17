@@ -13,12 +13,12 @@ A matching decompilation of *BattleTanx* for the Nintendo 64.
 ## Progress
 
 <!-- progress -->
-<pre><code>all  [█████░░░░░░░░░░░░░░░]  27.03%  232,536 of 860,224 bytes exact</code><br><code>us   [█████░░░░░░░░░░░░░░░]  27.03%  232,536 of 860,224 bytes exact</code></pre>
+<pre><code>all  [▒░░░░░░░░░░░░░░░░░░░]   2.77% (~8.27%)  232,536 of 8,388,608 bytes</code><br><code>us   [▒░░░░░░░░░░░░░░░░░░░]   2.77% (~8.27%)  232,536 of 8,388,608 bytes</code></pre>
 
-us (Nintendo 64) rebuilds to SHA-1 `535860d941738ac1210c20a9b80114fea0e0ff17`
-<pre><code>exact      [██████████████░░░░░░]  73.27%  1,272 of 1,736 functions</code><br><code>fuzzy      [█████░░░░░░░░░░░░░░░]  26.50%  460 of 1,736 functions</code><br><code>unmatched  [░░░░░░░░░░░░░░░░░░░░]   0.23%  4 of 1,736 functions</code><br><code>code       [██████░░░░░░░░░░░░░░]  32.38%  232,536 of 718,160 bytes exact</code><br><code>data       [░░░░░░░░░░░░░░░░░░░░]   0.00%  0 of 142,064 bytes exact</code></pre>
+<a href="https://itsmo.me/attic/cake-unbake/nbx/"><img src="docs/overview-us.svg" width="720"></a>
 
-<img src="docs/overview-us.svg" width="720" alt="byte map of us">
+us (NUS-NBXE-0, North America). NTSC release. SHA256 `c5b7cf3523de025e3f18e2c8df2deb0eced5613e7c46cb8c6c5a4f22644ead3f`
+<pre><code>code      [██████▒▒▒▒▒▒▒▒▒▒▒▒▒░]  32.37% (~96.65%)  232,536 of 718,160</code><br><code>data      [░░░░░░░░░░░░░░░░░░░░]   0.00%  0 of 137,968</code><br><code>functions [██████████████▒▒▒▒▒░]  73.27% (~99.76%)  1,272 of 1,736</code><br><code>blobs     [░░░░░░░░░░░░░░░░░░░░]   0.00%  0 of 7,528,384</code></pre>
 <!-- /progress -->
 
 ## Development & Contributions

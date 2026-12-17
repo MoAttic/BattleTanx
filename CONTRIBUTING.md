@@ -24,16 +24,10 @@ other paths in `local.mk`.
 
 ## CakeUnbake
 
-The matching Makefile uses the helpers from CakeUnbake64 at
-`ecdaff1f2d67ae081b6ca980b9b18c5bff3ecb55`. Set these variables in
-the ignored `local.mk` with the path to that checkout. Install the pinned
-Python requirements in the active environment.
-
-```make
-MKTOOLS := /path/to/CakeUnbake64/src/unbake/resources/make
-CCPY := python3 -I $(MKTOOLS)/../cc_cache.py
-PPUNIT := $(CCPY) --unit ''
-```
+The matching Makefile discovers `MKTOOLS` and `CCPY` automatically from
+`cakeunbake helpers` once `requirements.txt` is installed in the active Python
+environment. You can still override `CAKEUNBAKE`, `MKTOOLS`, `CCPY`, or
+`PPUNIT` in the ignored `local.mk` if you use a custom checkout or wrapper.
 
 The [build notes](docs/phase0-dig.md#reproduction) explain the AbuMasN64
 archive mismatch. To use the source build from tag v0.5.0, run Make in

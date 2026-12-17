@@ -2,6 +2,10 @@
 name = "BattleTanx"
 plugin = "n64"
 
+[report]
+map_version = "us"
+map_link = "https://itsmo.me/attic/cake-unbake/nbx/"
+
 [scheme]
 functions = "camelCase"
 files = "snake_case"
@@ -20,6 +24,10 @@ LAB_ = 0
 name = "us"
 dump = "roms/baserom.us.z64"
 hash = "535860d941738ac1210c20a9b80114fea0e0ff17"
+cartridge_id = "NUS-NBXE-0"
+region = "North America"
+description = "NTSC release."
+sha256 = "c5b7cf3523de025e3f18e2c8df2deb0eced5613e7c46cb8c6c5a4f22644ead3f"
 
 [[version.segment]]
 name = "main"
