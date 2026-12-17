@@ -1,3 +1,3 @@
-#include "include_asm.h"
-
-INCLUDE_ASM("span_1000", sqrtf);
+float sqrtf(float value) {
+    return __builtin_sqrtf(value);
+}

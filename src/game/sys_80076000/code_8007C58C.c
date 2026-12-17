@@ -136,7 +136,193 @@ void func_8007C770(GameSettings *src, GameSettings *dst) {
 }
 
 INCLUDE_ASM("span_1000", debugDumpTeamSettings);
+#ifdef NON_MATCHING
+extern f32 D_80071348;
+extern f32 D_auto_8007134C;
+extern s32 D_auto_80142DE8;
+extern s32 D_auto_801B4AD0;
+
+void func_8007CCD0(void) {
+    PlayerRecord *temp_v0_2;
+    S *temp_s3;
+    f32 temp_f20;
+    f32 temp_f22;
+    f32 temp_f2;
+    f32 temp_f2_10;
+    f32 temp_f2_2;
+    f32 temp_f2_3;
+    f32 temp_f2_4;
+    f32 temp_f2_5;
+    f32 temp_f2_6;
+    f32 temp_f2_7;
+    f32 temp_f2_8;
+    f32 temp_f2_9;
+    s16 *temp_v1_2;
+    s16 *temp_v1_4;
+    s32 temp_a0;
+    s32 temp_a0_2;
+    s32 temp_s5;
+    s32 temp_v1;
+    s32 temp_v1_3;
+    s32 var_a1;
+    s32 var_s4;
+    u16 temp_s0;
+    void *temp_a2;
+    void *temp_s0_2;
+    void *temp_v0;
+    void *temp_v0_3;
+
+    temp_s3 = D_801B4ABC;
+    if (D_80134E5C == 0) {
+        temp_v0 = (D_auto_801B4AD0 * 0x220) + &D_auto_80142DE8;
+        (*(u8 *)((u8 *)(temp_v0) + 0x214)) = (u8) (*(u8 *)((u8 *)(temp_s3) + 0x214));
+        (*(u8 *)((u8 *)(temp_v0) + 0x215)) = (u8) (*(u8 *)((u8 *)(temp_s3) + 0x215));
+        (*(u8 *)((u8 *)(temp_v0) + 0x216)) = (u8) (*(u8 *)((u8 *)(temp_s3) + 0x216));
+    }
+    var_s4 = 0;
+    if ((*(s32 *)((u8 *)(temp_s3) + 0x1D0)) > 0) {
+        temp_s5 = (*(u8 *)((u8 *)(temp_s3) + 0x217)) & 0xFF;
+        temp_f22 = D_80071348;
+        temp_f20 = D_auto_8007134C;
+        do {
+            temp_s0 = var_s4 & 0xFFFF;
+            temp_v0_2 = playerGetRecord(temp_s0);
+            temp_s0_2 = temp_s3 + ((temp_s5 * 0x90) + 0x1C) + (temp_s0 * 0x24);
+            temp_v0_3 = func_800A68C0(temp_v0_2->id);
+            temp_v0_2->aggressiveness = temp_v0_2->aggressivenessTuning / temp_f22;
+            temp_a2 = temp_v0_3 + 0x18;
+            if ((*(f32 *)((u8 *)(temp_v0_3) + 0x18)) != 0.0f) {
+                (*(f32 *)((u8 *)(temp_v0_3) + 0x18)) = (f32) (temp_v0_2->aggressivenessTuning / temp_f22);
+            } else {
+                (*(f32 *)((u8 *)(temp_s0_2) + 0)) = (f32) (temp_v0_2->aggressivenessTuning / temp_f22);
+            }
+            temp_v0_2->intelligence = temp_v0_2->intelligenceTuning / temp_f22;
+            if ((*(f32 *)((u8 *)(temp_a2) + 4)) != 0.0f) {
+                (*(f32 *)((u8 *)(temp_a2) + 4)) = (f32) (temp_v0_2->intelligenceTuning / temp_f22);
+            } else {
+                (*(f32 *)((u8 *)(temp_s0_2) + 4)) = (f32) (temp_v0_2->intelligenceTuning / temp_f22);
+            }
+            if ((*(s32 *)((u8 *)(temp_a2) + 8)) != 0) {
+                (*(s32 *)((u8 *)(temp_a2) + 8)) = (s32) temp_v0_2->offense;
+            } else {
+                (*(s32 *)((u8 *)(temp_s0_2) + 8)) = (s32) temp_v0_2->offense;
+            }
+            if ((*(s32 *)((u8 *)(temp_a2) + 0xC)) != 0) {
+                (*(s32 *)((u8 *)(temp_a2) + 0xC)) = (s32) temp_v0_2->defense;
+            } else {
+                (*(s32 *)((u8 *)(temp_s0_2) + 0xC)) = (s32) temp_v0_2->defense;
+            }
+            if ((*(u8 *)((u8 *)(temp_a2) + 0x1C)) != 0) {
+                temp_f2 = temp_v0_2->aiSpeed;
+                if (temp_f20 <= temp_f2) {
+                    (*(u8 *)((u8 *)(temp_a2) + 0x1C)) = (u8) ((s32) (temp_f2 - temp_f20) | 0x80000000);
+                } else {
+                    (*(u8 *)((u8 *)(temp_a2) + 0x1C)) = (u8) (s32) temp_f2;
+                }
+            } else {
+                temp_f2_2 = temp_v0_2->aiSpeed;
+                if (temp_f20 <= temp_f2_2) {
+                    (*(s8 *)((u8 *)(temp_s0_2) + 0x1C)) = (s8) ((s32) (temp_f2_2 - temp_f20) | 0x80000000);
+                } else {
+                    (*(s8 *)((u8 *)(temp_s0_2) + 0x1C)) = (s8) (s32) temp_f2_2;
+                }
+            }
+            if ((*(u8 *)((u8 *)(temp_a2) + 0x1D)) != 0) {
+                temp_f2_3 = temp_v0_2->aiFireRate;
+                if (temp_f20 <= temp_f2_3) {
+                    (*(u8 *)((u8 *)(temp_a2) + 0x1D)) = (u8) ((s32) (temp_f2_3 - temp_f20) | 0x80000000);
+                } else {
+                    (*(u8 *)((u8 *)(temp_a2) + 0x1D)) = (u8) (s32) temp_f2_3;
+                }
+            } else {
+                temp_f2_4 = temp_v0_2->aiFireRate;
+                if (temp_f20 <= temp_f2_4) {
+                    (*(s8 *)((u8 *)(temp_s0_2) + 0x1D)) = (s8) ((s32) (temp_f2_4 - temp_f20) | 0x80000000);
+                } else {
+                    (*(s8 *)((u8 *)(temp_s0_2) + 0x1D)) = (s8) (s32) temp_f2_4;
+                }
+            }
+            if ((*(u8 *)((u8 *)(temp_a2) + 0x1E)) != 0) {
+                temp_f2_5 = temp_v0_2->railFireRate;
+                if (temp_f20 <= temp_f2_5) {
+                    (*(u8 *)((u8 *)(temp_a2) + 0x1E)) = (u8) ((s32) (temp_f2_5 - temp_f20) | 0x80000000);
+                } else {
+                    (*(u8 *)((u8 *)(temp_a2) + 0x1E)) = (u8) (s32) temp_f2_5;
+                }
+            } else {
+                temp_f2_6 = temp_v0_2->railFireRate;
+                if (temp_f20 <= temp_f2_6) {
+                    (*(s8 *)((u8 *)(temp_s0_2) + 0x1E)) = (s8) ((s32) (temp_f2_6 - temp_f20) | 0x80000000);
+                } else {
+                    (*(s8 *)((u8 *)(temp_s0_2) + 0x1E)) = (s8) (s32) temp_f2_6;
+                }
+            }
+            if ((*(u8 *)((u8 *)(temp_a2) + 0x1F)) != 0) {
+                temp_f2_7 = temp_v0_2->offRailFireRate;
+                if (temp_f20 <= temp_f2_7) {
+                    (*(u8 *)((u8 *)(temp_a2) + 0x1F)) = (u8) ((s32) (temp_f2_7 - temp_f20) | 0x80000000);
+                } else {
+                    (*(u8 *)((u8 *)(temp_a2) + 0x1F)) = (u8) (s32) temp_f2_7;
+                }
+            } else {
+                temp_f2_8 = temp_v0_2->offRailFireRate;
+                if (temp_f20 <= temp_f2_8) {
+                    (*(s8 *)((u8 *)(temp_s0_2) + 0x1F)) = (s8) ((s32) (temp_f2_8 - temp_f20) | 0x80000000);
+                } else {
+                    (*(s8 *)((u8 *)(temp_s0_2) + 0x1F)) = (s8) (s32) temp_f2_8;
+                }
+            }
+            temp_v0_2->railSpeed = temp_v0_2->railSpeedTuning;
+            if ((*(u8 *)((u8 *)(temp_a2) + 0x20)) != 0) {
+                temp_f2_9 = temp_v0_2->railSpeedTuning;
+                if (temp_f20 <= temp_f2_9) {
+                    (*(u8 *)((u8 *)(temp_a2) + 0x20)) = (u8) ((s32) (temp_f2_9 - temp_f20) | 0x80000000);
+                } else {
+                    (*(u8 *)((u8 *)(temp_a2) + 0x20)) = (u8) (s32) temp_f2_9;
+                }
+            } else {
+                temp_f2_10 = temp_v0_2->railSpeedTuning;
+                if (temp_f20 <= temp_f2_10) {
+                    (*(s8 *)((u8 *)(temp_s0_2) + 0x20)) = (s8) ((s32) (temp_f2_10 - temp_f20) | 0x80000000);
+                } else {
+                    (*(s8 *)((u8 *)(temp_s0_2) + 0x20)) = (s8) (s32) temp_f2_10;
+                }
+            }
+            var_a1 = 0;
+            if ((*(s32 *)((u8 *)(temp_a2) + 0x10)) != 0) {
+                (*(s32 *)((u8 *)(temp_a2) + 0x10)) = (s32) temp_v0_2->resurrection;
+            } else {
+                (*(s32 *)((u8 *)(temp_s0_2) + 0x10)) = (s32) temp_v0_2->resurrection;
+            }
+loop_74:
+            temp_v1 = var_a1 & 0xFFFF;
+            temp_a0 = temp_v1 * 2;
+            temp_v1_2 = temp_a0 + (*(s32 *)((u8 *)(temp_a2) + 0x14));
+            if (*temp_v1_2 != 0) {
+                *temp_v1_2 = (s16) (*(u16 *)((u8 *)(&temp_v0_2->unitIds[temp_v1]) + 0x338));
+            } else {
+                *(u16 *)(temp_a0 + (*(s32 *)((u8 *)(temp_s0_2) + 0x14))) = (*(u16 *)((u8 *)(&temp_v0_2->unitIds[temp_v1]) + 0x338));
+            }
+            temp_v1_3 = var_a1 & 0xFFFF;
+            temp_a0_2 = temp_v1_3 * 2;
+            temp_v1_4 = temp_a0_2 + (*(s32 *)((u8 *)(temp_a2) + 0x18));
+            if (*temp_v1_4 != 0) {
+                *temp_v1_4 = (s16) (*(u16 *)((u8 *)(&temp_v0_2->unitIds[temp_v1_3]) + 0x340));
+            } else {
+                *(u16 *)(temp_a0_2 + (*(s32 *)((u8 *)(temp_s0_2) + 0x18))) = (*(u16 *)((u8 *)(&temp_v0_2->unitIds[temp_v1_3]) + 0x340));
+            }
+            var_a1 += 1;
+            if ((u32) (var_a1 & 0xFFFF) < 4U) {
+                goto loop_74;
+            }
+            var_s4 += 1;
+        } while ((var_s4 & 0xFFFF) < (*(s32 *)((u8 *)(temp_s3) + 0x1D0)));
+    }
+    func_8007D2A0((u32) D_801B4ABC->unk4);
+}
+#else
 INCLUDE_ASM("span_1000", func_8007CCD0);
+#endif
 
 #ifdef NON_MATCHING
 s32 func_8007D1F8(S *settings, s32 index) {

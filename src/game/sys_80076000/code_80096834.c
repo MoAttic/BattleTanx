@@ -38,7 +38,87 @@ void func_800968FC(int a, int b) {
     func_800A8EF8(a, b, b, 0);
 }
 
+#ifdef NON_MATCHING
+typedef struct MenuRepeat {
+    u32 up, left, right, down;
+    s8 x, y;
+    u8 reserved[2];
+} MenuRepeat;
+
+extern MenuRepeat D_auto_80125E60[];
+extern u32 D_80125EB0;
+
+s32 func_80096920(s32 player, s32 ignoreCButtons) {
+    s32 index = D_802E17A8[player];
+    ButtonBinding *current = &D_802E17D8[index];
+    ButtonBinding *previous = &D_802E17B8[index];
+    MenuRepeat *repeat = &D_auto_80125E60[player];
+    u16 held = current->buttons;
+    u16 pressed = held & ~previous->buttons;
+    s8 x = current->mode;
+    s8 y = current->channel;
+    s32 result = 0;
+    u32 tick;
+
+    D_802D8144 = held;
+    D_802D8148 = pressed;
+    D_802D814C = previous->buttons & ~held;
+    if (ignoreCButtons) {
+        pressed &= ~15;
+        held &= ~15;
+    }
+
+    if (x > -40 && x < 40) x = 0;
+    if (y > -40 && y < 40) y = 0;
+    D_802D8140.mode = x;
+    D_802D8140.channel = y;
+    if (x < 0) {
+        if (repeat->x >= 0) pressed |= 0x202;
+        else held |= 0x202;
+    } else if (x > 0) {
+        if (repeat->x <= 0) pressed |= 0x101;
+        else held |= 0x101;
+    }
+    if (y < 0) {
+        if (repeat->y >= 0) pressed |= 0x404;
+        else held |= 0x404;
+    } else if (y > 0) {
+        if (repeat->y <= 0) pressed |= 0x808;
+        else held |= 0x808;
+    }
+    repeat->x = x;
+    repeat->y = y;
+    if ((held & 0x808) && (held & 0x404)) held &= ~0xC0C;
+    if ((held & 0x202) && (held & 0x101)) held &= ~0x303;
+
+    tick = ++D_80125EB0;
+    if (pressed & 0x20) result |= 0x100;
+    if (pressed & 0x10) result |= 0x200;
+    if (pressed & 0x2000) result |= 0x80;
+    if (pressed & 0x1000) result |= 0x40;
+    if (pressed & 0x8000) result |= 0x10;
+    if (pressed & 0x4000) result |= 0x20;
+    if ((pressed & 0x808) || (repeat->up + 20 < tick && (held & 0x808))) {
+        repeat->up = tick;
+        result |= 1;
+    }
+    if ((pressed & 0x404) || (repeat->down + 20 < tick && (held & 0x404))) {
+        repeat->down = tick;
+        result |= 8;
+    }
+    if ((pressed & 0x101) || (repeat->right + 20 < tick && (held & 0x101))) {
+        repeat->right = tick;
+        result |= 4;
+    }
+    if ((pressed & 0x202) || (repeat->left + 20 < tick && (held & 0x202))) {
+        repeat->left = tick;
+        result |= 2;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM("span_1000", func_80096920);
+#endif
 #ifdef NON_MATCHING
 f32 func_80096D04(void *arg0, s32 arg1, s32 arg2) {
     f32 var_f0;

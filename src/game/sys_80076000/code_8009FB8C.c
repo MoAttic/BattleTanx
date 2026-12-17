@@ -152,7 +152,56 @@ u16 func_8009FD94(void *arg0, void *arg1) {
 INCLUDE_ASM("span_1000", func_8009FD94);
 #endif
 
+#ifdef NON_MATCHING
+#include "game/vehicle_data.h"
+#include "shared/bt_span_1000_code_80107168.h"
+
+s32 func_8009FEE0(Unknown800A75EC *entity, s32 a, s32 b, u16 angle) {
+    CombatUnit *unit = (CombatUnit *)entity;
+    union { s32 bits; f32 value; } x, z;
+    AreaBox box;
+    struct QueryResult *hits[16];
+    s32 count;
+    s32 radius, back, front;
+
+    x.bits = a;
+    z.bits = b;
+    switch (unit->kind) {
+    case 0:
+        radius = 35;
+        back = 73;
+        front = 81;
+        break;
+    case 1:
+        radius = 26;
+        back = 38;
+        front = 26;
+        break;
+    case 2:
+        radius = 60;
+        back = 75;
+        front = 81;
+        break;
+    default:
+        return -1;
+    }
+
+    func_80109268(&box, (s32)x.value, (s32)z.value, -radius, radius, -back, front, angle);
+    func_80107A14(&box, 16, hits, &count);
+    if (count && (count != 1 || hits[0] != unit->effect)) {
+        return -1;
+    }
+    unit->position[0] = unit->value384 = x.value;
+    unit->position[2] = unit->value388 = z.value;
+    unit->heading = unit->value400 = unit->value3FC = angle * D_80072AD0;
+    func_80107170(unit->value4A4);
+    unit->value4A4 = func_80106D18((s32)unit->effect, (s32)x.value, (s32)z.value,
+                                   -radius, radius, -back, front, 0x4D6, angle);
+    return 1;
+}
+#else
 INCLUDE_ASM("span_1000", func_8009FEE0);
+#endif
 #include "shared/bt_span_1000_code_8007A470.h"
 #include "shared/bt_span_1000_code_8008011C.h"
 

@@ -73,7 +73,109 @@ u64 func_8007B268(void) {
 }
 
 INCLUDE_ASM("span_1000", func_8007B280);
+#ifdef NON_MATCHING
+#include "game/mapped_data.h"
+#include "game/mapped_calls.h"
+
+struct ScreenshotState;
+struct ScreenshotRequest;
+void func_8007B9E4(struct ScreenshotState *, struct ScreenshotRequest *);
+void func_8007B280(s32, s32, s32, u16);
+extern s32 D_auto_80145208[9], D_auto_8014522C[9], D_auto_80145250[9], D_auto_80145274[9];
+extern s32 D_auto_80328408, D_auto_8032840C;
+
+s32 func_8007B590(s32 mode) {
+    struct StageRequest {
+        u8 reserved00[8];
+        u8 stage;
+        u8 reserved09[3];
+        s32 value;
+        u8 reserved10[4];
+        u16 flags;
+    } *stage;
+    struct {
+        s32 mode, stage, reserved08, selections[4];
+        s32 layers[3][4][9];
+        s32 players, count, settings[4], frame, values[3], limit;
+        u8 reserved1F8[12];
+        s32 scale, score;
+        u8 reserved20C[8];
+        u8 color[3], group;
+        u8 reserved218[8];
+    } state;
+    s32 request[3];
+    s32 i, layer, word;
+    s32 *source;
+
+    D_8012578C = 10;
+    D_auto_801B4AD4 = 1;
+    if ((u16)mode != 2 && D_80134E58 == 1 && D_80134E5C == 0) {
+        stage = D_80134E78;
+        D_80135674 = stage->stage;
+        func_800D68D0(1);
+        stage = D_80134E78;
+        func_8007B280(0, D_80135674, stage->value, stage->flags);
+        return 0;
+    }
+
+    state.group = 1;
+    for (i = 0; i < 4; i++) {
+        for (layer = 0; layer < 3; layer++) {
+            source = D_auto_80145208;
+            if (D_80135674) {
+                source = layer == 0 ? D_auto_8014522C : (layer == 1 ? D_auto_80145250 : D_auto_80145274);
+            }
+            for (word = 0; word < 9; word++) {
+                state.layers[layer][i][word] = source[word];
+            }
+        }
+        state.selections[i] = (u16)mode == 2 ? 13 : D_80134020[i];
+    }
+    state.color[0] = 20;
+    state.color[1] = state.color[2] = 51;
+    D_80134E68 = 0;
+    if ((u16)mode == 2) {
+        state.mode = 8;
+    } else {
+        switch (D_80134E5C) {
+        case 2: state.mode = 0; break;
+        case 4: D_80134E68 = 1; state.mode = 9; break;
+        case 3: state.mode = 9; break;
+        default: state.mode = 2; break;
+        }
+    }
+    state.frame = 0;
+    state.values[0] = state.values[1] = state.values[2] = 0;
+    state.limit = 3;
+    state.settings[0] = *D_80328400;
+    state.players = D_80134E58;
+    state.count = D_801B4AB8 = D_803283C4;
+    state.stage = D_80135674;
+    state.scale = D_803283C0;
+    state.settings[1] = D_80328404;
+    state.settings[2] = D_auto_80328408;
+    state.settings[3] = D_auto_8032840C;
+    if (state.mode != 8 && (state.stage == 9 || state.stage == 17 || state.stage == 5 || state.stage == 13)) {
+        state.mode = 7;
+        state.selections[0] = 12;
+        state.selections[1] = state.selections[2] = state.selections[3] = 13;
+        state.count = D_801B4AB8 = 4;
+        state.players = 1;
+        state.settings[0] = 0;
+        state.settings[1] = state.settings[2] = state.settings[3] = 1;
+        state.score = 5;
+    }
+    if (D_80134E68) {
+        for (i = 0; i < 4; i++) state.selections[i] = 0;
+    }
+    *(void **)((u8 *)&D_auto_801B4AB0 + 12) = &state;
+    func_8007B9E4((struct ScreenshotState *)&state, (struct ScreenshotRequest *)request);
+    if ((u8)D_auto_80125798 == 0) D_801B4AE0 = 2;
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_8007B590);
+#endif
 #ifdef NON_MATCHING
 #include "shared/bt_player.h"
 #include "game/mapped_data.h"

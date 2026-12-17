@@ -46,7 +46,57 @@ block_7:
 #else
 INCLUDE_ASM("span_1000", func_800E3C34);
 #endif
+#ifdef NON_MATCHING
+f32 func_800E925C(CombatUnit *);
+extern f32 D_80074630;
+extern f32 D_auto_80074634;
+
+s16 func_800E3CF0(AiUnitContext *context, f32 *weights, s32 *tracking) {
+    CombatUnit *unit = context->unit;
+    AiGroup *group;
+    CombatUnit *candidate;
+    UnitPairing *pair;
+    f32 best, score;
+    s16 selected = 0xFF;
+    s16 id;
+    u16 i;
+
+    if (tracking) {
+        if (func_800E3C34(unit, unit->tracked, 0)) {
+            *tracking = 1;
+            return 0xFF;
+        }
+        *tracking = 0;
+        unit->tracked = NULL;
+        unit->tracking = 0;
+    }
+    group = &context->team->allies;
+    best = weights[0] - D_80074630;
+    for (i = 0; i < group->unitCount; i++) {
+        id = group->unitIds[i];
+        candidate = unitGetRecord(id);
+        if (!candidate->visible) continue;
+        pair = unitFindPairing(context->unitId, id);
+        score = 0.0f;
+        if (pair->flags[1] && func_8009FB8C(candidate)) score += weights[1];
+        score += weights[2] * func_800E925C(candidate);
+        if (candidate->value350 == 1) score += weights[4];
+        if (candidate->flags & 4) score += weights[3];
+        score += weights[5] * pair->value * D_auto_80074634;
+        if ((candidate->flags & 4) && !context->player->isAi) score = 0.0f;
+        if (score > best) {
+            selected = id;
+            best = score;
+        }
+    }
+    if (selected == 0xFF && tracking && !*tracking) {
+        func_800E986C(unit, 0x1002, 0.0f);
+    }
+    return selected;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E3CF0);
+#endif
 #ifdef NON_MATCHING
 s16 func_800E3F90(void *arg0) {
     f32 var_f20;
@@ -306,7 +356,58 @@ void func_800E4584(Unknown800E4584_1 *first, Unknown800E4584_1 *second)
         record->value1AC++;
     }
 }
+#ifdef NON_MATCHING
+extern void func_800A2DC0(void *);
+
+void func_800E4660(CombatUnit *unit, void *effect, s32 unused, f32 *point) {
+    struct Contact {
+        u8 reserved[8];
+        s32 kind;
+        CombatUnit *unit;
+    } *contact = effect;
+    CombatUnit *other;
+    CombatUnit *victim;
+    PlayerRecord *player;
+    s32 delta;
+    s32 kind;
+
+    if (unit->value350 == 1 || !effect) {
+        return;
+    }
+    kind = contact->kind;
+    if (kind == 0x1B) {
+        func_800A2DC0(effect);
+    } else if (kind == 0) {
+        other = contact->unit;
+        if (unit->value350 == 2) {
+            if (other->value350 != 2) {
+                unit->reserved351[0] = 60;
+            } else if (playerGetRecord(unit->player)->team == playerGetRecord(other->player)->team) {
+                if (unit->state == 8 && unit->reserved0B0 == (u32)other) {
+                    *((u8 *)unit + 0xAD) = 1;
+                } else if (other->state == 8 && other->reserved0B0 == (u32)unit) {
+                    *((u8 *)other + 0xAD) = 1;
+                }
+                victim = unit->value98 ? other : (other->value98 ? unit : NULL);
+                if (victim) {
+                    func_800983E0(victim, 10000, victim->player, 0);
+                    player = playerGetRecord(victim->player);
+                    if (player->killCount < 10000) {
+                        player->killCount++;
+                    }
+                }
+            }
+        } else if (other->value350 == 2) {
+            other->reserved351[0] = 60;
+        }
+    } else {
+        return;
+    }
+    func_800E28DC(unit, point, NULL, &delta, 0);
+}
+#else
 INCLUDE_ASM("span_1000", func_800E4660);
+#endif
 #include "shared/bt_span_1000_code_800E3BC0.h"
 
 /* func_800E480C -- does nothing.

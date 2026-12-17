@@ -17,7 +17,86 @@ void func_800BD1F0(void) {
     D_80327D2C = 0;
 }
 
+#ifdef NON_MATCHING
+#include "game/menu_timing.h"
+s32 cartDmaRead(s32 *, u8 *, u32);
+
+s32 func_800BD20C(void) {
+    u32 temp_s0;
+    u64 temp_ret_10;
+    u64 temp_ret_12;
+    u64 temp_ret_14;
+    u64 temp_ret_16;
+    u64 temp_ret_18;
+    u64 temp_ret_2;
+    u64 temp_ret_4;
+    u64 temp_ret_6;
+    u64 temp_ret_8;
+
+    temp_s0 = (u32)&D_auto_B056FDB0 - (u32)&D_auto_B0554D00;
+    cartDmaRead(&D_auto_B0554D00, D_803DA800, temp_s0);
+    func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
+    func_801053B0(1U);
+    D_80327D2D = 0;
+    D_80327D2C = 0;
+    if (D_80327C30 != 1) {
+        if (D_80327C30 == 0xFF) {
+            D_80327C30 = 0;
+            D_auto_80327C80 = 0;
+            D_auto_80327C58 = 0xFF;
+            D_auto_80327C68 = 0;
+            temp_ret_2 = osGetTime() * 1000000ULL / D_80145DA0;
+            temp_ret_2 += 0x6ACFC0ULL;
+            D_auto_80327C70 = temp_ret_2 >> 32;
+            D_auto_80327C74 = (u32)temp_ret_2;
+            temp_ret_4 = osGetTime() * 1000000ULL / D_80145DA0;
+            temp_ret_4 += 0x1E8480ULL;
+            D_auto_80327C60 = temp_ret_4 >> 32;
+            D_auto_80327C64 = (u32)temp_ret_4;
+            temp_ret_6 = osGetTime() * 1000000ULL / D_80145DA0;
+            temp_ret_6 += 0x4C4B40ULL;
+            D_auto_80327C78 = temp_ret_6 >> 32;
+            D_auto_80327C7C = (u32)temp_ret_6;
+        }
+    } else {
+        D_80327C30 = 2;
+        temp_ret_8 = osGetTime() * 1000000ULL / D_80145DA0;
+        temp_ret_8 += 0xB71B00ULL;
+        D_auto_80327C88 = temp_ret_8 >> 32;
+        D_auto_80327C8C = (u32)temp_ret_8;
+        temp_ret_10 = osGetTime() * 1000000ULL / D_80145DA0;
+        D_auto_80327C90 = (temp_ret_10 >> 32);
+        D_auto_80327C94 = (u32) temp_ret_10;
+        temp_ret_12 = osGetTime() * 1000000ULL / D_80145DA0;
+        temp_ret_12 += 0x3D0900ULL;
+        D_auto_80327C98 = temp_ret_12 >> 32;
+        D_auto_80327C9C = (u32)temp_ret_12;
+        temp_ret_14 = osGetTime() * 1000000ULL / D_80145DA0;
+        D_auto_80327CA8 = 0;
+        D_auto_80327CAE = 0;
+        D_auto_80327CAD = 0;
+        temp_ret_14 += 0x7A1200ULL;
+        D_auto_80327CA0 = temp_ret_14 >> 32;
+        D_auto_80327CA4 = (u32)temp_ret_14;
+        D_auto_80327CAC = 0xFF;
+        temp_ret_16 = osGetTime() * 1000000ULL / D_80145DA0;
+        temp_ret_16 += 0xF4240ULL;
+        D_auto_80327CB0 = temp_ret_16 >> 32;
+        D_auto_80327CB4 = (u32)temp_ret_16;
+        temp_ret_18 = osGetTime() * 1000000ULL / D_80145DA0;
+        temp_ret_18 += 0x6ACFC0ULL;
+        D_auto_80327CB8 = temp_ret_18 >> 32;
+        D_auto_80327CBC = (u32)temp_ret_18;
+        func_80079BD4();
+        func_80079BB4(0xD);
+        func_80079BF4((s32) (s16) (D_80125794 << 0xC));
+    }
+    D_80132EF0 = 1;
+    return 1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800BD20C);
+#endif
 #ifdef NON_MATCHING
 void func_800BD994(void) {
     s32 *var_a1;

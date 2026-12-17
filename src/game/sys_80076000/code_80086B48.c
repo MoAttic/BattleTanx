@@ -390,7 +390,199 @@ s32 func_80087798(Unknown80087798_3 *bank, s32 group) {
     }
     return 0;
 }
+#ifdef NON_MATCHING
+s32 func_8008785C(Unknown80087634_1 *arg0, s32 arg1) {
+    struct ResourceIndex {
+        s32 index, uses;
+    };
+    struct ResourceBlock {
+        s32 id, size, offset, copies;
+    };
+    struct ResourceLayout {
+        s32 modelCount, modelUses;
+        struct ResourceIndex models[450];
+        s32 groupCount;
+        struct ResourceIndex groups[64];
+        s32 partCount, partUses;
+        struct ResourceIndex parts[600];
+        s32 textureCount, textureUses;
+        struct ResourceIndex textures[3600];
+        s32 sharedCount;
+        struct ResourceBlock shared[256];
+        s32 sharedSize, instanceCount;
+        struct ResourceBlock instances[1800];
+        s32 instanceSize, totalSize;
+        s32 savedModels, savedParts, savedTextures, savedSize;
+    } *layout;
+    s32 i, size;
+    s32 sp14;
+    s32 sp1C;
+    s32 sp54;
+    s32 sp5C;
+    s32 sp60;
+    Unknown80087634 *temp_s3;
+    s16 *var_s1;
+    s16 temp_a0;
+    s16 temp_a1;
+    s32 temp_s2;
+    s32 temp_t0;
+    s32 temp_v1;
+    s32 temp_v1_3;
+    s32 temp_v1_4;
+    s32 var_a3;
+    s32 var_s0;
+    s32 var_s0_2;
+    s32 var_s4;
+    s32 var_v0;
+    s32 var_v0_2;
+    void *temp_fp;
+    void *temp_s6;
+    void *temp_v1_2;
+    void *var_s7;
+    void *var_v0_3;
+
+    sp1C = 0;
+    temp_fp = (*(s32 *)((u8 *)(arg0) + 0)) + (arg1 * 0x2E0);
+    sp14 = 0;
+    temp_s3 = arg0->value28;
+    var_s0 = 0;
+    if ((*(s32 *)((u8 *)(temp_fp) + 0x27C)) > 0) {
+        var_a3 = -1;
+        sp54 = 0;
+        sp5C = 0x14;
+loop_2:
+        temp_v1 = (*(s32 *)((u8 *)(arg0) + 4));
+        if ((*(s32 *)((u8 *)(temp_fp) + 0x280)) != var_a3) {
+            var_s7 = temp_v1 + sp5C;
+        } else {
+            var_s7 = temp_v1 + sp54;
+        }
+        var_s4 = 0;
+        if ((s32) (*(u16 *)((u8 *)(var_s7) + 0)) > 0) {
+loop_6:
+            temp_s6 = (*(s32 *)((u8 *)(arg0) + 8)) + (((*(u16 *)((u8 *)(var_s7) + 2)) + var_s4) * 0x1C);
+            temp_a0 = (*(s16 *)((u8 *)(temp_s6) + 0x16));
+            sp14 += 1;
+            if (temp_a0 != var_a3) {
+                if (temp_a0 >= 0x40) {
+                    goto block_8;
+                }
+                temp_v1_2 = (u8 *)arg0->value28 + (temp_a0 * 8);
+                var_v0_2 = 0;
+                if ((*(s32 *)((u8 *)(temp_v1_2) + 0xE20)) == 0) {
+                    (*(s32 *)((u8 *)(temp_v1_2) + 0xE20)) = 1;
+                    temp_v1_3 = (*(s32 *)((u8 *)(arg0) + 0x10));
+                    temp_s2 = temp_a0 * 4;
+                    var_s0_2 = 0;
+                    if ((s32) *(s32 *)(temp_s2 + temp_v1_3) > 0) {
+                        var_v0_3 = temp_s2 + temp_v1_3;
+loop_12:
+                        sp60 = var_a3;
+                        var_s0_2 += 1;
+                        if (func_80087634(arg0, (*(u16 *)((u8 *)(var_v0_3) + 2)) + var_s0_2, 0) >= 0) {
+                            temp_v1_4 = (*(s32 *)((u8 *)(arg0) + 0x10));
+                            var_v0_3 = temp_s2 + temp_v1_4;
+                            if (var_s0_2 >= (s32) *(s32 *)(temp_s2 + temp_v1_4)) {
+                                goto block_14;
+                            }
+                            goto loop_12;
+                        }
+block_8:
+                        var_v0_2 = -1;
+                    } else {
+block_14:
+                        var_v0_2 = 0;
+                    }
+                }
+                var_v0 = -1;
+                if (var_v0_2 >= 0) {
+                    goto block_16;
+                }
+            } else {
+block_16:
+                temp_a1 = (*(s16 *)((u8 *)(temp_s6) + 0x18));
+                if ((temp_a1 == var_a3) || (sp60 = var_a3, var_v0 = -1, (func_80087634(arg0, (s32) temp_a1, (*(u8 *)((u8 *)(temp_s6) + 0)) & 1) >= 0))) {
+                    var_s4 += 1;
+                    if (var_s4 >= (s32) (*(u16 *)((u8 *)(var_s7) + 0))) {
+                        goto block_19;
+                    }
+                    goto loop_6;
+                }
+            }
+        } else {
+block_19:
+            sp54 += 0x14;
+            sp5C += 0x14;
+            temp_t0 = sp1C + 1;
+            sp1C = temp_t0;
+            if (temp_t0 >= (*(s32 *)((u8 *)(temp_fp) + 0x27C))) {
+                var_s0 = 0;
+                goto block_21;
+            }
+            goto loop_2;
+        }
+    } else {
+block_21:
+        var_s1 = D_auto_802D5A30;
+        do {
+            if (*var_s1 != -1) {
+                func_80087634(arg0, var_s0 + (*(s32 *)((u8 *)(temp_fp) + 0x2DC)), 0);
+            }
+            var_s0 += 1;
+            var_s1++;
+        } while (var_s0 < 0xB6);
+        layout = (struct ResourceLayout *)temp_s3;
+        for (i = 0; i < 450; i++) {
+            if (layout->models[i].uses) {
+                layout->models[i].index = layout->modelCount++;
+                layout->modelUses += layout->models[i].uses;
+            }
+        }
+        for (i = 0; i < 64; i++) {
+            if (layout->groups[i].uses) layout->groups[i].index = layout->groupCount++;
+        }
+        for (i = 0; i < 600; i++) {
+            if (layout->parts[i].uses) {
+                layout->parts[i].index = layout->partCount++;
+                layout->partUses += layout->parts[i].uses;
+            }
+        }
+        for (i = 0; i < 3600; i++) {
+            if (layout->textures[i].uses) {
+                layout->textures[i].index = layout->textureCount++;
+                layout->textureUses += layout->textures[i].uses;
+            }
+        }
+
+        size = 0;
+        for (i = 0; i < layout->sharedCount; i++) {
+            layout->shared[i].offset = size;
+            size = (size + layout->shared[i].size + 7) & ~7;
+        }
+        layout->sharedSize = size;
+        size = 0;
+        for (i = 0; i < layout->instanceCount; i++) {
+            layout->instances[i].offset = size;
+            size = (size + layout->instances[i].size + 7) & ~7;
+        }
+        layout->instanceSize = size;
+        for (i = 0; i < layout->instanceCount; i++) {
+            if (layout->instances[i].copies >= 2) {
+                size += ((layout->instances[i].size + 7) & ~7) * (layout->instances[i].copies - 1);
+            }
+        }
+        layout->totalSize = size;
+        layout->savedModels = layout->modelCount;
+        layout->savedParts = layout->partCount;
+        layout->savedTextures = layout->textureCount;
+        layout->savedSize = layout->instanceSize;
+        var_v0 = sp14;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_8008785C);
+#endif
 #include "shared/bt_span_1000_code_8007A470.h"
 
 void func_80087D30(Unknown80087D30_6 *ctx, s32 player, u32 *slots) {

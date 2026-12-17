@@ -1,20 +1,7 @@
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
-#include "sdk/audio_filters.h"
-#include <PR/libaudio.h>
-
-typedef struct Decoder {
-    AudioSource source;
-    u8 reserved0C[12];
-    void *history;
-    u32 start, end, count;
-    ALWaveTable *wave;
-    s32 bookSize;
-    u8 reserved30[8];
-    s32 position, partial, first;
-    u8 *cursor;
-} Decoder;
+#include "sdk/decoder.h"
 
 void func_8011B830(u8 *, void *, s32);
 Acmd *func_8011FEBC(AudioSource *, s32, s32, s32, Acmd *);

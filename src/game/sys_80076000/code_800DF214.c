@@ -292,7 +292,218 @@ void func_800DF7D0(PathWork *work) {
 INCLUDE_ASM("span_1000", func_800DF7D0);
 #endif
 
+#ifdef NON_MATCHING
+s32 func_800DEE8C(Unknown800DF6F4_1 *, s32, s32, s32, s32, s32 *);
+extern f32 D_80074404;
+extern Unknown800DF6F4_1 *D_80135830;
+extern f32 D_auto_80074408;
+extern f32 D_auto_8007440C;
+extern f32 D_auto_80074410;
+extern s32 D_auto_80328458;
+
+u16 func_800DFA68(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
+    s32 sp1C;
+    s32 sp24;
+    CombatUnit *temp_v0_9;
+    Unknown800DF6F4 *temp_s0;
+    Unknown800DF6F4 *temp_s0_4;
+    Unknown800DF6F4 *temp_s0_5;
+    Unknown800DF6F4 *temp_s1_2;
+    Unknown800DF6F4 *temp_v0;
+    Unknown800DF6F4 *temp_v0_5;
+    Unknown800DF6F4 *temp_v0_7;
+    Unknown800DF6F4_1 *temp_s0_3;
+    Unknown800DF6F4_1 *temp_s2;
+    f32 temp_f0;
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f22;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    s32 temp_s0_2;
+    s32 temp_s4;
+    s32 temp_s5_2;
+    s32 var_s1;
+    s32 var_s6;
+    s32 var_v0;
+    s32 var_v0_2;
+    s32 var_v0_3;
+    u16 *var_a0;
+    u16 *var_a0_2;
+    u16 *var_a0_3;
+    u16 temp_a0;
+    u16 temp_a2;
+    u16 temp_s2_2;
+    u16 temp_s5;
+    u16 temp_v0_3;
+    u16 var_v1;
+    u16 var_v1_2;
+    u16 var_v1_3;
+    u8 *temp_s1;
+    u8 *temp_s2_3;
+    void *temp_s3;
+    void *temp_v0_2;
+    void *temp_v0_4;
+    void *temp_v0_6;
+    void *temp_v0_8;
+    void *var_s2;
+
+    func_800DEE8C(D_80135830, 0, arg2, 0, arg3, &D_auto_80328458);
+    temp_s2 = D_80135830;
+    temp_a0 = (*(u16 *)((u8 *)(temp_s2) + 0x11954));
+    temp_s0 = &temp_s2->value00[temp_a0];
+    temp_s1 = &temp_s0->reserved08[8];
+    meshCellCentroid(func_800E09B0((s32) temp_a0), (struct PolygonPoint *) temp_s1);
+    temp_s0->value00 = 1;
+    temp_s0->value01 = 1;
+    (*(s16 *)((u8 *)(temp_s0) + 2)) = 0;
+    temp_s0->value04 = 0;
+    temp_s0->value06 = 0;
+    temp_f0 = func_800E0C8C((f32 *) temp_s1, (f32 *) &temp_s2->reserved18[0x11928]);
+    (*(f32 *)((u8 *)(temp_s0) + 8)) = 0.0f;
+    (*(f32 *)((u8 *)(temp_s0) + 0xC)) = (f32) (temp_f0 + (*(f32 *)((u8 *)(temp_s0) + 8)));
+    temp_a2 = (*(u16 *)((u8 *)(D_80135830) + 0x11954));
+    var_a0 = &D_80135830->value11958;
+    temp_v0 = &D_80135830->value00[temp_a2];
+    temp_v0->value01 = 0;
+    temp_v0->value04 = 0;
+    temp_v0->value06 = 0;
+    var_v1 = D_80135830->value11958;
+    if (var_v1 != 0) {
+        var_v0 = var_v1 * 2;
+        do {
+            temp_v0_2 = D_80135830 + ((var_v0 + var_v1) * 8);
+            var_a0 = temp_v0_2 + 4;
+            if (!((*(f32 *)((u8 *)(temp_v0) + 0xC)) <= (*(f32 *)((u8 *)(temp_v0_2) + 0xC)))) {
+                var_a0 = temp_v0_2 + 6;
+            }
+            var_v1 = *var_a0;
+            var_v0 = var_v1 * 2;
+        } while (var_v1 != 0);
+    }
+    *var_a0 = temp_a2;
+    sp1C = 0;
+loop_6:
+    temp_v0_3 = func_800DF6F4(D_80135830);
+    temp_s0_2 = temp_v0_3 & 0xFFFF;
+    if (temp_s0_2 != 0) {
+        if (temp_s0_2 != (*(u16 *)((u8 *)(D_80135830) + 0x11956))) {
+            sp24 = func_800E09B0(temp_s0_2);
+            var_s6 = 0;
+            do {
+                temp_v0_4 = sp24 + ((var_s6 & 0xFFFF) * 4);
+                if ((*(u16 *)((u8 *)(temp_v0_4) + 2)) != 0) {
+                    temp_s5 = (*(u16 *)((u8 *)(temp_v0_4) + 2)) / 3;
+                    temp_s2_2 = temp_s5 & 0xFFFF;
+                    temp_s0_3 = D_80135830;
+                    if ((u32) (*(u32 *)((u8 *)(temp_s0_3) + 0x11964)) >= func_800DF214(temp_s2_2)) {
+                        temp_s1_2 = &temp_s0_3->value00[temp_s2_2];
+                        if (temp_s1_2->value00 != 0) {
+                            temp_s0_4 = &temp_s0_3->value00[temp_s0_2];
+                            temp_f20 = ((f32) *(u8 *)((*(s32 *)((u8 *)(temp_s0_3) + 0x1194C)) + temp_s0_2) * D_80074404) + D_auto_80074408 + D_80135840[func_800DF214((u16) temp_s0_2)];
+                            temp_f2 = (*(f32 *)((u8 *)(temp_s0_4) + 8)) + func_800E0C8C((f32 *) &temp_s0_4->reserved08[8], (f32 *) &temp_s1_2->reserved08[8]) + temp_f20;
+                            if (!((*(f32 *)((u8 *)(temp_s1_2) + 8)) <= temp_f2)) {
+                                if (temp_s1_2->value01 == 0) {
+                                    func_800DF60C((PathSearch *) D_80135830, temp_s2_2);
+                                }
+                                (*(u16 *)((u8 *)(temp_s1_2) + 2)) = temp_v0_3;
+                                temp_f2_2 = temp_f2 + ((*(f32 *)((u8 *)(temp_s1_2) + 0xC)) - (*(f32 *)((u8 *)(temp_s1_2) + 8)));
+                                (*(f32 *)((u8 *)(temp_s1_2) + 8)) = temp_f2;
+                                var_a0_2 = &D_80135830->value11958;
+                                temp_v0_5 = &D_80135830->value00[temp_s2_2];
+                                (*(f32 *)((u8 *)(temp_s1_2) + 0xC)) = temp_f2_2;
+                                temp_v0_5->value01 = 0;
+                                temp_v0_5->value04 = 0;
+                                temp_v0_5->value06 = 0;
+                                var_v1_2 = D_80135830->value11958;
+                                if (var_v1_2 != 0) {
+                                    var_v0_2 = var_v1_2 * 2;
+                                    do {
+                                        temp_v0_6 = D_80135830 + ((var_v0_2 + var_v1_2) * 8);
+                                        var_a0_3 = temp_v0_6 + 4;
+                                        if (!((*(f32 *)((u8 *)(temp_v0_5) + 0xC)) <= (*(f32 *)((u8 *)(temp_v0_6) + 0xC)))) {
+                                            var_a0_3 = temp_v0_6 + 6;
+                                        }
+                                        var_v1_2 = *var_a0_3;
+                                        var_v0_2 = var_v1_2 * 2;
+                                    } while (var_v1_2 != 0);
+                                    *var_a0_3 = temp_s5;
+                                } else {
+                                    goto block_29;
+                                }
+                            }
+                        } else {
+                            temp_s2_3 = &temp_s1_2->reserved08[8];
+                            meshCellCentroid(func_800E09B0((s32) temp_s2_2), (struct PolygonPoint *) temp_s2_3);
+                            temp_s1_2->value00 = 1;
+                            temp_s1_2->value01 = 1;
+                            (*(u16 *)((u8 *)(temp_s1_2) + 2)) = temp_v0_3;
+                            temp_s1_2->value04 = 0;
+                            temp_s1_2->value06 = 0;
+                            temp_f22 = func_800E0C8C((f32 *) temp_s2_3, (f32 *) &temp_s0_3->reserved18[0x11928]);
+                            if (temp_s0_2 == 0) {
+                                (*(f32 *)((u8 *)(temp_s1_2) + 8)) = 0.0f;
+                            } else {
+                                temp_s0_5 = &temp_s0_3->value00[temp_s0_2];
+                                temp_f20_2 = ((f32) *(u8 *)((*(s32 *)((u8 *)(temp_s0_3) + 0x1194C)) + temp_s0_2) * D_auto_8007440C) + D_auto_80074410 + D_80135840[func_800DF214((u16) temp_s0_2)];
+                                (*(f32 *)((u8 *)(temp_s1_2) + 8)) = (f32) ((*(f32 *)((u8 *)(temp_s0_5) + 8)) + func_800E0C8C((f32 *) &temp_s0_5->reserved08[8], (f32 *) temp_s2_3) + temp_f20_2);
+                            }
+                            var_a0_2 = &D_80135830->value11958;
+                            temp_v0_7 = &D_80135830->value00[temp_s5 & 0xFFFF];
+                            (*(f32 *)((u8 *)(temp_s1_2) + 0xC)) = (f32) ((*(f32 *)((u8 *)(temp_s1_2) + 8)) + temp_f22);
+                            temp_v0_7->value01 = 0;
+                            temp_v0_7->value04 = 0;
+                            temp_v0_7->value06 = 0;
+                            var_v1_3 = D_80135830->value11958;
+                            if (var_v1_3 != 0) {
+                                var_v0_3 = var_v1_3 * 2;
+                                do {
+                                    temp_v0_8 = D_80135830 + ((var_v0_3 + var_v1_3) * 8);
+                                    var_a0_2 = temp_v0_8 + 4;
+                                    if (!((*(f32 *)((u8 *)(temp_v0_7) + 0xC)) <= (*(f32 *)((u8 *)(temp_v0_8) + 0xC)))) {
+                                        var_a0_2 = temp_v0_8 + 6;
+                                    }
+                                    var_v1_3 = *var_a0_2;
+                                    var_v0_3 = var_v1_3 * 2;
+                                } while (var_v1_3 != 0);
+                            }
+block_29:
+                            *var_a0_2 = temp_s5;
+                        }
+                    }
+                }
+                var_s6 += 1;
+            } while ((u32) (var_s6 & 0xFFFF) < 3U);
+            goto loop_6;
+        }
+        sp1C = 1;
+    }
+    temp_s3 = (*(void **)((u8 *)(D_80135830) + 0x11950));
+    temp_s5_2 = (*(s32 *)((u8 *)(D_80135830) + 0x1194C));
+    temp_s4 = (*(s32 *)((u8 *)(D_80135830) + 0x1195C));
+    if (temp_s3 != NULL) {
+        var_s1 = 0;
+        if ((s32) (*(u16 *)((u8 *)(temp_s3) + 0x26)) > 0) {
+            var_s2 = temp_s3;
+            do {
+                temp_v0_9 = unitGetRecord((*(s16 *)((u8 *)(var_s2) + 8)));
+                if ((temp_v0_9->visible != 0) && (temp_v0_9 != temp_s4) && !(temp_v0_9->flags & 4) && (func_800E3470(temp_v0_9) == 0)) {
+                    *(u8 *)(temp_s5_2 + temp_v0_9->slot) = 0;
+                }
+                var_s1 += 1;
+                var_s2 += 2;
+            } while (var_s1 < (s32) (*(u16 *)((u8 *)(temp_s3) + 0x26)));
+        }
+    }
+    if (sp1C == 0) {
+        return 0U;
+    }
+    func_800DF7D0((PathWork *) D_80135830);
+    return (*(u16 *)((u8 *)(D_80135830) + 0x11954));
+}
+#else
 INCLUDE_ASM("span_1000", func_800DFA68);
+#endif
 #ifdef NON_MATCHING
 typedef struct PathEdge {
     u16 id, neighbor;

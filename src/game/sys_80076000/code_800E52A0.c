@@ -120,7 +120,69 @@ void func_800E5688(UnitPairing *pair, u8 first, u8 second, u8 connected)
     pair->state = 0;
 }
 
+#ifdef NON_MATCHING
+void func_800E1F14(s16, s16, f32);
+extern f32 D_80074650;
+extern f32 D_auto_80074654;
+
+void func_800E56B0(void *pairing) {
+    UnitPairing *pair = pairing;
+    CombatUnit *first = unitGetRecord(pair->first);
+    CombatUnit *second = unitGetRecord(pair->second);
+    u8 previous = pair->flags[1];
+    f32 a[2], b[2];
+    f32 distance, targets, toFirst, toSecond;
+    u32 path[128];
+    s32 reverse;
+
+    pair->flags[0] = pair->flags[1] = pair->flags[2] = pair->flags[3] = 0;
+    pair->value = 0.0f;
+    pair->state = 0;
+    if (!first->visible || !second->visible) return;
+    a[0] = first->position[2];
+    a[1] = first->position[0];
+    b[0] = second->position[2];
+    b[1] = second->position[0];
+    distance = func_800E0C8C(a, b);
+    pair->value = distance;
+    pair->flags[0] = 1;
+    pair->flags[2] = distance < func_800DDC68();
+    if (!pair->flags[2]) return;
+    if (!pair->connected) {
+        func_800DDCA4((struct InlineBuffer *)path);
+        pair->flags[1] = (u16)func_800DE664(path, a, b, 1, 0) != 0;
+        return;
+    }
+
+    if (!first->target || !second->target) {
+        if (distance > D_80074650 || !func_800E3460(first) || !func_800E3460(second)) return;
+        if ((first->flags | second->flags) & 4) return;
+        if (!first->target && !second->target) return;
+        reverse = first->target != NULL;
+    } else {
+        targets = func_800E0C8C(first->target, second->target);
+        toSecond = func_800E0C8C(a, second->target);
+        toFirst = func_800E0C8C(b, first->target);
+        if (!func_800E3460(first) || !func_800E3460(second)) return;
+        if ((first->flags | second->flags) & 4) return;
+        if (targets > D_auto_80074654 && toSecond > D_auto_80074654 &&
+            toFirst > D_auto_80074654 && (!previous || distance > D_auto_80074654)) return;
+        pair->flags[1] = 1;
+        if (!first->value34A || !second->value34A) return;
+        if (second->state == 8 && ((CombatUnit *)second->reserved0B0)->value98) {
+            reverse = 0;
+        } else if (first->state == 8 && ((CombatUnit *)first->reserved0B0)->value98) {
+            reverse = 1;
+        } else {
+            reverse = !second->value98 && (first->value98 || toSecond < toFirst);
+        }
+    }
+    if (reverse) func_800E1F14(pair->second, pair->first, distance);
+    else func_800E1F14(pair->first, pair->second, distance);
+}
+#else
 INCLUDE_ASM("span_1000", func_800E56B0);
+#endif
 
 typedef struct Record800E5A70A {
     u8 reserved00[0x364];
@@ -599,7 +661,6 @@ s32 func_800E6B14(struct ResetState *arg0) {
     return -1;
 }
 
-#ifdef NON_MATCHING
 s32 func_800E6B3C(s32 arg0) {
     struct {
         s32 sp10;
@@ -619,9 +680,6 @@ s32 func_800E6B3C(s32 arg0) {
     func_800E34B4((*(s32 *)((u8 *)(arg0) + 0xC)) + 0x18, (*(s16 *)((u8 *)(arg0) + 0x18)), temp_v0);
     return -1;
 }
-#else
-INCLUDE_ASM("span_1000", func_800E6B3C);
-#endif
 #include "game/ai_commands.h"
 
 s32 func_800E6BBC(struct ResetState *context) {

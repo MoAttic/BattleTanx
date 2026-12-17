@@ -11,4 +11,53 @@ void func_800AB65C(ListNode *node)
     node->prev = 0;
 }
 
-INCLUDE_ASM("span_1000", func_800AB690);
+#include "game/menu_callbacks.h"
+
+s32 func_800AB690(void) {
+    u8 *base = D_auto_801B4AA4;
+    u32 length;
+    s32 i;
+
+    D_auto_803276CC = 0xF8240;
+    D_803275F0.mode = 1;
+    D_auto_80327610 = 0;
+    D_803276D8 = 0;
+    D_803275F0.pad = 0;
+    D_80327614 = 0;
+    D_auto_8032761C = base;
+    D_auto_80327618 = base + 0xF8240;
+    D_803275F0.tbl[0] = (s32)base;
+    D_803275F0.tbl[1] = (s32)(base + 0x24DD8);
+    D_803275F0.tbl[2] = (s32)(base + 0x5F758);
+    D_803275F0.tbl[3] = (s32)(base + 0x9A0D8);
+    D_803275F0.tbl[4] = (s32)(base + 0xAD958);
+    D_803275F0.cur = D_803275F0.tbl[1];
+    D_803276D0 = (Gfx *)(base + 0xC5240);
+
+    for (i = 0; i < 21; i++) {
+        D_auto_80327678[i] = func_800ABFA0;
+        D_auto_80327620[i] = func_800ABFA0;
+    }
+    D_auto_80327678[2] = func_800CA980;
+    D_auto_80327620[2] = func_800CAA04;
+    D_auto_80327678[5] = func_800CC470;
+    D_auto_80327620[5] = func_800CC4E4;
+    D_auto_80327678[3] = func_800C5B90;
+    D_auto_80327620[3] = (MenuCallback)func_800C5C60;
+    D_auto_80327678[3] = func_800C8210;
+    D_auto_80327620[3] = (MenuCallback)func_800C83D4;
+    D_auto_80327678[9] = func_800DADBC;
+    D_auto_80327620[9] = func_800DAE30;
+    D_auto_80327678[10] = func_800CE4B0;
+    D_auto_80327620[10] = func_800CE554;
+    D_auto_80327678[6] = func_800D44CC;
+    D_auto_80327620[6] = func_800D455C;
+    D_auto_80327678[8] = func_800D9080;
+    D_auto_80327620[8] = func_800D9134;
+    D_auto_80327674 = 1;
+    func_800AB95C(0);
+    length = (u32)&D_auto_B02E2CD0 - (u32)D_B02D2790;
+    cartDmaRead(D_B02D2790, D_803DA800, length);
+    func_800F4F60(length, D_803DA800, 0x25800, D_803275F4);
+    return func_800AB95C(1);
+}

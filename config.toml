@@ -51,6 +51,10 @@ toolchain = "ido-7.1"
 [file."src/game/sys_80076000/code_800E99D4.c"]
 toolchain = "ido-7.1"
 
+[file."src/sdk/libm/code_8011D190.c"]
+toolchain = "gcc-2.7.2-kmc"
+cflags = ["-ffast-math"]
+
 [file."src/sdk/libultra/code_8011B8F0.c"]
 toolchain = "ido-7.1"
 

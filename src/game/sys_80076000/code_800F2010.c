@@ -193,7 +193,123 @@ void func_800F2630(EffectHeader *owner, Vec3f *position, s16 angle)
     }
 }
 
+#ifdef NON_MATCHING
+#include "game/effect_drawing.h"
+
+void func_800F26B4(QueryObject *arg0) {
+    struct {
+        f32 sp28;
+        f32 sp2C;
+        f32 sp30;
+        f32 sp34;
+        f32 sp38;
+        u8 reserved3C[4];
+        u8 sp40;
+        u8 sp41;
+        u8 sp42;
+        u8 sp43;
+        u8 reserved44[4];
+        u8 sp48;
+        u8 sp49;
+        u8 sp4A;
+        u8 sp4B;
+        u8 reserved4C[4];
+        f32 sp50;
+        f32 sp54;
+        f32 sp58;
+        u8 reserved5C[4];
+        EffectMatrix16 sp60;
+        s32 spA0;
+        u8 reservedA4[4];
+        EffectMatrix16 spA8;
+        s32 spE8;
+        s32 spEC;
+        s32 spF0;
+        s32 spF4;
+        u8 tail[32];
+    } local;
+    f32 (*var_a3)[4];
+    s32 *var_a1;
+    s32 *var_a2_2;
+    s32 *var_s0;
+    s32 *var_s1;
+    Scene *temp_a0;
+    f32 *var_a2;
+    f32 temp_f2;
+    f32 var_a3_2;
+    f32 var_f20;
+    f32 var_f22;
+    s32 temp_v1;
+    s32 temp_v1_2;
+    s32 var_a2_3;
+    s32 var_v0;
+
+    var_a3 = local.sp60.m;
+    var_a2 = &D_80074E08;
+    do {
+        var_a3[0][0] = (*(f32 *)((u8 *)(var_a2) + 0));
+        var_a3[0][1] = (*(f32 *)((u8 *)(var_a2) + 4));
+        var_a3[0][2] = (*(f32 *)((u8 *)(var_a2) + 8));
+        var_a3[0][3] = (*(f32 *)((u8 *)(var_a2) + 0xC));
+        var_a2 += 4;
+        var_a3++;
+    } while (var_a2 != (void *)((u8 *)&D_80074E08 + 0x40));
+    local.spA0 = *(s32 *)var_a2;
+    var_v0 = 0x10;
+    if ((*(s32 *)((u8 *)(arg0) + 0x20)) == (*(QueryResult **)((u8 *)(arg0) + 0x1C))->unused[1]) {
+        local.spA0 = 0;
+        temp_v1 = (*(QueryResult **)((u8 *)(arg0) + 0x1C))->kind;
+        if (D_802C3804[temp_v1].callback != NULL) {
+            D_802C3804[temp_v1].callback((*(QueryResult **)((u8 *)(arg0) + 0x1C)), arg0, 6, NULL, &local.sp50);
+        }
+        local.sp30 = local.sp50 + (*(f32 *)((u8 *)(arg0) + 0xC));
+        local.sp34 = local.sp54 + (*(f32 *)((u8 *)(arg0) + 0x10));
+        local.sp38 = local.sp58 + (*(f32 *)((u8 *)(arg0) + 0x14));
+        temp_v1_2 = (*(s32 *)((u8 *)(arg0) + 0x24));
+        if (temp_v1_2 >= 7) {
+            var_f20 = (f32) (temp_v1_2 - 6) / D_80074E4C;
+            var_s1 = &D_auto_80139604;
+            var_a1 = &D_auto_80139604;
+            var_s0 = &D_auto_80139608;
+            var_a2_2 = &D_auto_80139608;
+            var_a3_2 = var_f20;
+            var_f22 = (D_auto_80074E50 - var_f20) * D_auto_80074E54;
+        } else {
+            var_f20 = (f32) temp_v1_2 / D_auto_80074E58;
+            var_s1 = &D_auto_80139600;
+            var_a1 = &D_auto_80139600;
+            var_s0 = &D_auto_80139604;
+            var_a2_2 = &D_auto_80139604;
+            var_a3_2 = var_f20;
+            var_f22 = var_f20 * D_auto_80074E5C;
+        }
+        func_800AB24C(&local.sp40, var_a1, var_a2_2, var_a3_2);
+        func_800AB24C(&local.sp48, var_s1, var_s0, var_f20);
+        func_800A76A0(&local.sp60, &local.sp30);
+        temp_f2 = (f32) (*(s32 *)((u8 *)(arg0) + 0x24)) * D_auto_80074E60;
+        if (!(D_auto_80074E64 <= temp_f2)) {
+            var_a2_3 = (s32) temp_f2;
+        } else {
+            var_a2_3 = (s32) (temp_f2 - D_auto_80074E64) | 0x80000000;
+        }
+        func_800A82B8(&local.sp60, &local.spA8, var_a2_3 & 0xFFFF);
+        func_800A841C((f32 (*)[4]) &local.spA8, (f32 (*)[4]) &local.sp60, (*(u16 *)((u8 *)(arg0) + 0x18)));
+        func_800A823C((f32 (*)[4]) &local.sp60, var_f22, var_f22, var_f22);
+        temp_a0 = func_800821C0();
+        local.spE8 = 0xFA000000;
+        local.spF0 = 0xFB000000;
+        local.spEC = (local.sp48 << 0x18) | (local.sp49 << 0x10) | (local.sp4A << 8) | local.sp4B;
+        local.sp2C = local.sp30;
+        local.sp28 = local.sp38;
+        local.spF4 = (local.sp40 << 0x18) | (local.sp41 << 0x10) | (local.sp42 << 8) | local.sp43;
+        func_80084DF4(temp_a0, D_auto_802D5AB6, &local.sp60, 0, 4, 0, &local.spE8, 2, &local.sp28, var_f22);
+        var_v0 = (*(s32 *)((u8 *)(arg0) + 0x24)) + 1;
+    }
+    (*(s32 *)((u8 *)(arg0) + 0x24)) = var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800F26B4);
+#endif
 INCLUDE_ASM("span_1000", func_800F29EC);
 
 #ifdef NON_MATCHING

@@ -17,7 +17,84 @@ void func_800C0880(void) {
     D_80327E30 = 0;
 }
 
+#ifdef NON_MATCHING
+#include "game/menu_timing.h"
+s32 cartDmaRead(s32 *, u8 *, u32);
+s32 func_800C3EA4(s32, s16);
+
+void func_800C0898(void) {
+    s32 *var_a0;
+    u32 var_s1;
+    u64 temp_ret_10;
+    u64 temp_ret_12;
+    u64 temp_ret_14;
+    u64 temp_ret_2;
+    u64 temp_ret_4;
+    u64 temp_ret_6;
+    u64 temp_ret_8;
+
+    if ((u8) D_80327D40 >= 5U) {
+        var_a0 = &D_auto_B058AE00;
+        var_s1 = (u32)D_B0596EA0 - (u32)&D_auto_B058AE00;
+    } else {
+        var_a0 = &D_auto_B056FDB0;
+        var_s1 = (u32)&D_auto_B058AE00 - (u32)&D_auto_B056FDB0;
+    }
+    cartDmaRead(var_a0, D_803DA800, var_s1);
+    func_800F4F60(var_s1, D_803DA800, 0x3A980U, D_803275F4);
+    func_801053B0(1U);
+    D_80327E31 = 0;
+    D_80327E30 = 0;
+    switch (D_80327D40) {
+    case 0:
+        D_auto_80327D90 = 0;
+        D_auto_80327D68 = 0xFF;
+        D_auto_80327D78 = 0;
+        temp_ret_2 = osGetTime() * 1000000ULL / D_80145DA0;
+        temp_ret_2 += 0x6ACFC0ULL;
+        D_auto_80327D80 = temp_ret_2 >> 32;
+        D_auto_80327D84 = (u32)temp_ret_2;
+        temp_ret_4 = osGetTime() * 1000000ULL / D_80145DA0;
+        temp_ret_4 += 0x1E8480ULL;
+        D_auto_80327D70 = temp_ret_4 >> 32;
+        D_auto_80327D74 = (u32)temp_ret_4;
+        temp_ret_6 = osGetTime() * 1000000ULL / D_80145DA0;
+        temp_ret_6 += 0x4C4B40ULL;
+        D_auto_80327D88 = temp_ret_6 >> 32;
+        D_auto_80327D8C = (u32)temp_ret_6;
+        break;
+    case 5:
+        D_80327D40 = 6;
+        D_auto_80327E10 = 0;
+        temp_ret_8 = osGetTime() * 1000000ULL / D_80145DA0;
+        temp_ret_8 += 0xB71B00ULL;
+        D_auto_80327DF0 = temp_ret_8 >> 32;
+        D_auto_80327DF4 = (u32)temp_ret_8;
+        temp_ret_10 = osGetTime() * 1000000ULL / D_80145DA0;
+        D_auto_80327DF8 = (temp_ret_10 >> 32);
+        D_auto_80327DFC = (u32) temp_ret_10;
+        temp_ret_12 = osGetTime() * 1000000ULL / D_80145DA0;
+        temp_ret_12 += 0x3D0900ULL;
+        D_auto_80327E00 = temp_ret_12 >> 32;
+        D_auto_80327E04 = (u32)temp_ret_12;
+        temp_ret_14 = osGetTime() * 1000000ULL / D_80145DA0;
+        D_auto_80327E16 = 0;
+        D_auto_80327E15 = 0;
+        temp_ret_14 += 0x7A1200ULL;
+        D_auto_80327E08 = temp_ret_14 >> 32;
+        D_auto_80327E0C = (u32)temp_ret_14;
+        D_auto_80327E14 = 0xFF;
+        D_auto_80327E19 = 1;
+        D_auto_80327E18 = 1;
+        D_auto_80327E17 = 1;
+        D_80327E40 = func_800C3EA4(0x2A, 0x7000);
+        break;
+    }
+    D_80132EF0 = 1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800C0898);
+#endif
 
 #ifdef NON_MATCHING
 #include "game/mapped_calls.h"

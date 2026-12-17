@@ -205,7 +205,148 @@ void func_8008F5D4(void *arg0, void *arg1, void *arg2) {
 #else
 INCLUDE_ASM("span_1000", func_8008F5D4);
 #endif
+#ifdef NON_MATCHING
+#include "game/effect_drawing.h"
+
+void func_8008F6F4(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angleY, s32 angleZ, s32 arg7, s32 arg8, s32 arg9, f32 arg10, void *part, s32 arg12, s32 arg13) {
+    struct {
+        Vec3f sp10;
+        u8 reserved1C[4];
+        f32 sp20[16];
+        f32 sp60;
+        f32 sp64;
+        f32 sp68;
+        u8 reserved6C[4];
+        f32 sp70;
+        f32 sp74;
+        f32 sp78;
+        u8 reserved7C[10];
+        u16 sp86;
+        u8 reserved88[6];
+        u16 sp8E;
+        u8 reserved90[6];
+        u16 sp96;
+        u8 reserved98[6];
+        u16 sp9E;
+        u8 reservedA0[6];
+        u16 spA6;
+        u8 tail[32];
+    } local;
+    s32 *var_a2;
+    Scene *temp_v0_2;
+    f32 *var_a3;
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f20_3;
+    f32 temp_f20_4;
+    f32 temp_f22;
+    f32 temp_f22_2;
+    f32 temp_f24;
+    f32 temp_f26;
+    f32 var_f20;
+    s32 *temp_a0;
+    s32 *var_s0;
+    s32 temp_s0;
+    u32 temp_s0_2;
+    u32 temp_s0_3;
+    u32 temp_s2_2;
+    void *temp_s2;
+    void *temp_v0;
+
+    local.sp96 = (u16) arg3;
+    var_a3 = &local.sp20[0];
+    local.sp8E = (u16) arg2;
+    local.sp9E = (u16) arg7;
+    var_a2 = &D_80071C80;
+    local.sp86 = (u16) arg1;
+    local.spA6 = (u16) arg8;
+    do {
+        (*(f32 *)((u8 *)(var_a3) + 0)) = (*(f32 *)((u8 *)(var_a2) + 0));
+        (*(s32 *)((u8 *)(var_a3) + 4)) = (s32) (*(s32 *)((u8 *)(var_a2) + 4));
+        (*(s32 *)((u8 *)(var_a3) + 8)) = (s32) (*(s32 *)((u8 *)(var_a2) + 8));
+        (*(s32 *)((u8 *)(var_a3) + 0xC)) = (s32) (*(s32 *)((u8 *)(var_a2) + 0xC));
+        var_a2 += 4;
+        var_a3 += 4;
+    } while (var_a2 != (void *)((u8 *)&D_80071C80 + 0x40));
+    temp_v0 = func_8008AD10(1U, 0x11, 0x48);
+    if (temp_v0 != NULL) {
+        (*(f32 *)((u8 *)(temp_v0) + 0xC)) = (f32) (*(f32 *)((u8 *)(arg0) + 0));
+        (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) (*(f32 *)((u8 *)(arg0) + 4));
+        (*(f32 *)((u8 *)(temp_v0) + 0x14)) = (f32) (*(f32 *)((u8 *)(arg0) + 8));
+        (*(u8 *)((u8 *)(temp_v0) + 0x40)) = (u8) arg13;
+        (*(u16 *)((u8 *)(temp_v0) + 0x36)) = (u16) angleX;
+        (*(u16 *)((u8 *)(temp_v0) + 0x38)) = (u16) angleY;
+        (*(u16 *)((u8 *)(temp_v0) + 0x3A)) = (u16) angleZ;
+        (*(void **)((u8 *)(temp_v0) + 0x44)) = part;
+        (*(s32 *)((u8 *)(temp_v0) + 0x3C)) = arg12;
+        if (part != NULL) {
+            temp_s2 = temp_v0 + 0x18;
+            temp_v0_2 = func_800821C0();
+            local.sp60 = (*(f32 *)((u8 *)(&D_80071C64) + 0));
+            local.sp64 = (*(f32 *)((u8 *)(&D_80071C64) + 4));
+            local.sp68 = (*(f32 *)((u8 *)(&D_80071C64) + 8));
+            local.sp70 = (*(f32 *)((u8 *)(&D_80071C70) + 0));
+            local.sp74 = (*(f32 *)((u8 *)(&D_80071C70) + 4));
+            local.sp78 = (*(f32 *)((u8 *)(&D_80071C70) + 8));
+            temp_a0 = temp_v0_2->parts + ((*(s32 *)((u8 *)(part) + 4)) * 8);
+            if (*temp_a0 != 0xB8000000) {
+                var_s0 = temp_a0;
+                do {
+                    if ((*(u8 *)((u8 *)(var_s0) + 0)) == 4) {
+                        func_8008F4EC(&local.sp70, &local.sp60, (*(FrameVertex **)((u8 *)(var_s0) + 4)), (s32) ((u16) (*(u16 *)((u8 *)(var_s0) + 2)) >> 0xA));
+                    }
+                    var_s0 += 2;
+                } while (*var_s0 != 0xB8000000);
+            }
+            (*(f32 *)((u8 *)(temp_v0) + 0x18)) = (f32) ((local.sp60 + local.sp70) / D_80071CC0);
+            (*(f32 *)((u8 *)(temp_s2) + 4)) = (f32) ((local.sp64 + local.sp74) / D_80071CC0);
+            (*(f32 *)((u8 *)(temp_s2) + 8)) = (f32) ((local.sp68 + local.sp78) / D_80071CC0);
+        } else {
+            (*(f32 *)((u8 *)(temp_v0) + 0x18)) = 0.0f;
+            (*(f32 *)((u8 *)(temp_v0) + 0x1C)) = 0.0f;
+            (*(f32 *)((u8 *)(temp_v0) + 0x20)) = 0.0f;
+        }
+        temp_s0 = (local.sp9E + (func_800F38F4() & 0x1FFF)) - 0x1000;
+        temp_s2_2 = ((u16) arg9 + (func_800F38F4() % (u32) (local.spA6 - (u16) arg9))) & 0xFFFF;
+        temp_f20 = func_800F3AE0(temp_s2_2);
+        if ((u8) arg13 & 8) {
+            temp_f22 = D_auto_80071CC4;
+            temp_f24 = D_auto_80071CC8;
+            temp_s0_2 = temp_s0 & 0xFFFF;
+            (*(f32 *)((u8 *)(temp_v0) + 0x28)) = (f32) ((func_800F3880(temp_f22) + temp_f24) * D_auto_80071CCC);
+            temp_f26 = D_auto_80071CD0;
+            temp_f20_2 = func_800F3AE0(temp_s0_2);
+            (*(f32 *)((u8 *)(temp_v0) + 0x24)) = (f32) (temp_f20_2 * temp_f26 * (func_800F3880(temp_f22) + temp_f24));
+            temp_f20_3 = func_800F3B40(temp_s0_2);
+            var_f20 = temp_f20_3 * temp_f26 * (func_800F3880(temp_f22) + temp_f24);
+        } else {
+            temp_f22_2 = D_auto_80071CD4;
+            temp_f20_4 = temp_f20 * temp_f22_2;
+            temp_s0_3 = temp_s0 & 0xFFFF;
+            (*(f32 *)((u8 *)(temp_v0) + 0x24)) = (f32) (temp_f20_4 * func_800F3AE0(temp_s0_3) * arg10);
+            (*(f32 *)((u8 *)(temp_v0) + 0x28)) = (f32) (func_800F3B40(temp_s2_2) * temp_f22_2);
+            var_f20 = temp_f20_4 * func_800F3B40(temp_s0_3) * arg10;
+        }
+        (*(f32 *)((u8 *)(temp_v0) + 0x2C)) = var_f20;
+        func_800A7800((f32 (*)[4]) &local.sp20[0], local.sp96, local.sp8E, local.sp86);
+        func_800A7D10((f32 (*)[4]) &local.sp20[0], temp_v0 + 0x18, &local.sp10);
+        (*(f32 *)((u8 *)(temp_v0) + 0xC)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0xC)) + (*(f32 *)&local.sp10));
+        (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x10)) + local.sp10.y);
+        (*(f32 *)((u8 *)(temp_v0) + 0x1C)) = (f32) -(*(f32 *)((u8 *)(temp_v0) + 0x1C));
+        (*(f32 *)((u8 *)(temp_v0) + 0x20)) = (f32) -(*(f32 *)((u8 *)(temp_v0) + 0x20));
+        (*(f32 *)((u8 *)(temp_v0) + 0x18)) = (f32) -(*(f32 *)((u8 *)(temp_v0) + 0x18));
+        (*(u16 *)((u8 *)(temp_v0) + 0x30)) = local.sp86;
+        (*(u16 *)((u8 *)(temp_v0) + 0x32)) = local.sp8E;
+        (*(u16 *)((u8 *)(temp_v0) + 0x34)) = local.sp96;
+        (*(f32 *)((u8 *)(temp_v0) + 0x14)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x14)) + local.sp10.z);
+        if ((u8) arg13 & 8) {
+            (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x10)) - func_800F3880(D_auto_80071CD8));
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8008F6F4);
+#endif
 #include <ultra64.h>
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"

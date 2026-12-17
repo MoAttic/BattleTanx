@@ -819,7 +819,7 @@ extern u8 D_80150398;
 extern u8 D_80152F80;
 extern AudioDmaLists D_80152F84;
 extern u8 *D_80152F88;
-extern void func_8007A7E0(void);
+extern u32 func_8007A7E0(u32 address, u32 length);
 void *func_8007A79C(u8 **state);
 
 s32 func_800E289C(s32 from, s32 to);
@@ -1466,7 +1466,7 @@ void func_800E0A84(u16 *indices, struct PolygonPoint *out);
 extern void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target);
 void func_800E2AF0(CombatUnit *unit, DriveCommand *out, void *target);
 
-extern s32 func_800E56B0(void *pairing);
+extern void func_800E56B0(void *pairing);
 extern UnitPairing D_8033AAE8[];
 extern u16 D_8033B448;
 void func_800E5BA0(s32 arg0, s32 arg1);
