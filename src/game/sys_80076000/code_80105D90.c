@@ -97,8 +97,92 @@ loop_10:
 #else
 INCLUDE_ASM("span_1000", func_80105F24);
 #endif
+#ifdef NON_MATCHING
+extern f64 D_80075430, D_auto_80075440;
+extern f32 D_auto_80075450, D_auto_80075458;
+
+static void emitFontTile(void **list, u8 *glyph, f64 scaleS, f64 scaleT, f32 stepS, f32 stepT) {
+    u32 *cmd = *list;
+    s32 x = glyph[0], y = glyph[1], width = glyph[2];
+    s32 height = ((s32 *)D_803AAD98)[1];
+    s32 right = D_803AAD88 + (s32)(width * D_803AAD90);
+    s32 bottom = D_803AAD8C + (s32)(height * D_803AAD94);
+    u32 tile = 0xF5680000 | (((width + 8) >> 3) << 9);
+    u32 start = (x << 14) | (y << 2);
+    u32 end = ((x + width) << 14) | (((y + height) * 4) & 0xFFF);
+
+    *cmd++ = 0xFA000000;
+    *cmd++ = ((u32)D_803B75A4 << 24) | (D_803B75A5 << 16) | (D_803B75A6 << 8) | D_803B75A7;
+    *cmd++ = 0xFD680000 | ((((s32 *)D_803AAD98)[3] - 1) & 0xFFF);
+    *cmd++ = (u32)(D_803AAD98 + ((s32 *)D_803AAD98)[5]);
+    *cmd++ = tile;
+    *cmd++ = 0x07080200;
+    *cmd++ = 0xE6000000;
+    *cmd++ = 0;
+    *cmd++ = 0xF4000000 | start;
+    *cmd++ = 0x07000000 | end;
+    *cmd++ = 0xE7000000;
+    *cmd++ = 0;
+    *cmd++ = tile;
+    *cmd++ = 0x80200;
+    *cmd++ = 0xF2000000 | start;
+    *cmd++ = end;
+    *cmd++ = 0xE4000000 | (((right * 4) & 0xFFF) << 12) | ((bottom * 4) & 0xFFF);
+    *cmd++ = (((D_803AAD88 * 4) & 0xFFF) << 12) | ((D_803AAD8C * 4) & 0xFFF);
+    *cmd++ = 0xB4000000;
+    *cmd++ = ((u32)(x * scaleS) << 16) | ((u32)(y * scaleT) & 0xFFFF);
+    *cmd++ = 0xB3000000;
+    *cmd++ = ((u32)(stepS / D_803AAD90) << 16) | ((u32)(stepT / D_803AAD94) & 0xFFFF);
+    *list = cmd;
+}
+
+void func_80106010(void *context, u8 ch) {
+    u8 index, *glyph;
+
+    D_803B75A8++;
+    if (ch == ' ') {
+        D_803AAD88 += (s32)((D_803B75A0 * 3) * D_803AAD90);
+        return;
+    }
+    index = D_803AAD98[0x18 + ch];
+    if (index != 0xFF) {
+        glyph = D_803AAD98 + 0x98 + index * 4;
+        emitFontTile(context, glyph, D_80075430, D_auto_80075440, D_auto_80075450, D_auto_80075458);
+        D_803AAD88 += (s32)((glyph[2] * D_803B75A0) * D_803AAD90);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80106010);
+#endif
+#ifdef NON_MATCHING
+extern f64 D_80075460, D_auto_80075470;
+extern f32 D_auto_80075480, D_auto_80075488;
+
+void func_8010647C(void **displayList, u8 ch) {
+    u8 index, *glyph;
+    s32 advance;
+
+    D_803B75A8++;
+    if (ch == ' ') {
+        D_803AAD88 += (s32)((D_803B75A0 * 3) * D_803AAD90);
+        return;
+    }
+    index = D_803AAD98[0x18 + ch];
+    if (index != 0xFF) {
+        glyph = D_803AAD98 + 0x98 + index * 4;
+        advance = D_803B75A9 ? D_803B75AC : glyph[2];
+        if (D_803B75A0 == -1) {
+            D_803AAD88 += (s32)(-advance * D_803AAD90);
+        }
+        emitFontTile(displayList, glyph, D_80075460, D_auto_80075470, D_auto_80075480, D_auto_80075488);
+        if (D_803B75A0 == 1) {
+            D_803AAD88 += (s32)(advance * D_803AAD90);
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8010647C);
+#endif
 #include "shared/bt_menu_render.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"

@@ -282,7 +282,85 @@ void func_800A52AC(PlayerRecord *owner, char *text0, char *text1, f32 seconds) {
         formatString(owner->messageLine1, D_80072DE8, text1);
     }
 }
+#ifdef NON_MATCHING
+extern f32 D_80072DF0, D_auto_80072DF4;
+u32 func_800F38F4(void);
+
+typedef struct SpawnPoint {
+    f32 x, z;
+    u16 heading;
+    u16 reserved;
+} SpawnPoint;
+
+s32 func_800A5348(s16 *units) {
+    u8 *player = (u8 *)units;
+    u8 *scene = (u8 *)func_800821C0();
+    u8 *choices = func_800A68C0(*(s32 *)(player + 12));
+    u16 id = *(u16 *)(player + 0x16);
+    u8 variant = 0;
+    u32 shape, mode;
+    s32 i, j, count, start, limit, available, special, slot;
+    SpawnPoint local, *point = NULL;
+    AreaBox box;
+    QueryResult *hits[32];
+    s16 *lives = (s16 *)(player + 0x3A);
+
+    do {
+        slot = player[0x309];
+        player[0x309] = (slot + 1) % choices[0];
+        shape = ((u32 *)choices)[slot + 1];
+    } while (shape == 2 && !player[0x309]);
+    mode = func_8007AAF4()->unk0;
+    special = mode >= 3 && mode < 7;
+    limit = special ? ((s32 *)(scene + 0x370))[id] : 5;
+    start = special ? 0 : func_800F38F4() % 5;
+    for (i = 0; i < limit; i++) {
+        if (special) {
+            u8 *entry = scene + 0x380 + id * 120 + i * 24;
+            local = *(SpawnPoint *)entry;
+            point = &local;
+            variant = entry[16];
+        } else {
+            point = (SpawnPoint *)(scene + 0x280) + D_801260A0[id] * 5 + (i + start) % 5;
+        }
+        func_80096E80(point->x, point->z, point->heading, shape, &box,
+                      special ? D_80072DF0 : D_auto_80072DF4);
+        available = 1;
+        if (func_80107A14(&box, 16, hits, &count)) {
+            for (j = 0; j < count; j++) {
+                if ((u32)hits[j] >= 4) {
+                    if (hits[j]->kind != 26) {
+                        available = 0;
+                    } else if (D_auto_802C393C) {
+                        D_auto_802C393C((u32)hits[j], 0, 4, 0, 0);
+                    }
+                }
+            }
+        }
+        if (available) {
+            break;
+        }
+    }
+    if (!special && i == limit) {
+        return -1;
+    }
+    for (i = 0; i < 5; i++) {
+        if (!((CombatUnit *)unitGetRecord(units[i]))->visible) {
+            func_8009FA70(units[i], id, point, shape, variant, 0, 0);
+            if (*lives > 0 && (!D_auto_80135772 || id != 0)) {
+                (*lives)--;
+            }
+            if (!player[0x1A6]) {
+                player[0x24] = 1;
+            }
+            return 0;
+        }
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("span_1000", func_800A5348);
+#endif
 #ifdef NON_MATCHING
 s32 func_800A5784(s16 *arg0) {
     struct {

@@ -92,7 +92,13 @@ void func_800ABF70(void) {
 void func_800ABFA0(void) {
 }
 
+#ifdef NON_MATCHING
+void func_800ABFA8(void) {
+    func_801053B0(1);
+}
+#else
 INCLUDE_ASM("span_1000", func_800ABFA8);
+#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
 

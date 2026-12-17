@@ -272,4 +272,58 @@ void func_800EFE4C(void *arg0, s32 unused1, void *arg2) {
 #else
 INCLUDE_ASM("span_1000", func_800EFE4C);
 #endif
+#ifdef NON_MATCHING
+#include "shared/bt_span_1000_code_800824E4.h"
+
+typedef struct SceneMarker {
+    u8 prefix[12];
+    f32 z, x;
+    s16 reserved, angle;
+    u16 active;
+    s32 handle, object;
+} SceneMarker;
+
+void func_800EFFC8(SceneMarker *marker, s32 sender, u32 event, f32 *point, s32 *reply) {
+    Scene *scene;
+    f32 dx, dz;
+    s16 angle;
+
+    switch (event) {
+    case 0:
+        func_800EFAD8(marker, (void *)sender, point, reply);
+        break;
+    case 2:
+        if (!marker->active) {
+            *(u8 *)reply = 1;
+            ((f32 *)reply)[2] = marker->x;
+            ((f32 *)reply)[1] = marker->z;
+        }
+        break;
+    case 3:
+        if (!marker->active) {
+            scene = func_800821C0();
+            func_8008B89C(marker);
+            marker->active = 1;
+            dx = point[1] - marker->x;
+            dz = point[0] - marker->z;
+            if (dx == 0.0f && dz == 0.0f) {
+                marker->angle = 0;
+            } else {
+                angle = func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+                marker->angle = dx > 0.0f ? -angle : angle;
+            }
+            scene->objects[marker->object].flags &= 15;
+            if (marker->handle >= 0) {
+                func_80107170(marker->handle);
+                marker->handle = -1;
+            }
+        }
+        break;
+    case 7:
+        func_800EFE4C(marker, sender, point);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800EFFC8);
+#endif

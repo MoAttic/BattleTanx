@@ -486,7 +486,76 @@ u8 func_80107A14(QueryBox *box, s32 mask, struct QueryResult **results, s32 *cou
 INCLUDE_ASM("span_1000", func_80107A14);
 #endif
 
+#ifdef NON_MATCHING
+typedef struct ContactResult {
+    s32 owner;
+    s32 value04;
+    s32 reserved08;
+    s32 value0C;
+    s32 reserved10[2];
+} ContactResult;
+
+u8 func_80107B44(s32 id, ContactResult *results, s32 *count) {
+    SpatialRecord *self, *other;
+    s32 layer, slot, x, z, i, found = 0;
+    s16 index;
+    f32 dx, dz, normal[2];
+    u8 overlap = 0;
+
+    if (id == -1) {
+        return 0;
+    }
+    self = &D_803B8248[id];
+    for (layer = 0; layer <= 4; layer++) {
+        slot = layer & 3;
+        if (layer == 4) {
+            index = D_803B8230;
+        } else {
+            x = (self->body.values[1] + D_803B8238 + D_80142B50[layer]) >> 11;
+            z = (self->body.values[2] + D_803B823C + D_80142B60[layer]) >> 11;
+            if ((u32)x >= 20 || (u32)z >= 20) {
+                continue;
+            }
+            index = D_803B75B0[layer][x][z];
+        }
+        for (; index != -1; index = other->cellLinks[slot]) {
+            other = &D_803B8248[index];
+            if ((other->mode & 0x20) || index == id) {
+                continue;
+            }
+            dx = self->body.values[1] - other->body.values[1];
+            dz = self->body.values[2] - other->body.values[2];
+            if (sqrtf(dx * dx + dz * dz) >= self->body.values[7] + other->body.values[7]) {
+                continue;
+            }
+            if (other->body.values[0] & 16) {
+                if (!(u8)func_80109498(other->body.values[1], other->body.values[2], &self->body)) {
+                    continue;
+                }
+            } else if (!(u8)func_8010A8A8(&self->body, &other->body, normal)) {
+                continue;
+            }
+            overlap = 1;
+            if (other->owner) {
+                for (i = 0; i < found && results[i].owner != other->owner; i++) {
+                }
+                if (i < found) {
+                    continue;
+                }
+            }
+            results[found].owner = other->owner;
+            results[found].value04 = results[found].value0C = 0;
+            if (++found == 16) {
+                break;
+            }
+        }
+    }
+    *count = found;
+    return overlap;
+}
+#else
 INCLUDE_ASM("span_1000", func_80107B44);
+#endif
 s32 func_80107F14(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *owner)
 {
     Unknown80107F14_2 cells;

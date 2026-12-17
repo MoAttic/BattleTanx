@@ -86,7 +86,67 @@ void func_800E4A38(void) {
     }
 }
 
+#ifdef NON_MATCHING
+#include "shared/bt_ai_team.h"
+
+extern s16 D_auto_80135896;
+void func_800EA89C(s16);
+
+s32 func_800E4AA4(void) {
+    Unknown800E26DC_2 context;
+    PlayerRecord *player;
+    CombatUnit *unit;
+    AiTeam *team;
+    u16 i, j;
+    s16 id;
+
+    if (D_auto_80135896 <= 0) {
+        for (i = 0; i < playerGetCount(); i++) {
+            D_8033AAC8[i] = 1;
+        }
+        D_auto_80135896 = 100;
+    } else {
+        D_auto_80135896--;
+    }
+    for (i = 0; i < playerGetCount(); i++) {
+        player = playerGetRecord(i);
+        for (j = 0; j < 5; j++) {
+            id = player->unitIds[j];
+            unit = unitGetRecord(id);
+            if (unit->visible && !func_800E3470(unit) && unit->callbackQueue) {
+                s32 play = unit->firstAction;
+                if (!unit->value98 && play == 16) {
+                    func_800E9894(&context, id);
+                    func_800EA1FC(&context, 0);
+                } else if (unit->value98 && play != 16) {
+                    func_800E9894(&context, id);
+                    func_800EA1FC(&context, 0);
+                    func_800EA1B8(context.value10, 16);
+                }
+            }
+        }
+        if (D_8033AAC8[i]) {
+            D_8033AAC8[i] = 0;
+            func_800EA89C(i);
+        }
+    }
+    for (i = 0; i < D_auto_80135894; i++) {
+        team = &D_8033A980[i];
+        if (team->active) {
+            for (j = 0; j < team->own.unitCount; j++) {
+                id = team->own.unitIds[j];
+                unit = unitGetRecord(id);
+                if (unit->visible && unit->value350 == 2) {
+                    func_800EA828((s32)team, unit, i, id);
+                }
+            }
+        }
+    }
+    return i;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E4AA4);
+#endif
 void func_800E4D2C(Unknown800E4D2C *fields)
 {
     fields->value2E = 0;
@@ -114,7 +174,73 @@ void func_800E4D44(Unknown800E4D44 *lists, s16 id)
         lists->value26++;
     }
 }
+#ifdef NON_MATCHING
+#include "shared/bt_span_1000_code_8008B1F0.h"
+
+extern EffectKind11 *D_80135890;
+EffectKind11 *func_800E66BC(u16, AiTeam *);
+s32 func_800A66B0(s32, s32, s32, s32 *);
+
+void func_800E4DF8(void) {
+    s32 active[4];
+    AiTeam *team, *other;
+    PlayerRecord *player;
+    u16 i, j, k, n, count, id;
+    s16 unit;
+
+    D_auto_80135894 = 4;
+    for (i = 0; i < 4; i++) {
+        D_8033AAC8[i] = 0;
+        active[i] = 0;
+        team = &D_8033A980[i];
+        team->own.entityCount = team->own.unitCount = 0;
+        team->allies.entityCount = team->allies.unitCount = 0;
+        team->active = 0;
+    }
+    count = func_800A66B0(4, 4, (s32)active, (s32 *)D_8033A980);
+    for (i = 0; i < count; i++) {
+        id = playerGetRecord(i)->team;
+        active[id] = 1;
+        team = &D_8033A980[id];
+        team->active = 1;
+        player = playerGetRecord(i);
+        team->own.entityIds[team->own.entityCount++] = i;
+        for (j = 0; j < 5; j++) {
+            unit = player->unitIds[j];
+            unitGetRecord(unit);
+            team->own.unitIds[team->own.unitCount++] = unit;
+        }
+    }
+    for (i = 0; i < D_auto_80135894; i++) {
+        team = &D_8033A980[i];
+        if (!team->active) {
+            continue;
+        }
+        for (j = 0; j < D_auto_80135894; j++) {
+            other = &D_8033A980[j];
+            if (i == j || !other->active) {
+                continue;
+            }
+            for (k = 0; k < other->own.entityCount; k++) {
+                id = other->own.entityIds[k];
+                player = playerGetRecord(id);
+                team->allies.entityIds[team->allies.entityCount++] = id;
+                for (n = 0; n < 5; n++) {
+                    unit = player->unitIds[n];
+                    unitGetRecord(unit);
+                    team->allies.unitIds[team->allies.unitCount++] = unit;
+                }
+            }
+        }
+    }
+    for (i = 0; i < playerGetCount(); i++) {
+        D_8033AAC8[i] = 1;
+    }
+    D_80135890 = func_800E66BC(D_auto_80135894, D_8033A980);
+}
+#else
 INCLUDE_ASM("span_1000", func_800E4DF8);
+#endif
 #include "shared/bt_span_1000_code_800E3BC0.h"
 #include "shared/bt_rom_assets.h"
 /* func_800E5198 -- does nothing: the return and its empty delay slot. */

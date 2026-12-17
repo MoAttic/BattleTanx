@@ -49,7 +49,63 @@ void func_800DDA00(void) {
 
 }
 
+#ifdef NON_MATCHING
+#include "game/cart_boot.h"
+#include "shared/bt_navigation_mesh.h"
+#include "shared/bt_rom_assets.h"
+
+s32 func_800E51A0(s32);
+s32 func_8007AAA0(void);
+void func_800E097C(s32);
+void func_800E5198(void);
+void func_800E4814(void);
+void func_800E055C(s16);
+s32 func_800E05A4(f32 *);
+void func_800DEC04(void);
+
+void func_800DDA08(u32 size, NavigationMesh *mesh, s32 index) {
+    f32 origin[2];
+    u32 length, base = (u32)mesh;
+    u8 *packed;
+    const u8 *start;
+
+    playerGetCount();
+    func_8007AAA0();
+    if (!func_800E51A0(index)) {
+        D_80135834 = NULL;
+        return;
+    }
+    if (size < 0x24) {
+        return;
+    }
+    start = D_80125A68[index].alternateStart;
+    if (!start) {
+        return;
+    }
+    D_80135834 = mesh;
+    length = (D_80125A68[index].alternateEnd - start + 8) & ~15;
+    func_800E097C(2);
+    packed = (u8 *)((base + size - length) & ~15);
+    cartDmaRead((s32)start, (s32)packed, length);
+    func_800F4F60(length, packed, size, (u8 *)mesh);
+    D_80135820 = 0;
+    mesh->end = (u8 *)mesh + size;
+    mesh->section04 += base;
+    mesh->vertices = (struct PolygonPoint *)(base + (u32)mesh->vertices);
+    mesh->corners = (MeshCorner *)(base + (u32)mesh->corners);
+    mesh->triangles = (MeshCorner *)(base + (u32)mesh->triangles);
+    mesh->kinds += base;
+    mesh->enabled += base;
+    func_800E5198();
+    func_800E4814();
+    origin[0] = origin[1] = 0;
+    func_800E055C(func_800E05A4(origin));
+    func_800DEC04();
+    func_800E097C(9);
+}
+#else
 INCLUDE_ASM("span_1000", func_800DDA08);
+#endif
 #include "game/sys_80076000.h"
 #include "span_1000/code_800E0B00.h"
 u32 func_800DDB94(void)

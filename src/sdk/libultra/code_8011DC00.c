@@ -107,7 +107,72 @@ void func_8011DD40(void) {
 
 }
 
+#ifdef NON_MATCHING
+extern f64 D_80075DA8;
+
+typedef struct SynthClient {
+    struct SynthClient *next;
+    void *previous;
+    s32 (*handler)(struct SynthClient *);
+    void *data;
+    s32 deadline;
+} SynthClient;
+
+typedef struct SynthDriver {
+    SynthClient *clients;
+    u8 reserved04[0x18];
+    s32 deadline, current;
+    u8 reserved24[0x14];
+    AudioSource *output;
+    s32 voices, channels, rate, blockSize;
+} SynthDriver;
+
+u64 *func_8011DD48(u64 *commandList, s32 *commandCount, u32 outputBuffer, s16 samples) {
+    SynthDriver *driver = (SynthDriver *)D_80145E10;
+    SynthClient *client, *next;
+    AudioSource *output;
+    Acmd *cmd = (Acmd *)commandList;
+    s32 remaining = samples;
+    s32 delta, duration, count;
+    s16 offset = 0;
+
+    if (!driver->clients) {
+        *commandCount = 0;
+        return commandList;
+    }
+    for (;;) {
+        delta = 0x7FFFFFFF;
+        next = driver->clients;
+        for (client = driver->clients; client; client = client->next) {
+            if (client->deadline - driver->current < delta) {
+                next = client;
+                delta = client->deadline - driver->current;
+            }
+        }
+        driver->deadline = next->deadline & ~15;
+        if (delta >= remaining) {
+            break;
+        }
+        duration = next->handler(next);
+        next->deadline += (s32)(f32)(((f32)duration * driver->rate) / D_80075DA8 + 0.5);
+    }
+    while (remaining > 0) {
+        count = remaining < driver->blockSize ? remaining : driver->blockSize;
+        aSegment(cmd++, 0, 0);
+        output = driver->output;
+        output->setParameter(output, 6, (void *)outputBuffer);
+        cmd = output->pull(output, (s32)&offset, count, driver->current, cmd);
+        remaining -= count;
+        outputBuffer += count * 4;
+        driver->current += count;
+    }
+    *commandCount = (u64 *)cmd - commandList;
+    func_8011DC98(driver);
+    return (u64 *)cmd;
+}
+#else
 INCLUDE_ASM("span_1000", func_8011DD48);
+#endif
 INCLUDE_ASM("span_1000", func_8011DFE0);
 
 #ifdef NON_MATCHING

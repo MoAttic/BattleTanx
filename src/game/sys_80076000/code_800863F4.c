@@ -161,4 +161,13 @@ s16 func_80086AE8(void)
     return D_80125A30[func_8007AAF4()->unk4];
 }
 
+#ifdef NON_MATCHING
+void func_80086B1C(s32 unused, s32 count) {
+    s32 i;
+
+    for (i = 0; i < count; i++) {
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80086B1C);
+#endif

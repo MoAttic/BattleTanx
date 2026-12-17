@@ -251,7 +251,75 @@ s32 func_800F29F0(void *arg0, s32 arg1, s8 arg2, s32 arg3) {
 INCLUDE_ASM("span_1000", func_800F29F0);
 #endif
 
+#ifdef NON_MATCHING
+#include "shared/bt_span_1000_code_8008B1F0.h"
+
+typedef struct BouncingEffect {
+    u8 prefix[12];
+    f32 pos[3], velocity[3];
+    u16 timer, angle;
+    u8 id;
+    s32 ignore, sound;
+} BouncingEffect;
+
+s32 func_800798C0(s32);
+extern f32 D_80074E78, D_auto_80074E7C, D_auto_80074E80, D_auto_80074E84;
+extern f32 D_auto_80074E88, D_auto_80074E8C;
+
+void func_800F2AE4(BouncingEffect *effect, s32 *state) {
+    struct {
+        s32 owner;
+        f32 position[3], normal[2];
+    } hit;
+    f32 start[2], end[2], dot, drag;
+    f32 *pos = effect->pos;
+    f32 *v = effect->velocity;
+
+    if (--effect->timer == 50) {
+        effect->sound = func_800796F0(20, 0);
+    }
+    if (!effect->timer) {
+        func_8008C2DC(effect->id);
+        func_800798C0(effect->sound);
+        func_800ED8C0((Unknown800ED8C0 *)pos, 8);
+        func_800796F0(11, 0);
+        *state = 2;
+    }
+    effect->angle += 0x800;
+    v[1] -= D_80074E78;
+    end[1] = pos[0] + v[0];
+    end[0] = pos[2] + v[2];
+    pos[1] += v[1];
+    if (pos[1] <= D_auto_80074E7C) {
+        v[1] = -v[1];
+        pos[1] = D_auto_80074E7C;
+        drag = D_auto_80074E80;
+        if (D_auto_80074E84 < v[1]) {
+            func_80085B4C(26, pos[0], pos[2]);
+        }
+    } else {
+        drag = D_auto_80074E88;
+    }
+    v[0] -= v[0] * drag;
+    v[2] -= v[2] * drag;
+    start[0] = pos[2];
+    start[1] = pos[0];
+    if (func_8010874C(start, end, 16, &hit, effect->ignore)) {
+        dot = hit.normal[1] * -v[0] + hit.normal[0] * -v[2];
+        v[0] = 2.0f * (dot * hit.normal[1] + v[0]) - v[0];
+        v[2] = 2.0f * (dot * hit.normal[0] + v[2]) - v[2];
+        effect->angle = -effect->angle;
+        effect->ignore = -1;
+        v[0] -= v[0] * D_auto_80074E8C;
+        v[2] -= v[2] * D_auto_80074E8C;
+    } else {
+        pos[0] = end[1];
+        pos[2] = end[0];
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800F2AE4);
+#endif
 #ifdef NON_MATCHING
 void func_800F2D58(void *arg0) {
     struct {

@@ -251,7 +251,88 @@ void func_8008FC9C(Unknown8008FC9C_1 *obj) {
         func_80085978(session, obj->value44, &xf, obj->value0C, obj->value3C);
     }
 }
+#ifdef NON_MATCHING
+#include "shared/bt_span_1000_code_80107168.h"
+
+extern f32 D_80071CE0, D_auto_80071CE4;
+
+void func_8008FD6C(QueryObject *object, s32 *state) {
+    f32 pos[3];
+    PointZX center;
+    QueryResult *hits[32];
+    s32 request[8], reply[4];
+    s32 count, i, model, flags, a, b, c, angle, mode;
+    Scene *scene;
+    SceneObject *item;
+    u8 *group;
+    u8 *options = (u8 *)object + 0x1D;
+    u16 *heading = (u16 *)((u8 *)object + 0x1E);
+    u16 first;
+    u32 random;
+
+    pos[0] = ((s32 *)object)[3];
+    pos[1] = 0.0f;
+    pos[2] = ((s32 *)object)[4];
+    if (!(*options & 1)) {
+        if (*options & 16) {
+            if (!(*options & 8)) {
+                center.x = pos[0];
+                center.z = pos[2];
+                func_800ED8C0((Unknown800ED8C0 *)pos, 22);
+                func_8009F958(object, &center, 108.0f, 20.0f, 255);
+            }
+        } else {
+            func_800ED8C0((Unknown800ED8C0 *)pos, 5);
+        }
+        func_80107A14(&D_803B8254[object->index].box, 0x100, hits, &count);
+        for (i = 0; i < count; i++) {
+            if ((u32)hits[i] >= 4 && D_802C3804[hits[i]->kind].callback) {
+                D_802C3804[hits[i]->kind].callback(hits[i], object, 0, request, reply);
+            }
+        }
+    }
+    if ((((u32 *)object)[7] & 0xC0000) == 0x40000) {
+        func_800ED8C0((Unknown800ED8C0 *)pos, 20);
+        func_80085B4C(4, pos[0], pos[2]);
+    }
+    *options &= ~8;
+    scene = func_800821C0();
+    item = &scene->objects[((s32 *)object)[5]];
+    model = item->model;
+    if (item->alternateModel != -1) {
+        model = ((u16 *)scene->reserved56C)[2 * item->alternateModel + 1] + 1;
+    }
+    group = (u8 *)scene->modelGroups + ((u16 *)scene->modelRefs)[6 * model + 1] * 4;
+    first = ((u16 *)group)[1];
+    for (i = 0; i < group[0]; i++) {
+        flags = item->flags & 15;
+        if (flags >= 14) {
+            flags = 0;
+        }
+        a = func_800F38F4() % 1280;
+        b = func_800F38F4() % 1280;
+        c = func_800F38F4() % 1280;
+        if ((u8)((u32 *)object)[7]) {
+            func_8008F6F4(pos, 0, item->heading, 0, a, b, c, *heading, 0x4000, 0x2000,
+                          D_80071CE0, &scene->modelParts[first + i], flags, *options & 1);
+        } else {
+            angle = func_800F38F4() % 65535;
+            mode = 1;
+            if (!(*options & 1)) {
+                random = func_800F38F4();
+                mode = random % (u32)(func_8007AAA0() * 8) == 0 ? 2 : 0;
+            }
+            func_8008F6F4(pos, 0, item->heading, 0, a, b, c, angle, 0x2000, 0,
+                          D_auto_80071CE4, &scene->modelParts[first + i], flags, mode);
+        }
+    }
+    func_80107170(object->index);
+    *state = 2;
+    item->flags &= 15;
+}
+#else
 INCLUDE_ASM("span_1000", func_8008FD6C);
+#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800F29F0.h"
 
@@ -443,4 +524,65 @@ void func_80090B1C(u8 *effect, EffectContact *sender, u8 *hit, s32 *result) {
 INCLUDE_ASM("span_1000", func_80090B1C);
 #endif
 
+#ifdef NON_MATCHING
+typedef struct ImpactMarker {
+    u8 prefix[12];
+    s32 x, z;
+    u8 reserved[8];
+    u8 active, flags;
+    s16 angle;
+} ImpactMarker;
+
+void func_80090BE0(ImpactMarker *marker, s32 *sender, u32 event, f32 *point, s32 *reply) {
+    f32 dx, dz, length;
+    s16 angle;
+
+    switch (event) {
+    case 0:
+        switch (sender[2]) {
+        case 34:
+            if ((marker->flags & 4) && !((u8 *)point)[0x18]) {
+                break;
+            }
+        case 2:
+        case 12:
+        case 22:
+            func_8008B89C(marker);
+            *reply = 0;
+            break;
+        case 0:
+            func_80099CD8((struct CombatUnit *)sender[3], 0x23);
+            marker->active = 1;
+            marker->angle = ((u16 *)point)[6];
+            func_8008B89C(marker);
+            *reply = 4;
+            break;
+        }
+        break;
+    case 2:
+        *reply = 1;
+        ((f32 *)reply)[2] = marker->x;
+        ((f32 *)reply)[1] = marker->z;
+        break;
+    case 3:
+    case 7:
+        dx = point[1] - marker->x;
+        dz = point[0] - marker->z;
+        if (dx != 0.0f || dz != 0.0f) {
+            marker->active = 1;
+            length = sqrtf(dx * dx + dz * dz);
+            angle = func_800F3BE4(-dz / length);
+            marker->angle = dx > 0.0f ? -angle : angle;
+        }
+        if (event == 3) {
+            marker->flags |= 8;
+        }
+    case 5:
+    case 18:
+        func_8008B89C(marker);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80090BE0);
+#endif

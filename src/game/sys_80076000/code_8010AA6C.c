@@ -77,4 +77,46 @@ void func_8010B740(Unknown8010B740_1 *rect, Unknown8010B740 *out) {
         out[i].value00 = corners[(i + first) & 3].value00;
     }
 }
+#ifdef NON_MATCHING
+s32 func_8010AC90(f64 *, Unknown8010B740 *, f32 *, s32, f32 *);
+
+u8 func_8010B9C8(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4) {
+    Unknown8010B740_1 rect;
+    Unknown8010B740 corners[4];
+    f64 bounds[4];
+    f32 local[2], normal[2];
+    f32 *out = (f32 *)arg4;
+    f32 x, z, c, s;
+
+    bounds[0] = other->values[3];
+    bounds[1] = other->values[4];
+    bounds[2] = other->values[6];
+    bounds[3] = other->values[5];
+    x = body->values[1] - other->values[1];
+    z = body->values[2] - other->values[2];
+    c = func_800F3B40((u16)other->values[8]);
+    s = func_800F3AE0((u16)other->values[8]);
+    rect.value02 = c * x - s * z;
+    rect.value04 = s * x + c * z;
+    rect.value10 = body->values[8] - other->values[8];
+    rect.value06 = body->values[3];
+    rect.value08 = body->values[4];
+    rect.value0A = body->values[5];
+    rect.value0C = body->values[6];
+    s = func_800F3AE0((u16)other->values[8]);
+    c = func_800F3B40((u16)other->values[8]);
+    local[1] = c * delta[1] - s * delta[0];
+    local[0] = s * delta[1] + c * delta[0];
+    func_8010B740(&rect, corners);
+    if (!func_8010AC90(bounds, corners, local, arg3, normal)) {
+        return 0;
+    }
+    delta[1] = c * local[1] + s * local[0];
+    delta[0] = c * local[0] - s * local[1];
+    out[1] = c * normal[1] + s * normal[0];
+    out[0] = c * normal[0] - s * normal[1];
+    return 1;
+}
+#else
 INCLUDE_ASM("span_1000", func_8010B9C8);
+#endif

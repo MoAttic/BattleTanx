@@ -1,0 +1,24 @@
+#ifndef SDK_PAK_DIRECTORY_H
+#define SDK_PAK_DIRECTORY_H
+
+#include "sdk/controller_io.h"
+
+typedef struct PakEntry {
+    u32 game;
+    u16 company;
+    u16 first;
+    u8 status;
+    u8 reserved;
+    u16 checksum;
+    u8 extension[4];
+    u8 name[16];
+} PakEntry;
+
+s32 pakSelectBank(OSPfs *);
+s32 func_80118410(OSPfs *, u16, u32, u8 *, u8 *, s32 *);
+s32 func_801163F0(OSPfs *, u16 *, u8, u16 *, u8, u16 *, s32);
+s32 pakSumPage(OSPfs *, u8, u16 *, u8);
+s32 pakFillPage(OSPfs *, s32, void *, u8);
+s32 func_80115084(OSPfs *, u16 *, s32, s32 *, u8, s32 *, s32 *);
+
+#endif
