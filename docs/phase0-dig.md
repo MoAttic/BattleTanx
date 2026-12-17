@@ -72,10 +72,9 @@ exit need no ordinary return to their caller.
 
 The matching build used CakeUnbake64 helpers from revision `290bc0aa`,
 GNU MIPS binutils 2.44 and the compiler releases in the Makefile. The published
-AbuMasN64 archive for v0.5.0 differed from the Makefile digest, as did the
-executable inside. I built the helper locally from the v0.5.0 source tag
-at `d23339ed`. The local make overrides selected that executable and replaced
-only its download prerequisite. The repository pins are unchanged.
+AbuMasN64 release asset for v0.5.0 was republished on 2026-12-13, so the
+Makefile digests of the earlier asset no longer matched. The Makefile now pins
+the published archive (`ae0b8f04`) and its executable (`3753bff5`).
 
 The rebuilt cartridge matched the input byte for byte. The framework reported
 842 exact functions, 20 fuzzy and 874 remaining. The 12 new exact C bodies

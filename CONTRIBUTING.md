@@ -27,14 +27,9 @@ other paths in `local.mk`.
 The matching Makefile needs no CakeUnbakeFramework helper. Its local passes are
 `ci/fill_data.py` and `ci/trim_text.py`, plus `ci/trim_rodata.py`.
 
-The [build notes](docs/phase0-dig.md#reproduction) explain the AbuMasN64
-archive mismatch. To use the source build from tag v0.5.0, run Make in
-that checkout and add the two lines below to `local.mk`.
-
-```make
-ABUMAS := /path/to/AbuMasN64/build/abumas
-STAMPS := $(ABUMAS) $(filter-out tools/abumas/.stamp,$(STAMPS))
-```
+Make downloads the AbuMasN64 v0.5.0 release asset into `tools/abumas` and checks
+its SHA-256 hashes, so no `local.mk` override is needed. To use another build,
+set `ABUMAS` in `local.mk`.
 
 Run the adapter from the repository root.
 
