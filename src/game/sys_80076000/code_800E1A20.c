@@ -337,7 +337,180 @@ f32 func_800E21B4(void) {
     return (f32) func_8007B1DC() * D_80074500;
 }
 
+#ifdef NON_MATCHING
+#include "game/navigation_data.h"
+
+void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
+    struct {
+        f32 sp18;
+        f32 sp1C;
+        u32 sp20;
+        u8 tail[32];
+    } local;
+    CombatUnit *temp_a0;
+    PlayerRecord *temp_s0;
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f20_3;
+    f32 temp_f24;
+    f32 temp_f4;
+    f32 var_f20;
+    f32 var_f22;
+    f32 var_f2;
+    s16 temp_v0;
+    s32 temp_s0_3;
+    s32 temp_s2;
+    s32 temp_s2_2;
+    s32 temp_v0_2;
+    s32 var_s0;
+    s32 var_s5;
+    s32 var_v0;
+    s32 var_v0_2;
+    s32 var_v0_3;
+    s32 var_v0_4;
+    s8 var_s3;
+    s8 var_s4;
+    u8 temp_s0_2;
+
+    var_s3 = 0;
+    var_s4 = 0;
+    temp_s0 = playerGetRecord((u16) unit->player);
+    temp_f4 = func_800E95A8(unit->reserved368);
+    if (unit->kind == 2) {
+        if (unit->flags & 4) {
+            var_f2 = temp_s0->railFireRate;
+        } else {
+            var_f2 = temp_s0->offRailFireRate;
+        }
+    } else {
+        var_f2 = temp_s0->aiFireRate;
+    }
+    var_s5 = 1;
+    if (!(temp_f4 < ((var_f2 * D_80074504) / D_auto_80074508))) {
+        var_s5 = 0;
+    }
+    if (((var_s5 == 0) || (unit->kind == 1)) && (target != NULL)) {
+        if ((unit == NULL) || ((local.sp18 = unit->position[2], local.sp1C = unit->position[0], var_v0 = 1, (func_8010874C(&local.sp18, target, 4, &local.sp20, unit->effect) != 0)) && (var_v0 = 1, ((local.sp20 < 4U) == 0)) && (var_v0 = 1, ((*(s32 *)((u8 *)(local.sp20) + 8)) == 0)) && (temp_s0_2 = func_8009FBE4((*(CombatUnit **)((u8 *)(local.sp20) + 0xC))), var_v0 = 1, ((temp_s0_2 & 0xFF) == (func_8009FBE4(unit) & 0xFF))))) {
+            var_v0 = 0;
+        }
+        if (var_v0 != 0) {
+            if (func_8007C6D8() == 0) {
+                temp_s2 = unit->value374;
+                var_f20 = D_auto_8007450C;
+                var_s0 = 0;
+                switch (temp_s2) {
+                case 2:
+                    var_f20 = D_auto_8007455C;
+                    var_s0 = 4;
+                    break;
+                case 3:
+                    var_f20 = D_auto_80074560;
+                    var_s0 = 5;
+                    break;
+                case 7:
+                    var_f20 = D_auto_80074564;
+                    var_s0 = 0xB;
+                    break;
+                case 15:
+                    var_f20 = D_auto_80074568;
+                    var_s0 = 7;
+                    break;
+                case 19:
+                    var_f20 = D_auto_8007456C;
+                    var_s0 = 0xD;
+                    break;
+                case 9:
+                    var_f20 = D_auto_80074570;
+                    var_s0 = 0xC;
+                    break;
+                case 1:
+                    var_s0 = 6;
+                    var_f20 = D_auto_80074574;
+                    break;
+                }
+                if (unit->flags & 4) {
+                    var_f20 /= D_auto_80074578;
+                }
+                var_v0_2 = 1;
+                if (!(func_800F3880(D_auto_8007457C) < var_f20)) {
+                    var_v0_2 = 0;
+                }
+                if (var_v0_2 != 0) {
+                    temp_v0 = unit->ammo[var_s0];
+                    if ((temp_v0 == 0) && (temp_s2 != 1)) {
+                        unit->ammo[var_s0] = temp_v0 + 1;
+                    }
+                    unit->value474 = var_s0;
+                    var_s4 = 1;
+                } else {
+                    goto block_50;
+                }
+            } else {
+                temp_f20 = (*(f32 *)((u8 *)(func_8007AAF4()) + 0x21C)) * D_auto_80074580 * D_auto_80074584;
+                var_f22 = (f32) func_8007B1DC() / temp_f20;
+                temp_f24 = D_auto_80074588;
+                if (temp_f24 < var_f22) {
+                    var_f22 = temp_f24;
+                }
+                if (unit->secondaryState == 1) {
+                    temp_a0 = unit->secondaryTarget;
+                    temp_s2_2 = (*(u8 *)((u8 *)(unit) + 0x15)) & 4;
+                    temp_s0_3 = (*(u8 *)((u8 *)(temp_a0) + 0x15)) & 4;
+                    temp_v0_2 = func_800E3470(temp_a0) & 0xFF;
+                    if (temp_s0_3 != 0) {
+                        if (temp_v0_2 == 0) {
+                            temp_f20_2 = (var_f22 * D_auto_8007458C) + D_auto_80074590;
+                            var_v0_3 = 1;
+                            if (!(func_800F3880(temp_f24) < temp_f20_2)) {
+                                var_v0_3 = 0;
+                            }
+                            if (var_v0_3 != 0) {
+                                var_s4 = 1;
+                                unit->value474 = 5;
+                                unit->ammo[5] = (u16) unit->ammo[5] + 1;
+                            } else {
+                                goto block_50;
+                            }
+                        } else {
+                            goto block_50;
+                        }
+                    } else if (temp_s2_2 != 0) {
+                        temp_f20_3 = (var_f22 * D_auto_80074594) + D_auto_80074598;
+                        var_v0_4 = 1;
+                        if (!(func_800F3880(temp_f24) < temp_f20_3)) {
+                            var_v0_4 = 0;
+                        }
+                        if (var_v0_4 != 0) {
+                            unit->value474 = 0;
+                            var_s4 = 1;
+                        } else {
+                            goto block_50;
+                        }
+                    } else {
+                        goto block_50;
+                    }
+                } else {
+block_50:
+                    var_s3 = 1;
+                }
+            }
+            if (var_s4 & var_s5) {
+                var_s3 = 1;
+                var_s4 = 0;
+            }
+            out->buttons[0] = var_s3;
+            out->buttons[1] = var_s3;
+            out->buttons[2] = var_s4;
+            out->buttons[3] = var_s4;
+            if ((var_s5 == 0) && ((var_s4 | var_s3) != 0)) {
+                unit->reserved368 = func_8007B1DC();
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800E21E4);
+#endif
 #include "shared/audio_callbacks.h"
 #include "shared/bt_span_1000_code_800E21E4.h"
 #include "shared/bt_unit.h"

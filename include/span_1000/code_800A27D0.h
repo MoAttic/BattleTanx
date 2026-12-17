@@ -3,7 +3,7 @@
 #pragma once
 #include "shared/bt_camera.h"
 
-s32 func_800A27D0();
+void func_800A27D0();
 void func_800A2A44();
 void func_800A2C38();
 

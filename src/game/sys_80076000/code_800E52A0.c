@@ -374,7 +374,152 @@ void func_800E5F30(CombatUnit *unit)
         func_800E9880(unit, 0x1004), func_800E9880(unit, 0x1005));
 }
 
+#ifdef NON_MATCHING
+s8 func_800DFA68(u8 *, f32 *, f32 *, CombatUnit *);
+s32 func_800E031C(u8 *, f32 *, f32 *);
+f32 func_800E1ED0();
+s32 func_800E2058(CombatUnit *, void *);
+s32 func_800E3C34(CombatUnit *, void *, void *);
+#include "game/navigation_data.h"
+
+void func_800E5FA8(CombatUnit *unit, void *command, f32 *point, s32 *flags, f32 *a, f32 *b) {
+    struct {
+        f32 sp10;
+        f32 sp14;
+        f32 sp18;
+        f32 sp1C;
+        u8 tail[32];
+    } local;
+    f32 *temp_s2;
+    f32 *var_a1;
+    f32 temp_f0;
+    f32 temp_f22;
+    f32 var_f20;
+    s32 var_s3;
+    u32 temp_v1;
+    u8 var_a0;
+    void *temp_s1;
+    void *temp_s2_2;
+    void *temp_v0;
+    void *temp_v1_2;
+
+    var_f20 = D_auto_80074660;
+    var_s3 = 0;
+    temp_f22 = func_800E1ED0() * D_8007465C;
+    if (flags != NULL) {
+        var_s3 = *flags;
+    }
+    temp_v1 = (*(u32 *)((u8 *)(command) + 0));
+    switch (temp_v1) {
+    case 4:
+        temp_v0 = (*(void **)((u8 *)(command) + 0x10));
+        if ((temp_v0 != NULL) && (var_a1 = command + 8, ((*(void **)((u8 *)(command) + 0x14)) == (*(s32 *)((u8 *)(temp_v0) + 4))))) {
+            (*(f32 **)((u8 *)(command) + 4)) = var_a1;
+block_11:
+            var_f20 = func_800E0C8C(point, var_a1);
+        } else {
+block_31:
+            func_800E3480((s32 *) command);
+        }
+        break;
+    case 1:
+        temp_s1 = (*(void **)((u8 *)(command) + 0x10));
+        if (((*(u8 *)((u8 *)(temp_s1) + 1)) != 0) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(command) + 0x14))) + 5)) != 0) && (func_8009FB8C(temp_s1) != 0)) {
+            (*(f32 *)((u8 *)((*(f32 **)((u8 *)(command) + 4))) + 4)) = (f32) (*(f32 *)((u8 *)(temp_s1) + 0x24));
+            (*(f32 *)((u8 *)((*(f32 **)((u8 *)(command) + 4))) + 0)) = (*(f32 *)((u8 *)(temp_s1) + 0x2C));
+            var_a1 = (*(f32 **)((u8 *)(command) + 4));
+            goto block_11;
+        }
+        goto block_31;
+    case 5:
+        temp_v1_2 = (*(void **)((u8 *)(command) + 0x10));
+        if ((*(u8 *)((u8 *)(temp_v1_2) + 1)) != 0) {
+            if (var_s3 != 0) {
+                local.sp14 = (*(f32 *)((u8 *)(temp_v1_2) + 0x24));
+                local.sp10 = (*(f32 *)((u8 *)(temp_v1_2) + 0x2C));
+                (*(s8 *)((u8 *)(unit) + 0x35B)) = func_800DFA68(unit->reserved134, point, &local.sp10, unit);
+block_39:
+                *flags = 0;
+            }
+block_40:
+            var_f20 = (*(f32 *)((u8 *)(unit) + 0x33C));
+        } else {
+            goto block_31;
+        }
+        break;
+    case 3:
+        if (func_800E3C34(unit, (*(void **)((u8 *)(command) + 0x10)), (*(void **)((u8 *)(command) + 0x14))) == 0) {
+            func_800E3480((s32 *) command);
+            unit->tracked = NULL;
+        }
+        break;
+    case 9:
+        if ((*(f32 *)((u8 *)(unit) + 0x33C)) < D_auto_8007469C) {
+            func_800E349C(unit);
+        } else {
+            func_800E2058(unit, command + 8);
+            goto block_40;
+        }
+        break;
+    case 8:
+        func_800E360C(command);
+        if (var_s3 != 0) {
+            (*(s8 *)((u8 *)(unit) + 0x35B)) = func_800DFA68(unit->reserved134, point, command + 8, unit);
+            goto block_39;
+        }
+        goto block_40;
+    case 6:
+    case 12:
+        local.sp14 = unit->position[0];
+        temp_s2 = command + 8;
+        local.sp10 = unit->position[2];
+        temp_f0 = func_800E0C8C(&local.sp10, temp_s2);
+        if ((temp_f0 < D_auto_800746A0) && ((temp_f0 < D_auto_800746A4) || ((*(u16 *)((u8 *)(unit) + 0x13C)) == 1))) {
+            func_800E2058(unit, NULL);
+        } else if (var_s3 != 0) {
+            (*(s8 *)((u8 *)(unit) + 0x35B)) = func_800DFA68(unit->reserved134, point, temp_s2, unit);
+            goto block_39;
+        }
+        goto block_40;
+    case 7:
+        if (var_s3 != 0) {
+            (*(s8 *)((u8 *)(unit) + 0x35B)) = func_800DFA68(unit->reserved134, point, command + 8, unit);
+            goto block_39;
+        }
+        goto block_40;
+    case 10:
+        temp_s2_2 = (*(void **)((u8 *)(command) + 0x10));
+        if ((*(u8 *)((u8 *)(temp_s2_2) + 1)) == 0) {
+            goto block_31;
+        }
+        if ((u8) D_8033B44A != 0) {
+            var_a0 = (*(u8 *)((u8 *)((*(void **)((u8 *)(command) + 0x14))) + 0));
+        } else {
+            var_a0 = (*(u8 *)((u8 *)((*(void **)((u8 *)(command) + 0x14))) + 1));
+        }
+        if (temp_s2_2 == unitGetRecord(var_a0)) {
+            (*(f32 **)((u8 *)(command) + 4)) = NULL;
+        } else {
+            if (var_s3 != 0) {
+                local.sp1C = (*(f32 *)((u8 *)(temp_s2_2) + 0x24));
+                local.sp18 = (*(f32 *)((u8 *)(temp_s2_2) + 0x2C));
+                func_800E031C(unit->reserved134, point, &local.sp18);
+                goto block_39;
+            }
+            goto block_40;
+        }
+        break;
+    }
+    if (!(var_f20 <= temp_f22)) {
+        *a = temp_f22 / var_f20;
+    } else {
+        *a = D_auto_800746A8;
+    }
+    *b = var_f20 / D_auto_800746AC;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E5FA8);
+#endif
 #include "shared/bt_unit.h"
 #include "game/sys_80076000.h"
 void func_800E6340(CombatUnit *unit, s32 *flags)

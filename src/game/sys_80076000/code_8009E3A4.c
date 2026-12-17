@@ -440,7 +440,97 @@ void func_8009EDD0(void *arg0) {
 #else
 INCLUDE_ASM("span_1000", func_8009EDD0);
 #endif
+#ifdef NON_MATCHING
+#include "game/contact_data.h"
+
+void func_8009EEC0(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg2, u32 *arg3) {
+    CombatUnit *temp_s0;
+    s32 temp_v0;
+    s32 temp_v1_2;
+    s32 var_v0;
+    s32 var_v0_2;
+    u16 temp_a0_2;
+    u32 temp_a0;
+    u32 temp_s1;
+    u32 temp_v1;
+    void *temp_a1;
+
+    temp_v1 = (*(u32 *)((u8 *)(arg1) + 8));
+    temp_s0 = (*(CombatUnit **)((u8 *)(arg0) + 0xC));
+    switch (temp_v1) {
+    case 12:
+        *arg3 = 0;
+        func_800983E0(temp_s0, (*(s32 *)((u8 *)(arg2) + 0x10)), (s32) (*(u8 *)((u8 *)(arg1) + 0x28)), (s32) (*(u8 *)((u8 *)(arg2) + 0x18)));
+        if (temp_s0->health == 0) {
+            func_800ED8C0(arg2, 0x13);
+            return;
+        }
+        return;
+    case 2:
+    case 22:
+    case 34:
+        temp_v1_2 = temp_s0->value4FC;
+        if (temp_v1_2 != 0) {
+            temp_a0 = (*(u32 *)((u8 *)(arg1) + 8));
+            if (((temp_a0 != 2) || ((*(s32 *)((u8 *)(arg1) + 0x34)) != temp_v1_2)) && ((temp_a0 != 0x22) || ((*(s32 *)((u8 *)(arg1) + 0x2C)) != temp_v1_2))) {
+                temp_v0 = (*(s32 *)((u8 *)(temp_v1_2) + 8));
+                if (D_802C3804[temp_v0].callback != NULL) {
+                    D_802C3804[temp_v0].callback((QueryResult *) temp_s0->value4FC, arg1, 0, arg2, arg3);
+                    return;
+                }
+            }
+        } else {
+            *arg3 = 0;
+            func_800983E0(temp_s0, (*(s32 *)((u8 *)(arg2) + 0x10)), (*(s32 *)((u8 *)(arg2) + 0x14)), (s32) (*(u8 *)((u8 *)(arg2) + 0x18)));
+            var_v0 = (*(s32 *)((u8 *)(arg2) + 0x10));
+            if (var_v0 < 0) {
+                var_v0 += 3;
+            }
+            *(f32 *)&temp_s0->value3D8[2] += (f32) (var_v0 >> 2);
+            var_v0_2 = (*(s32 *)((u8 *)(arg2) + 0x10));
+            if (var_v0_2 < 0) {
+                var_v0_2 += 3;
+            }
+            *(f32 *)&temp_s0->value3D8[3] += (f32) (var_v0_2 >> 2);
+            if (temp_s0->health <= 0) {
+                *arg3 = 6;
+                return;
+            }
+        }
+        break;
+    case 6:
+    case 37:
+        *arg3 = 1;
+        return;
+    case 0:
+        temp_a0_2 = temp_s0->flags;
+        temp_a1 = (*(void **)((u8 *)(arg1) + 0xC));
+        if (temp_a0_2 & 0x10) {
+            *arg3 = 5;
+            return;
+        }
+        temp_s1 = temp_s0->kind;
+        if ((temp_s1 == 1) && ((*(s32 *)((u8 *)(temp_a1) + 0x18)) == 2)) {
+            temp_s0->flags = temp_a0_2 | 0x10;
+            temp_s0->health = 0;
+            func_80097DD0(temp_s0, (*(u8 *)((u8 *)(temp_a1) + 4)), 1);
+            *arg3 = temp_s1;
+            return;
+        }
+    default:
+        *arg3 = 0;
+        break;
+    case 15:
+        func_800983E0(temp_s0, (*(s32 *)((u8 *)(arg2) + 0x10)), (s32) (*(u8 *)((u8 *)(arg1) + 0x28)), (s32) (*(u8 *)((u8 *)(arg2) + 0x18)));
+        *(f32 *)&temp_s0->value3D8[2] += D_auto_80072A3C;
+        *(f32 *)&temp_s0->value3D8[3] += D_auto_80072A3C;
+        *arg3 = 1;
+        return;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8009EEC0);
+#endif
 
 void func_8009F100(Unknown8009F100_1 *context, void *unused, Unknown8009F100_2 *event) {
     Unknown8009F100 *unit = context->value0C;
@@ -627,7 +717,151 @@ void func_8009F5BC(UnitReference *reference, f32 position[3]) {
 #else
 INCLUDE_ASM("span_1000", func_8009F5BC);
 #endif
+#ifdef NON_MATCHING
+#include "game/contact_data.h"
+
+void func_8009F5E0(void *arg0, QueryObject *arg1, u32 arg2, void *arg3, f32 (*arg4)[4]) {
+    f32 sp10;
+    f32 sp14;
+    s32 sp18;
+    f32 sp20;
+    f32 sp24;
+    s32 sp28;
+    CombatUnit *temp_s0;
+    CombatUnit *temp_s0_2;
+    CombatUnit *temp_s1;
+    CombatUnit *temp_v0;
+    f32 (*var_a3)[4];
+    f32 *var_a1;
+    f32 var_f0_3;
+    f32 var_f2;
+    f64 var_f0;
+    f64 var_f0_2;
+    s32 temp_a0;
+    s32 temp_a0_2;
+    s32 temp_a0_3;
+    s32 temp_a2;
+    s32 var_v0;
+    s32 var_v0_2;
+    void *var_a2;
+
+    switch (arg2) {
+    case 0:
+        func_8009EEC0(arg0, arg1, arg3, (u32 *)arg4);
+        return;
+    case 1:
+        temp_a2 = (*(s32 *)((u8 *)(arg3) + 0));
+        temp_s0 = (*(CombatUnit **)((u8 *)(arg0) + 0xC));
+        var_a3 = arg4;
+        switch (temp_a2) {
+        case 0:
+            var_a1 = (u8 *)temp_s0 + 0x30;
+block_23:
+            func_800A7964(arg4, var_a1);
+            func_800A76A0(arg4, (u8 *)temp_s0 + 0x24);
+            return;
+        case 1:
+            var_a2 = (u8 *)temp_s0 + 0x40C;
+            do {
+                var_a3[0][0] = (*(f32 *)((u8 *)(var_a2) + 0));
+                var_a3[0][1] = (*(f32 *)((u8 *)(var_a2) + 4));
+                var_a3[0][2] = (*(f32 *)((u8 *)(var_a2) + 8));
+                var_a3[0][3] = (*(f32 *)((u8 *)(var_a2) + 0xC));
+                var_a2 += 0x10;
+                var_a3++;
+            } while (var_a2 != ((u8 *)temp_s0 + 0x44C));
+            return;
+        case 2:
+            sp24 = 0.0f;
+            sp20 = temp_s0->value3D8[0];
+            sp28 = temp_s0->value3D8[1];
+            sp10 = sp20;
+            sp14 = sp24;
+            sp18 = sp28;
+            var_f2 = temp_s0->value3FC - temp_s0->value3F8;
+            var_f0 = (f64) var_f2;
+            if (D_auto_80072AB0 < var_f0) {
+                do {
+                    var_f2 = (f32) (var_f0 - D_auto_80072AB8);
+                    var_f0 = (f64) var_f2;
+                } while (D_auto_80072AB0 < var_f0);
+            }
+            var_f0_2 = (f64) var_f2;
+            if (var_f0_2 < D_auto_80072AC0) {
+                do {
+                    var_f2 = (f32) (var_f0_2 + D_auto_80072AC8);
+                    var_f0_2 = (f64) var_f2;
+                } while (var_f0_2 < D_auto_80072AC0);
+            }
+            if (var_f2 > 0.0f) {
+                var_f0_3 = temp_s0->value3FC - 0.0f;
+                goto block_21;
+            }
+            if (var_f2 < D_80072A88) {
+                var_f0_3 = temp_s0->value3FC + 0.0f;
+block_21:
+                temp_s0->value3F8 = var_f0_3;
+            }
+            var_a1 = &sp10;
+            sp14 = temp_s0->value3F8;
+            goto block_23;
+        }
+        break;
+    case 2:
+        if ((*(CombatUnit **)((u8 *)(arg0) + 0xC))->health > 0) {
+            (*(s8 *)((u8 *)(arg4) + 0)) = 2;
+            (*(s8 *)((u8 *)(arg0) + 0x10)) = 0;
+            return;
+        }
+    default:
+        return;
+    case 3:
+        func_8009F36C(arg0, 0, arg3);
+        return;
+    case 4:
+        temp_s0_2 = (*(CombatUnit **)((u8 *)(arg0) + 0xC));
+        temp_a0 = temp_s0_2->value458;
+        if (temp_a0 != -1) {
+            func_800798C0(temp_a0);
+            temp_s0_2->value458 = -1;
+        }
+        temp_a0_2 = temp_s0_2->value45C;
+        if (temp_a0_2 != -1) {
+            func_800798C0(temp_a0_2);
+            temp_s0_2->value45C = -1;
+        }
+        temp_a0_3 = temp_s0_2->value4F0;
+        if (temp_a0_3 != -1) {
+            func_800798C0(temp_a0_3);
+            temp_s0_2->value4F0 = -1;
+            return;
+        }
+        break;
+    case 6:
+        temp_v0 = (*(CombatUnit **)((u8 *)(arg0) + 0xC));
+        arg4[0][0] = temp_v0->position[0];
+        arg4[0][1] = temp_v0->position[1];
+        arg4[0][2] = temp_v0->position[2];
+        return;
+    case 7:
+        temp_s1 = (*(CombatUnit **)((u8 *)(arg0) + 0xC));
+        func_800983E0(temp_s1, (*(s32 *)((u8 *)(arg3) + 8)), (*(s32 *)((u8 *)(arg3) + 0xC)), 0);
+        var_v0 = (*(s32 *)((u8 *)(arg3) + 8));
+        if (var_v0 < 0) {
+            var_v0 += 3;
+        }
+        *(f32 *)&temp_s1->value3D8[2] += (f32) (var_v0 >> 2);
+        var_v0_2 = (*(s32 *)((u8 *)(arg3) + 8));
+        if (var_v0_2 < 0) {
+            var_v0_2 += 3;
+        }
+        *(f32 *)&temp_s1->value3D8[3] += (f32) (var_v0_2 >> 2);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8009F5E0);
+#endif
 
 void func_8009F8EC(Unknown8009F100 *t, f32 x, f32 y)
 {

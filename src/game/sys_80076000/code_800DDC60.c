@@ -292,4 +292,96 @@ void func_800DED28(s32 arg0, s32 arg1, void *arg2) {
 #else
 INCLUDE_ASM("span_1000", func_800DED28);
 #endif
+#ifdef NON_MATCHING
+#include "game/navigation_data.h"
+
+void func_800DEE8C(void *arg0, s32 unused1, void *arg2, s32 unused3, void *arg4, s32 arg5) {
+    U16HistoryQueue queue;
+    u16 entries[248];
+    AiTeam *temp_v0;
+    CombatUnit *temp_v0_2;
+    f32 temp_f0;
+    f32 temp_f20;
+    f32 temp_f2;
+    u8 *temp_s4;
+    s32 var_a0;
+    s32 var_s2;
+    s32 var_v1;
+    s8 *temp_v1;
+    u16 temp_v1_2;
+    u8 *temp_v1_3;
+    u8 *temp_v1_4;
+
+    var_a0 = 0;
+    queue.data = entries;
+    queue.readIndex = queue.oldestIndex = 0;
+    queue.count = queue.historyCount = 0;
+    queue.capacity = 248;
+    queue.blocked = 0;
+    do {
+        temp_v1 = ((var_a0 & 0xFFFF) * 0x18) + arg0;
+        var_a0 += 1;
+        *temp_v1 = 0;
+    } while ((u32) (var_a0 & 0xFFFF) < 0xBB8U);
+    (*(f32 *)((u8 *)(arg0) + 0x11944)) = (f32) (*(f32 *)((u8 *)(arg4) + 0x24));
+    (*(void **)((u8 *)(arg0) + 0x11948)) = (void *) (arg4 + 0x134);
+    (*(f32 *)((u8 *)(arg0) + 0x11940)) = (f32) (*(f32 *)((u8 *)(arg4) + 0x2C));
+    (*(s16 *)((u8 *)(arg0) + 0x11954)) = func_800DE3EC(&queue, arg2);
+    if ((*(u8 *)((u8 *)(arg4) + 0x35A)) != 0) {
+        (*(s16 *)((u8 *)(arg4) + 0x346)) = func_800DE3EC(&queue, arg0 + 0x11940);
+    }
+    (*(s16 *)((u8 *)(arg0) + 0x11958)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 0x1194C)) = arg5;
+    (*(u16 *)((u8 *)(arg0) + 0x11956)) = (u16) (*(s16 *)((u8 *)(arg4) + 0x346));
+    if (arg4 == NULL) {
+        (*(AiTeam **)((u8 *)(arg0) + 0x11950)) = NULL;
+    } else {
+        var_s2 = 0;
+        temp_v0 = &D_8033A980[playerGetRecord((u16) (*(u8 *)((u8 *)(arg4) + 4)))->team];
+        (*(AiTeam **)((u8 *)(arg0) + 0x11950)) = temp_v0;
+        temp_s4 = (*(u8 **)((u8 *)(arg0) + 0x1194C));
+        if ((s32) temp_v0->own.unitCount > 0) {
+            temp_f20 = D_800743A8;
+            do {
+                temp_v0_2 = unitGetRecord(temp_v0->own.unitIds[var_s2]);
+                if ((temp_v0_2->visible != 0) && (temp_v0_2 != arg4) && !(temp_v0_2->flags & 4) && (func_800E3470(temp_v0_2) == 0)) {
+                    temp_f0 = func_800E0D54(arg4 + 0x24, temp_v0_2->position);
+                    if (!(D_auto_800743AC < temp_f0)) {
+                        temp_f2 = temp_f0 / D_auto_800743B0;
+                        if (temp_f20 <= temp_f2) {
+                            var_v1 = (s32) (temp_f2 - temp_f20) | 0x80000000;
+                        } else {
+                            var_v1 = (s32) temp_f2;
+                        }
+                        temp_v1_2 = temp_v0_2->slot;
+                        if ((4 - var_v1) & 0xFFFF) {
+                            temp_v1_3 = temp_v1_2 + temp_s4;
+                            *temp_v1_3 += 1;
+                        } else {
+                            *(temp_v1_2 + temp_s4) = 0;
+                        }
+                    }
+                }
+                var_s2 += 1;
+            } while (var_s2 < (s32) temp_v0->own.unitCount);
+        }
+    }
+    temp_v1_4 = arg5 + (*(u16 *)((u8 *)(arg0) + 0x11956));
+    if (*temp_v1_4 != 0) {
+        *temp_v1_4 = 0;
+    }
+    (*(s32 *)((u8 *)(arg0) + 0x11960)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 0x11964)) = 2;
+    if (meshCellEnabled((u16) (*(s16 *)((u8 *)(arg4) + 0x346))) & 0xFF) {
+        (*(s32 *)((u8 *)(arg0) + 0x11964)) = 3;
+        (*(s32 *)((u8 *)(arg0) + 0x11960)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x11960)) | 1);
+    }
+    if (meshCellEnabled((u16) (*(s16 *)((u8 *)(arg0) + 0x11954))) & 0xFF) {
+        (*(s32 *)((u8 *)(arg0) + 0x11964)) = 3;
+        (*(s32 *)((u8 *)(arg0) + 0x11960)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x11960)) | 2);
+    }
+    (*(void **)((u8 *)(arg0) + 0x1195C)) = arg4;
+}
+#else
 INCLUDE_ASM("span_1000", func_800DEE8C);
+#endif

@@ -895,8 +895,146 @@ void func_80085460(void) {
 void func_80085468(void) {
 }
 
+#ifdef NON_MATCHING
+s32 func_800F3BE4(f32);
+s32 func_80106D08(s32, s32, s32, s32, s32, s32 *);
+s32 matrixUnpackFixed(f32 (*)[4], void *, s32 *, f32 *);
+#include "game/scene_resources.h"
+
+void func_80085470(void *arg0, void *arg1, s32 arg2) {
+    f32 corners[12];
+    f32 matrix[4][4];
+    Vec3f sp48[4];
+    s32 sp78[8];
+    s32 *var_a2;
+    s32 *var_s1;
+    Vec3f *var_s0;
+    f32 *var_a3;
+    f32 *var_s2;
+    f32 temp_f0;
+    f32 temp_f20;
+    f32 temp_f22;
+    f32 var_f0;
+    f32 var_f0_2;
+    f32 var_f2;
+    f32 var_f2_2;
+    s32 var_s3;
+    s32 var_v0;
+    void *temp_v1;
+
+    var_a3 = &corners[0];
+    var_a2 = &D_800714E8;
+    do {
+        (*(f32 *)((u8 *)(var_a3) + 0)) = (*(f32 *)((u8 *)(var_a2) + 0));
+        (*(s32 *)((u8 *)(var_a3) + 4)) = (s32) (*(s32 *)((u8 *)(var_a2) + 4));
+        (*(s32 *)((u8 *)(var_a3) + 8)) = (s32) (*(s32 *)((u8 *)(var_a2) + 8));
+        (*(s32 *)((u8 *)(var_a3) + 0xC)) = (s32) (*(s32 *)((u8 *)(var_a2) + 0xC));
+        var_a2 += 4;
+        var_a3 += 4;
+    } while (var_a2 != (&D_800714E8 + 12));
+    temp_v1 = (*(s32 *)((u8 *)(arg0) + 0x570)) + ((*(u16 *)((u8 *)(arg1) + 0x54)) * 0xC);
+    corners[0] = (f32) (*(s16 *)((u8 *)(temp_v1) + 4));
+    corners[2] = (f32) (*(s16 *)((u8 *)(temp_v1) + 6));
+    corners[3] = (f32) (*(s16 *)((u8 *)(temp_v1) + 8));
+    corners[5] = (f32) (*(s16 *)((u8 *)(temp_v1) + 6));
+    corners[6] = (f32) (*(s16 *)((u8 *)(temp_v1) + 8));
+    var_s3 = 0;
+    corners[8] = (f32) (*(s16 *)((u8 *)(temp_v1) + 0xA));
+    var_s1 = sp78;
+    var_s0 = sp48;
+    corners[9] = (f32) (*(s16 *)((u8 *)(temp_v1) + 4));
+    var_s2 = &corners[0];
+    corners[11] = (f32) (*(s16 *)((u8 *)(temp_v1) + 0xA));
+    matrixUnpackFixed((f32 (*)[4]) matrix, arg1 + 8, var_a2, var_a3);
+    do {
+        func_800A7D10((f32 (*)[4]) matrix, (Vec3f *) var_s2, var_s0);
+        var_s2 += 3;
+        var_s3 += 1;
+        (*(f32 *)((u8 *)(var_s1) + 4)) = (f32) var_s0->x;
+        temp_f0 = var_s0->z;
+        var_s0++;
+        (*(f32 *)((u8 *)(var_s1) + 0)) = temp_f0;
+        var_s1 += 2;
+    } while (var_s3 < 4);
+    if (sqrtf((corners[3] * corners[3]) + (corners[5] * corners[5])) < sqrtf((corners[0] * corners[0]) + (corners[2] * corners[2]))) {
+        var_f0 = corners[2];
+        var_f2 = corners[0] * corners[0];
+    } else {
+        var_f2 = corners[3] * corners[3];
+        var_f0 = corners[5];
+    }
+    temp_f22 = sqrtf(var_f2 + (var_f0 * var_f0));
+    if (sqrtf((corners[9] * corners[9]) + (corners[11] * corners[11])) < sqrtf((corners[6] * corners[6]) + (corners[8] * corners[8]))) {
+        if (sqrtf((corners[6] * corners[6]) + (corners[8] * corners[8])) < temp_f22) {
+            goto block_11;
+        }
+        goto block_14;
+    }
+    if (sqrtf((corners[9] * corners[9]) + (corners[11] * corners[11])) < temp_f22) {
+block_11:
+        if (sqrtf((corners[3] * corners[3]) + (corners[5] * corners[5])) < sqrtf((corners[0] * corners[0]) + (corners[2] * corners[2]))) {
+            var_f0_2 = corners[2];
+            var_f2_2 = corners[0] * corners[0];
+        } else {
+            var_f0_2 = corners[5];
+            var_f2_2 = corners[3] * corners[3];
+        }
+    } else {
+block_14:
+        if (sqrtf((corners[9] * corners[9]) + (corners[11] * corners[11])) < sqrtf((corners[6] * corners[6]) + (corners[8] * corners[8]))) {
+            var_f0_2 = corners[8];
+            var_f2_2 = corners[6] * corners[6];
+        } else {
+            var_f2_2 = corners[9] * corners[9];
+            var_f0_2 = corners[11];
+        }
+    }
+    temp_f20 = sqrtf(var_f2_2 + (var_f0_2 * var_f0_2));
+    if (matrix[2][0] < 0.0f) {
+        var_v0 = -func_800F3BE4(matrix[2][2]);
+    } else {
+        var_v0 = func_800F3BE4(matrix[2][2]);
+    }
+    func_80106D08(arg2, (s32) matrix[3][0], (s32) matrix[3][2], (s32) temp_f20, var_v0 & 0xFFFF, sp78);
+}
+#else
 INCLUDE_ASM("span_1000", func_80085470);
+#endif
+#ifdef NON_MATCHING
+void func_80085978(s32 session, s32 model, Unknown8008FC9C *xf, void *position, s32 frame)
+{
+    s32 count = func_8007AAA0();
+    s32 view;
+    f32 *point = position;
+    u8 *camera = (u8 *)session + 0x584;
+    s32 *offsets = (s32 *)model;
+    Gfx **lists = (Gfx **)(session + 0x57C);
+
+    for (view = 0; view < count; view++, camera += 0x2C) {
+        f32 dx = *(f32 *)(camera + 0x24) - point[0];
+        f32 dz = *(f32 *)(camera + 0x20) - point[2];
+        Gfx *commands = NULL;
+        u16 animation;
+
+        if (!(dx * dx + dz * dz < (f32)D_801C9174) ||
+            func_800940AC(point[0], point[2], camera)) {
+            continue;
+        }
+        animation = *(u16 *)(model + 8);
+        if (animation) {
+            u32 index = frame;
+            if (frame < 0) {
+                u32 tick = frame == -1 ? D_801B4AA0 : D_801B4AA0 >> 1;
+                index = tick % (animation >> 11);
+            }
+            commands = lists[0] + offsets[0] + (animation & 0x7FF) + index;
+        }
+        func_80080728(lists[0] + offsets[0], lists[1] + offsets[1], xf, NULL, commands, view, 3);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80085978);
+#endif
 
 #ifdef NON_MATCHING
 typedef struct Record80085B4CA {

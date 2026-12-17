@@ -308,7 +308,229 @@ void func_800E10D0(f32 *source, f32 *target)
     }
 }
 
+#ifdef NON_MATCHING
+#include "game/navigation_data.h"
+
+s32 func_800E1118(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s16 *arg5) {
+    f32 sp0, sp4;
+    f32 sp8;
+    f32 spC;
+    f32 sp10;
+    f32 sp14;
+    f32 sp18;
+    f32 sp1C;
+    f32 sp20;
+    f32 sp24;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f0_3;
+    f32 temp_f0_4;
+    f32 temp_f0_5;
+    f32 temp_f0_6;
+    f32 temp_f0_7;
+    f32 temp_f0_8;
+    f32 temp_f12;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 temp_f2_3;
+    f32 temp_f2_4;
+    f32 temp_f2_5;
+    f32 temp_f2_6;
+    f32 temp_f2_7;
+    f32 temp_f2_8;
+    f32 temp_f4;
+    f32 temp_f4_2;
+    f32 temp_f4_3;
+    f32 temp_f8;
+    f32 var_f0;
+    f32 var_f0_2;
+    f32 var_f10;
+    f32 var_f2;
+    f32 var_f6;
+    s16 var_t0;
+    s32 var_v0;
+    s32 var_v0_2;
+    s32 var_v1;
+    s32 var_v1_2;
+    s32 var_v1_3;
+    s32 var_v1_4;
+
+    temp_f2 = (*(f32 *)((u8 *)(arg0) + 4));
+    temp_f0 = (*(f32 *)((u8 *)(arg1) + 4));
+    var_t0 = 0;
+    if (temp_f2 < temp_f0) {
+        sp8 = temp_f2;
+    } else {
+        sp8 = temp_f0;
+    }
+    temp_f2_2 = (*(f32 *)((u8 *)(arg0) + 0));
+    temp_f0_2 = (*(f32 *)((u8 *)(arg1) + 0));
+    if (!(temp_f2_2 < temp_f0_2)) {
+        sp10 = temp_f0_2;
+    } else {
+        sp10 = temp_f2_2;
+    }
+    temp_f2_3 = (*(f32 *)((u8 *)(arg0) + 4));
+    temp_f0_3 = (*(f32 *)((u8 *)(arg1) + 4));
+    if (!(temp_f0_3 < temp_f2_3)) {
+        spC = temp_f0_3;
+    } else {
+        spC = temp_f2_3;
+    }
+    temp_f2_4 = (*(f32 *)((u8 *)(arg0) + 0));
+    temp_f0_4 = (*(f32 *)((u8 *)(arg1) + 0));
+    if (!(temp_f0_4 < temp_f2_4)) {
+        sp14 = temp_f0_4;
+    } else {
+        sp14 = temp_f2_4;
+    }
+    temp_f2_5 = (*(f32 *)((u8 *)(arg2) + 4));
+    temp_f0_5 = (*(f32 *)((u8 *)(arg3) + 4));
+    if (!(temp_f2_5 < temp_f0_5)) {
+        sp18 = temp_f0_5;
+    } else {
+        sp18 = temp_f2_5;
+    }
+    temp_f2_6 = (*(f32 *)((u8 *)(arg2) + 0));
+    temp_f0_6 = (*(f32 *)((u8 *)(arg3) + 0));
+    if (!(temp_f2_6 < temp_f0_6)) {
+        sp20 = temp_f0_6;
+    } else {
+        sp20 = temp_f2_6;
+    }
+    temp_f2_7 = (*(f32 *)((u8 *)(arg2) + 4));
+    temp_f0_7 = (*(f32 *)((u8 *)(arg3) + 4));
+    if (!(temp_f0_7 < temp_f2_7)) {
+        sp1C = temp_f0_7;
+    } else {
+        sp1C = temp_f2_7;
+    }
+    temp_f2_8 = (*(f32 *)((u8 *)(arg2) + 0));
+    temp_f0_8 = (*(f32 *)((u8 *)(arg3) + 0));
+    if (!(temp_f0_8 < temp_f2_8)) {
+        sp24 = temp_f0_8;
+    } else {
+        sp24 = temp_f2_8;
+    }
+    if (spC < (sp8 + D_80074480)) {
+        sp8 -= D_auto_80074484;
+        spC += D_auto_80074484;
+    }
+    if (sp14 < (sp10 + D_80074480)) {
+        sp10 -= D_auto_80074488;
+        sp14 += D_auto_80074488;
+    }
+    if (sp1C < (sp18 + D_80074480)) {
+        sp18 -= D_auto_8007448C;
+        sp1C += D_auto_8007448C;
+    }
+    if (sp24 < (sp20 + D_80074480)) {
+        sp20 -= D_auto_80074490;
+        sp24 += D_auto_80074490;
+    }
+    temp_f4 = (*(f32 *)((u8 *)(arg1) + 4)) - (*(f32 *)((u8 *)(arg0) + 4));
+    if (temp_f4 > 0.0f) {
+        if (temp_f4 < D_auto_80074494) {
+            goto block_43;
+        }
+        goto block_44;
+    }
+    if (-temp_f4 < D_auto_80074498) {
+block_43:
+        var_f10 = D_auto_8007449C;
+    } else {
+block_44:
+        var_f10 = ((*(f32 *)((u8 *)(arg1) + 0)) - (*(f32 *)((u8 *)(arg0) + 0))) / temp_f4;
+    }
+    temp_f4_2 = (*(f32 *)((u8 *)(arg3) + 4)) - (*(f32 *)((u8 *)(arg2) + 4));
+    if (!(temp_f4_2 > 0.0f)) {
+        if (-temp_f4_2 < D_auto_800744A4) {
+            goto block_51;
+        }
+        goto block_52;
+    }
+    if (temp_f4_2 < D_auto_800744A0) {
+block_51:
+        var_f6 = D_auto_800744A8;
+    } else {
+block_52:
+        var_f6 = ((*(f32 *)((u8 *)(arg3) + 0)) - (*(f32 *)((u8 *)(arg2) + 0))) / temp_f4_2;
+    }
+    temp_f12 = (*(f32 *)((u8 *)(arg0) + 4));
+    temp_f8 = (*(f32 *)((u8 *)(arg0) + 0)) - (temp_f12 * var_f10);
+    if (var_f10 == var_f6) {
+        var_v0_2 = 1;
+        if (temp_f8 == ((*(f32 *)((u8 *)(arg2) + 0)) - ((*(f32 *)((u8 *)(arg2) + 4)) * var_f6))) {
+            sp4 = (f32) ((temp_f12 + (*(f32 *)((u8 *)(arg1) + 4))) / D_auto_800744AC);
+            var_f0 = ((*(f32 *)((u8 *)(arg0) + 0)) + (*(f32 *)((u8 *)(arg1) + 0))) / D_auto_800744AC;
+            goto block_62;
+        }
+        var_v0_2 = 0;
+    } else {
+        temp_f4_3 = var_f10 - var_f6;
+        var_f2 = 0.0f;
+        var_f0_2 = var_f10 * 0.0f;
+        if (temp_f4_3 == 0.0f) {
+
+        } else {
+            var_f2 = (var_f0_2 - temp_f8) / temp_f4_3;
+            var_f0_2 = var_f10 * var_f2;
+        }
+        var_f0 = var_f0_2 + temp_f8;
+        var_v0_2 = 1;
+        sp4 = var_f2;
+block_62:
+        sp0 = var_f0;
+    }
+    if (var_v0_2 == 0) {
+        return 0;
+    }
+    var_v0 = 0;
+    if ((sp8 <= sp4) && (sp4 <= spC) && (sp10 <= sp0) && (sp0 <= sp14) && (sp18 <= sp4) && (sp4 <= sp1C) && (sp20 <= sp0) && (sp0 <= sp24)) {
+        var_v0 = 1;
+    }
+    if (arg5 != NULL) {
+        if (var_v0 != 0) {
+            var_v1 = 0;
+            if (((*(f32 *)((u8 *)(arg0) + 4)) == (*(f32 *)((u8 *)(arg2) + 4))) && ((*(f32 *)((u8 *)(arg0) + 0)) == (*(f32 *)((u8 *)(arg2) + 0)))) {
+                var_v1 = 1;
+            }
+            if (var_v1 != 0) {
+                var_t0 = 1;
+            }
+            var_v1_2 = 0;
+            if (((*(f32 *)((u8 *)(arg0) + 4)) == (*(f32 *)((u8 *)(arg3) + 4))) && ((*(f32 *)((u8 *)(arg0) + 0)) == (*(f32 *)((u8 *)(arg3) + 0)))) {
+                var_v1_2 = 1;
+            }
+            if (var_v1_2 != 0) {
+                var_t0 += 1;
+            }
+            var_v1_3 = 0;
+            if (((*(f32 *)((u8 *)(arg1) + 4)) == (*(f32 *)((u8 *)(arg2) + 4))) && ((*(f32 *)((u8 *)(arg1) + 0)) == (*(f32 *)((u8 *)(arg2) + 0)))) {
+                var_v1_3 = 1;
+            }
+            if (var_v1_3 != 0) {
+                var_t0 += 1;
+            }
+            var_v1_4 = 0;
+            if (((*(f32 *)((u8 *)(arg1) + 4)) == (*(f32 *)((u8 *)(arg3) + 4))) && ((*(f32 *)((u8 *)(arg1) + 0)) == (*(f32 *)((u8 *)(arg3) + 0)))) {
+                var_v1_4 = 1;
+            }
+            if (var_v1_4 != 0) {
+                var_t0 += 1;
+            }
+        }
+        *arg5 = var_t0;
+    }
+    if (arg4 != NULL) {
+        (*(f32 *)((u8 *)(arg4) + 4)) = sp4;
+        (*(f32 *)((u8 *)(arg4) + 0)) = sp0;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_800E1118);
+#endif
 
 #ifdef NON_MATCHING
 void meshCellCentroid(const MeshCorner *cell, struct PolygonPoint *out) {

@@ -466,7 +466,330 @@ void func_80092534(QueryObject *object) {
     }
 }
 
+#ifdef NON_MATCHING
+s32 func_80085470(Scene *, void *, s32);
+s32 func_8009F8EC(void *, f32, f32);
+s32 func_800ECC1C(s16, s32, s32, s16, s32, s32, s32, s32, s32);
+s32 func_800EDADC(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 meshDisableKind(u8);
+#include "game/contact_data.h"
+
+void func_80092734(QueryObject *arg0, s32 *arg1) {
+    struct {
+        s32 sp28;
+        f32 sp2C;
+        s32 sp30;
+        f32 sp34;
+        f32 sp38;
+        f32 sp3C;
+        void *sp40;
+        s32 sp44;
+        s16 sp48;
+        s16 sp4A;
+        s16 sp4C;
+        s16 sp4E;
+        s16 sp50;
+        u8 reserved52[10];
+        s32 *sp5C;
+        u8 reserved60[4];
+        void *sp64;
+        u8 reserved68[6];
+        u16 sp6E;
+        u8 tail[32];
+    } local;
+    Scene *temp_v0_12;
+    Scene *temp_v0_13;
+    Scene *temp_v0_14;
+    Scene *temp_v0_5;
+    SceneModelPart *temp_a1_3;
+    SceneModelPart *temp_a2_2;
+    SceneModelPart *temp_a3;
+    SceneModelPart *temp_a3_2;
+    SceneModelPart *temp_t0;
+    SceneModelPart *temp_t0_3;
+    SpatialRecord *temp_v0_8;
+    Unknown8009F34C *temp_a0_3;
+    Unknown8009F34C *temp_v0_10;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f24;
+    f32 temp_f26;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 temp_f2_3;
+    f64 temp_f20;
+    f64 temp_f22;
+    s16 temp_a0;
+    s16 temp_a0_2;
+    s32 *temp_t0_2;
+    s32 *var_a3;
+    s32 temp_s0;
+    s32 temp_s3;
+    s32 temp_s4;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_4;
+    s32 temp_v0_6;
+    s32 var_a2;
+    s32 var_s0;
+    s32 var_s0_2;
+    s32 var_s0_3;
+    s32 var_v0_2;
+    s8 temp_v0_11;
+    u16 temp_v0_7;
+    u32 temp_a1_4;
+    u32 temp_v1;
+    u32 temp_v1_3;
+    u8 *temp_fp;
+    u8 temp_a0_5;
+    u8 temp_a2;
+    u8 temp_s6;
+    u8 temp_v1_4;
+    u8 temp_v1_5;
+    u8 var_a0;
+    void *temp_a0_4;
+    void *temp_a0_6;
+    void *temp_a1;
+    void *temp_a1_2;
+    void *temp_s0_2;
+    void *temp_s0_3;
+    void *temp_s2;
+    void *temp_s2_2;
+    void *temp_s2_3;
+    void *temp_s2_4;
+    void *temp_s4_2;
+    void *temp_s7;
+    void *temp_v0_3;
+    void *temp_v0_9;
+    void *temp_v1_2;
+    void *var_a0_2;
+    void *var_a1;
+    void *var_v0;
+
+    local.sp5C = arg1;
+    if (arg0->prefix[0xC] & 1) {
+        temp_v0 = arg0->index * 0x28;
+        var_s0 = 0;
+        temp_s4 = *(&D_803B8254->box.values[1] + temp_v0) - D_803B8238;
+        temp_s3 = *(&D_auto_803B8258 + temp_v0) - D_803B823C;
+        temp_v0_2 = func_8007AAA0();
+        if (temp_v0_2 > 0) {
+            temp_f22 = D_80071EA8;
+            temp_f20 = D_auto_80071EB0;
+            temp_f26 = D_auto_80071EB8;
+            temp_f24 = D_auto_80071EBC;
+            do {
+                temp_a0 = playerGetRecord(var_s0 & 0xFFFF)->selectedUnit;
+                if (temp_a0 != 0xFF) {
+                    temp_v0_3 = unitGetRecord(temp_a0);
+                    temp_f2 = (f32) temp_s4 - (*(f32 *)((u8 *)(temp_v0_3) + 0x24));
+                    temp_f0 = (f32) temp_s3 - (*(f32 *)((u8 *)(temp_v0_3) + 0x2C));
+                    temp_f2_2 = (f32) ((f64) ((temp_f2 * temp_f2) + (temp_f0 * temp_f0)) / temp_f22);
+                    if ((f64) temp_f2_2 < temp_f20) {
+                        temp_f2_3 = (temp_f26 - temp_f2_2) * temp_f24;
+                        func_8009F8EC(temp_v0_3, temp_f2_3, temp_f2_3);
+                    }
+                }
+                var_s0 += 1;
+            } while ((var_s0 & 0xFFFF) < temp_v0_2);
+        }
+        temp_a0_2 = (*(u16 *)((u8 *)(arg0) + 0x10)) + 1;
+        temp_v0_4 = 0x3C - temp_a0_2;
+        (*(u16 *)((u8 *)(arg0) + 0x10)) = (u16) temp_a0_2;
+        local.sp6E = (u16) ((s32) ((0xE10 - (temp_v0_4 * temp_v0_4)) << 8) / 3600);
+        temp_v0_5 = func_800821C0();
+        temp_a1 = temp_v0_5->modelRefs;
+        temp_a2 = arg0->prefix[0xE];
+        temp_s2 = temp_v0_5->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
+        temp_s4_2 = temp_v0_5->reserved56C + ((*(s16 *)((u8 *)(temp_s2) + 0x52)) * 4);
+        temp_v0_6 = ((*(u16 *)((u8 *)(temp_s4_2) + 2)) + temp_a2) * 0xC;
+        temp_a1_2 = temp_v0_5->modelGroups;
+        temp_fp = temp_a1_2 + ((*(u16 *)((u8 *)((temp_a1 + ((*(u16 *)((u8 *)(temp_s2) + 0x54)) * 0xC))) + 2)) * 4);
+        temp_s7 = temp_a1_2 + ((*(u16 *)((u8 *)((temp_v0_6 + temp_a1)) + 0xE)) * 4);
+        local.sp64 = temp_a1_2 + ((*(u16 *)((u8 *)((temp_a1 + temp_v0_6)) + 2)) * 4);
+        temp_s6 = (*(u8 *)((u8 *)(temp_fp) + 0));
+        if ((s16) (*(u16 *)((u8 *)(arg0) + 0x10)) == 1) {
+            if (temp_a2 == 0) {
+                func_80092534(arg0);
+            }
+            temp_v1 = (*(u32 *)((u8 *)(temp_s2) + 4));
+            switch (temp_v1) {
+            case 11:
+                var_a0 = *D_801260A4;
+block_21:
+                temp_v1_2 = playerGetRecord((u16) var_a0)->pointId;
+                if (temp_v1_2 != NULL) {
+                    (*(s32 *)((u8 *)(temp_v1_2) + 0x18)) = (s32) ((*(s32 *)((u8 *)(temp_v1_2) + 0x18)) + 1);
+                }
+                break;
+            case 12:
+                var_a0 = D_auto_801260A5;
+                goto block_21;
+            case 13:
+                var_a0 = D_auto_801260A6;
+                goto block_21;
+            case 14:
+                var_a0 = D_auto_801260A7;
+                goto block_21;
+            }
+            (*(s8 *)((u8 *)(temp_s2) + 1)) = 1;
+            temp_a0_3 = (*(Unknown8009F34C **)((u8 *)(arg0) + 0x1C));
+            if (temp_a0_3 != NULL) {
+                if ((*(s32 *)((u8 *)(temp_a0_3) + 4)) == (*(s32 *)((u8 *)(arg0) + 0x20))) {
+                    func_8010CB4C(temp_a0_3, 0);
+                }
+                (*(Unknown8009F34C **)((u8 *)(arg0) + 0x1C)) = NULL;
+            }
+            if (((u8) arg0->prefix[0xE] == ((u8) arg0->prefix[0xD] - 2)) && ((s32) (*(u8 *)((u8 *)(arg0) + 0xC)) & 0x0C000000)) {
+                temp_s0 = ((*(u16 *)((u8 *)(temp_s4_2) + 2)) + (*(u8 *)((u8 *)(temp_s4_2) + 0))) - 1;
+                var_v0 = func_8008AD10(0U, 0x13, 0x18);
+                if (var_v0 == NULL) {
+                    var_v0 = NULL;
+                } else {
+                    (*(s32 *)((u8 *)(var_v0) + 0xC)) = temp_s0;
+                    (*(void **)((u8 *)(var_v0) + 0x10)) = (void *) (temp_s2 + 8);
+                    (*(void **)((u8 *)(var_v0) + 0x14)) = (void *) (temp_s2 + 0x48);
+                }
+                (*(void **)((u8 *)(arg0) + 0x24)) = var_v0;
+            }
+            var_s0_2 = 0;
+            if (temp_s6 != 0) {
+                do {
+                    temp_a1_3 = temp_v0_5->modelParts;
+                    temp_a3 = &temp_a1_3[(*(u16 *)((u8 *)(temp_s7) + 2)) + var_s0_2];
+                    temp_t0 = &temp_a1_3[(*(u16 *)((u8 *)(temp_fp) + 2)) + var_s0_2];
+                    temp_t0->frame = temp_a3->frame;
+                    temp_t0->animation = temp_a3->animation;
+                    temp_a0_4 = temp_v0_5->parts;
+                    temp_t0_2 = (temp_a3->part * 8) + temp_a0_4;
+                    if (*temp_t0_2 != 0xB8000000) {
+                        var_a3 = temp_t0_2;
+                        do {
+                            if ((*(u8 *)((u8 *)(var_a3) + 0)) == 4) {
+                                var_a0_2 = (*(void **)((u8 *)(var_a3) + 4));
+                                var_a2 = 0;
+                                temp_v1_3 = (u16) (*(u16 *)((u8 *)(var_a3) + 2)) >> 0xA;
+                                if (temp_v1_3 != 0) {
+                                    var_a1 = (temp_t0->part * 8) + temp_a0_4 + ((u8 *)var_a0_2 - (u8 *)temp_t0_2);
+                                    do {
+                                        (*(u16 *)((u8 *)(var_a1) + 8)) = (u16) (*(u16 *)((u8 *)(var_a0_2) + 8));
+                                        temp_v0_7 = (*(u16 *)((u8 *)(var_a0_2) + 0xA));
+                                        var_a2 += 1;
+                                        var_a0_2 += 0x10;
+                                        (*(u16 *)((u8 *)(var_a1) + 0xA)) = temp_v0_7;
+                                        var_a1 += 0x10;
+                                    } while (var_a2 < (s32) temp_v1_3);
+                                }
+                            }
+                            var_a3 += 8;
+                        } while (*var_a3 != 0xB8000000);
+                    }
+                    var_s0_2 += 1;
+                } while (var_s0_2 < (s32) temp_s6);
+            }
+            if (!((u8) arg0->prefix[0xC] & 0x10)) {
+                temp_v0_8 = &D_803B8248[arg0->index];
+                func_800EDADC((*(s32 *)((u8 *)(temp_v0_8) + 0)), (*(s32 *)((u8 *)(temp_v0_8) + 4)), temp_v0_8->owner, (*(s32 *)((u8 *)(temp_v0_8) + 0xC)), (*(s32 *)((u8 *)(temp_v0_8) + 0x10)), (*(s32 *)((u8 *)(temp_v0_8) + 0x14)), (*(s32 *)((u8 *)(temp_v0_8) + 0x18)), (*(s32 *)((u8 *)(temp_v0_8) + 0x1C)), (*(s32 *)((u8 *)(temp_v0_8) + 0x20)), (*(s32 *)((u8 *)(temp_v0_8) + 0x24)));
+                func_80085B4C(0, (*(f32 *)((u8 *)(temp_s2) + 0x4C)), (*(f32 *)((u8 *)(temp_s2) + 0x48)));
+            }
+        }
+        var_s0_3 = 0;
+        if (temp_s6 != 0) {
+            do {
+                temp_a2_2 = temp_v0_5->modelParts;
+                temp_t0_3 = &temp_a2_2[(*(u16 *)((u8 *)(temp_fp) + 2)) + var_s0_3];
+                temp_a3_2 = &temp_a2_2[(*(u16 *)((u8 *)(temp_s7) + 2)) + var_s0_3];
+                temp_a1_4 = temp_a2_2[(*(u16 *)((u8 *)(local.sp64) + 2)) + var_s0_3].part;
+                var_s0_3 += 1;
+                temp_v0_9 = temp_v0_5->parts;
+                func_80091A60((s16) local.sp6E, temp_v0_9 + (temp_a1_4 * 8), temp_v0_9 + (temp_a3_2->part * 8), temp_v0_9 + (temp_t0_3->part * 8));
+            } while (var_s0_3 < (s32) temp_s6);
+        }
+        if ((s16) (*(u16 *)((u8 *)(arg0) + 0x10)) == 0xF) {
+            temp_a0_5 = (*(u8 *)((u8 *)(temp_s7) + 0));
+            if (((s32) temp_s6 < (s32) temp_a0_5) && ((u8) arg0->prefix[0xC] & 0x40) && ((*(s16 *)((u8 *)(arg0) + 0x12)) > 0)) {
+                local.sp28 = 1;
+                local.sp34 = (*(f32 *)((u8 *)(temp_s2) + 0x48));
+                local.sp30 = 0;
+                local.sp2C = (*(f32 *)((u8 *)(temp_s2) + 0x4C));
+                local.sp34 = (*(f32 *)((u8 *)(temp_s2) + 0x48));
+                temp_s0_2 = temp_v0_5->parts + ((*(s32 *)((u8 *)(&temp_v0_5->modelParts[(*(u16 *)((u8 *)(temp_s7) + 2)) + temp_a0_5]) + -8)) * 8);
+                local.sp38 = func_800F3AE0((u32) (*(u16 *)((u8 *)(temp_s2) + 0x50)));
+                temp_f0_2 = func_800F3B40((u32) (*(u16 *)((u8 *)(temp_s2) + 0x50)));
+                local.sp44 = -1;
+                local.sp4A = 0x64;
+                local.sp48 = 0x64;
+                local.sp4C = 0x1E;
+                local.sp4E = 0x3E80;
+                local.sp3C = temp_f0_2;
+                local.sp40 = temp_s0_2;
+                local.sp50 = 0x3C;
+                temp_v0_10 = func_8010BDA0((EffectKind2BParams *) &local.sp28);
+                (*(Unknown8009F34C **)((u8 *)(arg0) + 0x1C)) = temp_v0_10;
+                if (temp_v0_10 != NULL) {
+                    (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (*(s32 *)((u8 *)(temp_v0_10) + 4));
+                }
+            }
+        }
+        if ((s16) (*(u16 *)((u8 *)(arg0) + 0x10)) == 0x3C) {
+            (*(u16 *)((u8 *)(arg0) + 0x10)) = 0U;
+            temp_v0_11 = (u8) arg0->prefix[0xE] + 1;
+            arg0->prefix[0xE] = temp_v0_11;
+            if ((temp_v0_11 & 0xFF) == ((u8) arg0->prefix[0xD] - 1)) {
+                meshDisableKind((u8) arg0->prefix[0xF]);
+                temp_a0_6 = (*(void **)((u8 *)(arg0) + 0x24));
+                if (temp_a0_6 != NULL) {
+                    func_8008B89C(temp_a0_6);
+                    (*(void **)((u8 *)(arg0) + 0x24)) = NULL;
+                }
+                temp_v1_4 = (u8) arg0->prefix[0xC];
+                if (!(temp_v1_4 & 8)) {
+                    if (temp_v1_4 & 4) {
+                        temp_v0_12 = func_800821C0();
+                        temp_s2_2 = temp_v0_12->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
+                        (*(s32 *)((u8 *)(temp_s2_2) + 4)) = 0x1C;
+                        (*(s16 *)((u8 *)(temp_s2_2) + 0x54)) = (s16) ((*(u16 *)((u8 *)((temp_v0_12->reserved56C + ((*(s16 *)((u8 *)(temp_s2_2) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE] + 1);
+                    }
+                    func_80107170(arg0->index);
+                    *local.sp5C = 2;
+                    goto block_66;
+                }
+                temp_v0_13 = func_800821C0();
+                temp_s2_3 = temp_v0_13->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
+                (*(u16 *)((u8 *)(temp_s2_3) + 0x54)) = (u16) ((*(u16 *)((u8 *)((temp_v0_13->reserved56C + ((*(s16 *)((u8 *)(temp_s2_3) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE] + 1);
+                (*(s32 *)((u8 *)(temp_s2_3) + 4)) = 0x1D;
+                temp_s0_3 = temp_v0_13->modelRefs + ((*(u16 *)((u8 *)(temp_s2_3) + 0x54)) * 0xC);
+                func_80107170(arg0->index);
+                func_800ECC1C((*(s16 *)((u8 *)(arg0) + 0x14)), (s32) (*(f32 *)((u8 *)(temp_s2_3) + 0x4C)), (s32) (*(f32 *)((u8 *)(temp_s2_3) + 0x48)), (*(s16 *)((u8 *)(temp_s0_3) + 4)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 8)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 6)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 0xA)), (s32) (*(u16 *)((u8 *)(temp_s2_3) + 0x50)), (s32) (u8) arg0->prefix[0x16]);
+                var_v0_2 = 2;
+                goto block_72;
+            }
+block_66:
+            if ((*(s16 *)((u8 *)(arg0) + 0x12)) > 0) {
+                arg0->prefix[0xC] = (u8) arg0->prefix[0xC] & 0x6F;
+                goto block_71;
+            }
+        }
+    } else {
+        temp_v1_5 = (u8) arg0->prefix[0xE];
+        if ((s32) temp_v1_5 < ((u8) arg0->prefix[0xD] - 1)) {
+            arg0->prefix[0xE] = temp_v1_5 + 1;
+            temp_v0_14 = func_800821C0();
+            temp_s2_4 = temp_v0_14->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
+            (*(s16 *)((u8 *)(temp_s2_4) + 0x54)) = (s16) ((*(u16 *)((u8 *)((temp_v0_14->reserved56C + ((*(s16 *)((u8 *)(temp_s2_4) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE]);
+            if ((u8) arg0->prefix[0xC] & 2) {
+                func_80085470(temp_v0_14, temp_s2_4, arg0->index);
+            }
+        }
+block_71:
+        var_v0_2 = 1;
+block_72:
+        *local.sp5C = var_v0_2;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80092734);
+#endif
 #ifdef NON_MATCHING
 #include "shared/bt_externs.h"
 #include "shared/bt_span_1000_code_800824E4.h"

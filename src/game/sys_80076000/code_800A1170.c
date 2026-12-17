@@ -183,7 +183,91 @@ s32 func_800A1408(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from,
 INCLUDE_ASM("span_1000", func_800A1408);
 #endif
 INCLUDE_ASM("span_1000", func_800A16C0);
+#ifdef NON_MATCHING
+#include "game/contact_data.h"
+
+void func_800A27D0(void *arg0, void *arg1, void *arg2, s32 *arg3) {
+    s32 velocity[3];
+    f32 point[3];
+    PlayerRecord *temp_v0_3;
+    s32 temp_a0;
+    s32 temp_a1;
+    s32 temp_v0;
+    u16 temp_v0_2;
+
+    temp_v0 = (*(s32 *)((u8 *)(arg1) + 8));
+    switch (temp_v0) {
+    case 2:
+    case 12:
+    case 22:
+    case 34:
+    case 44:
+        *arg3 = 0;
+        temp_v0_2 = (*(u16 *)((u8 *)(arg0) + 0x2C)) - (*(s32 *)((u8 *)(arg2) + 0x10));
+        (*(u16 *)((u8 *)(arg0) + 0x2C)) = temp_v0_2;
+        if (((temp_v0_2 << 0x10) <= 0) && !((*(u8 *)((u8 *)(arg0) + 0xC)) & 1)) {
+            velocity[0] = (*(s32 *)((u8 *)(&D_80072CCC) + 0));
+            velocity[1] = (*(s32 *)((u8 *)(&D_80072CCC) + 4));
+            velocity[2] = (*(s32 *)((u8 *)(&D_80072CCC) + 8));
+            point[1] = 0;
+            point[0] = (*(f32 *)((u8 *)(arg0) + 0x20));
+            point[2] = (*(f32 *)((u8 *)(arg0) + 0x1C));
+            func_800ED8C0((Unknown800ED8C0 *) &point[0], 5);
+            func_8008EF1C(&point[0], &velocity[0], 0, (*(u16 *)((u8 *)(arg0) + 0x18)), 0, D_auto_80072D84, D_80125FB0[*(s32 *)((u8 *)arg0 + 0x14)], 1, D_80126038[(*(s32 *)((u8 *)(arg0) + 0x14))], (s32) playerGetRecord((*(u16 *)((u8 *)(arg0) + 0x12)))->soundClass);
+            (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) | 1);
+            temp_v0_3 = playerGetRecord((*(u16 *)((u8 *)(arg2) + 0x16)));
+            if (temp_v0_3->team != (*(u8 *)((u8 *)(arg0) + 0xD))) {
+                temp_a0 = (*(s32 *)((u8 *)(arg0) + 0x14));
+                switch (temp_a0) {
+                case 1:
+                    func_800A59E8(temp_v0_3, 0x1F4);
+                    return;
+                case 0:
+                    func_800A59E8(temp_v0_3, 0x64);
+                    return;
+                case 2:
+                    func_800A59E8(temp_v0_3, 0x3E8);
+                    return;
+                case 3:
+                    func_800A59E8(temp_v0_3, 0x9C4);
+                    return;
+                }
+            }
+        } else {
+            temp_a1 = (*(s32 *)((u8 *)(arg1) + 8));
+            if (temp_a1 != 0xC) {
+                if (temp_a1 < 0xD) {
+                    if (temp_a1 != 2) {
+                        return;
+                    }
+                    goto block_21;
+                }
+                if (temp_a1 == 0x22) {
+                    goto block_21;
+                }
+            } else {
+block_21:
+                if (((*(s32 *)((u8 *)(arg2) + 0x14)) != (*(s32 *)((u8 *)(arg0) + 0x10))) && ((*(s32 *)((u8 *)(arg0) + 0x34)) == -1)) {
+                    (*(s32 *)((u8 *)(arg0) + 0x34)) = (s32) D_801B4AA8;
+                    (*(s16 *)((u8 *)(arg0) + 0x38)) = (s16) ((*(u16 *)((u8 *)(arg2) + 0xC)) + 0x8000);
+                    return;
+                }
+                return;
+            }
+        }
+        break;
+    case 6:
+    case 37:
+        *arg3 = 1;
+        return;
+    default:
+        *arg3 = 0;
+        break;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_800A27D0);
+#endif
 void func_800A2A28(Unknown800A2A28 *object, s32 arg1, s32 arg2, Unknown800A2A28_1 *report)
 {
     report->value00 = 1;

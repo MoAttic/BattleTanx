@@ -33,7 +33,181 @@ void func_8010BEFC(EffectKind2B *effect, s32 *result)
 }
 
 INCLUDE_DATA("span_1000", D_80075520);
+#ifdef NON_MATCHING
+s32 func_8007E694(s32 *, s32);
+s32 func_800821C0(s32, s32, s32 *, s32 *);
+s32 func_8008332C(s32, s32, f32, f32);
+s32 func_800A77D4(s32 *, f32, s32, s32, f32, f32);
+#include "game/display_state.h"
+
+void func_8010BFDC(Unknown8010CAE8 *obj) {
+    struct {
+        u8 sp18;
+        u8 reserved19[2];
+        s8 sp1B;
+        u8 reserved1C[4];
+        u8 sp20;
+        u8 reserved21[2];
+        s8 sp23;
+        u8 reserved24[4];
+        s32 sp28;
+        u8 reserved2C[72];
+        s32 *sp74;
+        u8 tail[32];
+    } local;
+    AttachedCamera *temp_s2;
+    s32 *var_s2;
+    s32 *var_s3;
+    s32 *var_s5;
+    PlayerRecord *temp_v0_2;
+    Unknown8010CAE8 *temp_s6;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 var_f20;
+    f32 var_f22;
+    s32 *var_a2;
+    s32 *var_a3;
+    s32 temp_a0;
+    s32 temp_a1;
+    s32 temp_fp;
+    s32 temp_s7;
+    s32 temp_v1_3;
+    s32 var_a0;
+    s32 var_s1;
+    s32 var_s3_2;
+    s32 var_s5_2;
+    u16 temp_s1;
+    u16 temp_v0;
+    u16 temp_v0_3;
+    u16 temp_v0_5;
+    u16 temp_v1_2;
+    u16 temp_v1_4;
+    u32 var_a0_2;
+    u8 temp_v0_4;
+    u8 temp_v1;
+
+    var_s2 = &D_auto_80142C98;
+    var_s3 = &D_auto_80142C9C;
+    var_s5 = &D_auto_80142CA0;
+    var_a3 = &local.sp28;
+    var_a2 = &D_80075520;
+    local.sp74 = &D_auto_80142CA4;
+    do {
+        temp_a0 = (*(s32 *)((u8 *)(var_a2) + 8));
+        temp_a1 = (*(s32 *)((u8 *)(var_a2) + 0xC));
+        (*(s32 *)((u8 *)(var_a3) + 0)) = (*(s32 *)((u8 *)(var_a2) + 0));
+        (*(s32 *)((u8 *)(var_a3) + 4)) = (s32) (*(s32 *)((u8 *)(var_a2) + 4));
+        (*(s32 *)((u8 *)(var_a3) + 8)) = temp_a0;
+        (*(s32 *)((u8 *)(var_a3) + 0xC)) = temp_a1;
+        var_a2 += 0x10;
+        var_a3 += 0x10;
+    } while (var_a2 != (&D_80075520 + 0x40));
+    *var_a3 = *var_a2;
+    var_f20 = D_80075564;
+    var_s1 = 0xFF;
+    temp_v1 = (*(u8 *)((u8 *)(obj) + 0x30));
+    temp_fp = func_800821C0(temp_a0, temp_a1, var_a2, var_a3);
+    switch (temp_v1) {
+    case 0:
+        temp_v0 = (*(u16 *)((u8 *)(obj) + 0x32));
+        temp_v1_2 = temp_v0 - 1;
+        (*(u16 *)((u8 *)(obj) + 0x32)) = temp_v1_2;
+        if ((temp_v0 << 0x10) > 0) {
+            var_f20 -= (f32) (s16) temp_v1_2 * (*(f32 *)((u8 *)(obj) + 0x38));
+        } else {
+            var_a0 = 1;
+            do {
+                temp_v1_3 = (s32) ((f64) ((f32) var_a0 * (D_auto_80075570 / (f32) (*(s16 *)((u8 *)(obj) + 0x34)))) + D_auto_80075568);
+                var_a0 += 2;
+            } while (temp_v1_3 < 2);
+            (*(f32 *)((u8 *)(obj) + 0x38)) = (f32) temp_v1_3;
+            (*(u8 *)((u8 *)(obj) + 0x30)) = 1U;
+        }
+    case 3:
+block_25:
+        func_800A77D4(&local.sp28, (*(f32 *)((u8 *)(obj) + 0x10)), (*(s32 *)((u8 *)(obj) + 0x14)), (*(s32 *)((u8 *)(obj) + 0x18)), (*(f32 *)((u8 *)(obj) + 0x28)), (*(f32 *)((u8 *)(obj) + 0x24)));
+        func_8007E694(&local.sp28, 2);
+        temp_s6 = obj + 0x10;
+        temp_s7 = func_8007AAA0();
+        if ((*(u8 *)((u8 *)(obj) + 0x30)) != 3) {
+            func_800AA3D0(1);
+            if (obj->value0C != 0) {
+                var_f22 = D_auto_80075584;
+                func_800AACCC(0U, (u16) (*(u8 *)((u8 *)(obj) + 0x3C)), 0);
+                var_a0_2 = 0;
+            } else {
+                var_f22 = D_auto_80075580;
+                func_800AACCC(2U, (u16) (*(u8 *)((u8 *)(obj) + 0x3C)), 0);
+                var_a0_2 = 2;
+            }
+            func_800AACCC(var_a0_2, (u16) (*(u8 *)((u8 *)(obj) + 0x3D)), 1);
+            func_800AB24C(&local.sp18, var_s2, var_s3, var_f20);
+            local.sp1B = (s8) var_s1;
+            func_800AB24C(&local.sp20, var_s5, local.sp74, var_f20);
+            var_s3_2 = 0;
+            local.sp23 = (s8) (*(u16 *)((u8 *)(obj) + 0x40));
+            frameSetOverlayEnvColor(&local.sp18);
+            func_800A9DA8(&local.sp20);
+            var_s5_2 = 0x584;
+            if (temp_s7 > 0) {
+                do {
+                    if (func_8008332C(temp_fp, var_s3_2, (*(f32 *)((u8 *)(obj) + 0x10)), (*(f32 *)((u8 *)(temp_s6) + 8))) == 0) {
+                        var_s3_2 += 1;
+                    } else if (func_800941E0((*(f32 *)((u8 *)(obj) + 0x10)), (*(f32 *)((u8 *)(temp_s6) + 8)), var_f22, temp_fp + var_s5_2) != 0) {
+                        var_s3_2 += 1;
+                    } else {
+                        temp_v0_2 = playerGetRecord(var_s3_2 & 0xFFFF);
+                        temp_s1 = (*(u16 *)((u8 *)(temp_v0_2) + 0xFC));
+                        temp_s2 = func_800A424C(temp_v0_2);
+                        func_8007EF1C(func_800A42A4(temp_v0_2));
+                        func_8007E9C8(&temp_v0_2->matrix, temp_s1);
+                        func_8007E824(&temp_s2->view, 1);
+                        var_s3_2 += 1;
+                        func_8007EF1C((*(s32 *)((u8 *)(obj) + 0x2C)));
+                    }
+                    var_s5_2 += 0x2C;
+                } while (var_s3_2 < temp_s7);
+            }
+        }
+        return;
+    case 1:
+        temp_v0_3 = (u16) (*(s16 *)((u8 *)(obj) + 0x34));
+        (*(s16 *)((u8 *)(obj) + 0x34)) = (s16) (temp_v0_3 - 1);
+        if ((temp_v0_3 << 0x10) > 0) {
+            temp_v0_4 = (*(u8 *)((u8 *)(obj) + 0x3E));
+            var_f20 = (f32) ((temp_v0_4 ^ ((s32) (temp_v0_4 << 0x18) >> 0x1F)) & 0x7F) / D_auto_80075574;
+        } else {
+            (*(u8 *)((u8 *)(obj) + 0x30)) = 2U;
+            (*(f32 *)((u8 *)(obj) + 0x38)) = (f32) (var_f20 / (f32) (s16) (*(u16 *)((u8 *)(obj) + 0x36)));
+        }
+        goto block_25;
+    case 2:
+        var_s2 = &D_auto_80142C9C;
+        var_s3 = &D_auto_80142CA8;
+        temp_v0_5 = (*(u16 *)((u8 *)(obj) + 0x36));
+        var_s5 = &D_auto_80142CA4;
+        local.sp74 = &D_80142CAC;
+        temp_v1_4 = temp_v0_5 - 1;
+        (*(u16 *)((u8 *)(obj) + 0x36)) = temp_v1_4;
+        if ((temp_v0_5 << 0x10) > 0) {
+            temp_f2 = var_f20;
+            var_f20 -= (f32) (s16) temp_v1_4 * (*(f32 *)((u8 *)(obj) + 0x38));
+            temp_f2_2 = (temp_f2 - var_f20) * D_auto_80075578;
+            if (D_auto_8007557C <= temp_f2_2) {
+                var_s1 = (s32) (temp_f2_2 - D_auto_8007557C) | 0x80000000;
+            } else {
+                var_s1 = (s32) temp_f2_2;
+            }
+        } else {
+            (*(u8 *)((u8 *)(obj) + 0x30)) = 3U;
+            var_s1 = 0;
+        }
+        goto block_25;
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8010BFDC);
+#endif
 #ifdef NON_MATCHING
 #include "game/overlay_drawing.h"
 

@@ -118,7 +118,7 @@ s32 func_800A9920(s32 arg0, s32 arg1, s32 *arg2);
 void func_800AC2E0(void);
 void func_800B1520();
 s32 func_800BD20C();
-s32 func_800BE99C();
+void func_800BE99C();
 s32 func_800C5C60();
 s32 func_800C7FC0();
 void loadMenuAssetOnce(s32 index);

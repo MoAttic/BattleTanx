@@ -230,23 +230,8 @@ void *func_80120A98(void *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4) {
 INCLUDE_ASM("span_1000", func_80120A98);
 #endif
 #ifdef NON_MATCHING
-typedef struct DelayResampler {
-    u8 reserved00[0x14];
-    void *state;
-    u8 reserved18[8];
-    f32 fraction;
-    s32 flags;
-} DelayResampler;
+#include "sdk/delay_line.h"
 
-typedef struct DelayTap {
-    s32 input, output;
-    s16 feedForward, feedback, gain, reserved0E;
-    f32 rate, phase;
-    s32 offset;
-    f32 depth;
-    s16 *filter;
-    DelayResampler *resampler;
-} DelayTap;
 
 void *func_80120C24(void *delay, DelayTap *tap, s32 destination, s32 count, void *commands) {
     u32 base = ((u32 *)delay)[6];
@@ -281,14 +266,6 @@ INCLUDE_ASM("span_1000", func_80120C24);
 #ifdef NON_MATCHING
 #include "sdk/audio_filters.h"
 
-typedef struct DelayLine {
-    AudioSource *input;
-    u8 reserved04[16];
-    u32 start, cursor;
-    s32 length;
-    DelayTap *taps;
-    u8 count;
-} DelayLine;
 
 void func_8011E6B0(void *);
 

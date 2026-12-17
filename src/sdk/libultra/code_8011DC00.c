@@ -173,7 +173,104 @@ u64 *func_8011DD48(u64 *commandList, s32 *commandCount, u32 outputBuffer, s16 sa
 #else
 INCLUDE_ASM("span_1000", func_8011DD48);
 #endif
+#ifdef NON_MATCHING
+s32 *audioHeapAllocate(s32, s32, s32, s32, s32);
+s32 func_8011E3F0(s32 *);
+s32 func_8011E434(s32 *, s32 *, s32);
+s32 func_8011E488(s32 *, s32 *, s32);
+s32 func_8011E4DC(s32 *, s32);
+s32 func_8011E564(s32 *, s32, s32);
+s32 func_8011E60C(s32 *, s32);
+s32 func_8011ECA4(s32 *, s32, s32 *);
+s32 func_8011F810(s32 *, s32, s32);
+s32 func_801214C0(void *, s32, void *, s32);
+
+void func_8011DFE0(void *arg0, void *arg1) {
+    void *sp48;
+    s32 *sp5C;
+    s32 *temp_v0;
+    s32 *temp_v0_2;
+    s32 *temp_v0_3;
+    s32 *var_s0;
+    s32 *var_s1;
+    s32 *var_s2;
+    s32 *var_s3;
+    s32 *var_v1;
+    s32 temp_s7;
+    s32 var_s4;
+
+    temp_s7 = (*(s32 *)((u8 *)(arg1) + 0x14));
+    (*(s32 *)((u8 *)(arg0) + 0)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 0x20)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 0x1C)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 0x3C)) = (s32) (*(s32 *)((u8 *)(arg1) + 4));
+    (*(s32 *)((u8 *)(arg0) + 0x48)) = 0xA0;
+    (*(s32 *)((u8 *)(arg0) + 0x44)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x18));
+    (*(s32 *)((u8 *)(arg0) + 0x24)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x10));
+    temp_v0 = audioHeapAllocate(0, 0, temp_s7, 1, 0x1C);
+    sp5C = temp_v0;
+    func_8011E3F0(temp_v0);
+    (*(s32 **)((u8 *)(arg0) + 0x38)) = sp5C;
+    (*(s32 **)((u8 *)(arg0) + 0x34)) = audioHeapAllocate(0, 0, temp_s7, 1, 0x4C);
+    (*(s32 *)((u8 *)(arg0) + 0x40)) = 1;
+    func_8011E488((*(s32 **)((u8 *)(arg0) + 0x34)), audioHeapAllocate(0, 0, temp_s7, (*(s32 *)((u8 *)(arg1) + 4)), 4), (*(s32 *)((u8 *)(arg1) + 4)));
+    (*(s32 **)((u8 *)(arg0) + 0x30)) = audioHeapAllocate(0, 0, temp_s7, 1, 0x20);
+    func_8011E434((*(s32 **)((u8 *)(arg0) + 0x30)), audioHeapAllocate(0, 0, temp_s7, (*(s32 *)((u8 *)(arg1) + 4)), 4), (*(s32 *)((u8 *)(arg1) + 4)));
+    if ((*(u8 *)((u8 *)(arg1) + 0x1C)) != 0) {
+        func_801214C0(arg0, 0, arg1, temp_s7);
+    } else {
+        func_80120360((*(s32 **)((u8 *)(arg0) + 0x30)), 2, (*(s32 **)((u8 *)(arg0) + 0x34)));
+    }
+    (*(s32 *)((u8 *)(arg0) + 4)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 8)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 0x14)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 0x18)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 0xC)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 0x10)) = 0;
+    temp_v0_2 = audioHeapAllocate(0, 0, temp_s7, (*(s32 *)((u8 *)(arg1) + 4)), 0xDC);
+    var_s4 = 0;
+    var_s0 = temp_v0_2;
+    if ((*(s32 *)((u8 *)(arg1) + 4)) > 0) {
+        var_s1 = temp_v0_2 + 0x8C / sizeof(s32);
+        var_s2 = temp_v0_2 + 0x58 / sizeof(s32);
+        var_s3 = temp_v0_2 + 0x10 / sizeof(s32);
+        sp48 = arg0 + 4;
+        do {
+            func_8011C180(var_s0, sp48);
+            (*(s32 *)((u8 *)(var_s0) + 8)) = 0;
+            func_8011E564(var_s3, (*(s32 *)((u8 *)(arg0) + 0x24)), temp_s7);
+            func_8011F810(var_s3, 1, 0);
+            func_8011E4DC(var_s2, temp_s7);
+            resamplerSetParameter(var_s2, 1, var_s3);
+            func_8011E60C(var_s1, temp_s7);
+            func_8011ECA4(var_s1, 1, var_s2);
+            audioAuxAddSource((*(s32 **)((u8 *)(arg0) + 0x34)), 2, var_s1);
+            (*(s32 **)((u8 *)(var_s0) + 0xC)) = (s32 *) (var_s0 + 0x8C / sizeof(s32));
+            var_s4 += 1;
+            var_s0 += 0xDC / sizeof(s32);
+            var_s1 += 0xDC / sizeof(s32);
+            var_s2 += 0xDC / sizeof(s32);
+            var_s3 += 0xDC / sizeof(s32);
+        } while (var_s4 < (*(s32 *)((u8 *)(arg1) + 4)));
+        var_s4 = 0;
+    }
+    func_80121400(sp5C, 1, (*(s32 **)((u8 *)(arg0) + 0x30)));
+    temp_v0_3 = audioHeapAllocate(0, 0, temp_s7, (*(s32 *)((u8 *)(arg1) + 8)), 0x1C);
+    (*(s32 **)((u8 *)(arg0) + 0x2C)) = NULL;
+    var_v1 = temp_v0_3;
+    if ((*(s32 *)((u8 *)(arg1) + 8)) > 0) {
+        do {
+            var_s4 += 1;
+            *var_v1 = (*(s32 **)((u8 *)(arg0) + 0x2C));
+            (*(s32 **)((u8 *)(arg0) + 0x2C)) = var_v1;
+            var_v1 += 0x1C / sizeof(s32);
+        } while (var_s4 < (*(s32 *)((u8 *)(arg1) + 8)));
+    }
+    (*(s32 *)((u8 *)(arg0) + 0x28)) = temp_s7;
+}
+#else
 INCLUDE_ASM("span_1000", func_8011DFE0);
+#endif
 
 #ifdef NON_MATCHING
 s32 audioAuxAddSource(AudioBufferList *list, s32 parameter, void *buffer) {
