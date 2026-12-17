@@ -34,7 +34,7 @@ For detailed instructions please see [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Dependencies
 
 <!-- dependencies -->
-- [CakeUnbakeFramework](https://github.com/MoAttic/CakeUnbakeFramework) with its Nintendo 64 plugin, for every phase from the dig to the guardrails
+- [CakeUnbakeFramework](https://github.com/MoAttic/CakeUnbakeFramework)
 - [GCC 2.7.2](https://github.com/decompals/mips-gcc-2.7.2)
 - [abumas](https://github.com/MoAttic/AbuMasN64)
 <!-- /dependencies -->
