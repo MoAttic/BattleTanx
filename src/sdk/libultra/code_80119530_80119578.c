@@ -19,9 +19,94 @@ u32 sequenceReadVarLen(SequenceCursor *sequence) {
 #else
 INCLUDE_ASM("span_1000", sequenceReadVarLen);
 #endif
-INCLUDE_ASM("span_1000", func_801195C4);
-INCLUDE_ASM("span_1000", func_80119748);
-INCLUDE_ASM("span_1000", func_80119868);
+#ifdef NON_MATCHING
+typedef struct {
+    s16 type;
+    u32 delta;
+    u8 data[6];
+} SequenceEvent;
+
+void sequenceReadEvent(SequenceCursor *sequence, SequenceEvent *event) {
+    u32 delta = sequenceReadVarLen(sequence);
+    u8 status;
+    u8 kind;
+    int i;
+
+    sequence->ticks += delta;
+    status = *sequence->cursor++;
+    if (status == 0xFF) {
+        kind = *sequence->cursor++;
+        if (kind == 0x51 || kind == 0x2F) {
+            event->type = kind == 0x51 ? 3 : 4;
+            event->delta = delta;
+            event->data[0] = status;
+            event->data[1] = kind;
+            for (i = 2; i < (kind == 0x51 ? 6 : 3); i++) {
+                event->data[i] = *sequence->cursor++;
+            }
+        }
+        sequence->status = 0;
+        return;
+    }
+
+    event->type = 1;
+    event->delta = delta;
+    if (status & 0x80) {
+        sequence->status = status;
+        event->data[1] = *sequence->cursor++;
+    } else {
+        event->data[1] = status;
+    }
+    event->data[0] = sequence->status;
+    kind = event->data[0] & 0xF0;
+    event->data[2] = (kind == 0xC0 || kind == 0xD0) ? 0 : *sequence->cursor++;
+}
+#else
+INCLUDE_ASM("span_1000", sequenceReadEvent);
+#endif
+#ifdef NON_MATCHING
+void sequenceMarkAtTick(SequenceCursor *sequence, SequenceMark *mark, u32 target) {
+    SequenceEvent event;
+    u8 *savedCursor = sequence->cursor;
+    s16 savedStatus = sequence->status;
+    s32 savedTicks = sequence->ticks;
+
+    if (!target) {
+        mark->cursor = sequence->track;
+        mark->ticks = mark->nextTicks = 0;
+        mark->status = 0;
+        return;
+    }
+    sequence->cursor = sequence->track;
+    sequence->ticks = 0;
+    sequence->status = 0;
+    do {
+        mark->cursor = sequence->cursor;
+        mark->ticks = sequence->ticks;
+        mark->status = sequence->status;
+        sequenceReadEvent(sequence, &event);
+        if (event.type == 4) {
+            mark->cursor = sequence->cursor;
+            mark->ticks = sequence->ticks;
+            mark->status = sequence->status;
+            break;
+        }
+    } while ((u32)sequence->ticks < target);
+    mark->nextTicks = sequence->ticks;
+    sequence->cursor = savedCursor;
+    sequence->status = savedStatus;
+    sequence->ticks = savedTicks;
+}
+#else
+INCLUDE_ASM("span_1000", sequenceMarkAtTick);
+#endif
+#ifdef NON_MATCHING
+u32 sequenceSecondsToTicks(SequenceCursor *sequence, f32 seconds, u32 tempo) {
+    return (u32)(seconds * 1000000.0 * sequence->ticksPerQuarter / tempo);
+}
+#else
+INCLUDE_ASM("span_1000", sequenceSecondsToTicks);
+#endif
 
 #ifdef NON_MATCHING
 typedef struct Record8011994CA {
@@ -72,15 +157,42 @@ INCLUDE_ASM("span_1000", sequenceReadWord);
 #ifdef NON_MATCHING
 #include "sdk/audio_filters.h"
 
-s16 func_80119A48(SequenceCursor *sequence) {
+s16 sequenceReadHalfword(SequenceCursor *sequence) {
     u16 high = *sequence->cursor++;
 
     return (high << 8) | *sequence->cursor++;
 }
 #else
-INCLUDE_ASM("span_1000", func_80119A48);
+INCLUDE_ASM("span_1000", sequenceReadHalfword);
 #endif
-INCLUDE_ASM("span_1000", func_80119A78);
+#ifdef NON_MATCHING
+void sequenceInitMidi(SequenceCursor *sequence, u8 *data, u32 length) {
+    sequence->start = data;
+    sequence->length = length;
+    sequence->status = 0;
+    sequence->ticks = 0;
+    sequence->cursor = data;
+    if (sequenceReadWord(sequence) != 0x4D546864) {
+        return;
+    }
+    sequenceReadWord(sequence);
+    if (sequenceReadHalfword(sequence) != 0 || sequenceReadHalfword(sequence) != 1) {
+        return;
+    }
+    sequence->ticksPerQuarter = sequenceReadHalfword(sequence);
+    if (sequence->ticksPerQuarter < 0) {
+        return;
+    }
+    sequence->quartersPerTick = 1.0 / sequence->ticksPerQuarter;
+    if (sequenceReadWord(sequence) != 0x4D54726B) {
+        return;
+    }
+    sequenceReadWord(sequence);
+    sequence->track = sequence->cursor;
+}
+#else
+INCLUDE_ASM("span_1000", sequenceInitMidi);
+#endif
 #ifdef NON_MATCHING
 s32 func_80119B50(SequenceCursor *sequence) {
     return sequence->division;

@@ -6,26 +6,11 @@ void func_8011C1A4(int arg0);
 #include "shared/bt_span_1000_code_80091A60.h"
 #pragma once
 
-extern unsigned char D_803C4DC0;
-
-extern int D_803C4D80[];
-
-extern void __osPackRequestData(int);
+#include "sdk/controller_io.h"
 
 #pragma once
 
-typedef struct Ctx Ctx;
-
 typedef struct Header Header;
-
-struct Ctx {
-    char pad_0[4];
-    int unk_4;
-    int unk_8;
-    unsigned char unk_C[0x20];
-    char pad_2c[0x65 - 0x2C];
-    unsigned char unk_65;
-};
 
 struct Header {
     int unk_0;
@@ -39,12 +24,7 @@ struct Header {
     unsigned short unk_1E;
 };
 
-extern int pakSelectBank(Ctx *ctx);
-
-
-extern int __osContRamWrite(int a, int b, int mode, unsigned char *buf);
-
-extern int __osContRamRead(int a, int b, unsigned short page, void *buf, int mode);
+extern int pakSelectBank(OSPfs *ctx);
 
 extern void pakChecksumId(Header *h, unsigned short *a, unsigned short *b);
 
@@ -207,7 +187,7 @@ extern s32 D_80145E10;
 extern void func_8011DFE0(s32, s32);
 
 void func_8012059C();
-void func_801204B0();
+int resamplerSetParameter();
 void func_8011C3AC();
 
 #endif

@@ -4,7 +4,6 @@
 #include <ultra64.h>
 #include "sdk/libultra.h"
 
-struct Ctx;
 
 struct Header;
 
@@ -26,7 +25,7 @@ struct Header;
 
 
 
-int func_80115474(Ctx *ctx, Header *src, Header *dst) {
+int func_80115474(OSPfs *ctx, Header *src, Header *dst) {
     int ret;
     unsigned char work[0x20];
     unsigned char read[0x20];
@@ -37,8 +36,8 @@ int func_80115474(Ctx *ctx, Header *src, Header *dst) {
 
     ret = 0;
     flag = 0;
-    if (ctx->unk_65 != 0) {
-        ctx->unk_65 = 0;
+    if (ctx->activebank != 0) {
+        ctx->activebank = 0;
         ret = pakSelectBank(ctx);
         if (ret != 0) {
             return ret;
@@ -50,12 +49,12 @@ int func_80115474(Ctx *ctx, Header *src, Header *dst) {
     dst->unk_10 = src->unk_10;
     page = 0;
     do {
-        ctx->unk_65 = page;
+        ctx->activebank = page;
         ret = pakSelectBank(ctx);
         if (ret != 0) {
             return ret;
         }
-        ret = __osContRamWrite(ctx->unk_4, ctx->unk_8, 0, work);
+        ret = pakReadPage(ctx->queue, ctx->channel, 0, work);
         if (ret != 0) {
             return ret;
         }
@@ -63,11 +62,11 @@ int func_80115474(Ctx *ctx, Header *src, Header *dst) {
         for (i = 1; i < 0x20; i++) {
             work[i] = ~work[i];
         }
-        ret = __osContRamRead(ctx->unk_4, ctx->unk_8, 0, work, 0);
+        ret = pakWritePage(ctx->queue, ctx->channel, 0, work, 0);
         if (ret != 0) {
             return ret;
         }
-        ret = __osContRamWrite(ctx->unk_4, ctx->unk_8, 0, read);
+        ret = pakReadPage(ctx->queue, ctx->channel, 0, read);
         if (ret != 0) {
             return ret;
         }
@@ -80,12 +79,12 @@ int func_80115474(Ctx *ctx, Header *src, Header *dst) {
             break;
         }
         if (page > 0) {
-            ctx->unk_65 = 0;
+            ctx->activebank = 0;
             ret = pakSelectBank(ctx);
             if (ret != 0) {
                 return ret;
             }
-            ret = __osContRamWrite(ctx->unk_4, ctx->unk_8, 0, work);
+            ret = pakReadPage(ctx->queue, ctx->channel, 0, work);
             if (ret != 0) {
                 return ret;
             }
@@ -95,7 +94,7 @@ int func_80115474(Ctx *ctx, Header *src, Header *dst) {
         }
         page++;
     } while (page < 0x3E);
-    ctx->unk_65 = 0;
+    ctx->activebank = 0;
     ret = pakSelectBank(ctx);
     if (ret != 0) {
         return ret;
@@ -114,12 +113,12 @@ int func_80115474(Ctx *ctx, Header *src, Header *dst) {
     cmds[2] = 4;
     cmds[3] = 6;
     for (i = 0; i < 4; i++) {
-        ret = __osContRamRead(ctx->unk_4, ctx->unk_8, cmds[i], dst, 1);
+        ret = pakWritePage(ctx->queue, ctx->channel, cmds[i], dst, 1);
         if (ret != 0) {
             return ret;
         }
     }
-    ret = __osContRamWrite(ctx->unk_4, ctx->unk_8, 1, work);
+    ret = pakReadPage(ctx->queue, ctx->channel, 1, work);
     if (ret != 0) {
         return ret;
     }
@@ -140,19 +139,15 @@ int func_80115474(Ctx *ctx, Header *src, Header *dst) {
 
 /* NOTE: byte-identical only when compiled at -O1.
  *
- * func_8011588C -- reprobes a display device: it first flushes any pending change, then walks the
- * mode list {1,3,4,6} from index 1 asking __osContRamWrite to set each mode until pakChecksumId
- * reports the target's own width and height back, returning 10 if no mode fits, and finally asks
- * __osContRamRead to tear down every mode it tried except the one that stuck. The lhu loads fix the
- * mode list and the two readback values as unsigned halfwords and the lbu/sb at 0x65 fixes the
- * dirty flag as one byte.
+ * Try backup ID pages 3, 4 and 6 until both checksums agree. Copy the valid
+ * ID to the other pages, including the primary copy on page 1.
  */
 
 
 
 
 
-int func_8011588C(Ctx *obj, Header *target) {
+int pakRestoreId(OSPfs *obj, Header *target) {
     unsigned short modes[4];
     int result;
     unsigned short h1;
@@ -161,8 +156,8 @@ int func_8011588C(Ctx *obj, Header *target) {
     int j;
 
     result = 0;
-    if (obj->unk_65 != 0) {
-        obj->unk_65 = 0;
+    if (obj->activebank != 0) {
+        obj->activebank = 0;
         result = pakSelectBank(obj);
         if (result != 0) {
             return result;
@@ -173,7 +168,7 @@ int func_8011588C(Ctx *obj, Header *target) {
     modes[2] = 4;
     modes[3] = 6;
     for (i = 1; i < 4; i++) {
-        result = __osContRamWrite(obj->unk_4, obj->unk_8, modes[i], target);
+        result = pakReadPage(obj->queue, obj->channel, modes[i], target);
         if (result != 0) {
             return result;
         }
@@ -187,7 +182,7 @@ int func_8011588C(Ctx *obj, Header *target) {
     }
     for (j = 0; j < 4; j++) {
         if (j != i) {
-            result = __osContRamRead(obj->unk_4, obj->unk_8, modes[j], target, 1);
+            result = pakWritePage(obj->queue, obj->channel, modes[j], target, 1);
             if (result != 0) {
                 return result;
             }

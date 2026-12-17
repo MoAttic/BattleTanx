@@ -59,11 +59,12 @@ typedef struct AudioBufferList {
 
 typedef struct SequenceCursor {
     u8 *start;
-    u32 reserved04;
+    u8 *track;
     u8 *cursor;
     s32 ticks;
     u32 length;
-    u8 reserved14[6];
+    f32 quartersPerTick;
+    s16 ticksPerQuarter;
     s16 status;
     u8 reserved1C[22];
     s16 division;
@@ -72,7 +73,7 @@ typedef struct SequenceCursor {
 typedef struct SequenceMark {
     u8 *cursor;
     s32 ticks;
-    u32 reserved;
+    u32 nextTicks;
     s16 status;
 } SequenceMark;
 

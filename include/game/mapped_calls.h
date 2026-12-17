@@ -130,7 +130,6 @@ void func_80109354();
 s32 func_80110AB4();
 void func_801121A0();
 s32 func_80114C00();
-s32 pakSumBytes();
 s32 func_80116720();
 s32 func_80117DAC();
 void sequenceRestorePosition();

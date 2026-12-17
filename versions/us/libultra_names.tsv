@@ -114,9 +114,9 @@ vram	name	evidence_class	evidence
 0x80110FE0	osContInit	CALL	waits until 0.5 s after boot (osGetTime, __ull_div/__ll_mul, osCreateMesgQueue + osSetTimer + osRecvMesg), __osPackRequestData, __osSiRawStartDma, __osContGetInitData, __osSiCreateAccessQueue
 0x801111D8	__osContGetInitData	SEM	walks __osContPifRam (D_803C4D80) channel blocks into the OSContStatus array and the pattern bit mask
 0x801112A8	__osPackRequestData	SEM	fills __osContPifRam (D_803C4D80) with one CONT_CMD_REQUEST_STATUS block per channel up to __osMaxControllers (D_auto_803C4DBC)
-0x80113E10	__osContRamRead	CALL	__osSiGetAccess, __osPackRamReadData (80114014), __osSiRawStartDma, osRecvMesg, __osContDataCrc (801145D0) check of the 32 bytes, retry, __osSiRelAccess; every pfs function calls it
-0x80114014	__osPackRamReadData	CALL	fills the pfs PIF block for CONT_CMD_READ_MEMPACK with __osContAddressCrc (80114520) of the address
-0x80114190	__osContRamWrite	CALL	__osSiGetAccess, __osPackRamWriteData (801143AC), __osContDataCrc (801145D0) of the data, __osSiRawStartDma, osRecvMesg, __osSiRelAccess
-0x801143AC	__osPackRamWriteData	CALL	fills the pfs PIF block for CONT_CMD_WRITE_MEMPACK with __osContAddressCrc (80114520) of the address and the 32 data bytes
+0x80113E10	pakWritePage	CALL	Protects pages 1 through 6 unless forced. Compares the source CRC with the reply byte.
+0x80114014	pakPackWrite	CALL	Command 3 sends 35 bytes including the address and 32 source bytes and receives one byte.
+0x80114190	pakReadPage	CALL	Checks the incoming CRC before copying 32 bytes into the caller's buffer.
+0x801143AC	pakPackRead	CALL	Command 2 sends three bytes and receives 32 data bytes and a CRC.
 0x80114520	__osContAddressCrc	SEM	the 5-bit CRC over the 11-bit mempack address (shift/xor 0x15 loop); called by both pack functions
-0x801145D0	__osContDataCrc	SEM	the 8-bit CRC over 32 data bytes (shift/xor 0x85 loop); __osContRamRead checks it, __osContRamWrite sends it
+0x801145D0	__osContDataCrc	SEM	Both page operations compare the CRC over 32 bytes using polynomial 0x85.

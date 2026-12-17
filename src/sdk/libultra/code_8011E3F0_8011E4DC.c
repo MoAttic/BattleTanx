@@ -10,7 +10,7 @@
 
 #ifdef NON_MATCHING
 void func_8011E4DC(struct CallbackRecord *arg0, s32 arg1) {
-    func_8011F7F0(arg0, func_8012059C, func_801204B0, 1);
+    func_8011F7F0(arg0, func_8012059C, resamplerSetParameter, 1);
     (*(s32 *)((u8 *)(arg0) + 0x14)) = audioHeapAllocate(0, 0, arg1, 1, 0x20);
     (*(s32 *)((u8 *)(arg0) + 0x24)) = 1;
     (*(s32 *)((u8 *)(arg0) + 0x30)) = 0;

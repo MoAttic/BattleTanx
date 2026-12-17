@@ -10,33 +10,23 @@
 INCLUDE_ASM("span_1000", func_80114C00);
 INCLUDE_ASM("span_1000", func_80115084);
 #ifdef NON_MATCHING
-s32 func_801152E8(Ctx *arg0, s32 arg1, void *arg2, u8 arg3) {
-    s32 sp20;
-    s32 sp24;
-    s32 temp_t5;
-    s32 temp_v0;
+s32 pakFillPage(OSPfs *pak, s32 page, void *pattern, u8 bank) {
+    s32 result;
+    s32 i;
 
-    sp20 = 0;
-    arg0->unk_65 = arg3;
-    sp20 = pakSelectBank(arg0);
-    if (sp20 != 0) {
-        return sp20;
+    pak->activebank = bank;
+    result = pakSelectBank(pak);
+    if (result) {
+        return result;
     }
-    sp24 = 0;
-loop_3:
-    sp20 = __osContRamRead(arg0->unk_4, arg0->unk_8, (arg1 * 8) + sp24, arg2, 0);
-    if (sp20 == 0) {
-        temp_t5 = sp24 + 1;
-        sp24 = temp_t5;
-        if (temp_t5 < 8) {
-            goto loop_3;
+    for (i = 0; i < 8; i++) {
+        if (pakWritePage(pak->queue, pak->channel, page * 8 + i, pattern, 0)) {
+            break;
         }
     }
-    arg0->unk_65 = 0;
-    temp_v0 = pakSelectBank(arg0);
-    sp20 = temp_v0;
-    return temp_v0;
+    pak->activebank = 0;
+    return pakSelectBank(pak);
 }
 #else
-INCLUDE_ASM("span_1000", func_801152E8);
+INCLUDE_ASM("span_1000", pakFillPage);
 #endif

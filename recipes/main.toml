@@ -452,3 +452,123 @@ to = "playerShowTimedMessage"
 op = "name"
 from = "func_800CA8C0"
 to = "loadMenuAssetOnce"
+
+[[step]]
+op = "name"
+from = "func_801195C4"
+to = "sequenceReadEvent"
+
+[[step]]
+op = "name"
+from = "func_80119748"
+to = "sequenceMarkAtTick"
+
+[[step]]
+op = "name"
+from = "func_80119868"
+to = "sequenceSecondsToTicks"
+
+[[step]]
+op = "name"
+from = "func_80119A78"
+to = "sequenceInitMidi"
+
+[[step]]
+op = "name"
+from = "func_80119A48"
+to = "sequenceReadHalfword"
+
+[[step]]
+op = "name"
+from = "func_8011F1EC"
+to = "audioAdvanceVolume"
+
+[[step]]
+op = "name"
+from = "func_801204B0"
+to = "resamplerSetParameter"
+
+[[step]]
+op = "name"
+from = "func_80117AE0"
+to = "pakPackStatusRequest"
+
+[[step]]
+op = "name"
+from = "func_80117BDC"
+to = "pakDecodeStatus"
+
+[[step]]
+op = "name"
+from = "func_80116B60"
+to = "pakCheckStatus"
+
+[[step]]
+op = "name"
+from = "func_80113398"
+to = "signedModulo64"
+
+[[step]]
+op = "name"
+from = "func_80123ED0"
+to = "divideWithRemainder64"
+
+[[step]]
+op = "name"
+from = "func_80123FD0"
+to = "divideWithRemainder32"
+
+[[step]]
+op = "name"
+from = "__osContRamRead"
+to = "pakWritePage"
+
+[[step]]
+op = "name"
+from = "__osContRamWrite"
+to = "pakReadPage"
+
+[[step]]
+op = "name"
+from = "__osPackRamReadData"
+to = "pakPackWrite"
+
+[[step]]
+op = "name"
+from = "__osPackRamWriteData"
+to = "pakPackRead"
+
+[[step]]
+op = "name"
+from = "func_80112E70"
+to = "osEPiRawStartDma"
+
+[[step]]
+op = "name"
+from = "func_80115D7C"
+to = "pakTransferInode"
+
+[[step]]
+op = "name"
+from = "func_80117CB0"
+to = "pakFollowPage"
+
+[[step]]
+op = "name"
+from = "func_80116628"
+to = "pakSumPage"
+
+[[step]]
+op = "name"
+from = "func_801152E8"
+to = "pakFillPage"
+
+[[step]]
+op = "name"
+from = "func_80115C80"
+to = "pakVerifyId"
+
+[[step]]
+op = "name"
+from = "func_8011588C"
+to = "pakRestoreId"

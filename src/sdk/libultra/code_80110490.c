@@ -24,4 +24,23 @@ s32 osAiSetFrequency(u32 arg0) {
 #else
 INCLUDE_ASM("span_1000", osAiSetFrequency);
 #endif
+#ifdef NON_MATCHING
+#include "sdk/device_state.h"
+
+s32 osAiSetNextBuffer(void *buffer, u32 length) {
+    u8 *start = buffer;
+
+    if (D_80145D60) {
+        start -= 0x2000;
+    }
+    D_80145D60 = (((u32)buffer + length) & 0x3FFF) == 0x2000;
+    if (__osAiDeviceBusy()) {
+        return -1;
+    }
+    IO_WRITE(AI_DRAM_ADDR_REG, osVirtualToPhysical(start));
+    IO_WRITE(AI_LEN_REG, length);
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", osAiSetNextBuffer);
+#endif

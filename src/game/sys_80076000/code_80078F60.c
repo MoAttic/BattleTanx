@@ -60,7 +60,26 @@ void func_8007902C(Unknown8007902C *record)
     record->value204 = 0;
     D_801502E0 = 0;
 }
+#ifdef NON_MATCHING
+void func_80079064(void) {
+    typedef struct {
+        u8 prefix[496];
+        u16 state;
+        u16 reserved;
+        u16 busy;
+        u8 padding[6];
+        u32 pending;
+        u8 tail[8];
+    } Snapshot;
+    Snapshot current;
+
+    do {
+        current = *(volatile Snapshot *)D_8014E0D0;
+    } while (current.busy || current.pending || current.state < 5);
+}
+#else
 INCLUDE_ASM("span_1000", func_80079064);
+#endif
 
 #ifdef NON_MATCHING
 void func_800790EC(void *state) {
