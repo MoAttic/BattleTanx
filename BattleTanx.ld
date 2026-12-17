@@ -1729,8 +1729,8 @@ SECTIONS
         . = MAX(., 0x4FF8);
         src/span_1000/80075FF8.c.o(.rodata.D_80075FF8 .rdata.D_80075FF8);
         . = MAX(., 0x5000);
-        src/game/sys_80076000/code_80076000.c.o(.text);
-        src/game/sys_80076000/code_80076000.c.o(.rodata .rdata);
+        src/game/sys_80076000/cart_transfer.c.o(.text);
+        src/game/sys_80076000/cart_transfer.c.o(.rodata .rdata);
         . = MAX(., 0x58E4);
         src/game/sys_80076000/code_800768E4.c.o(.text);
         . = MAX(., 0x6098);
@@ -2314,8 +2314,6 @@ SECTIONS
         . = MAX(., 0xA0DBC);
         src/sdk/libultra/code_80111DBC.c.o(.text);
         src/sdk/libultra/code_80111DBC.c.o(.rodata .rdata);
-        . = MAX(., 0xA0E14);
-        src/sdk/libultra/code_80111DBC.c.o(.data.D_80111E14);
         . = MAX(., 0xA0FA0);
         src/sdk/libultra/code_80111FA0.c.o(.text);
         src/sdk/libultra/code_80111FA0.c.o(.rodata .rdata);
@@ -3654,7 +3652,7 @@ SECTIONS
         src/span_1000/80075FA0.c.o(.bss .sbss COMMON);
         src/span_1000/80075FE8.c.o(.bss .sbss COMMON);
         src/span_1000/80075FF8.c.o(.bss .sbss COMMON);
-        src/game/sys_80076000/code_80076000.c.o(.bss .sbss COMMON);
+        src/game/sys_80076000/cart_transfer.c.o(.bss .sbss COMMON);
         src/span_1000/80077098.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/code_80077110.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/code_80077B10.c.o(.bss .sbss COMMON);

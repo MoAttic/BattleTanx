@@ -59,10 +59,10 @@ typedef struct DmaRegion {
 } DmaRegion;
 extern DmaRegion D_80125550[];
 extern char D_8F147050[];
-extern void func_800765C0(u32 a, u32 b, unsigned int n);
-extern void func_80076408(u32 dest, u8 *source, u32 length);
-extern void func_80076164(unsigned int a, unsigned int b, unsigned int n);
-extern void func_800764F4(u32 address, u8 value, u32 length);
+extern void cartCopyBytes(u32 a, u32 b, unsigned int n);
+extern void cartWriteBlock(u32 dest, u8 *source, u32 length);
+extern void cartReadBlock(u32 src, u8 *dst, u32 length);
+extern void cartFill(u32 address, u8 value, u32 length);
 
 extern u64 D_80145DA0;
 extern u64 D_801257A8;
@@ -89,7 +89,7 @@ extern s32 func_800A942C(void);
 extern s32 func_800A9484(s32);
 extern s32 func_800A95C0(s32, void *, s32 *);
 
-extern s32 D_802E17D0;
+extern volatile s32 D_802E17D0;
 
 extern s32 D_802DF540[];
 extern s32 func_800EC644(void);
@@ -131,11 +131,11 @@ extern s32 func_800E6FD8(struct ResetState *);
 extern void func_800E9A00(Unknown800E9A00 *context, f32 value);
 extern s32 func_800E7064(s32);
 
-extern s32 func_800E70C4(s32);
+extern s32 func_800E70C4(struct ResetState *context);
 
 s32 func_800E75D4(struct ResetState *context);
 s32 func_800E6AAC(struct ResetState *context);
-extern s32 func_800E7394(s32);
+extern s32 func_800E7394(struct ResetState *context);
 
 extern s8 D_8032900F;
 
@@ -143,7 +143,7 @@ s32 func_800E7168(struct ResetState *context, s32 action);
 
 extern s32 func_800E6BF0(s32);
 
-extern s32 func_800E70B0(s32);
+extern s32 func_800E70B0(struct ResetState *context);
 
 extern s32 D_80137908;
 
@@ -459,7 +459,7 @@ extern f32 D_80074394;
 extern f32 D_80074398;
 extern s32 D_80125858;
 
-int func_80076000(void);
+int cartDisableInterrupts(void);
 int func_80076BF0(int arg0, int arg1, int arg2, int arg3);
 
 s32 func_8011CAA0(s32, s32);
@@ -534,7 +534,7 @@ void func_800E5F30(struct CombatUnit *unit);
 
 void func_800E4A18(s32 arg0);
 
-s32 func_800E986C(void *, u32, f32);
+void func_800E986C(void *store, u32 key, f32 value);
 
 s32 func_800E3554(s32, s16);
 
@@ -756,7 +756,7 @@ void func_800D1A00(s32 ticks);
 void func_800D1AD0(s32 ticks);
 
 extern void func_80077110(void);
-extern void func_80076068(u32 addr, s32 value);
+extern void cartWriteWord(u32 addr, s32 value);
 extern u32 D_80000318;
 extern u32 D_80125558;
 extern u32 D_80125568;
@@ -782,7 +782,7 @@ extern s16 D_801B4A58[];
 extern s32 func_80095CDC(s32 value0, s32 value1, s32 value2, s32 value3, s32 arg4, s32 key);
 s32 func_80095EAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 key);
 
-void func_80076390(u32 address, u8 value);
+void cartWriteByte(u32 address, u8 value);
 
 void func_80079948(void);
 
@@ -855,7 +855,7 @@ extern s32 D_80134E58;
 extern u8 D_80134E74;
 s32 func_800CC1A8(void);
 
-extern void func_800767E4(void);
+extern void cartCopyCartImage(void);
 extern u32 D_801471C8;
 void func_800769B0(void);
 
@@ -880,9 +880,9 @@ s32 func_800A90E0(void);
 void func_8007968C(void);
 void func_8007D998(void);
 void func_800A8EE0(void);
-void func_800760DC(s32 count);
+void cartDelay(s32 count);
 extern void func_8007902C(Unknown8007902C *record);
-void func_80076390(u32 address, u8 value);
+void cartWriteByte(u32 address, u8 value);
 void func_80079948(void);
 s32 func_8007C344(s32 mode);
 struct AiUnitContext;

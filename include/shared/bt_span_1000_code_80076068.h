@@ -3,22 +3,22 @@
 #include <ultra64.h>
 
 
-extern void func_8007627C(unsigned int src, unsigned int dst, unsigned int n);
+extern void cartReadBlockAsWords(unsigned int src, unsigned int dst, unsigned int n);
 
 
-extern u8 func_80076124(u32 address);
+extern u8 cartReadByte(u32 address);
 
 
-extern int func_800771F4(void);
+extern int cartReadStatus(void);
 
 
-extern void func_80077200(int arg0);
+extern void cartWriteStatus(int arg0);
 
 
-extern int func_800760A0(void * arg0);
+extern int cartReadWord(void * arg0);
 
 
-extern void func_80076240(unsigned int a, unsigned char b);
+extern void cartStoreByteInWord(unsigned int a, unsigned char b);
 
 
 

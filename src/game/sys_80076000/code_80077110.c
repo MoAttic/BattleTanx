@@ -3,8 +3,8 @@
 INCLUDE_ASM("span_1000", func_80077110);
 INCLUDE_ASM("span_1000", func_800771BC);
 INCLUDE_ASM("span_1000", func_800771D8);
-INCLUDE_ASM("span_1000", func_800771F4);
-INCLUDE_ASM("span_1000", func_80077200);
+INCLUDE_ASM("span_1000", cartReadStatus);
+INCLUDE_ASM("span_1000", cartWriteStatus);
 INCLUDE_ASM("span_1000", func_8007720C);
 INCLUDE_ASM("span_1000", func_80077620);
 INCLUDE_ASM("span_1000", func_80077924);

@@ -75,7 +75,7 @@ u64 func_8007B268(void) {
 INCLUDE_ASM("span_1000", func_8007B280);
 INCLUDE_ASM("span_1000", func_8007B590);
 INCLUDE_ASM("span_1000", func_8007B9E4);
-INCLUDE_ASM("span_1000", func_8007BD24);
+INCLUDE_ASM("span_1000", debugHandleScreenshot);
 #include "shared/bt_span_1000_code_8007A470.h"
 /* func_8007C298 -- does nothing.
  *

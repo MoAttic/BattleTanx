@@ -78,7 +78,11 @@ void func_800A8ECC(void) {
     D_802E17D0 = 1;
 }
 
-INCLUDE_ASM("span_1000", func_800A8EE0);
+
+void func_800A8EE0(void) {
+    while (D_802E17D0) {
+    }
+}
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800A8940.h"
 void func_800A8EF8(s32 slot, s32 value, s32 param, s32 period)

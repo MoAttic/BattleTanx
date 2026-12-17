@@ -1,4 +1,6 @@
 vram	name	evidence_class	evidence
+0x80111E14	__osDispatchThread	CALL	__osEnqueueAndYield and __osException jump here. Pops the run queue, marks the thread running, restores context and returns with eret.
+0x80111F90	__osCleanupThread	SEM	After dispatch eret, calls osDestroyThread with a null thread argument.
 0x80112480	__osDisableInt	EXACT	func_80112480.s words == RW 0x802C2020 (mfc0 SR; clear IE; mtc0; return old IE)
 0x801124A0	__osRestoreInt	BAG 1.0	func_801124A0.s == RW 0x802C2040 (mfc0 SR; or arg; mtc0)
 0x80112130	osGetCount	BAG 1.0	func_80112130.s mfc0 $9 (Count) then return; RW 0x802C1FF0

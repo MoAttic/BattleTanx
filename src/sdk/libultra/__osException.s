@@ -338,14 +338,14 @@ __osException:
     move $a1, $k0
     jal __osEnqueueThread
     addiu $a0, $a0, 0x60F8
-    j D_80111E14
+    j __osDispatchThread
     nop
 .L__osException_4FC:
     lui $t1, %hi(D_801460F8)
     addiu $t1, $t1, %lo(D_801460F8)
     lw $t2, 0x0($t1)
     sw $t2, 0x0($k0)
-    j D_80111E14
+    j __osDispatchThread
     sw $k0, 0x0($t1)
 .L__osException_514:
     lui $at, %hi(D_80146104)
@@ -358,5 +358,5 @@ __osException:
     sw $t2, 0x124($k0)
     jal send_mesg
     addiu $a0, $zero, 0x60
-    j D_80111E14
+    j __osDispatchThread
     nop

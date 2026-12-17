@@ -82,8 +82,20 @@ s32 func_800E6FD8(struct ResetState *context) {
 
 INCLUDE_ASM("span_1000", func_800E6FF8);
 INCLUDE_ASM("span_1000", func_800E7064);
-INCLUDE_ASM("span_1000", func_800E70B0);
-INCLUDE_ASM("span_1000", func_800E70C4);
+
+s32 func_800E70B0(struct ResetState *context) {
+    u8 *owner = context->owner;
+
+    owner[0x1A4] = owner[0x1A5];
+    return -1;
+}
+
+s32 func_800E70C4(struct ResetState *context) {
+    u8 *owner = context->owner;
+
+    owner[0x1A4] = !owner[0x1A5];
+    return -1;
+}
 INCLUDE_ASM("span_1000", func_800E70DC);
 INCLUDE_ASM("span_1000", func_800E7168);
 #include "game/sys_80076000.h"
@@ -112,8 +124,20 @@ s32 func_800E7360(struct ResetState *arg0) {
     return -1;
 }
 
-INCLUDE_ASM("span_1000", func_800E7380);
-INCLUDE_ASM("span_1000", func_800E7394);
+
+s32 func_800E7380(struct ResetState *context) {
+    u8 *state = context->unkC;
+
+    state[0x2BA] = 1;
+    return -1;
+}
+
+s32 func_800E7394(struct ResetState *context) {
+    u8 *state = context->unkC;
+
+    state[0x2BA] = 0;
+    return -1;
+}
 INCLUDE_ASM("span_1000", func_800E73A4);
 #include "game/sys_80076000.h"
 #include "span_1000/code_800E9538.h"

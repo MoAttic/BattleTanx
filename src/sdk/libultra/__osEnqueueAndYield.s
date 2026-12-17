@@ -71,5 +71,5 @@ __osEnqueueAndYield:
     jal __osEnqueueThread
     nop
 .Lfunc_80111CBC_0F8:
-    j D_80111E14
+    j __osDispatchThread
     nop

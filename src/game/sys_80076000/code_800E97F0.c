@@ -26,4 +26,9 @@ f32 func_800E9854(Unknown800E9854 *store, u8 index)
 {
     return store->value10C[index];
 }
-INCLUDE_ASM("span_1000", func_800E986C);
+
+void func_800E986C(void *store, u32 key, f32 value) {
+    Unknown800E9854 *parameters = store;
+
+    parameters->value10C[(u8)key] = value;
+}

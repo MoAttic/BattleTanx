@@ -122,6 +122,6 @@ void func_8007C770(GameSettings *src, GameSettings *dst) {
     if (src->value20 != 0) dst->value20 = src->value20;
 }
 
-INCLUDE_ASM("span_1000", func_8007C864);
+INCLUDE_ASM("span_1000", debugDumpTeamSettings);
 INCLUDE_ASM("span_1000", func_8007CCD0);
 INCLUDE_ASM("span_1000", func_8007D1F8);
