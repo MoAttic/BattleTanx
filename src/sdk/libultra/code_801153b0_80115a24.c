@@ -1,6 +1,3 @@
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include <ultra64.h>
 #include "sdk/libultra.h"
 
@@ -8,10 +5,11 @@ s32 pakRestoreId(OSPfs *, Header *);
 s32 func_80115474(OSPfs *, Header *, Header *);
 
 s32 func_80115A24(OSPfs *pak) {
-    Header original, repaired;
-    Header *id = &original;
+    s32 i;
     u16 sum, inverse;
-    s32 i, result;
+    Header original, repaired;
+    s32 result;
+    Header *id;
 
     if (pak->activebank) {
         pak->activebank = 0;
@@ -20,18 +18,21 @@ s32 func_80115A24(OSPfs *pak) {
             return result;
         }
     }
-    result = pakReadPage(pak->queue, pak->channel, 1, id);
+    result = pakReadPage(pak->queue, pak->channel, 1, &original);
     if (result) {
         return result;
     }
-    pakChecksumId(id, &sum, &inverse);
+    pakChecksumId(&original, &sum, &inverse);
+    id = &original;
     if (id->unk_1C != sum || id->unk_1E != inverse) {
         result = pakRestoreId(pak, id);
         if (result == 10) {
             result = func_80115474(pak, id, &repaired);
+            if (result) {
+                return result;
+            }
             id = &repaired;
-        }
-        if (result) {
+        } else if (result) {
             return result;
         }
     }
@@ -55,8 +56,9 @@ s32 func_80115A24(OSPfs *pak) {
     pak->inode_table = 8;
     pak->minode_table = 8 + pak->banks * 8;
     pak->dir_table = pak->minode_table + pak->banks * 8;
-    return pakReadPage(pak->queue, pak->channel, 7, pak->label);
+    result = pakReadPage(pak->queue, pak->channel, 7, pak->label);
+    if (result) {
+        return result;
+    }
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_80115A24);
-#endif

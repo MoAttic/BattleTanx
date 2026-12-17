@@ -1,14 +1,16 @@
-#include "include_asm.h"
+#include <ultra64.h>
 
-#ifdef NON_MATCHING
 #include "sdk/audio_filters.h"
 
-Acmd *audioAuxPull(AudioBufferList *list, s32 offset, s32 samples, s32 time, Acmd *commands) {
+Acmd *audioAuxPull(AudioBufferList *context, s32 offset, s32 samples, s32 time, Acmd *output) {
+    AudioBufferList *list = context;
     void **buffers = list->buffers;
+    Acmd *commands;
     s32 i;
 
-    aClearBuffer(commands++, AUX_LEFT, samples * 2);
-    aClearBuffer(commands++, AUX_RIGHT, samples * 2);
+    aClearBuffer(output, AUX_LEFT, samples * 2);
+    aClearBuffer(output + 1, AUX_RIGHT, samples * 2);
+    commands = output + 2;
     for (i = 0; i < list->count; i++) {
         AudioSource *source = buffers[i];
 
@@ -16,6 +18,3 @@ Acmd *audioAuxPull(AudioBufferList *list, s32 offset, s32 samples, s32 time, Acm
     }
     return commands;
 }
-#else
-INCLUDE_ASM("span_1000", audioAuxPull);
-#endif

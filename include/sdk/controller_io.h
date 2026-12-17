@@ -25,6 +25,12 @@ typedef struct {
     u8 typeLow, typeHigh, status, end;
 } StatusPacket;
 
+typedef struct {
+    u8 dummy, tx, rx, command;
+    u16 address;
+    u8 data[32], crc;
+} PakPacket;
+
 extern s32 D_auto_803C6290[];
 extern s32 D_auto_80145D70;
 extern OSMesgQueue D_auto_803C4DE8;
@@ -41,7 +47,7 @@ s32 func_80116EE0(OSPfs *pak);
 s32 pakVerifyId(OSPfs *pak);
 s32 pakTransferInode(OSPfs *pak, u16 *inode, u8 direction, u8 bank);
 s32 pakSumBytes(const u8 *bytes, s32 count);
-s32 pakReadPage(OSMesgQueue *queue, s32 channel, s32 page, void *buffer);
+s32 pakReadPage(OSMesgQueue *queue, s32 channel, u16 page, void *buffer);
 s32 pakWritePage(OSMesgQueue *queue, s32 channel, u16 page, void *buffer, s32 force);
 void pakPackWrite(s32 channel, u16 page, const u8 *source);
 void pakPackRead(s32 channel, u16 page);

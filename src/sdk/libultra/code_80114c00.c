@@ -61,7 +61,7 @@ s32 func_80114C00(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension, s3
             continue;
         }
         if (!started) {
-            entry.first = (bank << 8) | first;
+            entry.first.value = (bank << 8) | first;
         } else {
             previous[last] = (bank << 8) | first;
             result = pakTransferInode(pak, previous, OS_WRITE, prevBank);

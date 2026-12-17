@@ -1,11 +1,9 @@
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include "sdk/device_state.h"
 
 void osCreateThread(OSThread *thread, OSId id, void (*entry)(void *),
                     void *argument, void *stack, OSPri priority) {
-    u32 mask;
+    register u32 mask;
+    u32 interrupts;
 
     thread->id = id;
     thread->priority = priority;
@@ -15,8 +13,9 @@ void osCreateThread(OSThread *thread, OSId id, void (*entry)(void *),
     thread->context.a0 = (s32)argument;
     thread->context.sp = (s64)(s32)stack - 16;
     thread->context.ra = (s32)__osCleanupThread;
+    interrupts = OS_IM_ALL;
     thread->context.sr = 0xFF03;
-    thread->context.rcp = 0x3F;
+    thread->context.rcp = (interrupts & 0x3F0000) >> 16;
     thread->context.fpcsr = 0x01000800;
     thread->fp = 0;
     thread->state = OS_STATE_STOPPED;
@@ -27,6 +26,3 @@ void osCreateThread(OSThread *thread, OSId id, void (*entry)(void *),
     D_auto_801460FC = thread;
     __osRestoreInt(mask);
 }
-#else
-INCLUDE_ASM("span_1000", osCreateThread);
-#endif

@@ -1,22 +1,17 @@
-#ifdef NON_MATCHING
-#include "ultra64.h"
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#endif
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include "sdk/pak_directory.h"
 
 s32 func_80116110(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension) {
+    s32 index, i, result;
+    u16 inode[128];
     PakEntry entry;
-    u16 inode[128], link, sum = 0;
-    s32 result, i, index;
-    u8 bank;
+    u16 sum = 0;
+    PakPage link;
+    u8 page, bank;
 
-    if (!company || !game || !(pak->status & 1)) {
+    if (!company || !game) {
+        return PFS_ERR_INVALID;
+    }
+    if (!(pak->status & 1)) {
         return 5;
     }
     if (pakVerifyId(pak) == 2) {
@@ -30,110 +25,104 @@ s32 func_80116110(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension) {
         }
     }
     result = func_80118410(pak, company, game, name, extension, &index);
-    if (result || index == -1) {
-        return result ? result : 5;
+    if (result) {
+        return result;
+    }
+    if (index == -1) {
+        return PFS_ERR_INVALID;
     }
     result = pakReadPage(pak->queue, pak->channel, pak->dir_table + index, &entry);
     if (result) {
         return result;
     }
-    link = entry.first;
-    for (;;) {
-        bank = link >> 8;
-        if (bank >= pak->banks) {
-            return 3;
-        }
-        result = pakTransferInode(pak, inode, 0, bank);
+    page = entry.first.parts.index;
+    bank = entry.first.parts.bank;
+    while (bank < pak->banks) {
+        result = pakTransferInode(pak, inode, OS_READ, bank);
         if (result) {
             return result;
         }
-        result = func_801163F0(pak, inode, (u8)link, &sum, bank, &link, 1);
+        result = func_801163F0(pak, inode, page, &sum, bank, &link.value, 1);
         if (result) {
             return result;
         }
-        result = pakTransferInode(pak, inode, 1, bank);
-        if (result || link == 1) {
+        result = pakTransferInode(pak, inode, OS_WRITE, bank);
+        if (result) {
+            return result;
+        }
+        if (link.value == 1) {
             break;
         }
+        bank = link.parts.bank;
+        page = link.parts.index;
     }
-    if (result) {
-        return result;
+    if (bank >= pak->banks) {
+        return PFS_ERR_INCONSISTENT;
     }
-    entry.game = entry.company = entry.first = entry.checksum = entry.status = 0;
+    entry.game = 0;
+    entry.company = 0;
+    entry.first.value = 0;
+    entry.checksum = 0;
     for (i = 0; i < 16; i++) {
         entry.name[i] = 0;
     }
     for (i = 0; i < 4; i++) {
         entry.extension[i] = 0;
     }
-    return pakWritePage(pak->queue, pak->channel, pak->dir_table + index, &entry, 0);
+    entry.status = 0;
+    result = pakWritePage(pak->queue, pak->channel, pak->dir_table + index, &entry, 0);
+    return result;
 }
-#else
-INCLUDE_ASM("span_1000", func_80116110);
-#endif
-#ifdef NON_MATCHING
-#include "sdk/pak_directory.h"
 
 s32 func_801163F0(OSPfs *pak, u16 *inode, u8 page, u16 *sum, u8 bank, u16 *next, s32 release) {
-    u16 link = inode[page];
-    s32 start = (link == 1 ? bank : link >> 8) ? 1 : pak->inode_start_page;
-    s32 result;
+    PakPage link;
+    PakPage previous;
+    s32 result = 0;
+    s32 start;
 
-    if (link != 1 && (u8)link < start) {
-        return 3;
+    link = ((PakPage *)inode)[page];
+    if (link.value != 1) {
+        if (link.parts.bank > 0) {
+            start = 1;
+        } else {
+            start = pak->inode_start_page;
+        }
+    } else {
+        if (bank > 0) {
+            start = 1;
+        } else {
+            start = pak->inode_start_page;
+        }
     }
-    *next = link;
+    if (link.parts.index < start && link.value != 1) {
+        return PFS_ERR_INCONSISTENT;
+    }
+    *(PakPage *)next = link;
     if (release == 1) {
         inode[page] = 3;
     }
     result = pakSumPage(pak, page, sum, bank);
-    if (result || link == 1) {
-        return result;
-    }
-    while (link >= pak->inode_start_page) {
-        page = (u8)link;
-        link = inode[page];
-        inode[page] = 3;
-        result = pakSumPage(pak, page, sum, bank);
-        if (result) {
-            return result;
-        }
-        if ((link >> 8) != bank) {
-            break;
-        }
-    }
-    if (link >= pak->inode_start_page) {
-        inode[(u8)link] = 3;
-    }
-    *next = link;
-    return 0;
-}
-#else
-INCLUDE_ASM("span_1000", func_801163F0);
-#endif
-#ifdef NON_MATCHING
-s32 pakSumPage(OSPfs *pak, u8 page, u16 *sum, u8 bank) {
-    u8 block[32];
-    s32 result;
-    s32 i;
-
-    pak->activebank = bank;
-    result = pakSelectBank(pak);
     if (result) {
         return result;
     }
-    for (i = 0; i < 8; i++) {
-        result = pakReadPage(pak->queue, pak->channel, page * 8 + i, block);
+    if (link.value == 1) {
+        return 0;
+    }
+    while (link.value >= pak->inode_start_page) {
+        previous = link;
+        link = ((PakPage *)inode)[link.parts.index];
+        inode[previous.parts.index] = 3;
+        result = pakSumPage(pak, previous.parts.index, sum, bank);
         if (result) {
-            pak->activebank = 0;
-            pakSelectBank(pak);
             return result;
         }
-        *sum += pakSumBytes(block, sizeof(block));
+        if (link.parts.bank != bank) {
+            break;
+        }
     }
-    pak->activebank = 0;
-    return pakSelectBank(pak);
+    if (link.value >= pak->inode_start_page) {
+        inode[link.parts.index] = 3;
+    }
+    *(PakPage *)next = link;
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", pakSumPage);
-#endif

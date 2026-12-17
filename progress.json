@@ -5,8 +5,8 @@
  "versions": [
   {
    "code": {
-    "exact": 220600,
-    "fuzzy": 473508,
+    "exact": 232536,
+    "fuzzy": 461572,
     "total": 718160,
     "unmatched": 11304
    },
@@ -15,8 +15,8 @@
     "total": 142064
    },
    "functions": {
-    "exact": 1238,
-    "fuzzy": 494,
+    "exact": 1272,
+    "fuzzy": 460,
     "total": 1736,
     "unmatched": 4
    },
@@ -30,7 +30,7 @@
    "plugin": "n64",
    "size": 8388608,
    "units": {
-    "total": 400,
+    "total": 413,
     "unmapped": 0
    },
    "version": "us"

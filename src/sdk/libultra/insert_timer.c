@@ -1,16 +1,16 @@
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include "sdk/device_state.h"
 
 OSTime __osInsertTimer(OSTimer *timer) {
-    u32 mask = __osDisableInt();
-    OSTimer *next = D_80146110->next;
-    OSTime remaining = timer->value;
+    OSTimer *next;
+    OSTime remaining;
+    u32 mask;
 
-    while (next != D_80146110 && remaining > next->value) {
+    mask = __osDisableInt();
+    next = D_80146110->next;
+    remaining = timer->value;
+
+    for (; next != D_80146110 && remaining > next->value; next = next->next) {
         remaining -= next->value;
-        next = next->next;
     }
     timer->value = remaining;
     if (next != D_80146110) {
@@ -23,6 +23,3 @@ OSTime __osInsertTimer(OSTimer *timer) {
     __osRestoreInt(mask);
     return remaining;
 }
-#else
-INCLUDE_ASM("span_1000", __osInsertTimer);
-#endif

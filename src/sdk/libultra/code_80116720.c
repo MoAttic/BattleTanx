@@ -1,15 +1,17 @@
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
 #include "sdk/pak_directory.h"
 
 s32 func_80116720(OSPfs *pak, s32 index, OSPfsState *state) {
+    s32 result, pages;
+    PakPage inode[128];
     PakEntry entry;
-    u16 inode[128], link;
-    s32 result, i, pages = 0;
-    u8 bank;
+    PakPage link;
+    s32 i;
+    u8 bank, page;
 
-    if (index < 0 || index >= pak->dir_size || !(pak->status & 1)) {
+    if (index >= pak->dir_size || index < 0) {
+        return PFS_ERR_INVALID;
+    }
+    if (!(pak->status & 1)) {
         return 5;
     }
     if (pakVerifyId(pak) == 2) {
@@ -29,26 +31,34 @@ s32 func_80116720(OSPfs *pak, s32 index, OSPfsState *state) {
     if (!entry.company || !entry.game) {
         return 5;
     }
-    link = entry.first;
-    if (link < pak->inode_start_page) {
-        return 3;
+    if (entry.first.value < pak->inode_start_page) {
+        return PFS_ERR_INCONSISTENT;
     }
-    while (link >= pak->inode_start_page) {
-        bank = link >> 8;
-        if (bank >= pak->banks) {
-            return 3;
-        }
-        result = pakTransferInode(pak, inode, OS_READ, bank);
+    pages = 0;
+    page = entry.first.parts.index;
+    bank = entry.first.parts.bank;
+    while (bank < pak->banks) {
+        result = pakTransferInode(pak, (u16 *)inode, OS_READ, bank);
         if (result) {
             return result;
         }
-        do {
-            link = inode[(u8)link];
+        link = inode[page];
+        pages++;
+        while (link.value >= pak->inode_start_page) {
             pages++;
-        } while (link >= pak->inode_start_page && (link >> 8) == bank);
+            link = inode[link.parts.index];
+            if (link.parts.bank != bank) {
+                bank = link.parts.bank;
+                page = link.parts.index;
+                break;
+            }
+        }
+        if (link.value == 1) {
+            break;
+        }
     }
-    if (link != 1) {
-        return 3;
+    if (link.value != 1) {
+        return PFS_ERR_INCONSISTENT;
     }
     state->file_size = pages << 8;
     state->company_code = entry.company;
@@ -61,6 +71,3 @@ s32 func_80116720(OSPfs *pak, s32 index, OSPfsState *state) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", func_80116720);
-#endif

@@ -79,17 +79,3 @@ void func_80113460(f32 arg0[4][4], f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 a
 #else
 INCLUDE_ASM("span_1000", func_80113460);
 #endif
-
-#ifdef NON_MATCHING
-void func_80113718(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9) {
-    struct {
-        s32 sp30;
-        u8 reserved34[0x3C];
-    } local;
-
-    func_80113460(&local.sp30, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
-    matrixPackFixed(&local.sp30, arg0);
-}
-#else
-INCLUDE_ASM("span_1000", func_80113718);
-#endif

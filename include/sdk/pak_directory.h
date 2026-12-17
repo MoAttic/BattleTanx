@@ -3,10 +3,17 @@
 
 #include "sdk/controller_io.h"
 
+typedef union {
+    u16 value;
+    struct {
+        u8 bank, index;
+    } parts;
+} PakPage;
+
 typedef struct PakEntry {
     u32 game;
     u16 company;
-    u16 first;
+    PakPage first;
     u8 status;
     u8 reserved;
     u16 checksum;
@@ -14,6 +21,16 @@ typedef struct PakEntry {
     u8 name[16];
 } PakEntry;
 
+typedef struct PakReferenceMap {
+    u16 inode[128];
+    u8 bank;
+    u8 sources[256];
+} PakReferenceMap;
+
+s32 func_80115A24(OSPfs *);
+s32 pakFollowPage(OSPfs *, u8 *, u16 *, u16 *);
+s32 func_801175A4(OSPfs *, PakReferenceMap *);
+s32 func_80117758(OSPfs *, PakPage, PakReferenceMap *);
 s32 pakSelectBank(OSPfs *);
 s32 func_80118410(OSPfs *, u16, u32, u8 *, u8 *, s32 *);
 s32 func_801163F0(OSPfs *, u16 *, u8, u16 *, u8, u16 *, s32);

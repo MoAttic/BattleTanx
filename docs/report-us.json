@@ -1,22 +1,22 @@
 {
   "version": 2,
   "measures": {
-    "fuzzy_match_percent": 55.2619,
+    "fuzzy_match_percent": 56.8081,
     "total_code": "705412",
-    "matched_code": "220600",
-    "matched_code_percent": 31.2725,
+    "matched_code": "232536",
+    "matched_code_percent": 32.9646,
     "total_data": "142064",
     "matched_data": "0",
     "matched_data_percent": 0.0,
     "total_functions": 1736,
-    "matched_functions": 1238,
-    "matched_functions_percent": 71.3134,
-    "complete_code": "110008",
-    "complete_code_percent": 15.5949,
+    "matched_functions": 1272,
+    "matched_functions_percent": 73.2719,
+    "complete_code": "121944",
+    "complete_code_percent": 17.2869,
     "complete_data": "0",
     "complete_data_percent": 0.0,
-    "total_units": 400,
-    "complete_units": 247
+    "total_units": 413,
+    "complete_units": 274
   },
   "units": [
     {
@@ -17010,7 +17010,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_801106A0.c",
+      "name": "sdk/libultra/code_801106a0.c",
       "measures": {
         "fuzzy_match_percent": 7.7868,
         "total_code": "512",
@@ -17065,7 +17065,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_801106A0.c",
+        "source_path": "src/sdk/libultra/code_801106a0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -17110,7 +17110,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_80110C00.c",
+      "name": "sdk/libultra/code_80110c00.c",
       "measures": {
         "fuzzy_match_percent": 14.4578,
         "total_code": "160",
@@ -17141,14 +17141,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_80110C00.c",
+        "source_path": "src/sdk/libultra/code_80110c00.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80110CA0.c",
+      "name": "sdk/libultra/code_80110ca0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "132",
@@ -17179,14 +17179,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80110CA0.c",
+        "source_path": "src/sdk/libultra/code_80110ca0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80110CA0_80110D24.c",
+      "name": "sdk/libultra/code_80110ca0_80110d24.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "44",
@@ -17217,14 +17217,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80110CA0_80110D24.c",
+        "source_path": "src/sdk/libultra/code_80110ca0_80110d24.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80110D50.c",
+      "name": "sdk/libultra/code_80110d50.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "48",
@@ -17255,7 +17255,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80110D50.c",
+        "source_path": "src/sdk/libultra/code_80110d50.c",
         "progress_categories": [
           "sdk"
         ]
@@ -17384,7 +17384,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_80110FE0.c",
+      "name": "sdk/libultra/code_80110fe0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "456",
@@ -17423,14 +17423,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80110FE0.c",
+        "source_path": "src/sdk/libultra/code_80110fe0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libm/code_801113A0.c",
+      "name": "sdk/libm/code_801113a0.c",
       "measures": {
         "fuzzy_match_percent": 9.5808,
         "total_code": "368",
@@ -17461,7 +17461,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libm/code_801113A0.c",
+        "source_path": "src/sdk/libm/code_801113a0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -17508,35 +17508,35 @@
     {
       "name": "sdk/libultra/code_80111540.c",
       "measures": {
-        "fuzzy_match_percent": 7.2464,
+        "fuzzy_match_percent": 100.0,
         "total_code": "336",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "336",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "336",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "osCreateThread",
           "size": "336",
-          "fuzzy_match_percent": 7.2464,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148603200"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "src/sdk/libultra/code_80111540.c",
         "progress_categories": [
           "sdk"
@@ -17649,7 +17649,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_80111DBC.c",
+      "name": "sdk/libultra/code_80111dbc.c",
       "measures": {
         "fuzzy_match_percent": 23.1169,
         "total_code": "88",
@@ -17688,14 +17688,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_80111DBC.c",
+        "source_path": "src/sdk/libultra/code_80111dbc.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80111FA0.c",
+      "name": "sdk/libultra/code_80111fa0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "256",
@@ -17726,14 +17726,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80111FA0.c",
+        "source_path": "src/sdk/libultra/code_80111fa0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_801120A0.c",
+      "name": "sdk/libultra/code_801120a0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "144",
@@ -17764,7 +17764,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_801120A0.c",
+        "source_path": "src/sdk/libultra/code_801120a0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -17811,35 +17811,35 @@
     {
       "name": "sdk/libultra/code_80112140.c",
       "measures": {
-        "fuzzy_match_percent": 4.7619,
+        "fuzzy_match_percent": 100.0,
         "total_code": "96",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "96",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "96",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "audioHeapAllocate",
           "size": "96",
-          "fuzzy_match_percent": 4.7619,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148606272"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "src/sdk/libultra/code_80112140.c",
         "progress_categories": [
           "sdk"
@@ -17847,7 +17847,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_801121A0.c",
+      "name": "sdk/libultra/code_801121a0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -17878,14 +17878,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_801121A0.c",
+        "source_path": "src/sdk/libultra/code_801121a0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_801121E0.c",
+      "name": "sdk/libultra/code_801121e0.c",
       "measures": {
         "fuzzy_match_percent": 23.8267,
         "total_code": "656",
@@ -17916,7 +17916,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_801121E0.c",
+        "source_path": "src/sdk/libultra/code_801121e0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -18113,7 +18113,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_801125F0.c",
+      "name": "sdk/libultra/code_801125f0.c",
       "measures": {
         "fuzzy_match_percent": 5.6168,
         "total_code": "1932",
@@ -18152,7 +18152,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_801125F0.c",
+        "source_path": "src/sdk/libultra/code_801125f0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -18197,7 +18197,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_80112E70.c",
+      "name": "sdk/libultra/code_80112e70.c",
       "measures": {
         "fuzzy_match_percent": 4.9383,
         "total_code": "560",
@@ -18228,14 +18228,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_80112E70.c",
+        "source_path": "src/sdk/libultra/code_80112e70.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_801130A0.c",
+      "name": "sdk/libultra/code_801130a0.c",
       "measures": {
         "fuzzy_match_percent": 16.0,
         "total_code": "256",
@@ -18266,14 +18266,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_801130A0.c",
+        "source_path": "src/sdk/libultra/code_801130a0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_801131A0.c",
+      "name": "sdk/libultra/code_801131a0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "408",
@@ -18352,7 +18352,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_801131A0.c",
+        "source_path": "src/sdk/libultra/code_801131a0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -18445,14 +18445,14 @@
     {
       "name": "sdk/libultra/code_80113460.c",
       "measures": {
-        "fuzzy_match_percent": 11.3327,
-        "total_code": "816",
+        "fuzzy_match_percent": 9.0426,
+        "total_code": "696",
         "matched_code": "0",
         "matched_code_percent": 0.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "matched_functions": 0,
         "matched_functions_percent": 0.0,
         "complete_code": "0",
@@ -18470,19 +18470,49 @@
           "metadata": {
             "virtual_address": "2148611168"
           }
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/sdk/libultra/code_80113460.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
+      "name": "sdk/libultra/view_matrix_fixed.c",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "120",
+        "matched_code": "120",
+        "matched_code_percent": 100.0,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "120",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "functions": [
         {
           "name": "func_80113718",
           "size": "120",
-          "fuzzy_match_percent": 24.6154,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148611864"
           }
         }
       ],
       "metadata": {
-        "complete": false,
-        "source_path": "src/sdk/libultra/code_80113460.c",
+        "complete": true,
+        "source_path": "src/sdk/libultra/view_matrix_fixed.c",
         "progress_categories": [
           "sdk"
         ]
@@ -18527,30 +18557,30 @@
       }
     },
     {
-      "name": "sdk/libultra/code_801137F0.c",
+      "name": "sdk/libultra/code_801137f0.c",
       "measures": {
-        "fuzzy_match_percent": 4.888,
+        "fuzzy_match_percent": 100.0,
         "total_code": "1568",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "1568",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 4,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 4,
+        "matched_functions_percent": 100.0,
+        "complete_code": "1568",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "func_801137F0",
           "size": "360",
-          "fuzzy_match_percent": 4.0,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148612080"
           }
@@ -18558,7 +18588,7 @@
         {
           "name": "func_80113958",
           "size": "364",
-          "fuzzy_match_percent": 3.9604,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148612440"
           }
@@ -18566,7 +18596,7 @@
         {
           "name": "func_80113AC4",
           "size": "380",
-          "fuzzy_match_percent": 4.0816,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148612804"
           }
@@ -18574,45 +18604,45 @@
         {
           "name": "func_80113C40",
           "size": "464",
-          "fuzzy_match_percent": 6.9652,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148613184"
           }
         }
       ],
       "metadata": {
-        "complete": false,
-        "source_path": "src/sdk/libultra/code_801137F0.c",
+        "complete": true,
+        "source_path": "src/sdk/libultra/code_801137f0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80113E10.c",
+      "name": "sdk/libultra/code_80113e10.c",
       "measures": {
-        "fuzzy_match_percent": 5.7594,
+        "fuzzy_match_percent": 100.0,
         "total_code": "1808",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "1808",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 4,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 4,
+        "matched_functions_percent": 100.0,
+        "complete_code": "1808",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "pakWritePage",
           "size": "516",
-          "fuzzy_match_percent": 4.6083,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148613648"
           }
@@ -18620,7 +18650,7 @@
         {
           "name": "pakPackWrite",
           "size": "380",
-          "fuzzy_match_percent": 5.3333,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148614164"
           }
@@ -18628,7 +18658,7 @@
         {
           "name": "pakReadPage",
           "size": "540",
-          "fuzzy_match_percent": 7.2727,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148614544"
           }
@@ -18636,15 +18666,15 @@
         {
           "name": "pakPackRead",
           "size": "372",
-          "fuzzy_match_percent": 5.5944,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148615084"
           }
         }
       ],
       "metadata": {
-        "complete": false,
-        "source_path": "src/sdk/libultra/code_80113E10.c",
+        "complete": true,
+        "source_path": "src/sdk/libultra/code_80113e10.c",
         "progress_categories": [
           "sdk"
         ]
@@ -18689,7 +18719,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_80114520_801145D0.c",
+      "name": "sdk/libultra/code_80114520_801145d0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "208",
@@ -18720,14 +18750,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80114520_801145D0.c",
+        "source_path": "src/sdk/libultra/code_80114520_801145d0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80114520_801146A0.c",
+      "name": "sdk/libultra/code_80114520_801146a0.c",
       "measures": {
         "fuzzy_match_percent": 4.3011,
         "total_code": "256",
@@ -18758,14 +18788,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_80114520_801146A0.c",
+        "source_path": "src/sdk/libultra/code_80114520_801146a0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80114520_801147A0.c",
+      "name": "sdk/libultra/code_80114520_801147a0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "184",
@@ -18804,7 +18834,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80114520_801147A0.c",
+        "source_path": "src/sdk/libultra/code_80114520_801147a0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -18925,7 +18955,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_80114C00.c",
+      "name": "sdk/libultra/code_80114c00.c",
       "measures": {
         "fuzzy_match_percent": 2.0362,
         "total_code": "1768",
@@ -18964,7 +18994,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_80114C00.c",
+        "source_path": "src/sdk/libultra/code_80114c00.c",
         "progress_categories": [
           "sdk"
         ]
@@ -19009,7 +19039,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_801153B0.c",
+      "name": "sdk/libultra/code_801153b0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "196",
@@ -19048,14 +19078,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_801153B0.c",
+        "source_path": "src/sdk/libultra/code_801153b0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_801153B0_80115474.c",
+      "name": "sdk/libultra/code_801153b0_80115474.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1456",
@@ -19094,52 +19124,52 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_801153B0_80115474.c",
+        "source_path": "src/sdk/libultra/code_801153b0_80115474.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_801153B0_80115A24.c",
+      "name": "sdk/libultra/code_801153b0_80115a24.c",
       "measures": {
-        "fuzzy_match_percent": 13.4921,
+        "fuzzy_match_percent": 100.0,
         "total_code": "604",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "604",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "604",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "func_80115A24",
           "size": "604",
-          "fuzzy_match_percent": 13.4921,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148620836"
           }
         }
       ],
       "metadata": {
-        "complete": false,
-        "source_path": "src/sdk/libultra/code_801153B0_80115A24.c",
+        "complete": true,
+        "source_path": "src/sdk/libultra/code_801153b0_80115a24.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_801153B0_80115C80.c",
+      "name": "sdk/libultra/code_801153b0_80115c80.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "252",
@@ -19170,14 +19200,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_801153B0_80115C80.c",
+        "source_path": "src/sdk/libultra/code_801153b0_80115c80.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_801153B0_80115D7C.c",
+      "name": "sdk/libultra/code_801153b0_80115d7c.c",
       "measures": {
         "fuzzy_match_percent": 7.855,
         "total_code": "800",
@@ -19208,7 +19238,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_801153B0_80115D7C.c",
+        "source_path": "src/sdk/libultra/code_801153b0_80115d7c.c",
         "progress_categories": [
           "sdk"
         ]
@@ -19255,28 +19285,28 @@
     {
       "name": "sdk/libultra/code_80116110.c",
       "measures": {
-        "fuzzy_match_percent": 6.3745,
-        "total_code": "1552",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1304",
+        "matched_code": "1304",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
-        "total_functions": 3,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "total_functions": 2,
+        "matched_functions": 2,
+        "matched_functions_percent": 100.0,
+        "complete_code": "1304",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "func_80116110",
           "size": "736",
-          "fuzzy_match_percent": 6.8111,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148622608"
           }
@@ -19284,23 +19314,53 @@
         {
           "name": "func_801163F0",
           "size": "568",
-          "fuzzy_match_percent": 4.7619,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148623344"
           }
-        },
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "source_path": "src/sdk/libultra/code_80116110.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
+      "name": "sdk/libultra/pak_sum_page.c",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "248",
+        "matched_code": "248",
+        "matched_code_percent": 100.0,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "248",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "functions": [
         {
           "name": "pakSumPage",
           "size": "248",
-          "fuzzy_match_percent": 8.7719,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148623912"
           }
         }
       ],
       "metadata": {
-        "complete": false,
-        "source_path": "src/sdk/libultra/code_80116110.c",
+        "complete": true,
+        "source_path": "src/sdk/libultra/pak_sum_page.c",
         "progress_categories": [
           "sdk"
         ]
@@ -19309,35 +19369,35 @@
     {
       "name": "sdk/libultra/code_80116720.c",
       "measures": {
-        "fuzzy_match_percent": 12.2581,
+        "fuzzy_match_percent": 100.0,
         "total_code": "752",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "752",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "752",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "func_80116720",
           "size": "752",
-          "fuzzy_match_percent": 12.2581,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148624160"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "src/sdk/libultra/code_80116720.c",
         "progress_categories": [
           "sdk"
@@ -19383,7 +19443,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_80116B60.c",
+      "name": "sdk/libultra/code_80116b60.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "272",
@@ -19414,14 +19474,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80116B60.c",
+        "source_path": "src/sdk/libultra/code_80116b60.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80116C70.c",
+      "name": "sdk/libultra/code_80116c70.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "624",
@@ -19452,23 +19512,23 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80116C70.c",
+        "source_path": "src/sdk/libultra/code_80116c70.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80116EE0.c",
+      "name": "sdk/libultra/code_80116ee0.c",
       "measures": {
-        "fuzzy_match_percent": 5.4834,
-        "total_code": "3072",
+        "fuzzy_match_percent": 7.0822,
+        "total_code": "1732",
         "matched_code": "0",
         "matched_code_percent": 0.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 1,
         "matched_functions": 0,
         "matched_functions_percent": 0.0,
         "complete_code": "0",
@@ -19482,39 +19542,129 @@
         {
           "name": "func_80116EE0",
           "size": "1732",
-          "fuzzy_match_percent": 3.4532,
+          "fuzzy_match_percent": 7.0822,
           "metadata": {
             "virtual_address": "2148626144"
           }
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/sdk/libultra/code_80116ee0.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
+      "name": "sdk/libultra/pak_map_references.c",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "436",
+        "matched_code": "436",
+        "matched_code_percent": 100.0,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "436",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "functions": [
         {
           "name": "func_801175A4",
           "size": "436",
-          "fuzzy_match_percent": 6.2176,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148627876"
           }
-        },
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "source_path": "src/sdk/libultra/pak_map_references.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
+      "name": "sdk/libultra/pak_count_references.c",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "488",
+        "matched_code": "488",
+        "matched_code_percent": 100.0,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "488",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "functions": [
         {
           "name": "func_80117758",
           "size": "488",
-          "fuzzy_match_percent": 3.7915,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148628312"
           }
-        },
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "source_path": "src/sdk/libultra/pak_count_references.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
+      "name": "sdk/libultra/pak_detect.c",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "416",
+        "matched_code": "416",
+        "matched_code_percent": 100.0,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "416",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "functions": [
         {
           "name": "func_80117940",
           "size": "416",
-          "fuzzy_match_percent": 15.1515,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148628800"
           }
         }
       ],
       "metadata": {
-        "complete": false,
-        "source_path": "src/sdk/libultra/code_80116EE0.c",
+        "complete": true,
+        "source_path": "src/sdk/libultra/pak_detect.c",
         "progress_categories": [
           "sdk"
         ]
@@ -19597,56 +19747,48 @@
       }
     },
     {
-      "name": "sdk/libultra/code_80117CB0.c",
+      "name": "sdk/libultra/pak_follow_page.c",
       "measures": {
-        "fuzzy_match_percent": 8.9258,
-        "total_code": "1280",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "fuzzy_match_percent": 100.0,
+        "total_code": "252",
+        "matched_code": "252",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "252",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "pakFollowPage",
           "size": "252",
-          "fuzzy_match_percent": 10.3448,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148629680"
-          }
-        },
-        {
-          "name": "func_80117DAC",
-          "size": "1028",
-          "fuzzy_match_percent": 8.5779,
-          "metadata": {
-            "virtual_address": "2148629932"
           }
         }
       ],
       "metadata": {
-        "complete": false,
-        "source_path": "src/sdk/libultra/code_80117CB0.c",
+        "complete": true,
+        "source_path": "src/sdk/libultra/pak_follow_page.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_801181B0.c",
+      "name": "sdk/libultra/code_80117cb0.c",
       "measures": {
-        "fuzzy_match_percent": 13.4387,
-        "total_code": "608",
+        "fuzzy_match_percent": 11.2613,
+        "total_code": "1028",
         "matched_code": "0",
         "matched_code_percent": 0.0,
         "total_data": "0",
@@ -19664,17 +19806,55 @@
       },
       "functions": [
         {
+          "name": "func_80117DAC",
+          "size": "1028",
+          "fuzzy_match_percent": 11.2613,
+          "metadata": {
+            "virtual_address": "2148629932"
+          }
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/sdk/libultra/code_80117cb0.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
+      "name": "sdk/libultra/code_801181b0.c",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "608",
+        "matched_code": "608",
+        "matched_code_percent": 100.0,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "608",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "functions": [
+        {
           "name": "func_801181B0",
           "size": "608",
-          "fuzzy_match_percent": 13.4387,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148630960"
           }
         }
       ],
       "metadata": {
-        "complete": false,
-        "source_path": "src/sdk/libultra/code_801181B0.c",
+        "complete": true,
+        "source_path": "src/sdk/libultra/code_801181b0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -19683,35 +19863,35 @@
     {
       "name": "sdk/libultra/code_80118410.c",
       "measures": {
-        "fuzzy_match_percent": 11.4833,
+        "fuzzy_match_percent": 100.0,
         "total_code": "448",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "448",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "448",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "func_80118410",
           "size": "448",
-          "fuzzy_match_percent": 11.4833,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148631568"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "src/sdk/libultra/code_80118410.c",
         "progress_categories": [
           "sdk"
@@ -19719,7 +19899,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_801185D0.c",
+      "name": "sdk/libultra/code_801185d0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "272",
@@ -19750,14 +19930,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_801185D0.c",
+        "source_path": "src/sdk/libultra/code_801185d0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_801186E0.c",
+      "name": "sdk/libultra/code_801186e0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "384",
@@ -19796,7 +19976,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_801186E0.c",
+        "source_path": "src/sdk/libultra/code_801186e0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -19841,7 +20021,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_801189F0.c",
+      "name": "sdk/libultra/code_801189f0.c",
       "measures": {
         "fuzzy_match_percent": 30.7692,
         "total_code": "256",
@@ -19872,14 +20052,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_801189F0.c",
+        "source_path": "src/sdk/libultra/code_801189f0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80118AF0.c",
+      "name": "sdk/libultra/code_80118af0.c",
       "measures": {
         "fuzzy_match_percent": 14.7448,
         "total_code": "1168",
@@ -19910,7 +20090,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_80118AF0.c",
+        "source_path": "src/sdk/libultra/code_80118af0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -20207,7 +20387,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_801193E0.c",
+      "name": "sdk/libultra/code_801193e0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "336",
@@ -20238,7 +20418,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_801193E0.c",
+        "source_path": "src/sdk/libultra/code_801193e0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -20283,7 +20463,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_80119530_8011954C.c",
+      "name": "sdk/libultra/code_80119530_8011954c.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "44",
@@ -20330,7 +20510,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80119530_8011954C.c",
+        "source_path": "src/sdk/libultra/code_80119530_8011954c.c",
         "progress_categories": [
           "sdk"
         ]
@@ -20567,7 +20747,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_80119B60.c",
+      "name": "sdk/libultra/code_80119b60.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "212",
@@ -20606,52 +20786,52 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80119B60.c",
+        "source_path": "src/sdk/libultra/code_80119b60.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80119B60_80119C34.c",
+      "name": "sdk/libultra/code_80119b60_80119c34.c",
       "measures": {
-        "fuzzy_match_percent": 21.7391,
+        "fuzzy_match_percent": 100.0,
         "total_code": "180",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "180",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "180",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "func_80119C34",
           "size": "180",
-          "fuzzy_match_percent": 21.7391,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148637748"
           }
         }
       ],
       "metadata": {
-        "complete": false,
-        "source_path": "src/sdk/libultra/code_80119B60_80119C34.c",
+        "complete": true,
+        "source_path": "src/sdk/libultra/code_80119b60_80119c34.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80119B60_80119CE8.c",
+      "name": "sdk/libultra/code_80119b60_80119ce8.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "44",
@@ -20690,68 +20870,128 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80119B60_80119CE8.c",
+        "source_path": "src/sdk/libultra/code_80119b60_80119ce8.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80119B60_80119D14.c",
+      "name": "sdk/libultra/code_80119b60_80119d14.c",
       "measures": {
-        "fuzzy_match_percent": 17.484,
-        "total_code": "604",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "fuzzy_match_percent": 100.0,
+        "total_code": "136",
+        "matched_code": "136",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
-        "total_functions": 3,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "136",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "func_80119D14",
           "size": "136",
-          "fuzzy_match_percent": 16.129,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148637972"
           }
-        },
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "source_path": "src/sdk/libultra/code_80119b60_80119d14.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
+      "name": "sdk/libultra/sequence_release.c",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "300",
+        "matched_code": "300",
+        "matched_code_percent": 100.0,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "300",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "functions": [
         {
           "name": "func_80119D9C",
           "size": "300",
-          "fuzzy_match_percent": 23.8411,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148638108"
           }
-        },
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "source_path": "src/sdk/libultra/sequence_release.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
+      "name": "sdk/libultra/sequence_release_check.c",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "168",
+        "matched_code": "168",
+        "matched_code_percent": 100.0,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "168",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "functions": [
         {
           "name": "func_80119EC8",
           "size": "168",
-          "fuzzy_match_percent": 7.2289,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148638408"
           }
         }
       ],
       "metadata": {
-        "complete": false,
-        "source_path": "src/sdk/libultra/code_80119B60_80119D14.c",
+        "complete": true,
+        "source_path": "src/sdk/libultra/sequence_release_check.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80119B60_80119F70.c",
+      "name": "sdk/libultra/code_80119b60_80119f70.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "112",
@@ -20782,23 +21022,61 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80119B60_80119F70.c",
+        "source_path": "src/sdk/libultra/code_80119b60_80119f70.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80119B60_80119FE0.c",
+      "name": "sdk/libultra/sequence_next_event.c",
       "measures": {
-        "fuzzy_match_percent": 9.6612,
-        "total_code": "340",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "220",
+        "matched_code": "220",
+        "matched_code_percent": 100.0,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "220",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "functions": [
+        {
+          "name": "func_80119FE0",
+          "size": "220",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "virtual_address": "2148638688"
+          }
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "source_path": "src/sdk/libultra/sequence_next_event.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
+      "name": "sdk/libultra/code_80119b60_80119fe0.c",
+      "measures": {
+        "fuzzy_match_percent": 13.7931,
+        "total_code": "120",
         "matched_code": "0",
         "matched_code_percent": 0.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "matched_functions": 0,
         "matched_functions_percent": 0.0,
         "complete_code": "0",
@@ -20810,14 +21088,6 @@
       },
       "functions": [
         {
-          "name": "func_80119FE0",
-          "size": "220",
-          "fuzzy_match_percent": 7.4074,
-          "metadata": {
-            "virtual_address": "2148638688"
-          }
-        },
-        {
           "name": "func_8011A0BC",
           "size": "120",
           "fuzzy_match_percent": 13.7931,
@@ -20828,14 +21098,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_80119B60_80119FE0.c",
+        "source_path": "src/sdk/libultra/code_80119b60_80119fe0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80119B60_8011A134.c",
+      "name": "sdk/libultra/code_80119b60_8011a134.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "72",
@@ -20866,25 +21136,101 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80119B60_8011A134.c",
+        "source_path": "src/sdk/libultra/code_80119b60_8011a134.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80119B60_8011A17C.c",
+      "name": "sdk/libultra/sequence_find_voice.c",
       "measures": {
-        "fuzzy_match_percent": 6.2148,
-        "total_code": "4392",
-        "matched_code": "8",
-        "matched_code_percent": 0.1821,
+        "fuzzy_match_percent": 100.0,
+        "total_code": "116",
+        "matched_code": "116",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
-        "total_functions": 7,
+        "total_functions": 1,
         "matched_functions": 1,
-        "matched_functions_percent": 14.2857,
+        "matched_functions_percent": 100.0,
+        "complete_code": "116",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "functions": [
+        {
+          "name": "func_8011A17C",
+          "size": "116",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "virtual_address": "2148639100"
+          }
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "source_path": "src/sdk/libultra/sequence_find_voice.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
+      "name": "sdk/libultra/sequence_allocate_voice.c",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "112",
+        "matched_code": "112",
+        "matched_code_percent": 100.0,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "112",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "functions": [
+        {
+          "name": "func_8011A1F0",
+          "size": "112",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "virtual_address": "2148639216"
+          }
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "source_path": "src/sdk/libultra/sequence_allocate_voice.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
+      "name": "sdk/libultra/code_80119b60_8011a17c.c",
+      "measures": {
+        "fuzzy_match_percent": 4.9152,
+        "total_code": "3904",
+        "matched_code": "8",
+        "matched_code_percent": 0.2049,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 4,
+        "matched_functions": 1,
+        "matched_functions_percent": 25.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -20893,22 +21239,6 @@
         "complete_units": 0
       },
       "functions": [
-        {
-          "name": "func_8011A17C",
-          "size": "116",
-          "fuzzy_match_percent": 8.1633,
-          "metadata": {
-            "virtual_address": "2148639100"
-          }
-        },
-        {
-          "name": "func_8011A1F0",
-          "size": "112",
-          "fuzzy_match_percent": 37.5,
-          "metadata": {
-            "virtual_address": "2148639216"
-          }
-        },
         {
           "name": "func_8011A260",
           "size": "252",
@@ -20940,19 +21270,49 @@
           "metadata": {
             "virtual_address": "2148641660"
           }
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/sdk/libultra/code_80119b60_8011a17c.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
+      "name": "sdk/libultra/sequence_stop_oscillator.c",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "260",
+        "matched_code": "260",
+        "matched_code_percent": 100.0,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "260",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "functions": [
         {
           "name": "func_8011B1A0",
           "size": "260",
-          "fuzzy_match_percent": 11.3821,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148643232"
           }
         }
       ],
       "metadata": {
-        "complete": false,
-        "source_path": "src/sdk/libultra/code_80119B60_8011A17C.c",
+        "complete": true,
+        "source_path": "src/sdk/libultra/sequence_stop_oscillator.c",
         "progress_categories": [
           "sdk"
         ]
@@ -21035,7 +21395,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_8011B4A0.c",
+      "name": "sdk/libultra/code_8011b4a0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "252",
@@ -21074,7 +21434,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011B4A0.c",
+        "source_path": "src/sdk/libultra/code_8011b4a0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -21195,7 +21555,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_8011B4A0_8011B7BC.c",
+      "name": "sdk/libultra/code_8011b4a0_8011b7bc.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "116",
@@ -21226,7 +21586,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011B4A0_8011B7BC.c",
+        "source_path": "src/sdk/libultra/code_8011b4a0_8011b7bc.c",
         "progress_categories": [
           "sdk"
         ]
@@ -21271,7 +21631,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_8011B8B0.c",
+      "name": "sdk/libultra/code_8011b8b0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -21302,14 +21662,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011B8B0.c",
+        "source_path": "src/sdk/libultra/code_8011b8b0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011B8F0.c",
+      "name": "sdk/libultra/code_8011b8f0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "48",
@@ -21340,14 +21700,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011B8F0.c",
+        "source_path": "src/sdk/libultra/code_8011b8f0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011B920.c",
+      "name": "sdk/libultra/code_8011b920.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -21378,14 +21738,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011B920.c",
+        "source_path": "src/sdk/libultra/code_8011b920.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011B960.c",
+      "name": "sdk/libultra/code_8011b960.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -21416,14 +21776,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011B960.c",
+        "source_path": "src/sdk/libultra/code_8011b960.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011B9A0.c",
+      "name": "sdk/libultra/code_8011b9a0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -21454,14 +21814,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011B9A0.c",
+        "source_path": "src/sdk/libultra/code_8011b9a0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011B9E0.c",
+      "name": "sdk/libultra/code_8011b9e0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "48",
@@ -21492,14 +21852,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011B9E0.c",
+        "source_path": "src/sdk/libultra/code_8011b9e0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011BA10.c",
+      "name": "sdk/libultra/code_8011ba10.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "112",
@@ -21530,7 +21890,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011BA10.c",
+        "source_path": "src/sdk/libultra/code_8011ba10.c",
         "progress_categories": [
           "sdk"
         ]
@@ -21575,7 +21935,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_8011BA90.c",
+      "name": "sdk/libultra/code_8011ba90.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "80",
@@ -21606,7 +21966,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011BA90.c",
+        "source_path": "src/sdk/libultra/code_8011ba90.c",
         "progress_categories": [
           "sdk"
         ]
@@ -21689,7 +22049,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_8011BB90.c",
+      "name": "sdk/libultra/code_8011bb90.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "224",
@@ -21720,7 +22080,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011BB90.c",
+        "source_path": "src/sdk/libultra/code_8011bb90.c",
         "progress_categories": [
           "sdk"
         ]
@@ -21765,7 +22125,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_8011BD50.c",
+      "name": "sdk/libultra/code_8011bd50.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "148",
@@ -21804,14 +22164,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011BD50.c",
+        "source_path": "src/sdk/libultra/code_8011bd50.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011BDE4.c",
+      "name": "sdk/libultra/code_8011bde4.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "44",
@@ -21842,14 +22202,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011BDE4.c",
+        "source_path": "src/sdk/libultra/code_8011bde4.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011BE10.c",
+      "name": "sdk/libultra/code_8011be10.c",
       "measures": {
         "fuzzy_match_percent": 7.6923,
         "total_code": "448",
@@ -21880,7 +22240,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_8011BE10.c",
+        "source_path": "src/sdk/libultra/code_8011be10.c",
         "progress_categories": [
           "sdk"
         ]
@@ -21925,7 +22285,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_8011C080.c",
+      "name": "sdk/libultra/code_8011c080.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "48",
@@ -21956,14 +22316,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011C080.c",
+        "source_path": "src/sdk/libultra/code_8011c080.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011C0B0.c",
+      "name": "sdk/libultra/code_8011c0b0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "160",
@@ -22002,14 +22362,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011C0B0.c",
+        "source_path": "src/sdk/libultra/code_8011c0b0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011C150.c",
+      "name": "sdk/libultra/code_8011c150.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "192",
@@ -22064,52 +22424,52 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011C150.c",
+        "source_path": "src/sdk/libultra/code_8011c150.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011C210.c",
+      "name": "sdk/libultra/code_8011c210.c",
       "measures": {
-        "fuzzy_match_percent": 6.9767,
+        "fuzzy_match_percent": 100.0,
         "total_code": "160",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "160",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "160",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "func_8011C210",
           "size": "160",
-          "fuzzy_match_percent": 6.9767,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148647440"
           }
         }
       ],
       "metadata": {
-        "complete": false,
-        "source_path": "src/sdk/libultra/code_8011C210.c",
+        "complete": true,
+        "source_path": "src/sdk/libultra/code_8011c210.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011C2B0.c",
+      "name": "sdk/libultra/code_8011c2b0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "80",
@@ -22140,14 +22500,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011C2B0.c",
+        "source_path": "src/sdk/libultra/code_8011c2b0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011C300.c",
+      "name": "sdk/libultra/code_8011c300.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "32",
@@ -22178,14 +22538,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011C300.c",
+        "source_path": "src/sdk/libultra/code_8011c300.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011C320.c",
+      "name": "sdk/libultra/code_8011c320.c",
       "measures": {
         "fuzzy_match_percent": 10.8952,
         "total_code": "1808",
@@ -22248,14 +22608,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_8011C320.c",
+        "source_path": "src/sdk/libultra/code_8011c320.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011CA30.c",
+      "name": "sdk/libultra/code_8011ca30.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "112",
@@ -22286,14 +22646,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011CA30.c",
+        "source_path": "src/sdk/libultra/code_8011ca30.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011CAA0.c",
+      "name": "sdk/libultra/code_8011caa0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "96",
@@ -22324,14 +22684,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011CAA0.c",
+        "source_path": "src/sdk/libultra/code_8011caa0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011CB00.c",
+      "name": "sdk/libultra/code_8011cb00.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "96",
@@ -22362,14 +22722,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011CB00.c",
+        "source_path": "src/sdk/libultra/code_8011cb00.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011CB60.c",
+      "name": "sdk/libultra/code_8011cb60.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "80",
@@ -22408,14 +22768,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011CB60.c",
+        "source_path": "src/sdk/libultra/code_8011cb60.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011CBB0.c",
+      "name": "sdk/libultra/code_8011cbb0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "96",
@@ -22446,14 +22806,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011CBB0.c",
+        "source_path": "src/sdk/libultra/code_8011cbb0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011CC10.c",
+      "name": "sdk/libultra/code_8011cc10.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "80",
@@ -22484,14 +22844,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011CC10.c",
+        "source_path": "src/sdk/libultra/code_8011cc10.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011CC60.c",
+      "name": "sdk/libultra/code_8011cc60.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "128",
@@ -22530,14 +22890,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011CC60.c",
+        "source_path": "src/sdk/libultra/code_8011cc60.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011CCE0.c",
+      "name": "sdk/libultra/code_8011cce0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "284",
@@ -22568,7 +22928,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011CCE0.c",
+        "source_path": "src/sdk/libultra/code_8011cce0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -22651,7 +23011,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_8011CFD0.c",
+      "name": "sdk/libultra/code_8011cfd0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "48",
@@ -22682,14 +23042,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011CFD0.c",
+        "source_path": "src/sdk/libultra/code_8011cfd0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011D000.c",
+      "name": "sdk/libultra/code_8011d000.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "144",
@@ -22720,14 +23080,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011D000.c",
+        "source_path": "src/sdk/libultra/code_8011d000.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011D090.c",
+      "name": "sdk/libultra/code_8011d090.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -22758,14 +23118,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011D090.c",
+        "source_path": "src/sdk/libultra/code_8011d090.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011D0D0.c",
+      "name": "sdk/libultra/code_8011d0d0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "12",
@@ -22796,14 +23156,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011D0D0.c",
+        "source_path": "src/sdk/libultra/code_8011d0d0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011D0D0_8011D0E0.c",
+      "name": "sdk/libultra/code_8011d0d0_8011d0e0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "160",
@@ -22842,14 +23202,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011D0D0_8011D0E0.c",
+        "source_path": "src/sdk/libultra/code_8011d0d0_8011d0e0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011D0D0_8011D180.c",
+      "name": "sdk/libultra/code_8011d0d0_8011d180.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "16",
@@ -22880,14 +23240,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011D0D0_8011D180.c",
+        "source_path": "src/sdk/libultra/code_8011d0d0_8011d180.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libm/code_8011D190.c",
+      "name": "sdk/libm/code_8011d190.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "16",
@@ -22918,14 +23278,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libm/code_8011D190.c",
+        "source_path": "src/sdk/libm/code_8011d190.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011D1A0.c",
+      "name": "sdk/libultra/code_8011d1a0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "528",
@@ -22964,7 +23324,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011D1A0.c",
+        "source_path": "src/sdk/libultra/code_8011d1a0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -23009,7 +23369,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_8011D1A0_8011D3DC.c",
+      "name": "sdk/libultra/code_8011d1a0_8011d3dc.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "40",
@@ -23040,14 +23400,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011D1A0_8011D3DC.c",
+        "source_path": "src/sdk/libultra/code_8011d1a0_8011d3dc.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011D1A0_8011D404.c",
+      "name": "sdk/libultra/code_8011d1a0_8011d404.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "76",
@@ -23078,14 +23438,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011D1A0_8011D404.c",
+        "source_path": "src/sdk/libultra/code_8011d1a0_8011d404.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011D450.c",
+      "name": "sdk/libultra/code_8011d450.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "80",
@@ -23116,7 +23476,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011D450.c",
+        "source_path": "src/sdk/libultra/code_8011d450.c",
         "progress_categories": [
           "sdk"
         ]
@@ -23169,7 +23529,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_8011D6D0.c",
+      "name": "sdk/libultra/code_8011d6d0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "8",
@@ -23200,14 +23560,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011D6D0.c",
+        "source_path": "src/sdk/libultra/code_8011d6d0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011D6E0.c",
+      "name": "sdk/libultra/code_8011d6e0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "176",
@@ -23238,7 +23598,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011D6E0.c",
+        "source_path": "src/sdk/libultra/code_8011d6e0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -23283,7 +23643,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_8011D830.c",
+      "name": "sdk/libultra/code_8011d830.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "144",
@@ -23314,14 +23674,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011D830.c",
+        "source_path": "src/sdk/libultra/code_8011d830.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011D8C0.c",
+      "name": "sdk/libultra/code_8011d8c0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "144",
@@ -23352,14 +23712,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011D8C0.c",
+        "source_path": "src/sdk/libultra/code_8011d8c0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011D950.c",
+      "name": "sdk/libultra/code_8011d950.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "176",
@@ -23398,14 +23758,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011D950.c",
+        "source_path": "src/sdk/libultra/code_8011d950.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011DA00.c",
+      "name": "sdk/libultra/code_8011da00.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "144",
@@ -23436,14 +23796,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011DA00.c",
+        "source_path": "src/sdk/libultra/code_8011da00.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011DA90.c",
+      "name": "sdk/libultra/code_8011da90.c",
       "measures": {
         "fuzzy_match_percent": 6.6116,
         "total_code": "240",
@@ -23474,14 +23834,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_8011DA90.c",
+        "source_path": "src/sdk/libultra/code_8011da90.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011DB80.c",
+      "name": "sdk/libultra/code_8011db80.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "128",
@@ -23512,14 +23872,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011DB80.c",
+        "source_path": "src/sdk/libultra/code_8011db80.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011DC00.c",
+      "name": "sdk/libultra/code_8011dc00.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "96",
@@ -23558,7 +23918,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011DC00.c",
+        "source_path": "src/sdk/libultra/code_8011dc00.c",
         "progress_categories": [
           "sdk"
         ]
@@ -23721,35 +24081,35 @@
     {
       "name": "sdk/libultra/aux_pull.c",
       "measures": {
-        "fuzzy_match_percent": 16.2162,
+        "fuzzy_match_percent": 100.0,
         "total_code": "224",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "224",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "224",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "audioAuxPull",
           "size": "224",
-          "fuzzy_match_percent": 16.2162,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148655888"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "src/sdk/libultra/aux_pull.c",
         "progress_categories": [
           "sdk"
@@ -23757,7 +24117,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_8011E3F0.c",
+      "name": "sdk/libultra/code_8011e3f0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "236",
@@ -23804,14 +24164,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011E3F0.c",
+        "source_path": "src/sdk/libultra/code_8011e3f0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011E3F0_8011E4DC.c",
+      "name": "sdk/libultra/code_8011e3f0_8011e4dc.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "136",
@@ -23842,14 +24202,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011E3F0_8011E4DC.c",
+        "source_path": "src/sdk/libultra/code_8011e3f0_8011e4dc.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011E3F0_8011E564.c",
+      "name": "sdk/libultra/code_8011e3f0_8011e564.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "168",
@@ -23880,14 +24240,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011E3F0_8011E564.c",
+        "source_path": "src/sdk/libultra/code_8011e3f0_8011e564.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011E3F0_8011E60C.c",
+      "name": "sdk/libultra/code_8011e3f0_8011e60c.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "164",
@@ -23918,7 +24278,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011E3F0_8011E60C.c",
+        "source_path": "src/sdk/libultra/code_8011e3f0_8011e60c.c",
         "progress_categories": [
           "sdk"
         ]
@@ -23971,7 +24331,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_8011EB90.c",
+      "name": "sdk/libultra/code_8011eb90.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "40",
@@ -24002,14 +24362,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011EB90.c",
+        "source_path": "src/sdk/libultra/code_8011eb90.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011EBB8.c",
+      "name": "sdk/libultra/code_8011ebb8.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "236",
@@ -24040,14 +24400,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011EBB8.c",
+        "source_path": "src/sdk/libultra/code_8011ebb8.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011ECA4.c",
+      "name": "sdk/libultra/code_8011eca4.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "224",
@@ -24078,14 +24438,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011ECA4.c",
+        "source_path": "src/sdk/libultra/code_8011eca4.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011ED84.c",
+      "name": "sdk/libultra/code_8011ed84.c",
       "measures": {
         "fuzzy_match_percent": 5.9017,
         "total_code": "2668",
@@ -24140,14 +24500,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_8011ED84.c",
+        "source_path": "src/sdk/libultra/code_8011ed84.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011F7F0.c",
+      "name": "sdk/libultra/code_8011f7f0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "28",
@@ -24178,14 +24538,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_8011F7F0.c",
+        "source_path": "src/sdk/libultra/code_8011f7f0.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011F810.c",
+      "name": "sdk/libultra/code_8011f810.c",
       "measures": {
         "fuzzy_match_percent": 3.4684,
         "total_code": "1408",
@@ -24224,14 +24584,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_8011F810.c",
+        "source_path": "src/sdk/libultra/code_8011f810.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_8011FD90.c",
+      "name": "sdk/libultra/code_8011fd90.c",
       "measures": {
         "fuzzy_match_percent": 2.8064,
         "total_code": "1488",
@@ -24270,7 +24630,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libultra/code_8011FD90.c",
+        "source_path": "src/sdk/libultra/code_8011fd90.c",
         "progress_categories": [
           "sdk"
         ]
@@ -24429,7 +24789,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_801207B0.c",
+      "name": "sdk/libultra/code_801207b0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "168",
@@ -24460,7 +24820,45 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_801207B0.c",
+        "source_path": "src/sdk/libultra/code_801207b0.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
+      "name": "sdk/libultra/delay_filter.c",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "184",
+        "matched_code": "184",
+        "matched_code_percent": 100.0,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "184",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "functions": [
+        {
+          "name": "func_80120858",
+          "size": "184",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "virtual_address": "2148665432"
+          }
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "source_path": "src/sdk/libultra/delay_filter.c",
         "progress_categories": [
           "sdk"
         ]
@@ -24469,14 +24867,14 @@
     {
       "name": "sdk/libultra/delay_line.c",
       "measures": {
-        "fuzzy_match_percent": 3.4741,
-        "total_code": "2124",
+        "fuzzy_match_percent": 2.9315,
+        "total_code": "1940",
         "matched_code": "0",
         "matched_code_percent": 0.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
-        "total_functions": 5,
+        "total_functions": 4,
         "matched_functions": 0,
         "matched_functions_percent": 0.0,
         "complete_code": "0",
@@ -24487,14 +24885,6 @@
         "complete_units": 0
       },
       "functions": [
-        {
-          "name": "func_80120858",
-          "size": "184",
-          "fuzzy_match_percent": 9.1954,
-          "metadata": {
-            "virtual_address": "2148665432"
-          }
-        },
         {
           "name": "func_80120910",
           "size": "392",
@@ -24881,35 +25271,35 @@
     {
       "name": "sdk/libultra/insert_timer.c",
       "measures": {
-        "fuzzy_match_percent": 8.4848,
+        "fuzzy_match_percent": 100.0,
         "total_code": "392",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "392",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "392",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "__osInsertTimer",
           "size": "392",
-          "fuzzy_match_percent": 8.4848,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148669464"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "src/sdk/libultra/insert_timer.c",
         "progress_categories": [
           "sdk"
@@ -24955,7 +25345,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_801219B0.c",
+      "name": "sdk/libultra/code_801219b0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "112",
@@ -24986,7 +25376,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_801219B0.c",
+        "source_path": "src/sdk/libultra/code_801219b0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -25031,7 +25421,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_80121B60.c",
+      "name": "sdk/libultra/code_80121b60.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -25062,7 +25452,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80121B60.c",
+        "source_path": "src/sdk/libultra/code_80121b60.c",
         "progress_categories": [
           "sdk"
         ]
@@ -25115,7 +25505,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_80121F00.c",
+      "name": "sdk/libultra/code_80121f00.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "16",
@@ -25146,14 +25536,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80121F00.c",
+        "source_path": "src/sdk/libultra/code_80121f00.c",
         "progress_categories": [
           "sdk"
         ]
       }
     },
     {
-      "name": "sdk/libultra/code_80121F10.c",
+      "name": "sdk/libultra/code_80121f10.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "124",
@@ -25184,7 +25574,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80121F10.c",
+        "source_path": "src/sdk/libultra/code_80121f10.c",
         "progress_categories": [
           "sdk"
         ]
@@ -25267,7 +25657,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_801220C0.c",
+      "name": "sdk/libultra/code_801220c0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "112",
@@ -25298,7 +25688,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_801220C0.c",
+        "source_path": "src/sdk/libultra/code_801220c0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -25343,7 +25733,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_801222F0.c",
+      "name": "sdk/libultra/code_801222f0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "80",
@@ -25374,7 +25764,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_801222F0.c",
+        "source_path": "src/sdk/libultra/code_801222f0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -25595,7 +25985,7 @@
       }
     },
     {
-      "name": "sdk/libultra/code_80123ED0.c",
+      "name": "sdk/libultra/code_80123ed0.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "400",
@@ -25634,7 +26024,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/sdk/libultra/code_80123ED0.c",
+        "source_path": "src/sdk/libultra/code_80123ed0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -25793,7 +26183,7 @@
       }
     },
     {
-      "name": "sdk/libgcc/code_80124EC0.c",
+      "name": "sdk/libgcc/code_80124ec0.c",
       "measures": {
         "fuzzy_match_percent": 3.3019,
         "total_code": "1412",
@@ -25824,7 +26214,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libgcc/code_80124EC0.c",
+        "source_path": "src/sdk/libgcc/code_80124ec0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -25869,7 +26259,7 @@
       }
     },
     {
-      "name": "sdk/libgcc/code_801254A0.c",
+      "name": "sdk/libgcc/code_801254a0.c",
       "measures": {
         "fuzzy_match_percent": 40.4255,
         "total_code": "176",
@@ -25900,7 +26290,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/sdk/libgcc/code_801254A0.c",
+        "source_path": "src/sdk/libgcc/code_801254a0.c",
         "progress_categories": [
           "sdk"
         ]
@@ -25934,22 +26324,22 @@
       "id": "sdk",
       "name": "SDK",
       "measures": {
-        "fuzzy_match_percent": 36.4631,
+        "fuzzy_match_percent": 49.2144,
         "total_code": "85536",
-        "matched_code": "27088",
-        "matched_code_percent": 31.6685,
+        "matched_code": "39024",
+        "matched_code_percent": 45.6229,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 310,
-        "matched_functions": 201,
-        "matched_functions_percent": 64.8387,
-        "complete_code": "27032",
-        "complete_code_percent": 31.6031,
+        "matched_functions": 235,
+        "matched_functions_percent": 75.8065,
+        "complete_code": "38968",
+        "complete_code_percent": 45.5574,
         "complete_data": "0",
         "complete_data_percent": 100.0,
-        "total_units": 219,
-        "complete_units": 156
+        "total_units": 232,
+        "complete_units": 183
       }
     }
   ]
