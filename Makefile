@@ -1,4 +1,4 @@
-# BattleTanx: matching build using CakeUnbakeFramework build helpers (`cakeunbake helpers`).
+# BattleTanx: matching build.
 NAME := BattleTanx
 VERSIONS := us
 TOOLCHAIN := gcc_2_7_2_kmc
@@ -46,26 +46,14 @@ CFLAGS_ido_5_3 := -c -G0 -non_shared -mips2 -O2
 CPPFLAGS_ido_7_1 := -D__STDARG_IDO -D_LANGUAGE_C -DF3DEX_GBI
 CFLAGS_ido_7_1 := -c -G0 -non_shared -mips2 -O2
 STAMPS := tools/abumas/.stamp $(TOOLCHAIN_gcc_2_7_2_kmc) $(TOOLCHAIN_gcc_2_8_1_sn64) $(TOOLCHAIN_ido_5_3) $(TOOLCHAIN_ido_7_1)
-# The program of each toolchain in use (PASS runs a helper of MKTOOLS).
-PASS = python3 -I $(MKTOOLS)/
-define PREPROCESS_gcc_2_7_2_kmc
-$(Q)$(PPUNIT) $@ $(call shq,$(PP_FLAGS)) $(HDRKEY) $(STAMPREC) $(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.i.ok=.d) -MT $@ $(DEFINES) $(INCLUDES) $<
-endef
-COMPILE_gcc_2_7_2_kmc = @rotate $(@:.o=.s) $(@:.o=.s.prev) '&&' @compile $(CC_gcc_2_7_2_kmc) -quiet $(CFLAGS) $(@:.o=.i) -o $(@:.o=.s) '&&' @nonempty $(@:.o=.s) $(if $(NOALIGN),'&&' $(PASS)strip_align.py $(@:.o=.s) $(NOALIGN)) $(if $(HILO),'&&' $(PASS)hilo_hazard.py $(@:.o=.s)) '&&' @settle $(@:.o=.s) $(@:.o=.s.prev) '&&' $(ABUMAS) asn64 --as $(AS_gcc_2_7_2_kmc) $(ASFLAGS) $(ASINC) $(@:.o=.s) -o $@ $(if $(UNRELOC),'&&' $(PASS)unreloc_pass.py $@) $(if $(TEXTCUT),'&&' $(PASS)textcut_pass.py $@ $(TEXTCUT))
-define PREPROCESS_gcc_2_8_1_sn64
-$(Q)$(PPUNIT) $@ $(call shq,$(PP_FLAGS)) $(HDRKEY) $(STAMPREC) $(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.i.ok=.d) -MT $@ $(DEFINES) $(INCLUDES) $<
-endef
-COMPILE_gcc_2_8_1_sn64 = @rotate $(@:.o=.s) $(@:.o=.s.prev) '&&' @compile $(CC_gcc_2_8_1_sn64) -quiet $(CFLAGS) $(if $(FSPLIT),-ffunction-sections) $(@:.o=.i) -o $(@:.o=.s) '&&' @nonempty $(@:.o=.s) $(if $(NOALIGN),'&&' $(PASS)strip_align.py $(@:.o=.s) $(NOALIGN)) $(if $(HILO),'&&' $(PASS)hilo_hazard.py $(@:.o=.s)) '&&' @jumptable $(@:.o=.s) 80000000 '&&' @settle $(@:.o=.s) $(@:.o=.s.prev) '&&' $(if $(FSPLIT),@out $(@:.o=.n.s) $(ABUMAS) asn64 $(@:.o=.s) '&&' $(PASS)fsplit_pass.py $(@:.o=.n.s) $(@:.o=.f.s) '&&' $(AS_gcc_2_8_1_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.f.s) -o $@,$(ABUMAS) asn64 --as $(AS_gcc_2_8_1_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.s) -o $@) '&&' $(OBJCOPY) --set-section-flags .rdata=alloc,load,readonly,data,contents $@ $(if $(UNRELOC),'&&' $(PASS)unreloc_pass.py $@) $(if $(TEXTCUT),'&&' $(PASS)textcut_pass.py $@ $(TEXTCUT))
-define PREPROCESS_ido_5_3
-$(Q)$(PPUNIT) $@ $(call shq,$(PP_FLAGS)) $(HDRKEY) $(STAMPREC) $(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.i.ok=.d) -MT $@ $(DEFINES) $(INCLUDES) $<
-endef
-COMPILE_ido_5_3 = @compile $(CC_ido_5_3) -Wab,-r4300_mul $(CFLAGS) -c $(@:.o=.i) -o $@ $(if $(RODATA_SIZE),'&&' python3 -I ci/trim_rodata.py $@ $(RODATA_SIZE))
+# Each toolchain's compile: the compiler writes assembly or an object from the preprocessed .i.
+COMPILE_gcc_2_7_2_kmc = $(CC_gcc_2_7_2_kmc) -quiet $(CFLAGS) $(@:.o=.i) -o $(@:.o=.s) && test -s $(@:.o=.s) && $(ABUMAS) asn64 --as $(AS_gcc_2_7_2_kmc) $(ASFLAGS) $(ASINC) $(@:.o=.s) -o $@
+# A jump table entry `.word .L12` holds its label's address less 0x80000000.
+COMPILE_gcc_2_8_1_sn64 = $(CC_gcc_2_8_1_sn64) -quiet $(CFLAGS) $(@:.o=.i) -o $(@:.o=.s) && test -s $(@:.o=.s) && sed -i -E 's@^([[:space:]]*\.(word|4byte)[[:space:]]+[.$$]L[0-9]+)[[:space:]]*$$@\1-0x80000000@' $(@:.o=.s) && $(ABUMAS) asn64 --as $(AS_gcc_2_8_1_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.s) -o $@ && $(OBJCOPY) --set-section-flags .rdata=alloc,load,readonly,data,contents $@
+COMPILE_ido_5_3 = $(CC_ido_5_3) -Wab,-r4300_mul $(CFLAGS) -c $(@:.o=.i) -o $@ $(if $(RODATA_SIZE),&& python3 -I ci/trim_rodata.py $@ $(RODATA_SIZE))
 build/us/src/sdk/libultra/resampler_parameter.c.o: RODATA_SIZE := 0x24
 build/us/src/sdk/libultra/resampler_parameter.c.o: ci/trim_rodata.py
-define PREPROCESS_ido_7_1
-$(Q)$(PPUNIT) $@ $(call shq,$(PP_FLAGS)) $(HDRKEY) $(STAMPREC) $(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.i.ok=.d) -MT $@ $(DEFINES) $(INCLUDES) $<
-endef
-COMPILE_ido_7_1 = @compile $(CC_ido_7_1) -Wab,-r4300_mul $(CFLAGS) -c $(@:.o=.i) -o $@
+COMPILE_ido_7_1 = $(CC_ido_7_1) -Wab,-r4300_mul $(CFLAGS) -c $(@:.o=.i) -o $@
 # The [file] rows of config.toml.
 FILE.src/game/sys_80076000/ai_status.c := gcc_2_7_2_kmc
 FILE.src/game/sys_80076000/audio_thread.c := gcc_2_7_2_kmc
@@ -557,17 +545,15 @@ tools/ido-7.1/.stamp:
 	$(Q)mkdir -p tools/ido-7.1 && curl -fsSL https://github.com/decompals/ido-static-recomp/releases/download/v1.2/ido-7.1-recomp-linux.tar.gz -o tools/ido-7.1.tar.gz && echo '0d411696e178fcca34c31c3bf02011b928d7fd9c1fa7f8bf45070e0781b58e15  tools/ido-7.1.tar.gz' | sha256sum -c - >/dev/null && tar -xzf tools/ido-7.1.tar.gz -C tools/ido-7.1 NCC acpp as0 as1 cc cfe edgcpfe err.english.cc ugen ujoin uld umerge uopt upas usplit && rm -f tools/ido-7.1.tar.gz && cd tools/ido-7.1 && printf '%s\n' 'd886205c468987e49d1b294cc01c3d6bc886a879f4babb2f5035728d1df6029b  NCC' 'fad6d749179e4c037ebdca99687fed6d759d37ab070a419a3362daabd9e82d79  acpp' '6734d45b9b92de4766dda32b9da88148e5445f3c1a7ea4862b2cd3dec9991b9c  as0' '52160d61a732d209eed15e0ce6736eee23118e1c34ca5b9ec61474fe1a4011e3  as1' 'd886205c468987e49d1b294cc01c3d6bc886a879f4babb2f5035728d1df6029b  cc' 'c264f0c1f3ece0d15c2cd2ff73fff20381e98ed09f630c8087e24010e2a5ce1a  cfe' 'a2505f76d1e225fc6173459214ba5a200ae45dbbfd58c68930570dadaa853806  edgcpfe' '1baa78a42fe732318b907b39e54ba602d7733b179995ba25f02a800d73638fea  err.english.cc' 'a8bcc5d4dad3b67428cde0dac6002c1e1ef3f98ea69746ff05300cdab913d227  ugen' '208bc5c76b64774ec2cfb29780f78cb3a4ecfbb143a74ca2c6c776a9f2c23e95  ujoin' 'c3386ae712ae203e1aafb0a1f042f098a2a5e4c8336b213329c525dd4ec43036  uld' 'c2700570d04abd42634e567573d5a6ca983c27bb85ca965c845eb3b9cc6a3761  umerge' 'b21294d653fa414ba97413dc2e17c17bb417f7699166b330ed00a6a3723f03a5  uopt' 'bfac232de2073a72e93d2836eea2c41e52f99252f973af4f94bc675088929495  upas' '83f0f4d50162e4f70503c2589cb3290b8ea252fa072ce7684e659dc061a0208e  usplit' | sha256sum -c - >/dev/null && touch .stamp
 
 
-# The matching build rules using CakeUnbakeFramework helpers: project facts live above them
-# and each version's facts live in versions/<version>/text_sizes.mk.
+# The matching build rules: project facts live above them and each version's facts live in
+# versions/<version>/text_sizes.mk.
 #
 # make check             builds every version ROM from the committed sources and verifies its SHA-1.
 # make check CHECK=tree  verifies only that the committed generated files are present (no ROMs needed).
 # make extract           splits every baserom into asm/<version>/ with splat; a data file's section is its stand-in's.
 #                        A build extracts a version that has no asm/<version>/ yet on its own.
-# make nm                (or NON_MATCHING=1) links one ROM per version with every draft compiled in (see below).
 # make V=1               echoes every command; JOBS (local.mk) sets the parallel jobs.
-# local.mk (machine-local, gitignored) may override tools: compilers, CAKEUNBAKE, CCPY, MKTOOLS (the folder
-# of the CakeUnbakeFramework build helpers), SPLAT, CPP...
+# local.mk (machine-local, gitignored) may override tools: compilers, SPLAT, CPP, ABUMAS...
 SHELL := /bin/sh
 .SUFFIXES:
 .DELETE_ON_ERROR:
@@ -582,43 +568,20 @@ ifeq ($(filter -j% --jobserver%,$(MAKEFLAGS)),)
 MAKEFLAGS += -j$(JOBS)
 endif
 endif
-ifeq ($(CHECK),rom)
-CAKEUNBAKE ?= cakeunbake
-ifndef MKTOOLS
-MKTOOLS := $(shell $(CAKEUNBAKE) helpers 2>/dev/null)
-endif
-ifeq ($(strip $(MKTOOLS)),)
-$(error MKTOOLS is not set: install cakeunbake from requirements.txt or set MKTOOLS in local.mk)
-endif
-ifndef CCPY
-CC_CACHE := $(shell $(CAKEUNBAKE) helpers --cc-cache 2>/dev/null)
-ifeq ($(strip $(CC_CACHE)),)
-$(error CCPY is not set: install cakeunbake from requirements.txt or set CCPY in local.mk)
-endif
-CCPY := python3 -I $(CC_CACHE)
-endif
-PPUNIT ?= $(CCPY) --unit ''
-endif
-HOSTCC ?= cc
 
 # ---------------------------------------------------------------- paths and facts
-# build/<version>/<source path>.o is a matching object; build/nmraw/<version>/ holds the objects of a NON_MATCHING
-# compile and build/nm/<version>/ the ones the NM link uses. The version is the first path word that is neither.
-ver = $(firstword $(filter-out nm nmraw,$(subst /, ,$1)))
-src = $(patsubst $(call ver,$1)/%,%,$(patsubst nmraw/%,%,$(patsubst nm/%,%,$1)))
+# build/<version>/<source path>.o is a matching object. build/nmraw/<version>/ holds the objects of a NON_MATCHING
+# compile (ci/cake.py asks for them with NM_DEFINE=NON_MATCHING). The version is the first path word that is not nmraw.
+ver = $(firstword $(filter-out nmraw,$(subst /, ,$1)))
+src = $(patsubst $(call ver,$1)/%,%,$(patsubst nmraw/%,%,$1))
 # The [file] row of a source: its own path, else its longest directory with a row (FILE.<key> names its toolchain).
 parents = $(if $(findstring /,$1),$(dir $1) $(call parents,$(patsubst %/,%,$(dir $1))))
 row = $(firstword $(foreach k,$1 $(call parents,$1),$(if $(FILE.$k),$k)))
-# Looked up once per source and once per target stem: make reads each object's row many times (its flags, its
-# passes) for every version. Only the row is kept so: a value that holds a target-specific variable (FSPLIT) is not.
-rowof = $(if $(filter undefined,$(origin ROWOF.$1)),$(eval ROWOF.$1 := $(call row,$1)))$(ROWOF.$1)
-ROW = $(if $(filter undefined,$(origin ROW@$*)),$(eval ROW@$* := $(call rowof,$(call src,$*))))$(ROW@$*)
+ROW = $(call row,$(call src,$*))
 # A row's toolchain and flags: the toolchain's flags and the project's, less the row's OMIT, plus the row's own.
 TC = $(or $(FILE.$(ROW)),$(TOOLCHAIN))
 CPPFLAGS = $(strip $(CPPFLAGS_$(TC)) $(CPPFLAGS.$(ROW)))
 CFLAGS = $(strip $(filter-out $(OMIT.$(ROW)),$(CFLAGS_$(TC))) $(CFLAGS.$(ROW)))
-HILO = $(HILO.$(ROW))
-UNRELOC = $(UNRELOC.$(ROW))
 DEFINES = -D$(VMACRO_$(call ver,$*)) $(if $(filter nmraw/%,$*),-D$(NM_DEFINE))
 INCLUDES = -Iinclude -I$(dir $<)
 ASINC = -Iasm/$(call ver,$*)
@@ -628,12 +591,7 @@ ASDEFS = $(foreach w,$(VERSIONS),--defsym $(VMACRO_$(w))=$(if $(filter $(w),$(ca
 # Each version's facts (VMACRO_, SHA1_, ROM0_, ROM_SECTIONS_) and the size each object's .text has in the ROM: a
 # compiler may pad the section past its last function, and a zero tail past that size is cut before the object links.
 -include $(VERSIONS:%=versions/%/text_sizes.mk)
-# Compare each object's last successful size with its own target-specific value during second expansion.
-# A shared text_sizes.mk timestamp would rebuild every object; removed sizes must also invalidate the old trim.
-text_size_changed = $(if $(filter x$(TEXTSIZE),x$(file <$@.textsize)),,text-size-changed)
-.PHONY: text-size-changed
-text-size-changed:
-TRIM_TEXT = $(CCPY) --trim
+TRIM_TEXT = python3 -I ci/trim_text.py
 
 .PHONY: all check extract
 all: check
@@ -662,59 +620,25 @@ CODE_SED := -e 's@^(\s*/\* [0-9A-F]+ [0-9A-F]{8} ([0-9A-F]{8}) \*/\s*)[^%]*/\* h
 	-e 's@^(\s*/\* [0-9A-F]+ [0-9A-F]{8} ([0-9A-F]{8}) \*/\s*)(ld|sd|ldl|ldr|sdl|sdr|lld|scd|ddiv|ddivu)\s[^%]*$$@\1.word 0x\2@' \
 	-e 's@^(\s*/\* [0-9A-F]+ [0-9A-F]{8} 1000[0-9A-F]{4} \*/\s*)b(\s+)@\1beq\2$$zero, $$zero, @' \
 	-e 's@^(\s*/\* [0-9A-F]+ [0-9A-F]{8} 0401[0-9A-F]{4} \*/\s*)b(\s+)@\1bgez\2$$zero, @'
-# One extraction per input: a version whose baserom, splat.yaml, symbol_addrs.txt, splat and extract recipe are those of its last
-# extraction (build/.extract-key-<v>) is not split again, so a build or probe extracts only a version whose inputs it changed.
-# `make extract-force-<v>` (or removing asm/<v>/.extracted) splits regardless. One recipe, no sub-make (parallel sub-makes raced
-# on remaking the included files). Bump rev1 when the recipe changes.
-export EXTRACT_RECIPE := rev1 $(DATA_SED) $(CODE_SED)
-EXTRACT_KEY = { cat roms/baserom.$*.z64 versions/$*/splat.yaml versions/$*/symbol_addrs.txt; $(SPLAT) --version 2>&1; printf %s "$$EXTRACT_RECIPE"; } | sha1sum | cut -d" " -f1
-# asm/<v>/.extracted has only the ROM as prerequisite: a rebase that changed symbol_addrs.txt or splat.yaml left stale asm. A version whose
-# two files differ from build/.extract-src-<v> (or have no record) gets the phony extract-stale: the full key is checked once, then recorded.
-SRC_KEY = cat versions/$*/splat.yaml versions/$*/symbol_addrs.txt 2>/dev/null | sha1sum | cut -d" " -f1
-.PHONY: extract-stale
-$(foreach v,$(VERSIONS),$(if $(wildcard build/.extract-key-$(v)),$(if $(filter $(shell cat versions/$(v)/splat.yaml versions/$(v)/symbol_addrs.txt 2>/dev/null | sha1sum | cut -d" " -f1),$(shell cat build/.extract-src-$(v) 2>/dev/null)),,$(eval asm/$(v)/.extracted: extract-stale))))
-# asm/<v>/.extracted holds the hash of the facts it was made from; an object of other facts is refused (an empty mark is not checked).
-$(foreach v,$(VERSIONS),$(eval FACTS_NOW_$(v) := $(shell cat versions/$(v)/symbol_addrs.txt versions/$(v)/splat.yaml 2>/dev/null | sha1sum | cut -d' ' -f1)))
+# asm/<v>/.extracted is made again when the baserom, splat.yaml or symbol_addrs.txt is newer. Every object depends on it,
+# so a new extraction remakes the objects. fill_data.py rewrites each data file as its ROM slice (splat drops
+# string padding, a partial last word and whole tiny pieces).
 extract: $(VERSIONS:%=extract-%)
-extract-force-%:
-	$(Q)rm -f build/.extract-key-$* && $(MAKE) --no-print-directory extract-$*
-# Records the inputs asm/<v>/ holds the extraction of (the tool that extracts runs it too).
-extract-stamp-%:
-	$(Q)mkdir -p build && { $(EXTRACT_KEY); } > build/.extract-key-$* && { $(SRC_KEY); } > build/.extract-src-$*
 extract-%:
-	$(Q)mkdir -p build; flock build/.extract-lock-$* $(MAKE) --no-print-directory extract-do-$*
-# keep_dates.py gives a file splat wrote again with the same bytes its old date back; fill_data.py rewrites each data
-# file as its ROM slice (splat drops string padding, a partial last word and whole tiny pieces).
-extract-do-%:
-	$(Q)mkdir -p build; if test -f asm/$*/.extracted && test "$$($(EXTRACT_KEY))" = "$$(cat build/.extract-key-$* 2>/dev/null)"; then rm -f build/.extract-run-$*; echo "extract-$*: inputs unchanged, not split again (make extract-force-$* splits)"; { $(SRC_KEY); } > build/.extract-src-$*; else touch build/.extract-run-$*; fi
-	$(Q)test -e build/.extract-run-$* || exit 0; python3 -I $(MKTOOLS)/keep_dates.py asm build save $*
-	$(Q)test -e build/.extract-run-$* || exit 0; $(SPLAT) split versions/$*/splat.yaml
-	$(Q)test -e build/.extract-run-$* || exit 0; find asm/$* \( -name '*.data.s' -o -name '*.rodata.s' \) | while read f; do \
+	$(Q)rm -f asm/$*/.extracted
+	$(Q)$(MAKE) --no-print-directory asm/$*/.extracted
+asm/%/.extracted: roms/baserom.%.z64 versions/%/splat.yaml versions/%/symbol_addrs.txt
+	$(Q)mkdir -p build
+	$(Q)$(SPLAT) split versions/$*/splat.yaml
+	$(Q)find asm/$* \( -name '*.data.s' -o -name '*.rodata.s' \) | while read f; do \
 		case $$(grep -m1 -oE '^ */\* [0-9A-F]+ [0-9A-F]{8}' "$$f" | tail -c 2) in \
 		0*) c='';; 8*) c='s/^\.align [4-9]/.align 3/';; [4C]*) c='s/^\.align [3-9]/.align 2/';; \
 		[26AE]*) c='s/^\.align [2-9]/.align 1/';; *) c='s/^\.align [1-9]/.align 0/';; esac; \
 		sed -E $(DATA_SED) -e "$$c" "$$f" > "$${f%.*.s}.s" && rm "$$f"; done
-	$(Q)test -e build/.extract-run-$* || exit 0; python3 -I $(MKTOOLS)/fill_data.py asm roms versions/$* $*
-	$(Q)test -e build/.extract-run-$* || exit 0; find asm/$*/nonmatchings -name '*.s' -exec sed -i -E $(CODE_SED) {} +
-	$(Q)test -e build/.extract-run-$* || exit 0; printf '%s\n' $(FACTS_NOW_$*) > asm/$*/.extracted
-	$(Q)test -e build/.extract-run-$* || exit 0; python3 -I $(MKTOOLS)/keep_dates.py asm build restore $*
-	$(Q)test -e build/.extract-run-$* || exit 0; { $(EXTRACT_KEY); } > build/.extract-key-$* && { $(SRC_KEY); } > build/.extract-src-$* && rm -f build/.extract-run-$*
-# An object assembles extracted files its source only names through a macro: every object follows the extraction.
-asm/%/.extracted: | roms/baserom.%.z64
-	+$(Q)$(MAKE) --no-print-directory extract-$*
+	$(Q)python3 -I ci/fill_data.py asm roms versions/$* $*
+	$(Q)find asm/$*/nonmatchings -name '*.s' -exec sed -i -E $(CODE_SED) {} +
+	$(Q)touch $@
 
-# ---------------------------------------------------------------- what make reads before any date
-# Both run before make reads a directory of build/: make keeps the listing it first read, so a stamp the sweep removes
-# later would still look present. asm_deps.py: every object depends on the extracted files its INCLUDE_ASM,
-# INCLUDE_RODATA and INCLUDE_DATA lines name (build/asm.deps). stamp_sweep.py: a stamp or object whose inputs' bytes
-# changed while its date did not (a tree copied, rebased or fast-forwarded) is dated long ago or removed. Only the
-# top-level make sweeps: a recursive one (extract-<v> from a recipe) would drop an object its parent is about to link.
-ifeq ($(CHECK),rom)
-$(shell mkdir -p build)
-$(shell python3 -I $(MKTOOLS)/asm_deps.py asm build src build/asm.deps $(VERSIONS))
--include build/asm.deps
-$(if $(filter 0,$(MAKELEVEL)),$(shell python3 -I $(MKTOOLS)/stamp_sweep.py build sweep $(VERSIONS) >&2))
-endif
 # The link script names every object, so no rule here lists a file: build/<version>/objs.mk is its list, made again
 # (and make restarted) only when the script changes.
 build/%/objs.mk: $(NAME).ld
@@ -722,50 +646,26 @@ build/%/objs.mk: $(NAME).ld
 	$(Q){ printf 'OBJS_$* :='; $(CPP) -P -undef -D$(VMACRO_$*) $< | grep -oE '[[:alnum:]_./+-]+[.]o' | sort -u | sed 's@^@ build/$*/@' | tr -d '\n'; echo; } > $@
 ifeq ($(CHECK),rom)
 -include $(VERSIONS:%=build/%/objs.mk)
+-include $(foreach v,$(VERSIONS),$(OBJS_$(v):.o=.d) $(patsubst build/$(v)/%,build/nmraw/$(v)/%,$(OBJS_$(v):.o=.d)))
 endif
--include $(foreach v,$(VERSIONS),$(OBJS_$(v):.o=.d))
 
 # ---------------------------------------------------------------- objects
-# An object follows the text its source preprocesses to, not the time its headers were written: the .i is replaced only
-# when its bytes change, so a header edit that leaves a source's text alone preprocesses that source again and compiles
-# nothing. The stamp (.i.ok) carries the header times; the object compiles when its .i is newer than it or another input
-# (the extraction, the text size) changed, else it is only touched. A row's flags that change remake the objects it
-# reaches: each object keeps the flags it was made with beside it (`.flags`, `.i.ok.flags`) and, when its own flags
-# differ, make sees one more prerequisite that is out of date. hdrkey (the compile key of a unit: the .i without the
-# declarations it never names) and stamprec (the input record each made output appends to build/.inputs.log) are
-# small C tools; without a C compiler the .i is compared byte for byte and the python record runs instead.
-HDRKEY := build/hdrkey
-STAMPREC := build/stamprec
-build/hdrkey build/stamprec: build/%: $(MKTOOLS)/%.c
-	$(Q)mkdir -p build
-	$(Q)$(HOSTCC) -O2 -o $@ $< 2>/dev/null || rm -f $@
-RECORD = { [ -x $(STAMPREC) ] && $(STAMPREC) record $(1); } || python3 -I $(MKTOOLS)/stamp_sweep.py build record $(1)
-shq = '$(subst ','\'',$(1))'
-CC_FLAGS = $(TC) $(CC_$(TC)) $(CFLAGS) $(ASFLAGS) $(DEFINES) $(FSPLIT)
-PP_FLAGS = $(TC) $(CPPFLAGS) $(DEFINES)
-same_flags = $(and $(findstring $(1),$(2)),$(findstring $(2),$(1)))
-flags_changed = $(if $(wildcard $@.flags),$(if $(call same_flags,$(CC_FLAGS),$(file <$@.flags)),,flags-changed))
-pp_flags_changed = $(if $(wildcard $@.flags),$(if $(call same_flags,$(PP_FLAGS),$(file <$@.flags)),,flags-changed))
-.PHONY: flags-changed
-flags-changed:
-build/%.i.ok: $$(call src,$$*) $$(pp_flags_changed) | $(STAMPS) $(HDRKEY) $(STAMPREC)
-	$(PREPROCESS_$(TC))
-# The extracted files an object assembles are an input by their bytes (`.asm`, their sum before the object is made; a
-# make that extracts as it builds reads dates it cached): a different sum removes the object. The object rule's one
-# command (stamprec `object`, else cc_cache.py's): the extracted facts it was made from, whether it stands, the compile
-# (COMPILE_<toolchain>) when it does not, the flags/size/sum files and the input record.
-OBJECT_ARGS = $@ asm/$(call ver,$*) $(FACTS_NOW_$(call ver,$*)) $(call shq,$(filter-out %.i.ok,$?)$(flags_changed)) $(call shq,$(TEXTSIZE)) \
-	$(call shq,$(CC_FLAGS)) $(STAMPREC) $(filter-out %/.extracted,$(filter asm/%,$^)) -- $(COMPILE_$(TC))
-build/%.o: build/%.i.ok asm/$$(call ver,$$*)/.extracted $$(text_size_changed) $$(flags_changed) | $(STAMPS) $(STAMPREC)
-	$(Q)if [ -x $(STAMPREC) ]; then exec $(STAMPREC) object $(OBJECT_ARGS); fi; exec $(CCPY) --object $(OBJECT_ARGS)
+# A source is preprocessed to build/<v>/<source>.i, which the compiler of its toolchain turns into an object. The
+# header dependencies come from the preprocessor's .d file. An object also follows the extraction, its version's
+# text sizes and this Makefile.
+build/%.i: $$(call src,$$*) | $(STAMPS)
+	$(Q)mkdir -p $(@D)
+	$(Q)$(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.i=.d) -MT $@ $(DEFINES) $(INCLUDES) $< > $@
+build/%.o: build/%.i asm/$$(call ver,$$*)/.extracted versions/$$(call ver,$$*)/text_sizes.mk Makefile | $(STAMPS)
+	$(Q)$(COMPILE_$(TC))
+	$(Q)$(if $(TEXTSIZE),$(TRIM_TEXT) $@ $(TEXTSIZE))
 # A hand-written .s source is preprocessed first (its #include and #if VERSION_ lines); its .d names the headers.
-build/%.s.o: $$(call src,$$*).s $$(text_size_changed) | $(STAMPS)
+build/%.s.o: $$(call src,$$*).s versions/$$(call ver,$$*)/text_sizes.mk | $(STAMPS)
 	$(Q)mkdir -p $(@D)
 	$(Q)$(CPP) -P -undef -x assembler-with-cpp $(AS_CPPFLAGS) -D$(VMACRO_$(call ver,$*)) -Iinclude -I$(dir $<) \
 	-MMD -MP -MT $@ -MF $(@:.o=.d) $< -o $(@:.o=.pp.s)
 	$(Q)$(AS) $(ASFLAGS) $(ASDEFS) $(ASINC) -Iinclude $(@:.o=.pp.s) -o $@
 	$(Q)$(if $(TEXTSIZE),$(TRIM_TEXT) $@ $(TEXTSIZE))
-	$(Q)printf '%s\n' '$(TEXTSIZE)' > $@.textsize
 build/%.bin.o: asm/%.bin
 	$(Q)mkdir -p $(@D)
 	$(Q)$(OBJCOPY) -I binary -O elf32-tradbigmips -B mips $< $@
@@ -802,59 +702,3 @@ build/%/$(NAME).z64: build/%/$(NAME).bin roms/baserom.%.z64
 	$(Q){ head -c $(ROM0_$*) roms/baserom.$*.z64; cat $<; } > $@
 	$(Q)truncate -s $$(wc -c < roms/baserom.$*.z64) $@
 	$(Q)test "$$(sha1sum < $@ | cut -d' ' -f1)" = $(SHA1_$*) || { echo "$@: SHA-1 is not $(SHA1_$*)" >&2; exit 1; }
-
-# ---------------------------------------------------------------- NON_MATCHING
-# make NON_MATCHING=1 (or make nm): every draft compiles in (-D$(NM_DEFINE)) and one ROM per version links under
-# build/nm/<version>/. The drafts compile into a second tree build/nmraw/<version>/ with the matching build's rules
-# and flags. A unit whose NON_MATCHING object keeps the unit's size (nm_pick.py: the same sections, a text no longer
-# than the ROM's, zero-filled to it) takes the matching object's place in the link; any other unit keeps its matching
-# object. The ROM so keeps its size and every unit's address, and matches no SHA-1, so nothing here checks one.
-# build/nm/<version>/report.txt names the units whose draft is in (and how many symbols move in them) and the ones
-# left out (and the section that grew).
-ifneq ($(NM_DEFINE),)
-ifeq ($(NON_MATCHING),1)
-.DEFAULT_GOAL := nm
-endif
-.PHONY: nm
-nm: $(VERSIONS:%=build/nm/%/$(NAME).z64)
-$(foreach v,$(VERSIONS),$(eval OBJS_nm_$(v) := $(patsubst build/$(v)/%,build/nm/$(v)/%,$(OBJS_$(v)))))
--include $(foreach v,$(VERSIONS),$(patsubst build/$(v)/%,build/nmraw/$(v)/%,$(OBJS_$(v):.o=.d)))
-# A raw object follows the extracted files its matching twin names, and takes the same text sizes.
-ifeq ($(CHECK),rom)
-$(shell sed -E 's@^build/@build/nmraw/@' build/asm.deps > build/asm-nmraw.deps.$$$$ && mv build/asm-nmraw.deps.$$$$ build/asm-nmraw.deps)
--include build/asm-nmraw.deps
-$(shell cat $(VERSIONS:%=versions/%/text_sizes.mk) | sed -nE 's@^build/@build/nmraw/@p' > build/text_sizes_nmraw.mk.$$$$ && mv build/text_sizes_nmraw.mk.$$$$ build/text_sizes_nmraw.mk)
--include build/text_sizes_nmraw.mk
-endif
-build/nm/%.o: build/nmraw/%.o build/%.o
-	$(Q)mkdir -p $(@D)
-	$(Q)python3 -I $(MKTOOLS)/nm_pick.py $^ $@ $(OBJCOPY) $(LD)
-# An assembly or binary piece is the matching build's.
-build/nm/%.s.o: build/%.s.o
-	$(Q)mkdir -p $(@D)
-	$(Q)cp -p $< $@
-build/nm/%.bin.o: build/%.bin.o
-	$(Q)mkdir -p $(@D)
-	$(Q)cp -p $< $@
-# Static pattern rules: build/%/link.ld would also match build/nm/<version>/link.ld and write an empty script.
-$(VERSIONS:%=build/nm/%/link.ld): build/nm/%/link.ld: build/%/link.ld
-	$(Q)mkdir -p $(@D)
-	$(Q)cp $< $@
-$(VERSIONS:%=build/nm/%/undefined_syms.ld): build/nm/%/undefined_syms.ld: build/%/undefined_syms.ld
-	$(Q)mkdir -p $(@D)
-	$(Q)cp $< $@
-# A draft may define a name that this version's ROM keeps as data, or the other way round: the first definition in link
-# order wins and link.err lists every such name; any other link error stops the build.
-$(VERSIONS:%=build/nm/%/$(NAME).elf): build/nm/%/$(NAME).elf: $$(OBJS_nm_$$*) build/nm/%/link.ld build/nm/%/undefined_syms.ld
-	$(Q)cd build/nm/$* && { $(LD) --no-warn-mismatch -T link.ld -o $(NAME).elf 2> link.err \
-	|| $(LD) --no-warn-mismatch -T link.ld --allow-multiple-definition -o $(NAME).elf 2>> link.err; } \
-	|| { cat build/nm/$*/link.err >&2; exit 1; }
-$(VERSIONS:%=build/nm/%/$(NAME).bin): build/nm/%/$(NAME).bin: build/nm/%/$(NAME).elf
-	$(Q)$(OBJCOPY) $(ROM_SECTIONS_$*) -O binary --gap-fill 0 $< $@
-$(VERSIONS:%=build/nm/%/$(NAME).z64): build/nm/%/$(NAME).z64: build/nm/%/$(NAME).bin roms/baserom.%.z64
-	$(Q){ head -c $(ROM0_$*) roms/baserom.$*.z64; cat $<; } > $@
-	$(Q)truncate -s $$(wc -c < roms/baserom.$*.z64) $@
-	$(Q)cat $(addsuffix .pick,$(OBJS_nm_$*)) 2>/dev/null | grep -v '^same ' | sort > build/nm/$*/report.txt; \
-	echo "NM ROM $*: $$(grep -c '^draft' build/nm/$*/report.txt) unit(s) with drafts in," \
-	"$$(grep -c '^left-out' build/nm/$*/report.txt) left out (build/nm/$*/report.txt)"
-endif

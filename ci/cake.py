@@ -8,10 +8,9 @@ from pathlib import Path
 from cakeunbake import plugin, project, tsv
 from cakeunbake.binary.elf import Elf
 from cakeunbake.binary.mips import mask_relocated, similarity
-from cakeunbake.phase1.build import FUNCTION_COLUMNS
 from cakeunbake.phase1.link import link_object
 from cakeunbake.phase1.load import load_program
-from cakeunbake.phase1.model import Symbol, Unit, write_symbols, write_units
+from cakeunbake.phase1.model import FUNCTION_COLUMNS, Symbol, Unit, write_symbols, write_units
 
 BUILD = Path("build/us")
 VERSION = Path("versions/us")

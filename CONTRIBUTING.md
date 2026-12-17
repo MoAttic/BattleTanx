@@ -24,10 +24,8 @@ other paths in `local.mk`.
 
 ## CakeUnbake
 
-The matching Makefile discovers `MKTOOLS` and `CCPY` automatically from
-`cakeunbake helpers` once `requirements.txt` is installed in the active Python
-environment. You can still override `CAKEUNBAKE`, `MKTOOLS`, `CCPY`, or
-`PPUNIT` in the ignored `local.mk` if you use a custom checkout or wrapper.
+The matching Makefile needs no CakeUnbakeFramework helper. Its local passes are
+`ci/fill_data.py` and `ci/trim_text.py`, plus `ci/trim_rodata.py`.
 
 The [build notes](docs/phase0-dig.md#reproduction) explain the AbuMasN64
 archive mismatch. To use the source build from tag v0.5.0, run Make in
