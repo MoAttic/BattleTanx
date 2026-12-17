@@ -72,14 +72,82 @@ u64 func_8007B268(void) {
     return D_801257A0;
 }
 
+#ifdef NON_MATCHING
+#include "game/screenshot_data.h"
+struct ScreenshotState;
+struct ScreenshotRequest;
+void func_8007B9E4(struct ScreenshotState *, struct ScreenshotRequest *);
+#include "game/mapped_data.h"
+
+void func_8007B280(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
+    u32 state[0x220 / 4];
+    s32 request[12];
+    s32 index;
+    s32 stage = arg0;
+    s32 mode;
+
+    for (index = 0; index < 12; index++) {
+        request[index] = D_80071104[index];
+    }
+    D_801B4AE0 = 2;
+    D_801B4ABC = (S *)state;
+    D_80134E68 = 0;
+    if (arg1 != -1) {
+        stage = -1;
+        for (index = 0; index < 17; index++) {
+            if (*(s32 *)(D_auto_80142DE8 + index * 0x220 + 4) == arg1) {
+                stage = index;
+            }
+        }
+    }
+    if (stage == -1) {
+        return;
+    }
+    D_auto_801B4AD0 = stage;
+    request[0] = arg2;
+    *(u16 *)&request[2] = arg3;
+    do {
+        mode = D_auto_801B4AD0;
+        if (mode == 0 && func_8007C58C(15) < 0) {
+            D_801B4AE0 = 2;
+            return;
+        }
+        if (mode == 5 || mode == 9 || mode == 13) {
+            func_8007C58C(16 + (mode - 5) / 4);
+        }
+        D_801B4AE0 = 2;
+        for (index = 0; index < 0x220 / 4; index++) {
+            state[index] = ((u32 *)(D_auto_80142DE8 + mode * 0x220))[index];
+        }
+        D_auto_801B4AB0[2] = state[0x1D0 / 4];
+        *(u16 *)&state[0x20C / 4] += *(u16 *)&request[2];
+        state[0x1E4 / 4] += request[0];
+        ((u8 *)state)[0x217] = D_80134E64;
+        if (state[0] != 7) {
+            state[3] = ((s32 *)D_80134E78)[4];
+        }
+        D_8012578C = 9;
+        D_auto_801B4AD4 = 1;
+        func_8007B9E4((struct ScreenshotState *)state, (struct ScreenshotRequest *)request);
+        if (D_auto_80125798 || (!request[1] && state[0] != 7)) {
+            return;
+        }
+        D_auto_801B4AD0++;
+        if (D_auto_8012579B) {
+            func_800D0828(*(s32 *)(D_auto_80142DE8 + D_auto_801B4AD0 * 0x220 + 4),
+                          playerGetRecord(0)->value210, ((s32 *)D_80134E78)[4],
+                          *(s16 *)&request[2], *D_803283B8, D_803282A8);
+        }
+    } while (D_auto_801B4AD0 < 17);
+    D_801B4AE0 = 0x13;
+}
+#else
 INCLUDE_ASM("span_1000", func_8007B280);
+#endif
 #ifdef NON_MATCHING
 #include "game/mapped_data.h"
 #include "game/mapped_calls.h"
 
-struct ScreenshotState;
-struct ScreenshotRequest;
-void func_8007B9E4(struct ScreenshotState *, struct ScreenshotRequest *);
 void func_8007B280(s32, s32, s32, u16);
 extern s32 D_auto_80145208[9], D_auto_8014522C[9], D_auto_80145250[9], D_auto_80145274[9];
 extern s32 D_auto_80328408, D_auto_8032840C;
@@ -257,7 +325,205 @@ void func_8007B9E4(ScreenshotState *state, ScreenshotRequest *request) {
 #else
 INCLUDE_ASM("span_1000", func_8007B9E4);
 #endif
+#ifdef NON_MATCHING
+s32 func_80076D14(s32 *, s32);
+s32 func_80076E34(s32);
+void func_8007C678();
+s32 func_8007F2A0();
+s32 func_8007FF68();
+s32 func_800803A4();
+s32 func_800805DC();
+s32 func_80081A50(void);
+s32 func_80081AD0(s32, void *);
+s32 func_8008B66C();
+s32 func_8008B9E8();
+s32 func_800A0380();
+s32 func_800A3070();
+s32 func_800A42B0(void *);
+s32 func_800A5FF0(void *);
+s32 func_800B87F4();
+s32 func_800E51A0(s32, s32, s32, s32);
+s32 func_800EC3F0(u32);
+s32 func_800EC654();
+s32 func_800F5960();
+s32 func_8010D9A0();
+
+void debugHandleScreenshot(ScreenshotState *state, ScreenshotRequest *request) {
+    u8 *arg0 = (u8 *)state;
+    u8 *arg1 = (u8 *)request;
+    u32 snapshot[0x220 / 4];
+    char filename[36];
+    s32 word;
+    s32 temp_a2;
+    s32 temp_fp;
+    s32 temp_ret;
+    s32 temp_ret_2;
+    s32 temp_s1;
+    s32 temp_s1_2;
+    s32 temp_s7;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 var_a0;
+    s32 var_a0_2;
+    s32 var_s3;
+    u16 *temp_s0;
+    u16 *var_v1;
+    u32 temp_a0_2;
+    u32 temp_v1;
+    u32 temp_v1_2;
+    u32 temp_v1_3;
+    void *temp_s0_2;
+    void *temp_s5;
+    void *temp_v0_4;
+
+    temp_fp = D_8012578C;
+    for (word = 0; word < 0x220 / 4; word++) {
+        snapshot[word] = ((u32 *)arg0)[word];
+    }
+    temp_s5 = playerGetRecord(0);
+    temp_s7 = (*(s32 *)((u8 *)(temp_s5) + 0x210));
+    func_8010D9A0();
+loop_3:
+    D_8012578C = temp_fp;
+    D_auto_801B4AE8 = 1;
+    ((u8 *)snapshot)[0x214] = arg0[0x214];
+    ((u8 *)snapshot)[0x215] = arg0[0x215];
+    ((u8 *)snapshot)[0x216] = arg0[0x216];
+    for (word = 0; word < 0x220 / 4; word++) {
+        ((u32 *)arg0)[word] = snapshot[word];
+    }
+    (*(s32 *)((u8 *)(temp_s5) + 0x210)) = temp_s7;
+    D_auto_80125799 = 0;
+    D_801B4AA0 = 0;
+    D_801B4ABC = arg0;
+    func_80081A50();
+    func_800B87F4();
+    func_8008B9E8();
+    temp_v1 = (*(u32 *)((u8 *)(arg0) + 0));
+    if ((temp_v1 < 3U) || (temp_v1 == 9)) {
+        func_800A30A8();
+    } else {
+        func_800A3070();
+    }
+    func_800E51A0((*(s32 *)((u8 *)(arg0) + 4)), -1, (*(s32 *)((u8 *)(arg0) + 0x1D0)), (*(s32 *)((u8 *)(arg0) + 0x1CC)));
+    if ((*(u32 *)((u8 *)(arg0) + 0)) == 8) {
+        if (func_800EC410() >= 0) {
+            temp_v0 = func_800EC654();
+            D_801B4AB8 = temp_v0;
+            (*(s32 *)((u8 *)(arg0) + 0x1D0)) = temp_v0;
+            D_801B4AB4 = 1;
+            (*(s32 *)((u8 *)(arg0) + 0x1CC)) = 1;
+            goto block_12;
+        }
+    } else {
+block_12:
+        temp_ret = osGetTime();
+        temp_v0_2 = temp_ret;
+        temp_v1_2 = (u32) (u64) temp_ret;
+        temp_a0_2 = (*(u32 *)((u8 *)(arg0) + 0));
+        D_801257A8 = temp_v0_2;
+        D_auto_801257AC = temp_v1_2;
+        D_801257A0 = temp_v0_2;
+        D_auto_801257A4 = temp_v1_2;
+        D_801B4AC8 = temp_v0_2;
+        D_auto_801B4ACC = temp_v1_2;
+        D_801B4AA8 = 0;
+        D_801257B0 = D_8007116C;
+        if (temp_a0_2 == 8) {
+            var_a0 = func_800EC3F0(temp_a0_2);
+        } else {
+            var_a0 = (*(s32 *)((u8 *)(arg0) + 4));
+        }
+        func_80081AD0(var_a0, arg0 + 0xC);
+        func_800A0380();
+        func_800A5FF0(arg0);
+        if (func_800EC644() != 0) {
+            func_8007C678();
+        } else {
+            func_8007C2A0(arg0);
+        }
+        func_800F5960();
+        if ((*(u32 *)((u8 *)(arg0) + 0)) != 8) {
+            func_80079BD4();
+        }
+        D_auto_80125798 = 0;
+        func_800A8ECC();
+        temp_ret_2 = osGetTime();
+        temp_v0_3 = temp_ret_2;
+        temp_v1_3 = (u32) (u64) temp_ret_2;
+        D_801257A8 = temp_v0_3;
+        D_auto_801257AC = temp_v1_3;
+        D_801257A0 = temp_v0_3;
+        D_auto_801257A4 = temp_v1_3;
+        D_801B4AC8 = temp_v0_3;
+        D_auto_801B4ACC = temp_v1_3;
+        D_801B4AA8 = 0;
+        D_auto_801B4BF9 = 1;
+        D_auto_801B4BF8 = 0;
+        D_801257B0 = D_auto_80071170;
+        func_801053B0(0);
+        if ((D_8012578C != 0) && (D_auto_80125798 == 0)) {
+loop_23:
+            func_8008054C(0, 0, 0, 0, 0);
+            func_80080580(0, 0, 0, 0, 0);
+            func_80080580(0, 0, 0, 0, 1);
+            func_80080580(0, 0, 0, 0, 2);
+            func_80080580(0, 0, 0, 0, 3);
+            func_800A8EE0();
+            func_800805DC();
+            func_8007968C();
+            func_8007F2A0();
+            func_800A8ECC();
+            func_8007D850();
+            func_8007FF68();
+            func_800803A4();
+            temp_s0 = func_8007D998();
+            if (D_80125780 != 0) {
+                do {
+
+                } while (temp_s0 != osViGetCurrentFramebuffer());
+                temp_a2 = D_auto_80125784;
+                D_auto_80125784 = temp_a2 + 1;
+                formatString(filename, &D_80071150, temp_a2);
+                temp_s1 = func_80076D14(filename, 1);
+                var_a0_2 = 0;
+                var_v1 = temp_s0;
+                do {
+                    var_a0_2 += 1;
+                    *var_v1 = (u16) ((u16) *var_v1 >> 1);
+                    var_v1++;
+                } while (var_a0_2 <= 0x12BFF);
+                func_80076F60(temp_s1, temp_s0, 0x25800);
+                func_80076E34(temp_s1);
+                D_80125780 = 0;
+            }
+            D_801B4AA0 += 1;
+            func_8007AD2C();
+            if ((D_8012578C != 0) && (D_auto_80125798 == 0)) {
+                goto loop_23;
+            }
+        }
+        var_s3 = 0;
+        func_8008B66C();
+        do {
+            temp_s1_2 = var_s3 & 0xFFFF;
+            temp_v0_4 = playerGetRecord(temp_s1_2);
+            temp_s0_2 = (temp_s1_2 * 0xC) + arg1;
+            (*(s32 *)((u8 *)(temp_s0_2) + 0)) = (s32) (*(s32 *)((u8 *)(temp_v0_4) + 0x210));
+            (*(s32 *)((u8 *)(temp_s0_2) + 4)) = (s32) (func_800A42B0(temp_v0_4) == 2);
+            var_s3 += 1;
+            (*(u16 *)((u8 *)(temp_s0_2) + 8)) = (u16) (*(u16 *)((u8 *)(temp_v0_4) + 0x3A));
+        } while ((u32) (var_s3 & 0xFFFF) < 4U);
+        func_80079064();
+        if (D_auto_80125799 != 0) {
+            goto loop_3;
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", debugHandleScreenshot);
+#endif
 #include "shared/bt_span_1000_code_8007A470.h"
 /* func_8007C298 -- does nothing.
  *

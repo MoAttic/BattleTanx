@@ -1,7 +1,120 @@
 #include "include_asm.h"
 
+#ifdef NON_MATCHING
+#include "sdk/mixer_data.h"
+#include <ultra64.h>
+
+/* The mixer supplies the target in f14, current level in f16 and output in s1. */
+s16 func_8011ED84(s32 samples, f64 target, f64 current, u16 *fraction) {
+    s32 exponent;
+    s32 count;
+    s32 index;
+    f64 scale = 1073741824.0;
+    f64 gain = 1.0;
+    f64 step;
+    s32 integer;
+
+    if (samples == 0) {
+        if (current <= target) {
+            *fraction = 0xFFFF;
+            return 0x7FFF;
+        }
+        *fraction = 0;
+        return 0;
+    }
+    if (target < 1.0) {
+        target = 1.0;
+    }
+    if (current <= 0.0) {
+        current = 1.0;
+    }
+    count = (s32)((1.0 / samples) * scale);
+    index = (s32)(func_8011EBB8(target / current, &exponent) * 16.0);
+    step = 1.0 + (D_auto_801460B0[index - 8] + exponent) * D_80075DD0 / scale;
+    while (count != 0) {
+        if (count & 1) {
+            gain *= step;
+        }
+        step *= step;
+        count >>= 1;
+    }
+    gain *= gain;
+    gain *= gain;
+    gain *= gain;
+    integer = (s32)gain;
+    *fraction = (s32)((gain - (s16)integer) * D_auto_80075DD8);
+    return integer;
+}
+#else
 INCLUDE_ASM("span_1000", func_8011ED84);
+#endif
+#ifdef NON_MATCHING
+#include "sdk/audio_data.h"
+
+typedef struct {
+    void *input;
+    u8 filter[16];
+    void *memory;
+    s16 pan, volume;
+    s16 left, right;
+    s16 dry, wet;
+    u16 leftFraction;
+    s16 leftRate, leftTarget;
+    u16 rightFraction;
+    s16 rightRate, rightTarget;
+    s32 elapsed, duration, dirty;
+    u8 reserved[12];
+    s32 active;
+} MixerVoice;
+
+/* The pull callback takes the command cursor as its fifth argument. */
+s32 func_8011EF54(MixerVoice *voice, s16 *offset, s16 *input, s32 samples,
+                  s32 time, s32 cursor) {
+    u32 *(*pull)(void *, s16 *, s32, s32, s32);
+    s16 *audioPan = (s16 *)&D_auto_80145FB0;
+    u32 *cmd;
+    s32 bytes = samples * 2;
+    u32 start = *offset;
+
+    if (voice->active != 1 || samples == 0) {
+        return cursor;
+    }
+    pull = *(u32 *(**)(void *, s16 *, s32, s32, s32))((u8 *)voice->input + 4);
+    cmd = pull(voice->input, input, samples, time, cursor);
+    *cmd++ = 0x08000000 | (u16)*input;
+    *cmd++ = ((start + 0x440) << 16) | (u16)bytes;
+    *cmd++ = 0x08080000 | (u16)(start + 0x580);
+    *cmd++ = ((start + 0x6C0) << 16) | (u16)(start + 0x800);
+    if (voice->dirty) {
+        voice->dirty = 0;
+        voice->leftTarget = (audioPan[voice->pan] * voice->volume) >> 15;
+        voice->leftRate = func_8011ED84(voice->duration, voice->leftTarget, voice->left,
+                                       &voice->leftFraction);
+        voice->rightTarget = (audioPan[127 - voice->pan] * voice->volume) >> 15;
+        voice->rightRate = func_8011ED84(voice->duration, voice->rightTarget, voice->right,
+                                        &voice->rightFraction);
+        *cmd++ = 0x09060000 | (u16)voice->left;
+        *cmd++ = 0;
+        *cmd++ = 0x09040000 | (u16)voice->right;
+        *cmd++ = 0;
+        *cmd++ = 0x09020000 | (u16)voice->leftTarget;
+        *cmd++ = ((u32)voice->leftRate << 16) | voice->leftFraction;
+        *cmd++ = 0x09000000 | (u16)voice->rightTarget;
+        *cmd++ = ((u32)voice->rightRate << 16) | voice->rightFraction;
+        *cmd++ = 0x09080000 | (u16)voice->dry;
+        *cmd++ = (u16)voice->wet;
+        *cmd++ = 0x03090000;
+    } else {
+        *cmd++ = 0x03080000;
+    }
+    *cmd++ = osVirtualToPhysical(voice->memory);
+    *input += bytes;
+    voice->elapsed += samples;
+    return (s32)cmd;
+}
+#else
 INCLUDE_ASM("span_1000", func_8011EF54);
+#endif
 #ifdef NON_MATCHING
 #include <ultra64.h>
 
@@ -33,7 +146,6 @@ INCLUDE_ASM("span_1000", audioAdvanceVolume);
 #ifdef NON_MATCHING
 s32 func_8011DC60(s32, s32);
 s32 func_8011DCF8(void *);
-s32 func_8011EF54();
 #include "sdk/audio_data.h"
 
 s32 func_8011F29C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -110,7 +222,7 @@ loop_1:
             case 11:
             case 12:
             case 16:
-                spA4 = func_8011EF54();
+                spA4 = func_8011EF54(arg0, &sp8E, &sp9E, sp60, arg3, spA4);
                 temp_a0_2 = (*(s32 *)((u8 *)(arg0) + 0x34));
                 temp_a3 = (*(s32 *)((u8 *)(arg0) + 0x30));
                 if (temp_a3 >= temp_a0_2) {
@@ -155,7 +267,7 @@ loop_1:
                 (*(s32 (**)())((u8 *)arg0 + 8))(arg0, 9, 0);
                 break;
             case 15:
-                spA4 = func_8011EF54();
+                spA4 = func_8011EF54(arg0, &sp8E, &sp9E, sp60, arg3, spA4);
                 (*(s32 (**)())((u8 *)arg0 + 8))(arg0, 4, 0);
                 break;
             case 0:
@@ -163,7 +275,7 @@ loop_1:
                 func_8011DC60(D_80145E10, (*(s32 *)((u8 *)(temp_v1) + 0xC)));
                 break;
             default:
-                spA4 = func_8011EF54();
+                spA4 = func_8011EF54(arg0, &sp8E, &sp9E, sp60, arg3, spA4);
                 temp_v1_6 = (*(void **)((u8 *)(arg0) + 0x3C));
                 (*(s32 (**)())((u8 *)arg0 + 8))(arg0, (s16) (*(u16 *)((u8 *)(temp_v1_6) + 8)), (*(s32 *)((u8 *)(temp_v1_6) + 0xC)));
                 break;
@@ -182,7 +294,7 @@ loop_1:
             }
         }
     }
-    spA4 = func_8011EF54();
+    spA4 = func_8011EF54(arg0, &sp8E, &sp9E, arg2, arg3, spA4);
     temp_a0_4 = (*(s32 *)((u8 *)(arg0) + 0x34));
     if (temp_a0_4 < (*(s32 *)((u8 *)(arg0) + 0x30))) {
         (*(s32 *)((u8 *)(arg0) + 0x30)) = temp_a0_4;

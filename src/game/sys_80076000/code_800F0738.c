@@ -284,7 +284,7 @@ INCLUDE_ASM("span_1000", func_800F0E4C);
 void func_80093D50(void *, f32, f32, s32, s32);
 #include "game/contact_data.h"
 
-void func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     struct {
         f32 sp20;
         f32 sp24;
@@ -334,7 +334,7 @@ void func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 a
 
     var_s3 = 0;
     if ((arg5 <= 0) || (temp_v0 = func_8008AD10(1U, 0xC, 0x2C), (temp_v0 == NULL))) {
-        return;
+        return -1;
     }
     (*(s16 *)((u8 *)(temp_v0) + 0x18)) = (s16) (arg1 + 0x8000);
     (*(u8 *)((u8 *)(temp_v0) + 0x28)) = arg2;
@@ -447,6 +447,7 @@ void func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 a
     (*(f32 *)((u8 *)(temp_v0) + 0xC)) = local.sp2C;
     (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) (*(f32 *)((u8 *)(spawnArgs) + 4));
     (*(f32 *)((u8 *)(temp_v0) + 0x14)) = local.sp28;
+    return 0;
 }
 #else
 INCLUDE_ASM("span_1000", func_800F0FD8);

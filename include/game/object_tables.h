@@ -1,0 +1,38 @@
+#ifndef GAME_OBJECT_TABLES_H
+#define GAME_OBJECT_TABLES_H
+
+#include <ultra64.h>
+
+extern f32 D_80071894;
+extern s16 D_auto_802D5A30;
+extern s32 D_80071864;
+extern s32 D_80125A68;
+extern s32 D_auto_8012596C;
+extern s32 D_auto_801259DC;
+extern s32 D_auto_801259DD;
+extern s32 D_auto_801259DE;
+extern s32 D_auto_80125A6C;
+extern s32 D_auto_80125C30;
+extern s32 D_auto_B03EA970;
+extern u8 D_auto_8013576B;
+extern u8 D_auto_80135771;
+
+s16 func_80088360(void *, u8 *, s16);
+s32 func_8007D1F8(S *, u8);
+s32 func_80081A30();
+s32 func_80081A40(s32);
+s32 func_80086DC0(s32, s32);
+s32 func_8008785C(void *, s32);
+s32 func_80087D30(void *, s32, s32);
+s32 func_8008B080();
+s32 func_800907CC(s32, s32, s32, u16);
+s32 func_80091D6C(s32, s32, s32, s16, s32, s32, s32, s32, s32);
+s32 func_800A76BC(f32 *, f32, f32, u16);
+s32 func_800A7D10(f32 *, f32 *, s32 *);
+s32 func_800ECC1C(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_800EF984(f32, f32, s32, u16, s32, s32);
+s32 func_800F05F4(f32, f32, u8 *, s32, u16, s32, s32, s32, s32);
+s32 func_80106D18(s32, s32, s32, s32, s32);
+void *func_80091E98(s32, s32, s32, s16, s32, s32, s32, s32, s32, s32);
+
+#endif

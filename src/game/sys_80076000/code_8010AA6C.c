@@ -44,7 +44,306 @@ s32 func_8010AA6C(struct PolygonPoint a, struct PolygonPoint b, struct PolygonPo
 }
 
 INCLUDE_RODATA("span_1000", D_800754C0);
+#ifdef NON_MATCHING
+#include "game/intersection_data.h"
+static struct PolygonPoint pointPair(f32 y, f32 x) {
+    struct PolygonPoint point;
+    point.y = y;
+    point.x = x;
+    return point;
+}
+
+s32 func_8010AC90(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
+    struct {
+        f32 sp28;
+        f32 sp2C;
+        f32 sp30;
+        f32 sp34;
+        struct PolygonPoint sp38;
+        u8 tail[32];
+    } local;
+    s32 var_f0;
+    s32 var_f0_2;
+    s32 var_f2_2;
+    s32 var_f2_3;
+    s32 var_f4;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f0_3;
+    f32 temp_f0_4;
+    f32 temp_f10;
+    f32 temp_f10_2;
+    f32 temp_f14;
+    f32 temp_f14_2;
+    f32 temp_f2;
+    f32 temp_f2_3;
+    f32 temp_f2_5;
+    f32 temp_f2_7;
+    f32 temp_f4_8;
+    f32 var_f2;
+    f64 temp_f10_3;
+    f64 temp_f10_4;
+    f64 temp_f10_5;
+    f64 temp_f10_6;
+    f64 temp_f12;
+    f64 temp_f2_2;
+    f64 temp_f2_4;
+    f64 temp_f2_6;
+    f64 temp_f2_8;
+    f64 temp_f4;
+    f64 temp_f4_2;
+    f64 temp_f4_3;
+    f64 temp_f4_4;
+    f64 temp_f4_5;
+    f64 temp_f4_6;
+    f64 temp_f4_7;
+    f64 temp_f4_9;
+    f64 temp_f6;
+    f64 temp_f6_2;
+    f64 temp_f6_3;
+    f64 temp_f6_4;
+    f64 temp_f8;
+    f64 var_f0_3;
+    s32 var_v0;
+
+    temp_f10 = (*(f32 *)((u8 *)(arg1) + 0x14));
+    temp_f8 = (*(f64 *)((u8 *)(arg0) + 0));
+    temp_f4 = (f64) temp_f10;
+    if (temp_f4 < temp_f8) {
+        temp_f2 = (*(f32 *)((u8 *)(arg2) + 4));
+        temp_f6 = (f64) temp_f2;
+        var_v0 = 0;
+        if (!(temp_f6 <= 0.0) && !((f64) (temp_f10 + temp_f2) < temp_f8)) {
+            temp_f2_2 = (temp_f8 - temp_f4) * (f64) (*(f32 *)((u8 *)(arg2) + 0));
+            temp_f4_2 = (f64) (*(f32 *)((u8 *)(arg1) + 0x10));
+            if (!((((*(f64 *)((u8 *)(arg0) + 0x10)) - temp_f4_2) * temp_f6) < temp_f2_2)) {
+                if (!(temp_f2_2 < (((*(f64 *)((u8 *)(arg0) + 0x18)) - temp_f4_2) * temp_f6))) {
+                    (*(f32 *)((u8 *)(arg2) + 0)) = (f32) (temp_f2_2 / temp_f6);
+                    (*(f32 *)((u8 *)(arg2) + 4)) = (f32) ((*(f64 *)((u8 *)(arg0) + 0)) - (f64) (*(f32 *)((u8 *)(arg1) + 0x14)));
+                    (*(f32 *)((u8 *)(arg3) + 4)) = (f32) (*(f64 *)((u8 *)(arg0) + 0));
+                    var_f2 = (*(f32 *)((u8 *)(arg1) + 0x10)) + (*(f32 *)((u8 *)(arg2) + 0));
+                    var_f0 = D_auto_800754CC;
+                    goto block_22;
+                }
+                goto block_7;
+            }
+block_7:
+            local.sp2C = (f32) (temp_f8 - temp_f6);
+            local.sp28 = (f32) ((*(f64 *)((u8 *)(arg0) + 0x10)) - (f64) (*(f32 *)((u8 *)(arg2) + 0)));
+            local.sp34 = (f32) (*(f64 *)((u8 *)(arg0) + 0));
+            local.sp30 = (f32) (*(f64 *)((u8 *)(arg0) + 0x10));
+            if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+                (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
+                var_f4 = D_800754C0;
+                var_f2_2 = D_auto_800754C4;
+                (*(f32 *)((u8 *)(arg2) + 0)) = (f32) (local.sp30 - (*(f32 *)&local.sp38));
+                goto block_59;
+            }
+            local.sp28 = (f32) ((*(f64 *)((u8 *)(arg0) + 0x18)) - (f64) (*(f32 *)((u8 *)(arg2) + 0)));
+            local.sp30 = (f32) (*(f64 *)((u8 *)(arg0) + 0x18));
+            var_v0 = 0;
+            if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair((*(f32 *)((u8 *)(arg1) + 8)), (*(f32 *)((u8 *)(arg1) + 0xC))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+                (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
+                (*(f32 *)((u8 *)(arg2) + 0)) = (f32) (local.sp30 - (*(f32 *)&local.sp38));
+                (*(f32 *)((u8 *)(arg3) + 4)) = local.sp38.x;
+                var_f0_2 = D_auto_800754C8;
+                goto block_55;
+            }
+
+            return var_v0;
+        }
+
+        return var_v0;
+    }
+    temp_f10_2 = (*(f32 *)((u8 *)(arg1) + 4));
+    temp_f12 = (*(f64 *)((u8 *)(arg0) + 8));
+    temp_f4_3 = (f64) temp_f10_2;
+    if (temp_f12 < temp_f4_3) {
+        temp_f2_3 = (*(f32 *)((u8 *)(arg2) + 4));
+        temp_f6_2 = (f64) temp_f2_3;
+        var_v0 = 0;
+        if (!(temp_f6_2 >= 0.0) && !(temp_f12 < (f64) (temp_f10_2 + temp_f2_3))) {
+            temp_f2_4 = (temp_f12 - temp_f4_3) * (f64) (*(f32 *)((u8 *)(arg2) + 0));
+            temp_f4_4 = (f64) (*(f32 *)((u8 *)(arg1) + 0));
+            if (!(temp_f2_4 < (((*(f64 *)((u8 *)(arg0) + 0x10)) - temp_f4_4) * temp_f6_2))) {
+                if (!((((*(f64 *)((u8 *)(arg0) + 0x18)) - temp_f4_4) * temp_f6_2) < temp_f2_4)) {
+                    (*(f32 *)((u8 *)(arg2) + 0)) = (f32) (temp_f2_4 / temp_f6_2);
+                    (*(f32 *)((u8 *)(arg2) + 4)) = (f32) ((*(f64 *)((u8 *)(arg0) + 8)) - (f64) (*(f32 *)((u8 *)(arg1) + 4)));
+                    (*(f32 *)((u8 *)(arg3) + 4)) = (f32) (*(f64 *)((u8 *)(arg0) + 8));
+                    var_f2 = (*(f32 *)((u8 *)(arg1) + 0)) + (*(f32 *)((u8 *)(arg2) + 0));
+                    var_f0 = D_auto_800754D0;
+block_22:
+                    (*(f32 *)((u8 *)(arg3) + 0)) = var_f2;
+                    (*(s32 *)((u8 *)(arg4) + 4)) = var_f0;
+                    (*(s32 *)((u8 *)(arg4) + 0)) = 0;
+                    return 2;
+                }
+                goto block_19;
+            }
+block_19:
+            local.sp2C = (f32) (temp_f12 - temp_f6_2);
+            local.sp28 = (f32) ((*(f64 *)((u8 *)(arg0) + 0x10)) - (f64) (*(f32 *)((u8 *)(arg2) + 0)));
+            local.sp34 = (f32) (*(f64 *)((u8 *)(arg0) + 8));
+            local.sp30 = (f32) (*(f64 *)((u8 *)(arg0) + 0x10));
+            if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0)), (*(f32 *)((u8 *)(arg1) + 4))), pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) != 1) {
+                local.sp28 = (f32) ((*(f64 *)((u8 *)(arg0) + 0x18)) - (f64) (*(f32 *)((u8 *)(arg2) + 0)));
+                local.sp30 = (f32) (*(f64 *)((u8 *)(arg0) + 0x18));
+                goto block_57;
+            }
+            goto block_54;
+        }
+
+        return var_v0;
+    }
+    temp_f14 = (*(f32 *)((u8 *)(arg1) + 0x18));
+    temp_f4_5 = (*(f64 *)((u8 *)(arg0) + 0x10));
+    temp_f10_3 = (f64) temp_f14;
+    if (temp_f4_5 < temp_f10_3) {
+        temp_f2_5 = (*(f32 *)((u8 *)(arg2) + 0));
+        temp_f6_3 = (f64) temp_f2_5;
+        var_v0 = 0;
+        if (!(temp_f6_3 >= 0.0) && !(temp_f4_5 < (f64) (temp_f14 + temp_f2_5))) {
+            temp_f10_4 = (f64) (*(f32 *)((u8 *)(arg2) + 4));
+            temp_f4_6 = (temp_f4_5 - temp_f10_3) * temp_f10_4;
+            temp_f2_6 = (f64) (*(f32 *)((u8 *)(arg1) + 0x1C));
+            if (!(((temp_f8 - temp_f2_6) * temp_f6_3) < temp_f4_6)) {
+                if (!(temp_f4_6 < ((temp_f12 - temp_f2_6) * temp_f6_3))) {
+                    (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (temp_f4_6 / temp_f6_3);
+                    (*(f32 *)((u8 *)(arg2) + 0)) = (f32) ((*(f64 *)((u8 *)(arg0) + 0x10)) - (f64) (*(f32 *)((u8 *)(arg1) + 0x18)));
+                    (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg1) + 0x1C)) + (*(f32 *)((u8 *)(arg2) + 4)));
+                    var_f0_3 = (*(f64 *)((u8 *)(arg0) + 0x10));
+                    var_f2_3 = D_auto_800754DC;
+                    goto block_48;
+                }
+                goto block_30;
+            }
+block_30:
+            local.sp2C = (f32) (temp_f8 - temp_f10_4);
+            local.sp28 = (f32) ((*(f64 *)((u8 *)(arg0) + 0x10)) - (f64) (*(f32 *)((u8 *)(arg2) + 0)));
+            local.sp34 = (f32) (*(f64 *)((u8 *)(arg0) + 0));
+            local.sp30 = (f32) (*(f64 *)((u8 *)(arg0) + 0x10));
+            if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+                (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
+                var_f4 = D_auto_800754D4;
+                var_f2_2 = D_auto_800754D8;
+                (*(f32 *)((u8 *)(arg2) + 0)) = (f32) (local.sp30 - (*(f32 *)&local.sp38));
+                goto block_59;
+            }
+            local.sp2C = (f32) ((*(f64 *)((u8 *)(arg0) + 8)) - (f64) (*(f32 *)((u8 *)(arg2) + 4)));
+            local.sp34 = (f32) (*(f64 *)((u8 *)(arg0) + 8));
+            if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0)), (*(f32 *)((u8 *)(arg1) + 4))), pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) != 1) {
+                return 0;
+            }
+            goto block_54;
+        }
+
+        return var_v0;
+    }
+    temp_f14_2 = (*(f32 *)((u8 *)(arg1) + 8));
+    temp_f4_7 = (*(f64 *)((u8 *)(arg0) + 0x18));
+    temp_f10_5 = (f64) temp_f14_2;
+    if (!(temp_f10_5 < temp_f4_7)) {
+        temp_f4_8 = (f32) temp_f8;
+        local.sp34 = temp_f4_8;
+        temp_f0 = (f32) (*(f64 *)((u8 *)(arg0) + 0x18));
+        local.sp30 = temp_f0;
+        local.sp2C = temp_f4_8 - (*(f32 *)((u8 *)(arg2) + 4));
+        local.sp28 = temp_f0 - (*(f32 *)((u8 *)(arg2) + 0));
+        if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair((*(f32 *)((u8 *)(arg1) + 8)), (*(f32 *)((u8 *)(arg1) + 0xC))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+            (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
+            (*(f32 *)((u8 *)(arg2) + 0)) = (f32) (local.sp30 - (*(f32 *)&local.sp38));
+            (*(f32 *)((u8 *)(arg3) + 4)) = local.sp38.x;
+            var_f0_2 = D_auto_800754E8;
+            goto block_55;
+        }
+        temp_f0_2 = (f32) (*(f64 *)((u8 *)(arg0) + 0x10));
+        local.sp30 = temp_f0_2;
+        local.sp28 = temp_f0_2 - (*(f32 *)((u8 *)(arg2) + 0));
+        if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+            (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
+            var_f4 = D_auto_800754EC;
+            var_f2_2 = D_auto_800754F0;
+            (*(f32 *)((u8 *)(arg2) + 0)) = (f32) (local.sp30 - (*(f32 *)&local.sp38));
+            goto block_59;
+        }
+        temp_f0_3 = (f32) (*(f64 *)((u8 *)(arg0) + 8));
+        local.sp34 = temp_f0_3;
+        local.sp2C = temp_f0_3 - (*(f32 *)((u8 *)(arg2) + 4));
+        if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0)), (*(f32 *)((u8 *)(arg1) + 4))), pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+block_54:
+            (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
+            (*(f32 *)((u8 *)(arg2) + 0)) = (f32) (local.sp30 - (*(f32 *)&local.sp38));
+            (*(f32 *)((u8 *)(arg3) + 4)) = local.sp38.x;
+            var_f0_2 = D_auto_800754F4;
+            goto block_55;
+        }
+        temp_f0_4 = (f32) (*(f64 *)((u8 *)(arg0) + 0x18));
+        local.sp30 = temp_f0_4;
+        local.sp28 = temp_f0_4 - (*(f32 *)((u8 *)(arg2) + 0));
+        goto block_57;
+    }
+    temp_f2_7 = (*(f32 *)((u8 *)(arg2) + 0));
+    temp_f6_4 = (f64) temp_f2_7;
+    var_v0 = 0;
+    if (!(temp_f6_4 <= 0.0) && !((f64) (temp_f14_2 + temp_f2_7) < temp_f4_7)) {
+        temp_f10_6 = (f64) (*(f32 *)((u8 *)(arg2) + 4));
+        temp_f4_9 = (temp_f4_7 - temp_f10_5) * temp_f10_6;
+        temp_f2_8 = (f64) (*(f32 *)((u8 *)(arg1) + 0xC));
+        if (!(temp_f4_9 < ((temp_f8 - temp_f2_8) * temp_f6_4))) {
+            if (!(((temp_f12 - temp_f2_8) * temp_f6_4) < temp_f4_9)) {
+                (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (temp_f4_9 / temp_f6_4);
+                (*(f32 *)((u8 *)(arg2) + 0)) = (f32) ((*(f64 *)((u8 *)(arg0) + 0x18)) - (f64) (*(f32 *)((u8 *)(arg1) + 8)));
+                (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg1) + 0xC)) + (*(f32 *)((u8 *)(arg2) + 4)));
+                var_f0_3 = (*(f64 *)((u8 *)(arg0) + 0x18));
+                var_f2_3 = D_auto_800754E4;
+block_48:
+                (*(f32 *)((u8 *)(arg3) + 0)) = (f32) var_f0_3;
+                (*(s32 *)((u8 *)(arg4) + 4)) = 0;
+                (*(s32 *)((u8 *)(arg4) + 0)) = var_f2_3;
+                return 2;
+            }
+            goto block_44;
+        }
+block_44:
+        local.sp2C = (f32) (temp_f8 - temp_f10_6);
+        local.sp28 = (f32) ((*(f64 *)((u8 *)(arg0) + 0x18)) - (f64) (*(f32 *)((u8 *)(arg2) + 0)));
+        local.sp34 = (f32) (*(f64 *)((u8 *)(arg0) + 0));
+        local.sp30 = (f32) (*(f64 *)((u8 *)(arg0) + 0x18));
+        if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair((*(f32 *)((u8 *)(arg1) + 8)), (*(f32 *)((u8 *)(arg1) + 0xC))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+            (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
+            (*(f32 *)((u8 *)(arg2) + 0)) = (f32) (local.sp30 - (*(f32 *)&local.sp38));
+            (*(f32 *)((u8 *)(arg3) + 4)) = local.sp38.x;
+            var_f0_2 = D_auto_800754E0;
+block_55:
+            (*(f32 *)((u8 *)(arg3) + 0)) = (*(f32 *)&local.sp38);
+            (*(s32 *)((u8 *)(arg4) + 4)) = var_f0_2;
+            (*(s32 *)((u8 *)(arg4) + 0)) = var_f0_2;
+            return 1;
+        }
+        local.sp2C = (f32) ((*(f64 *)((u8 *)(arg0) + 8)) - (f64) (*(f32 *)((u8 *)(arg2) + 4)));
+        local.sp34 = (f32) (*(f64 *)((u8 *)(arg0) + 8));
+block_57:
+        var_v0 = 0;
+        if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 8)), (*(f32 *)((u8 *)(arg1) + 0xC))), pointPair((*(f32 *)((u8 *)(arg1) + 0)), (*(f32 *)((u8 *)(arg1) + 4))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+            (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
+            var_f4 = D_auto_800754F8;
+            var_f2_2 = D_auto_800754FC;
+            (*(f32 *)((u8 *)(arg2) + 0)) = (f32) (local.sp30 - (*(f32 *)&local.sp38));
+block_59:
+            (*(f32 *)((u8 *)(arg3) + 4)) = local.sp38.x;
+            var_v0 = 1;
+            (*(f32 *)((u8 *)(arg3) + 0)) = (*(f32 *)&local.sp38);
+            (*(s32 *)((u8 *)(arg4) + 4)) = var_f2_2;
+            (*(s32 *)((u8 *)(arg4) + 0)) = var_f4;
+        }
+
+        return var_v0;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_8010AC90);
+#endif
 #include "shared/bt_span_1000_code_800F29F0.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
@@ -78,7 +377,6 @@ void func_8010B740(Unknown8010B740_1 *rect, Unknown8010B740 *out) {
     }
 }
 #ifdef NON_MATCHING
-s32 func_8010AC90(f64 *, Unknown8010B740 *, f32 *, s32, f32 *);
 
 u8 func_8010B9C8(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4) {
     Unknown8010B740_1 rect;
@@ -108,7 +406,7 @@ u8 func_8010B9C8(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4
     local[1] = c * delta[1] - s * delta[0];
     local[0] = s * delta[1] + c * delta[0];
     func_8010B740(&rect, corners);
-    if (!func_8010AC90(bounds, corners, local, arg3, normal)) {
+    if (!func_8010AC90(bounds, corners, local, (void *)arg3, normal)) {
         return 0;
     }
     delta[1] = c * local[1] + s * local[0];

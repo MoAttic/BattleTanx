@@ -9,7 +9,36 @@
 #endif
 #include "include_asm.h"
 
+#ifdef NON_MATCHING
+typedef struct SoundEvent {
+    ListNode link;
+    s32 delta;
+    s32 type;
+    void *sound;
+} SoundEvent;
+
+/* The caller passes the queue in s2 and the sound in s3. */
+void func_8011C320(ListNode *queue, void *sound) {
+    OSIntMask mask = osSetIntMask(1);
+    SoundEvent *event = (SoundEvent *)queue[1].prev;
+    SoundEvent *next;
+
+    while (event != NULL) {
+        next = (SoundEvent *)event->link.prev;
+        if (event->sound == sound) {
+            if (next != NULL) {
+                next->delta += event->delta;
+            }
+            func_8011C150(&event->link);
+            func_8011C180(&event->link, queue);
+        }
+        event = next;
+    }
+    osSetIntMask(mask);
+}
+#else
 INCLUDE_ASM("span_1000", func_8011C320);
+#endif
 #include "shared/bt_span_1000_code_8011C2B0.h"
 
               /* size 0x0 */
@@ -25,7 +54,6 @@ void func_8011C3A4(void) {
 }
 
 #ifdef NON_MATCHING
-s32 func_8011C320();
 s32 func_8011D588(s32, void *, s16 *);
 s32 func_8011D6E0(s32, void *);
 s32 func_8011D790(s32, void *, u8);
@@ -148,7 +176,7 @@ void func_8011C3AC(void *arg0) {
                         func_8011DB80((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5);
                         func_8011D6E0((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5);
                         local.sp4C = var_s4;
-                        func_8011C320();
+                        func_8011C320((ListNode *)temp_s7, temp_s5);
 block_45:
                         (*(s32 *)((u8 *)(temp_s5) + 0x28)) = 0;
                     }
@@ -212,7 +240,7 @@ block_45:
                 func_8011DB80((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5);
                 func_8011D6E0((*(s32 *)((u8 *)(arg0) + 0x38)), temp_s5);
                 local.sp4C = var_s4;
-                func_8011C320();
+                func_8011C320((ListNode *)temp_s7, temp_s5);
                 goto block_45;
             }
         }

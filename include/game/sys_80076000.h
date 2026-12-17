@@ -530,7 +530,7 @@ typedef struct Obj80137A3C {
 
 void func_800E4494(struct CombatUnit *unit);
 
-s32 func_80099D90(void *, s32);
+void func_80099D90();
 
 void func_800E5F30(struct CombatUnit *unit);
 
@@ -881,7 +881,7 @@ void func_80078F70(struct Scheduler *scheduler);
 
 s32 func_800A90E0(void);
 void func_8007968C(void);
-void func_8007D998(void);
+u16 *func_8007D998(void);
 void func_800A8EE0(void);
 void cartDelay(s32 count);
 extern void func_8007902C(Unknown8007902C *record);

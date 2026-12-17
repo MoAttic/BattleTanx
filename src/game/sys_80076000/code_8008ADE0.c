@@ -1003,7 +1003,188 @@ s32 func_8008D660(f32 *pos, f32 *pairA, f32 *pairB, s16 value28, u8 value2D,
     effect->value34 = value34;
     return 0;
 }
+#ifdef NON_MATCHING
+#include "game/impact_data.h"
+void *controllerReadMirrored(u8);
+s32 func_800A4F44(PlayerRecord *);
+
+void func_8008D768(QueryObject *arg0, s32 *arg1) {
+    struct {
+        u32 sp20;
+        f32 sp24;
+        f32 sp28;
+        f32 sp2C;
+        f32 sp30;
+        f32 sp34;
+        f32 sp38;
+        f32 sp3C;
+        f32 sp40;
+        u8 reserved44[4];
+        f32 sp48;
+        f32 sp4C;
+        f32 sp50;
+        f32 sp54;
+        f32 sp58;
+        f32 sp5C;
+        f32 sp60;
+        u16 sp64;
+        u8 reserved66[2];
+        s32 sp68;
+        s32 sp6C;
+        s8 sp70;
+        u8 reserved71[7];
+        u32 sp78;
+        s32 sp7C;
+        s32 sp80;
+        s32 sp84;
+        u8 tail[32];
+    } local;
+    PlayerRecord *temp_v0;
+    Scene *temp_v0_2;
+    Scene *temp_v0_3;
+    f32 temp_f0;
+    f32 temp_f20;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    s16 temp_a1;
+    s32 temp_v1_2;
+    s32 var_a0;
+    s32 var_s2;
+    s32 var_s5;
+    s32 var_v1;
+    u16 temp_v1;
+    void *var_s3;
+
+    temp_v0 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x26)));
+    var_s2 = 0;
+    var_s5 = 1;
+    temp_v1 = (*(u16 *)((u8 *)(arg0) + 0x22)) - 1;
+    (*(u16 *)((u8 *)(arg0) + 0x22)) = temp_v1;
+    if ((temp_v1 << 0x10) > 0) {
+        if ((*(u8 *)((u8 *)(arg0) + 0x24)) != 0) {
+            var_s3 = NULL;
+            if ((*(u8 *)((u8 *)(arg0) + 0x27)) != 0) {
+                var_s3 = controllerReadMirrored((*(u8 *)((u8 *)(arg0) + 0x26)));
+                if ((*(s32 *)((u8 *)(var_s3) + 0xC)) & temp_v0->controlFlags[1]) {
+                    (*(u8 *)((u8 *)(arg0) + 0x27)) = 0U;
+                    if ((temp_v0->isAi == 0) && (temp_v0->camera.anchor == arg0)) {
+                        func_800A4F44(temp_v0);
+                    }
+                } else {
+                    temp_f2 = (f32) ((*(s8 *)((u8 *)(var_s3) + 0)) * 0xA) * D_801257B0;
+                    if (D_80071B54 <= temp_f2) {
+                        var_v1 = (s32) (temp_f2 - D_80071B54) | 0x80000000;
+                    } else {
+                        var_v1 = (s32) temp_f2;
+                    }
+                    (*(u16 *)((u8 *)(arg0) + 0x1C)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x1C)) - var_v1);
+                    temp_f2_2 = (f32) ((*(s8 *)((u8 *)(var_s3) + 0)) * -0xA) * D_801257B0;
+                    if (D_auto_80071B58 <= temp_f2_2) {
+                        (*(s16 *)((u8 *)(arg0) + 0x1E)) = (s16) ((s32) (temp_f2_2 - D_auto_80071B58) | 0x80000000);
+                    } else {
+                        (*(s16 *)((u8 *)(arg0) + 0x1E)) = (s16) (s32) temp_f2_2;
+                    }
+                }
+            }
+            local.sp54 = (*(f32 *)((u8 *)(arg0) + 0xC));
+            local.sp50 = (*(f32 *)((u8 *)(arg0) + 0x14));
+            local.sp4C = (*(f32 *)((u8 *)(arg0) + 0xC)) + (arg0->index * func_800F3AE0((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * D_801257B0);
+            temp_f0 = (*(f32 *)((u8 *)(arg0) + 0x14)) + (arg0->index * func_800F3B40((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * D_801257B0);
+            local.sp38 = local.sp4C;
+            local.sp48 = temp_f0;
+            local.sp40 = temp_f0;
+            local.sp3C = (*(f32 *)((u8 *)(arg0) + 0x10));
+            if ((*(u8 *)((u8 *)(arg0) + 0x46)) != 0) {
+                temp_f20 = D_auto_80071B5C;
+                local.sp38 += func_800F3AE0((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * temp_f20;
+                local.sp40 += func_800F3B40((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * temp_f20;
+            }
+            temp_a1 = (*(s16 *)((u8 *)(arg0) + 0x20));
+            if (temp_a1 != 0) {
+                func_800ED8C0((Unknown800ED8C0 *) &local.sp38, (s32) temp_a1);
+            }
+            if (func_8010874C(&local.sp50, &local.sp48, 4, &local.sp20, (*(s32 *)((u8 *)(arg0) + 0x40))) != 0) {
+                local.sp28 = ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071B64) + func_800F3880(D_auto_80071B60);
+                if (local.sp20 >= 4U) {
+                    local.sp78 = (*(u32 *)((u8 *)(&D_auto_80071AF0) + 0));
+                    local.sp7C = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 4));
+                    local.sp80 = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 8));
+                    local.sp84 = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 0xC));
+                    local.sp58 = local.sp24;
+                    local.sp5C = local.sp28;
+                    local.sp60 = local.sp2C;
+                    local.sp64 = (*(u16 *)((u8 *)(arg0) + 0x1C));
+                    local.sp68 = (s32) (*(u8 *)((u8 *)(arg0) + 0x25));
+                    local.sp70 = 1;
+                    local.sp6C = (s32) (*(u8 *)((u8 *)(arg0) + 0x26));
+                    temp_v1_2 = (*(s32 *)((u8 *)(local.sp20) + 8));
+                    if (D_802C3804[temp_v1_2].callback != NULL) {
+                        D_802C3804[temp_v1_2].callback((QueryResult *) local.sp20, arg0, 0, &local.sp58, &local.sp78);
+                    }
+                    switch (local.sp78) {
+                    case 0:
+                        var_s2 = 1;
+                        break;
+                    case 7:
+                        var_s2 = 1;
+                        break;
+                    case 6:
+                        var_s2 = 1;
+                        var_s5 = 0;
+                        break;
+                    case 2:
+                        var_s2 = 1;
+                        temp_v0_2 = func_800821C0();
+                        func_80093D50(&local.sp24, local.sp34, local.sp30, local.sp20, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)((temp_v0_2->modelGroups + ((*(u16 *)((u8 *)((temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                        break;
+                    }
+                } else {
+                    var_s2 = 1;
+                    if (local.sp20 != 1) {
+                        temp_v0_3 = func_800821C0();
+                        func_80093D50(&local.sp24, local.sp34, local.sp30, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)((temp_v0_3->modelGroups + ((*(u16 *)((u8 *)((temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                    }
+                    if (local.sp20 == 2) {
+                        playerShowTimedMessage(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x26))), 0x25, 3.0f);
+                    }
+                }
+            }
+            if (var_s2 != 0) {
+                (*(u16 *)((u8 *)(arg0) + 0x22)) = 0xFU;
+                (*(u8 *)((u8 *)(arg0) + 0x24)) = 0U;
+                if (var_s5 != 0) {
+                    if ((local.sp20 >= 4U) && (var_a0 = 0xE, ((*(s32 *)((u8 *)(local.sp20) + 8)) == 0))) {
+
+                    } else {
+                        var_a0 = 3;
+                    }
+                    func_80085B4C(var_a0, local.sp24, local.sp2C);
+                    func_800ED8C0((Unknown800ED8C0 *) &local.sp24, 0xB);
+                }
+            } else if (func_80085D84(local.sp4C, local.sp48) == 0) {
+                func_800ED8C0((Unknown800ED8C0 *) &arg0->prefix[0xC], 0xB);
+                *arg1 = 2;
+            } else {
+                (*(f32 *)((u8 *)(arg0) + 0xC)) = local.sp4C;
+                (*(f32 *)((u8 *)(arg0) + 0x14)) = local.sp48;
+            }
+            if (((*(u8 *)((u8 *)(arg0) + 0x27)) != 0) && ((*(s16 *)((u8 *)(arg0) + 0x44)) > 0) && ((*(s32 *)((u8 *)(var_s3) + 8)) & temp_v0->controlFlags[0])) {
+                if (func_800F0FD8(&arg0->prefix[0xC], (*(u16 *)((u8 *)(arg0) + 0x1C)), (*(u8 *)((u8 *)(arg0) + 0x26)), 0x12, (s32) (*(u8 *)((u8 *)(arg0) + 0x25)), 5, (s32) arg0, 1) >= 0) {
+                    func_80085B4C(9, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x14)));
+                    (*(s16 *)((u8 *)(arg0) + 0x44)) = (s16) ((u16) (*(s16 *)((u8 *)(arg0) + 0x44)) - 1);
+                }
+            }
+        }
+    } else {
+        *arg1 = 2;
+    }
+    if ((*arg1 == 2) && (temp_v0->isAi == 0) && (temp_v0->camera.anchor == arg0)) {
+        func_800A4F44(temp_v0);
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_8008D768);
+#endif
 #ifdef NON_MATCHING
 void func_8008DDCC(void *arg0) {
     struct {

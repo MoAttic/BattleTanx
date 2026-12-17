@@ -2589,8 +2589,92 @@ block_11:
 #else
 INCLUDE_ASM("span_1000", func_800827AC);
 #endif
+#ifdef NON_MATCHING
+static Gfx *sceneFrameCommands(Gfx *key, SceneModelPart *part, s32 frame) {
+    if (!part->animation) {
+        return NULL;
+    }
+    if (frame < 0) {
+        u32 tick = D_801B4AA0;
+        if (frame != -1) {
+            tick >>= 1;
+        }
+        frame = tick % ((u32)part->animation >> 11);
+    }
+    return key + (part->animation & 0x7FF) + frame;
+}
+
+void func_80082AA8(Scene *scene, s32 model, void *view, s32 layer, s32 frame,
+                   u8 mask, Gfx *source, s32 count, Gfx *override) {
+    s32 players = func_8007AAA0();
+    s32 i, player;
+    u8 *group;
+    SceneModelPart *part;
+    Gfx *list;
+    Gfx *key;
+
+    if (model == -1 || !mask) {
+        return;
+    }
+    if (!source) {
+        for (player = 0; player < players; player++) {
+            if (mask & (1 << player)) {
+                func_800824E4(scene, model, view, NULL, layer, frame, player);
+            }
+        }
+        return;
+    }
+    group = scene->modelGroups + *(u16 *)(scene->modelRefs + model * 12 + 2) * 4;
+    for (i = 0; i < *group; i++) {
+        part = &scene->modelParts[*(u16 *)(group + 2) + i];
+        list = (Gfx *)(scene->parts + part->part * 8);
+        if (count) {
+            list = func_8008067C(source, count, list);
+        }
+        key = override ? override : (Gfx *)(scene->frames + part->frame * 8);
+        for (player = 0; player < players; player++) {
+            if (mask & (1 << player)) {
+                func_80080728(key, list, view, NULL,
+                              override ? NULL : sceneFrameCommands(key, part, frame), player, layer);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80082AA8);
+#endif
+#ifdef NON_MATCHING
+void func_80082D60(void *table, s32 model, s32 view, s32 fixed, s32 layer,
+                   s32 frame, s32 source, s32 count, s32 mask) {
+    Scene *scene = table;
+    u8 *group;
+    SceneModelPart *part;
+    Gfx *key;
+    Gfx *list;
+    s32 i, player;
+
+    if (model == -1) {
+        return;
+    }
+    group = scene->modelGroups + *(u16 *)(scene->modelRefs + model * 12 + 2) * 4;
+    for (i = 0; i < (count > 0 ? *group : 1); i++) {
+        part = &scene->modelParts[*(u16 *)(group + 2) + i];
+        list = (Gfx *)(scene->parts + part->part * 8);
+        if (count > 0) {
+            list = func_8008067C((Gfx *)source, count, list);
+        }
+        key = (Gfx *)(scene->frames + part->frame * 8);
+        for (player = 0; player < 4; player++) {
+            if (mask & (1 << player)) {
+                func_80080728(key, list, (void *)view, (void *)fixed,
+                              sceneFrameCommands(key, part, frame), player, layer);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("span_1000", func_80082D60);
+#endif
 #ifdef NON_MATCHING
 void func_800830DC(void *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4, u16 arg5, Gfx *arg6, s32 arg7, s32 arg8, u8 arg9) {
     Gfx *temp_s4;

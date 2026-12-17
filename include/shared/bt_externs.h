@@ -38,7 +38,7 @@ extern void func_800EA1FC(Unknown800E26DC_2 *context, u32 depth);
 extern void func_800EA1B8(Unknown800E26DC_1 *stack, s32 play);
 extern void func_800E566C(void *record);
 extern f32 D_800749A8;
-extern void func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+extern s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 extern f64 D_80074DF8;
 #include "game/video_fade.h"
 extern Unknown80105290 D_80142904[48];

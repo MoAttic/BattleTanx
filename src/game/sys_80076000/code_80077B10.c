@@ -91,7 +91,236 @@ void func_80077C78(void *sender, Vec3f *target, Vec3f *result, f32 *start, f32 *
 #else
 INCLUDE_ASM("span_1000", func_80077C78);
 #endif
+#ifdef NON_MATCHING
+#include "game/camera_tables.h"
+#include "shared/bt_span_1000_code_800F29F0.h"
+
+s32 func_80077E94(void *camera) {
+    f32 sp30[16], sp120[16];
+    struct {
+        s32 sp28;
+        s32 sp2C;
+        u8 reserved30[64];
+        f32 sp70;
+        f32 sp74;
+        f32 sp78;
+        u8 reserved7C[4];
+        s32 sp80;
+        s32 sp84;
+        s32 sp88;
+        u8 reserved8C[4];
+        Vec3f sp90;
+        u8 reserved94[12];
+        Vec3f spA0;
+        u8 reservedA4[12];
+        Vec3f spB0;
+        u8 reservedB4[12];
+        Vec3f spC0;
+        u8 reservedC4[12];
+        Vec3f spD0;
+        u8 reservedD4[12];
+        f32 spE0;
+        f32 spE4;
+        s32 spE8;
+        s32 spEC;
+        s32 spF0;
+        u8 reservedF4[4];
+        f32 spF8;
+        f32 spFC;
+        f32 sp100;
+        u8 reserved104[4];
+        s32 sp108;
+        s32 sp10C;
+        s32 sp110;
+        u8 reserved114[4];
+        f32 sp118;
+        u8 reserved11C[68];
+        f32 sp160;
+        u8 reserved164[12];
+        f32 sp170;
+        u8 tail[32];
+    } local;
+    QueryResult *temp_v1_2;
+    f32 *temp_s2;
+    f32 *temp_s4;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f10;
+    f32 temp_f12;
+    f32 temp_f12_2;
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f20_3;
+    f32 temp_f20_4;
+    f32 temp_f20_5;
+    f32 temp_f20_6;
+    f32 temp_f22;
+    f32 temp_f22_2;
+    f32 temp_f22_3;
+    f32 temp_f22_4;
+    f32 temp_f22_5;
+    f32 temp_f24;
+    f32 temp_f24_2;
+    f32 temp_f4;
+    f32 temp_f4_2;
+    f32 temp_f4_3;
+    f32 temp_f6;
+    f32 var_f0;
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_v1;
+    s32 temp_v1_3;
+    s32 temp_v1_4;
+    s32 var_s0;
+    s32 var_v0;
+    u8 temp_v0_3;
+    void *temp_s3;
+    void *temp_v0;
+    void *temp_v0_2;
+
+    local.spE8 = (*(s32 *)((u8 *)(&D_8007108C) + 0));
+    local.spEC = (*(s32 *)((u8 *)(&D_8007108C) + 4));
+    local.spF0 = (*(s32 *)((u8 *)(&D_8007108C) + 8));
+    temp_f0 = (*(f32 *)((u8 *)(camera) + 0x20)) + D_80071098;
+    temp_s2 = camera + 0x30;
+    temp_s4 = camera + 0x24;
+    temp_s3 = camera + 0x3C;
+    (*(f32 *)((u8 *)(camera) + 0x20)) = temp_f0;
+    if (D_auto_8007109C < temp_f0) {
+        (*(f32 *)((u8 *)(camera) + 0x20)) = (f32) D_auto_8007109C;
+    }
+    local.sp70 = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0xC))) + 0)) * (*(f32 *)((u8 *)(camera) + 0x20));
+    temp_f20 = D_auto_800710A0;
+    local.sp74 = (((*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0xC))) + 4)) - temp_f20) * (*(f32 *)((u8 *)(camera) + 0x20))) + temp_f20;
+    local.sp78 = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0xC))) + 8)) * (*(f32 *)((u8 *)(camera) + 0x20));
+    temp_v0 = (*(void **)((u8 *)(camera) + 0xC));
+    local.sp80 = (*(s32 *)((u8 *)(temp_v0) + 0xC));
+    local.sp84 = (*(s32 *)((u8 *)(temp_v0) + 0x10));
+    local.sp88 = (*(s32 *)((u8 *)(temp_v0) + 0x14));
+    func_800A7650((f32 (*)[4]) &sp30[0]);
+    local.sp2C = 0;
+    local.sp28 = (*(s32 *)((u8 *)(camera) + 0x1C));
+    temp_v1 = (*(QueryResult **)((u8 *)(camera) + 0x18))->kind;
+    if (D_802C3804[temp_v1].callback != NULL) {
+        D_802C3804[temp_v1].callback((*(QueryResult **)((u8 *)(camera) + 0x18)), (QueryObject *) camera, 1, &local.sp28, &sp30[0]);
+    }
+    if ((*(s32 *)((u8 *)(camera) + 0x1C)) == 3) {
+        func_800A8034((f32 (*)[4]) &sp30[0], camera + 0x48, temp_s2, temp_s4);
+    } else {
+        if ((*(u8 *)((u8 *)(camera) + 0x14)) == 0x40) {
+            func_800A7D10((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp70, &local.spD0);
+            func_800A7D10((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp80, (Vec3f *) temp_s4);
+        } else {
+            local.spF8 = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0x10))) + 0)) * (*(f32 *)((u8 *)(camera) + 0x20));
+            local.spFC = (((*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0x10))) + 4)) - temp_f20) * (*(f32 *)((u8 *)(camera) + 0x20))) + temp_f20;
+            local.sp100 = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0x10))) + 8)) * (*(f32 *)((u8 *)(camera) + 0x20));
+            temp_v0_2 = (*(void **)((u8 *)(camera) + 0x10));
+            local.sp108 = (*(s32 *)((u8 *)(temp_v0_2) + 0xC));
+            local.sp10C = (*(s32 *)((u8 *)(temp_v0_2) + 0x10));
+            local.sp110 = (*(s32 *)((u8 *)(temp_v0_2) + 0x14));
+            func_800A7D10((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp70, &local.sp90);
+            func_800A7D10((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp80, &local.spB0);
+            func_800A7D10((f32 (*)[4]) &sp30[0], (Vec3f *) &local.spF8, &local.spA0);
+            func_800A7D10((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp108, &local.spC0);
+            local.spD0.x = (*(f32 *)&local.spA0) + ((((*(f32 *)&local.sp90) - (*(f32 *)&local.spA0)) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4);
+            local.spD0.y = local.spA0.y + (((local.sp90.y - local.spA0.y) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4);
+            local.spD0.z = local.spA0.z + (((local.sp90.z - local.spA0.z) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4);
+            (*(f32 *)((u8 *)(camera) + 0x24)) = (f32) ((*(f32 *)&local.spC0) + ((((*(f32 *)&local.spB0) - (*(f32 *)&local.spC0)) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4));
+            (*(f32 *)((u8 *)(camera) + 0x28)) = (f32) (local.spC0.y + (((local.spB0.y - local.spC0.y) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4));
+            temp_v0_3 = (*(u8 *)((u8 *)(camera) + 0x14)) + 4;
+            temp_f4 = local.spC0.z + (((local.spB0.z - local.spC0.z) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4);
+            (*(u8 *)((u8 *)(camera) + 0x14)) = temp_v0_3;
+            (*(f32 *)((u8 *)(camera) + 0x2C)) = temp_f4;
+            if ((u32) (temp_v0_3 & 0xFF) >= 0x41U) {
+                (*(u8 *)((u8 *)(camera) + 0x14)) = 0x40U;
+            }
+        }
+        local.spE4 = sp30[12];
+        local.spE0 = sp30[14];
+        func_80077C78(camera, &local.spD0, temp_s2, &local.spE0, &local.sp118);
+        (*(f32 *)((u8 *)(camera) + 0x20)) = (f32) ((*(f32 *)((u8 *)(camera) + 0x20)) * local.sp118);
+        (*(f32 *)((u8 *)(camera) + 0x30)) = (f32) (local.spE4 + (((*(f32 *)((u8 *)(camera) + 0x30)) - local.spE4) * D_auto_800710A8));
+        temp_f12 = local.spE0 + ((temp_s2[2] - local.spE0) * D_auto_800710A8);
+        temp_s2[2] = temp_f12;
+        if (D_auto_8013576B != 0) {
+            temp_f22 = (*(f32 *)((u8 *)(camera) + 0x24)) - (*(f32 *)((u8 *)(camera) + 0x30));
+            temp_f20_2 = temp_s4[2] - temp_f12;
+            temp_f4_2 = sqrtf((temp_f22 * temp_f22) + (temp_f20_2 * temp_f20_2));
+            temp_f22_2 = temp_f22 / temp_f4_2;
+            temp_f20_3 = temp_f20_2 / temp_f4_2;
+            if (temp_f22_2 < 0.0f) {
+                var_s0 = -func_800F3BE4(temp_f20_3);
+            } else {
+                var_s0 = func_800F3BE4(temp_f20_3);
+            }
+            (*(f32 *)((u8 *)(camera) + 0x3C)) = (f32) (-temp_f20_3 * func_800F3AE0(((*(u16 *)((u8 *)(camera) + 0x8C)) + var_s0) & 0xFFFF));
+            (*(f32 *)((u8 *)(temp_s3) + 8)) = (f32) (temp_f22_2 * func_800F3AE0(((*(u16 *)((u8 *)(camera) + 0x8C)) + var_s0) & 0xFFFF));
+            (*(f32 *)((u8 *)(temp_s3) + 4)) = func_800F3B40(((*(u16 *)((u8 *)(camera) + 0x8C)) + var_s0) & 0xFFFF);
+            (*(u16 *)((u8 *)(camera) + 0x8C)) = (u16) ((*(u16 *)((u8 *)(camera) + 0x8C)) + 0x400);
+        } else {
+            temp_v1_2 = (*(QueryResult **)((u8 *)(camera) + 0x18));
+            if (temp_v1_2->kind == 0) {
+                temp_v1_3 = (*(s32 *)((u8 *)(temp_v1_2->object) + 0x4F4));
+                if (temp_v1_3 != 0) {
+                    temp_f22_3 = (*(f32 *)((u8 *)(camera) + 0x24)) - (*(f32 *)((u8 *)(camera) + 0x30));
+                    temp_f20_4 = temp_s4[2] - temp_f12;
+                    temp_f12_2 = (temp_f22_3 * temp_f22_3) + (temp_f20_4 * temp_f20_4);
+                    var_f0 = sqrtf(temp_f12_2);
+                    temp_s0 = ((D_801B4AA0 - temp_v1_3) * 0xFFFF) / 30;
+                    if (var_f0 != var_f0) {
+                        var_f0 = sqrtf(temp_f12_2);
+                    }
+                    temp_s0_2 = temp_s0 & 0xFFFF;
+                    (*(f32 *)((u8 *)(camera) + 0x3C)) = (f32) (-(temp_f20_4 / var_f0) * func_800F3AE0(temp_s0_2));
+                    (*(f32 *)((u8 *)(temp_s3) + 8)) = (f32) ((temp_f22_3 / var_f0) * func_800F3AE0(temp_s0_2));
+                    (*(f32 *)((u8 *)(temp_s3) + 4)) = func_800F3B40(temp_s0_2);
+                } else {
+                    goto block_22;
+                }
+            } else {
+block_22:
+                func_800A7C7C((f32 (*)[4])sp30, (f32 *)&local.spE8, temp_s3);
+            }
+        }
+        func_80113460(camera + 0x48, (*(f32 *)((u8 *)(camera) + 0x30)), temp_s2[1], temp_s2[2], (*(f32 *)((u8 *)(camera) + 0x24)), temp_s4[1], temp_s4[2], (*(f32 *)((u8 *)(camera) + 0x3C)), (*(f32 *)((u8 *)(temp_s3) + 4)), (*(f32 *)((u8 *)(temp_s3) + 8)));
+    }
+    var_v0 = 0xF;
+    if ((*(s32 *)((u8 *)(camera) + 0x90)) != -1) {
+        local.sp2C = 0xF;
+        local.sp28 = (*(s32 *)((u8 *)(camera) + 0x1C));
+        temp_v1_4 = (*(QueryResult **)((u8 *)(camera) + 0x18))->kind;
+        if (D_802C3804[temp_v1_4].callback != NULL) {
+            D_802C3804[temp_v1_4].callback((*(QueryResult **)((u8 *)(camera) + 0x18)), (QueryObject *) camera, 1, &local.sp28, &sp30[0]);
+        }
+        func_800A8034((f32 (*)[4]) &sp30[0], (f32 (*)[4]) &sp120[0], &local.sp160, &local.sp170);
+        temp_f24 = local.sp170 - local.sp160;
+        temp_f22_4 = ((f32 *)&local.sp170)[1] - ((f32 *)&local.sp160)[1];
+        temp_f20_5 = ((f32 *)&local.sp170)[2] - ((f32 *)&local.sp160)[2];
+        temp_f0_2 = sqrtf((temp_f24 * temp_f24) + (temp_f22_4 * temp_f22_4) + (temp_f20_5 * temp_f20_5));
+        temp_f4_3 = local.sp160 + ((temp_f24 / temp_f0_2) * D_auto_800710AC);
+        temp_f10 = ((f32 *)&local.sp160)[1] + ((temp_f22_4 / temp_f0_2) * D_auto_800710AC);
+        temp_f6 = ((f32 *)&local.sp160)[2] + ((temp_f20_5 / temp_f0_2) * D_auto_800710AC);
+        local.spF8 = temp_f4_3;
+        local.spFC = temp_f10;
+        local.sp100 = temp_f6;
+        temp_f24_2 = temp_f4_3 - (*(f32 *)((u8 *)(camera) + 0x98));
+        temp_f22_5 = temp_f10 - (*(f32 *)((u8 *)(camera) + 0x9C));
+        temp_f20_6 = temp_f6 - (*(f32 *)((u8 *)(camera) + 0xA0));
+        if ((D_auto_800710B0 < ((temp_f24_2 * temp_f24_2) + (temp_f22_5 * temp_f22_5) + (temp_f20_6 * temp_f20_6))) || (((*(s32 *)((u8 *)(camera) + 0x94)) - (*(s32 *)((u8 *)(camera) + 0x90))) >= 0x1E)) {
+            func_800ED8C0((Unknown800ED8C0 *) &local.spF8, func_800ECB98());
+            (*(s32 *)((u8 *)(camera) + 0x90)) = (s32) (*(s32 *)((u8 *)(camera) + 0x94));
+            (*(f32 *)((u8 *)(camera) + 0x98)) = local.spF8;
+            (*(f32 *)((u8 *)(camera) + 0x9C)) = local.spFC;
+            (*(f32 *)((u8 *)(camera) + 0xA0)) = local.sp100;
+        }
+        var_v0 = (*(s32 *)((u8 *)(camera) + 0x94)) + 1;
+        (*(s32 *)((u8 *)(camera) + 0x94)) = var_v0;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("span_1000", func_80077E94);
+#endif
 #include "game/sys_80076000.h"
 
 s32 cameraSetAnchor(AttachedCamera *camera, EffectHeader *anchor) {
@@ -195,7 +424,7 @@ s32 func_80085D84(f32, f32);
 void *func_800A4374(PlayerRecord *, s32);
 void *func_800A4500(PlayerRecord *);
 f32 func_800F3AE0(u32);
-f32 func_800F3B40(u16);
+f32 func_800F3B40(u32);
 
 void func_800788EC(QueryObject *arg0, s32 *arg1) {
     struct {

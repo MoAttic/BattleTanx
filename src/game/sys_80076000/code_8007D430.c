@@ -179,11 +179,11 @@ INCLUDE_ASM("span_1000", func_8007D850);
 #endif
 
 #ifdef NON_MATCHING
-void func_8007D998(void) {
+u16 *func_8007D998(void) {
     void *sp10;
     void *sp14;
     void *sp18;
-    s32 sp1C;
+    u16 *framebuffer;
     void *sp20;
     void *temp_v0;
     void *temp_v0_2;
@@ -194,7 +194,7 @@ void func_8007D998(void) {
     void *temp_v1_4;
 
     frameAcquireBuffer();
-    sp1C = func_8007E150((*(s16 *)((u8 *)(D_801257C8) + 0xC0)));
+    framebuffer = func_8007E150((*(s16 *)((u8 *)(D_801257C8) + 0xC0)));
     temp_v1 = D_801257C8 + (((*(u16 *)((u8 *)(D_801257C8) + 0xD0)) * 0x18) + 0x90);
     sp10 = temp_v1;
     sp14 = D_801257C8 + 0xD8;
@@ -240,6 +240,7 @@ void func_8007D998(void) {
     (*(s32 *)((u8 *)(temp_v0_3) + 0)) = 0x06000000;
     (*(s32 *)((u8 *)(temp_v0_3) + 4)) = (s32) (*(s32 *)((u8 *)(sp10) + 0xC));
     sp18 = func_8007E320(sp10, sp18);
+    return framebuffer;
 }
 #else
 INCLUDE_ASM("span_1000", func_8007D998);
