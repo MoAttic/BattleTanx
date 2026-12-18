@@ -20,7 +20,7 @@ extern u8 D_auto_800A0CE0[];
 extern u8 D_auto_800DD8B8[];
 extern u8 D_auto_800ECC10[];
 extern void func_800788EC();
-void func_80078D90(Unknown80078CF8 *record, s32 unused, s32 enabled, Unknown80078CF8Part1 *source, void *target);
+void cameraApplyAnchorTargetIfEnabled(Unknown80078CF8 *record, s32 unused, s32 enabled, Unknown80078CF8Part1 *source, void *target);
 void func_8008C9E4(void *arg0, s32 *arg1);
 void func_8008CDB0(void *arg0);
 void func_8008CE9C(Unknown8008CE9C *effect, Unknown8010DAA0Part1 *contact, s32 event, s32 data, s32 *result);

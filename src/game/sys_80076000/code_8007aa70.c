@@ -11,7 +11,7 @@ struct S;
 
 void func_8007AA70(s32 mode) {
     func_8007AB04();
-    func_8007AC20(0);
+    gameStateMachineRun(0);
     func_8007C298();
 }
 

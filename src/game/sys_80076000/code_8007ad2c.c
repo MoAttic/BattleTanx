@@ -291,7 +291,7 @@ void func_8007B9E4(ScreenshotState *state, ScreenshotRequest *request) {
     D_auto_801B4AD4 = 1;
     score = D_auto_801B4AD8 = state->score;
     debugHandleScreenshot(state, request);
-    func_80079064();
+    cartWaitReady();
     D_auto_801B4AE4 += playerGetRecord(0)->kills;
     score += playerGetRecord(0)->kills;
     while (request->active) {
@@ -305,25 +305,25 @@ void func_8007B9E4(ScreenshotState *state, ScreenshotRequest *request) {
             layers[i].y = y[i] / divisor;
         }
         state->frame = request->frame;
-        func_80079064();
+        cartWaitReady();
         D_8012578C = 10;
         D_auto_801B4AD4 = 1;
         debugHandleScreenshot(state, request);
-        func_80079064();
+        cartWaitReady();
         score += playerGetRecord(0)->kills;
         D_auto_801B4AE4 += playerGetRecord(0)->kills;
     }
     request->score = score;
 }
 
-s32 func_80076D14(s32 *, s32);
-s32 func_80076E34(s32);
+s32 cartCommandString202(s32 *, s32);
+s32 cartCommand404(s32);
 void func_8007C678();
 s32 func_8007F2A0();
-s32 func_8007FF68();
+s32 sceneRenderFrame();
 s32 func_800803A4();
-s32 func_800805DC();
-s32 func_80081A50(void);
+s32 frameResetScratchBuffers();
+s32 scratchPoolReset(void);
 s32 func_80081AD0(s32, void *);
 s32 effectNotifyAllLists();
 s32 func_8008B9E8();
@@ -387,7 +387,7 @@ loop_3:
     D_auto_80125799 = 0;
     D_801B4AA0 = 0;
     D_801B4ABC = arg0;
-    func_80081A50();
+    scratchPoolReset();
     func_800B87F4();
     func_8008B9E8();
     temp_v1 = (*(u32 *)((u8 *)(arg0) + 0));
@@ -456,17 +456,17 @@ block_12:
         if ((D_8012578C != 0) && (D_auto_80125798 == 0)) {
 loop_23:
             func_8008054C(0, 0, 0, 0, 0);
-            func_80080580(0, 0, 0, 0, 0);
-            func_80080580(0, 0, 0, 0, 1);
-            func_80080580(0, 0, 0, 0, 2);
-            func_80080580(0, 0, 0, 0, 3);
+            colorTableSetRgba(0, 0, 0, 0, 0);
+            colorTableSetRgba(0, 0, 0, 0, 1);
+            colorTableSetRgba(0, 0, 0, 0, 2);
+            colorTableSetRgba(0, 0, 0, 0, 3);
             func_800A8EE0();
-            func_800805DC();
+            frameResetScratchBuffers();
             func_8007968C();
             func_8007F2A0();
             func_800A8ECC();
             func_8007D850();
-            func_8007FF68();
+            sceneRenderFrame();
             func_800803A4();
             temp_s0 = func_8007D998();
             if (D_80125780 != 0) {
@@ -476,7 +476,7 @@ loop_23:
                 temp_a2 = D_auto_80125784;
                 D_auto_80125784 = temp_a2 + 1;
                 formatString(filename, &D_80071150, temp_a2);
-                temp_s1 = func_80076D14(filename, 1);
+                temp_s1 = cartCommandString202(filename, 1);
                 var_a0_2 = 0;
                 var_v1 = temp_s0;
                 do {
@@ -484,8 +484,8 @@ loop_23:
                     *var_v1 = (u16) ((u16) *var_v1 >> 1);
                     var_v1++;
                 } while (var_a0_2 <= 0x12BFF);
-                func_80076F60(temp_s1, temp_s0, 0x25800);
-                func_80076E34(temp_s1);
+                cartWriteViaCommand(temp_s1, temp_s0, 0x25800);
+                cartCommand404(temp_s1);
                 D_80125780 = 0;
             }
             D_801B4AA0 += 1;
@@ -505,7 +505,7 @@ loop_23:
             var_s3 += 1;
             (*(u16 *)((u8 *)(temp_s0_2) + 8)) = (u16) (*(u16 *)((u8 *)(temp_v0_4) + 0x3A));
         } while ((u32) (var_s3 & 0xFFFF) < 4U);
-        func_80079064();
+        cartWaitReady();
         if (D_auto_80125799 != 0) {
             goto loop_3;
         }
@@ -575,7 +575,7 @@ s32 func_8007C344(s32 mode) {
 
     D_auto_801B4BF9 = 0;
     D_auto_801B4BF8 = 1;
-    func_80079064();
+    cartWaitReady();
     func_800AB690();
     while (D_801B4AE0 != 11 && D_801B4AE0 != 13 && D_801B4AE0 != 20) {
         previous = D_801B4AE0;
@@ -601,7 +601,7 @@ s32 func_8007C344(s32 mode) {
         }
         func_800AB9FC(previous, (u8)D_801B4AE0);
     }
-    func_80079064();
+    cartWaitReady();
     D_auto_801B4BF8 = 0;
     D_auto_801B4AB0[1] = D_80134E58;
     return D_801B4AE0 == 11 ? 1 : (D_801B4AE0 != 20) * 2;

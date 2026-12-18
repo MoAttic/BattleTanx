@@ -268,7 +268,7 @@ void func_800A6E30(EffectKind15 *node, u8 player) {
     station->head = node;
     func_800A6864(record->team);
     if (playerGetRecord(node->player)->team != record->team) {
-        func_800A59E8(record, 5000);
+        playerRecordAddScore(record, 5000);
     }
     playerShowTimedMessage(record, 0x26, 3.0f);
     if (D_auto_801266F0) {
@@ -358,7 +358,7 @@ block_15:
                 temp_v0_2 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 4)));
                 if (temp_s2->team != temp_v0_2->team) {
                     playerShowTimedMessage(temp_s2, 4, 3.0f);
-                    func_800A59E8(temp_v0_2, 0x3E8);
+                    playerRecordAddScore(temp_v0_2, 0x3E8);
                 }
                 var_a0 = 0x2F;
                 if ((func_8007C6D8() != 0) && (temp_s2->type == 0) && (temp_v0_2->type != 0)) {

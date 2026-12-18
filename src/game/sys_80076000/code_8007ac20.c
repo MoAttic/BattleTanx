@@ -2,7 +2,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-void func_8007AC20(u16 state) {
+void gameStateMachineRun(u16 state) {
     for (;;) {
         switch (state) {
         case 2:

@@ -16,7 +16,7 @@ typedef struct Record8007DBC4C {
     u32 value04;
 } Record8007DBC4C;
 
-s32 func_8007DBC4(void) {
+s32 frameListsIsFull(void) {
     Record8007DBC4B *slot;
     Record8007DBC4C *lists;
     s32 full;

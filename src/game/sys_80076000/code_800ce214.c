@@ -1030,13 +1030,13 @@ INCLUDE_ASM("span_1000", func_800D0828);
 
 
 void func_800D0940(void) {
-    func_80079064();
+    cartWaitReady();
     func_800AB690();
     D_80134E75 = 3;
     do {
 
     } while ((func_800CEE2C() & 0xFFFF) == 0xA);
-    func_80079064();
+    cartWaitReady();
 }
 
 s32 func_800D0994(void) {

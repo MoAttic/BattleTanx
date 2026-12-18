@@ -9,7 +9,7 @@ struct Unknown8007E694Part1;
 struct Unknown8008488CPart1;
 struct Unknown8009F100;
 
-void func_8007E694(struct Unknown8007E694Part1 *matrix, u8 params);
+void matrixAppendCachedList1(struct Unknown8007E694Part1 *matrix, u8 params);
 void func_80082AA8(struct Scene *scene, s32 model, void *view, s32 layer, s32 frame,
                    u8 mask, Gfx *source, s32 count, Gfx *override);
 s32 func_80084778(struct Scene *scene, f32 (*quad)[2]);

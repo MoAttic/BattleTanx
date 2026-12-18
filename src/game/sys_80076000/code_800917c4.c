@@ -41,10 +41,10 @@ struct E;
 
 
 
-/* func_800917D8 -- copies the pair of halfwords at 0x8 and 0xA from each of n 16-byte records to another array. */
+/* pairArrayCopy -- copies the pair of halfwords at 0x8 and 0xA from each of n 16-byte records to another array. */
 
 
-void func_800917D8(int n, E *src, E *dst) {
+void pairArrayCopy(int n, E *src, E *dst) {
     int i;
     for (i = 0; i < n; i++) {
         dst[i].a = src[i].a;
@@ -345,7 +345,7 @@ INCLUDE_ASM("span_1000", func_8009201C);
 #include <ultra64.h>
 #include "shared/bt_player.h"
 
-void func_80092408(PlayerPoint *point) {
+void quadScaleAboutCenter(PlayerPoint *point) {
     f32 x, z;
     s32 i;
 
@@ -357,7 +357,7 @@ void func_80092408(PlayerPoint *point) {
     }
 }
 
-void func_8009249C(Unknown8009249C *effect)
+void effectScaleExtents(Unknown8009249C *effect)
 {
     f32 scale;
 
@@ -772,7 +772,7 @@ void func_80093080(void *target, EffectContact *sender, void *data, s32 *result)
             owner = playerGetRecord(D_801260A4[object->kind - 11]);
             attacker = playerGetRecord(hit->player);
             if (owner->team != attacker->team) {
-                func_800A59E8(attacker, 1000);
+                playerRecordAddScore(attacker, 1000);
             }
         }
         return;
@@ -786,7 +786,7 @@ void func_80093080(void *target, EffectContact *sender, void *data, s32 *result)
 INCLUDE_ASM("span_1000", func_80092734);
 INCLUDE_ASM("span_1000", func_80093080);
 #endif
-void func_80093338(void *arg0, s32 unused1, s32 unused2, void *arg3) {
+void effectReportNodePosition(void *arg0, s32 unused1, s32 unused2, void *arg3) {
     void *temp_v0;
 
     if ((s32) (*(u8 *)((u8 *)(arg0) + 0xE)) < ((*(u8 *)((u8 *)(arg0) + 0xD)) - 1)) {
@@ -798,7 +798,7 @@ void func_80093338(void *arg0, s32 unused1, s32 unused2, void *arg3) {
 }
 #include "game/sys_80076000.h"
 #include "span_1000/code_8008f4ec.h"
-void func_800933B8(SequenceEffect *effect)
+void sequenceEffectAdvanceStepFlagged(SequenceEffect *effect)
 {
     if (effect->step < effect->stepCount - 1) {
         func_8008B89C(effect);
@@ -807,7 +807,7 @@ void func_800933B8(SequenceEffect *effect)
     }
 }
 
-void func_80093410(SequenceEffect *effect)
+void sequenceEffectAdvanceStep(SequenceEffect *effect)
 {
     if (effect->step < effect->stepCount - 1) {
         func_8008B89C(effect);
@@ -913,7 +913,7 @@ void func_80093590(SequenceContact *contact, EffectContact *sender, void *unused
 INCLUDE_ASM("span_1000", func_80093590);
 #endif
 
-void func_80093744(void *arg0, s32 unused1, s32 unused2, void *arg3) {
+void effectReportNodePositionUnlessFlag(void *arg0, s32 unused1, s32 unused2, void *arg3) {
     void *temp_v0;
 
     if (!((*(u8 *)((u8 *)(arg0) + 0xC)) & 4)) {
@@ -1030,7 +1030,7 @@ void func_80093A5C(SequenceContact *contact, EffectContact *sender, u32 event, v
         func_80093590(contact, sender, data, result);
         break;
     case 2:
-        func_80093744(contact, 0, 0, result);
+        effectReportNodePositionUnlessFlag(contact, 0, 0, result);
         break;
     case 3:
         func_800937BC(contact, 0, data);

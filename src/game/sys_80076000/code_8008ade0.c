@@ -354,7 +354,7 @@ void func_8008B9E8(void) {
     D_802C3800[19].update = (EffectUpdate)func_80091D04;
     D_802C3800[19].draw = (EffectDraw)func_80091D10;
     D_802C3800[7].update = (EffectUpdate)func_800788EC;
-    D_802C3800[7].event = (EffectEvent)func_80078D90;
+    D_802C3800[7].event = (EffectEvent)cameraApplyAnchorTargetIfEnabled;
     D_802C3800[30].update = (EffectUpdate)func_8010DF90;
     D_802C3800[29].update = (EffectUpdate)func_8010DC0C;
     D_802C3800[29].event = (EffectEvent)func_8010DDD4;

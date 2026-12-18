@@ -68,7 +68,7 @@ extern void *D_auto_8037A124;
 extern void *D_auto_8037A128;
 extern void *D_auto_8037A12C;
 
-s32 func_8007D384(s32 *);
+s32 timeBonusCompute(s32 *);
 s32 func_801057DC(Gfx **);
 void func_800D20E4(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_800D39A4(s32, s32);

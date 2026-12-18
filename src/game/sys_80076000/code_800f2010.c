@@ -351,7 +351,7 @@ typedef struct BouncingEffect {
     s32 ignore, sound;
 } BouncingEffect;
 
-s32 func_800798C0(s32);
+s32 soundStopSlot(s32);
 #include "game/world_data.h"
 
 void func_800F2AE4(BouncingEffect *effect, s32 *state) {
@@ -368,7 +368,7 @@ void func_800F2AE4(BouncingEffect *effect, s32 *state) {
     }
     if (!effect->timer) {
         func_8008C2DC(effect->id);
-        func_800798C0(effect->sound);
+        soundStopSlot(effect->sound);
         func_800ED8C0((Unknown800ED8C0 *)pos, 8);
         func_800796F0(11, 0);
         *state = 2;
@@ -474,7 +474,7 @@ void func_800F2EFC(void *arg0) {
         }
         func_8008054C(fade->red, fade->green, fade->blue, ~((fade->elapsed << 8) / fade->duration), flag);
     } else {
-        func_80080580(fade->red, fade->green, fade->blue, ~((fade->elapsed << 8) / fade->duration), slot);
+        colorTableSetRgba(fade->red, fade->green, fade->blue, ~((fade->elapsed << 8) / fade->duration), slot);
     }
 }
 #include "shared/bt_span_1000_code_800f29f0.h"

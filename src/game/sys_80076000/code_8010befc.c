@@ -126,7 +126,7 @@ void func_8010BFDC(Unknown8010CAE8 *obj) {
     case 3:
 block_25:
         func_800A77D4(&local.sp28, (*(f32 *)((u8 *)(obj) + 0x10)), (*(s32 *)((u8 *)(obj) + 0x14)), (*(s32 *)((u8 *)(obj) + 0x18)), (*(f32 *)((u8 *)(obj) + 0x28)), (*(f32 *)((u8 *)(obj) + 0x24)));
-        func_8007E694(&local.sp28, 2);
+        matrixAppendCachedList1(&local.sp28, 2);
         temp_s6 = obj + 0x10;
         temp_s7 = func_8007AAA0();
         if ((*(u8 *)((u8 *)(obj) + 0x30)) != 3) {
@@ -153,7 +153,7 @@ block_25:
                 do {
                     if (func_8008332C(temp_fp, var_s3_2, (*(f32 *)((u8 *)(obj) + 0x10)), (*(f32 *)((u8 *)(temp_s6) + 8))) == 0) {
                         var_s3_2 += 1;
-                    } else if (func_800941E0((*(f32 *)((u8 *)(obj) + 0x10)), (*(f32 *)((u8 *)(temp_s6) + 8)), var_f22, temp_fp + var_s5_2) != 0) {
+                    } else if (sceneViewSphereIsCulled((*(f32 *)((u8 *)(obj) + 0x10)), (*(f32 *)((u8 *)(temp_s6) + 8)), var_f22, temp_fp + var_s5_2) != 0) {
                         var_s3_2 += 1;
                     } else {
                         temp_v0_2 = playerGetRecord(var_s3_2 & 0xFFFF);
@@ -161,7 +161,7 @@ block_25:
                         temp_s2 = playerGetCamera(temp_v0_2);
                         frameCallList1(func_800A42A4(temp_v0_2));
                         func_8007E9C8(&temp_v0_2->matrix, temp_s1);
-                        func_8007E824(&temp_s2->view, 1);
+                        matrixAppendCachedList1Alt(&temp_s2->view, 1);
                         var_s3_2 += 1;
                         frameCallList1((*(s32 *)((u8 *)(obj) + 0x2C)));
                     }
@@ -254,7 +254,7 @@ void func_8010C450(void *obj) {
     func_800AA3D0(1);
     func_800AACCC(2U, (u16) (*(u8 *)((u8 *)(obj) + 0x3C)), 0);
     func_800AACCC(2U, (u16) (*(u8 *)((u8 *)(obj) + 0x3D)), 1);
-    func_8007EB04(2);
+    gfxAppendSlotMatrixList1(2);
     var_s5 = 0;
     temp_a0 = (*(u8 *)((u8 *)(obj) + 0x3E));
     temp_f20 = D_80075588;
@@ -275,16 +275,16 @@ void func_8010C450(void *obj) {
             temp_s3 = playerGetCamera(temp_v0);
             frameCallList1(func_800A42A4(temp_v0));
             func_8007E9C8(&temp_v0->matrix, temp_s1);
-            func_8007E824(&temp_s3->view, 1);
+            matrixAppendCachedList1Alt(&temp_s3->view, 1);
             temp_v1 = (*(u32 *)((u8 *)(obj) + 0xC));
             switch (temp_v1) {
             case 2:
                 temp_f22 = -temp_f24;
                 temp_f20_2 = -temp_f26;
-                func_800786F4(temp_s3, temp_s2, temp_f22, temp_f20_2, (f32 (*)[3]) &local.sp18[0]);
-                func_800786F4(temp_s3, temp_s2, temp_f24, temp_f20_2, (f32 (*)[3]) &local.sp24[0]);
-                func_800786F4(temp_s3, temp_s2, temp_f24, temp_f26, (f32 (*)[3]) &local.sp30[0]);
-                func_800786F4(temp_s3, temp_s2, temp_f22, temp_f26, (f32 (*)[3]) &local.sp3C[0]);
+                planePointFromBasis(temp_s3, temp_s2, temp_f22, temp_f20_2, (f32 (*)[3]) &local.sp18[0]);
+                planePointFromBasis(temp_s3, temp_s2, temp_f24, temp_f20_2, (f32 (*)[3]) &local.sp24[0]);
+                planePointFromBasis(temp_s3, temp_s2, temp_f24, temp_f26, (f32 (*)[3]) &local.sp30[0]);
+                planePointFromBasis(temp_s3, temp_s2, temp_f22, temp_f26, (f32 (*)[3]) &local.sp3C[0]);
                 func_8010C9E8((s32) obj, (f32 (*)[3]) &local.sp18[0]);
                 break;
             default:
@@ -382,7 +382,7 @@ void func_8010C9E8(s32 unused, f32 (*v)[3]) {
 void func_8010CAE8(Unknown8010CAE8 *obj) {
     void *other = obj;
 
-    if (func_8007DBC4() == 0) {
+    if (frameListsIsFull() == 0) {
         if (obj->value0C < 2) {
             func_8010BFDC(obj);
         } else {

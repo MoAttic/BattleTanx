@@ -93,7 +93,7 @@ void func_80097C64(void *arg0, f32 arg1) {
 
 static void unitStopSound(s32 *handle) {
     if (*handle != -1) {
-        func_800798C0(*handle);
+        soundStopSlot(*handle);
         *handle = -1;
     }
 }
@@ -125,17 +125,17 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
             func_800A5B6C(attacker, 1);
             switch (unit->kind) {
             case 1:
-                func_800A5AA4(attacker, 500);
+                playerAddScoreById(attacker, 500);
                 break;
             case 0:
                 count = 1;
                 if (func_8007AAF4()->unk0 == 7) {
                     count += (func_8007AAF4()->value208 - 5) / 3;
                 }
-                func_800A5AA4(attacker, count * 1000);
+                playerAddScoreById(attacker, count * 1000);
                 break;
             case 2:
-                func_800A5AA4(attacker, (unit->flags & 4) ? 5000 : 3000);
+                playerAddScoreById(attacker, (unit->flags & 4) ? 5000 : 3000);
                 break;
             }
         }
@@ -159,7 +159,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
         if (count > 0) {
             formatString(text, count == 1 ? D_800721E0 : D_800721F8, count);
             formatString(label, count == 1 ? D_auto_800721E8 : D_80072204);
-            func_800A52AC(playerGetRecord(0), text, label, 3.0f);
+            playerSetTwoLineMessage(playerGetRecord(0), text, label, 3.0f);
         }
     }
     if ((unit->flags & 0x800) && player->maxUnits >= 2) {
@@ -191,7 +191,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
             if (!player->isAi) {
                 mode = player->count || player->roundKills || player->value308 ? 3 : 2;
                 scale = mode == 3 ? D_80072214 : D_auto_8007221C;
-                camera = func_80078834(unit->position[0], unit->position[2],
+                camera = cameraEffectCreate(unit->position[0], unit->position[2],
                                        (u16)(u32)(unit->value3FC * scale), mode, unit->player);
                 if (camera) {
                     func_800A4E40(player, camera);
@@ -1060,7 +1060,7 @@ void func_80099D90(void *arg0, s32 arg1, s32 arg2) {
     if ((func_800EC644() == 0) && (arg2 != 0)) {
         func_80085B4C(0x2B, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
         playerShowTimedMessage(temp_s2, arg1 + 0xB, 0x40400000);
-        func_800A59E8(temp_s2, 0x64);
+        playerRecordAddScore(temp_s2, 0x64);
         var_v0 = arg1 < 0x14U;
     }
     if (var_v0 != 0) {
@@ -1247,7 +1247,7 @@ block_56:
             }
             break;
         case 14:
-            func_800A5AA4((*(u8 *)((u8 *)(arg0) + 4)), 0x384);
+            playerAddScoreById((*(u8 *)((u8 *)(arg0) + 4)), 0x384);
             break;
         }
     }
@@ -1348,7 +1348,7 @@ INCLUDE_ASM("span_1000", func_8009A354);
 void func_8009BB5C(Unknown8009BB5C *unit)
 {
     if (unit->value45C != -1) {
-        func_800798C0(unit->value45C);
+        soundStopSlot(unit->value45C);
         unit->value45C = -1;
     }
     playerShowTimedMessage(playerGetRecord(unit->value04), 0x24, 3.0f);
@@ -1707,7 +1707,7 @@ block_87:
             }
             temp_a0_2 = arg0->value45C;
             if (temp_a0_2 != -1) {
-                func_800798C0(temp_a0_2);
+                soundStopSlot(temp_a0_2);
                 arg0->value45C = -1;
             }
         }

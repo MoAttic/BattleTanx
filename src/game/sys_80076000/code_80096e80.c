@@ -188,7 +188,7 @@ block_23:
         (*(s32 *)((u8 *)(temp_s1) + 0x3E8)) = 0;
         (*(s32 *)((u8 *)(temp_s1) + 0x3EC)) = 0;
         (*(s32 *)((u8 *)(temp_s1) + 0x3B4)) = 0;
-        func_80097C24(var_a0);
+        blockClear(var_a0);
         temp_v1 = (*(s32 *)((u8 *)(temp_s1) + 0x18));
         switch (temp_v1) {
         case 1:
@@ -376,24 +376,24 @@ INCLUDE_ASM("span_1000", func_80097038);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_80097B04(Unknown80097B04Raw0 *arg0) {
+void unitStopSounds(Unknown80097B04Raw0 *arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a0_3;
 
     temp_a0 = (arg0->value458);
     if (temp_a0 != -1) {
-        func_800798C0(temp_a0);
+        soundStopSlot(temp_a0);
         (arg0->value458) = -1;
     }
     temp_a0_2 = (arg0->value45C);
     if (temp_a0_2 != -1) {
-        func_800798C0(temp_a0_2);
+        soundStopSlot(temp_a0_2);
         (arg0->value45C) = -1;
     }
     temp_a0_3 = (arg0->value4F0);
     if (temp_a0_3 != -1) {
-        func_800798C0(temp_a0_3);
+        soundStopSlot(temp_a0_3);
         (arg0->value4F0) = -1;
     }
 }
@@ -416,7 +416,7 @@ void func_80097B04(Unknown80097B04Raw0 *arg0) {
 
 /* Resets the active entries and releases their associated resources. */
 
-void func_80097B7C(void) {
+void unitsStopAllSounds(void) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a0_3;
@@ -429,17 +429,17 @@ void func_80097B7C(void) {
         if (unit->visible != 0) {
             temp_a0 = unit->value458;
             if (temp_a0 != -1) {
-                func_800798C0(temp_a0);
+                soundStopSlot(temp_a0);
                 unit->value458 = -1;
             }
             temp_a0_2 = unit->value45C;
             if (temp_a0_2 != -1) {
-                func_800798C0(temp_a0_2);
+                soundStopSlot(temp_a0_2);
                 unit->value45C = -1;
             }
             temp_a0_3 = unit->value4F0;
             if (temp_a0_3 != -1) {
-                func_800798C0(temp_a0_3);
+                soundStopSlot(temp_a0_3);
                 unit->value4F0 = -1;
             }
         }

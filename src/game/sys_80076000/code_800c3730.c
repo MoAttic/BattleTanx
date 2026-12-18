@@ -281,7 +281,7 @@ s32 func_800C4AE0(void) {
         func_8007D998();
     }
     func_80079BD4();
-    func_80079064();
+    cartWaitReady();
     D_80132EF0 = 0;
     if (D_80327E50 == 4) {
         D_80132EF0 = 1;

@@ -526,15 +526,15 @@ FILE.src/sdk/libultra/mix_sources.c := ido_5_3
 CFLAGS.src/sdk/libultra/mix_sources.c := -O3
 OMIT.src/sdk/libultra/mix_sources.c := -O2
 FILE.src/sdk/libultra/sequence_player_init.c := ido_5_3
+FILE.src/sdk/libultra/event_post.c := ido_5_3
+CFLAGS.src/sdk/libultra/event_post.c := -O3
+OMIT.src/sdk/libultra/event_post.c := -O2
 
 # Compile the SDK drafts with IDO. The assembly includes require GCC.
 ifeq ($(NM_DEFINE),NON_MATCHING)
 FILE.src/sdk/libultra/vi_manager_main.c := ido_7_1
 CFLAGS.src/sdk/libultra/vi_manager_main.c := -O1
 OMIT.src/sdk/libultra/vi_manager_main.c := -O2
-FILE.src/sdk/libultra/event_post.c := ido_5_3
-CFLAGS.src/sdk/libultra/event_post.c := -O3
-OMIT.src/sdk/libultra/event_post.c := -O2
 FILE.src/sdk/libultra/filter_taps.c := ido_5_3
 endif
 FILE.src/sdk/libultra/filter_coefficients.c := ido_5_3

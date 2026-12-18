@@ -13,10 +13,10 @@ extern s32 func_800A42B0(s32 arg0);
 
 
 struct PlayerRecord;
-extern void func_800A3D30(struct PlayerRecord *player);
+extern void playerCameraAttachToUnit(struct PlayerRecord *player);
 
 
-extern void func_800A4A64(s32 arg0, float *arg1, s32 arg2, s32 arg3);
+extern void playerAddPoint(s32 arg0, float *arg1, s32 arg2, s32 arg3);
 
 
 

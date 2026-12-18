@@ -614,7 +614,7 @@ block_61:
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         if (D_80327E40 != -1) {
 block_102:
-            func_800798C0(D_80327E40);
+            soundStopSlot(D_80327E40);
             D_80327E40 = -1;
             return;
         }
@@ -714,11 +714,11 @@ s32 func_800C3534(void)
         func_8007D998();
     }
     if (D_80327E40 != -1) {
-        func_800798C0(D_80327E40);
+        soundStopSlot(D_80327E40);
         D_80327E40 = -1;
     }
     func_80079BD4();
-    func_80079064();
+    cartWaitReady();
     D_80132EF0 = 0;
     if (D_80327D40 == 5) {
         D_80132EF0 = 1;

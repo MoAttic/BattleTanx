@@ -4,7 +4,7 @@
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
 #include "shared/bt_span_1000_code_8010bfdc.h"
-void func_8007ACC4(void)
+void gameTimersInit(void)
 {
     u64 now;
     now = osGetTime();

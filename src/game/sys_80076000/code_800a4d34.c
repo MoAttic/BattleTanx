@@ -198,7 +198,7 @@ void func_800A5050(void *arg0) {
         } else {
             var_a2 = (s32) temp_f2;
         }
-        temp_v0 = func_80078834((*(f32 *)((u8 *)(temp_v1_2) + 0x24)), (*(f32 *)((u8 *)(temp_v1_2) + 0x2C)), var_a2 & 0xFFFF, 0, (s32) (*(u8 *)((u8 *)(arg0) + 0x17)));
+        temp_v0 = cameraEffectCreate((*(f32 *)((u8 *)(temp_v1_2) + 0x24)), (*(f32 *)((u8 *)(temp_v1_2) + 0x2C)), var_a2 & 0xFFFF, 0, (s32) (*(u8 *)((u8 *)(arg0) + 0x17)));
         if ((temp_v0 != 0) && ((*(void **)((u8 *)(arg0) + 0xEC)) = temp_v0, ((*(u8 *)((u8 *)(arg0) + 0xF0)) != 0))) {
             temp_s1 = arg0 + 0x48;
             cameraSetAnchor(temp_s1, temp_v0);
@@ -261,7 +261,7 @@ void playerShowTimedMessage(void *owner, s32 key, f32 seconds) {
     player->messageTicks[key] = D_801B4AA8;
 }
 
-void func_800A52AC(PlayerRecord *owner, char *text0, char *text1, f32 seconds) {
+void playerSetTwoLineMessage(PlayerRecord *owner, char *text0, char *text1, f32 seconds) {
     if (owner->isAi == 0) {
         owner->messageExpireTick = D_801B4AA8 + (s32)(seconds * D_80072DEC);
         owner->messageColor = 0x27;
@@ -464,7 +464,7 @@ INCLUDE_ASM("span_1000", func_800A5784);
 
 
 
-void func_800A59E8(FuncA59E8State_Shared800A59E8 *arg0, s32 arg1) {
+void playerRecordAddScore(FuncA59E8State_Shared800A59E8 *arg0, s32 arg1) {
     s32 temp_s0;
     s32 temp_s1;
     s32 temp_v1;
@@ -484,7 +484,7 @@ void func_800A59E8(FuncA59E8State_Shared800A59E8 *arg0, s32 arg1) {
     arg0->unk210 = temp_s1;
 }
 
-void func_800A5AA4(u16 id, s32 amount)
+void playerAddScoreById(u16 id, s32 amount)
 {
     Unknown800A5AA4 *entity;
     s32 progress;

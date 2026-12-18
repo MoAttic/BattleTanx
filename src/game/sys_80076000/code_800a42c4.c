@@ -11,7 +11,7 @@ u8 func_800A42C4(CallbackWord *arg0) {
     return arg0->flag;
 }
 
-void func_800A42D0(PlayerRecord *player, s32 unused, CombatUnit *unit)
+void playerCameraSetUnitOffset(PlayerRecord *player, s32 unused, CombatUnit *unit)
 {
     Vec3f **table;
     if (player->soundMode == 1) {
@@ -216,7 +216,7 @@ loop_6:
                 temp_v0 = unitGetRecord(((Record800A4610A *)arg0)->value20);
                 temp_v0->value03 = 0;
                 temp_v0->value14 = (u16) (temp_v0->value14 | 8);
-                func_80097B04(temp_v0);
+                unitStopSounds(temp_v0);
                 temp_s0->value03 = 1;
                 temp_s0->value14 = (s16) ((u16) temp_s0->value14 & 0x7FFF);
                 ((Record800A4610A *)arg0)->value20 = (s16) (u16) *temp_s3;
@@ -281,7 +281,7 @@ loop_6:
             if (((*(s32 *)((u8 *)(var_s0) + 0x14)) & 0x01080000) == 0x80000) {
                 temp_v0 = unitGetRecord((*(s16 *)((u8 *)(arg0) + 0x20)));
                 (*(s8 *)((u8 *)(temp_v0) + 3)) = 0;
-                func_80097B04(temp_v0);
+                unitStopSounds(temp_v0);
                 (*(s8 *)((u8 *)(var_s0) + 3)) = 1;
                 (*(s32 *)((u8 *)(var_s0) + 0x14)) = (s16) ((u16) (*(s32 *)((u8 *)(var_s0) + 0x14)) & 0x7FF7);
                 (*(s16 *)((u8 *)(arg0) + 0x20)) = (s16) (u16) *temp_s3;
@@ -309,7 +309,7 @@ loop_14:
                 if (!((*(u16 *)((u8 *)(var_s0) + 0x14)) & 0x100)) {
                     temp_v0_2 = unitGetRecord((*(s16 *)((u8 *)(arg0) + 0x20)));
                     (*(s8 *)((u8 *)(temp_v0_2) + 3)) = 0;
-                    func_80097B04(temp_v0_2);
+                    unitStopSounds(temp_v0_2);
                     (*(s8 *)((u8 *)(var_s0) + 3)) = 1;
                     (*(u16 *)((u8 *)(var_s0) + 0x14)) = (u16) ((*(u16 *)((u8 *)(var_s0) + 0x14)) & 0x7FF7);
                     (*(s16 *)((u8 *)(arg0) + 0x20)) = (s16) (u16) *temp_s3_2;
@@ -367,12 +367,12 @@ s32 func_800A4A00(void *arg0) {
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "span_1000/code_8007eba0.h"
 #include "span_1000/code_800a27d0.h"
-/* func_800A4A64 -- appends the point arg1 to the player's one-entry point list and keeps the
+/* playerAddPoint -- appends the point arg1 to the player's one-entry point list and keeps the
  * first point's id from func_800A6AB4. */
 
 
 
-void func_800A4A64(s32 arg0, f32 *arg1, s32 arg2, s32 arg3) {
+void playerAddPoint(s32 arg0, f32 *arg1, s32 arg2, s32 arg3) {
     PlayerRecord *player;
     s32 id;
 

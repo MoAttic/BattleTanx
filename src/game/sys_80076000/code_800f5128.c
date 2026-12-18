@@ -710,7 +710,7 @@ void func_800F6934(s32 unused) {
             temp_fp = temp_s3->counter;
             temp_s7 = 0x7D0 - D_auto_801B4AD4;
             local.sp5C = D_auto_801B4AAC;
-            temp_s0_3 = func_8007D384(&local.sp40);
+            temp_s0_3 = timeBonusCompute(&local.sp40);
             temp_s4 = temp_s3->kills;
             temp_s5 = temp_s3->value030;
             temp_s1 = temp_s3->value210 - temp_s0_3;

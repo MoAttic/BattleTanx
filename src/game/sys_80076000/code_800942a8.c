@@ -123,7 +123,7 @@ INCLUDE_DATA("span_1000", D_80072034);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-s32 func_80094704(Unknown80094704 *a, Unknown80094704 *b, Unknown80094704 *point)
+s32 pointIsOffLine(Unknown80094704 *a, Unknown80094704 *b, Unknown80094704 *point)
 {
     f32 terms[4];
     s32 off;
@@ -189,7 +189,7 @@ s32 func_80094774(f32 *arg0, f32 *arg1) {
     return 0;
 }
 
-void func_8009491C(void)
+void playerDepthTablesReset(void)
 {
     s32 i, j, k;
     for (i = 0; i < func_8007AAA0(); i++) {

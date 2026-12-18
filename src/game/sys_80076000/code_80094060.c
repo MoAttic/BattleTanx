@@ -1,7 +1,7 @@
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
-void func_80094060(ViewCone *cone, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
+void viewConeSet(ViewCone *cone, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
     cone->disabled = 0;
     cone->m00 = arg3;
     cone->offsetZ = (f32) -arg1;
@@ -12,7 +12,7 @@ void func_80094060(ViewCone *cone, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 a
     cone->m11 = (f32) (arg4 * arg5);
 }
 
-s32 func_800940AC(f32 z, f32 x, void *arg2) {
+s32 viewConeIsCulled(f32 z, f32 x, void *arg2) {
     ViewCone *cone = arg2;
     f32 dz;
     f32 forward;
@@ -40,7 +40,7 @@ outside:
 }
 
 #include "game/sys_80076000.h"
-s32 func_8009412C(f32 x, f32 z, ViewCone *probe)
+s32 viewConeClassifySide(f32 x, f32 z, ViewCone *probe)
 {
     f32 adjustedZ;
     f32 adjustedX;
@@ -71,7 +71,7 @@ s32 func_8009412C(f32 x, f32 z, ViewCone *probe)
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 
-s32 func_800941E0(f32 x, f32 y, f32 r, SceneView *c) {
+s32 sceneViewSphereIsCulled(f32 x, f32 y, f32 r, SceneView *c) {
     f32 dx;
     f32 dy;
     f32 a;

@@ -1052,3 +1052,373 @@ to = "angleCos"
 op = "name"
 from = "func_800F5128"
 to = "randomFillState"
+
+[[step]]
+op = "name"
+from = "func_80076BF0"
+to = "cartIssueCommand"
+
+[[step]]
+op = "name"
+from = "func_80076CC8"
+to = "cartCommand101"
+
+[[step]]
+op = "name"
+from = "func_80076D14"
+to = "cartCommandString202"
+
+[[step]]
+op = "name"
+from = "func_80076DA4"
+to = "cartCommandString303"
+
+[[step]]
+op = "name"
+from = "func_80076E34"
+to = "cartCommand404"
+
+[[step]]
+op = "name"
+from = "func_80076E9C"
+to = "cartReadViaCommand"
+
+[[step]]
+op = "name"
+from = "func_80076F60"
+to = "cartWriteViaCommand"
+
+[[step]]
+op = "name"
+from = "func_80077028"
+to = "cartCommand707"
+
+[[step]]
+op = "name"
+from = "func_800786F4"
+to = "planePointFromBasis"
+
+[[step]]
+op = "name"
+from = "func_80078764"
+to = "cameraSetLookAt"
+
+[[step]]
+op = "name"
+from = "func_80078834"
+to = "cameraEffectCreate"
+
+[[step]]
+op = "name"
+from = "func_80078CF8"
+to = "cameraApplyAnchorTarget"
+
+[[step]]
+op = "name"
+from = "func_80078D90"
+to = "cameraApplyAnchorTargetIfEnabled"
+
+[[step]]
+op = "name"
+from = "func_80078F70"
+to = "schedulerMessageLoop"
+
+[[step]]
+op = "name"
+from = "func_80079064"
+to = "cartWaitReady"
+
+[[step]]
+op = "name"
+from = "func_800793D0"
+to = "schedulerHandleFrameSwap"
+
+[[step]]
+op = "name"
+from = "func_800798C0"
+to = "soundStopSlot"
+
+[[step]]
+op = "name"
+from = "func_80079948"
+to = "soundStopAllSlots"
+
+[[step]]
+op = "name"
+from = "func_80079B08"
+to = "gameAudioInit"
+
+[[step]]
+op = "name"
+from = "func_8007AC20"
+to = "gameStateMachineRun"
+
+[[step]]
+op = "name"
+from = "func_8007ACC4"
+to = "gameTimersInit"
+
+[[step]]
+op = "name"
+from = "func_8007D384"
+to = "timeBonusCompute"
+
+[[step]]
+op = "name"
+from = "func_8007DBC4"
+to = "frameListsIsFull"
+
+[[step]]
+op = "name"
+from = "func_8007E5CC"
+to = "matrixAppendCachedList0"
+
+[[step]]
+op = "name"
+from = "func_8007E694"
+to = "matrixAppendCachedList1"
+
+[[step]]
+op = "name"
+from = "func_8007E75C"
+to = "matrixAppendCachedList0Alt"
+
+[[step]]
+op = "name"
+from = "func_8007E824"
+to = "matrixAppendCachedList1Alt"
+
+[[step]]
+op = "name"
+from = "func_8007EAA4"
+to = "gfxAppendSlotMatrixList0"
+
+[[step]]
+op = "name"
+from = "func_8007EB04"
+to = "gfxAppendSlotMatrixList1"
+
+[[step]]
+op = "name"
+from = "func_8007EB64"
+to = "gfxAppendMatrixAddressList0"
+
+[[step]]
+op = "name"
+from = "func_8007EBA0"
+to = "gfxAppendMatrixAddressList0Alt"
+
+[[step]]
+op = "name"
+from = "func_8007EBDC"
+to = "gfxAppendPerspNormMatrix"
+
+[[step]]
+op = "name"
+from = "func_8007EC38"
+to = "matrixPackAppendList0"
+
+[[step]]
+op = "name"
+from = "func_8007ECE8"
+to = "matrixPackAppendList1"
+
+[[step]]
+op = "name"
+from = "func_8007ED98"
+to = "matrixPackAppendList0Alt"
+
+[[step]]
+op = "name"
+from = "func_8007EE48"
+to = "matrixPackAppendList1Alt"
+
+[[step]]
+op = "name"
+from = "func_8007FF68"
+to = "sceneRenderFrame"
+
+[[step]]
+op = "name"
+from = "func_800805DC"
+to = "frameResetScratchBuffers"
+
+[[step]]
+op = "name"
+from = "func_8008067C"
+to = "gfxCopyListWithBranch"
+
+[[step]]
+op = "name"
+from = "func_800821D0"
+to = "polygonPointDistanceClass"
+
+[[step]]
+op = "name"
+from = "func_80082458"
+to = "sceneModelPartFrameIndex"
+
+[[step]]
+op = "name"
+from = "func_80085290"
+to = "gfxRelocateVertexCommands"
+
+[[step]]
+op = "name"
+from = "func_800852E0"
+to = "gfxRelocateTextureCommands"
+
+[[step]]
+op = "name"
+from = "func_80081A50"
+to = "scratchPoolReset"
+
+[[step]]
+op = "name"
+from = "func_80081A78"
+to = "scratchPoolAlloc"
+
+[[step]]
+op = "name"
+from = "func_80080580"
+to = "colorTableSetRgba"
+
+[[step]]
+op = "name"
+from = "func_80094060"
+to = "viewConeSet"
+
+[[step]]
+op = "name"
+from = "func_800917D8"
+to = "pairArrayCopy"
+
+[[step]]
+op = "name"
+from = "func_80097C24"
+to = "blockClear"
+
+[[step]]
+op = "name"
+from = "func_800933B8"
+to = "sequenceEffectAdvanceStepFlagged"
+
+[[step]]
+op = "name"
+from = "func_80093410"
+to = "sequenceEffectAdvanceStep"
+
+[[step]]
+op = "name"
+from = "func_800908CC"
+to = "effectFillReport"
+
+[[step]]
+op = "name"
+from = "func_80092408"
+to = "quadScaleAboutCenter"
+
+[[step]]
+op = "name"
+from = "func_8009249C"
+to = "effectScaleExtents"
+
+[[step]]
+op = "name"
+from = "func_80093338"
+to = "effectReportNodePosition"
+
+[[step]]
+op = "name"
+from = "func_80093744"
+to = "effectReportNodePositionUnlessFlag"
+
+[[step]]
+op = "name"
+from = "func_800940AC"
+to = "viewConeIsCulled"
+
+[[step]]
+op = "name"
+from = "func_8009412C"
+to = "viewConeClassifySide"
+
+[[step]]
+op = "name"
+from = "func_800941E0"
+to = "sceneViewSphereIsCulled"
+
+[[step]]
+op = "name"
+from = "func_80094704"
+to = "pointIsOffLine"
+
+[[step]]
+op = "name"
+from = "func_8009491C"
+to = "playerDepthTablesReset"
+
+[[step]]
+op = "name"
+from = "func_80097B04"
+to = "unitStopSounds"
+
+[[step]]
+op = "name"
+from = "func_80097B7C"
+to = "unitsStopAllSounds"
+
+[[step]]
+op = "name"
+from = "func_8009F544"
+to = "contactUnitStopSounds"
+
+[[step]]
+op = "name"
+from = "func_8009FC0C"
+to = "unitHeadingFromVelocity"
+
+[[step]]
+op = "name"
+from = "func_8009FCD0"
+to = "vectorHeadingFromXZ"
+
+[[step]]
+op = "name"
+from = "func_800A12E4"
+to = "areaIsClearAt"
+
+[[step]]
+op = "name"
+from = "func_800A137C"
+to = "areaIsClearAtSized"
+
+[[step]]
+op = "name"
+from = "func_800A3D30"
+to = "playerCameraAttachToUnit"
+
+[[step]]
+op = "name"
+from = "func_800A42D0"
+to = "playerCameraSetUnitOffset"
+
+[[step]]
+op = "name"
+from = "func_800A4A64"
+to = "playerAddPoint"
+
+[[step]]
+op = "name"
+from = "func_800A52AC"
+to = "playerSetTwoLineMessage"
+
+[[step]]
+op = "name"
+from = "func_800A59E8"
+to = "playerRecordAddScore"
+
+[[step]]
+op = "name"
+from = "func_800A5AA4"
+to = "playerAddScoreById"

@@ -30,7 +30,7 @@ s32 func_80079AB4(s32 arg0, s32 arg1) {
     return var_v0;
 }
 
-void func_80079B08(s32 input) {
+void gameAudioInit(s32 input) {
     D_80125768 = 0;
     D_8012576C = 0;
     D_80125770 = 0;

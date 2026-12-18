@@ -99,7 +99,7 @@ u32 func_8007E4F4(u32 source, u8 flags, u16 perspNorm)
     }
     return matrix;
 }
-void func_8007E5CC(Unknown8007E75CPart1 *source, u8 flags) {
+void matrixAppendCachedList0(Unknown8007E75CPart1 *source, u8 flags) {
     Unknown8007E75C *state = activeFrameLists;
     Unknown8007E41C *bank = &state->value90[state->valueD0];
     u32 matrix = source->value40;
@@ -119,7 +119,7 @@ void func_8007E5CC(Unknown8007E75CPart1 *source, u8 flags) {
     cmd[0] = (flags << 16) | 0x01000040;
     cmd[1] = matrix - 0x80000000;
 }
-void func_8007E694(Unknown8007E694Part1 *matrix, u8 params) {
+void matrixAppendCachedList1(Unknown8007E694Part1 *matrix, u8 params) {
     Unknown8007E694 *ctx = activeFrameLists;
     Unknown8007E41C *bank = &ctx->value90[ctx->valueD0];
     u32 addr = matrix->value40;
@@ -139,7 +139,7 @@ void func_8007E694(Unknown8007E694Part1 *matrix, u8 params) {
     cmd[0] = (params << 16) | 0x01000040;
     cmd[1] = addr - 0x80000000;
 }
-void func_8007E75C(Unknown8007E75CPart1 *source, u8 flags) {
+void matrixAppendCachedList0Alt(Unknown8007E75CPart1 *source, u8 flags) {
     Unknown8007E75C *state = activeFrameLists;
     Unknown8007E41C *bank = &state->value90[state->valueD0];
     u32 matrix = source->value40;
@@ -159,7 +159,7 @@ void func_8007E75C(Unknown8007E75CPart1 *source, u8 flags) {
     cmd[0] = (flags << 16) | 0x01000040;
     cmd[1] = matrix - 0x80000000;
 }
-void func_8007E824(Unknown8007E694Part1 *matrix, u8 params) {
+void matrixAppendCachedList1Alt(Unknown8007E694Part1 *matrix, u8 params) {
     u32 addr = matrix->value40;
     Unknown8007E694 *ctx = activeFrameLists;
     Unknown8007E41C *bank = &ctx->value90[ctx->valueD0];
@@ -231,7 +231,7 @@ void func_8007E9C8(Unknown8007E9C8Part1 *proj, u16 perspNorm) {
     cmd2[1] = matrix - 0x80000000;
 }
 
-s32 func_8007EAA4(s32 params) {
+s32 gfxAppendSlotMatrixList0(s32 params) {
     FrameLists *frame = activeFrameLists;
     Gfx *command = frame->lists[0]++;
     FrameSlot *slot = &frame->slots[frame->index];
@@ -241,7 +241,7 @@ s32 func_8007EAA4(s32 params) {
     return slot->words[5];
 }
 
-s32 func_8007EB04(s32 params) {
+s32 gfxAppendSlotMatrixList1(s32 params) {
     FrameLists *frame = activeFrameLists;
     Gfx *command = frame->lists[1]++;
     FrameSlot *slot = &frame->slots[frame->index];
@@ -251,21 +251,21 @@ s32 func_8007EB04(s32 params) {
     return slot->words[5];
 }
 
-void func_8007EB64(u32 address, s32 params) {
+void gfxAppendMatrixAddressList0(u32 address, s32 params) {
     FrameLists *frame = activeFrameLists;
     Gfx *command = frame->lists[0]++;
 
     command->words.w0 = 0x01000040U | ((u32)(u8)params << 16);
     command->words.w1 = address - 0x80000000U;
 }
-void func_8007EBA0(u32 address, s32 params) {
+void gfxAppendMatrixAddressList0Alt(u32 address, s32 params) {
     FrameLists *frame = activeFrameLists;
     Gfx *command = frame->lists[0]++;
 
     command->words.w0 = 0x01000040U | ((u32)(u8)params << 16);
     command->words.w1 = address - 0x80000000U;
 }
-void func_8007EBDC(u32 matrix, u8 flags, u16 perspNorm)
+void gfxAppendPerspNormMatrix(u32 matrix, u8 flags, u16 perspNorm)
 {
     Unknown8007EBDC *state = activeFrameLists;
     u32 *cmd;
@@ -280,7 +280,7 @@ void func_8007EBDC(u32 matrix, u8 flags, u16 perspNorm)
     cmd2[0] = (flags << 16) | 0x01000040;
     cmd2[1] = matrix - 0x80000000;
 }
-u32 func_8007EC38(u32 source, u8 flags) {
+u32 matrixPackAppendList0(u32 source, u8 flags) {
     Unknown8007E41CPart1 *state = activeFrameLists;
     u32 matrix;
     u32 cursor;
@@ -300,7 +300,7 @@ u32 func_8007EC38(u32 source, u8 flags) {
     }
     return matrix;
 }
-u32 func_8007ECE8(s32 source, s32 flags)
+u32 matrixPackAppendList1(s32 source, s32 flags)
 {
     u32 matrix = 0;
     u32 cursor;
@@ -323,7 +323,7 @@ u32 func_8007ECE8(s32 source, s32 flags)
     } while (0);
     return matrix;
 }
-u32 func_8007ED98(s32 source, s32 flags)
+u32 matrixPackAppendList0Alt(s32 source, s32 flags)
 {
     u32 matrix = 0;
     u32 cursor;
@@ -346,7 +346,7 @@ u32 func_8007ED98(s32 source, s32 flags)
     } while (0);
     return matrix;
 }
-u32 func_8007EE48(u32 source, u8 flags) {
+u32 matrixPackAppendList1Alt(u32 source, u8 flags) {
     Unknown8007E41CPart1 *state = activeFrameLists;
     u32 matrix;
     u32 cursor;
@@ -493,10 +493,10 @@ done:
 INCLUDE_ASM("span_1000", func_8007F29C);
 #ifdef NON_MATCHING
 void *controllerReadMirrored(u16);
-s32 func_8007D384(s32 *);
+s32 timeBonusCompute(s32 *);
 s32 func_8008B2C8(s32);
 s32 func_80096920(s32, s32);
-s32 func_80097B7C();
+s32 unitsStopAllSounds();
 s32 func_800A3DE0(PlayerRecord *);
 s32 func_800A42B0(PlayerRecord *);
 s32 func_800A42C4(PlayerRecord *);
@@ -686,7 +686,7 @@ loop_20:
             if (func_8007AAF4()->unk0 == 7U) {
                 formatString(&local.sp18, &D_800713D0, (*(s32 *)((u8 *)(func_8007AAF4()) + 0x208)));
                 formatString(&local.sp38, &D_800713E0, (((*(s32 *)((u8 *)(func_8007AAF4()) + 0x208)) - 5) / 3) + 1);
-                func_800A52AC(playerGetRecord(0U), &local.sp18, &local.sp38, 0x40400000);
+                playerSetTwoLineMessage(playerGetRecord(0U), &local.sp18, &local.sp38, 0x40400000);
             }
             if (func_800EC644() == 0) {
                 func_8007D2A0(func_8007AAF4()->unk4);
@@ -845,7 +845,7 @@ loop_80:
         break;
     case 2:
         var_s1_13 = 0;
-        func_80097B7C();
+        unitsStopAllSounds();
         func_800A66C0();
         func_8008B2C8(1);
         if (temp_s2 > 0) {
@@ -909,7 +909,7 @@ block_107:
                                 var_a1_3 = &D_auto_80071418;
                             }
                             formatString(&local.sp78, var_a1_3);
-                            func_800A52AC(playerGetRecord(0U), &local.sp58, &local.sp78, 0x40400000);
+                            playerSetTwoLineMessage(playerGetRecord(0U), &local.sp58, &local.sp78, 0x40400000);
                         }
                     }
                     var_s1_16 += 1;
@@ -934,7 +934,7 @@ block_107:
             D_auto_801B4AAC = D_801B4AA8 - D_auto_801B4ADC;
             if ((func_8007AAF4()->unk0 != 7U) || (playerGetRecord(0U)->state != 2)) {
                 if ((func_8007C6D8() != 0) && (playerGetRecord(0U)->state == 2)) {
-                    func_800A5AA4(0, func_8007D384(&local.sp98));
+                    playerAddScoreById(0, timeBonusCompute(&local.sp98));
                 }
                 D_8012578C = 7;
                 D_auto_801B4AD4 = 0x7D0;
@@ -1064,7 +1064,7 @@ INCLUDE_ASM("span_1000", func_8007F2A0);
                            /* extern */
 
 /* Initialize resources and game objects. */
-void func_8007FF68(void) {
+void sceneRenderFrame(void) {
     s32 temp_v0;
     s32 temp_v0_4;
     s32 var_s1;
@@ -1243,7 +1243,7 @@ void func_8008054C(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     D_801257F4 = arg4;
 }
 
-void func_80080580(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
+void colorTableSetRgba(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     s32 temp_v0;
 
     temp_v0 = arg4 * 4;
@@ -1267,7 +1267,7 @@ int func_800805D0(void) {
     return 0x12320;
 }
 
-void func_800805DC(void) {
+void frameResetScratchBuffers(void) {
     D_801B6C10 = 0;
     D_801B6C14 = 0;
     D_801B6C18 = 0;
@@ -1279,7 +1279,7 @@ void func_800805DC(void) {
 }
 #include "shared/bt_gfx.h"
 #include "game/sys_80076000.h"
-Gfx *func_8008067C(Gfx *src, s32 count, Gfx *next) {
+Gfx *gfxCopyListWithBranch(Gfx *src, s32 count, Gfx *next) {
     Gfx *dst;
     if (D_80125800 + count + 1 > 0x400) {
         return next;
@@ -1418,7 +1418,7 @@ void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms)
                         func_8007E8EC(&views[player], perspNorms[player]);
                     }
                     if (item->matrixAddress != lastMatrix) {
-                        func_8007EB64(item->matrixAddress, 2);
+                        gfxAppendMatrixAddressList0(item->matrixAddress, 2);
                         lastMatrix = item->matrixAddress;
                     }
                     if (item->commands != lastCommands && item->commands != 0) {
@@ -1473,7 +1473,7 @@ void func_80080C60(s32 bucket, void *matrices, u16 *indices) {
                         return;
                     }
                     matrixPackFixed(&model, state->matrices);
-                    func_8007EB64((u32)state->matrices++, 2);
+                    gfxAppendMatrixAddressList0((u32)state->matrices++, 2);
                     frameCallList0((Gfx *)item->commands);
                 }
             }
@@ -1633,7 +1633,7 @@ s32 func_80080EEC(void) {
                                 }
                                 temp_a0 = var_s0->matrixAddress;
                                 if (temp_a0 != sp1C) {
-                                    func_8007EB64(temp_a0, 2);
+                                    gfxAppendMatrixAddressList0(temp_a0, 2);
                                     sp1C = var_s0->matrixAddress;
                                 }
                                 temp_a1 = var_s0->commands;
@@ -1687,7 +1687,7 @@ s32 func_80080EEC(void) {
                                 }
                                 temp_a0_2 = (*(u32 *)((u8 *)(var_s0_2) + 4));
                                 if (temp_a0_2 != sp3C) {
-                                    func_8007EB64(temp_a0_2, 2);
+                                    gfxAppendMatrixAddressList0(temp_a0_2, 2);
                                     sp3C = (*(u32 *)((u8 *)(var_s0_2) + 4));
                                 }
                                 temp_a1_2 = (*(Gfx **)((u8 *)(var_s0_2) + 8));
@@ -1741,7 +1741,7 @@ s32 func_80080EEC(void) {
                                 }
                                 temp_a0_3 = (*(u32 *)((u8 *)(var_s0_3) + 4));
                                 if (temp_a0_3 != sp5C) {
-                                    func_8007EB64(temp_a0_3, 2);
+                                    gfxAppendMatrixAddressList0(temp_a0_3, 2);
                                     sp5C = (*(u32 *)((u8 *)(var_s0_3) + 4));
                                 }
                                 temp_a1_3 = (*(Gfx **)((u8 *)(var_s0_3) + 8));
@@ -1795,7 +1795,7 @@ s32 func_80080EEC(void) {
                                 }
                                 temp_a0_4 = (*(u32 *)((u8 *)(var_s0_4) + 4));
                                 if (temp_a0_4 != sp7C) {
-                                    func_8007EB64(temp_a0_4, 2);
+                                    gfxAppendMatrixAddressList0(temp_a0_4, 2);
                                     sp7C = (*(u32 *)((u8 *)(var_s0_4) + 4));
                                 }
                                 temp_a1_4 = (*(Gfx **)((u8 *)(var_s0_4) + 8));
@@ -1849,7 +1849,7 @@ s32 func_80080EEC(void) {
                                 }
                                 temp_a0_5 = (*(u32 *)((u8 *)(var_s0_5) + 4));
                                 if (temp_a0_5 != sp9C) {
-                                    func_8007EB64(temp_a0_5, 2);
+                                    gfxAppendMatrixAddressList0(temp_a0_5, 2);
                                     sp9C = (*(u32 *)((u8 *)(var_s0_5) + 4));
                                 }
                                 temp_a1_5 = (*(Gfx **)((u8 *)(var_s0_5) + 8));
@@ -1903,7 +1903,7 @@ s32 func_80080EEC(void) {
                                 }
                                 temp_a0_6 = (*(u32 *)((u8 *)(var_s0_6) + 4));
                                 if (temp_a0_6 != spBC) {
-                                    func_8007EB64(temp_a0_6, 2);
+                                    gfxAppendMatrixAddressList0(temp_a0_6, 2);
                                     spBC = (*(u32 *)((u8 *)(var_s0_6) + 4));
                                 }
                                 temp_a1_6 = (*(Gfx **)((u8 *)(var_s0_6) + 8));
@@ -1972,12 +1972,12 @@ void func_80081A40(s32 arg0) {
     D_80125854 = (u8) arg0;
 }
 
-int func_80081A50(void) {
+int scratchPoolReset(void) {
     D_801C918C = D_801C9190;
     D_801C9188 = 0xF8240;
 }
 
-u8 *func_80081A78(s32 size)
+u8 *scratchPoolAlloc(s32 size)
 {
     u8 *result;
     size = (size + 7) & ~7;
@@ -2228,7 +2228,7 @@ Scene *sceneGet(void) {
     return D_801C9170;
 }
 
-s32 func_800821D0(struct PolygonPoint *a, struct PolygonPoint *b, s32 mode)
+s32 polygonPointDistanceClass(struct PolygonPoint *a, struct PolygonPoint *b, s32 mode)
 {
     f32 dy;
     f32 dx;
@@ -2276,7 +2276,7 @@ void func_8008228C(Scene *scene) {
             view->disableCulling = 1;
         } else {
             scale = count == 3 && i == 0 ? D_800714AC : D_auto_8012585C;
-            func_80094060((ViewCone *)view, camera->eye.x, camera->eye.z,
+            viewConeSet((ViewCone *)view, camera->eye.x, camera->eye.z,
                           dz / distance, dx / distance, scale, i);
         }
         view->mode = D_auto_800714B0 < camera->eye.y;
@@ -2287,7 +2287,7 @@ INCLUDE_ASM("span_1000", func_8008228C);
 #endif
 
 #include "game/sys_80076000.h"
-s32 func_80082458(SceneModelPart *owner, s32 index) {
+s32 sceneModelPartFrameIndex(SceneModelPart *owner, s32 index) {
     if (index >= 0) {
         return (owner->animation & 0x7FF) + index;
     }
@@ -2499,7 +2499,7 @@ void func_80082AA8(Scene *scene, s32 model, void *view, s32 layer, s32 frame,
         part = &scene->modelParts[*(u16 *)(group + 2) + i];
         list = (Gfx *)(scene->parts + part->part * 8);
         if (count) {
-            list = func_8008067C(source, count, list);
+            list = gfxCopyListWithBranch(source, count, list);
         }
         key = override ? override : (Gfx *)(scene->frames + part->frame * 8);
         for (player = 0; player < players; player++) {
@@ -2528,7 +2528,7 @@ void func_80082D60(void *table, s32 model, s32 view, s32 fixed, s32 layer,
         part = &scene->modelParts[*(u16 *)(group + 2) + i];
         list = (Gfx *)(scene->parts + part->part * 8);
         if (count > 0) {
-            list = func_8008067C((Gfx *)source, count, list);
+            list = gfxCopyListWithBranch((Gfx *)source, count, list);
         }
         key = (Gfx *)(scene->frames + part->frame * 8);
         for (player = 0; player < 4; player++) {
@@ -2561,7 +2561,7 @@ void func_800830DC(void *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4, u16 arg
                 temp_s7 = arg9 & 0xFF;
 loop_4:
                 var_s0 = 0;
-                temp_s4 = func_8008067C(arg6, arg7, (*(s32 *)((u8 *)(arg0) + 0x580)) + ((*(s32 *)((u8 *)(((*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s3) + 2)) + var_s1) * 0xC))) + 4)) * 8));
+                temp_s4 = gfxCopyListWithBranch(arg6, arg7, (*(s32 *)((u8 *)(arg0) + 0x580)) + ((*(s32 *)((u8 *)(((*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s3) + 2)) + var_s1) * 0xC))) + 4)) * 8));
                 var_v0 = temp_s7 >> 0;
                 do {
                     if (var_v0 & 1) {

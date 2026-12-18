@@ -968,7 +968,7 @@ block_138:
                         if (var_a1_6 < 0) {
                             var_a1_6 += 7;
                         }
-                        func_800852E0(temp_a2_2 + ((var_v0_6 >> 3) * 8), var_a1_6 >> 3, temp_a2_2 + temp_v1_17);
+                        gfxRelocateTextureCommands(temp_a2_2 + ((var_v0_6 >> 3) * 8), var_a1_6 >> 3, temp_a2_2 + temp_v1_17);
                         if (func_80081A30() & 0xFF) {
                             var_v0_7 = (*(s32 *)((u8 *)(var_s0_2) + 0x9378));
                             if (var_v0_7 < 0) {
@@ -999,7 +999,7 @@ block_138:
                         if (var_a1_8 < 0) {
                             var_a1_8 += 7;
                         }
-                        func_80085290(temp_a2_3 + ((var_v0_8 >> 3) * 8), var_a1_8 >> 3, temp_a2_3 + temp_v1_18);
+                        gfxRelocateVertexCommands(temp_a2_3 + ((var_v0_8 >> 3) * 8), var_a1_8 >> 3, temp_a2_3 + temp_v1_18);
                         var_a0_4 = (*(s32 *)((u8 *)(var_s0_3) + 0xA380));
                         if (var_a0_4 < 0) {
                             var_a0_4 += 7;

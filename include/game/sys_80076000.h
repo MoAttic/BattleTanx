@@ -27,14 +27,14 @@ extern s32 D_801502E0;
 extern void audioCreateThread(s32 priority);
 
 extern void func_80079C20(s32);
-extern void func_80079B08(s32 input);
+extern void gameAudioInit(s32 input);
 
 extern void func_8011B9A0(void *seqp, s16 volume);
 
 extern s32 sequenceGetDivision(s32);
 
 extern void func_8007AB04(void);
-extern void func_8007AC20(u16 state);
+extern void gameStateMachineRun(u16 state);
 
 extern f32 D_800710FC;
 
@@ -152,7 +152,7 @@ extern s32 D_80137908;
 extern s32 func_80079AB4(s32, s32);
 extern s32 func_800796F0(s32, s32);
 
-extern void func_80079064(void);
+extern void cartWaitReady(void);
 extern u8 D_80134E75;
 extern s32 func_800CEE2C(void);
 
@@ -462,7 +462,7 @@ extern f32 historyDistanceScale;
 extern s32 viewDistance;
 
 int cartDisableInterrupts(void);
-int func_80076BF0(int arg0, int arg1, int arg2, int arg3);
+int cartIssueCommand(int arg0, int arg1, int arg2, int arg3);
 
 s32 func_8011CAA0(s32, s32);
 
@@ -770,7 +770,7 @@ extern u8 D_80147370;
 extern u8 D_80147372;
 void func_800768E4(void);
 
-s32 func_80076F60(s32 port, u32 source, u32 length);
+s32 cartWriteViaCommand(s32 port, u32 source, u32 length);
 
 extern void func_800824E4(Scene *level, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 index);
 void func_800849B0(Scene *level, s32 arg1, void *arg2, s32 arg3, s32 arg4, u8 mask);
@@ -790,7 +790,7 @@ s32 func_80095EAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 key);
 
 void cartWriteByte(u32 address, u8 value);
 
-void func_80079948(void);
+void soundStopAllSlots(void);
 
 extern s16 D_802D5A36;
 s32 func_8008CED0(void);
@@ -800,7 +800,7 @@ void func_800A7ECC(f32 src[4][4], f32 dst[4][4], f32 scale);
 void func_800E4A38(void);
 
 extern f32 D_800710F0;
-void func_8007ACC4(void);
+void gameTimersInit(void);
 
 extern s32 D_80134FC0[];
 s32 func_800D3AC4(s32 value, s32 arg1, s32 arg2, s32 *exact, s32 *offset);
@@ -813,7 +813,7 @@ extern char D_80073D9C[];
 void func_800D3C84(s32 value);
 void func_800D3CD4(void);
 
-u8 *func_80081A78(s32 size);
+u8 *scratchPoolAlloc(s32 size);
 
 extern f32 D_80074478;
 extern f32 D_8007447C;
@@ -881,7 +881,7 @@ extern void func_800790EC(void *scheduler);
 extern void func_800792C8(void *scheduler);
 extern void schedulerRequestGraphics(void *scheduler);
 struct Scheduler;
-void func_80078F70(struct Scheduler *scheduler);
+void schedulerMessageLoop(struct Scheduler *scheduler);
 
 s32 func_800A90E0(void);
 void func_8007968C(void);
@@ -890,7 +890,7 @@ void func_800A8EE0(void);
 void cartDelay(s32 count);
 extern void func_8007902C(Unknown8007902C *record);
 void cartWriteByte(u32 address, u8 value);
-void func_80079948(void);
+void soundStopAllSlots(void);
 s32 func_8007C344(s32 mode);
 struct AiUnitContext;
 int func_800E6C14(struct AiUnitContext *context);
@@ -1033,7 +1033,7 @@ extern void func_80105688(void **displayList, s64 value);
 void func_800D1998(s32 value);
 
 s32 func_80093F3C(void *);
-void func_800933B8(SequenceEffect *effect);
+void sequenceEffectAdvanceStepFlagged(SequenceEffect *effect);
 
 extern f32 D_800730B0;
 void func_800A7650(f32 matrix[4][4]);
@@ -1048,7 +1048,7 @@ void func_800A841C(f32 src[4][4], f32 dst[4][4], u16 angle);
 
 extern s32 D_801C9178;
 extern int func_800A5EB0(s32);
-extern void func_8009491C(void);
+extern void playerDepthTablesReset(void);
 extern s32 sceneCollectUniqueIds(s32 *, s32);
 extern void func_80095768(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_800962B4(s32, s32, s32, s32, s32, s32, s32, s32);
@@ -1063,7 +1063,7 @@ u32 func_800DD244(u32 value);
 
 extern f64 D_80072020;
 extern f64 D_80072028;
-s32 func_800941E0(f32 x, f32 y, f32 r, SceneView *c);
+s32 sceneViewSphereIsCulled(f32 x, f32 y, f32 r, SceneView *c);
 
 void func_800AB65C(ListNode *node);
 
@@ -1071,16 +1071,16 @@ s32 func_800EB990(struct ResetState *context);
 
 extern f32 D_80126038[];
 extern f32 D_80072C80;
-s32 func_800A12E4(f32 x, f32 y, s32 sizeIndex);
+s32 areaIsClearAt(f32 x, f32 y, s32 sizeIndex);
 
-void func_80085290(Gfx *list, s32 count, s32 offset);
+void gfxRelocateVertexCommands(Gfx *list, s32 count, s32 offset);
 
 extern s16 D_80125800;
 extern u8 D_80125802;
 extern Gfx D_801C2F40[2][0x400];
-Gfx *func_8008067C(Gfx *src, s32 count, Gfx *next);
+Gfx *gfxCopyListWithBranch(Gfx *src, s32 count, Gfx *next);
 
-void func_800852E0(Gfx *commands, s32 count, s32 offset);
+void gfxRelocateTextureCommands(Gfx *commands, s32 count, s32 offset);
 
 extern void func_8010647C(void **displayList, u8 ch);
 
@@ -1147,7 +1147,7 @@ void func_800AA168(u16 count, FrameVertexSource *source);
 extern f32 D_800714A0;
 extern f32 D_800714A4;
 extern f32 D_800714A8;
-s32 func_800821D0(struct PolygonPoint *a, struct PolygonPoint *b, s32 mode);
+s32 polygonPointDistanceClass(struct PolygonPoint *a, struct PolygonPoint *b, s32 mode);
 
 s32 func_8010BC10(struct PolygonPoint a, struct PolygonPoint b, struct PolygonPoint c, struct PolygonPoint d, struct PolygonPoint *hit);
 
@@ -1217,8 +1217,8 @@ void func_80085C68(s32, f32, f32, f32);
 s32 func_800911A0(struct PolygonPoint *, s32, s32, s32);
 s32 func_800A0400(u32, f32 *, u16, s8, s32, u8);
 struct PlayerRecord;
-void func_800A52AC(struct PlayerRecord *, char *, char *, f32);
-void func_800A5AA4(u16, s32);
+void playerSetTwoLineMessage(struct PlayerRecord *, char *, char *, f32);
+void playerAddScoreById(u16, s32);
 void func_800A5B6C(u16, s32);
 s32 func_800A5D5C(void);
 void func_800A6FC0(EffectKind15 *, f32, f32, s32);
@@ -1433,7 +1433,7 @@ extern s32 func_801181B0(OSPfs *pfs);
 
 extern DrawGroup *D_801C0840[][32];
 extern void func_8007E8EC(void *view, u16 perspNorm);
-extern void func_8007EB64(u32 address, s32 params);
+extern void gfxAppendMatrixAddressList0(u32 address, s32 params);
 extern void frameCopyCommands(u32 count, const Gfx *commands);
 void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms);
 
@@ -1480,7 +1480,7 @@ extern const char D_80072E08[];
 extern const char D_80072E14[];
 
 void func_8009EDD0(void *unit);
-void func_80094060(ViewCone *, f32, f32, f32, f32, f32, s32);
+void viewConeSet(ViewCone *, f32, f32, f32, f32, f32, s32);
 extern s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 arg3);
 
 extern int func_80077E94(void *camera);

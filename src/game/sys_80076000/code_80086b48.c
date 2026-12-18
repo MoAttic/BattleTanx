@@ -664,7 +664,7 @@ s16 func_800880B4(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 inde
     cache->bytes += (source->listSize + 7) & ~7;
     commands = &dst->commands[list->commands];
     cartDmaRead((s32)&D_auto_B03EA970 + source->listKey, (s32)commands, source->listSize);
-    func_80085290(commands, source->listSize / 8, (s32)commands);
+    gfxRelocateVertexCommands(commands, source->listSize / 8, (s32)commands);
     func_80086DC0((s32 *)commands, D_auto_80125C30);
     return slot;
 }

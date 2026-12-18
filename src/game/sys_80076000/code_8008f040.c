@@ -586,7 +586,7 @@ s32 func_800907CC(s32 arg0, s32 arg1, s32 arg2, u16 arg3, s32 arg4, s32 arg5, s3
     return 0;
 }
 
-void func_800908CC(Unknown800908CC *effect, void *unused1, void *unused2, Unknown800A0908Part1 *report)
+void effectFillReport(Unknown800908CC *effect, void *unused1, void *unused2, Unknown800A0908Part1 *report)
 {
     report->value00 = 1;
     report->value08 = effect->value0C;

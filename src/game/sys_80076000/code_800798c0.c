@@ -5,7 +5,7 @@
 #include "game/sys_8011C210.h"
 #include "shared/bt_menu_render.h"
 #include "span_1000/code_8007963c.h"
-s32 func_800798C0(s32 id)
+s32 soundStopSlot(s32 id)
 {
     if (id != -1) {
         soundPlayerSelectSlot(D_80150380, id);
@@ -16,7 +16,7 @@ s32 func_800798C0(s32 id)
     return -1;
 }
 
-void func_80079948(void)
+void soundStopAllSlots(void)
 {
     s32 id;
     for (id = 0; id < 32; id++) {

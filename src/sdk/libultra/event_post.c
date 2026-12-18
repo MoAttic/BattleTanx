@@ -1,9 +1,7 @@
 #include "sdk/event_post.h"
 #include "sdk/voice_lists.h"
 #include "game/mapped_calls.h"
-#include "include_asm.h"
 
-#ifdef NON_MATCHING
 void audioPostEvent(u8 *storage, s16 *message, s32 delta) {
     AlEventListItem *item;
     AlLink *position;
@@ -21,7 +19,7 @@ void audioPostEvent(u8 *storage, s16 *message, s32 delta) {
     if (delta == 0x7FFFFFFF) {
         append = -1;
     }
-    for (position = &((AlEventQueue *)storage)->allocList; position; position = position->next) {
+    for (position = (AlLink *)((u8 *)storage + 8); position != 0; position = position->next) {
         if (!position->next) {
             item->delta = append ? 0 : delta;
             audioLinkNode((struct ListNode *)item, (struct ListNode *)position);
@@ -38,6 +36,3 @@ void audioPostEvent(u8 *storage, s16 *message, s32 delta) {
     }
     osSetIntMask(mask);
 }
-#else
-INCLUDE_ASM("span_1000", audioPostEvent);
-#endif

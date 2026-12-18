@@ -22,5 +22,5 @@ void func_8007963C(s32 input)
         i--;
         flag--;
     } while (i >= 0);
-    func_80079B08(input);
+    gameAudioInit(input);
 }

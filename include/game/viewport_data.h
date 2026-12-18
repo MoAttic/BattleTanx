@@ -23,7 +23,7 @@ extern u8 D_auto_80135772;
 
 s16 func_800EC6BC(u16, s32);
 s32 func_80077B10(void *, Vec3f *, s32, s32);
-s32 func_80078834(s32, s32, s32, s32, s32);
+s32 cameraEffectCreate(s32, s32, s32, s32, s32);
 s32 sceneGet();
 s32 func_80096FC8(void *, s32);
 s32 func_80097038(s16, s32 *);

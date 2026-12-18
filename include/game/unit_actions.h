@@ -17,7 +17,7 @@ struct Unknown800A4D1C;
 struct Unknown800A979C;
 struct Unknown800E2058Part1;
 
-void func_80097C24(struct Block *b);
+void blockClear(struct Block *b);
 void func_8009A22C(struct ButtonBinding *arg0, u32 arg1);
 void func_8009CA6C(struct CombatUnit *arg0, void *arg1);
 void func_800A2DC0(struct EffectKind1B *effect);

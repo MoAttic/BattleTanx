@@ -53,7 +53,7 @@ s32 func_800EC410(void) {
     }
     cartDmaRead(rom, &D_8033B600, sizeof(DemoHeader));
     D_8033B5F4 = D_8033B600.objectCount * 12 + 0x30;
-    D_8033B618 = func_80081A78(D_8033B5F4 * D_8033B600.frameCount + D_8033B600.trailerCount * 12);
+    D_8033B618 = scratchPoolAlloc(D_8033B5F4 * D_8033B600.frameCount + D_8033B600.trailerCount * 12);
     if (D_8033B618 == 0) {
         return -1;
     }

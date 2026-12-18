@@ -178,7 +178,7 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
     func_800A9DA8(&D_80142CD4);
     func_800AA3D0(4);
     func_800AA518(1, 0);
-    func_8007EB04(2);
+    gfxAppendSlotMatrixList1(2);
     var_s7 = 0;
     temp_s5 = func_8007AAA0();
     temp_f20_2 = angleCos((u32) line->value18);
@@ -225,7 +225,7 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
                 var_s7 = (*(u16 *)((u8 *)(temp_v0_2) + 0xFC));
                 frameCallList1(func_800A42A4(temp_v0_2));
                 func_8007E9C8(var_fp, var_s7);
-                func_8007E824(&temp_s1->view, 1);
+                matrixAppendCachedList1Alt(&temp_s1->view, 1);
                 var_s2 += 1;
                 func_800A9C20();
                 func_800AB0A4(0.0f, temp_f24);
@@ -283,7 +283,7 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
                 temp_s1_2 = playerGetCamera(temp_v0_3);
                 frameCallList1(func_800A42A4(temp_v0_3));
                 func_8007E9C8(var_fp, var_s7 & 0xFFFF);
-                func_8007E824(&temp_s1_2->view, 1);
+                matrixAppendCachedList1Alt(&temp_s1_2->view, 1);
                 var_s2_2 += 1;
                 func_800A9C20();
                 func_800AB0A4(0.0f, temp_f24_2);

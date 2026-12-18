@@ -98,7 +98,7 @@ INCLUDE_ASM("span_1000", func_800A1170);
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 
-s32 func_800A12E4(f32 x, f32 y, s32 sizeIndex)
+s32 areaIsClearAt(f32 x, f32 y, s32 sizeIndex)
 {
     struct QueryResult *results[16];
     AreaBox box;
@@ -116,7 +116,7 @@ static inline void buildBox(AreaBox *box, f32 x, f32 y, f32 half)
     func_80109268(box, x, y, -half, half, -half, half, 0);
 }
 
-s32 func_800A137C(f32 x, f32 y, s32 unused2, s32 unused3, s32 sizeIndex)
+s32 areaIsClearAtSized(f32 x, f32 y, s32 unused2, s32 unused3, s32 sizeIndex)
 {
     void *results[16];
     AreaBox box;
@@ -794,16 +794,16 @@ void func_800A27D0(void *arg0, void *arg1, void *arg2, s32 *arg3) {
                 temp_a0 = (*(s32 *)((u8 *)(arg0) + 0x14));
                 switch (temp_a0) {
                 case 1:
-                    func_800A59E8(temp_v0_3, 0x1F4);
+                    playerRecordAddScore(temp_v0_3, 0x1F4);
                     return;
                 case 0:
-                    func_800A59E8(temp_v0_3, 0x64);
+                    playerRecordAddScore(temp_v0_3, 0x64);
                     return;
                 case 2:
-                    func_800A59E8(temp_v0_3, 0x3E8);
+                    playerRecordAddScore(temp_v0_3, 0x3E8);
                     return;
                 case 3:
-                    func_800A59E8(temp_v0_3, 0x9C4);
+                    playerRecordAddScore(temp_v0_3, 0x9C4);
                     return;
                 }
             }

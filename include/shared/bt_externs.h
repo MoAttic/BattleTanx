@@ -44,7 +44,7 @@ extern f64 D_80074DF8;
 extern Unknown80105290 D_80142904[48];
 extern char D_80075424[];
 extern char D_80075428[];
-extern s32 func_8007DBC4(void);
+extern s32 frameListsIsFull(void);
 extern void func_8010BFDC(Unknown8010CAE8 *obj);
 extern void func_8010C450(void *obj);
 extern void func_8010CE24(Unknown8010D388 *line, f32 *pos);

@@ -685,21 +685,21 @@ INCLUDE_ASM("span_1000", func_8009F36C);
 #include "shared/bt_menu_render.h"
 #include "shared/bt_unit.h"
 
-void func_8009F544(Unknown8009F544 *contact)
+void contactUnitStopSounds(Unknown8009F544 *contact)
 {
     CombatUnit *unit;
 
     unit = contact->value0C;
     if (unit->value458 != -1) {
-        func_800798C0(unit->value458);
+        soundStopSlot(unit->value458);
         unit->value458 = -1;
     }
     if (unit->value45C != -1) {
-        func_800798C0(unit->value45C);
+        soundStopSlot(unit->value45C);
         unit->value45C = -1;
     }
     if (unit->value4F0 != -1) {
-        func_800798C0(unit->value4F0);
+        soundStopSlot(unit->value4F0);
         unit->value4F0 = -1;
     }
 }
@@ -815,17 +815,17 @@ block_21:
         temp_s0_2 = (*(CombatUnit **)((u8 *)(arg0) + 0xC));
         temp_a0 = temp_s0_2->value458;
         if (temp_a0 != -1) {
-            func_800798C0(temp_a0);
+            soundStopSlot(temp_a0);
             temp_s0_2->value458 = -1;
         }
         temp_a0_2 = temp_s0_2->value45C;
         if (temp_a0_2 != -1) {
-            func_800798C0(temp_a0_2);
+            soundStopSlot(temp_a0_2);
             temp_s0_2->value45C = -1;
         }
         temp_a0_3 = temp_s0_2->value4F0;
         if (temp_a0_3 != -1) {
-            func_800798C0(temp_a0_3);
+            soundStopSlot(temp_a0_3);
             temp_s0_2->value4F0 = -1;
             return;
         }

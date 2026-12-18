@@ -12,7 +12,7 @@ s32 func_800D0994(void);
 void func_800D1BA0(s32 count);
 
 struct Unknown800E9854;
-void *func_80078834(f32 x, f32 z, s16 angle, s8 mode, u8 index);
+void *cameraEffectCreate(f32 x, f32 z, s16 angle, s8 mode, u8 index);
 void func_800AB24C(void *, void *, void *, f32);
 void func_8009D4B4(void *);
 void func_80084DF4(s32, s32, s32, s32, s32, s32, s32, s32, void *, f32);
@@ -46,8 +46,8 @@ void *func_8008AE18(s32 group, s32 kind, s32 size);
 s32 func_8008EF1C(void *, void *, s16, u16, u16, f32, s32, u8, f32, s32);
 struct CombatUnit;
 void func_80099CD8(struct CombatUnit *unit, s32 sound);
-s32 func_800940AC(f32 arg0, f32 arg1, void *arg2);
-void func_80097B04();
+s32 viewConeIsCulled(f32 arg0, f32 arg1, void *arg2);
+void unitStopSounds();
 s32 func_8009FB8C();
 void func_800A4B2C();
 void func_800A4E40();
@@ -92,7 +92,7 @@ s32 gameSecondsToTicks(f32 arg0);
 void *func_8007DC5C();
 void *func_8007E320(s32 *arg0, void *arg1);
 void func_8008054C(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);
-void func_80080580(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4);
+void colorTableSetRgba(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4);
 s32 func_80080728(Gfx *key, Gfx *list, void *view, void *fixed, Gfx *commands,
                   s32 player, s32 layer);
 s32 func_80080910(u32 key, s32 commands, void *position, f32 scaleX, f32 scaleY,
@@ -112,7 +112,7 @@ s32 func_80097DD0();
 void func_8009FA70(s16 arg0, u16 arg1, void *arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6);
 s32 func_800A4610(s16 *arg0);
 s32 func_800A47AC();
-void func_800A59E8();
+void playerRecordAddScore();
 struct L;
 int effectListCount(struct L *list);
 void func_800A6888(s32 arg0);

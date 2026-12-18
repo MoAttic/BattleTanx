@@ -49,10 +49,10 @@ extern s32 D_auto_80142CE0;
 extern s32 D_auto_80142CE4;
 
 void frameSetVertexColor(const u8 *);
-void func_800786F4(void *, void *, f32, f32, void *);
-void func_8007E824(void *, u8);
+void planePointFromBasis(void *, void *, f32, f32, void *);
+void matrixAppendCachedList1Alt(void *, u8);
 void func_8007E9C8(void *, u16);
-s32 func_8007EB04(s32);
+s32 gfxAppendSlotMatrixList1(s32);
 void frameCallList1(void *);
 void func_800AA3D0(u16);
 void func_800AA518(u32, u16);

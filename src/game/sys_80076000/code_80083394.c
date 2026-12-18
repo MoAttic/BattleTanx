@@ -65,7 +65,7 @@ void func_80083394(Scene *scene)
         func_800A5EB0(viewDistance);
     }
     view = 0;
-    func_8009491C();
+    playerDepthTablesReset();
     views = func_8007AAA0();
     count = scene->boundCount;
     sorted = scene->sortedCount;
@@ -248,7 +248,7 @@ void func_80083F04(Scene *level)
     s32 flags;
     f32 *rect;
     s32 zoneFlags;
-    func_8009491C();
+    playerDepthTablesReset();
     i = 0;
     views = func_8007AAA0();
     objectCount = level->boundCount;
@@ -445,7 +445,7 @@ u8 func_8008488C(Unknown8008488CPart1 *table, f32 x, f32 y, f32 radius) {
                 inRange = 1;
             }
             if (inRange) {
-                if (func_800941E0(x, y, radius, point) == 0) {
+                if (sceneViewSphereIsCulled(x, y, radius, point) == 0) {
                     mask |= 1 << i;
                 }
                 break;
@@ -483,7 +483,7 @@ void func_80084A74(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void 
         y = ((f32 *)point)[1];
         x = ((f32 *)point)[0];
         view = &((Scene *)scene)->views[i];
-        if (levelPointInRadius(y, x, view) && func_800940AC(y, x, view) == 0) {
+        if (levelPointInRadius(y, x, view) && viewConeIsCulled(y, x, view) == 0) {
             func_800824E4((Scene *)scene, model, (void *)matrix, 0, layer, phase, i);
         }
     }
@@ -502,7 +502,7 @@ void func_80084B90(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void 
         y = ((f32 *)point)[1];
         x = ((f32 *)point)[0];
         view = &((Scene *)scene)->views[i];
-        if (levelPointInRadius(y, x, view) && func_800940AC(y, x, view) == 0) {
+        if (levelPointInRadius(y, x, view) && viewConeIsCulled(y, x, view) == 0) {
             func_800824E4((Scene *)scene, model, (void *)matrix, 0, layer, phase, i);
         }
     }
@@ -518,7 +518,7 @@ void func_80084CC4(Scene *scene, s32 model, void *matrix, void *anchor, s32 laye
     for (i = 0; i < count; i++) {
         y = pos[1];
         view = &scene->views[i];
-        if (levelPointInRadius(y, pos[0], view) && func_800941E0(pos[1], pos[0], radius, view) == 0) {
+        if (levelPointInRadius(y, pos[0], view) && sceneViewSphereIsCulled(pos[1], pos[0], radius, view) == 0) {
             func_800824E4(scene, model, matrix, anchor, layer, phase, i);
         }
     }
@@ -535,7 +535,7 @@ void func_80084DF4(s32 scene, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         y = ((f32 *)point)[1];
         x = ((f32 *)point)[0];
         view = &((Scene *)scene)->views[i];
-        if (levelPointInRadius(y, x, view) && func_800941E0(y, x, radius, view) == 0) {
+        if (levelPointInRadius(y, x, view) && sceneViewSphereIsCulled(y, x, radius, view) == 0) {
             mask |= 1 << i;
         }
     }
@@ -591,7 +591,7 @@ void func_80084F90(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 arg4, f32 arg
             if (((temp_f0 * temp_f0) + (temp_f2 * temp_f2)) < (f32) D_801C9174) {
                 var_v0 = 1;
             }
-            if ((var_v0 != 0) && (func_800941E0(temp_f12, temp_f14, arg9, temp_a3) == 0)) {
+            if ((var_v0 != 0) && (sceneViewSphereIsCulled(temp_f12, temp_f14, arg9, temp_a3) == 0)) {
                 var_s2 |= 1 << var_s0;
             }
             var_s0 += 1;
@@ -606,7 +606,7 @@ void func_80084F90(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 arg4, f32 arg
             if ((s32) (*(u8 *)((u8 *)(temp_s2) + 0)) > 0) {
 loop_13:
                 var_s0_2 = 0;
-                temp_s4 = func_8008067C(arg7, arg8, (*(s32 *)((u8 *)(arg0) + 0x580)) + ((*(s32 *)((u8 *)(((*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s2) + 2)) + var_s1_2) * 0xC))) + 4)) * 8));
+                temp_s4 = gfxCopyListWithBranch(arg7, arg8, (*(s32 *)((u8 *)(arg0) + 0x580)) + ((*(s32 *)((u8 *)(((*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s2) + 2)) + var_s1_2) * 0xC))) + 4)) * 8));
                 var_v0_2 = temp_a0 >> 0;
                 do {
                     if (var_v0_2 & 1) {
@@ -645,7 +645,7 @@ INCLUDE_ASM("span_1000", func_80084F90);
 #endif
 #include "shared/bt_gfx.h"
 #include "game/sys_80076000.h"
-void func_80085290(Gfx *list, s32 count, s32 offset) {
+void gfxRelocateVertexCommands(Gfx *list, s32 count, s32 offset) {
     s32 i;
     for (i = 0; i < count; i++) {
         if (list[i].words.w0 == 0xB8000000) {
@@ -657,7 +657,7 @@ void func_80085290(Gfx *list, s32 count, s32 offset) {
     }
 }
 
-void func_800852E0(Gfx *commands, s32 count, s32 offset) {
+void gfxRelocateTextureCommands(Gfx *commands, s32 count, s32 offset) {
     s32 i;
     for (i = 0; i < count; i++) {
         if (commands[i].words.w0 == 0xB8000000) {
@@ -906,7 +906,7 @@ void func_80085978(s32 session, s32 model, Unknown8008FC9C *xf, void *position, 
         u16 animation;
 
         if (!(dx * dx + dz * dz < (f32)D_801C9174) ||
-            func_800940AC(point[0], point[2], camera)) {
+            viewConeIsCulled(point[0], point[2], camera)) {
             continue;
         }
         animation = *(u16 *)(model + 8);

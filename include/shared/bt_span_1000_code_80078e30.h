@@ -9,7 +9,7 @@ typedef struct SchedulerTask {
     u32 reserved00[0x10];
     s32 value40;
 } SchedulerTask;
-/* The scheduler thread's state; messages 0x29A..0x29E drive it (func_80078F70), func_8007902C clears it. */
+/* The scheduler thread's state; messages 0x29A..0x29E drive it (schedulerMessageLoop), func_8007902C clears it. */
 typedef struct Scheduler {
     u8 reserved000[0x1E8];
     s32 value1E8;

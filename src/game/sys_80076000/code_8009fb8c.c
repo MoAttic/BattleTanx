@@ -46,7 +46,7 @@ u8 func_8009FBE4(CombatUnit *unit) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-u16 func_8009FC0C(Unknown8009FC0C *unit) {
+u16 unitHeadingFromVelocity(Unknown8009FC0C *unit) {
     f32 x = unit->value38C;
     f32 z = unit->value390;
     f32 length;
@@ -65,7 +65,7 @@ u16 func_8009FC0C(Unknown8009FC0C *unit) {
     }
     return angle;
 }
-u16 func_8009FCD0(Unknown8009FCD0 *vec) {
+u16 vectorHeadingFromXZ(Unknown8009FCD0 *vec) {
     f32 x = vec->value14;
     f32 z = vec->value18;
     f32 length;

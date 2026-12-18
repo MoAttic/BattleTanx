@@ -397,7 +397,7 @@ void func_800A31C0(void *arg0, void *arg1) {
         func_80114970(var_a0_2, var_a1_2, 37.0f, var_f20, nearPlane, farPlane, var_f4);
         temp_s0_3 = unitGetRecord((s16) (*(u16 *)((u8 *)(arg0) + 0x20)));
         if (func_800EC644() != 0) {
-            func_80077B10(arg0 + 0x48, D_80126128[0][0], func_80078834(0, 0, 0, 1, (s32) (*(u8 *)((u8 *)(arg0) + 0x17))), 3);
+            func_80077B10(arg0 + 0x48, D_80126128[0][0], cameraEffectCreate(0, 0, 0, 1, (s32) (*(u8 *)((u8 *)(arg0) + 0x17))), 3);
         } else {
             var_v1_3 = D_80126140;
             if (func_8007AAA0() >= 2) {
@@ -464,7 +464,7 @@ INCLUDE_ASM("span_1000", func_800A31C0);
 
 
 
-void func_800A3D30(PlayerRecord *player) {
+void playerCameraAttachToUnit(PlayerRecord *player) {
     Vec3f **offsets;
     s32 var_v0;
     CombatUnit *unit;

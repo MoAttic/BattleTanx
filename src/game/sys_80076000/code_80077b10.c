@@ -347,12 +347,12 @@ void cameraSetAnchorMode(AttachedCamera *camera, s32 mode) {
     camera->anchorArg = mode;
     func_80077E94(camera);
 }
-void func_800786F4(Unknown800786F4Raw2 *arg0, Unknown800786F4Raw1 *arg1, f32 arg2, f32 arg3, Unknown800786F4Raw0 *arg4) {
+void planePointFromBasis(Unknown800786F4Raw2 *arg0, Unknown800786F4Raw1 *arg1, f32 arg2, f32 arg3, Unknown800786F4Raw0 *arg4) {
     (arg4->value00) = (f32) ((arg1->value00) + (arg2 * (arg0->value48)) + (arg3 * (arg0->value4C)));
     (arg4->value04) = (f32) ((arg1->value04) + (arg2 * (arg0->value58)) + (arg3 * (arg0->value5C)));
     (arg4->value08) = (f32) ((arg1->value08) + (arg2 * (arg0->value68)) + (arg3 * (arg0->value6C)));
 }
-void func_80078764(Unknown80078764 *camera, f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ) {
+void cameraSetLookAt(Unknown80078764 *camera, f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ) {
     func_80113460(camera->value48, eyeX, eyeY, eyeZ, atX, atY, atZ, 0.0f, D_800710B4, 0.0f);
     camera->value88 = 0;
     camera->value30 = eyeX;
@@ -388,7 +388,7 @@ typedef struct CameraEffect {
     s32 startTick;
 } CameraEffect;
 
-void *func_80078834(f32 x, f32 z, s16 angle, s8 mode, u8 index) {
+void *cameraEffectCreate(f32 x, f32 z, s16 angle, s8 mode, u8 index) {
     CameraEffect *effect;
 
     effect = func_8008AE18(1, 7, 0x24);
@@ -561,7 +561,7 @@ block_35:
 #else
 INCLUDE_ASM("span_1000", func_800788EC);
 #endif
-void func_80078CF8(Unknown80078CF8 *record, s32 unused, Unknown80078CF8Part1 *source, void *target)
+void cameraApplyAnchorTarget(Unknown80078CF8 *record, s32 unused, Unknown80078CF8Part1 *source, void *target)
 {
     switch (record->value0C) {
     case 0:
@@ -575,7 +575,7 @@ void func_80078CF8(Unknown80078CF8 *record, s32 unused, Unknown80078CF8Part1 *so
         break;
     }
 }
-void func_80078D90(Unknown80078CF8 *record, s32 unused, s32 enabled,
+void cameraApplyAnchorTargetIfEnabled(Unknown80078CF8 *record, s32 unused, s32 enabled,
                                        Unknown80078CF8Part1 *source, void *target)
 {
     if (enabled == 1) {
@@ -612,6 +612,6 @@ void func_80078E30(s32 threadId, s32 priority, u8 mode, u8 retraceCount, s32 buf
     D_auto_8014E2BC = (s16) bufferCount;
     func_8007902C((Unknown8007902C *)D_8014E0D0);
     thread = (OSThread *)(D_8014E0D0 + 0x38);
-    osCreateThread(thread, threadId, (void (*)(void *)) func_80078F70, (OSMesgQueue *)D_8014E0D0, &D_801502E0, priority);
+    osCreateThread(thread, threadId, (void (*)(void *)) schedulerMessageLoop, (OSMesgQueue *)D_8014E0D0, &D_801502E0, priority);
     osStartThread(thread);
 }

@@ -12,7 +12,7 @@
 void func_800ABAB8(s32 previous, s32 next);
 
 void func_800AB9FC(s32 previous, s32 next) {
-    func_80079064();
+    cartWaitReady();
     switch (next) {
     case 1:
         D_803275F0.mode = 1;

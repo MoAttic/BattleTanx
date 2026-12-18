@@ -93,7 +93,7 @@ void func_800769B0(void) {
 }
 
 INCLUDE_DATA("span_1000", D_80071068);
-s32 func_80076BF0(s32 command, s32 first, s32 second, s32 third) {
+s32 cartIssueCommand(s32 command, s32 first, s32 second, s32 third) {
     cartWriteWord(0xB1FFFFE4U, first);
     cartWriteWord(0xB1FFFFE8U, second);
     cartWriteWord(0xB1FFFFECU, third);
@@ -116,12 +116,12 @@ int stringSize(u8 *arg0) {
 }
 #include "shared/bt_span_1000_code_80076000.h"
 #include "game/sys_80076000.h"
-int func_80076CC8(void) {
+int cartCommand101(void) {
     s32 temp_s0;
     s32 temp_s0_2;
 
     temp_s0_2 = cartDisableInterrupts();
-    temp_s0 = func_80076BF0(0x101, 0, 0, 0);
+    temp_s0 = cartIssueCommand(0x101, 0, 0, 0);
     cartRestoreInterrupts(temp_s0_2);
     return temp_s0;
 }
@@ -129,7 +129,7 @@ int func_80076CC8(void) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-s32 func_80076D14(u8 *arg0, s32 arg1) {
+s32 cartCommandString202(u8 *arg0, s32 arg1) {
     s32 temp_s2;
     s32 temp_v0;
     s32 var_s0;
@@ -137,14 +137,14 @@ s32 func_80076D14(u8 *arg0, s32 arg1) {
     temp_s2 = cartDisableInterrupts();
     temp_v0 = stringSize(arg0);
     cartWriteBlock(0xB1FF0000, arg0, temp_v0);
-    var_s0 = func_80076BF0(0x202, temp_v0, arg1, 0);
+    var_s0 = cartIssueCommand(0x202, temp_v0, arg1, 0);
     if (var_s0 & 0x8000) {
         var_s0 |= 0xFFFF0000;
     }
     cartRestoreInterrupts(temp_s2);
     return var_s0;
 }
-s32 func_80076DA4(u8 *arg0, s32 arg1) {
+s32 cartCommandString303(u8 *arg0, s32 arg1) {
     s32 temp_s2;
     s32 temp_v0;
     s32 var_s0;
@@ -152,7 +152,7 @@ s32 func_80076DA4(u8 *arg0, s32 arg1) {
     temp_s2 = cartDisableInterrupts();
     temp_v0 = stringSize(arg0);
     cartWriteBlock(0xB1FF0000, arg0, temp_v0);
-    var_s0 = func_80076BF0(0x303, temp_v0, arg1, 0);
+    var_s0 = cartIssueCommand(0x303, temp_v0, arg1, 0);
     if (var_s0 & 0x8000) {
         var_s0 |= 0xFFFF0000;
     }
@@ -161,12 +161,12 @@ s32 func_80076DA4(u8 *arg0, s32 arg1) {
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_80076000.h"
-s32 func_80076E34(s32 arg0) {
+s32 cartCommand404(s32 arg0) {
     s32 temp_s1;
     s32 var_s0;
 
     temp_s1 = cartDisableInterrupts();
-    var_s0 = func_80076BF0(0x404, arg0, 0, 0);
+    var_s0 = cartIssueCommand(0x404, arg0, 0, 0);
     if (var_s0 & 0x8000) {
         var_s0 |= 0xFFFF0000;
     }
@@ -176,7 +176,7 @@ s32 func_80076E34(s32 arg0) {
 
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_80076000.h"
-s32 func_80076E9C(s32 port, u32 destination, u32 length) {
+s32 cartReadViaCommand(s32 port, u32 destination, u32 length) {
     s32 total;
     s32 savedStatus;
     u32 request;
@@ -189,7 +189,7 @@ s32 func_80076E9C(s32 port, u32 destination, u32 length) {
         if (request > 0x8000) {
             request = 0x8000;
         }
-        received = func_80076BF0(0x505, port, request, 0);
+        received = cartIssueCommand(0x505, port, request, 0);
         if (received == 0) {
             cartRestoreInterrupts(savedStatus);
             return total;
@@ -204,7 +204,7 @@ s32 func_80076E9C(s32 port, u32 destination, u32 length) {
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_80076000.h"
-s32 func_80076F60(s32 port, u32 source, u32 length) {
+s32 cartWriteViaCommand(s32 port, u32 source, u32 length) {
     s32 total;
     s32 savedStatus;
     u32 request;
@@ -217,7 +217,7 @@ s32 func_80076F60(s32 port, u32 source, u32 length) {
             request = 0x8000;
         }
         cartWriteBlock(0xB1FF0000, (u8 *)source, request);
-        sent = func_80076BF0(0x606, port, request, 0);
+        sent = cartIssueCommand(0x606, port, request, 0);
         if (sent == 0) {
             cartRestoreInterrupts(savedStatus);
             return total;
@@ -232,12 +232,12 @@ s32 func_80076F60(s32 port, u32 source, u32 length) {
 
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_80076000.h"
-int func_80077028(s32 arg0, s32 arg1, s32 arg2) {
+int cartCommand707(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_s0;
     s32 temp_s0_2;
 
     temp_s0_2 = cartDisableInterrupts();
-    temp_s0 = func_80076BF0(0x707, arg0, arg1, arg2);
+    temp_s0 = cartIssueCommand(0x707, arg0, arg1, arg2);
     cartRestoreInterrupts(temp_s0_2);
     return temp_s0;
 }

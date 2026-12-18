@@ -551,7 +551,7 @@ block_66:
         func_80079BB4(0xA);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         if (D_80327C20 != -1) {
-            func_800798C0(D_80327C20);
+            soundStopSlot(D_80327C20);
             D_80327C20 = -1;
             return;
         }

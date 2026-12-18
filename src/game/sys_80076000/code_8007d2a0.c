@@ -46,7 +46,7 @@ typedef struct Record8007D384A {
     s32 value218;
 } Record8007D384A;
 
-s32 func_8007D384(s32 *limit) {
+s32 timeBonusCompute(s32 *limit) {
     PlayerRecord *player = playerGetRecord(0);
     s32 ticks = ((Record8007D384A *)D_801B4ABC)->value218 * 30;
 

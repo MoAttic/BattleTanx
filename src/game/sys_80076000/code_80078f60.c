@@ -18,8 +18,8 @@ unsigned char *func_80078F60(void) {
     return &D_8014E0D0;
 }
 
-void func_800793D0(Scheduler *scheduler);
-void func_80078F70(Scheduler *scheduler) {
+void schedulerHandleFrameSwap(Scheduler *scheduler);
+void schedulerMessageLoop(Scheduler *scheduler) {
     void *message;
     while (1) {
         osRecvMesg(scheduler, &message, 1);
@@ -31,7 +31,7 @@ void func_80078F70(Scheduler *scheduler) {
                 func_800792C8(scheduler);
                 break;
             case 0x29C:
-                func_800793D0(scheduler);
+                schedulerHandleFrameSwap(scheduler);
                 break;
             case 0x29D:
                 schedulerRequestGraphics(scheduler);
@@ -60,7 +60,7 @@ void func_8007902C(Unknown8007902C *record)
     record->value204 = 0;
     D_801502E0 = 0;
 }
-void func_80079064(void) {
+void cartWaitReady(void) {
     typedef struct {
         u8 prefix[496];
         u16 state;
@@ -215,7 +215,7 @@ void func_800792C8(void *state) {
 
 /* extern */
 
-void func_800793D0(Scheduler *scheduler) {
+void schedulerHandleFrameSwap(Scheduler *scheduler) {
     u16 flags;
     if (frameGetBuffer(1) == 0) {
         frameSetBuffer(1, scheduler->task->value40);
