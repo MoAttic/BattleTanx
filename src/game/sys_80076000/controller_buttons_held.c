@@ -17,13 +17,14 @@ ButtonState *controllerReadRaw(s32 player) {
     s32 index = D_802E17A8[player];
     ButtonBinding *current = &D_802E17D8[index];
     ButtonBinding *previous = &D_802E17B8[index];
+    s32 *output_value = &D_802D8144;
 
-    D_802D8144 = current->buttons;
+    *output_value = current->buttons;
     D_802D8148 = current->buttons & ~previous->buttons;
     D_802D814C = previous->buttons & ~current->buttons;
-    D_802D8140.mode = current->mode;
+    ((ButtonState *)(output_value - 1))->mode = current->mode;
     D_802D8141 = current->channel;
-    return &D_802D8140;
+    return (ButtonState *)(output_value - 1);
 }
 #else
 INCLUDE_ASM("span_1000", controllerReadRaw);

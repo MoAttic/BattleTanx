@@ -199,33 +199,36 @@ block_34:
         }
     }
 }
+#else
+INCLUDE_ASM("span_1000", depthSamplesClipRectWrite);
+#endif
 
 s32 sceneCollectUniqueIds(s32 *ids, s32 view) {
     s32 count = 0;
     s32 group;
     s32 slot;
     s32 i;
+    s32 owner;
 
     for (group = 0; group < 3; group++) {
         for (slot = 0; slot < 100; slot++) {
-            DepthSample *entry = &D_802D5BC0[view][group][slot];
-
-            if (entry->depth == 0x8FFF) {
+            if (D_802D5BC0[view][group][slot].depth == 0x8FFF) {
                 continue;
             }
+            owner = D_802D5BC0[view][group][slot].owner;
             for (i = 0; i < count; i++) {
-                if (ids[i] == entry->owner) {
-                    break;
+                if (ids[i] == owner) {
+                    goto next_slot;
                 }
             }
-            if (i == count) {
-                ids[count++] = entry->owner;
-            }
+            ids[count++] = owner;
+next_slot:;
         }
     }
     return count;
 }
 
+#ifdef NON_MATCHING
 s32 depthSamplesTestSpan(s32 x0, s32 y0, s32 x1, s32 y1, s32 group, s32 view) {
     DepthSample *entries = D_802D5BC0[view][group - 1];
     s32 width = x1 - x0;
@@ -251,7 +254,5 @@ s32 depthSamplesTestSpan(s32 x0, s32 y0, s32 x1, s32 y1, s32 group, s32 view) {
     return 0;
 }
 #else
-INCLUDE_ASM("span_1000", depthSamplesClipRectWrite);
-INCLUDE_ASM("span_1000", sceneCollectUniqueIds);
 INCLUDE_ASM("span_1000", depthSamplesTestSpan);
 #endif

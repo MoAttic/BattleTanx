@@ -225,7 +225,7 @@ void aiSetParametersForActiveUnits(void) {
     Record800E5AB0C *var_v0;
 
     var_s1 = 0;
-    var_a0 = 0 << 0x10;
+    var_a0 = var_s1 << 0x10;
     do {
         temp_v0_2 = unitGetRecord(var_a0 >> 0x10);
         if (temp_v0_2->value01 != 0) {

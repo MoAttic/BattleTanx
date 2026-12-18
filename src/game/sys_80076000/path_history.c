@@ -41,18 +41,27 @@ void u16QueueRemoveLast(U16HistoryQueue *queue) {
     historyQueueDropOldest(queue, (u16)(queue->count - 1));
 }
 
-#ifdef NON_MATCHING
 void historyTruncate(void *data, u16 length) {
     U16HistoryQueue *queue = data;
+    u16 i;
+    u16 count;
+    u16 edge;
 
     if (length < queue->count) {
         queue->count = length;
-        historyCheckBlocked(queue);
+        queue->blocked = 1;
+        for (i = 0; i < (count = queue->count); i++) {
+            if (i >= count) {
+                edge = 0;
+            } else {
+                edge = queue->data[(queue->readIndex + i) % queue->capacity];
+            }
+            if (meshCellEnabled(edge / 3)) {
+                queue->blocked = 0;
+            }
+        }
     }
 }
-#else
-INCLUDE_ASM("span_1000", historyTruncate);
-#endif
 
 #include "shared/bt_span_1000_code_800d1ad0.h"
 

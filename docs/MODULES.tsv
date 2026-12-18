@@ -372,7 +372,7 @@ rom	vram	bytes	symbol	module	body
 0x02531C	0x8009531C	144	keyLookupThenStore	src/game/sys_80076000/key_lookup_store.c	C
 0x0253AC	0x800953AC	956	sceneDrawRectEdgesForView	src/game/sys_80076000/depth_samples_span.c	C
 0x025768	0x80095768	1204	depthSamplesClipRectWrite	src/game/sys_80076000/depth_samples_span.c	draft
-0x025C1C	0x80095C1C	192	sceneCollectUniqueIds	src/game/sys_80076000/depth_samples_span.c	draft
+0x025C1C	0x80095C1C	192	sceneCollectUniqueIds	src/game/sys_80076000/depth_samples_span.c	C
 0x025CDC	0x80095CDC	464	depthSamplesTestSpan	src/game/sys_80076000/depth_samples_span.c	draft
 0x025EAC	0x80095EAC	132	lookupAndResolveEntry	src/game/sys_80076000/depth_samples_clip_test.c	C
 0x025F30	0x80095F30	900	depthSamplesClipRectTest	src/game/sys_80076000/depth_samples_clip_test.c	draft
@@ -797,7 +797,7 @@ rom	vram	bytes	symbol	module	body
 0x06DDA8	0x800DDDA8	224	historyCheckBlocked	src/game/sys_80076000/history_queue.c	C
 0x06DE88	0x800DDE88	528	historyQueueDropOldest	src/game/sys_80076000/path_history.c	draft
 0x06E098	0x800DE098	40	u16QueueRemoveLast	src/game/sys_80076000/path_history.c	C
-0x06E0C0	0x800DE0C0	244	historyTruncate	src/game/sys_80076000/path_history.c	draft
+0x06E0C0	0x800DE0C0	244	historyTruncate	src/game/sys_80076000/path_history.c	C
 0x06E1B4	0x800DE1B4	204	historyQueuePush	src/game/sys_80076000/path_history.c	C
 0x06E280	0x800DE280	124	historyQueuePop	src/game/sys_80076000/path_history.c	C
 0x06E2FC	0x800DE2FC	240	meshPointInCell	src/game/sys_80076000/path_history.c	C
@@ -1066,7 +1066,7 @@ rom	vram	bytes	symbol	module	body
 0x079600	0x800E9600	96	aiScoreUnitElapsed	src/game/sys_80076000/ai_score_elapsed.c	C
 0x079660	0x800E9660	96	aiScoreElapsedTicks	src/game/sys_80076000/ai_score_elapsed.c	C
 0x0796C0	0x800E96C0	96	aiScoreDeadline	src/game/sys_80076000/ai_score_elapsed.c	C
-0x079720	0x800E9720	208	aiEvaluateScore	src/game/sys_80076000/ai_score_elapsed.c	draft
+0x079720	0x800E9720	208	aiEvaluateScore	src/game/sys_80076000/ai_score_elapsed.c	C
 0x0797F0	0x800E97F0	48	aiSetUnitParameter	src/game/sys_80076000/ai_parameters.c	C
 0x079820	0x800E9820	52	aiUnitParameterAddress	src/game/sys_80076000/ai_parameters.c	C
 0x079854	0x800E9854	24	aiStoreFloatGet	src/game/sys_80076000/ai_parameters.c	C

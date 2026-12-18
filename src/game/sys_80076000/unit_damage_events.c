@@ -407,10 +407,11 @@ void unitContextReleaseSub(Unknown8009EDAC *context) { unitQueueDrawParts(contex
 #ifdef NON_MATCHING
 void unitSpawnDebrisByType(void *arg0) {
     f32 temp_f2;
-    s16 var_s0;
+    s32 var_s0;
     s32 temp_v1;
     s32 var_a3;
-    u8 temp_v1_2;
+    s32 temp_v1_2;
+    void *position;
 
     temp_v1 = (*(s32 *)((u8 *)(arg0) + 0x18));
     switch (temp_v1) {
@@ -424,14 +425,15 @@ void unitSpawnDebrisByType(void *arg0) {
         var_s0 = D_802D5A5A;
         break;
     }
-    temp_f2 = (*(f32 *)((u8 *)(arg0) + 0x34)) * D_80072980;
     temp_v1_2 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 4)))->soundClass;
+    position = arg0 + 0x24;
+    temp_f2 = (*(f32 *)((u8 *)(arg0) + 0x34)) * D_80072980;
     if (!(D_auto_80072984 <= temp_f2)) {
         var_a3 = (s32) temp_f2;
     } else {
         var_a3 = (s32) (temp_f2 - D_auto_80072984) | 0x80000000;
     }
-    effectSpawnModelDebrisAt((s32) var_s0, arg0 + 0x24, 0, var_a3 & 0xFFFF, 0, (s32) temp_v1_2, 0);
+    effectSpawnModelDebrisAt((s32) var_s0, position, 0, var_a3 & 0xFFFF, 0, (s32) temp_v1_2, 0);
     (*(s32 *)((u8 *)(arg0) + 0x1C)) = -1;
 }
 

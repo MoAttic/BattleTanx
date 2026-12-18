@@ -40,7 +40,6 @@ typedef struct Record800A4D58C {
 } Record800A4D58C;
 
 void cameraApplyModeFromRecord(void *arg0) {
-    Record800A4D58A *arg0Record = arg0;
     s32 *var_v1;
     s32 temp_v1;
     s32 var_v0;
@@ -48,23 +47,23 @@ void cameraApplyModeFromRecord(void *arg0) {
     void *temp_s0_2;
     Record800A4D58B *temp_v0;
 
-    temp_v0 = arg0Record->valueEC;
+    temp_v0 = ((Record800A4D58A *)arg0)->valueEC;
     temp_v1 = temp_v0->value08;
     switch (temp_v1) {
     case 0:
         temp_s0 = temp_v0->value0C;
-        if (arg0Record->value44 == 1) {
+        if (((Record800A4D58A *)arg0)->value44 == 1) {
+            var_v0 = gameModeGet() < 3;
             var_v1 = &D_80126140;
-            var_v0 = gameModeGet() < 3;
         } else {
-            var_v1 = &D_80126128;
             var_v0 = gameModeGet() < 3;
+            var_v1 = &D_80126128;
         }
         if (var_v0 == 0) {
             var_v1 += 3;
         }
         temp_s0_2 = arg0 + 0x48;
-        cameraSetEyeOffset(temp_s0_2, *((temp_s0->value18 * 4) + var_v1));
+        cameraSetEyeOffset(temp_s0_2, *(s32 *)((u8 *)var_v1 + temp_s0->value18 * 4));
         cameraSetAnchorMode(temp_s0_2, 2);
         cameraSetTargetOffset(arg0 + 0x48, &D_auto_801256D8);
         return;

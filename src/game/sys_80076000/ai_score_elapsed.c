@@ -53,32 +53,29 @@ f32 aiScoreDeadline(struct ResetState *context) {
         return score;
     }
 }
-#ifdef NON_MATCHING
 f32 aiEvaluateScore(struct ResetState *context, s32 key) {
-    s32 index = key & 0xFF;
     CombatUnit *unit;
     PlayerRecord *player;
     AiScoreFunction score;
 
     if (key & 0x1000) {
-        if (!(key & 0x100)) {
+        if (key & 0x100) {
+            score = D_auto_80135980[key & 0xFF];
+        } else {
             unit = context->unit;
-            return unit->aiParams[index];
+            return unit->aiParams[key & 0xFF];
         }
-        score = D_auto_80135980[index];
     } else if (key & 0x2000) {
-        if (!(key & 0x100)) {
+        if (key & 0x100) {
+            score = D_auto_80135920[key & 0xFF];
+        } else {
             player = context->owner;
-            return (&player->aggressiveness)[index];
+            return (&player->aggressiveness)[key & 0xFF];
         }
-        score = D_auto_80135920[index];
     } else if (key & 0x8000) {
-        score = D_801358C0[index];
+        score = D_801358C0[key & 0xFF];
     } else {
         return 0.0f;
     }
     return score(context);
 }
-#else
-INCLUDE_ASM("span_1000", aiEvaluateScore);
-#endif

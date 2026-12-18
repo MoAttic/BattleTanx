@@ -540,35 +540,55 @@ typedef struct FollowSelection {
     CombatUnit *source;
 } FollowSelection;
 
+typedef struct FollowView {
+    s32 state;
+    void *target;
+    f32 pointZ;
+    f32 pointX;
+    CombatUnit *leader;
+} FollowView;
+
+#define selection ((FollowSelection *)data)
 void followSelectionUpdate(void *data) {
-    FollowSelection *selection = data;
     CombatUnit *source = selection->source;
+    FollowView *view;
+    CombatUnit *leader;
     CombatUnit *unit = (CombatUnit *)unitGetRecord(selection->index);
+    f32 x;
+    f32 z;
 
     if (!source->visible) {
         selection->mode = 0;
         selection->target = NULL;
         return;
     }
-    if (!source->value344) {
+    view = (FollowView *)&source->state;
+    if (!*(u16 *)&source->value344) {
+        x = unit->position[0];
+        z = unit->position[2];
         selection->target = &selection->point.z;
         selection->mode = 9;
-        selection->point.x = unit->position[0];
-        selection->point.z = unit->position[2];
+        selection->point.x = x;
+        selection->point.z = z;
     }
     switch (source->state) {
+    case 0:
+        break;
+    case 9:
+        break;
     case 5:
-        if (source->leader->visible) {
-            selection->point.x = source->leader->position[0];
-            selection->point.z = source->leader->position[2];
+        leader = view->leader;
+        if (leader->visible) {
+            selection->point.x = leader->position[0];
+            selection->point.z = leader->position[2];
             return;
         }
         break;
     case 6:
     case 7:
     case 8:
-        selection->point.x = source->targetPoint[1];
-        selection->point.z = source->targetPoint[0];
+        selection->point.x = view->pointX;
+        selection->point.z = view->pointZ;
         return;
     }
     unit->state = 0;
@@ -577,6 +597,7 @@ void followSelectionUpdate(void *data) {
     unit->value34A = 0;
     unit->value348 = 0;
 }
+#undef selection
 
 void followSelectionInit(void *data, s16 index, s16 sourceId) {
     FollowSelection *selection = data;

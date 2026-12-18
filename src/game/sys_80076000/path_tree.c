@@ -614,35 +614,22 @@ typedef struct Record800E0790A {
 } Record800E0790A;
 
 s32 meshCellFirstBlockedEdge(s32 arg0) {
-    s32 temp_s0;
-    s32 temp_s3;
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_v0;
-    s32 var_v0_2;
-    Record800E0790A *temp_v0;
+    Record800E0790A *triangles = (Record800E0790A *)meshTrianglesForCell(arg0 & 0xFFFF);
+    s32 edge = 0;
+    s32 i;
 
-    temp_s0 = arg0 & 0xFFFF;
-    temp_s3 = meshTrianglesForCell(temp_s0);
-    var_s2 = 0;
-    var_s1 = 0;
-    var_v0_2 = 0 & 0xFFFF;
-loop_1:
-    temp_v0 = temp_s3 + (var_v0_2 * 4);
-    if ((temp_v0->value02 != 0) && !(meshCellEnabled((temp_v0->value02 / 3) & 0xFFFF) & 0xFF)) {
-        var_s2 = var_s1 + (temp_s0 * 3);
-    } else {
-        var_s1 += 1;
-        var_v0_2 = var_s1 & 0xFFFF;
-        if ((u32) (var_s1 & 0xFFFF) < 3U) {
-            goto loop_1;
+    for (i = 0; (u16)i < 3; i++) {
+        u16 value = triangles[(u16)i].value02;
+
+        if (value != 0 && !(meshCellEnabled((value / 3) & 0xFFFF) & 0xFF)) {
+            edge = i + (arg0 & 0xFFFF) * 3;
+            break;
         }
     }
-    var_v0 = var_s2 & 0xFFFF;
-    if (var_v0 == 0) {
-        var_v0 = ((arg0 & 0xFFFF) * 3) & 0xFFFF;
+    if ((edge & 0xFFFF) == 0) {
+        edge = (arg0 & 0xFFFF) * 3;
     }
-    return var_v0;
+    return edge & 0xFFFF;
 }
 
 typedef struct Record800E0870A {
@@ -651,37 +638,23 @@ typedef struct Record800E0870A {
 } Record800E0870A;
 
 s32 meshCountOpenTrianglesNearPoint(void *point) {
-    s32 temp_s0;
-    s32 temp_s3;
-    s32 temp_v0;
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_v0;
-    s32 var_v0_2;
-    Record800E0870A *temp_v0_2;
+    s32 cell = meshFindNearestCell(point);
+    Record800E0870A *triangles = (Record800E0870A *)meshTrianglesForCell(cell & 0xFFFF);
+    s32 edge = 0;
+    s32 i;
 
-    temp_v0 = meshFindNearestCell(point);
-    temp_s0 = temp_v0 & 0xFFFF;
-    temp_s3 = meshTrianglesForCell(temp_s0);
-    var_s2 = 0;
-    var_s1 = 0;
-    var_v0_2 = 0 & 0xFFFF;
-loop_1:
-    temp_v0_2 = temp_s3 + (var_v0_2 * 4);
-    if ((temp_v0_2->value02 != 0) && !(meshCellEnabled((temp_v0_2->value02 / 3) & 0xFFFF) & 0xFF)) {
-        var_s2 = var_s1 + (temp_s0 * 3);
-    } else {
-        var_s1 += 1;
-        var_v0_2 = var_s1 & 0xFFFF;
-        if ((u32) (var_s1 & 0xFFFF) < 3U) {
-            goto loop_1;
+    for (i = 0; (u16)i < 3; i++) {
+        u16 value = triangles[(u16)i].value02;
+
+        if (value != 0 && !(meshCellEnabled((value / 3) & 0xFFFF) & 0xFF)) {
+            edge = i + (cell & 0xFFFF) * 3;
+            break;
         }
     }
-    var_v0 = var_s2 & 0xFFFF;
-    if (var_v0 == 0) {
-        var_v0 = ((temp_v0 & 0xFFFF) * 3) & 0xFFFF;
+    if ((edge & 0xFFFF) == 0) {
+        edge = (cell & 0xFFFF) * 3;
     }
-    return var_v0;
+    return edge & 0xFFFF;
 }
 #else
 INCLUDE_ASM("span_1000", meshFindNearestCell);
