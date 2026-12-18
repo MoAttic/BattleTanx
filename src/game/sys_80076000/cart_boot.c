@@ -571,7 +571,7 @@ void bootStartIdleThread(s32 arg0) {
 /* Start the PI manager and main thread, then yield to runnable threads. */
 void bootIdleThread(s32 arg0) {
     osCreatePiManager(0x96, &D_8014C070, &D_8014BD50, 0xC8);
-    osCreateThread(&D_8014BBA0, 2, &func_80077AD0, arg0, &D_8014B9F0, 0xA);
+    osCreateThread(&D_8014BBA0, 2, &bootCreateQueueAndRunMain, arg0, &D_8014B9F0, 0xA);
     osStartThread(&D_8014BBA0);
     osSetThreadPri(0, 0);
 loop_1:
@@ -580,9 +580,9 @@ loop_1:
 
 #include "game/mapped_calls.h"
 
-void func_80077AD0(void *arg) {
+void bootCreateQueueAndRunMain(void *arg) {
     osCreateMesgQueue(&D_8014C0B0, D_auto_8014C090, 8);
-    func_8007AA70(2);
+    gameFrameRunSteps(2);
 }
 
 INCLUDE_DATA("span_1000", D_80077B08);

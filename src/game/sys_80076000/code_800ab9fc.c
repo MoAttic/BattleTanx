@@ -223,7 +223,7 @@ block_17:
         frameCallList0(D_803276D0 + (D_803276D8 * 0x11000));
         temp_v1_2 = D_803276D8 + 1;
         D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
-        func_8007968C();
+        audioSlotsEnableAll();
         func_8007D998();
     } while (var_s1 < 0x140);
     D_auto_803275F8 = 0;
@@ -235,25 +235,25 @@ INCLUDE_ASM("span_1000", func_800ABAB8);
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800a9fc4.h"
 
-void func_800ABF1C(void) {
+void soundPlaySlot26(void) {
     func_800796F0(0x26, 0);
 }
 
-void func_800ABF40(void) {
+void soundSlot26Volume4AAA(void) {
     soundSetVolume(func_800796F0(0x26, 0), 0x4AAA);
 }
 
-void func_800ABF70(void) {
+void soundSlot26Volume6200(void) {
     soundSetVolume(func_800796F0(0x26, 0), 0x6200);
 }
 
-/* func_800ABFA0 -- does nothing.
+/* noopStub800ABFA0 -- does nothing.
  *
  * Two words: the return and an empty delay slot. The cartridge keeps the entry point, so
  * something calls it; what it was meant to do, if anything, is not in the image.
  */
 
-void func_800ABFA0(void) {
+void noopStub800ABFA0(void) {
 }
 
 INCLUDE_ASM("span_1000", func_800ABFA8);

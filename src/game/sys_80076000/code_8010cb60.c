@@ -180,7 +180,7 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
     func_800AA518(1, 0);
     gfxAppendSlotMatrixList1(2);
     var_s7 = 0;
-    temp_s5 = func_8007AAA0();
+    temp_s5 = gameModeGet();
     temp_f20_2 = angleCos((u32) line->value18);
     temp_f28 = temp_f20_2 * D_auto_80075594;
     var_fp = NULL;

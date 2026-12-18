@@ -44,7 +44,7 @@ void func_800F0738(EffectKind21 *effect, void *sender, void *input, void *output
             if (effect->hits & 1) unit->value3D4 -= 2.0f;
             else unit->value3D4 += 2.0f;
             effect->hits--;
-            if (effect->hits == 0) func_80106CCC(effect->motion, 0x10);
+            if (effect->hits == 0) modeFlagsClear(effect->motion, 0x10);
             *result = 0;
             break;
         }
@@ -276,7 +276,7 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
                 var_s3 = 1;
                 hit.y = (*(f32 *)((u8 *)(spawnArgs) + 4));
                 if (hit.object != 1) {
-                    func_80093D50(&hit.x, hit.normalZ, hit.normalX, hit.object, func_8008CED0());
+                    func_80093D50(&hit.x, hit.normalZ, hit.normalX, hit.object, sceneTableEntryResolve());
                 }
                 if (hit.object == 2) {
                     playerShowTimedMessage(playerGetRecord((u16) (*(u8 *)((u8 *)(temp_v0) + 0x28))), 0x25, 3.0f);
@@ -315,7 +315,7 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
                 case 2:
                     hit.y = (*(f32 *)((u8 *)(spawnArgs) + 4));
                     var_s3 = 1;
-                    func_80093D50(&hit.x, hit.normalZ, hit.normalX, hit.object, func_8008CED0());
+                    func_80093D50(&hit.x, hit.normalZ, hit.normalX, hit.object, sceneTableEntryResolve());
                     break;
                 case 7:
                     local.sp7C = (*(f32 *)((u8 *)(spawnArgs) + 4));

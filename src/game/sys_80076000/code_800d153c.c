@@ -3,7 +3,7 @@
 #include "shared/bt_menu_render.h"
 #include "game/sys_80076000.h"
 
-void func_800D153C(void) {
+void menuDrawLabel800D153C(void) {
     textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     textSetPosition(0x2E, 0x3A);
     textDrawString(&D_8037A174, &D_80073C8C);
@@ -12,7 +12,7 @@ void func_800D153C(void) {
 #include "shared/bt_menu_render.h"
 #include "game/sys_80076000.h"
 
-void func_800D158C(void) {
+void menuDrawLabel800D158C(void) {
     textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     textSetPosition(0x2E, 0x46);
     textDrawString(&D_8037A174, &D_80073C94);
@@ -21,7 +21,7 @@ void func_800D158C(void) {
 #include "shared/bt_menu_render.h"
 #include "game/sys_80076000.h"
 
-void func_800D15DC(void) {
+void menuDrawLabel800D15DC(void) {
     textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     textSetPosition(0x2E, 0x52);
     textDrawString(&D_8037A174, &D_80073C9C);
@@ -30,7 +30,7 @@ void func_800D15DC(void) {
 #include "shared/bt_menu_render.h"
 #include "game/sys_80076000.h"
 
-void func_800D162C(void) {
+void menuDrawLabel800D162C(void) {
     textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     textSetPosition(0x2E, 0x6A);
     textDrawString(&D_8037A174, &D_80073CA8);
@@ -39,7 +39,7 @@ void func_800D162C(void) {
 #include "shared/bt_menu_render.h"
 #include "game/sys_80076000.h"
 
-void func_800D167C(void) {
+void menuDrawLabel800D167C(void) {
     textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     textSetPosition(0x2E, 0x6A);
     textDrawString(&D_8037A174, &D_80073CBC);
@@ -48,7 +48,7 @@ void func_800D167C(void) {
 #include "shared/bt_menu_render.h"
 #include "game/sys_80076000.h"
 
-void func_800D16CC(void) {
+void menuDrawLabel800D16CC(void) {
     textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     textSetPosition(0x2E, 0x6A);
     textDrawString(&D_8037A174, &D_80073CC8);
@@ -57,7 +57,7 @@ void func_800D16CC(void) {
 #include "shared/bt_menu_render.h"
 #include "game/sys_80076000.h"
 
-void func_800D171C(void) {
+void menuDrawLabel800D171C(void) {
     textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     textSetPosition(0x2E, 0x6A);
     textDrawString(&D_8037A174, &D_80073CDC);
@@ -71,7 +71,7 @@ void func_800D176C(s32 value) {
 #include "shared/bt_menu_render.h"
 #include "game/sys_80076000.h"
 
-void func_800D17D4(void) {
+void menuDrawLabel800D17D4(void) {
     textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     textSetPosition(0x2E, 0x6A);
     textDrawString(&D_8037A174, &D_80073CEC);
@@ -80,7 +80,7 @@ void func_800D17D4(void) {
 #include "shared/bt_menu_render.h"
 #include "game/sys_80076000.h"
 
-void func_800D1824(void) {
+void menuDrawLabel800D1824(void) {
     textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     textSetPosition(0x2E, 0x6A);
     textDrawString(&D_8037A174, &D_80073CF8);
@@ -91,7 +91,7 @@ void func_800D1824(void) {
 #include <ultra64.h>
 #include "shared/bt_gfx.h"
 
-void func_800D1874(void) {
+void menuDrawLabel800D1874(void) {
     textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     textSetPosition(0x2E, 0x5E);
     textDrawString(&D_8037A174, &D_80073D08);

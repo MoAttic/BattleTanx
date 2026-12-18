@@ -19,7 +19,7 @@ f32 angleCos(u32 angle) {
     return base + (D_80139620[next] - base) * (f32)(s32)(angle & 0xFF) * D_80074F54;
 }
 
-s32 func_800F3BA8(f32 radians) {
+s32 angleFromRadiansShifted(f32 radians) {
     u32 angle;
     u16 result;
 

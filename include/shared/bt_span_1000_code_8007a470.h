@@ -10,28 +10,28 @@
 extern float D_801B4AB4;
 
 
-extern s32 func_8007AAE4(void);
+extern s32 value80134E5CGet(void);
 
 
 extern int D_80134E5C;
 
 
-extern s32 func_8007AAA0(void);
+extern s32 gameModeGet(void);
 
 
-extern void func_8007C298(void);
+extern void noopStub8007C298(void);
 
 
 extern s32 playerGetCount(void);
 
 
-extern int func_8007AAC0(void);
+extern int gameStateValue204Get(void);
 
 
 extern s32 gameGetTick();
 
 
-extern int func_8007C33C(void);
+extern int returnEleven(void);
 
 
 extern int D_801B4AB8;

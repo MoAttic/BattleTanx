@@ -5,6 +5,6 @@
 FilterState *audioBusInitFilter(AudioBusOwner *owner, s16 index, void *config, void *heap) {
     func_8011E750(&owner->buses[index].filter, config, heap);
     filterSetInput(&owner->buses[index].filter, 1, &owner->buses[index]);
-    func_80120360(owner->list, 2, &owner->buses[index].filter);
+    audioBufferListAppend(owner->list, 2, &owner->buses[index].filter);
     return &owner->buses[index].filter;
 }

@@ -14,7 +14,7 @@ void func_800C3730(Gfx **list) {
     Gfx *gfx = *list;
     u64 now;
     f32 f;
-    func_801054E0(4);
+    tableSelectIndex(4);
     now = (osGetTime() * 1000000 / D_80145DA0);
     if (D_80327D42) {
         D_80327D42 = 0;
@@ -69,7 +69,7 @@ INCLUDE_DATA("span_1000", D_80073594);
 #include "shared/bt_menu_render.h"
 
 
-s32 func_800C3EA4(s32 arg0, s16 arg1) {
+s32 soundStartWithVolumeC3EA4(s32 arg0, s16 arg1) {
     s32 temp_v0;
 
     temp_v0 = func_800796F0(arg0, 0);
@@ -77,7 +77,7 @@ s32 func_800C3EA4(s32 arg0, s16 arg1) {
     return temp_v0;
 }
 
-void func_800C3EF0(void) {
+void value80327E50Clear(void) {
     D_80327E50 = 0;
 }
 
@@ -171,7 +171,7 @@ void func_800C4254(f32 elapsed) {
     temp_ret_2 = osGetTime() * 1000000ULL / D_80145DA0;
     temp_s0 = (temp_ret_2 >> 32);
     temp_s1 = (u32) temp_ret_2;
-    func_801054E0(3);
+    tableSelectIndex(3);
     switch (D_80327E50) {
     case 0:
         if ((u32) D_80327E58 >= temp_s0) {
@@ -224,7 +224,7 @@ block_8:
         D_80327E80 = temp_ret_12 >> 32;
         D_auto_80327E84 = (u32)temp_ret_12;
         D_80327E8C = 0xFF;
-        func_80079BB4(0xD);
+        audioForwardCall80079C20(0xD);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
     case 1:
@@ -240,7 +240,7 @@ block_8:
                 if (((u32) D_80327E80 < temp_s0) || ((temp_s0 == D_80327E80) && ((u32) D_auto_80327E84 < temp_s1))) {
                     D_80327E88 = 2;
                     D_80327E8E = 0xFF;
-                    func_80079BB4(6);
+                    audioForwardCall80079C20(6);
                     musicSetVolume((s32) (s16) (D_80125794 << 0xC));
                 }
                 func_800C4090();
@@ -261,14 +261,14 @@ block_18:
 
 #include "shared/bt_span_1000_code_800abfd0.h"
 void func_800C4254(f32);
-s32 func_800C4DFC(void);
+s32 menuReadConfirmButtonsB(void);
 
 s32 func_800C4AE0(void) {
     func_800C3F00();
     while (!D_80327EB1) {
-        func_800A8ECC();
-        func_800A8EE0();
-        D_80327EB1 = func_800C4DFC();
+        flag802E17D0Set();
+        flag802E17D0WaitClear();
+        D_80327EB1 = menuReadConfirmButtonsB();
         func_8007D850();
         D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
         if (!D_80327EB1) {
@@ -277,7 +277,7 @@ s32 func_800C4AE0(void) {
         gSPEndDisplayList(D_803276D4++);
         frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
         D_803276D8 = (D_803276D8 + 1) % 3;
-        func_8007968C();
+        audioSlotsEnableAll();
         func_8007D998();
     }
     gameMusicStop();
@@ -286,16 +286,16 @@ s32 func_800C4AE0(void) {
     if (D_80327E50 == 4) {
         D_80132EF0 = 1;
         D_80327B4C = 19;
-        func_800EC380(9);
+        gameModeSet80137904(9);
         return 13;
     }
     if (!D_80135770) {
-        func_800EC380(11);
-        func_8010527C();
+        gameModeSet80137904(11);
+        value801416F0SetFA();
         D_80327B4C = 2;
         return 13;
     }
-    func_800AC2D0();
+    value803276E0Clear();
     return 15;
 }
 #else
@@ -306,7 +306,7 @@ INCLUDE_ASM("span_1000", func_800C4AE0);
 #include "span_1000/code_800abfd0.h"
 #include "game/sys_80076000.h"
 
-s32 func_800C4DFC(void) {
+s32 menuReadConfirmButtonsB(void) {
     s32 buttons = func_80096920(0, 0);
     s32 confirm = (buttons & 0x40) > 0;
     D_80327EB2 = 0;
@@ -348,7 +348,7 @@ void func_800C4E44(Gfx **arg0) {
     func_800F4DFC(&sp28, 0, 0, 0x140, 0x13, 0, 0, 0, 0xFF);
     func_800F4DFC(&sp28, 0, 0x86, 0x140, 0x86, 0, 0, 0, 0xFF);
     func_800F4DFC(&sp28, 0x11E, 0, 0x22, 0xF0, 0, 0, 0, 0xFF);
-    func_801054E0(4);
+    tableSelectIndex(4);
     temp_ret_2 = osGetTime() * 1000000ULL / D_80145DA0;
     temp_s2 = (temp_ret_2 >> 32);
     temp_s3 = (u32) temp_ret_2;

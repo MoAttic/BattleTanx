@@ -159,7 +159,7 @@ s16 viewDistanceLimit(void)
 
 INCLUDE_ASM("span_1000", func_80086B1C);
 
-void func_80086B20(s32 unused, s32 count) {
+void busyLoopCount(s32 unused, s32 count) {
     s32 i;
 
     for (i = 0; i < count; i++) {

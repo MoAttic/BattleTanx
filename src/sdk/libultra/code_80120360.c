@@ -1,6 +1,6 @@
 #include "sdk/audio_filters.h"
 
-s32 func_80120360(AudioBufferList *list, s32 parameter, void *buffer) {
+s32 audioBufferListAppend(AudioBufferList *list, s32 parameter, void *buffer) {
     void **buffers = list->buffers;
 
     if (parameter == 2) {

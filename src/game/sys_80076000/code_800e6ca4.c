@@ -160,22 +160,22 @@ INCLUDE_ASM("span_1000", func_800E6D58);
 #include "game/sys_80076000.h"
 #include "span_1000/code_800e9538.h"
 
-s32 func_800E6FA0(void) {
+s32 aiOpDoNothing6FA0(void) {
     return -1;
 }
 
-s32 func_800E6FA8(void) {
+s32 aiOpDoNothing6FA8(void) {
     return -1;
 }
 
-s32 func_800E6FB0(struct ResetState *arg0) {
+s32 aiOpClearParameter1003(struct ResetState *arg0) {
     aiSetParameter(arg0->unit, 0x1003, 0);
     return -1;
 }
 
 #include "game/sys_80076000.h"
 
-s32 func_800E6FD8(struct ResetState *context) {
+s32 aiOpRunContextRoutine(struct ResetState *context) {
     func_800E9E5C(context);
     return -1;
 }

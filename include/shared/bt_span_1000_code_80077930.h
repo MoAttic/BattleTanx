@@ -4,7 +4,7 @@
 #include "game/cart_boot.h"
 
 
-extern void func_80077AD0(void *arg);
+extern void bootCreateQueueAndRunMain(void *arg);
 
 
 

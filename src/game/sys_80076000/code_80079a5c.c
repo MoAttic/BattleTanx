@@ -19,7 +19,7 @@ void soundSetPitch(int a, float b) {
     }
 }
 
-s32 func_80079AB4(s32 arg0, s32 arg1) {
+s32 soundPlaySlotWithVolume(s32 arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = -1;
@@ -45,7 +45,7 @@ void gameAudioInit(s32 input) {
 }
 
 
-void func_80079B80(void) {
+void audioResetEventAndKick(void) {
     D_80125710 = -1;
     func_8011B9E0(D_80150350);
 }

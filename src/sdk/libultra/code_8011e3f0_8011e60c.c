@@ -33,7 +33,7 @@ typedef struct Record8011E60CA {
 
 void func_8011E60C(void *arg0, s32 arg1) {
     Record8011E60CA *arg0Record = arg0;
-    func_8011F7F0((struct CallbackRecord *)arg0, &func_8011F29C, &func_8011ECA4, 4);
+    callbackRecordSetup((struct CallbackRecord *)arg0, &func_8011F29C, &func_8011ECA4, 4);
     arg0Record->value14 = audioHeapAllocate(0, 0, arg1, 1, 0x50);
     arg0Record->value38 = 1;
     arg0Record->value48 = 0;

@@ -15,6 +15,6 @@ f32 aiScoreObjectiveIs3(AiUnitContext *context) {
 }
 #include "game/sys_80076000.h"
 
-f32 func_800E8718(struct ResetState *context) {
+f32 aiScoreInvertEval2000(struct ResetState *context) {
     return 1.0f - aiEvaluateScore(context, 8192);
 }

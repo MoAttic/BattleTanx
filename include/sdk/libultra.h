@@ -155,11 +155,11 @@ struct Shape_func_8011E3F0 {
 #include "sdk/audio_filters.h"
 Acmd *audioSaveStereo(FilterState *filter, s32 offset, s32 samples, s32 time, Acmd *commands);
 
-extern s32 func_80121400(FilterState *, s32, void *);
+extern s32 filterSetParameter(FilterState *, s32, void *);
 
 struct CallbackRecord;
 
-extern void func_8011F7F0(struct CallbackRecord *arg0, int (*arg1)(), int (*arg2)(), int arg3);
+extern void callbackRecordSetup(struct CallbackRecord *arg0, int (*arg1)(), int (*arg2)(), int arg3);
 
 Acmd *audioMixSources(AudioBufferList *list, s32 offset, s32 samples, s32 time, Acmd *commands);
 

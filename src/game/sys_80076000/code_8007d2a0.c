@@ -28,7 +28,7 @@ void func_8007D2A0(u32 id) {
         default: transition = 0; break;
     }
     if (transition != -1) {
-        func_80079BB4(transition);
+        audioForwardCall80079C20(transition);
         musicSetVolume((D_80125794 << 28) >> 16);
     } else {
         gameMusicStop();

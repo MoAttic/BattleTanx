@@ -177,7 +177,7 @@ INCLUDE_ASM("span_1000", func_80123410);
 
               /* size 0x0 */
 
-void func_80123978(void) {
+void noopStub80123978(void) {
 
 }
 

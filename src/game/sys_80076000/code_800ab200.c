@@ -6,10 +6,10 @@
 #include "shared/bt_span_1000_code_8007eba0.h"
 /* Does nothing and returns; the body is a bare jr $ra with no frame, so it
    takes no arguments it uses and leaves no value. */
-void func_800AB200(void) {
+void noopStub800AB200(void) {
 }
 
-void func_800AB208(s32 value) {
+void frameOverlaySetAlphaDither(s32 value) {
     FrameState *frame;
     Gfx *command;
 

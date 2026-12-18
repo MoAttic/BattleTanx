@@ -8,16 +8,16 @@ struct QueryBox;
 extern s32 func_8010A8A8(struct QueryBox * arg0, struct QueryBox * arg1, f32 * arg2);
 
 
-extern s32 func_80107168(void);
+extern s32 returnMinusOne7168(void);
 
 
-extern void func_8010BC08();
+extern void noopStub8010BC08();
 
 
 extern void func_8010A474(void * arg0, void * arg1);
 
 
-extern void func_80107704(void);
+extern void noopStub80107704(void);
 
 
 struct QueryBox;

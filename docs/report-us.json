@@ -381,7 +381,7 @@
           }
         },
         {
-          "name": "func_80077AD0",
+          "name": "bootCreateQueueAndRunMain",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -467,7 +467,7 @@
           }
         },
         {
-          "name": "func_800786B0",
+          "name": "cameraSetTargetOffset",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -577,7 +577,7 @@
       },
       "functions": [
         {
-          "name": "func_80078F60",
+          "name": "scratchBufferGet",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -593,7 +593,7 @@
           }
         },
         {
-          "name": "func_8007902C",
+          "name": "recordResetState1E8",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -641,7 +641,7 @@
           }
         },
         {
-          "name": "func_800794B4",
+          "name": "flag801502E0Set",
           "size": "20",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -695,7 +695,7 @@
       },
       "functions": [
         {
-          "name": "func_800795B0",
+          "name": "audioSendStartMessage",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -703,7 +703,7 @@
           }
         },
         {
-          "name": "func_800795E4",
+          "name": "audioSendReplyMessage",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -749,7 +749,7 @@
           }
         },
         {
-          "name": "func_8007963C",
+          "name": "audioInitAfterSlotsEnable",
           "size": "64",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -787,7 +787,7 @@
       },
       "functions": [
         {
-          "name": "func_8007967C",
+          "name": "noopStub8007967C",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -795,7 +795,7 @@
           }
         },
         {
-          "name": "func_80079684",
+          "name": "noopStub80079684",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -803,7 +803,7 @@
           }
         },
         {
-          "name": "func_8007968C",
+          "name": "audioSlotsEnableAll",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -841,7 +841,7 @@
       },
       "functions": [
         {
-          "name": "func_800796B4",
+          "name": "soundPlayerSelectAndCheck",
           "size": "60",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -987,7 +987,7 @@
           }
         },
         {
-          "name": "func_80079AB4",
+          "name": "soundPlaySlotWithVolume",
           "size": "84",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1003,7 +1003,7 @@
           }
         },
         {
-          "name": "func_80079B80",
+          "name": "audioResetEventAndKick",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1041,7 +1041,7 @@
       },
       "functions": [
         {
-          "name": "func_80079BB4",
+          "name": "audioForwardCall80079C20",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1409,7 +1409,7 @@
       },
       "functions": [
         {
-          "name": "func_8007A758",
+          "name": "audioCheckFrameLength",
           "size": "68",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1447,7 +1447,7 @@
       },
       "functions": [
         {
-          "name": "func_8007A79C",
+          "name": "audioDriverStateInit",
           "size": "68",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1531,7 +1531,7 @@
       },
       "functions": [
         {
-          "name": "func_8007AA70",
+          "name": "gameFrameRunSteps",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1539,7 +1539,7 @@
           }
         },
         {
-          "name": "func_8007AAA0",
+          "name": "gameModeGet",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1555,7 +1555,7 @@
           }
         },
         {
-          "name": "func_8007AAC0",
+          "name": "gameStateValue204Get",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1563,7 +1563,7 @@
           }
         },
         {
-          "name": "func_8007AAE4",
+          "name": "value80134E5CGet",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1725,7 +1725,7 @@
           }
         },
         {
-          "name": "func_8007B268",
+          "name": "value801257A0Get",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1765,7 +1765,7 @@
           }
         },
         {
-          "name": "func_8007C298",
+          "name": "noopStub8007C298",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1781,7 +1781,7 @@
           }
         },
         {
-          "name": "func_8007C33C",
+          "name": "returnEleven",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1835,7 +1835,7 @@
           }
         },
         {
-          "name": "func_8007C678",
+          "name": "cameraResetForPlayer0",
           "size": "76",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1843,7 +1843,7 @@
           }
         },
         {
-          "name": "func_8007C6C4",
+          "name": "flag80125780Set",
           "size": "20",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1851,7 +1851,7 @@
           }
         },
         {
-          "name": "func_8007C6D8",
+          "name": "gameStateModeIs3To6",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1859,7 +1859,7 @@
           }
         },
         {
-          "name": "func_8007C700",
+          "name": "gameStateModeIs3To7",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1867,7 +1867,7 @@
           }
         },
         {
-          "name": "func_8007C728",
+          "name": "gameStateModeIsInGroup",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2481,7 +2481,7 @@
           }
         },
         {
-          "name": "func_8007F030",
+          "name": "frameListsOffsetD8Get",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2561,7 +2561,7 @@
           }
         },
         {
-          "name": "func_8008054C",
+          "name": "colorSet801257F0",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2577,7 +2577,7 @@
           }
         },
         {
-          "name": "func_800805C0",
+          "name": "bufferD801B6C20Get",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2585,7 +2585,7 @@
           }
         },
         {
-          "name": "func_800805D0",
+          "name": "returnConst12320",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2665,7 +2665,7 @@
           }
         },
         {
-          "name": "func_80081A30",
+          "name": "value80125854Get",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2673,7 +2673,7 @@
           }
         },
         {
-          "name": "func_80081A40",
+          "name": "value80125854Set",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2697,7 +2697,7 @@
           }
         },
         {
-          "name": "func_80081AC0",
+          "name": "value80125850Get",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2785,7 +2785,7 @@
           }
         },
         {
-          "name": "func_8008332C",
+          "name": "pointInsideRadius",
           "size": "104",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2951,7 +2951,7 @@
           }
         },
         {
-          "name": "func_80085460",
+          "name": "noopStub80085460",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2959,7 +2959,7 @@
           }
         },
         {
-          "name": "func_80085468",
+          "name": "noopStub80085468",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2999,7 +2999,7 @@
           }
         },
         {
-          "name": "func_80085D84",
+          "name": "pointInsideBounds",
           "size": "96",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3131,7 +3131,7 @@
           }
         },
         {
-          "name": "func_80086B20",
+          "name": "busyLoopCount",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3257,7 +3257,7 @@
           }
         },
         {
-          "name": "func_80088004",
+          "name": "tableFindIndexById9370",
           "size": "88",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3265,7 +3265,7 @@
           }
         },
         {
-          "name": "func_8008805C",
+          "name": "tableFindIndexByKeyA378",
           "size": "88",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3419,7 +3419,7 @@
       },
       "functions": [
         {
-          "name": "func_8008ADE0",
+          "name": "effectKindUsesDefault",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3515,7 +3515,7 @@
           }
         },
         {
-          "name": "func_8008C2DC",
+          "name": "value802C13F0Set",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3563,7 +3563,7 @@
           }
         },
         {
-          "name": "func_8008CE74",
+          "name": "effectContactCancel",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3571,7 +3571,7 @@
           }
         },
         {
-          "name": "func_8008CE9C",
+          "name": "effectEventContactCancel",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3579,7 +3579,7 @@
           }
         },
         {
-          "name": "func_8008CED0",
+          "name": "sceneTableEntryResolve",
           "size": "112",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3635,7 +3635,7 @@
           }
         },
         {
-          "name": "func_8008E1BC",
+          "name": "recordBuildRotationMatrix",
           "size": "108",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3643,7 +3643,7 @@
           }
         },
         {
-          "name": "func_8008E228",
+          "name": "recordBuildRotationMatrixIfEnabled",
           "size": "116",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3985,7 +3985,7 @@
       },
       "functions": [
         {
-          "name": "func_80090EE0",
+          "name": "stringBuffer802D5BA0Clear",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3993,7 +3993,7 @@
           }
         },
         {
-          "name": "func_80090F10",
+          "name": "weightedRandomIndex",
           "size": "132",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -4079,7 +4079,7 @@
       },
       "functions": [
         {
-          "name": "func_800917C4",
+          "name": "recordCopyUnk8UnkA",
           "size": "20",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -4127,7 +4127,7 @@
           }
         },
         {
-          "name": "func_80091CA4",
+          "name": "effectKind13Create",
           "size": "96",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -4135,7 +4135,7 @@
           }
         },
         {
-          "name": "func_80091D04",
+          "name": "effectFinishReturn2",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -4143,7 +4143,7 @@
           }
         },
         {
-          "name": "func_80091D10",
+          "name": "sceneStartEffectFromRecord",
           "size": "92",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -4317,7 +4317,7 @@
       },
       "functions": [
         {
-          "name": "func_80093D30",
+          "name": "values80125D40Clear",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -4333,7 +4333,7 @@
           }
         },
         {
-          "name": "func_80093EF8",
+          "name": "effectReleaseChild",
           "size": "60",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -4341,7 +4341,7 @@
           }
         },
         {
-          "name": "func_80093F34",
+          "name": "noopStub80093F34",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -4733,7 +4733,7 @@
       },
       "functions": [
         {
-          "name": "func_80095EAC",
+          "name": "lookupAndResolveEntry",
           "size": "132",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -4787,7 +4787,7 @@
       },
       "functions": [
         {
-          "name": "func_80096760",
+          "name": "returnZero80096760",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -4871,7 +4871,7 @@
       },
       "functions": [
         {
-          "name": "func_80096834",
+          "name": "controllerButtonsAllHeld",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -4887,7 +4887,7 @@
           }
         },
         {
-          "name": "func_800968FC",
+          "name": "audioPlayerCallForwardA8EF8",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -4949,7 +4949,7 @@
           }
         },
         {
-          "name": "func_80096FC8",
+          "name": "viewObjectIsSelectable",
           "size": "112",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5073,7 +5073,7 @@
           }
         },
         {
-          "name": "func_80098780",
+          "name": "playerAdvanceSlot474",
           "size": "88",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5161,7 +5161,7 @@
           }
         },
         {
-          "name": "func_8009D4B4",
+          "name": "playerRecordSyncValue450",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5207,7 +5207,7 @@
       },
       "functions": [
         {
-          "name": "func_8009E39C",
+          "name": "memberGetter8009E39C",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5253,7 +5253,7 @@
           }
         },
         {
-          "name": "func_8009EDAC",
+          "name": "unitContextReleaseSub",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5277,7 +5277,7 @@
           }
         },
         {
-          "name": "func_8009F100",
+          "name": "unitApplyDamageEvent",
           "size": "140",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5293,7 +5293,7 @@
           }
         },
         {
-          "name": "func_8009F34C",
+          "name": "unitCheckValue1CPositive",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5317,7 +5317,7 @@
           }
         },
         {
-          "name": "func_8009F5BC",
+          "name": "unitReferenceGetPosition",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5333,7 +5333,7 @@
           }
         },
         {
-          "name": "func_8009F8EC",
+          "name": "unitClampValues3E0And3E4",
           "size": "108",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5387,7 +5387,7 @@
       },
       "functions": [
         {
-          "name": "func_8009FB8C",
+          "name": "unitIsIdleLongEnough",
           "size": "88",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5505,7 +5505,7 @@
           }
         },
         {
-          "name": "func_800A04F0",
+          "name": "objectReleaseChild",
           "size": "60",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5513,7 +5513,7 @@
           }
         },
         {
-          "name": "func_800A052C",
+          "name": "shotEffectSoundForKind",
           "size": "116",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5537,7 +5537,7 @@
           }
         },
         {
-          "name": "func_800A0908",
+          "name": "objectReportPosition",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5647,7 +5647,7 @@
           }
         },
         {
-          "name": "func_800A2A28",
+          "name": "objectReportValues",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5717,7 +5717,7 @@
       },
       "functions": [
         {
-          "name": "func_800A3070",
+          "name": "playerIndexTablesInit",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5795,7 +5795,7 @@
           }
         },
         {
-          "name": "func_800A4254",
+          "name": "angleFromTableSigned",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5811,7 +5811,7 @@
           }
         },
         {
-          "name": "func_800A42B0",
+          "name": "callbackWordValueGet",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5849,7 +5849,7 @@
       },
       "functions": [
         {
-          "name": "func_800A42BC",
+          "name": "valueSetter800A42BC",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5887,7 +5887,7 @@
       },
       "functions": [
         {
-          "name": "func_800A42C4",
+          "name": "callbackWordFlagGet",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5903,7 +5903,7 @@
           }
         },
         {
-          "name": "func_800A4368",
+          "name": "callbackControlSetFF",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5943,7 +5943,7 @@
           }
         },
         {
-          "name": "func_800A4A00",
+          "name": "unitResolveTargetRoute",
           "size": "100",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6043,7 +6043,7 @@
       },
       "functions": [
         {
-          "name": "func_800A4D34",
+          "name": "entityResetValueF0SetAnchor",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6139,7 +6139,7 @@
           }
         },
         {
-          "name": "func_800A5CD0",
+          "name": "squadCountActiveUnits",
           "size": "140",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6147,7 +6147,7 @@
           }
         },
         {
-          "name": "func_800A5D5C",
+          "name": "playerSumValues22And208",
           "size": "124",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6217,7 +6217,7 @@
           }
         },
         {
-          "name": "func_800A66B0",
+          "name": "value802DF34AGet",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6225,7 +6225,7 @@
           }
         },
         {
-          "name": "func_800A66C0",
+          "name": "noopStub800A66C0",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6303,7 +6303,7 @@
           }
         },
         {
-          "name": "func_800A68C0",
+          "name": "tableEntry72Get",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6311,7 +6311,7 @@
           }
         },
         {
-          "name": "func_800A68E0",
+          "name": "value802DF350Clear",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6319,7 +6319,7 @@
           }
         },
         {
-          "name": "func_800A68F0",
+          "name": "value802DF350Get",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6327,7 +6327,7 @@
           }
         },
         {
-          "name": "func_800A6900",
+          "name": "effectKind15Expire",
           "size": "88",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6383,7 +6383,7 @@
           }
         },
         {
-          "name": "func_800A70BC",
+          "name": "effectKind15Update",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6399,7 +6399,7 @@
           }
         },
         {
-          "name": "func_800A72C8",
+          "name": "unitReleaseEffectChain",
           "size": "96",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6407,7 +6407,7 @@
           }
         },
         {
-          "name": "func_800A7328",
+          "name": "effectCheckStateAndReport",
           "size": "116",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6415,7 +6415,7 @@
           }
         },
         {
-          "name": "func_800A739C",
+          "name": "effectCheckStateAndReportB",
           "size": "124",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6439,7 +6439,7 @@
           }
         },
         {
-          "name": "func_800A7548",
+          "name": "noopStub800A7548",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6455,7 +6455,7 @@
           }
         },
         {
-          "name": "func_800A75EC",
+          "name": "effectInhibitCheck",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6463,7 +6463,7 @@
           }
         },
         {
-          "name": "func_800A7614",
+          "name": "effectInhibitEventCheck",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6501,7 +6501,7 @@
       },
       "functions": [
         {
-          "name": "func_800A7650",
+          "name": "matrixIdentity",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6539,7 +6539,7 @@
       },
       "functions": [
         {
-          "name": "func_800A76A0",
+          "name": "vec3CopyToUnk30",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6577,7 +6577,7 @@
       },
       "functions": [
         {
-          "name": "func_800A76BC",
+          "name": "matrixSetYRotationScaled",
           "size": "136",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6593,7 +6593,7 @@
           }
         },
         {
-          "name": "func_800A77D4",
+          "name": "matrixSetYRotationTranslation",
           "size": "44",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6687,7 +6687,7 @@
           }
         },
         {
-          "name": "func_800A7ECC",
+          "name": "matrixScaleRotationPart",
           "size": "112",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6719,7 +6719,7 @@
           }
         },
         {
-          "name": "func_800A81F0",
+          "name": "matrixTranspose3x3",
           "size": "76",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6727,7 +6727,7 @@
           }
         },
         {
-          "name": "func_800A823C",
+          "name": "matrixScaleRows",
           "size": "124",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6843,7 +6843,7 @@
           }
         },
         {
-          "name": "func_800A8E9C",
+          "name": "controllerSendWakeMessage",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6851,7 +6851,7 @@
           }
         },
         {
-          "name": "func_800A8ECC",
+          "name": "flag802E17D0Set",
           "size": "20",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6859,7 +6859,7 @@
           }
         },
         {
-          "name": "func_800A8EE0",
+          "name": "flag802E17D0WaitClear",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6875,7 +6875,7 @@
           }
         },
         {
-          "name": "func_800A8FB8",
+          "name": "controllerMarkSlotConnected",
           "size": "88",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6899,7 +6899,7 @@
           }
         },
         {
-          "name": "func_800A933C",
+          "name": "controllerCheckAllStillPresent",
           "size": "140",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6907,7 +6907,7 @@
           }
         },
         {
-          "name": "func_800A93C8",
+          "name": "controllerRefreshPresence",
           "size": "100",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6915,7 +6915,7 @@
           }
         },
         {
-          "name": "func_800A942C",
+          "name": "controllerFirstConnectedIndex",
           "size": "88",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7433,7 +7433,7 @@
           }
         },
         {
-          "name": "func_800AB15C",
+          "name": "frameAllocateSlot",
           "size": "68",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7479,7 +7479,7 @@
       },
       "functions": [
         {
-          "name": "func_800AB200",
+          "name": "noopStub800AB200",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7487,7 +7487,7 @@
           }
         },
         {
-          "name": "func_800AB208",
+          "name": "frameOverlaySetAlphaDither",
           "size": "68",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7749,7 +7749,7 @@
           }
         },
         {
-          "name": "func_800ABF1C",
+          "name": "soundPlaySlot26",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7757,7 +7757,7 @@
           }
         },
         {
-          "name": "func_800ABF40",
+          "name": "soundSlot26Volume4AAA",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7765,7 +7765,7 @@
           }
         },
         {
-          "name": "func_800ABF70",
+          "name": "soundSlot26Volume6200",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7773,7 +7773,7 @@
           }
         },
         {
-          "name": "func_800ABFA0",
+          "name": "noopStub800ABFA0",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7811,7 +7811,7 @@
       },
       "functions": [
         {
-          "name": "func_800ABFB0",
+          "name": "menuCallSceneInit1",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7835,7 +7835,7 @@
           }
         },
         {
-          "name": "func_800AC2D0",
+          "name": "value803276E0Clear",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -8085,7 +8085,7 @@
           }
         },
         {
-          "name": "func_800B87F4",
+          "name": "noopStub800B87F4",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -8169,7 +8169,7 @@
       },
       "functions": [
         {
-          "name": "func_800B9C34",
+          "name": "soundStartWithVolumeB9C34",
           "size": "76",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -8177,7 +8177,7 @@
           }
         },
         {
-          "name": "func_800B9C80",
+          "name": "menuValuesReset800B9C80",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -8371,7 +8371,7 @@
       },
       "functions": [
         {
-          "name": "func_800BD1F0",
+          "name": "menuValuesReset800BD1F0",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -8511,7 +8511,7 @@
       },
       "functions": [
         {
-          "name": "func_800C0880",
+          "name": "menuValuesReset800C0880",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -8591,7 +8591,7 @@
           }
         },
         {
-          "name": "func_800C36E8",
+          "name": "menuReadConfirmButtons",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -8637,7 +8637,7 @@
           }
         },
         {
-          "name": "func_800C3EA4",
+          "name": "soundStartWithVolumeC3EA4",
           "size": "76",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -8645,7 +8645,7 @@
           }
         },
         {
-          "name": "func_800C3EF0",
+          "name": "value80327E50Clear",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -8685,7 +8685,7 @@
           }
         },
         {
-          "name": "func_800C4DFC",
+          "name": "menuReadConfirmButtonsB",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -8755,7 +8755,7 @@
           }
         },
         {
-          "name": "func_800C5B64",
+          "name": "menuReadAnyButton",
           "size": "44",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9171,7 +9171,7 @@
       },
       "functions": [
         {
-          "name": "func_800D153C",
+          "name": "menuDrawLabel800D153C",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9179,7 +9179,7 @@
           }
         },
         {
-          "name": "func_800D158C",
+          "name": "menuDrawLabel800D158C",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9187,7 +9187,7 @@
           }
         },
         {
-          "name": "func_800D15DC",
+          "name": "menuDrawLabel800D15DC",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9195,7 +9195,7 @@
           }
         },
         {
-          "name": "func_800D162C",
+          "name": "menuDrawLabel800D162C",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9203,7 +9203,7 @@
           }
         },
         {
-          "name": "func_800D167C",
+          "name": "menuDrawLabel800D167C",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9211,7 +9211,7 @@
           }
         },
         {
-          "name": "func_800D16CC",
+          "name": "menuDrawLabel800D16CC",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9219,7 +9219,7 @@
           }
         },
         {
-          "name": "func_800D171C",
+          "name": "menuDrawLabel800D171C",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9235,7 +9235,7 @@
           }
         },
         {
-          "name": "func_800D17D4",
+          "name": "menuDrawLabel800D17D4",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9243,7 +9243,7 @@
           }
         },
         {
-          "name": "func_800D1824",
+          "name": "menuDrawLabel800D1824",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9251,7 +9251,7 @@
           }
         },
         {
-          "name": "func_800D1874",
+          "name": "menuDrawLabel800D1874",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9369,7 +9369,7 @@
           }
         },
         {
-          "name": "func_800D3A7C",
+          "name": "menuSetListBounds",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9393,7 +9393,7 @@
           }
         },
         {
-          "name": "func_800D3C84",
+          "name": "menuDrawNumber",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9401,7 +9401,7 @@
           }
         },
         {
-          "name": "func_800D3CD4",
+          "name": "menuDrawLabel800D3CD4",
           "size": "60",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9503,7 +9503,7 @@
           }
         },
         {
-          "name": "func_800D68D0",
+          "name": "menuSelectionReset",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9551,7 +9551,7 @@
           }
         },
         {
-          "name": "func_800D9024",
+          "name": "menuCountDistinctSlots",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9685,7 +9685,7 @@
           }
         },
         {
-          "name": "func_800DD200",
+          "name": "bitsToggleStride",
           "size": "68",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9763,7 +9763,7 @@
           }
         },
         {
-          "name": "func_800DD9E8",
+          "name": "stateCompleteResult",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9771,7 +9771,7 @@
           }
         },
         {
-          "name": "func_800DDA00",
+          "name": "noopStub800DDA00",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9787,7 +9787,7 @@
           }
         },
         {
-          "name": "func_800DDB94",
+          "name": "counterNextId",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9803,7 +9803,7 @@
           }
         },
         {
-          "name": "func_800DDC3C",
+          "name": "forwardCallEC644",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9927,7 +9927,7 @@
           }
         },
         {
-          "name": "func_800DE098",
+          "name": "u16QueueRemoveLast",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -9983,7 +9983,7 @@
           }
         },
         {
-          "name": "func_800DEC04",
+          "name": "bufferClearBB8",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11171,7 +11171,7 @@
           }
         },
         {
-          "name": "func_800E4D2C",
+          "name": "fieldsClearFive",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11195,7 +11195,7 @@
           }
         },
         {
-          "name": "func_800E5198",
+          "name": "noopStub800E5198",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11211,7 +11211,7 @@
           }
         },
         {
-          "name": "func_800E51B8",
+          "name": "noopStub800E51B8",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11273,7 +11273,7 @@
           }
         },
         {
-          "name": "func_800E566C",
+          "name": "recordClearSixFields",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11281,7 +11281,7 @@
           }
         },
         {
-          "name": "func_800E5688",
+          "name": "unitPairingInit",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11297,7 +11297,7 @@
           }
         },
         {
-          "name": "func_800E5A70",
+          "name": "aiOpBoostParameter1002",
           "size": "64",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11377,7 +11377,7 @@
           }
         },
         {
-          "name": "func_800E6970",
+          "name": "aiOpSelectObjectiveForOwner",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11385,7 +11385,7 @@
           }
         },
         {
-          "name": "func_800E69A4",
+          "name": "aiOpSelectObjectiveFromContext",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11401,7 +11401,7 @@
           }
         },
         {
-          "name": "func_800E6A30",
+          "name": "aiOpSelectTargetFromUnit",
           "size": "64",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11409,7 +11409,7 @@
           }
         },
         {
-          "name": "func_800E6A70",
+          "name": "aiOpDoNothing6A70",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11417,7 +11417,7 @@
           }
         },
         {
-          "name": "func_800E6A78",
+          "name": "aiOpSetSegmentToOrigin",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11433,7 +11433,7 @@
           }
         },
         {
-          "name": "func_800E6B14",
+          "name": "aiOpUpdateSelectionOffset18",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11449,7 +11449,7 @@
           }
         },
         {
-          "name": "func_800E6BBC",
+          "name": "aiOpSelectObjectiveFromCommand",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11495,7 +11495,7 @@
       },
       "functions": [
         {
-          "name": "func_800E6C14",
+          "name": "aiOpCopyValue20ToPlayer",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11571,7 +11571,7 @@
       },
       "functions": [
         {
-          "name": "func_800E6C80",
+          "name": "aiOpRunUnitRoutine",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11625,7 +11625,7 @@
           }
         },
         {
-          "name": "func_800E6FA0",
+          "name": "aiOpDoNothing6FA0",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11633,7 +11633,7 @@
           }
         },
         {
-          "name": "func_800E6FA8",
+          "name": "aiOpDoNothing6FA8",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11641,7 +11641,7 @@
           }
         },
         {
-          "name": "func_800E6FB0",
+          "name": "aiOpClearParameter1003",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11649,7 +11649,7 @@
           }
         },
         {
-          "name": "func_800E6FD8",
+          "name": "aiOpRunContextRoutine",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11735,7 +11735,7 @@
           }
         },
         {
-          "name": "func_800E72FC",
+          "name": "aiOpUnitCall99D90",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11743,7 +11743,7 @@
           }
         },
         {
-          "name": "func_800E7320",
+          "name": "aiOpSetMode8",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11751,7 +11751,7 @@
           }
         },
         {
-          "name": "func_800E7340",
+          "name": "aiOpSetMode3",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11759,7 +11759,7 @@
           }
         },
         {
-          "name": "func_800E7360",
+          "name": "aiOpSetMode2",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11783,7 +11783,7 @@
           }
         },
         {
-          "name": "func_800E73A4",
+          "name": "aiOpClearUnitChildValue18",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11791,7 +11791,7 @@
           }
         },
         {
-          "name": "func_800E73BC",
+          "name": "aiOpRunUnitRoutine4494",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11991,7 +11991,7 @@
           }
         },
         {
-          "name": "func_800E7718",
+          "name": "aiScoreZero7718",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11999,7 +11999,7 @@
           }
         },
         {
-          "name": "func_800E7724",
+          "name": "aiScoreConstant7724",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12007,7 +12007,7 @@
           }
         },
         {
-          "name": "func_800E7734",
+          "name": "aiScoreCallF3880",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12015,7 +12015,7 @@
           }
         },
         {
-          "name": "func_800E775C",
+          "name": "aiScoreResetElapsed",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12039,7 +12039,7 @@
           }
         },
         {
-          "name": "func_800E78BC",
+          "name": "aiScoreZero78BC",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12047,7 +12047,7 @@
           }
         },
         {
-          "name": "func_800E78C8",
+          "name": "aiScoreZero78C8",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12055,7 +12055,7 @@
           }
         },
         {
-          "name": "func_800E78D4",
+          "name": "aiScoreZero78D4",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12063,7 +12063,7 @@
           }
         },
         {
-          "name": "func_800E78E0",
+          "name": "aiScoreZero78E0",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12071,7 +12071,7 @@
           }
         },
         {
-          "name": "func_800E78EC",
+          "name": "aiScoreZero78EC",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12079,7 +12079,7 @@
           }
         },
         {
-          "name": "func_800E78F8",
+          "name": "aiScoreZero78F8",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12087,7 +12087,7 @@
           }
         },
         {
-          "name": "func_800E7904",
+          "name": "aiScoreZero7904",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12095,7 +12095,7 @@
           }
         },
         {
-          "name": "func_800E7910",
+          "name": "aiScoreZero7910",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12103,7 +12103,7 @@
           }
         },
         {
-          "name": "func_800E791C",
+          "name": "aiScoreZero791C",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12111,7 +12111,7 @@
           }
         },
         {
-          "name": "func_800E7928",
+          "name": "aiScoreZero7928",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12231,7 +12231,7 @@
           }
         },
         {
-          "name": "func_800E837C",
+          "name": "aiScoreObjectiveMatchesId",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12395,7 +12395,7 @@
           }
         },
         {
-          "name": "func_800E8718",
+          "name": "aiScoreInvertEval2000",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12433,7 +12433,7 @@
       },
       "functions": [
         {
-          "name": "func_800E8740",
+          "name": "aiScoreInvertEval2001",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12441,7 +12441,7 @@
           }
         },
         {
-          "name": "func_800E8768",
+          "name": "aiRangeFractionAtTick",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12521,7 +12521,7 @@
           }
         },
         {
-          "name": "func_800E8D14",
+          "name": "aiScoreUnitKindNot2",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12529,7 +12529,7 @@
           }
         },
         {
-          "name": "func_800E8D3C",
+          "name": "aiScoreUnitFlag4",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12545,7 +12545,7 @@
           }
         },
         {
-          "name": "func_800E8DAC",
+          "name": "aiScoreRailProgress",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12599,7 +12599,7 @@
           }
         },
         {
-          "name": "func_800E8E84",
+          "name": "aiScoreNoLinkedPlayer",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12639,7 +12639,7 @@
           }
         },
         {
-          "name": "func_800E9098",
+          "name": "aiScoreInvertEval1000",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12647,7 +12647,7 @@
           }
         },
         {
-          "name": "func_800E90C0",
+          "name": "aiScoreInvertEval1001",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12687,7 +12687,7 @@
           }
         },
         {
-          "name": "func_800E925C",
+          "name": "aiScoreLinkCountA",
           "size": "44",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12695,7 +12695,7 @@
           }
         },
         {
-          "name": "func_800E9288",
+          "name": "aiScoreLinkCountB",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12703,7 +12703,7 @@
           }
         },
         {
-          "name": "func_800E92B8",
+          "name": "aiScoreLinkCountInverted",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12757,7 +12757,7 @@
           }
         },
         {
-          "name": "func_800E9458",
+          "name": "aiScoreInvertContext9318",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12811,7 +12811,7 @@
       },
       "functions": [
         {
-          "name": "func_800E9538",
+          "name": "aiScoreUnitCheck2D40",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12819,7 +12819,7 @@
           }
         },
         {
-          "name": "func_800E9570",
+          "name": "aiScoreUnitCheck2D40Inverted",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12943,7 +12943,7 @@
           }
         },
         {
-          "name": "func_800E9854",
+          "name": "aiStoreFloatGet",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13127,7 +13127,7 @@
           }
         },
         {
-          "name": "func_800E9A20",
+          "name": "aiScoreReturnZero9A20",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13135,7 +13135,7 @@
           }
         },
         {
-          "name": "func_800E9A28",
+          "name": "aiScoreReturnZero9A28",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13143,7 +13143,7 @@
           }
         },
         {
-          "name": "func_800E9A30",
+          "name": "aiScoreSamePlay",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13151,7 +13151,7 @@
           }
         },
         {
-          "name": "func_800E9A54",
+          "name": "aiScoreSamePlayOrFlag4",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13221,7 +13221,7 @@
           }
         },
         {
-          "name": "func_800E9D30",
+          "name": "aiScoreSamePlayState2",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13229,7 +13229,7 @@
           }
         },
         {
-          "name": "func_800E9D80",
+          "name": "aiScoreSamePlayConstant",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13283,7 +13283,7 @@
           }
         },
         {
-          "name": "func_800EA1B0",
+          "name": "slotClear",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13291,7 +13291,7 @@
           }
         },
         {
-          "name": "func_800EA1B8",
+          "name": "callbackStackPush",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13299,7 +13299,7 @@
           }
         },
         {
-          "name": "func_800EA1EC",
+          "name": "counterDecrement",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13393,7 +13393,7 @@
       },
       "functions": [
         {
-          "name": "func_800EABB0",
+          "name": "aiOpSelectRuleStatusTicks",
           "size": "76",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13401,7 +13401,7 @@
           }
         },
         {
-          "name": "func_800EABFC",
+          "name": "aiOpSetRailSpeed02",
           "size": "76",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13409,7 +13409,7 @@
           }
         },
         {
-          "name": "func_800EAC48",
+          "name": "aiOpSelectRule135DB4",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13417,7 +13417,7 @@
           }
         },
         {
-          "name": "func_800EAC80",
+          "name": "aiOpSetRailSpeedDefault",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13425,7 +13425,7 @@
           }
         },
         {
-          "name": "func_800EACB4",
+          "name": "aiOpSelectRule135DDC",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13433,7 +13433,7 @@
           }
         },
         {
-          "name": "func_800EACEC",
+          "name": "aiOpPushParam4",
           "size": "64",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13665,7 +13665,7 @@
           }
         },
         {
-          "name": "func_800EB360",
+          "name": "aiOpSelectObjectiveAndRun",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13681,7 +13681,7 @@
           }
         },
         {
-          "name": "func_800EB3BC",
+          "name": "aiOpResetPathFlagPlayerB3BC",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13705,7 +13705,7 @@
           }
         },
         {
-          "name": "func_800EB440",
+          "name": "aiOpClearParam1003ResetPathUpdate",
           "size": "60",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13721,7 +13721,7 @@
           }
         },
         {
-          "name": "func_800EB4A4",
+          "name": "aiOpPushParam5",
           "size": "64",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13729,7 +13729,7 @@
           }
         },
         {
-          "name": "func_800EB4E4",
+          "name": "aiOpRunContextRoutineB4E4",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13737,7 +13737,7 @@
           }
         },
         {
-          "name": "func_800EB504",
+          "name": "aiOpClearStatusTicksAndSelection",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13745,7 +13745,7 @@
           }
         },
         {
-          "name": "func_800EB554",
+          "name": "aiOpSetUnitStatus100",
           "size": "76",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13753,7 +13753,7 @@
           }
         },
         {
-          "name": "func_800EB5A0",
+          "name": "aiOpSelectObjectiveForOwnerB5A0",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13785,7 +13785,7 @@
           }
         },
         {
-          "name": "func_800EB668",
+          "name": "aiOpResetPathFlagPlayerB668",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13793,7 +13793,7 @@
           }
         },
         {
-          "name": "func_800EB69C",
+          "name": "aiOpFlagPlayerSelectRule136774",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13801,7 +13801,7 @@
           }
         },
         {
-          "name": "func_800EB6D4",
+          "name": "aiOpPushParam2AndRun",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13809,7 +13809,7 @@
           }
         },
         {
-          "name": "func_800EB71C",
+          "name": "aiOpPushParam3AndRunB71C",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13817,7 +13817,7 @@
           }
         },
         {
-          "name": "func_800EB764",
+          "name": "aiOpPushParam1AndRunB764",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13841,7 +13841,7 @@
           }
         },
         {
-          "name": "func_800EB840",
+          "name": "aiOpPushParam1AndRunB840",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13857,7 +13857,7 @@
           }
         },
         {
-          "name": "func_800EB8B0",
+          "name": "aiOpPushParam3AndRunB8B0",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13873,7 +13873,7 @@
           }
         },
         {
-          "name": "func_800EB920",
+          "name": "aiOpSetObjective0",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13889,7 +13889,7 @@
           }
         },
         {
-          "name": "func_800EB990",
+          "name": "aiOpSetObjective1",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13905,7 +13905,7 @@
           }
         },
         {
-          "name": "func_800EBA00",
+          "name": "aiOpSetObjective2",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13921,7 +13921,7 @@
           }
         },
         {
-          "name": "func_800EBA70",
+          "name": "aiOpSetObjective3",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13953,7 +13953,7 @@
           }
         },
         {
-          "name": "func_800EBB80",
+          "name": "aiOpClearDeadlineAndRun",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13961,7 +13961,7 @@
           }
         },
         {
-          "name": "func_800EBBB4",
+          "name": "aiOpDoNothingBBB4",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13969,7 +13969,7 @@
           }
         },
         {
-          "name": "func_800EBBBC",
+          "name": "aiOpPushParam6",
           "size": "64",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13977,7 +13977,7 @@
           }
         },
         {
-          "name": "func_800EBBFC",
+          "name": "aiOpRunContextRoutineBBFC",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14025,7 +14025,7 @@
           }
         },
         {
-          "name": "func_800EBCE4",
+          "name": "aiOpCopyFlagInvertedBCE4",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14041,7 +14041,7 @@
           }
         },
         {
-          "name": "func_800EBD2C",
+          "name": "aiOpCopyFlagBD2C",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14057,7 +14057,7 @@
           }
         },
         {
-          "name": "func_800EBD74",
+          "name": "aiOpSetRailSpeedZeroBD74",
           "size": "64",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14073,7 +14073,7 @@
           }
         },
         {
-          "name": "func_800EBDDC",
+          "name": "aiOpCopyFlagInvertedBDDC",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14089,7 +14089,7 @@
           }
         },
         {
-          "name": "func_800EBE24",
+          "name": "aiOpCopyFlagBE24",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14105,7 +14105,7 @@
           }
         },
         {
-          "name": "func_800EBE6C",
+          "name": "aiOpSetRailSpeedZeroBE6C",
           "size": "64",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14161,7 +14161,7 @@
           }
         },
         {
-          "name": "func_800EBFF4",
+          "name": "aiOpClearSelectionBFF4",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14177,7 +14177,7 @@
           }
         },
         {
-          "name": "func_800EC03C",
+          "name": "aiOpRunRoutine6B3C",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14193,7 +14193,7 @@
           }
         },
         {
-          "name": "func_800EC084",
+          "name": "aiOpClearStatusTicksAndSelectionC084",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14225,7 +14225,7 @@
           }
         },
         {
-          "name": "func_800EC1D0",
+          "name": "aiOpPushParam1AndRunC1D0",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14257,7 +14257,7 @@
           }
         },
         {
-          "name": "func_800EC314",
+          "name": "aiOpPushParam1AndRunC314",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14265,7 +14265,7 @@
           }
         },
         {
-          "name": "func_800EC35C",
+          "name": "aiOpSelectObjectiveFromContextC35C",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14273,7 +14273,7 @@
           }
         },
         {
-          "name": "func_800EC380",
+          "name": "gameModeSet80137904",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14281,7 +14281,7 @@
           }
         },
         {
-          "name": "func_800EC390",
+          "name": "gameModeIsRaceKind",
           "size": "64",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14289,7 +14289,7 @@
           }
         },
         {
-          "name": "func_800EC3D0",
+          "name": "gameModeIsActive",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14327,7 +14327,7 @@
       },
       "functions": [
         {
-          "name": "func_800EC3F0",
+          "name": "gameModeTableGet",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14343,7 +14343,7 @@
           }
         },
         {
-          "name": "func_800EC644",
+          "name": "value80137900Get",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14351,7 +14351,7 @@
           }
         },
         {
-          "name": "func_800EC654",
+          "name": "value80137900Doubled",
           "size": "20",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14367,7 +14367,7 @@
           }
         },
         {
-          "name": "func_800EC6BC",
+          "name": "offsetForKind",
           "size": "68",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14375,7 +14375,7 @@
           }
         },
         {
-          "name": "func_800EC700",
+          "name": "tableEntryOrNull8033B61C",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14407,7 +14407,7 @@
           }
         },
         {
-          "name": "func_800ECB34",
+          "name": "timerReset8033B628",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14415,7 +14415,7 @@
           }
         },
         {
-          "name": "func_800ECB68",
+          "name": "tableEntryOrNull8033B610",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14423,7 +14423,7 @@
           }
         },
         {
-          "name": "func_800ECB98",
+          "name": "value80137908Get",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14493,7 +14493,7 @@
           }
         },
         {
-          "name": "func_800ED358",
+          "name": "effectReportValues",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14541,7 +14541,7 @@
           }
         },
         {
-          "name": "func_800EDA98",
+          "name": "objectAgeAtLeast",
           "size": "20",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14549,7 +14549,7 @@
           }
         },
         {
-          "name": "func_800EDAAC",
+          "name": "soundSetVolume100Return1",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14557,7 +14557,7 @@
           }
         },
         {
-          "name": "func_800EDADC",
+          "name": "pointInitLoop",
           "size": "68",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14703,7 +14703,7 @@
           }
         },
         {
-          "name": "func_800EE4BC",
+          "name": "values8033B630Clear",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14835,7 +14835,7 @@
           }
         },
         {
-          "name": "func_800EF11C",
+          "name": "effectStartKind23Return1",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14843,7 +14843,7 @@
           }
         },
         {
-          "name": "func_800EF144",
+          "name": "effectStartKind20Return1",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14929,7 +14929,7 @@
           }
         },
         {
-          "name": "func_800EFCA8",
+          "name": "effectReportValuesEFCA8",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -15243,7 +15243,7 @@
           }
         },
         {
-          "name": "func_800F2120",
+          "name": "callbackStateClear",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -15571,7 +15571,7 @@
           }
         },
         {
-          "name": "func_800F3BA8",
+          "name": "angleFromRadiansShifted",
           "size": "60",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -15751,7 +15751,7 @@
           }
         },
         {
-          "name": "func_800F5850",
+          "name": "tableSearch8035DC00",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -15759,7 +15759,7 @@
           }
         },
         {
-          "name": "func_800F58A0",
+          "name": "tableSearch8035E0F0",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -15965,7 +15965,7 @@
       },
       "functions": [
         {
-          "name": "func_8010527C",
+          "name": "value801416F0SetFA",
           "size": "20",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16049,7 +16049,7 @@
       },
       "functions": [
         {
-          "name": "func_801054C0",
+          "name": "value803B75ACSet",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16057,7 +16057,7 @@
           }
         },
         {
-          "name": "func_801054D0",
+          "name": "value803B75A9Set",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16065,7 +16065,7 @@
           }
         },
         {
-          "name": "func_801054E0",
+          "name": "tableSelectIndex",
           "size": "76",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16359,7 +16359,7 @@
       },
       "functions": [
         {
-          "name": "func_80106B28",
+          "name": "displayListEndAndCall",
           "size": "44",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16405,7 +16405,7 @@
           }
         },
         {
-          "name": "func_80106C9C",
+          "name": "modeFlagsSet",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16413,7 +16413,7 @@
           }
         },
         {
-          "name": "func_80106CCC",
+          "name": "modeFlagsClear",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16421,7 +16421,7 @@
           }
         },
         {
-          "name": "func_80106D00",
+          "name": "returnMinusOne6D00",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16429,7 +16429,7 @@
           }
         },
         {
-          "name": "func_80106D08",
+          "name": "noopStub80106D08",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16437,7 +16437,7 @@
           }
         },
         {
-          "name": "func_80106D10",
+          "name": "returnZero6D10",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16461,7 +16461,7 @@
           }
         },
         {
-          "name": "func_80107168",
+          "name": "returnMinusOne7168",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16485,7 +16485,7 @@
           }
         },
         {
-          "name": "func_80107704",
+          "name": "noopStub80107704",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16493,7 +16493,7 @@
           }
         },
         {
-          "name": "func_8010770C",
+          "name": "recordCallIfValid",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16589,7 +16589,7 @@
           }
         },
         {
-          "name": "func_80109354",
+          "name": "recordSetThree",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16737,7 +16737,7 @@
       },
       "functions": [
         {
-          "name": "func_8010BC08",
+          "name": "noopStub8010BC08",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16861,7 +16861,7 @@
           }
         },
         {
-          "name": "func_8010CB4C",
+          "name": "unitCancelValue1C",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16993,7 +16993,7 @@
           }
         },
         {
-          "name": "func_8010D984",
+          "name": "counter803C4D70Increment",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -17001,7 +17001,7 @@
           }
         },
         {
-          "name": "func_8010D9A0",
+          "name": "counter803C4D70Clear",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -17049,7 +17049,7 @@
           }
         },
         {
-          "name": "func_8010DD94",
+          "name": "effectForwardCall8B89C",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -23850,7 +23850,7 @@
       },
       "functions": [
         {
-          "name": "func_8011D6D0",
+          "name": "slotClearD6D0",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -24200,7 +24200,7 @@
       },
       "functions": [
         {
-          "name": "func_8011DC00",
+          "name": "noopStub8011DC00",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -24308,7 +24308,7 @@
       },
       "functions": [
         {
-          "name": "func_8011DD40",
+          "name": "noopStub8011DD40",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -24438,7 +24438,7 @@
       },
       "functions": [
         {
-          "name": "func_8011E3F0",
+          "name": "audioCallbackRecordInit",
           "size": "68",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -24858,7 +24858,7 @@
       },
       "functions": [
         {
-          "name": "func_8011F7F0",
+          "name": "callbackRecordSetup",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -24988,7 +24988,7 @@
       },
       "functions": [
         {
-          "name": "func_80120360",
+          "name": "audioBufferListAppend",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -25354,7 +25354,7 @@
       },
       "functions": [
         {
-          "name": "func_80121400",
+          "name": "filterSetParameter",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -26320,7 +26320,7 @@
           }
         },
         {
-          "name": "func_80123978",
+          "name": "noopStub80123978",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {

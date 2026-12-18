@@ -30,7 +30,7 @@ void func_80079DC8(s32 input) {
     config.maxVVoices = 0x30;
     config.maxPVoices = 0x30;
     config.maxUpdates = 0xC4;
-    config.dma = func_8007A79C;
+    config.dma = audioDriverStateInit;
     config.mode = (s8)input;
     config.outputRate = osAiSetFrequency(22050);
     config.heap = &D_80150340;

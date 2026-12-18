@@ -103,7 +103,7 @@ extern u8 D_auto_80125EC3;
 s32 cameraSetEyeOffsetBlended(void *, s32 *);
 s32 func_8008D660(f32 *, f32 *, f32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_8008E29C(f32 *, f32 *, f32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_800A4D34(void *, s32);
+s32 entityResetValueF0SetAnchor(void *, s32);
 void func_800EED5C(void *, s32);
 s32 func_800F29F0(f32 *origin, u16 heading, u8 player, s32 owner);
 s32 func_800F3344(f32 *, s32, u8, s32);

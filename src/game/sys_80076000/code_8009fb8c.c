@@ -14,7 +14,7 @@
 #include "shared/bt_player.h"
 #include "span_1000/code_8007eba0.h"
 #include "span_1000/code_8008f4ec.h"
-s32 func_8009FB8C(CombatUnit *unit) {
+s32 unitIsIdleLongEnough(CombatUnit *unit) {
     s32 var_v0;
 
     var_v0 = 0;

@@ -55,7 +55,7 @@ typedef struct AiCandidate {
 } AiCandidate;
 
 void func_800EA1FC(AiUnitContext *, u32);
-void func_800EA1B8(Unknown800E26DCPart1 *, s32);
+void callbackStackPush(Unknown800E26DCPart1 *, s32);
 
 void func_800E9E5C(struct ResetState *context) {
     PlayerRecord *player = context->owner;
@@ -118,7 +118,7 @@ void func_800E9E5C(struct ResetState *context) {
                 member.queue = &unit->callbackQueue;
                 member.value40 = member.value44 = 0;
                 func_800EA1FC(&member, 0);
-                func_800EA1B8((Unknown800E26DCPart1 *)member.queue, play->action);
+                callbackStackPush((Unknown800E26DCPart1 *)member.queue, play->action);
             }
             best->unit = NULL;
             remaining--;
@@ -131,19 +131,19 @@ INCLUDE_ASM("span_1000", func_800E9E5C);
 #endif
 INCLUDE_ASM("span_1000", func_800EA1AC);
 #include "shared/bt_span_1000_code_800e9b9c.h"
-/* func_800EA1B0 -- clears the word the argument points at.
+/* slotClear -- clears the word the argument points at.
  *
  * The whole function is the store, which rides the return's delay slot. Nothing says the target
  * is a struct rather than a bare word, so it is written as the word it is.
  */
 
-void func_800EA1B0(int *slot) {
+void slotClear(int *slot) {
     *slot = 0;
 }
 
 #include "span_1000/code_800ea1fc.h"
 
-void func_800EA1B8(Unknown800E26DCPart1 *stack, s32 play) {
+void callbackStackPush(Unknown800E26DCPart1 *stack, s32 play) {
     u32 count = stack->value00;
     struct CallbackDescriptor *descriptor = D_80137888[play];
 
@@ -157,7 +157,7 @@ void func_800EA1B8(Unknown800E26DCPart1 *stack, s32 play) {
 #include <ultra64.h>
 #include "span_1000/code_800ea1fc.h"
 
-void func_800EA1EC(s32 *arg0) {
+void counterDecrement(s32 *arg0) {
     *arg0 -= 1;
 }
 

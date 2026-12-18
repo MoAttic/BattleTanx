@@ -3,7 +3,7 @@
 #include "game/sys_80076000.h"
 #include <ultra64.h>
 
-s32 func_800B9C34(s32 arg0, s16 arg1) {
+s32 soundStartWithVolumeB9C34(s32 arg0, s16 arg1) {
     s32 temp_v0;
 
     temp_v0 = func_800796F0(arg0, 0);
@@ -11,7 +11,7 @@ s32 func_800B9C34(s32 arg0, s16 arg1) {
     return temp_v0;
 }
 
-void func_800B9C80(void) {
+void menuValuesReset800B9C80(void) {
     D_80327B50 = 0xFF;
     D_80327C0F = 0;
 }
@@ -101,7 +101,7 @@ void func_800B9C9C(void) {
         D_80327BC0 = temp_ret_18 >> 32;
         D_auto_80327BC4 = (u32)temp_ret_18;
         gameMusicStop();
-        func_80079BB4(6);
+        audioForwardCall80079C20(6);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         break;
     case 0x8:
@@ -394,7 +394,7 @@ void func_800BB69C(f32 arg0) {
     temp_ret_2 = osGetTime() * 1000000ULL / D_80145DA0;
     temp_s2 = (temp_ret_2 >> 32);
     temp_s3 = (u32) temp_ret_2;
-    func_801054E0(3);
+    tableSelectIndex(3);
     switch (D_80327B50) {
     case 0xFF:
         if (((u32) D_80327B58 < temp_s2) || ((temp_s2 == D_80327B58) && ((u32) D_auto_80327B5C < temp_s3))) {
@@ -453,7 +453,7 @@ block_38:
         D_80327C11 = 0;
         D_80327BE4 = 0x4C4B40;
         gameMusicStop();
-        func_80079BB4(0xA);
+        audioForwardCall80079C20(0xA);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
     case 0x1:
@@ -548,7 +548,7 @@ block_66:
         D_80327C11 = 0;
         D_80327BE4 = 0x6ACFC0;
         gameMusicStop();
-        func_80079BB4(0xA);
+        audioForwardCall80079C20(0xA);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         if (D_80327C20 != -1) {
             soundStopSlot(D_80327C20);

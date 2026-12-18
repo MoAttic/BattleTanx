@@ -1,6 +1,6 @@
 #include "sdk/audio_filters.h"
 
-s32 func_80121400(FilterState *filter, s32 parameter, void *value) {
+s32 filterSetParameter(FilterState *filter, s32 parameter, void *value) {
     switch (parameter) {
     case 1:
         filter->input = value;

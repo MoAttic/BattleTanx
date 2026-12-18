@@ -30,7 +30,7 @@ s32 func_800EE000(void *source, u32 indexX, u32 yz) {
     effect->state[0] = 0;
     effect->state[1] = 0;
     effect->size = D_auto_80137940[effect->index]->initialSize;
-    effect->timer = effect->start = (u32)func_8007B268() >> 16;
+    effect->timer = effect->start = (u32)value801257A0Get() >> 16;
     effect->elapsed = 0;
     effect->position = position[2];
     effect->position.x += (s16)indexX;
@@ -48,7 +48,7 @@ void func_800EE164(OffsetEffect *effect, s32 *result) {
     u32 duration;
     EffectProfile *profile = D_auto_80137940[effect->index];
 
-    effect->timer = (u32)func_8007B268() >> 16;
+    effect->timer = (u32)value801257A0Get() >> 16;
     effect->elapsed = effect->timer - effect->start;
     duration = profile->timing.duration;
     if (effect->elapsed <= duration) {
@@ -78,7 +78,7 @@ void func_800EE28C(OffsetEffect *effect) {
     matrix.m[3][1] = effect->position.y;
     matrix.m[3][2] = effect->position.z;
     scale = effect->size / D_auto_80074BC0;
-    func_800A823C(matrix.m, scale, 1.0f, scale);
+    matrixScaleRows(matrix.m, scale, 1.0f, scale);
     func_80084F4C(sceneGet(), D_auto_802D5ABE, (s32)&matrix, 0, 3, 0, (s32)commands, 2);
 }
 #else
@@ -88,7 +88,7 @@ INCLUDE_ASM("span_1000", func_800EE28C);
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 
-void func_800EE4BC(void) {
+void values8033B630Clear(void) {
     D_8033B631 = 0;
     D_8033B630 = 0;
 }

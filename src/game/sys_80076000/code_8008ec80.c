@@ -58,10 +58,10 @@ void func_8008EE04(void *arg0) {
     matrix = D_80071C04;
     scene = (s32)sceneGet();
     func_800A7800((f32 (*)[4])matrix.value00, (*(u16 *)((u8 *)(arg0) + 0x28)), (*(u16 *)((u8 *)(arg0) + 0x26)), (*(u16 *)((u8 *)(arg0) + 0x24)));
-    func_800A76A0(matrix.value00, arg0 + 0xC);
+    vec3CopyToUnk30(matrix.value00, arg0 + 0xC);
     scale = (*(f32 *)((u8 *)(arg0) + 0x3C));
     if ((f64) scale != D_80071C48) {
-        func_800A823C((f32 (*)[4])matrix.value00, scale, scale, scale);
+        matrixScaleRows((f32 (*)[4])matrix.value00, scale, scale, scale);
     }
     point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
     point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));

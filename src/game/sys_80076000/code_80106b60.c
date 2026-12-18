@@ -44,34 +44,34 @@ void func_80106B60(s32 width, s32 height)
 
 #include "game/sys_80076000.h"
 
-void func_80106C9C(s32 index, u16 flags) {
+void modeFlagsSet(s32 index, u16 flags) {
     D_803B8248[index].mode |= flags;
 }
-void func_80106CCC(s32 index, s32 flags) {
+void modeFlagsClear(s32 index, s32 flags) {
     D_803B8248[index].mode &= ~flags;
 }
 #include "shared/bt_span_1000_code_8010527c.h"
 #include <ultra64.h>
 
-/* func_80106D00 -- returns -1.
+/* returnMinusOne6D00 -- returns -1.
  *
  * A constant with no argument read and no state touched. -1 rather than 0xFFFFFFFF because the
  * cartridge builds it with a single `addiu` from zero, which is the sign-extended form.
  */
 
-int func_80106D00(void) {
+int returnMinusOne6D00(void) {
     return -1;
 }
 
               /* size 0x0 */
 
-void func_80106D08(void) {
+void noopStub80106D08(void) {
 
 }
 
 /* size 0x0 */
 
-s32 func_80106D10(void) {
+s32 returnZero6D10(void) {
     return 0;
 }
 
@@ -246,7 +246,7 @@ INCLUDE_ASM("span_1000", func_80106F94);
 
               /* size 0x0 */
 
-s32 func_80107168(void) {
+s32 returnMinusOne7168(void) {
     return -1;
 }
 
@@ -389,7 +389,7 @@ block_17:
                 var_a1 += 1;
                 var_t8 += 1;
                 if (var_a1 >= 4U) {
-                    func_80109354(&temp_a3->body, sp1C, z, sp16);
+                    recordSetThree(&temp_a3->body, sp1C, z, sp16);
                 } else {
                     goto loop_6;
                 }
@@ -405,14 +405,14 @@ INCLUDE_ASM("span_1000", func_801074AC);
 
               /* size 0x0 */
 
-void func_80107704(void) {
+void noopStub80107704(void) {
 
 }
 
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_8010770C(s32 index, s32 a, s32 b, s32 c, s32 d) {
+void recordCallIfValid(s32 index, s32 a, s32 b, s32 c, s32 d) {
     if (index != -1) {
         func_80109364(&D_803B8254[index], a, b, c, d);
     }
@@ -985,7 +985,7 @@ struct Record;
    fields as shorts and the arguments as plain words. */
 
 
-void func_80109354(Record *record, int a, int b, int c) {
+void recordSetThree(Record *record, int a, int b, int c) {
     record->unk2 = a;
     record->unk4 = b;
     record->unk10 = c;

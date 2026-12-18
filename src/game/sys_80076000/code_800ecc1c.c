@@ -25,7 +25,7 @@ void func_800ECC1C(s32 arg0, s32 x, s32 z, s32 arg3, s32 arg4, s32 arg5, s32 arg
         effect->value18 = arg0;
         effect->value14 = z;
         effect->value10 = D_800749F0;
-        effect->value1A = func_800EC644() == 0 ? 5 : 0;
+        effect->value1A = value80137900Get() == 0 ? 5 : 0;
         effect->value1C = 0;
         effect->value24 = arg8;
         effect->value20 = func_80106D18(effect, x, z, arg3, arg4, arg5, arg6, 0xF85F, (u16)arg7);
@@ -113,7 +113,7 @@ void func_800ECE4C(void *arg0, void *arg1, f32 *arg2, s32 *arg3) {
             (*(s8 *)((u8 *)(temp_a1) + 1)) = 1;
             (*(s32 *)((u8 *)(temp_a1) + 4)) = 0x1C;
             (*(u16 *)((u8 *)(temp_a1) + 0x54)) = (u16) ((*(u16 *)((u8 *)(temp_a1) + 0x54)) + 1);
-            func_80106CCC((*(s32 *)((u8 *)(arg0) + 0x20)), 0x5D);
+            modeFlagsClear((*(s32 *)((u8 *)(arg0) + 0x20)), 0x5D);
             *arg3 = 6;
             temp_a1_2 = (*(u32 *)((u8 *)(arg1) + 8));
             if ((((temp_a1_2 == 2) | (temp_a1_2 == 0x16)) != 0) || (temp_a1_2 == 0x22)) {
@@ -179,7 +179,7 @@ block_12:
                 temp_v1_4 = temp_v1_3 & ((s32) ~temp_v1_3 >> 0x1F);
                 (*(s16 *)((u8 *)(arg0) + 0x1A)) = temp_v1_4;
                 if ((temp_v1_4 << 0x10) == 0) {
-                    func_80106CCC((*(s32 *)((u8 *)(arg0) + 0x20)), 0x10);
+                    modeFlagsClear((*(s32 *)((u8 *)(arg0) + 0x20)), 0x10);
                     *arg3 = 0;
                     return;
                 }
@@ -191,7 +191,7 @@ block_12:
                 (*(s8 *)((u8 *)(temp_a1_3) + 1)) = 1;
                 (*(s32 *)((u8 *)(temp_a1_3) + 4)) = 0x1C;
                 (*(u16 *)((u8 *)(temp_a1_3) + 0x54)) = (u16) ((*(u16 *)((u8 *)(temp_a1_3) + 0x54)) + 1);
-                func_80106CCC((*(s32 *)((u8 *)(arg0) + 0x20)), 0x5D);
+                modeFlagsClear((*(s32 *)((u8 *)(arg0) + 0x20)), 0x5D);
                 func_80108E74((*(s32 *)((u8 *)(arg0) + 0x20)), &sp48);
                 temp_f24 = D_auto_80074AF0;
                 temp_f20_3 = D_auto_80074AF4;
@@ -236,7 +236,7 @@ INCLUDE_ASM("span_1000", func_800ECE4C);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800ED358(Unknown800ED358 *effect, s32 arg1, s32 arg2, Unknown800ED358Part1 *report)
+void effectReportValues(Unknown800ED358 *effect, s32 arg1, s32 arg2, Unknown800ED358Part1 *report)
 {
     if (effect->value1C == 0) {
         report->value00 = 1;
@@ -258,7 +258,7 @@ void func_800ED380(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *h
         object->mode = 1;
         object->kind = 0x1C;
         object->model++;
-        func_80106CCC(effect->value20, 0x5D);
+        modeFlagsClear(effect->value20, 0x5D);
         dx = hit->value04 - effect->value0C;
         hasX = 1;
         dz = hit->value00 - effect->value14;
@@ -310,7 +310,7 @@ void func_800ED5C8(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *h
         object->mode = 1;
         object->kind = 0x1C;
         object->model++;
-        func_80106CCC(effect->value20, 0x5D);
+        modeFlagsClear(effect->value20, 0x5D);
         dx = hit->value04 - effect->value0C;
         hasX = 1;
         dz = hit->value00 - effect->value14;
@@ -411,7 +411,7 @@ void func_800ED8C0(Unknown800ED8C0 *position, s32 variant) {
     if (effect != 0) {
         effect->value0C = variant;
         effect->value14 = 0;
-        r = (u32)func_8007B268() >> 16;
+        r = (u32)value801257A0Get() >> 16;
         effect->value0E = r;
         effect->value10 = r;
         effect->value12 = 0;
@@ -440,7 +440,7 @@ void func_800ED994(ScriptedEffect *effect, s32 *status) {
     u32 now;
     EffectScriptStep *cur;
 
-    now = (u32)func_8007B268() >> 16;
+    now = (u32)value801257A0Get() >> 16;
     step = effect->step;
     effect->now = now;
     effect->elapsed = now - effect->startTime;
@@ -462,22 +462,22 @@ void func_800ED994(ScriptedEffect *effect, s32 *status) {
 }
 
 #include "game/sys_80076000.h"
-s32 func_800EDA98(Obj80137A3C *arg0, u32 arg1) {
+s32 objectAgeAtLeast(Obj80137A3C *arg0, u32 arg1) {
     return (u16) arg0->unk12 >= (u32) (arg1 >> 0x10);
 }
 
 #include "game/sys_80076000.h"
 
 
-s32 func_800EDAAC(s32 arg0, s32 arg1) {
-    func_80079AB4(func_800796F0(arg1, 0), 0x64);
+s32 soundSetVolume100Return1(s32 arg0, s32 arg1) {
+    soundPlaySlotWithVolume(func_800796F0(arg1, 0), 0x64);
     return 1;
 }
 
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "game/mapped_data.h"
 
-void func_800EDADC(SpatialRecord record) {
+void pointInitLoop(SpatialRecord record) {
     f32 point[3];
     s32 i;
 

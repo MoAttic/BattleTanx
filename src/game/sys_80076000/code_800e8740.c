@@ -9,7 +9,7 @@
 
 #include "game/sys_80076000.h"
 #include "span_1000/code_800e9538.h"
-f32 func_800E8740(struct ResetState *context)
+f32 aiScoreInvertEval2001(struct ResetState *context)
 {
     return 1.0f - aiEvaluateScore(context, 0x2001);
 }
@@ -31,7 +31,7 @@ INCLUDE_RODATA("span_1000", D_80074814);
 #include "shared/bt_span_1000_code_8007a470.h"
 #include <ultra64.h>
 
-void func_800E8768(DmaRegion *arg0) {
+void aiRangeFractionAtTick(DmaRegion *arg0) {
     rangeFraction(arg0->flags + 0x198, gameGetTick());
 }
 
@@ -80,7 +80,7 @@ f32 func_800E8934(void *arg0) {
     void *var_a0;
 
     var_f20 = 0.0f;
-    var_a0 = func_800A68F0();
+    var_a0 = value802DF350Get();
     if (var_a0 != NULL) {
         do {
             temp_v1 = (*(void **)((u8 *)(var_a0) + 0x28));
@@ -234,10 +234,10 @@ f32 func_800E8C84(void *arg0) {
 }
 #include "game/ai_commands.h"
 
-f32 func_800E8D14(AiUnitContext *context) {
+f32 aiScoreUnitKindNot2(AiUnitContext *context) {
     return context->unit->kind != 2 ? D_80074808 : 0.0f;
 }
-f32 func_800E8D3C(AiUnitContext *context) {
+f32 aiScoreUnitFlag4(AiUnitContext *context) {
     f32 score = D_8007480C;
 
     if (!(context->unit->flags & 4)) {
@@ -257,7 +257,7 @@ f32 aiRailProgress(AiUnitContext *context) {
 }
 #include "shared/bt_ai_team.h"
 
-f32 func_800E8DAC(AiUnitContext *context) {
+f32 aiScoreRailProgress(AiUnitContext *context) {
     f32 progress;
 
     if (context->player->value1A5) {

@@ -1,6 +1,6 @@
 #include "shared/bt_span_1000_code_8011dc00.h"
 
-void func_8011DC00(void) {
+void noopStub8011DC00(void) {
 }
 
 #include <ultra64.h>

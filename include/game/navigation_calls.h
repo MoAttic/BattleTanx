@@ -28,7 +28,7 @@ s32 aiChooseAction(struct AiUnitContext *context);
 void func_800EA89C(u16 arg0);
 
 /* code_800eabb0 */
-int func_800EC3D0(void);
+int gameModeIsActive(void);
 
 /* mesh_edges */
 void meshDisableKind(u8 kind);

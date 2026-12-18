@@ -7,7 +7,7 @@
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800A4D34(Unknown800A4D34 *entity, s32 value) { entity->valueF0 = 0; cameraSetAnchor(entity->value48, value); }
+void entityResetValueF0SetAnchor(Unknown800A4D34 *entity, s32 value) { entity->valueF0 = 0; cameraSetAnchor(entity->value48, value); }
 
 #ifdef NON_MATCHING
 #include "game/mapped_calls.h"
@@ -55,10 +55,10 @@ void func_800A4D58(void *arg0) {
         temp_s0 = temp_v0->value0C;
         if (arg0Record->value44 == 1) {
             var_v1 = &D_80126140;
-            var_v0 = func_8007AAA0() < 3;
+            var_v0 = gameModeGet() < 3;
         } else {
             var_v1 = &D_80126128;
-            var_v0 = func_8007AAA0() < 3;
+            var_v0 = gameModeGet() < 3;
         }
         if (var_v0 == 0) {
             var_v1 += 3;
@@ -66,7 +66,7 @@ void func_800A4D58(void *arg0) {
         temp_s0_2 = arg0 + 0x48;
         cameraSetEyeOffset(temp_s0_2, *((temp_s0->value18 * 4) + var_v1));
         cameraSetAnchorMode(temp_s0_2, 2);
-        func_800786B0(arg0 + 0x48, &D_auto_801256D8);
+        cameraSetTargetOffset(arg0 + 0x48, &D_auto_801256D8);
         return;
     case 7:
         cameraSetEyeOffset(arg0 + 0x48, &D_801256C0);
@@ -93,17 +93,17 @@ void func_800A4E40(void *arg0, EffectHeader *arg1) {
             temp_s2 = (*(void **)((u8 *)(temp_v0) + 0xC));
             if ((*(u16 *)((u8 *)(arg0) + 0x44)) == 1) {
                 var_v1 = D_80126140;
-                var_v0 = func_8007AAA0() < 3;
+                var_v0 = gameModeGet() < 3;
             } else {
                 var_v1 = D_80126128;
-                var_v0 = func_8007AAA0() < 3;
+                var_v0 = gameModeGet() < 3;
             }
             if (var_v0 == 0) {
                 var_v1 += 0xC;
             }
             cameraSetEyeOffset(temp_s0, (*var_v1)[(*(s32 *)((u8 *)(temp_s2) + 0x18))]);
             cameraSetAnchorMode(temp_s0, 2);
-            func_800786B0(arg0 + 0x48, &D_auto_801256D8);
+            cameraSetTargetOffset(arg0 + 0x48, &D_auto_801256D8);
             return;
         case 7:
             cameraSetEyeOffset(temp_s0, (Vec3f *) &D_801256C0);
@@ -151,17 +151,17 @@ void func_800A4F44(void *arg0) {
             temp_s2 = temp_v0->value0C;
             if (arg0Record->value44 == 1) {
                 var_v1 = &D_80126140;
-                var_v0 = func_8007AAA0() < 3;
+                var_v0 = gameModeGet() < 3;
             } else {
                 var_v1 = &D_80126128;
-                var_v0 = func_8007AAA0() < 3;
+                var_v0 = gameModeGet() < 3;
             }
             if (var_v0 == 0) {
                 var_v1 += 3;
             }
             cameraSetEyeOffset(temp_s1, *((temp_s2->value18 * 4) + var_v1));
             cameraSetAnchorMode(temp_s1, 2);
-            func_800786B0(arg0 + 0x48, &D_auto_801256D8);
+            cameraSetTargetOffset(arg0 + 0x48, &D_auto_801256D8);
             return;
         case 7:
             cameraSetEyeOffset(temp_s1, &D_801256C0);
@@ -209,17 +209,17 @@ void func_800A5050(void *arg0) {
                 temp_s2 = (void *) (*(s8 *)((u8 *)(temp_v0_2) + 0xC));
                 if ((*(u16 *)((u8 *)(arg0) + 0x44)) == 1) {
                     var_v1 = &D_80126140;
-                    var_v0 = func_8007AAA0() < 3;
+                    var_v0 = gameModeGet() < 3;
                 } else {
                     var_v1 = &D_80126128;
-                    var_v0 = func_8007AAA0() < 3;
+                    var_v0 = gameModeGet() < 3;
                 }
                 if (var_v0 == 0) {
                     var_v1 += 0xC;
                 }
                 cameraSetEyeOffset(temp_s1, *(((*(s32 *)((u8 *)(temp_s2) + 0x18)) * 4) + var_v1));
                 cameraSetAnchorMode(temp_s1, 2);
-                func_800786B0(arg0 + 0x48, &D_auto_801256D8);
+                cameraSetTargetOffset(arg0 + 0x48, &D_auto_801256D8);
                 return;
             case 7:
                 cameraSetEyeOffset(temp_s1, &D_801256C0);
@@ -282,7 +282,7 @@ typedef struct SpawnPoint {
 s32 func_800A5348(s16 *units) {
     u8 *player = (u8 *)units;
     u8 *scene = (u8 *)sceneGet();
-    u8 *choices = func_800A68C0(*(s32 *)(player + 12));
+    u8 *choices = tableEntry72Get(*(s32 *)(player + 12));
     u16 id = *(u16 *)(player + 0x16);
     u8 variant = 0;
     u32 shape, mode;
@@ -478,7 +478,7 @@ void playerRecordAddScore(FuncA59E8State_Shared800A59E8 *arg0, s32 arg1) {
         arg0->unk210 = temp_s1;
         return;
     }
-    if (func_8007C700() != 0) {
+    if (gameStateModeIs3To7() != 0) {
         func_800A5DD8(arg0, temp_s0 * 0xC350);
     }
     arg0->unk210 = temp_s1;
@@ -495,7 +495,7 @@ void playerAddScoreById(u16 id, s32 amount)
     progress = entity->value210 + amount;
     newThreshold = progress / 50000;
     previousThreshold = entity->value210 / 50000;
-    if (previousThreshold < newThreshold && func_8007C700() != 0) {
+    if (previousThreshold < newThreshold && gameStateModeIs3To7() != 0) {
         func_800A5DD8(entity, newThreshold * 50000);
     }
     entity->value210 = progress;
@@ -557,7 +557,7 @@ void func_800A5B6C(u16 index, s32 delta) {
 
 #include "span_1000/code_80097038.h"
 
-void func_800A5CD0(Unknown800A5CD0Part1 *squad) {
+void squadCountActiveUnits(Unknown800A5CD0Part1 *squad) {
     s32 i;
     Unknown800A5CD0 *unit;
 
@@ -570,7 +570,7 @@ void func_800A5CD0(Unknown800A5CD0Part1 *squad) {
 }
 #include "shared/bt_span_1000_code_8007a470.h"
 
-s32 func_800A5D5C(void)
+s32 playerSumValues22And208(void)
 {
     s32 count = playerGetCount();
     s32 total = 0;
@@ -646,7 +646,7 @@ s32 func_800A5EB0(s32 arg0) {
     temp_f22 = D_80072E20;
     temp_f20 = 1.0f;
 loop_1:
-    temp_v0 = var_s0 < func_8007AAA0();
+    temp_v0 = var_s0 < gameModeGet();
     if (temp_v0 != 0) {
         temp_v0_2 = playerGetRecord(var_s0 & 0xFFFF);
         temp_v0_3 = ((Record800A5EB0A *)temp_v0_2)->valueF4;

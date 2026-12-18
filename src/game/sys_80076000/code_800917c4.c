@@ -27,7 +27,7 @@ struct Unknown800917C4;
 
 
 
-void func_800917C4(Unknown800917C4 *src, Unknown800917C4 *dst) {
+void recordCopyUnk8UnkA(Unknown800917C4 *src, Unknown800917C4 *dst) {
     unsigned short value;
 
     value = src->unk8;
@@ -169,7 +169,7 @@ void func_80091A60(s32 weight, Gfx *start, Gfx *end, Gfx *output) {
 #else
 INCLUDE_ASM("span_1000", func_80091A60);
 #endif
-Unknown80091CA4 *func_80091CA4(s32 value0C, s32 value10, s32 value14)
+Unknown80091CA4 *effectKind13Create(s32 value0C, s32 value10, s32 value14)
 {
     Unknown80091CA4 *effect;
 
@@ -186,14 +186,14 @@ Unknown80091CA4 *func_80091CA4(s32 value0C, s32 value10, s32 value14)
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "span_1000/code_800e0b00.h"
 #include "game/sys_80076000.h"
-/* func_80091D04 -- stores 2 through its second argument and returns 2. */
+/* effectFinishReturn2 -- stores 2 through its second argument and returns 2. */
 
-int func_80091D04(void *unused, int *out) {
+int effectFinishReturn2(void *unused, int *out) {
     *out = 2;
     return 2;
 }
 
-void func_80091D10(Data80135834Ptr *arg0) {
+void sceneStartEffectFromRecord(Data80135834Ptr *arg0) {
     func_80084CC4(sceneGet(), arg0->unkC, 0, arg0->unk10, 6, 0, arg0->unk14, D_80071E90);
 }
 
@@ -333,7 +333,7 @@ void func_8009201C(Unknown80091D6C *effect, s32 *result) {
     if (effect->value10 == 15) {
         effect->value10 = 0;
         effect->value0E++;
-        func_80106CCC(effect->value14, 0x44);
+        modeFlagsClear(effect->value14, 0x44);
         *result = 1;
         object->kind = 0x1C;
     }
@@ -498,7 +498,7 @@ void func_80092734(QueryObject *arg0, s32 *arg1) {
         var_s0 = 0;
         temp_s4 = *(&D_803B8254->box.values[1] + temp_v0) - D_803B8238;
         temp_s3 = *(&D_auto_803B8258 + temp_v0) - D_803B823C;
-        temp_v0_2 = func_8007AAA0();
+        temp_v0_2 = gameModeGet();
         if (temp_v0_2 > 0) {
             temp_f22 = D_80071EA8;
             temp_f20 = D_auto_80071EB0;
@@ -513,7 +513,7 @@ void func_80092734(QueryObject *arg0, s32 *arg1) {
                     temp_f2_2 = (f32) ((f64) ((temp_f2 * temp_f2) + (temp_f0 * temp_f0)) / temp_f22);
                     if ((f64) temp_f2_2 < temp_f20) {
                         temp_f2_3 = (temp_f26 - temp_f2_2) * temp_f24;
-                        func_8009F8EC(temp_v0_3, temp_f2_3, temp_f2_3);
+                        unitClampValues3E0And3E4(temp_v0_3, temp_f2_3, temp_f2_3);
                     }
                 }
                 var_s0 += 1;
@@ -562,7 +562,7 @@ block_21:
             temp_a0_3 = (*(Unknown8009F34C **)((u8 *)(arg0) + 0x1C));
             if (temp_a0_3 != NULL) {
                 if ((*(s32 *)((u8 *)(temp_a0_3) + 4)) == (*(s32 *)((u8 *)(arg0) + 0x20))) {
-                    func_8010CB4C(temp_a0_3, 0);
+                    unitCancelValue1C(temp_a0_3, 0);
                 }
                 (*(Unknown8009F34C **)((u8 *)(arg0) + 0x1C)) = NULL;
             }
@@ -615,7 +615,7 @@ block_21:
             }
             if (!((u8) arg0->prefix[0xC] & 0x10)) {
                 temp_v0_8 = &D_803B8248[arg0->index];
-                func_800EDADC(*temp_v0_8);
+                pointInitLoop(*temp_v0_8);
                 func_80085B4C(0, (*(f32 *)((u8 *)(temp_s2) + 0x4C)), (*(f32 *)((u8 *)(temp_s2) + 0x48)));
             }
         }
@@ -891,7 +891,7 @@ void func_80093590(SequenceContact *contact, EffectContact *sender, void *unused
                 unit->value3D4 += D_auto_80072014;
             }
             if (--contact->cycles == 0) {
-                func_80106CCC(contact->motion, 0x10);
+                modeFlagsClear(contact->motion, 0x10);
             }
             *result = 0;
             return;

@@ -9,15 +9,15 @@
 
 struct S;
 
-void func_8007AA70(s32 mode) {
+void gameFrameRunSteps(s32 mode) {
     func_8007AB04();
     gameStateMachineRun(0);
-    func_8007C298();
+    noopStub8007C298();
 }
 
                  /* size 0x0 */
 
-s32 func_8007AAA0(void) {
+s32 gameModeGet(void) {
     return (*((s32 *)&(D_801B4AB4)));
 }
 
@@ -25,17 +25,17 @@ s32 playerGetCount(void) {
     return D_801B4AB8;
 }
 
-/* func_8007AAC0 -- returns the field at 0x204 of the object D_801B4ABC points to, or 0 when there is none. */
+/* gameStateValue204Get -- returns the field at 0x204 of the object D_801B4ABC points to, or 0 when there is none. */
 
 
-int func_8007AAC0(void) {
+int gameStateValue204Get(void) {
     if (D_801B4ABC) {
         return D_801B4ABC->unk204;
     }
     return 0;
 }
 
-s32 func_8007AAE4(void) {
+s32 value80134E5CGet(void) {
     return D_80134E5C;
 }
 
@@ -52,7 +52,7 @@ void func_8007AB04(void) {
 
     D_auto_801B4AA4 = (s32 *)D_801C9190;
     gameAudioThreadStart();
-    func_8007963C(5);
+    audioInitAfterSlotsEnable(5);
     func_8007D4E8();
     func_800A8940();
     if (D_auto_80000300 == 2) {
@@ -64,8 +64,8 @@ void func_8007AB04(void) {
     controllerInitBindings();
     func_800D05DC();
     randomSetSeed((s32) (u32) osGetTime());
-    func_800A8ECC();
-    func_800A8EE0();
+    flag802E17D0Set();
+    flag802E17D0WaitClear();
     input = controllerReadMirrored(0);
     if (D_80126714 == 0) {
         D_801B4AE0 = 0xE;

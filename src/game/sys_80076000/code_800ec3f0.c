@@ -5,7 +5,7 @@
 #include "game/sys_80076000.h"
 
 
-s32 func_800EC3F0(void) {
+s32 gameModeTableGet(void) {
     return D_8013790C[D_80137904];
 }
 
@@ -80,11 +80,11 @@ INCLUDE_DATA("span_1000", D_800749E8);
 #include "game/sys_80076000.h"
 
 
-s32 func_800EC644(void) {
+s32 value80137900Get(void) {
     return D_80137900;
 }
 
-s32 func_800EC654(void) {
+s32 value80137900Doubled(void) {
     return (D_80137900 != 0) * 2;
 }
 
@@ -102,7 +102,7 @@ s32 func_800EC668(s32 arg0) {
     }
 }
 
-s32 func_800EC6BC(s32 arg0, s32 arg1) {
+s32 offsetForKind(s32 arg0, s32 arg1) {
     if (D_80137900 == 0) {
         return 0;
     }
@@ -116,7 +116,7 @@ s32 func_800EC6BC(s32 arg0, s32 arg1) {
     }
 }
 
-f32 *func_800EC700(s32 index) {
+f32 *tableEntryOrNull8033B61C(s32 index) {
     f32 *result;
     if (D_80137900 != 0) {
         result = D_8033B61C[index + 4];
@@ -208,14 +208,14 @@ s32 func_800EC8C4(void) {
     if (D_8033B628 >= 0) {
         opacity = (frame - D_8033B628) * D_8033B62C;
         if (((D_8033B62C * 3) + 0xFF) < opacity) {
-            func_8008054C(0, 0, 0, 0xFF, 0);
+            colorSet801257F0(0, 0, 0, 0xFF, 0);
             D_80137900 = 0;
             return -1;
         }
         if (opacity >= 0x100) {
             opacity = 0xFF;
         }
-        func_8008054C(0, 0, 0, opacity & 0xFF, 0);
+        colorSet801257F0(0, 0, 0, opacity & 0xFF, 0);
     }
     if (D_8033B624 >= 0) {
         if (D_8033B620[D_8033B624].frame == (D_8033B5F0 - 1)) {
@@ -249,14 +249,14 @@ s32 func_800EC8C4(void) {
 #include "game/sys_80076000.h"
 
 
-void func_800ECB34(void) {
+void timerReset8033B628(void) {
     if (D_8033B628 == -1) {
         D_8033B62C = 0x10;
         D_8033B628 = D_8033B5F0;
     }
 }
 
-void *func_800ECB68(s32 index)
+void *tableEntryOrNull8033B610(s32 index)
 {
     void *result;
     if (D_80137900 != 0) {
@@ -270,7 +270,7 @@ void *func_800ECB68(s32 index)
 #include "game/sys_80076000.h"
 
 
-s32 func_800ECB98(void) {
+s32 value80137908Get(void) {
     return D_80137908;
 }
 

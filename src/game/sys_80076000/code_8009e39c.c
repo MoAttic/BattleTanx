@@ -8,7 +8,7 @@ struct Unknown8009E39C;
 
 
 
-/* func_8009E39C -- the address of the member at 0x054.
+/* memberGetter8009E39C -- the address of the member at 0x054.
  *
  * The same shape as playerGetCamera at a different offset in a different object: an addition on
  * the argument, returned, with nothing loaded.
@@ -16,7 +16,7 @@ struct Unknown8009E39C;
 
 
 
-void *func_8009E39C(struct Unknown8009E39C *self) {
+void *memberGetter8009E39C(struct Unknown8009E39C *self) {
     return self->member;
 }
 

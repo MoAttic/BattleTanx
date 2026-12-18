@@ -2,7 +2,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-void func_8007A758(AudioFrameInfo *frame) {
+void audioCheckFrameLength(AudioFrameInfo *frame) {
     if ((((u32)osAiGetLength() >> 2) == 0) && (D_80125778 == 0)) {
         D_80125778 = 0;
     }

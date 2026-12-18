@@ -3,7 +3,7 @@
 
 #include "game/sys_80076000.h"
 
-void func_800A3070(void) {
+void playerIndexTablesInit(void) {
     s32 i;
     u8 value;
 

@@ -1,7 +1,7 @@
 #ifndef SHARED_BT_SPAN_1000_CODE_80078E30_H
 #define SHARED_BT_SPAN_1000_CODE_80078E30_H
 #include <ultra64.h>
-extern unsigned char *func_80078F60(void);
+extern unsigned char *scratchBufferGet(void);
 
 
 /* The task the scheduler is running; the word at 0x40 goes to frameSetBuffer. */
@@ -9,7 +9,7 @@ typedef struct SchedulerTask {
     u32 reserved00[0x10];
     s32 value40;
 } SchedulerTask;
-/* The scheduler thread's state; messages 0x29A..0x29E drive it (schedulerMessageLoop), func_8007902C clears it. */
+/* The scheduler thread's state; messages 0x29A..0x29E drive it (schedulerMessageLoop), recordResetState1E8 clears it. */
 typedef struct Scheduler {
     u8 reserved000[0x1E8];
     s32 value1E8;

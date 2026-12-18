@@ -15,8 +15,8 @@ s32 func_800BC214(void) {
         Gfx *dl;
         Gfx *cmd;
 
-        func_800A8ECC();
-        func_800A8EE0();
+        flag802E17D0Set();
+        flag802E17D0WaitClear();
         result = func_800BC448();
         func_8007D850();
         D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
@@ -31,7 +31,7 @@ s32 func_800BC214(void) {
         next = D_803276D8 + 1;
         mask = -(next < 3);
         D_803276D8 = next & mask;
-        func_8007968C();
+        audioSlotsEnableAll();
         func_8007D998();
     }
     if (D_80327C20 != -1) {
@@ -60,11 +60,11 @@ s32 func_800BC214(void) {
             default:
                 return 0xD;
         }
-        func_800EC380(arg);
+        gameModeSet80137904(arg);
         return 0xD;
     }
     if (D_80135770 != 0) {
-        func_800BD1F0();
+        menuValuesReset800BD1F0();
         return 0x11;
     }
     return 0xB;

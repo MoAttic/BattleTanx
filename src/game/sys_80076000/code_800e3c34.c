@@ -69,8 +69,8 @@ s16 func_800E3CF0(AiUnitContext *context, f32 *weights, s32 *tracking) {
         if (!candidate->visible) continue;
         pair = unitFindPairing(context->unitId, id);
         score = 0.0f;
-        if (pair->flags[1] && func_8009FB8C(candidate)) score += weights[1];
-        score += weights[2] * func_800E925C(candidate);
+        if (pair->flags[1] && unitIsIdleLongEnough(candidate)) score += weights[1];
+        score += weights[2] * aiScoreLinkCountA(candidate);
         if (candidate->value350 == 1) score += weights[4];
         if (candidate->flags & 4) score += weights[3];
         score += weights[5] * pair->value * D_auto_80074634;
@@ -129,7 +129,7 @@ void func_800E4094(s16 unitId) {
 
     for (other = 0; other < 20; other++) {
         if (unitId != other) {
-            func_800E566C(unitFindPairing(unitId, other));
+            recordClearSixFields(unitFindPairing(unitId, other));
         }
     }
 }
@@ -166,9 +166,9 @@ void func_800E4104(s16 arg0, s32 arg1, s8 arg2) {
     (*(s32 *)((u8 *)(temp_s1) + 4)) = 0;
     (*(s32 *)((u8 *)(temp_s1) + 0x18)) = 0;
     (*(s32 *)((u8 *)(temp_s1) + 0x1C)) = 0;
-    func_800EA1B0(temp_s0);
+    slotClear(temp_s0);
     if (temp_v0->flags & 0x8000) {
-        func_800EA1B8(temp_s0, 0x1C);
+        callbackStackPush(temp_s0, 0x1C);
     }
     var_v1 = 0;
     var_v0 = 0 & 0xFFFF;
@@ -245,7 +245,7 @@ static inline void setUnitMode(CombatUnit *unit, u8 mode) {
         if (previous == 1 && !(unit->flags & 4)) {
             func_800E9894(&context, findUnitMemberId(unit));
             func_800EA1FC(&context, 0);
-            func_800EA1B8(context.value10, 0xB);
+            callbackStackPush(context.value10, 0xB);
         }
     } else {
         unit->value40A = 0x10;

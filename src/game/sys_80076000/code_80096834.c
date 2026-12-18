@@ -3,7 +3,7 @@
 
 #include <ultra64.h>
 #include "span_1000/code_80094704.h"
-int func_80096834(s32 arg0) {
+int controllerButtonsAllHeld(s32 arg0) {
     return (D_802E17D8[D_802E17A8[arg0]].buttons & 0xF) == 0xF;
 }
 
@@ -30,9 +30,9 @@ INCLUDE_ASM("span_1000", controllerReadRaw);
 #endif
 #include "shared/bt_span_1000_code_80094704.h"
 #include "shared/bt_span_1000_code_800a8940.h"
-/* func_800968FC -- forwards its two arguments to func_800A8EF8 with the second repeated and a zero fourth. */
+/* audioPlayerCallForwardA8EF8 -- forwards its two arguments to func_800A8EF8 with the second repeated and a zero fourth. */
 
-void func_800968FC(int a, int b) {
+void audioPlayerCallForwardA8EF8(int a, int b) {
     func_800A8EF8(a, b, b, 0);
 }
 

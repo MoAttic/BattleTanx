@@ -2012,3 +2012,1558 @@ to = "aiSelectRule80137648"
 op = "name"
 from = "func_800EC05C"
 to = "aiSelectRule80137670"
+
+[[step]]
+op = "name"
+from = "func_80077AD0"
+to = "bootCreateQueueAndRunMain"
+
+[[step]]
+op = "name"
+from = "func_800786B0"
+to = "cameraSetTargetOffset"
+
+[[step]]
+op = "name"
+from = "func_80078F60"
+to = "scratchBufferGet"
+
+[[step]]
+op = "name"
+from = "func_8007902C"
+to = "recordResetState1E8"
+
+[[step]]
+op = "name"
+from = "func_800794B4"
+to = "flag801502E0Set"
+
+[[step]]
+op = "name"
+from = "func_800795B0"
+to = "audioSendStartMessage"
+
+[[step]]
+op = "name"
+from = "func_800795E4"
+to = "audioSendReplyMessage"
+
+[[step]]
+op = "name"
+from = "func_8007963C"
+to = "audioInitAfterSlotsEnable"
+
+[[step]]
+op = "name"
+from = "func_8007967C"
+to = "noopStub8007967C"
+
+[[step]]
+op = "name"
+from = "func_80079684"
+to = "noopStub80079684"
+
+[[step]]
+op = "name"
+from = "func_8007968C"
+to = "audioSlotsEnableAll"
+
+[[step]]
+op = "name"
+from = "func_800796B4"
+to = "soundPlayerSelectAndCheck"
+
+[[step]]
+op = "name"
+from = "func_80079B80"
+to = "audioResetEventAndKick"
+
+[[step]]
+op = "name"
+from = "func_80079BB4"
+to = "audioForwardCall80079C20"
+
+[[step]]
+op = "name"
+from = "func_8007A758"
+to = "audioCheckFrameLength"
+
+[[step]]
+op = "name"
+from = "func_8007A79C"
+to = "audioDriverStateInit"
+
+[[step]]
+op = "name"
+from = "func_8007AA70"
+to = "gameFrameRunSteps"
+
+[[step]]
+op = "name"
+from = "func_8007AAA0"
+to = "gameModeGet"
+
+[[step]]
+op = "name"
+from = "func_8007AAC0"
+to = "gameStateValue204Get"
+
+[[step]]
+op = "name"
+from = "func_8007AAE4"
+to = "value80134E5CGet"
+
+[[step]]
+op = "name"
+from = "func_8007B268"
+to = "value801257A0Get"
+
+[[step]]
+op = "name"
+from = "func_8007C298"
+to = "noopStub8007C298"
+
+[[step]]
+op = "name"
+from = "func_8007C33C"
+to = "returnEleven"
+
+[[step]]
+op = "name"
+from = "func_8007C678"
+to = "cameraResetForPlayer0"
+
+[[step]]
+op = "name"
+from = "func_8007C6C4"
+to = "flag80125780Set"
+
+[[step]]
+op = "name"
+from = "func_8007C6D8"
+to = "gameStateModeIs3To6"
+
+[[step]]
+op = "name"
+from = "func_8007C700"
+to = "gameStateModeIs3To7"
+
+[[step]]
+op = "name"
+from = "func_8007C728"
+to = "gameStateModeIsInGroup"
+
+[[step]]
+op = "name"
+from = "func_8007F030"
+to = "frameListsOffsetD8Get"
+
+[[step]]
+op = "name"
+from = "func_8008054C"
+to = "colorSet801257F0"
+
+[[step]]
+op = "name"
+from = "func_800805C0"
+to = "bufferD801B6C20Get"
+
+[[step]]
+op = "name"
+from = "func_800805D0"
+to = "returnConst12320"
+
+[[step]]
+op = "name"
+from = "func_80081A30"
+to = "value80125854Get"
+
+[[step]]
+op = "name"
+from = "func_80081A40"
+to = "value80125854Set"
+
+[[step]]
+op = "name"
+from = "func_80081AC0"
+to = "value80125850Get"
+
+[[step]]
+op = "name"
+from = "func_80085460"
+to = "noopStub80085460"
+
+[[step]]
+op = "name"
+from = "func_80085468"
+to = "noopStub80085468"
+
+[[step]]
+op = "name"
+from = "func_80086B20"
+to = "busyLoopCount"
+
+[[step]]
+op = "name"
+from = "func_8008ADE0"
+to = "effectKindUsesDefault"
+
+[[step]]
+op = "name"
+from = "func_8008C2DC"
+to = "value802C13F0Set"
+
+[[step]]
+op = "name"
+from = "func_8008CE74"
+to = "effectContactCancel"
+
+[[step]]
+op = "name"
+from = "func_8008CE9C"
+to = "effectEventContactCancel"
+
+[[step]]
+op = "name"
+from = "func_80090EE0"
+to = "stringBuffer802D5BA0Clear"
+
+[[step]]
+op = "name"
+from = "func_800917C4"
+to = "recordCopyUnk8UnkA"
+
+[[step]]
+op = "name"
+from = "func_80091D04"
+to = "effectFinishReturn2"
+
+[[step]]
+op = "name"
+from = "func_80093D30"
+to = "values80125D40Clear"
+
+[[step]]
+op = "name"
+from = "func_80093EF8"
+to = "effectReleaseChild"
+
+[[step]]
+op = "name"
+from = "func_80093F34"
+to = "noopStub80093F34"
+
+[[step]]
+op = "name"
+from = "func_80096760"
+to = "returnZero80096760"
+
+[[step]]
+op = "name"
+from = "func_80096834"
+to = "controllerButtonsAllHeld"
+
+[[step]]
+op = "name"
+from = "func_800968FC"
+to = "audioPlayerCallForwardA8EF8"
+
+[[step]]
+op = "name"
+from = "func_8009D4B4"
+to = "playerRecordSyncValue450"
+
+[[step]]
+op = "name"
+from = "func_8009E39C"
+to = "memberGetter8009E39C"
+
+[[step]]
+op = "name"
+from = "func_8009EDAC"
+to = "unitContextReleaseSub"
+
+[[step]]
+op = "name"
+from = "func_8009F34C"
+to = "unitCheckValue1CPositive"
+
+[[step]]
+op = "name"
+from = "func_8009F5BC"
+to = "unitReferenceGetPosition"
+
+[[step]]
+op = "name"
+from = "func_800A04F0"
+to = "objectReleaseChild"
+
+[[step]]
+op = "name"
+from = "func_800A0908"
+to = "objectReportPosition"
+
+[[step]]
+op = "name"
+from = "func_800A2A28"
+to = "objectReportValues"
+
+[[step]]
+op = "name"
+from = "func_800A3070"
+to = "playerIndexTablesInit"
+
+[[step]]
+op = "name"
+from = "func_800A4254"
+to = "angleFromTableSigned"
+
+[[step]]
+op = "name"
+from = "func_800A42B0"
+to = "callbackWordValueGet"
+
+[[step]]
+op = "name"
+from = "func_800A42BC"
+to = "valueSetter800A42BC"
+
+[[step]]
+op = "name"
+from = "func_800A42C4"
+to = "callbackWordFlagGet"
+
+[[step]]
+op = "name"
+from = "func_800A4368"
+to = "callbackControlSetFF"
+
+[[step]]
+op = "name"
+from = "func_800A4D34"
+to = "entityResetValueF0SetAnchor"
+
+[[step]]
+op = "name"
+from = "func_800A66B0"
+to = "value802DF34AGet"
+
+[[step]]
+op = "name"
+from = "func_800A66C0"
+to = "noopStub800A66C0"
+
+[[step]]
+op = "name"
+from = "func_800A68C0"
+to = "tableEntry72Get"
+
+[[step]]
+op = "name"
+from = "func_800A68E0"
+to = "value802DF350Clear"
+
+[[step]]
+op = "name"
+from = "func_800A68F0"
+to = "value802DF350Get"
+
+[[step]]
+op = "name"
+from = "func_800A70BC"
+to = "effectKind15Update"
+
+[[step]]
+op = "name"
+from = "func_800A7548"
+to = "noopStub800A7548"
+
+[[step]]
+op = "name"
+from = "func_800A75EC"
+to = "effectInhibitCheck"
+
+[[step]]
+op = "name"
+from = "func_800A7614"
+to = "effectInhibitEventCheck"
+
+[[step]]
+op = "name"
+from = "func_800A7650"
+to = "matrixIdentity"
+
+[[step]]
+op = "name"
+from = "func_800A76A0"
+to = "vec3CopyToUnk30"
+
+[[step]]
+op = "name"
+from = "func_800A77D4"
+to = "matrixSetYRotationTranslation"
+
+[[step]]
+op = "name"
+from = "func_800A81F0"
+to = "matrixTranspose3x3"
+
+[[step]]
+op = "name"
+from = "func_800A8E9C"
+to = "controllerSendWakeMessage"
+
+[[step]]
+op = "name"
+from = "func_800A8ECC"
+to = "flag802E17D0Set"
+
+[[step]]
+op = "name"
+from = "func_800A8EE0"
+to = "flag802E17D0WaitClear"
+
+[[step]]
+op = "name"
+from = "func_800AB15C"
+to = "frameAllocateSlot"
+
+[[step]]
+op = "name"
+from = "func_800AB200"
+to = "noopStub800AB200"
+
+[[step]]
+op = "name"
+from = "func_800AB208"
+to = "frameOverlaySetAlphaDither"
+
+[[step]]
+op = "name"
+from = "func_800ABF1C"
+to = "soundPlaySlot26"
+
+[[step]]
+op = "name"
+from = "func_800ABF40"
+to = "soundSlot26Volume4AAA"
+
+[[step]]
+op = "name"
+from = "func_800ABF70"
+to = "soundSlot26Volume6200"
+
+[[step]]
+op = "name"
+from = "func_800ABFA0"
+to = "noopStub800ABFA0"
+
+[[step]]
+op = "name"
+from = "func_800ABFB0"
+to = "menuCallSceneInit1"
+
+[[step]]
+op = "name"
+from = "func_800AC2D0"
+to = "value803276E0Clear"
+
+[[step]]
+op = "name"
+from = "func_800B87F4"
+to = "noopStub800B87F4"
+
+[[step]]
+op = "name"
+from = "func_800B9C34"
+to = "soundStartWithVolumeB9C34"
+
+[[step]]
+op = "name"
+from = "func_800B9C80"
+to = "menuValuesReset800B9C80"
+
+[[step]]
+op = "name"
+from = "func_800BD1F0"
+to = "menuValuesReset800BD1F0"
+
+[[step]]
+op = "name"
+from = "func_800C0880"
+to = "menuValuesReset800C0880"
+
+[[step]]
+op = "name"
+from = "func_800C36E8"
+to = "menuReadConfirmButtons"
+
+[[step]]
+op = "name"
+from = "func_800C3EA4"
+to = "soundStartWithVolumeC3EA4"
+
+[[step]]
+op = "name"
+from = "func_800C3EF0"
+to = "value80327E50Clear"
+
+[[step]]
+op = "name"
+from = "func_800C4DFC"
+to = "menuReadConfirmButtonsB"
+
+[[step]]
+op = "name"
+from = "func_800C5B64"
+to = "menuReadAnyButton"
+
+[[step]]
+op = "name"
+from = "func_800D153C"
+to = "menuDrawLabel800D153C"
+
+[[step]]
+op = "name"
+from = "func_800D158C"
+to = "menuDrawLabel800D158C"
+
+[[step]]
+op = "name"
+from = "func_800D15DC"
+to = "menuDrawLabel800D15DC"
+
+[[step]]
+op = "name"
+from = "func_800D162C"
+to = "menuDrawLabel800D162C"
+
+[[step]]
+op = "name"
+from = "func_800D167C"
+to = "menuDrawLabel800D167C"
+
+[[step]]
+op = "name"
+from = "func_800D16CC"
+to = "menuDrawLabel800D16CC"
+
+[[step]]
+op = "name"
+from = "func_800D171C"
+to = "menuDrawLabel800D171C"
+
+[[step]]
+op = "name"
+from = "func_800D17D4"
+to = "menuDrawLabel800D17D4"
+
+[[step]]
+op = "name"
+from = "func_800D1824"
+to = "menuDrawLabel800D1824"
+
+[[step]]
+op = "name"
+from = "func_800D1874"
+to = "menuDrawLabel800D1874"
+
+[[step]]
+op = "name"
+from = "func_800D3A7C"
+to = "menuSetListBounds"
+
+[[step]]
+op = "name"
+from = "func_800D3C84"
+to = "menuDrawNumber"
+
+[[step]]
+op = "name"
+from = "func_800D3CD4"
+to = "menuDrawLabel800D3CD4"
+
+[[step]]
+op = "name"
+from = "func_800D68D0"
+to = "menuSelectionReset"
+
+[[step]]
+op = "name"
+from = "func_800D9024"
+to = "menuCountDistinctSlots"
+
+[[step]]
+op = "name"
+from = "func_800DD200"
+to = "bitsToggleStride"
+
+[[step]]
+op = "name"
+from = "func_800DD9E8"
+to = "stateCompleteResult"
+
+[[step]]
+op = "name"
+from = "func_800DDA00"
+to = "noopStub800DDA00"
+
+[[step]]
+op = "name"
+from = "func_800DDB94"
+to = "counterNextId"
+
+[[step]]
+op = "name"
+from = "func_800DDC3C"
+to = "forwardCallEC644"
+
+[[step]]
+op = "name"
+from = "func_800DE098"
+to = "u16QueueRemoveLast"
+
+[[step]]
+op = "name"
+from = "func_800DEC04"
+to = "bufferClearBB8"
+
+[[step]]
+op = "name"
+from = "func_800E4D2C"
+to = "fieldsClearFive"
+
+[[step]]
+op = "name"
+from = "func_800E5198"
+to = "noopStub800E5198"
+
+[[step]]
+op = "name"
+from = "func_800E51B8"
+to = "noopStub800E51B8"
+
+[[step]]
+op = "name"
+from = "func_800E566C"
+to = "recordClearSixFields"
+
+[[step]]
+op = "name"
+from = "func_800E5688"
+to = "unitPairingInit"
+
+[[step]]
+op = "name"
+from = "func_800E5A70"
+to = "aiOpBoostParameter1002"
+
+[[step]]
+op = "name"
+from = "func_800E6970"
+to = "aiOpSelectObjectiveForOwner"
+
+[[step]]
+op = "name"
+from = "func_800E69A4"
+to = "aiOpSelectObjectiveFromContext"
+
+[[step]]
+op = "name"
+from = "func_800E6A30"
+to = "aiOpSelectTargetFromUnit"
+
+[[step]]
+op = "name"
+from = "func_800E6A70"
+to = "aiOpDoNothing6A70"
+
+[[step]]
+op = "name"
+from = "func_800E6A78"
+to = "aiOpSetSegmentToOrigin"
+
+[[step]]
+op = "name"
+from = "func_800E6B14"
+to = "aiOpUpdateSelectionOffset18"
+
+[[step]]
+op = "name"
+from = "func_800E6BBC"
+to = "aiOpSelectObjectiveFromCommand"
+
+[[step]]
+op = "name"
+from = "func_800E6C14"
+to = "aiOpCopyValue20ToPlayer"
+
+[[step]]
+op = "name"
+from = "func_800E6C80"
+to = "aiOpRunUnitRoutine"
+
+[[step]]
+op = "name"
+from = "func_800E6FA0"
+to = "aiOpDoNothing6FA0"
+
+[[step]]
+op = "name"
+from = "func_800E6FA8"
+to = "aiOpDoNothing6FA8"
+
+[[step]]
+op = "name"
+from = "func_800E6FB0"
+to = "aiOpClearParameter1003"
+
+[[step]]
+op = "name"
+from = "func_800E6FD8"
+to = "aiOpRunContextRoutine"
+
+[[step]]
+op = "name"
+from = "func_800E72FC"
+to = "aiOpUnitCall99D90"
+
+[[step]]
+op = "name"
+from = "func_800E7320"
+to = "aiOpSetMode8"
+
+[[step]]
+op = "name"
+from = "func_800E7340"
+to = "aiOpSetMode3"
+
+[[step]]
+op = "name"
+from = "func_800E7360"
+to = "aiOpSetMode2"
+
+[[step]]
+op = "name"
+from = "func_800E73A4"
+to = "aiOpClearUnitChildValue18"
+
+[[step]]
+op = "name"
+from = "func_800E73BC"
+to = "aiOpRunUnitRoutine4494"
+
+[[step]]
+op = "name"
+from = "func_800E7718"
+to = "aiScoreZero7718"
+
+[[step]]
+op = "name"
+from = "func_800E7724"
+to = "aiScoreConstant7724"
+
+[[step]]
+op = "name"
+from = "func_800E7734"
+to = "aiScoreCallF3880"
+
+[[step]]
+op = "name"
+from = "func_800E775C"
+to = "aiScoreResetElapsed"
+
+[[step]]
+op = "name"
+from = "func_800E78BC"
+to = "aiScoreZero78BC"
+
+[[step]]
+op = "name"
+from = "func_800E78C8"
+to = "aiScoreZero78C8"
+
+[[step]]
+op = "name"
+from = "func_800E78D4"
+to = "aiScoreZero78D4"
+
+[[step]]
+op = "name"
+from = "func_800E78E0"
+to = "aiScoreZero78E0"
+
+[[step]]
+op = "name"
+from = "func_800E78EC"
+to = "aiScoreZero78EC"
+
+[[step]]
+op = "name"
+from = "func_800E78F8"
+to = "aiScoreZero78F8"
+
+[[step]]
+op = "name"
+from = "func_800E7904"
+to = "aiScoreZero7904"
+
+[[step]]
+op = "name"
+from = "func_800E7910"
+to = "aiScoreZero7910"
+
+[[step]]
+op = "name"
+from = "func_800E791C"
+to = "aiScoreZero791C"
+
+[[step]]
+op = "name"
+from = "func_800E7928"
+to = "aiScoreZero7928"
+
+[[step]]
+op = "name"
+from = "func_800E837C"
+to = "aiScoreObjectiveMatchesId"
+
+[[step]]
+op = "name"
+from = "func_800E8718"
+to = "aiScoreInvertEval2000"
+
+[[step]]
+op = "name"
+from = "func_800E8740"
+to = "aiScoreInvertEval2001"
+
+[[step]]
+op = "name"
+from = "func_800E8768"
+to = "aiRangeFractionAtTick"
+
+[[step]]
+op = "name"
+from = "func_800E8D14"
+to = "aiScoreUnitKindNot2"
+
+[[step]]
+op = "name"
+from = "func_800E8D3C"
+to = "aiScoreUnitFlag4"
+
+[[step]]
+op = "name"
+from = "func_800E8DAC"
+to = "aiScoreRailProgress"
+
+[[step]]
+op = "name"
+from = "func_800E8E84"
+to = "aiScoreNoLinkedPlayer"
+
+[[step]]
+op = "name"
+from = "func_800E9098"
+to = "aiScoreInvertEval1000"
+
+[[step]]
+op = "name"
+from = "func_800E90C0"
+to = "aiScoreInvertEval1001"
+
+[[step]]
+op = "name"
+from = "func_800E925C"
+to = "aiScoreLinkCountA"
+
+[[step]]
+op = "name"
+from = "func_800E9288"
+to = "aiScoreLinkCountB"
+
+[[step]]
+op = "name"
+from = "func_800E92B8"
+to = "aiScoreLinkCountInverted"
+
+[[step]]
+op = "name"
+from = "func_800E9458"
+to = "aiScoreInvertContext9318"
+
+[[step]]
+op = "name"
+from = "func_800E9538"
+to = "aiScoreUnitCheck2D40"
+
+[[step]]
+op = "name"
+from = "func_800E9570"
+to = "aiScoreUnitCheck2D40Inverted"
+
+[[step]]
+op = "name"
+from = "func_800E9854"
+to = "aiStoreFloatGet"
+
+[[step]]
+op = "name"
+from = "func_800E9A20"
+to = "aiScoreReturnZero9A20"
+
+[[step]]
+op = "name"
+from = "func_800E9A28"
+to = "aiScoreReturnZero9A28"
+
+[[step]]
+op = "name"
+from = "func_800E9A30"
+to = "aiScoreSamePlay"
+
+[[step]]
+op = "name"
+from = "func_800E9A54"
+to = "aiScoreSamePlayOrFlag4"
+
+[[step]]
+op = "name"
+from = "func_800E9D30"
+to = "aiScoreSamePlayState2"
+
+[[step]]
+op = "name"
+from = "func_800E9D80"
+to = "aiScoreSamePlayConstant"
+
+[[step]]
+op = "name"
+from = "func_800EA1B0"
+to = "slotClear"
+
+[[step]]
+op = "name"
+from = "func_800EA1B8"
+to = "callbackStackPush"
+
+[[step]]
+op = "name"
+from = "func_800EA1EC"
+to = "counterDecrement"
+
+[[step]]
+op = "name"
+from = "func_800EABB0"
+to = "aiOpSelectRuleStatusTicks"
+
+[[step]]
+op = "name"
+from = "func_800EABFC"
+to = "aiOpSetRailSpeed02"
+
+[[step]]
+op = "name"
+from = "func_800EAC48"
+to = "aiOpSelectRule135DB4"
+
+[[step]]
+op = "name"
+from = "func_800EAC80"
+to = "aiOpSetRailSpeedDefault"
+
+[[step]]
+op = "name"
+from = "func_800EACB4"
+to = "aiOpSelectRule135DDC"
+
+[[step]]
+op = "name"
+from = "func_800EACEC"
+to = "aiOpPushParam4"
+
+[[step]]
+op = "name"
+from = "func_800EB360"
+to = "aiOpSelectObjectiveAndRun"
+
+[[step]]
+op = "name"
+from = "func_800EB3BC"
+to = "aiOpResetPathFlagPlayerB3BC"
+
+[[step]]
+op = "name"
+from = "func_800EB440"
+to = "aiOpClearParam1003ResetPathUpdate"
+
+[[step]]
+op = "name"
+from = "func_800EB4A4"
+to = "aiOpPushParam5"
+
+[[step]]
+op = "name"
+from = "func_800EB4E4"
+to = "aiOpRunContextRoutineB4E4"
+
+[[step]]
+op = "name"
+from = "func_800EB504"
+to = "aiOpClearStatusTicksAndSelection"
+
+[[step]]
+op = "name"
+from = "func_800EB554"
+to = "aiOpSetUnitStatus100"
+
+[[step]]
+op = "name"
+from = "func_800EB5A0"
+to = "aiOpSelectObjectiveForOwnerB5A0"
+
+[[step]]
+op = "name"
+from = "func_800EB668"
+to = "aiOpResetPathFlagPlayerB668"
+
+[[step]]
+op = "name"
+from = "func_800EB69C"
+to = "aiOpFlagPlayerSelectRule136774"
+
+[[step]]
+op = "name"
+from = "func_800EB6D4"
+to = "aiOpPushParam2AndRun"
+
+[[step]]
+op = "name"
+from = "func_800EB71C"
+to = "aiOpPushParam3AndRunB71C"
+
+[[step]]
+op = "name"
+from = "func_800EB764"
+to = "aiOpPushParam1AndRunB764"
+
+[[step]]
+op = "name"
+from = "func_800EB840"
+to = "aiOpPushParam1AndRunB840"
+
+[[step]]
+op = "name"
+from = "func_800EB8B0"
+to = "aiOpPushParam3AndRunB8B0"
+
+[[step]]
+op = "name"
+from = "func_800EB920"
+to = "aiOpSetObjective0"
+
+[[step]]
+op = "name"
+from = "func_800EB990"
+to = "aiOpSetObjective1"
+
+[[step]]
+op = "name"
+from = "func_800EBA00"
+to = "aiOpSetObjective2"
+
+[[step]]
+op = "name"
+from = "func_800EBA70"
+to = "aiOpSetObjective3"
+
+[[step]]
+op = "name"
+from = "func_800EBB80"
+to = "aiOpClearDeadlineAndRun"
+
+[[step]]
+op = "name"
+from = "func_800EBBB4"
+to = "aiOpDoNothingBBB4"
+
+[[step]]
+op = "name"
+from = "func_800EBBBC"
+to = "aiOpPushParam6"
+
+[[step]]
+op = "name"
+from = "func_800EBBFC"
+to = "aiOpRunContextRoutineBBFC"
+
+[[step]]
+op = "name"
+from = "func_800EBCE4"
+to = "aiOpCopyFlagInvertedBCE4"
+
+[[step]]
+op = "name"
+from = "func_800EBD2C"
+to = "aiOpCopyFlagBD2C"
+
+[[step]]
+op = "name"
+from = "func_800EBD74"
+to = "aiOpSetRailSpeedZeroBD74"
+
+[[step]]
+op = "name"
+from = "func_800EBDDC"
+to = "aiOpCopyFlagInvertedBDDC"
+
+[[step]]
+op = "name"
+from = "func_800EBE24"
+to = "aiOpCopyFlagBE24"
+
+[[step]]
+op = "name"
+from = "func_800EBE6C"
+to = "aiOpSetRailSpeedZeroBE6C"
+
+[[step]]
+op = "name"
+from = "func_800EBFF4"
+to = "aiOpClearSelectionBFF4"
+
+[[step]]
+op = "name"
+from = "func_800EC03C"
+to = "aiOpRunRoutine6B3C"
+
+[[step]]
+op = "name"
+from = "func_800EC084"
+to = "aiOpClearStatusTicksAndSelectionC084"
+
+[[step]]
+op = "name"
+from = "func_800EC1D0"
+to = "aiOpPushParam1AndRunC1D0"
+
+[[step]]
+op = "name"
+from = "func_800EC314"
+to = "aiOpPushParam1AndRunC314"
+
+[[step]]
+op = "name"
+from = "func_800EC35C"
+to = "aiOpSelectObjectiveFromContextC35C"
+
+[[step]]
+op = "name"
+from = "func_800EC380"
+to = "gameModeSet80137904"
+
+[[step]]
+op = "name"
+from = "func_800EC390"
+to = "gameModeIsRaceKind"
+
+[[step]]
+op = "name"
+from = "func_800EC3D0"
+to = "gameModeIsActive"
+
+[[step]]
+op = "name"
+from = "func_800EC3F0"
+to = "gameModeTableGet"
+
+[[step]]
+op = "name"
+from = "func_800EC644"
+to = "value80137900Get"
+
+[[step]]
+op = "name"
+from = "func_800EC654"
+to = "value80137900Doubled"
+
+[[step]]
+op = "name"
+from = "func_800EC6BC"
+to = "offsetForKind"
+
+[[step]]
+op = "name"
+from = "func_800EC700"
+to = "tableEntryOrNull8033B61C"
+
+[[step]]
+op = "name"
+from = "func_800ECB34"
+to = "timerReset8033B628"
+
+[[step]]
+op = "name"
+from = "func_800ECB68"
+to = "tableEntryOrNull8033B610"
+
+[[step]]
+op = "name"
+from = "func_800ECB98"
+to = "value80137908Get"
+
+[[step]]
+op = "name"
+from = "func_800ED358"
+to = "effectReportValues"
+
+[[step]]
+op = "name"
+from = "func_800EDA98"
+to = "objectAgeAtLeast"
+
+[[step]]
+op = "name"
+from = "func_800EDAAC"
+to = "soundSetVolume100Return1"
+
+[[step]]
+op = "name"
+from = "func_800EDADC"
+to = "pointInitLoop"
+
+[[step]]
+op = "name"
+from = "func_800EE4BC"
+to = "values8033B630Clear"
+
+[[step]]
+op = "name"
+from = "func_800EF11C"
+to = "effectStartKind23Return1"
+
+[[step]]
+op = "name"
+from = "func_800EF144"
+to = "effectStartKind20Return1"
+
+[[step]]
+op = "name"
+from = "func_800EFCA8"
+to = "effectReportValuesEFCA8"
+
+[[step]]
+op = "name"
+from = "func_800F2120"
+to = "callbackStateClear"
+
+[[step]]
+op = "name"
+from = "func_800F3BA8"
+to = "angleFromRadiansShifted"
+
+[[step]]
+op = "name"
+from = "func_800F5850"
+to = "tableSearch8035DC00"
+
+[[step]]
+op = "name"
+from = "func_800F58A0"
+to = "tableSearch8035E0F0"
+
+[[step]]
+op = "name"
+from = "func_8010527C"
+to = "value801416F0SetFA"
+
+[[step]]
+op = "name"
+from = "func_801054C0"
+to = "value803B75ACSet"
+
+[[step]]
+op = "name"
+from = "func_801054D0"
+to = "value803B75A9Set"
+
+[[step]]
+op = "name"
+from = "func_801054E0"
+to = "tableSelectIndex"
+
+[[step]]
+op = "name"
+from = "func_80106B28"
+to = "displayListEndAndCall"
+
+[[step]]
+op = "name"
+from = "func_80106C9C"
+to = "modeFlagsSet"
+
+[[step]]
+op = "name"
+from = "func_80106CCC"
+to = "modeFlagsClear"
+
+[[step]]
+op = "name"
+from = "func_80106D00"
+to = "returnMinusOne6D00"
+
+[[step]]
+op = "name"
+from = "func_80106D08"
+to = "noopStub80106D08"
+
+[[step]]
+op = "name"
+from = "func_80106D10"
+to = "returnZero6D10"
+
+[[step]]
+op = "name"
+from = "func_80107168"
+to = "returnMinusOne7168"
+
+[[step]]
+op = "name"
+from = "func_80107704"
+to = "noopStub80107704"
+
+[[step]]
+op = "name"
+from = "func_8010770C"
+to = "recordCallIfValid"
+
+[[step]]
+op = "name"
+from = "func_80109354"
+to = "recordSetThree"
+
+[[step]]
+op = "name"
+from = "func_8010BC08"
+to = "noopStub8010BC08"
+
+[[step]]
+op = "name"
+from = "func_8010CB4C"
+to = "unitCancelValue1C"
+
+[[step]]
+op = "name"
+from = "func_8010D984"
+to = "counter803C4D70Increment"
+
+[[step]]
+op = "name"
+from = "func_8010D9A0"
+to = "counter803C4D70Clear"
+
+[[step]]
+op = "name"
+from = "func_8010DD94"
+to = "effectForwardCall8B89C"
+
+[[step]]
+op = "name"
+from = "func_8011D6D0"
+to = "slotClearD6D0"
+
+[[step]]
+op = "name"
+from = "func_8011DC00"
+to = "noopStub8011DC00"
+
+[[step]]
+op = "name"
+from = "func_8011DD40"
+to = "noopStub8011DD40"
+
+[[step]]
+op = "name"
+from = "func_8011E3F0"
+to = "audioCallbackRecordInit"
+
+[[step]]
+op = "name"
+from = "func_8011F7F0"
+to = "callbackRecordSetup"
+
+[[step]]
+op = "name"
+from = "func_80120360"
+to = "audioBufferListAppend"
+
+[[step]]
+op = "name"
+from = "func_80121400"
+to = "filterSetParameter"
+
+[[step]]
+op = "name"
+from = "func_80123978"
+to = "noopStub80123978"
+
+[[step]]
+op = "name"
+from = "func_80079AB4"
+to = "soundPlaySlotWithVolume"
+
+[[step]]
+op = "name"
+from = "func_8008332C"
+to = "pointInsideRadius"
+
+[[step]]
+op = "name"
+from = "func_80085D84"
+to = "pointInsideBounds"
+
+[[step]]
+op = "name"
+from = "func_80088004"
+to = "tableFindIndexById9370"
+
+[[step]]
+op = "name"
+from = "func_8008805C"
+to = "tableFindIndexByKeyA378"
+
+[[step]]
+op = "name"
+from = "func_8008CED0"
+to = "sceneTableEntryResolve"
+
+[[step]]
+op = "name"
+from = "func_8008E1BC"
+to = "recordBuildRotationMatrix"
+
+[[step]]
+op = "name"
+from = "func_8008E228"
+to = "recordBuildRotationMatrixIfEnabled"
+
+[[step]]
+op = "name"
+from = "func_80090F10"
+to = "weightedRandomIndex"
+
+[[step]]
+op = "name"
+from = "func_80091CA4"
+to = "effectKind13Create"
+
+[[step]]
+op = "name"
+from = "func_80091D10"
+to = "sceneStartEffectFromRecord"
+
+[[step]]
+op = "name"
+from = "func_80095EAC"
+to = "lookupAndResolveEntry"
+
+[[step]]
+op = "name"
+from = "func_80096FC8"
+to = "viewObjectIsSelectable"
+
+[[step]]
+op = "name"
+from = "func_80098780"
+to = "playerAdvanceSlot474"
+
+[[step]]
+op = "name"
+from = "func_8009F100"
+to = "unitApplyDamageEvent"
+
+[[step]]
+op = "name"
+from = "func_8009F8EC"
+to = "unitClampValues3E0And3E4"
+
+[[step]]
+op = "name"
+from = "func_8009FB8C"
+to = "unitIsIdleLongEnough"
+
+[[step]]
+op = "name"
+from = "func_800A052C"
+to = "shotEffectSoundForKind"
+
+[[step]]
+op = "name"
+from = "func_800A4A00"
+to = "unitResolveTargetRoute"
+
+[[step]]
+op = "name"
+from = "func_800A5CD0"
+to = "squadCountActiveUnits"
+
+[[step]]
+op = "name"
+from = "func_800A5D5C"
+to = "playerSumValues22And208"
+
+[[step]]
+op = "name"
+from = "func_800A6900"
+to = "effectKind15Expire"
+
+[[step]]
+op = "name"
+from = "func_800A72C8"
+to = "unitReleaseEffectChain"
+
+[[step]]
+op = "name"
+from = "func_800A7328"
+to = "effectCheckStateAndReport"
+
+[[step]]
+op = "name"
+from = "func_800A739C"
+to = "effectCheckStateAndReportB"
+
+[[step]]
+op = "name"
+from = "func_800A76BC"
+to = "matrixSetYRotationScaled"
+
+[[step]]
+op = "name"
+from = "func_800A7ECC"
+to = "matrixScaleRotationPart"
+
+[[step]]
+op = "name"
+from = "func_800A823C"
+to = "matrixScaleRows"
+
+[[step]]
+op = "name"
+from = "func_800A8FB8"
+to = "controllerMarkSlotConnected"
+
+[[step]]
+op = "name"
+from = "func_800A933C"
+to = "controllerCheckAllStillPresent"
+
+[[step]]
+op = "name"
+from = "func_800A93C8"
+to = "controllerRefreshPresence"
+
+[[step]]
+op = "name"
+from = "func_800A942C"
+to = "controllerFirstConnectedIndex"

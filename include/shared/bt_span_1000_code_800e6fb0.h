@@ -11,7 +11,7 @@
 
 
 
-extern float func_800E7718(void);
+extern float aiScoreZero7718(void);
 
 
 
@@ -62,7 +62,7 @@ extern float func_800E7718(void);
 
 
 
-extern float func_800E78BC(void);
+extern float aiScoreZero78BC(void);
 
 
 

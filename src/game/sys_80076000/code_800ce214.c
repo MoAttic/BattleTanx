@@ -28,11 +28,11 @@ s32 func_800CE214(void)
     delta = 0;
     if (buttons & 1) {
         delta = -1;
-        func_800ABF40();
+        soundSlot26Volume4AAA();
     }
     if (buttons & 8) {
         delta++;
-        func_800ABF40();
+        soundSlot26Volume4AAA();
     }
     D_80134E60 += delta;
     if (D_80134E60 < 0) {
@@ -44,11 +44,11 @@ s32 func_800CE214(void)
     delta = 0;
     if (buttons & 2) {
         delta = -1;
-        func_800ABF70();
+        soundSlot26Volume6200();
     }
     if (buttons & 4) {
         delta++;
-        func_800ABF70();
+        soundSlot26Volume6200();
     }
     switch (D_80134E60) {
     case 0:
@@ -151,7 +151,7 @@ void func_800CE554(void) {
     pakDrawPanel(3, left + 53, 22, 213, 29, D_auto_80073B80);
     func_8010698C((Unknown800AB128 **)&D_803276D4);
     textSetColor(255, 80, 0, 255);
-    func_801054E0(3);
+    tableSelectIndex(3);
     textSetScale(D_auto_80073B80, D_auto_80073B80);
     textSetPosition(0, 85);
     switch (D_auto_80328170) {
@@ -305,8 +305,8 @@ s32 func_800CEE2C(void) {
         }
     }
     do {
-        func_800A8ECC();
-        func_800A8EE0();
+        flag802E17D0Set();
+        flag802E17D0WaitClear();
         action = func_800CF4C0();
         func_8007D850();
         D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
@@ -314,7 +314,7 @@ s32 func_800CEE2C(void) {
         gSPEndDisplayList(D_803276D4++);
         frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
         D_803276D8 = (D_803276D8 + 1) % 3;
-        func_8007968C();
+        audioSlotsEnableAll();
         func_8007D998();
     } while (!action);
     switch (action) {
@@ -334,7 +334,7 @@ s32 func_800CF374(void) {
     s32 temp_v0_2;
     s32 temp_v0_3;
 
-    temp_v0 = func_800A942C();
+    temp_v0 = controllerFirstConnectedIndex();
     D_8032815C = temp_v0;
     if (temp_v0 != 0) {
         temp_v0_2 = func_800A9484(temp_v0);
@@ -435,7 +435,7 @@ s32 func_800CF4C0(void) {
         }
         var_v0 = 0;
         if (temp_v0 & 0x10) {
-            temp_v0_2 = func_800A942C();
+            temp_v0_2 = controllerFirstConnectedIndex();
             D_8032815C = temp_v0_2;
             if (temp_v0_2 != 0) {
                 temp_v0_3 = func_800A9484(temp_v0_2);
@@ -471,7 +471,7 @@ block_120:
             var_v0 = 0;
             if (temp_v0 & 0x10) {
                 func_800A9AB0(D_8032815C);
-                temp_v0_5 = func_800A942C();
+                temp_v0_5 = controllerFirstConnectedIndex();
                 D_8032815C = temp_v0_5;
                 if (temp_v0_5 != 0) {
                     temp_v0_6 = func_800A9484(temp_v0_5);
@@ -509,7 +509,7 @@ block_99:
         if (!(temp_v0 & 0x20)) {
             var_v0 = 0;
             if (temp_v0 & 0x10) {
-                temp_v0_8 = func_800A942C();
+                temp_v0_8 = controllerFirstConnectedIndex();
                 D_8032815C = temp_v0_8;
                 if (temp_v0_8 != 0) {
                     temp_v0_9 = func_800A9484(temp_v0_8);
@@ -550,7 +550,7 @@ block_119:
         }
         var_v0 = 0;
         if (temp_v0 & 0x10) {
-            temp_v0_11 = func_800A942C();
+            temp_v0_11 = controllerFirstConnectedIndex();
             D_8032815C = temp_v0_11;
             if (temp_v0_11 != 0) {
                 temp_v0_12 = func_800A9484(temp_v0_11);
@@ -612,7 +612,7 @@ block_43:
                 goto block_120;
             }
             D_auto_80328170 = 0;
-            temp_v0_15 = func_800A942C();
+            temp_v0_15 = controllerFirstConnectedIndex();
             D_8032815C = temp_v0_15;
             if (temp_v0_15 != 0) {
                 temp_v0_16 = func_800A9484(temp_v0_15);
@@ -674,7 +674,7 @@ block_63:
                 var_s1 = 5;
                 goto block_120;
             }
-            temp_v0_19 = func_800A942C();
+            temp_v0_19 = controllerFirstConnectedIndex();
             D_8032815C = temp_v0_19;
             if (temp_v0_19 != 0) {
                 temp_v0_20 = func_800A9484(temp_v0_19);
@@ -710,7 +710,7 @@ block_81:
                 temp_v0_22 = func_800A96CC(D_8032815C, &D_8032816C);
                 D_80328160 = temp_v0_22;
                 if ((temp_v0_22 == 0) && (temp_v0_23 = func_800A9920(D_8032815C, D_8032816C, &D_auto_80328180), D_80328160 = temp_v0_23, (temp_v0_23 == 0))) {
-                    temp_v0_24 = func_800A942C();
+                    temp_v0_24 = controllerFirstConnectedIndex();
                     D_8032815C = temp_v0_24;
                     if (temp_v0_24 != 0) {
                         temp_v0_25 = func_800A9484(temp_v0_24);
@@ -746,7 +746,7 @@ block_94:
     case 3:
         if (temp_v0 & 0x10) {
             func_800A90E0();
-            var_v0_2 = func_800A942C();
+            var_v0_2 = controllerFirstConnectedIndex();
             D_8032815C = var_v0_2;
             if (var_v0_2 != 0) {
 block_110:
@@ -801,7 +801,7 @@ block_116:
     case 2:
         if (temp_v0 & 0x10) {
             func_800A90E0();
-            var_v0_2 = func_800A942C();
+            var_v0_2 = controllerFirstConnectedIndex();
             D_8032815C = var_v0_2;
             if (var_v0_2 != 0) {
                 goto block_110;
@@ -844,7 +844,7 @@ void func_800CFEB0(u8 highlight) {
         D_80328159--;
     }
     func_8010698C((Unknown800AB128 **)&D_803276D4);
-    func_801054E0(1);
+    tableSelectIndex(1);
     textSetPosition(x + 259, 141);
     textDrawString((s32 *)&D_803276D4, D_80073C48);
     textSetPosition(x + 240, 210);
@@ -907,7 +907,7 @@ s32 func_800D0690(void) {
     s32 temp_v0_2;
     s32 temp_v0_3;
 
-    temp_v0 = func_800A942C();
+    temp_v0 = controllerFirstConnectedIndex();
     D_8032815C = temp_v0;
     if (temp_v0 != 0) {
         temp_v0_2 = func_800A9484(temp_v0);
@@ -1045,7 +1045,7 @@ s32 func_800D0994(void) {
     s32 temp_v0_3;
     s32 var_a3;
 
-    temp_v0 = func_800A942C();
+    temp_v0 = controllerFirstConnectedIndex();
     D_8032815C = temp_v0;
     if (temp_v0 != 0) {
         temp_v0_2 = func_800A9484(temp_v0);
@@ -1124,7 +1124,7 @@ s32 func_800D0BD4(void) {
     s32 temp_v0_2;
     s32 temp_v0_3;
 
-    temp_v0 = func_800A942C();
+    temp_v0 = controllerFirstConnectedIndex();
     D_8032815C = temp_v0;
     if (temp_v0 != 0) {
         temp_v0_2 = func_800A9484(temp_v0);

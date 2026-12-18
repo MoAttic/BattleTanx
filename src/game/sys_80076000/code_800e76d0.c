@@ -51,22 +51,22 @@ INCLUDE_RODATA("span_1000", D_800747A4);
 
               /* size 0x0 */
 
-f32 func_800E7718(void) {
+f32 aiScoreZero7718(void) {
     return 0.0f;
 }
 
-f32 func_800E7724(void) {
+f32 aiScoreConstant7724(void) {
     return D_8007471C;
 }
 
-void func_800E7734(void) {
+void aiScoreCallF3880(void) {
     func_800F3880(D_80074720);
 }
 
 #include "game/sys_80076000.h"
 
 
-void func_800E775C(void) {
+void aiScoreResetElapsed(void) {
     aiScoreElapsedSince(0);
 }
 
@@ -120,55 +120,55 @@ f32 aiScoreVisibleUnit(u16 index) {
 
               /* size 0x0 */
 
-f32 func_800E78BC(void) {
+f32 aiScoreZero78BC(void) {
     return 0.0f;
 }
 
-f32 func_800E78C8(void) {
+f32 aiScoreZero78C8(void) {
     return 0.0f;
 }
 
-f32 func_800E78D4(void) {
+f32 aiScoreZero78D4(void) {
     return 0.0f;
 }
 
-f32 func_800E78E0(void) {
-    return 0.0f;
-}
-
-              /* size 0x0 */
-
-f32 func_800E78EC(void) {
+f32 aiScoreZero78E0(void) {
     return 0.0f;
 }
 
               /* size 0x0 */
 
-f32 func_800E78F8(void) {
+f32 aiScoreZero78EC(void) {
     return 0.0f;
 }
 
               /* size 0x0 */
 
-f32 func_800E7904(void) {
+f32 aiScoreZero78F8(void) {
     return 0.0f;
 }
 
               /* size 0x0 */
 
-f32 func_800E7910(void) {
+f32 aiScoreZero7904(void) {
     return 0.0f;
 }
 
               /* size 0x0 */
 
-f32 func_800E791C(void) {
+f32 aiScoreZero7910(void) {
     return 0.0f;
 }
 
               /* size 0x0 */
 
-f32 func_800E7928(void) {
+f32 aiScoreZero791C(void) {
+    return 0.0f;
+}
+
+              /* size 0x0 */
+
+f32 aiScoreZero7928(void) {
     return 0.0f;
 }
 
@@ -551,7 +551,7 @@ done:
 
 #include "game/ai_commands.h"
 
-f32 func_800E837C(AiUnitContext *context, u16 id) {
+f32 aiScoreObjectiveMatchesId(AiUnitContext *context, u16 id) {
     f32 score = D_80074778;
 
     if (context->player->objectiveId != id) {

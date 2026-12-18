@@ -376,7 +376,7 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
         }
         if (var_v0 != 0) {
             primary = 0;
-            if (func_8007C6D8() == 0) {
+            if (gameStateModeIs3To6() == 0) {
                 temp_s2 = unit->value374;
                 var_f20 = D_auto_8007450C;
                 var_s0 = 0;
@@ -556,7 +556,7 @@ void func_800E26DC(CombatUnit *unit, u8 mode) {
         if (previous == 1 && !(unit->flags & 4)) {
             func_800E9894(&context, findUnitMemberId(unit));
             func_800EA1FC(&context, 0);
-            func_800EA1B8(context.value10, 0xB);
+            callbackStackPush(context.value10, 0xB);
         }
     } else {
         unit->value40A = 0x10;

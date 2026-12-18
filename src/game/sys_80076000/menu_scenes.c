@@ -5,7 +5,7 @@
 #include <ultra64.h>
 #include "span_1000/code_800aa098.h"
 
-void func_800ABFB0(void) {
+void menuCallSceneInit1(void) {
     func_801053B0(1);
 }
 #include "game/sys_80076000.h"
@@ -15,7 +15,7 @@ void func_800ABFD0(void) {
     func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
     func_8010698C(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
-    func_801054E0(1);
+    tableSelectIndex(1);
     textSetPosition(0, 0x55);
     func_80105A50(&D_803276D4, &D_800731B0, 0, 0x140);
 }
@@ -40,7 +40,7 @@ s32 func_800AC070(void) {
             if (++D_803276D8 >= 3) {
                 D_803276D8 = 0;
             }
-            func_8007968C();
+            audioSlotsEnableAll();
             func_8007D998();
             now = osGetTime() * 1000000ULL / D_80145DA0;
         } while (now <= next);
@@ -63,7 +63,7 @@ INCLUDE_ASM("span_1000", func_800AC2C8);
               /* size 0x0 */
 
 
-void func_800AC2D0(void) {
+void value803276E0Clear(void) {
     D_803276E0 = 0;
 }
 
@@ -119,8 +119,8 @@ void func_800AC2E0(void) {
         if (D_80327B34 != -1) {
             soundStopSlot(D_80327B34);
         }
-        D_80327B38 = func_800B9C34(40, 0x7000);
-        D_80327B34 = func_800B9C34(36, 0x7000);
+        D_80327B38 = soundStartWithVolumeB9C34(40, 0x7000);
+        D_80327B34 = soundStartWithVolumeB9C34(36, 0x7000);
         return;
     case 9:
         D_803276E0 = 10;
@@ -154,7 +154,7 @@ void func_800AC2E0(void) {
         return;
     }
     gameMusicStop();
-    func_80079BB4(music);
+    audioForwardCall80079C20(music);
     musicSetVolume((s16)((u32)D_80125794 << 12));
 }
 

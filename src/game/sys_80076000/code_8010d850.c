@@ -74,11 +74,11 @@ block_13:
 #include "game/sys_80076000.h"
 
 
-void func_8010D984(void) {
+void counter803C4D70Increment(void) {
     D_803C4D70 += 1;
 }
 
-void func_8010D9A0(void) {
+void counter803C4D70Clear(void) {
     D_803C4D70 = 0;
 }
 
@@ -239,7 +239,7 @@ inline void func_8010DD78(Unknown8010DD78 *effect, void *unused1, void *unused2,
 }
 #include "span_1000/code_8008f4ec.h"
 
-void func_8010DD94(void *effect) {
+void effectForwardCall8B89C(void *effect) {
     func_8008B89C(effect);
 }
 

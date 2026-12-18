@@ -5,7 +5,7 @@
 #include "shared/bt_menu_render.h"
 
 
-void func_80079BB4(s32 arg0) {
+void audioForwardCall80079C20(s32 arg0) {
     func_80079C20(arg0);
 }
 

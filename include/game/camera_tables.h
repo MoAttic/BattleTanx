@@ -12,7 +12,7 @@ extern f32 D_auto_800710AC;
 extern f32 D_auto_800710B0;
 extern s32 D_8007108C;
 
-s32 func_800ECB98();
+s32 value80137908Get();
 void matrixRotateVectorArray(f32 [4][4], f32 *, f32 *);
 
 #endif

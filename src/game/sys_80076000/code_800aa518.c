@@ -113,7 +113,7 @@ void frameAppendPipeSync(void)
     command->value00 = 0xE7000000;
     command->value04 = 0;
 }
-Unknown800AB15C *func_800AB15C(void)
+Unknown800AB15C *frameAllocateSlot(void)
 {
     Unknown800AB15CPart1 *record = frameGetState();
 

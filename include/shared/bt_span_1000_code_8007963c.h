@@ -4,7 +4,7 @@
 #include "shared/bt_menu_render.h"
 
 
-extern void func_80079684(void);
+extern void noopStub80079684(void);
 
 
 
@@ -29,7 +29,7 @@ struct Func79EFCArg_Shared80079EFC {
 };
 
 
-extern void func_8007967C(void);
+extern void noopStub8007967C(void);
 
 
 extern void soundSetPitch(int a, float b);

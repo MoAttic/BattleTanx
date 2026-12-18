@@ -20,7 +20,7 @@ typedef struct Record800A76BCA {
     s32 value38;
 } Record800A76BCA;
 
-void func_800A76BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void matrixSetYRotationScaled(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Record800A76BCA *arg0Record = arg0;
     f32 temp_f0;
     f32 temp_f20;
@@ -86,7 +86,7 @@ void func_800A7744(void *target, s32 value14, f32 height, s32 value10, u16 flags
 
 #include "game/ai_commands.h"
 
-void func_800A77D4(f32 matrix[4][4], f32 x, f32 y, f32 z, f32 sine, f32 cosine) {
+void matrixSetYRotationTranslation(f32 matrix[4][4], f32 x, f32 y, f32 z, f32 sine, f32 cosine) {
     matrix[3][0] = x;
     matrix[3][1] = y;
     matrix[3][2] = z;

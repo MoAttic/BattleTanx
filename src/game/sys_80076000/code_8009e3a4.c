@@ -11,7 +11,7 @@
 #ifdef NON_MATCHING
 #include "game/vehicle_data.h"
 s32 *controllerReadMirrored(u8);
-s32 func_80096834(u8);
+s32 controllerButtonsAllHeld(u8);
 s32 func_800E30F8(void *, f32 *);
 s32 unitIsState2(void *);
 
@@ -79,7 +79,7 @@ void func_8009E3A4(void *arg0, s32 *arg1) {
     var_s0 = &local.sp10;
     if ((*(u8 *)((u8 *)(temp_a0) + 1)) != 0) {
         if ((*(u8 *)((u8 *)(arg0) + 0x11)) != 0) {
-            func_8009CA6C((*(void **)((u8 *)(arg0) + 0xC)), func_800EC700((s32) (*(u16 *)((u8 *)(arg0) + 0x12))));
+            func_8009CA6C((*(void **)((u8 *)(arg0) + 0xC)), tableEntryOrNull8033B61C((s32) (*(u16 *)((u8 *)(arg0) + 0x12))));
         } else if (unitIsState2(temp_a0) != 0) {
             func_800E30F8((*(void **)((u8 *)(arg0) + 0xC)), &local.sp20);
             temp_a0_2 = (*(void **)((u8 *)(arg0) + 0xC));
@@ -104,7 +104,7 @@ void func_8009E3A4(void *arg0, s32 *arg1) {
                 temp_v0 = controllerReadMirrored((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)));
                 var_s0 = temp_v0;
                 temp_a0_4 = (*(s32 *)((u8 *)(temp_v0) + 4));
-                if (((temp_a0_4 & 0x300) == 0x300) && ((*(s32 *)((u8 *)(var_s0) + 8)) & 0x800) && (temp_a0_4 & 0x400) && (func_80096834((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4))) & 0xFFFF)) {
+                if (((temp_a0_4 & 0x300) == 0x300) && ((*(s32 *)((u8 *)(var_s0) + 8)) & 0x800) && (temp_a0_4 & 0x400) && (controllerButtonsAllHeld((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4))) & 0xFFFF)) {
                     func_8009EDD0((*(void **)((u8 *)(arg0) + 0xC)));
                     func_80097DD0((*(void **)((u8 *)(arg0) + 0xC)), -1, 0);
                     temp_v0_2 = playerGetRecord((u16) (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)));
@@ -403,7 +403,7 @@ INCLUDE_ASM("span_1000", func_8009E3A4);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_8009EDAC(Unknown8009EDAC *context) { func_8009D4DC(context->value0C); }
+void unitContextReleaseSub(Unknown8009EDAC *context) { func_8009D4DC(context->value0C); }
 #ifdef NON_MATCHING
 void func_8009EDD0(void *arg0) {
     f32 temp_f2;
@@ -527,7 +527,7 @@ INCLUDE_ASM("span_1000", func_8009EDD0);
 INCLUDE_ASM("span_1000", func_8009EEC0);
 #endif
 
-void func_8009F100(Unknown8009F100Part1 *context, void *unused, Unknown8009F100Part2 *event) {
+void unitApplyDamageEvent(Unknown8009F100Part1 *context, void *unused, Unknown8009F100Part2 *event) {
     Unknown8009F100 *unit = context->value0C;
 
     func_800983E0((CombatUnit *)unit, event->value08, event->value0C, 0);
@@ -562,7 +562,7 @@ void func_8009F18C(void *arg0, s32 unused1, s32 *arg2, f32 (*arg3)[4]) {
         var_a1 = temp_s0 + 0x30;
 block_20:
         func_800A7964(arg3, var_a1);
-        func_800A76A0(arg3, temp_s0 + 0x24);
+        vec3CopyToUnk30(arg3, temp_s0 + 0x24);
         return;
     case 1:
         var_a3 = arg3;
@@ -615,7 +615,7 @@ block_18:
 #else
 INCLUDE_ASM("span_1000", func_8009F18C);
 #endif
-void func_8009F34C(Unknown8009F34CPart1 *object, s32 arg1, s32 arg2, s8 *result)
+void unitCheckValue1CPositive(Unknown8009F34CPart1 *object, s32 arg1, s32 arg2, s8 *result)
 {
     if (object->value0C->value1C > 0) {
         *result = 2;
@@ -705,7 +705,7 @@ void contactUnitStopSounds(Unknown8009F544 *contact)
 
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
-void func_8009F5BC(UnitReference *reference, f32 position[3]) {
+void unitReferenceGetPosition(UnitReference *reference, f32 position[3]) {
     *(Vec3f *)position = *(Vec3f *)reference->unit->position;
 }
 #ifdef NON_MATCHING
@@ -749,7 +749,7 @@ void func_8009F5E0(void *arg0, QueryObject *arg1, u32 arg2, void *arg3, f32 (*ar
             var_a1 = (u8 *)temp_s0 + 0x30;
 block_23:
             func_800A7964(arg4, var_a1);
-            func_800A76A0(arg4, (u8 *)temp_s0 + 0x24);
+            vec3CopyToUnk30(arg4, (u8 *)temp_s0 + 0x24);
             return;
         case 1:
             var_a2 = (u8 *)temp_s0 + 0x40C;
@@ -854,7 +854,7 @@ block_21:
 INCLUDE_ASM("span_1000", func_8009F5E0);
 #endif
 
-void func_8009F8EC(Unknown8009F100 *t, f32 x, f32 y)
+void unitClampValues3E0And3E4(Unknown8009F100 *t, f32 x, f32 y)
 {
     if (t->value3E0 < x) {
         t->value3E0 += x;
@@ -948,7 +948,7 @@ void func_8009FA70(s16 arg0, u16 arg1, void *arg2, s32 arg3, u8 arg4, u8 arg5, u
         var_v0 = temp_s0;
     }
     local.sp2C = var_v0;
-    if ((func_8007C6D8() != 0) && ((local.sp12 == 0) & (arg5 == 0))) {
+    if ((gameStateModeIs3To6() != 0) && ((local.sp12 == 0) & (arg5 == 0))) {
         local.sp2C |= 0x8000;
     }
     local.sp2E = arg4;

@@ -40,7 +40,7 @@ struct QueryDispatch;
 struct QueryDispatch { QueryCallback callback; int tail[2]; };
 
 
-extern void func_80093F34(void);
+extern void noopStub80093F34(void);
 
 
 struct QueryRecord;
@@ -95,7 +95,7 @@ struct QueryWork {
 };
 
 
-extern int func_80091D04(void *unused, int *out);
+extern int effectFinishReturn2(void *unused, int *out);
 
 
 extern float D_80071EA0;
@@ -132,7 +132,7 @@ typedef struct SpatialRecord {
     s16 cellLinks[4];
 } SpatialRecord;
 
-void func_800EDADC(SpatialRecord record);
+void pointInitLoop(SpatialRecord record);
 
 u8 func_8010B9C8(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4);
 

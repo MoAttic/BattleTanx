@@ -454,7 +454,7 @@ void func_8008FD6C(QueryObject *object, s32 *state) {
             mode = 1;
             if (!(*options & 1)) {
                 random = randomNext();
-                mode = random % (u32)(func_8007AAA0() * 8) == 0 ? 2 : 0;
+                mode = random % (u32)(gameModeGet() * 8) == 0 ? 2 : 0;
             }
             func_8008F6F4(pos, 0, item->heading, 0, a, b, c, angle, 0x2000, 0,
                           D_auto_80071CE4, &scene->modelParts[first + i], flags, mode);

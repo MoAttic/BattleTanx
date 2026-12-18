@@ -27,7 +27,7 @@ void func_80077B10(QueryObject *arg0, s32 arg1, QueryResult *arg2, s32 arg3) {
     (*(s32 *)((u8 *)(arg0) + 0x1C)) = arg3;
     (*(s32 *)((u8 *)(arg0) + 0x90)) = -1;
     (*(f32 *)((u8 *)(arg0) + 0x20)) = temp_f20;
-    func_800A7650((f32 (*)[4]) &sp30[0]);
+    matrixIdentity((f32 (*)[4]) &sp30[0]);
     local.sp28 = arg3;
     local.sp2C = 0;
     temp_v1 = arg2->kind;
@@ -190,7 +190,7 @@ s32 func_80077E94(void *camera) {
     local.sp80 = (*(s32 *)((u8 *)(temp_v0) + 0xC));
     local.sp84 = (*(s32 *)((u8 *)(temp_v0) + 0x10));
     local.sp88 = (*(s32 *)((u8 *)(temp_v0) + 0x14));
-    func_800A7650((f32 (*)[4]) &sp30[0]);
+    matrixIdentity((f32 (*)[4]) &sp30[0]);
     local.sp2C = 0;
     local.sp28 = (*(s32 *)((u8 *)(camera) + 0x1C));
     temp_v1 = (*(QueryResult **)((u8 *)(camera) + 0x18))->kind;
@@ -300,7 +300,7 @@ block_22:
         temp_f22_5 = temp_f10 - (*(f32 *)((u8 *)(camera) + 0x9C));
         temp_f20_6 = temp_f6 - (*(f32 *)((u8 *)(camera) + 0xA0));
         if ((D_auto_800710B0 < ((temp_f24_2 * temp_f24_2) + (temp_f22_5 * temp_f22_5) + (temp_f20_6 * temp_f20_6))) || (((*(s32 *)((u8 *)(camera) + 0x94)) - (*(s32 *)((u8 *)(camera) + 0x90))) >= 0x1E)) {
-            func_800ED8C0((Unknown800ED8C0 *) &local.spF8, func_800ECB98());
+            func_800ED8C0((Unknown800ED8C0 *) &local.spF8, value80137908Get());
             (*(s32 *)((u8 *)(camera) + 0x90)) = (s32) (*(s32 *)((u8 *)(camera) + 0x94));
             (*(f32 *)((u8 *)(camera) + 0x98)) = local.spF8;
             (*(f32 *)((u8 *)(camera) + 0x9C)) = local.spFC;
@@ -342,7 +342,7 @@ void cameraSetEyeOffsetBlended(AttachedCamera *camera, Vec3f *offset) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800786B0(Unknown800786B0 *record, s32 value) { record->value10 = value; record->value14 = 0; func_80077E94(record); }
+void cameraSetTargetOffset(Unknown800786B0 *record, s32 value) { record->value10 = value; record->value14 = 0; func_80077E94(record); }
 void cameraSetAnchorMode(AttachedCamera *camera, s32 mode) {
     camera->anchorArg = mode;
     func_80077E94(camera);
@@ -413,7 +413,7 @@ void *cameraEffectCreate(f32 x, f32 z, s16 angle, s8 mode, u8 index) {
 #ifdef NON_MATCHING
 #include "game/effect_drawing.h"
 void *controllerReadMirrored(u8);
-s32 func_80085D84(f32, f32);
+s32 pointInsideBounds(f32, f32);
 void *func_800A4374(PlayerRecord *, s32);
 f32 angleSin(u32);
 f32 angleCos(u32);
@@ -512,7 +512,7 @@ block_20:
         local.sp1C = (*(f32 *)((u8 *)(arg0) + 0x14)) + (temp_f20 * angleSin(temp_a0 & 0xFFFF));
         temp_f14 = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * angleCos((*(u16 *)((u8 *)(arg0) + 0xE))));
         local.sp18 = temp_f14;
-        if (func_80085D84(local.sp1C, temp_f14) != 0) {
+        if (pointInsideBounds(local.sp1C, temp_f14) != 0) {
             if (func_8010874C(arg0 + 0x10, &local.sp18, 1, &local.sp20, -1) != 0) {
                 if (local.sp20 >= 4U) {
                     local.sp58 = (*(s32 *)((u8 *)(&D_80071074) + 0));
@@ -567,7 +567,7 @@ void cameraApplyAnchorTarget(Unknown80078CF8 *record, s32 unused, Unknown80078CF
     case 0:
     case 2:
     case 3:
-        func_800A7650(target);
+        matrixIdentity(target);
         func_800A7744(target, record->value14, 0, record->value10, record->value0E);
         break;
     case 1:
@@ -583,7 +583,7 @@ void cameraApplyAnchorTargetIfEnabled(Unknown80078CF8 *record, s32 unused, s32 e
         case 0:
         case 2:
         case 3:
-            func_800A7650(target);
+            matrixIdentity(target);
             func_800A7744(target, record->value14, 0, record->value10, record->value0E);
             break;
         case 1:
@@ -610,7 +610,7 @@ void func_80078E30(s32 threadId, s32 priority, u8 mode, u8 retraceCount, s32 buf
     osSetEventMesg(0xEU, (OSMesgQueue *)D_8014E0D0, (void *)0x29E);
     osViSetEvent((OSMesgQueue *)D_8014E0D0, (void *)0x29A, retraceCount);
     D_auto_8014E2BC = (s16) bufferCount;
-    func_8007902C((Unknown8007902C *)D_8014E0D0);
+    recordResetState1E8((Unknown8007902C *)D_8014E0D0);
     thread = (OSThread *)(D_8014E0D0 + 0x38);
     osCreateThread(thread, threadId, (void (*)(void *)) schedulerMessageLoop, (OSMesgQueue *)D_8014E0D0, &D_801502E0, priority);
     osStartThread(thread);

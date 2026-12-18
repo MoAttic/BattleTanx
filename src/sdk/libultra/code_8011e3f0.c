@@ -18,8 +18,8 @@ struct Shape_func_8011E3F0;
 
 
 
-void func_8011E3F0(Shape_func_8011E3F0 *obj) {
-    func_8011F7F0(obj, audioSaveStereo, func_80121400, 3);
+void audioCallbackRecordInit(Shape_func_8011E3F0 *obj) {
+    callbackRecordSetup(obj, audioSaveStereo, filterSetParameter, 3);
     obj->unk14 = 0;
     obj->unk18 = 1;
 }
@@ -33,13 +33,13 @@ void func_8011E3F0(Shape_func_8011E3F0 *obj) {
 
 
 void func_8011E434(int *arg0, int arg1, int arg2) {
-    func_8011F7F0(arg0, audioMixSources, func_80120360, 7);
+    callbackRecordSetup(arg0, audioMixSources, audioBufferListAppend, 7);
     arg0[5] = 0;
     arg0[6] = arg2;
     arg0[7] = arg1;
 }
 
-/* func_8011E488 -- initialises one object by handing func_8011F7F0 the object, its two handler
+/* func_8011E488 -- initialises one object by handing callbackRecordSetup the object, its two handler
  * entry points and the count 6, then clearing the field at 0x14 and storing the two incoming
  * arguments at 0x18 and 0x1C. All three stores are sw, so the fields are words; the two handler
  * addresses are taken with %hi/%lo, so they are function pointers.
@@ -48,7 +48,7 @@ void func_8011E434(int *arg0, int arg1, int arg2) {
 
 
 void func_8011E488(int *arg0, int arg1, int arg2) {
-    func_8011F7F0(arg0, audioAuxPull, audioAuxAddSource, 6);
+    callbackRecordSetup(arg0, audioAuxPull, audioAuxAddSource, 6);
     arg0[5] = 0;
     arg0[6] = arg2;
     arg0[7] = arg1;

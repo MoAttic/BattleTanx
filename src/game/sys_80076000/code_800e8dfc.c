@@ -49,7 +49,7 @@ INCLUDE_RODATA("span_1000", D_80074858);
 #include <ultra64.h>
 #include "game/mapped_data.h"
 
-f32 func_800E8E84(AiUnitContext *context) {
+f32 aiScoreNoLinkedPlayer(AiUnitContext *context) {
     s16 id = context->player->linkedId;
     f32 score = D_80074820;
 
@@ -138,10 +138,10 @@ f32 func_800E9008(struct ResetState *context) {
 }
 #include "game/sys_80076000.h"
 
-f32 func_800E9098(struct ResetState *context) {
+f32 aiScoreInvertEval1000(struct ResetState *context) {
     return D_80074838 - aiEvaluateScore(context, 4096);
 }
-f32 func_800E90C0(struct ResetState *context) {
+f32 aiScoreInvertEval1001(struct ResetState *context) {
     return D_8007483C - aiEvaluateScore(context, 4097);
 }
 
@@ -277,7 +277,7 @@ f32 func_800E9200(struct ResetState *context)
     return D_8007484C - weight;
 }
 
-f32 func_800E925C(CombatUnit *unit) {
+f32 aiScoreLinkCountA(CombatUnit *unit) {
     ScoreLink *link = unit->value98;
     f32 score = 0.0f;
 
@@ -287,7 +287,7 @@ f32 func_800E925C(CombatUnit *unit) {
     }
     return score;
 }
-f32 func_800E9288(AiUnitContext *context) {
+f32 aiScoreLinkCountB(AiUnitContext *context) {
     ScoreLink *link = context->unit->value98;
     f32 score = 0.0f;
 
@@ -297,7 +297,7 @@ f32 func_800E9288(AiUnitContext *context) {
     }
     return score;
 }
-f32 func_800E92B8(AiUnitContext *context) {
+f32 aiScoreLinkCountInverted(AiUnitContext *context) {
     ScoreLink *link = context->unit->value98;
     f32 score = 0.0f;
 

@@ -13,19 +13,19 @@ s32 func_8007C58C(s32 state) {
     u16 result;
     switch (state) {
     case 15:
-        func_800AC2D0();
+        value803276E0Clear();
         break;
     case 16:
-        func_800B9C80();
+        menuValuesReset800B9C80();
         break;
     case 17:
-        func_800BD1F0();
+        menuValuesReset800BD1F0();
         break;
     case 18:
-        func_800C0880();
+        menuValuesReset800C0880();
         break;
     case 19:
-        func_800C3EF0();
+        value80327E50Clear();
         break;
     default:
         return;
@@ -57,10 +57,10 @@ INCLUDE_RODATA("span_1000", D_80071340);
 INCLUDE_RODATA("span_1000", D_80071348);
 INCLUDE_RODATA("span_1000", D_80071350);
 
-void func_8007C678(void) {
+void cameraResetForPlayer0(void) {
     D_8012578C = 8;
     func_80085E18();
-    if (func_800EC390() != 0) {
+    if (gameModeIsRaceKind() != 0) {
         cameraResetMotion(&playerGetRecord(0)->camera);
     }
 }
@@ -68,13 +68,13 @@ void func_8007C678(void) {
 #include "game/sys_80076000.h"
 
 
-void func_8007C6C4(void) {
+void flag80125780Set(void) {
     D_80125780 = 1;
 }
 
 #include "game/sys_80076000.h"
 #include "span_1000/code_8007a470.h"
-s32 func_8007C6D8(void) {
+s32 gameStateModeIs3To6(void) {
     u32 mode = D_801B4ABC->unk0;
 
     if (mode < 7) {
@@ -86,7 +86,7 @@ s32 func_8007C6D8(void) {
 }
 #include "span_1000/code_8007a470.h"
 #include "span_1000/code_800a51e8.h"
-s32 func_8007C700(void)
+s32 gameStateModeIs3To7(void)
 {
     u32 mode = D_801B4ABC->unk0;
     if (mode < 8) {
@@ -101,7 +101,7 @@ s32 func_8007C700(void)
 #include "shared/bt_span_1000_code_8007c700.h"
 #include "game/sys_80076000.h"
 
-s32 func_8007C728(void) {
+s32 gameStateModeIsInGroup(void) {
     switch (D_801B4ABC->unk0) {
         case 0:
         case 3:
@@ -274,7 +274,7 @@ void func_8007CCD0(void) {
             temp_s0 = var_s4 & 0xFFFF;
             temp_v0_2 = playerGetRecord(temp_s0);
             temp_s0_2 = temp_s3 + ((temp_s5 * 0x90) + 0x1C) + (temp_s0 * 0x24);
-            temp_v0_3 = func_800A68C0(temp_v0_2->id);
+            temp_v0_3 = tableEntry72Get(temp_v0_2->id);
             temp_v0_2->aggressiveness = temp_v0_2->aggressivenessTuning / temp_f22;
             temp_a2 = temp_v0_3 + 0x18;
             if ((*(f32 *)((u8 *)(temp_v0_3) + 0x18)) != 0.0f) {
@@ -430,7 +430,7 @@ s32 func_8007D1F8(S *settings, s32 index) {
                 selection = 9;
             }
         }
-        record = func_800A68C0(selection);
+        record = tableEntry72Get(selection);
         return record[60];
     case 8:
         return index ? 7 : 5;

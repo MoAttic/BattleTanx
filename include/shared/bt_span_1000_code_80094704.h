@@ -1,10 +1,10 @@
 #ifndef SHARED_BT_SPAN_1000_CODE_80094704_H
 #define SHARED_BT_SPAN_1000_CODE_80094704_H
 #include <ultra64.h>
-extern int func_80096760();
+extern int returnZero80096760();
 
 
-extern void func_800968FC(int a, int b);
+extern void audioPlayerCallForwardA8EF8(int a, int b);
 
 
 /* A six-byte button binding: a controller button mask (D-pad and C buttons mirrored on use), a mode and a channel. */

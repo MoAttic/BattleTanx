@@ -50,7 +50,7 @@ u8 refCountGet(s32 arg0) {
     return D_802DF344[arg0];
 }
 
-void *func_800A68C0(s32 index)
+void *tableEntry72Get(s32 index)
 {
     return D_801262D8 + index * 72;
 }
@@ -69,23 +69,23 @@ INCLUDE_ASM("span_1000", func_800A68DC);
 
 
 
-void func_800A68E0(void) {
+void value802DF350Clear(void) {
     D_802DF350 = 0;
 }
 
               /* size 0x0 */
 
-s32 func_800A68F0(void) {
+s32 value802DF350Get(void) {
     return D_802DF350;
 }
 
-int func_800A6900(EffectKind15 *arg0, s32 *arg1)
+int effectKind15Expire(EffectKind15 *arg0, s32 *arg1)
 {
   if (arg0->state == 2)
   {
     if (D_801B4AA8 > arg0->deadline)
     {
-      func_800A70BC(arg0);
+      effectKind15Update(arg0);
       goto block_3;
     }
   }
@@ -197,7 +197,7 @@ void func_800A6BE0(EffectKind15 *node) {
                 transform[i] = D_80073054[i];
             }
             func_800A7744(transform, position.words[0], 0, position.words[2], (D_801B4AA0 % 30) * 0x888);
-            func_800A823C((f32 (*)[4])transform, D_80073098, D_80073098, D_80073098);
+            matrixScaleRows((f32 (*)[4])transform, D_80073098, D_80073098, D_80073098);
             func_80084CC4(scene, D_auto_802D5A60, transform, NULL, 2, 0, &node->point.z, D_auto_8007309C);
         } else {
             func_80084F90(scene, D_auto_802D5A30[sprite], position.coords, 0,
@@ -207,7 +207,7 @@ void func_800A6BE0(EffectKind15 *node) {
     case 1:
         sender = (EffectContact *)node->value28;
         if (sender->header.kind == 0 && !*((u8 *)sender->unit + 1)) {
-            func_800A70BC(node);
+            effectKind15Update(node);
         }
         break;
     }
@@ -294,7 +294,7 @@ INCLUDE_ASM("span_1000", func_800A6FC0);
 
 #include "game/sys_80076000.h"
 #include "span_1000/code_800a6864.h"
-int func_800A70BC(EffectKind15 *arg0) {
+int effectKind15Update(EffectKind15 *arg0) {
     func_800A6E30(arg0, arg0->player);
 }
 
@@ -361,7 +361,7 @@ block_15:
                     playerRecordAddScore(temp_v0_2, 0x3E8);
                 }
                 var_a0 = 0x2F;
-                if ((func_8007C6D8() != 0) && (temp_s2->type == 0) && (temp_v0_2->type != 0)) {
+                if ((gameStateModeIs3To6() != 0) && (temp_s2->type == 0) && (temp_v0_2->type != 0)) {
                     var_a0 = 0x2E;
                 }
                 func_800796F0(var_a0, 0);
@@ -399,12 +399,12 @@ struct L;
 
 
 
-/* func_800A72C8 -- hands every node of the list at 0x98 to func_800A6E30 with the byte at 0xC of the second argument, then empties the list. */
+/* unitReleaseEffectChain -- hands every node of the list at 0x98 to func_800A6E30 with the byte at 0xC of the second argument, then empties the list. */
 
 
 
 
-void func_800A72C8(CombatUnit *unit, EffectKind14 *owner) {
+void unitReleaseEffectChain(CombatUnit *unit, EffectKind14 *owner) {
     EffectKind15 *n = unit->value98;
     EffectKind15 *next;
     while (n != 0) {
@@ -415,7 +415,7 @@ void func_800A72C8(CombatUnit *unit, EffectKind14 *owner) {
     unit->value98 = 0;
 }
 
-void func_800A7328(s32 arg0, void *arg1, s32 unused2, s32 *arg3) {
+void effectCheckStateAndReport(s32 arg0, void *arg1, s32 unused2, s32 *arg3) {
     if ((*(s32 *)((u8 *)(arg1) + 8)) == 0) {
         func_800A70E0((*(void **)((u8 *)(arg1) + 0xC)), arg0);
         if ((gameGetCurrentState()->unk0 == 4U) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg1) + 0xC))) + 4)) == 0)) {
@@ -423,7 +423,7 @@ void func_800A7328(s32 arg0, void *arg1, s32 unused2, s32 *arg3) {
         }
     }
 }
-void func_800A739C(s32 arg0, void *arg1, s32 arg2, s32 unused3, s32 *arg4) {
+void effectCheckStateAndReportB(s32 arg0, void *arg1, s32 arg2, s32 unused3, s32 *arg4) {
     if ((arg2 == 0) && ((*(s32 *)((u8 *)(arg1) + 8)) == 0)) {
         func_800A70E0((*(void **)((u8 *)(arg1) + 0xC)), arg0);
         if ((gameGetCurrentState()->unk0 == 4U) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg1) + 0xC))) + 4)) == 0)) {
@@ -500,13 +500,13 @@ void func_800A74AC(EffectKind14 *arg0, HandlerSender *arg1, s32 arg2) {
     }
 }
 
-/* func_800A7548 -- does nothing.
+/* noopStub800A7548 -- does nothing.
  *
  * Two words: the return and an empty delay slot. The cartridge keeps the entry point, so
  * something calls it; what it was meant to do, if anything, is not in the image.
  */
 
-void func_800A7548(void) {
+void noopStub800A7548(void) {
 }
 
 /* extern */
@@ -531,13 +531,13 @@ void func_800A7550(f32 arg0, f32 arg1, s32 arg2) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800A75EC(void *arg0, Unknown800A75ECPart1 *context, void *arg2, s32 *result)
+void effectInhibitCheck(void *arg0, Unknown800A75ECPart1 *context, void *arg2, s32 *result)
 {
     if (context->value08 == 0 && context->value0C->value04 == 0) {
         *result = 9;
     }
 }
-void func_800A7614(void *arg0, Unknown800A75ECPart1 *context, s32 inhibited, void *arg3, s32 *result)
+void effectInhibitEventCheck(void *arg0, Unknown800A75ECPart1 *context, s32 inhibited, void *arg3, s32 *result)
 {
     if (inhibited == 0 && context->value08 == 0 && context->value0C->value04 == 0) {
         *result = 9;

@@ -29,14 +29,14 @@ s32 func_800A0400(u32 kind, f32 *position, u16 volume, s8 player, s32 motion, u8
     shot->motion = motion;
     D_803B8248[motion].owner = (s32)shot;
     if (alternate) {
-        func_80106CCC(motion, 0x94);
+        modeFlagsClear(motion, 0x94);
     }
     return 0;
 }
 
 #include "game/sys_80076000.h"
 #include <ultra64.h>
-void func_800A04F0(Obj80137A3C *arg0, s32 *arg1) {
+void objectReleaseChild(Obj80137A3C *arg0, s32 *arg1) {
     s32 temp_a0;
 
     temp_a0 = arg0->unk20;
@@ -46,7 +46,7 @@ void func_800A04F0(Obj80137A3C *arg0, s32 *arg1) {
     *arg1 = 2;
 }
 
-s32 func_800A052C(ShotEffect *object)
+s32 shotEffectSoundForKind(ShotEffect *object)
 {
     switch (object->kind) {
     case 0:
@@ -110,7 +110,7 @@ void func_800A05A0(void *arg0) {
 }
 
 static void shotRelease(ShotEffect *shot) {
-    func_800905D8((s16)func_800A052C(shot), shot->position, 0, shot->volume, 0, shot->soundClass, 0);
+    func_800905D8((s16)shotEffectSoundForKind(shot), shot->position, 0, shot->volume, 0, shot->soundClass, 0);
     func_8008B89C(shot);
 }
 
@@ -142,7 +142,7 @@ void func_800A06F8(ShotEffect *shot, s32 source, s32 unused, PositionReport *rep
         }
         if (shot->kind == 1 && sender->unit->kind == 2) {
             shot->alternate = 1;
-            func_80106CCC(shot->motion, 0x14);
+            modeFlagsClear(shot->motion, 0x14);
             *result = 5;
             return;
         }
@@ -158,7 +158,7 @@ INCLUDE_ASM("span_1000", func_800A06F8);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800A0908(Unknown800A0908 *object, s32 arg1, s32 arg2, Unknown800A0908Part1 *report)
+void objectReportPosition(Unknown800A0908 *object, s32 arg1, s32 arg2, Unknown800A0908Part1 *report)
 {
     if (object->value25 == 0) {
         report->value00 = 1;

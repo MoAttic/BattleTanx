@@ -100,12 +100,12 @@ void func_800EE8B4(PulseEffect *effect) {
 
     effectBlendColors(profile, (f32)effect->elapsed / period, effect->direction <= 0,
                       effect->countdown, commands);
-    func_800A7650(matrix.m);
+    matrixIdentity(matrix.m);
     matrix.m[3][0] = effect->position.x;
     matrix.m[3][1] = effect->position.y;
     matrix.m[3][2] = effect->position.z;
     scale = effect->size / D_auto_80074BD8;
-    func_800A823C(matrix.m, scale, 1.0f, scale);
+    matrixScaleRows(matrix.m, scale, 1.0f, scale);
     func_800A841C(matrix.m, rotated.m, effect->angles[0]);
     func_800A82B8(&rotated, &matrix, effect->angles[1]);
     func_800A841C(matrix.m, rotated.m, effect->angles[2]);
@@ -193,7 +193,7 @@ void func_800EED5C(void *data, s32 unused) {
     effect->state[0] = 0;
     effect->state[1] = 1;
     effect->size = D_auto_80137940[effect->index]->initialSize;
-    effect->timer = effect->start = (u32)func_8007B268() >> 16;
+    effect->timer = effect->start = (u32)value801257A0Get() >> 16;
     effect->elapsed = 0;
     effect->position.x = position.x;
     effect->position.y = position.y;

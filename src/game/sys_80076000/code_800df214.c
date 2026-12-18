@@ -27,15 +27,15 @@ s32 func_800DF214(u16 id) {
     case 5:
         return 1;
     case 13:
-        return func_8007C6D8() != 0;
+        return gameStateModeIs3To6() != 0;
     case 6:
         return 2;
     case 14:
-        return (func_8007C6D8() != 0) << 1;
+        return (gameStateModeIs3To6() != 0) << 1;
     case 4:
         return 3;
     case 12:
-        return func_8007C6D8() ? 3 : 0;
+        return gameStateModeIs3To6() ? 3 : 0;
     }
     return 4;
 }

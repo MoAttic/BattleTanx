@@ -4,25 +4,25 @@
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 
-/* func_8007967C -- does nothing.
+/* noopStub8007967C -- does nothing.
  *
  * Two words: the return and an empty delay slot. The cartridge keeps the entry point, so
  * something calls it; what it was meant to do, if anything, is not in the image. The interval is a bare return, so the cartridge's two
    words are the epilogue and its empty delay slot. */
 
-void func_8007967C(void) {
+void noopStub8007967C(void) {
 }
 
-/* func_80079684 -- does nothing.
+/* noopStub80079684 -- does nothing.
  *
  * Two words: the return and an empty delay slot. The cartridge keeps the entry point, so
  * something calls it; what it was meant to do, if anything, is not in the image.
  */
 
-void func_80079684(void) {
+void noopStub80079684(void) {
 }
 
-void func_8007968C(void)
+void audioSlotsEnableAll(void)
 {
     s32 value;
     s32 i;

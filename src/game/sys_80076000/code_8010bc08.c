@@ -6,7 +6,7 @@
 /* Does nothing and returns nothing: the whole interval is a bare `jr $ra` and its
  * empty delay slot, so there is no data touched and no type to fix. */
 
-void func_8010BC08(void) {
+void noopStub8010BC08(void) {
 }
 
 s32 func_8010BC10(struct PolygonPoint a, struct PolygonPoint b, struct PolygonPoint c, struct PolygonPoint d, struct PolygonPoint *hit)

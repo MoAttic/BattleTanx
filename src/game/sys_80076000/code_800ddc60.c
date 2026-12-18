@@ -37,7 +37,7 @@ INCLUDE_ASM("span_1000", func_800DDE88);
 #endif
 
 
-void func_800DE098(U16HistoryQueue *queue) {
+void u16QueueRemoveLast(U16HistoryQueue *queue) {
     func_800DDE88(queue, (u16)(queue->count - 1));
 }
 
@@ -303,7 +303,7 @@ INCLUDE_ASM("span_1000", func_800DE664);
 #include "shared/bt_unit.h"
 
 
-void func_800DEC04(void) {
+void bufferClearBB8(void) {
     s32 var_v1;
     s8 *var_v0;
 

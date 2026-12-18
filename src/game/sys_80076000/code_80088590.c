@@ -43,8 +43,8 @@ s32 func_80088590(s32 kind) {
 
 INCLUDE_DATA("span_1000", D_80071764);
 #ifdef NON_MATCHING
-s32 func_8007C728();
-s32 func_80090EE0();
+s32 gameStateModeIsInGroup();
+s32 stringBuffer802D5BA0Clear();
 s32 func_800A7550(s32, s32, s16);
 s32 func_8010D480(s32, u16, s32, s32, s32, s32);
 
@@ -106,7 +106,7 @@ void func_80088670(void *arg0, s32 arg1, s32 arg2) {
     var_fp = 0;
     local.sp4F4 = arg0;
     local.sp4FC = arg2;
-    func_80090EE0();
+    stringBuffer802D5BA0Clear();
     var_s4 = 0x63;
     var_v0 = &local.sp4D4;
     do {
@@ -124,7 +124,7 @@ void func_80088670(void *arg0, s32 arg1, s32 arg2) {
             var_s6 = 0;
             do {
                 temp_s0 = (*(s32 *)((u8 *)(local.sp4F4) + 8)) + (((*(u16 *)((u8 *)(temp_s7) + 2)) + var_s4_2) * 0x1C);
-                if ((!((*(u8 *)((u8 *)(temp_s0) + 0)) & 0x10) || (func_8007C6D8() != 0)) && (!((*(u8 *)((u8 *)(temp_s0) + 0)) & 0x40) || (func_8007C6D8() == 0))) {
+                if ((!((*(u8 *)((u8 *)(temp_s0) + 0)) & 0x10) || (gameStateModeIs3To6() != 0)) && (!((*(u8 *)((u8 *)(temp_s0) + 0)) & 0x40) || (gameStateModeIs3To6() == 0))) {
                     temp_v0 = (*(s32 *)((u8 *)(temp_s0) + 8));
                     switch (temp_v0) {
                     case 25:
@@ -146,7 +146,7 @@ void func_80088670(void *arg0, s32 arg1, s32 arg2) {
                         break;
                     case 10:
                         if ((*(u8 *)((u8 *)(temp_s0) + 0)) & 0x10) {
-                            if (func_8007C6D8() == 0) {
+                            if (gameStateModeIs3To6() == 0) {
                                 if (!((*(u8 *)((u8 *)(temp_s0) + 0)) & 0x10)) {
                                     goto block_16;
                                 }
@@ -155,7 +155,7 @@ void func_80088670(void *arg0, s32 arg1, s32 arg2) {
                             }
                         } else {
 block_16:
-                            if (func_8007C6D8() == 0) {
+                            if (gameStateModeIs3To6() == 0) {
 block_17:
                                 if ((*(u8 *)((u8 *)(temp_s0) + 2)) == 0x16) {
                                     if (var_s5 < 0x64) {
@@ -176,14 +176,14 @@ block_17:
                         }
                         break;
                     case 23:
-                        if (func_8007AAA0() == 1) {
+                        if (gameModeGet() == 1) {
                             local.sp4E4 = (*(s32 *)((u8 *)(temp_s0) + 0xC));
                             local.sp4E0 = (*(s32 *)((u8 *)(temp_s0) + 0x10));
                             func_8010DAA0((Unknown80090A0CPart1 *) &local.sp4E0, -1);
                         }
                         break;
                     case 22:
-                        if (!((*(u16 *)((u8 *)(temp_s0) + 4)) & 1) || ((func_8007C728() != 0) && (D_80134E67 != 0))) {
+                        if (!((*(u16 *)((u8 *)(temp_s0) + 4)) & 1) || ((gameStateModeIsInGroup() != 0) && (D_80134E67 != 0))) {
                             temp_s1 = D_801260A4[((u16) (*(u16 *)((u8 *)(temp_s0) + 4)) >> 1) & 3];
                             if ((s32) temp_s1 < playerGetCount()) {
                                 local.sp4EC = (*(s32 *)((u8 *)(temp_s0) + 0xC));
@@ -191,7 +191,7 @@ block_17:
                                 temp_s2 = (*(s32 *)((u8 *)(((temp_s1 * 4) + gameGetCurrentState())) + 0x1D4));
                                 temp_s3 = ((u16) (*(u16 *)((u8 *)(temp_s0) + 4)) >> 3) & 3;
                                 var_v1 = 0;
-                                if (func_8007C6D8() == 0) {
+                                if (gameStateModeIs3To6() == 0) {
                                     var_v1 = (*(u8 *)((u8 *)(temp_s0) + 5)) & 1;
                                 }
                                 func_800A1408(temp_s2 & 0xFF, (s32) temp_s1, temp_s3, (*(u16 *)((u8 *)(temp_s0) + 0x14)), (PointZX *) &local.sp4E8, (PointZX *) &local.sp4E8, 0, var_v1, 0);
@@ -199,12 +199,12 @@ block_17:
                         }
                         break;
                     case 21:
-                        if (func_8007AAA0() == 1) {
+                        if (gameModeGet() == 1) {
                             func_8010D480(0, (*(u16 *)((u8 *)(temp_s0) + 4)), (*(s32 *)((u8 *)(temp_s0) + 0xC)), (*(s32 *)((u8 *)(temp_s0) + 0x10)), (s32) (*(u16 *)((u8 *)(temp_s0) + 0x14)), (s32) (*(u8 *)((u8 *)(temp_s0) + 2)));
                         }
                         break;
                     case 24:
-                        if (func_8007AAA0() == 1) {
+                        if (gameModeGet() == 1) {
                             func_800A7550((*(s32 *)((u8 *)(temp_s0) + 0xC)), (*(s32 *)((u8 *)(temp_s0) + 0x10)), (s16) (*(u16 *)((u8 *)(temp_s0) + 4)));
                         }
                         break;
@@ -214,7 +214,7 @@ block_17:
             } while (var_s4_2 < (s32) (*(u16 *)((u8 *)(temp_s7) + 0)));
         }
         var_s4_3 = 0;
-        if (func_8007C6D8() == 0) {
+        if (gameStateModeIs3To6() == 0) {
             var_v1_2 = local.sp504;
             do {
                 var_s4_3 += 1;
@@ -450,7 +450,7 @@ s32 func_80088CF0(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, u32 arg4, void *arg5, 
             (*(u8 **)((u8 *)(arg5) + 0x18)) = &arg3[(*(s32 *)((u8 *)(arg3) + 0x18))];
             (*(u8 **)((u8 *)(arg5) + 0x1C)) = &arg3[(*(s32 *)((u8 *)(arg3) + 0x1C))];
             (*(u32 *)((u8 *)(arg5) + 0x20)) = (u32) ((u32) ((*(s32 *)((u8 *)(arg3) + 0x20)) - (*(s32 *)((u8 *)(arg3) + 0x1C))) >> 4);
-            if (func_8007C6D8() != 0) {
+            if (gameStateModeIs3To6() != 0) {
                 if (local.spF4 != 0xC) {
                     var_a0 = 1;
                     if (local.spF4 >= 0xD) {
@@ -466,7 +466,7 @@ block_7:
                     var_a0 = 1;
                 }
             }
-            func_80081A40(var_a0);
+            value80125854Set(var_a0);
             func_80087D30(arg5, 0, arg7);
             osGetTime();
             temp_v0_2 = func_8008785C(arg5, 0);
@@ -618,8 +618,8 @@ block_7:
                                 if (!((*(u8 *)((u8 *)(temp_s1) + 3)) & 0x80) && ((*(s32 *)((u8 *)(arg1) + 0x638)) == 0)) {
                                     (*(s32 *)((u8 *)(arg1) + 0x638)) = var_fp_3;
                                 }
-                                func_800A7650((f32 (*)[4]) &sp28[0]);
-                                func_800A76BC(&sp28[0], (*(f32 *)((u8 *)(temp_s1) + 0xC)), (*(f32 *)((u8 *)(temp_s1) + 0x10)), (*(u16 *)((u8 *)(temp_s1) + 0x14)));
+                                matrixIdentity((f32 (*)[4]) &sp28[0]);
+                                matrixSetYRotationScaled(&sp28[0], (*(f32 *)((u8 *)(temp_s1) + 0xC)), (*(f32 *)((u8 *)(temp_s1) + 0x10)), (*(u16 *)((u8 *)(temp_s1) + 0x14)));
                                 matrixPackFixed(&sp28[0], (*(s32 *)((u8 *)(arg1) + 0x568)) + var_s7 + 8);
                                 temp_v1_11 = (*(s16 *)((u8 *)(temp_s1) + 0x16));
                                 if (temp_v1_11 == -1) {
@@ -697,7 +697,7 @@ block_60:
 
                                     }
                                 }
-                                if ((((*(u8 *)((u8 *)(temp_s1) + 0)) & 0x10) && (func_8007C6D8() == 0)) || (((*(u8 *)((u8 *)(temp_s1) + 0)) & 0x40) && (func_8007C6D8() != 0)) || (((*(u8 *)((u8 *)(temp_s1) + 0)) & 2) && (((func_8007C728() == 0) && (func_800EC644() == 0)) || ((temp_v1_12 = (*(u8 *)((u8 *)(temp_s1) + 0)), ((temp_v1_12 & 2) != 0)) && (temp_s0_2 = D_801260A4[(u32) (temp_v1_12 & 0xC) >> 2], (((s32) temp_s0_2 < playerGetCount()) == 0)))))) {
+                                if ((((*(u8 *)((u8 *)(temp_s1) + 0)) & 0x10) && (gameStateModeIs3To6() == 0)) || (((*(u8 *)((u8 *)(temp_s1) + 0)) & 0x40) && (gameStateModeIs3To6() != 0)) || (((*(u8 *)((u8 *)(temp_s1) + 0)) & 2) && (((gameStateModeIsInGroup() == 0) && (value80137900Get() == 0)) || ((temp_v1_12 = (*(u8 *)((u8 *)(temp_s1) + 0)), ((temp_v1_12 & 2) != 0)) && (temp_s0_2 = D_801260A4[(u32) (temp_v1_12 & 0xC) >> 2], (((s32) temp_s0_2 < playerGetCount()) == 0)))))) {
                                     *(u8 *)(var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568))) = 0;
                                     temp_v1_13 = (*(u32 *)((u8 *)((var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568)))) + 4));
                                     if (temp_v1_13 < 0xFU) {
@@ -708,7 +708,7 @@ block_60:
                                         }
                                     } else if (temp_v1_13 == 0x14) {
 block_77:
-                                        meshDisableKind(func_800DDB94() & 0xFF);
+                                        meshDisableKind(counterNextId() & 0xFF);
                                     }
                                 } else {
                                     *(u8 *)(var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568))) = (*(u8 *)((u8 *)(temp_s1) + 1));
@@ -718,7 +718,7 @@ block_77:
                                         temp_a0_3 = var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568));
                                         *temp_a0_3 |= func_8007D1F8(local.sp11C, D_801260A4[(u32) ((*(u8 *)((u8 *)(temp_s1) + 0)) & 0xC) >> 2]);
                                     }
-                                    if (func_8007AAA0() >= 3) {
+                                    if (gameModeGet() >= 3) {
                                         temp_v0_10 = (*(s32 *)((u8 *)((var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568)))) + 4));
                                         switch (temp_v0_10) {
                                         case 3:
@@ -780,17 +780,17 @@ block_94:
                                         break;
                                     case 21:
                                         *(u8 *)(var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568))) = 0;
-                                        if (func_8007AAA0() == 1) {
+                                        if (gameModeGet() == 1) {
                                             func_8010D480(NULL, (*(u16 *)((u8 *)(temp_s1) + 4)), (*(f32 *)((u8 *)(temp_s1) + 0xC)), (*(f32 *)((u8 *)(temp_s1) + 0x10)), (s32) (*(u16 *)((u8 *)(temp_s1) + 0x14)), (s32) (*(u8 *)((u8 *)(temp_s1) + 2)));
                                         }
                                         break;
                                     case 20:
                                         temp_v0_13 = ((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC));
                                         temp_s0_3 = func_80091E98(local.sp114, (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC)), (s32) (*(f32 *)((u8 *)(temp_s1) + 0x10)), (*(s16 *)((u8 *)(temp_v0_13) + 4)), (s32) (*(s16 *)((u8 *)(temp_v0_13) + 8)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA)), (s32) (*(u16 *)((u8 *)(temp_s1) + 0x14)), 1, 0);
-                                        temp_v0_14 = func_800DDB94();
+                                        temp_v0_14 = counterNextId();
                                         (*(s8 *)((u8 *)(temp_s0_3) + 0xF)) = temp_v0_14;
                                         meshDisableKind(temp_v0_14 & 0xFF);
-                                        if (func_8007C6D8() != 0) {
+                                        if (gameStateModeIs3To6() != 0) {
                                             func_8010D480(temp_s0_3, (*(u16 *)((u8 *)(temp_s1) + 4)), (*(f32 *)((u8 *)(temp_s1) + 0xC)), (*(f32 *)((u8 *)(temp_s1) + 0x10)), (s32) (*(u16 *)((u8 *)(temp_s1) + 0x14)), (s32) (*(u8 *)((u8 *)(temp_s1) + 2)));
                                         }
                                         break;
@@ -799,7 +799,7 @@ block_94:
                                     case 13:
                                     case 14:
                                         temp_v1_15 = (*(u8 *)((u8 *)(temp_s1) + 0));
-                                        temp_s2 = func_800DDB94();
+                                        temp_s2 = counterNextId();
                                         if ((temp_v1_15 & 2) && (temp_s0_4 = D_801260A4[(u32) (temp_v1_15 & 0xC) >> 2], (((s32) temp_s0_4 < playerGetCount()) == 0))) {
                                             *(u8 *)(var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568))) = 0;
                                             meshDisableKind(temp_s2 & 0xFF);
@@ -818,7 +818,7 @@ block_106:
                                             (*(s16 *)((u8 *)(temp_v0_15) + 8)), (*(s16 *)((u8 *)(temp_v0_15) + 6)),
                                             (*(s16 *)((u8 *)(temp_v0_15) + 10)), (*(u16 *)((u8 *)(temp_s1) + 0x14)),
                                             (*(u8 *)((u8 *)(temp_s1) + 2)), 1);
-                                        (*(s8 *)((u8 *)(temp_s0_5) + 0xF)) = func_800DDB94();
+                                        (*(s8 *)((u8 *)(temp_s0_5) + 0xF)) = counterNextId();
                                         break;
                                     case 31:
                                         temp_v0_15 = (*(u8 **)((u8 *)(arg5) + 0xC)) + (*(s16 *)((u8 *)(temp_s1) + 0x18)) * 12;
@@ -969,7 +969,7 @@ block_138:
                             var_a1_6 += 7;
                         }
                         gfxRelocateTextureCommands(temp_a2_2 + ((var_v0_6 >> 3) * 8), var_a1_6 >> 3, temp_a2_2 + temp_v1_17);
-                        if (func_80081A30() & 0xFF) {
+                        if (value80125854Get() & 0xFF) {
                             var_v0_7 = (*(s32 *)((u8 *)(var_s0_2) + 0x9378));
                             if (var_v0_7 < 0) {
                                 var_v0_7 += 7;
@@ -1009,14 +1009,14 @@ block_138:
                         var_s0_3 += 0x10;
                     } while (var_fp_8 < (*(s32 *)((u8 *)(local.spFC) + 0xA374)));
                 }
-                if (func_8007C6D8() == 0) {
+                if (gameStateModeIs3To6() == 0) {
                     func_800DDBCC();
                 }
                 func_80088670(arg5, 0, (s32)arg1);
                 func_8008B080();
                 if (D_auto_8013576B || D_auto_80135771) {
                     func_800F3014(0, 0, 0, 0, 0, 0, 60, 2);
-                } else if (local.spF4 == 1 && func_800EC644() == 0) {
+                } else if (local.spF4 == 1 && value80137900Get() == 0) {
                     videoGetFadeColor(&local.spE8, &local.spE9, &local.spEA);
                     func_800F3014((s8)0x94, 33, 0, (s8)local.spE8, local.spE9, local.spEA, 1200, 0);
                 }

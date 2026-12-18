@@ -113,7 +113,7 @@ void func_800F4794(s32 arg0) {
     } while (var_a2 != (void *)((u8 *)&D_80074F88 + 0x40));
     *var_a3 = *var_a2;
     D_auto_8035BCC0 = 0;
-    func_800A7650((f32 (*)[4]) &local.sp78[0]);
+    matrixIdentity((f32 (*)[4]) &local.sp78[0]);
     temp_f22 = D_auto_80074FD8;
     func_80113460((f32 (*)[4]) &local.sp78[0], D_80074FCC, D_auto_80074FD0, -1500.0f, D_80074FCC, D_auto_80074FD0, D_auto_80074FD4, 0.0f, temp_f22, 0.0f);
     temp_a3 = (*(u8 *)((u8 *)(&D_8035BC74) + 0)) + 1;

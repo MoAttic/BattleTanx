@@ -67,7 +67,7 @@ void func_800A1170(void *arg0) {
                         var_s2 += 1;
                     } else {
                         var_s2 += 1;
-                        if (func_8009FB8C(temp_v0_3) != 0) {
+                        if (unitIsIdleLongEnough(temp_v0_3) != 0) {
                             temp_f2 = temp_v0_3->value24 - arg0Record->value20;
                             temp_f0 = temp_v0_3->value2C - arg0Record->value1C;
                             temp_f2_2 = (temp_f2 * temp_f2) + (temp_f0 * temp_f0);
@@ -844,7 +844,7 @@ INCLUDE_ASM("span_1000", func_800A1408);
 INCLUDE_ASM("span_1000", func_800A16C0);
 INCLUDE_ASM("span_1000", func_800A27D0);
 #endif
-void func_800A2A28(Unknown800A2A28 *object, s32 arg1, s32 arg2, Unknown800A2A28Part1 *report)
+void objectReportValues(Unknown800A2A28 *object, s32 arg1, s32 arg2, Unknown800A2A28Part1 *report)
 {
     report->value00 = 1;
     report->value08 = object->value20;

@@ -7,7 +7,7 @@
 #include "shared/bt_callback_word.h"
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
-u8 func_800A42C4(CallbackWord *arg0) {
+u8 callbackWordFlagGet(CallbackWord *arg0) {
     return arg0->flag;
 }
 
@@ -15,9 +15,9 @@ void playerCameraSetUnitOffset(PlayerRecord *player, s32 unused, CombatUnit *uni
 {
     Vec3f **table;
     if (player->soundMode == 1) {
-        table = D_80126140[func_8007AAA0() >= 3];
+        table = D_80126140[gameModeGet() >= 3];
     } else {
-        table = D_80126128[func_8007AAA0() >= 3];
+        table = D_80126128[gameModeGet() >= 3];
     }
     cameraSetEyeOffset(&player->camera, table[unit->kind]);
     cameraSetAnchorMode(&player->camera, 2);
@@ -25,7 +25,7 @@ void playerCameraSetUnitOffset(PlayerRecord *player, s32 unused, CombatUnit *uni
 
 #include "shared/bt_span_1000_code_800a27d0.h"
 #include "shared/bt_callback_control.h"
-void func_800A4368(s32 arg0) {
+void callbackControlSetFF(s32 arg0) {
     ((CallbackControl *)arg0)->value = 0xFF;
 }
 
@@ -347,7 +347,7 @@ INCLUDE_ASM("span_1000", func_800A4610);
 INCLUDE_ASM("span_1000", func_800A47AC);
 #endif
 
-s32 func_800A4A00(void *arg0) {
+s32 unitResolveTargetRoute(void *arg0) {
     s16 temp_a0;
     s32 var_v0;
 

@@ -192,7 +192,7 @@ s32 func_80094774(f32 *arg0, f32 *arg1) {
 void playerDepthTablesReset(void)
 {
     s32 i, j, k;
-    for (i = 0; i < func_8007AAA0(); i++) {
+    for (i = 0; i < gameModeGet(); i++) {
         for (j = 0; j < 3; j++) {
             for (k = 0; k < 100; k++) {
                 D_802D5BC0[i][j][k].depth = 0x8FFF;

@@ -180,7 +180,7 @@ void func_800E2DE8(void *arg0, void *arg1) {
         } else if ((*(s32 *)((u8 *)(arg0) + 0xA0)) != 0) {
 block_9:
             temp_s2 = (*(s32 *)((u8 *)(arg0) + 0xA0));
-            if ((temp_s2 != 0) && !(func_800E9854(arg0, 3) > 0.0f)) {
+            if ((temp_s2 != 0) && !(aiStoreFloatGet(arg0, 3) > 0.0f)) {
                 point[1] = (*(f32 *)((u8 *)(arg0) + 0x24));
                 point[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
                 func_800E28DC(arg0, temp_s2, 0, &sp20, 0);

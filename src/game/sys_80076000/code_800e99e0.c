@@ -19,19 +19,19 @@ void aiPushParam(Unknown800E9A00 *context, f32 value)
 
               /* size 0x0 */
 
-s32 func_800E9A20(void) {
+s32 aiScoreReturnZero9A20(void) {
     return 0;
 }
 
               /* size 0x0 */
 
-s32 func_800E9A28(void) {
+s32 aiScoreReturnZero9A28(void) {
     return 0;
 }
 
 #include "game/ai_commands.h"
 
-f32 func_800E9A30(AiScoreContext *context) {
+f32 aiScoreSamePlay(AiScoreContext *context) {
     f32 score = D_800748E4;
 
     if (context->memberPlay != context->slotPlay) {
@@ -43,7 +43,7 @@ f32 func_800E9A30(AiScoreContext *context) {
 
 #include "shared/bt_ai_team.h"
 
-f32 func_800E9A54(AiScoreContext *context) {
+f32 aiScoreSamePlayOrFlag4(AiScoreContext *context) {
     f32 score;
 
     if (context->memberPlay == context->slotPlay) {

@@ -4,23 +4,23 @@
 #include <ultra64.h>
 
 /* code_80090ee0 */
-void func_80090EE0(void);
+void stringBuffer802D5BA0Clear(void);
 
 /* code_80093d30 */
 void func_80093D50(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4);
 
 /* code_80096834 */
-int func_80096834(s32 arg0);
+int controllerButtonsAllHeld(s32 arg0);
 
 /* code_80097c64 */
-void func_80098780(void *arg0);
+void playerAdvanceSlot474(void *arg0);
 
 /* code_8009fb8c */
 void markerSlotsClear(void);
 
 /* code_800a42c4 */
 void *func_800A4374(s16 *arg0, s32 arg1);
-s32 func_800A4A00(void *arg0);
+s32 unitResolveTargetRoute(void *arg0);
 
 /* code_800a4d34 */
 void func_800A4F44(void *arg0);
@@ -35,7 +35,7 @@ void func_800A5FF0(void *arg0);
 s32 func_800A6798(void);
 
 /* code_800a76bc */
-void func_800A77D4(f32 matrix[4][4], f32 x, f32 y, f32 z, f32 sine, f32 cosine);
+void matrixSetYRotationTranslation(f32 matrix[4][4], f32 x, f32 y, f32 z, f32 sine, f32 cosine);
 
 /* code_800a8940 */
 s32 func_800A96CC(s32 channel, s32 *fileNumber);

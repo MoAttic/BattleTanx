@@ -1,7 +1,7 @@
 #ifndef SHARED_BT_SPAN_1000_CODE_8008B1F0_H
 #define SHARED_BT_SPAN_1000_CODE_8008B1F0_H
 #include <ultra64.h>
-extern void func_8008C2DC(s32 arg0);
+extern void value802C13F0Set(s32 arg0);
 
 
 
@@ -302,7 +302,7 @@ typedef struct EffectKind1E {
     u16 value30;
     u8 useEntity;
 } EffectKind1E;
-/* Kind 0x04: the update hands the word at 0x24 to func_8010CB4C. */
+/* Kind 0x04: the update hands the word at 0x24 to unitCancelValue1C. */
 typedef struct EffectKind04 {
     EffectHeader header;
     s32 value0C, value10, value14, value18, value1C, value20;

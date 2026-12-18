@@ -7,7 +7,7 @@
 
 void audioSynthDriverDetach(s32 arg0) {
     if (audioSynthDriver != 0) {
-        func_8011D6D0(arg0);
+        slotClearD6D0(arg0);
         audioSynthDriver = 0;
     }
 }

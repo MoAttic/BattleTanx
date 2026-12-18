@@ -2,7 +2,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-int func_80106B28(Gfx *arg0, Gfx *arg1) {
+int displayListEndAndCall(Gfx *arg0, Gfx *arg1) {
     gSPEndDisplayList(arg0);
     frameCallList0(arg1);
 }

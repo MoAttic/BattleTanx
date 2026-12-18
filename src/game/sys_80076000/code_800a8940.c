@@ -137,7 +137,7 @@ INCLUDE_ASM("span_1000", func_800A8C88);
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "game/sys_801121e0.h"
-void func_800A8E9C(void)
+void controllerSendWakeMessage(void)
 {
     s32 message = 0;
     osSendMesg(D_802DF5D0, &message, 0);
@@ -146,12 +146,12 @@ void func_800A8E9C(void)
 #include "game/sys_80076000.h"
 
 
-void func_800A8ECC(void) {
+void flag802E17D0Set(void) {
     D_802E17D0 = 1;
 }
 
 
-void func_800A8EE0(void) {
+void flag802E17D0WaitClear(void) {
     while (D_802E17D0) {
     }
 }
@@ -161,7 +161,7 @@ void func_800A8EF8(s32 slot, s32 value, s32 param, s32 period)
 {
     s32 mappedSlot;
     mappedSlot = D_802DF540[slot];
-    if (mappedSlot >= 0 && func_800EC644() == 0) {
+    if (mappedSlot >= 0 && value80137900Get() == 0) {
         D_802DF580[mappedSlot] = (param = (param != 0) ? param : 1);
         D_802DF590[mappedSlot] = -((period > 0) ? period : 1);
         D_802DF5A0[mappedSlot] = -1;
@@ -174,11 +174,11 @@ void func_800A8EF8(s32 slot, s32 value, s32 param, s32 period)
 #include "game/sys_801121e0.h"
 
 
-void func_800A8FB8(s32 arg0) {
+void controllerMarkSlotConnected(s32 arg0) {
     s32 temp_s0;
 
     temp_s0 = D_802DF540[arg0];
-    if ((temp_s0 >= 0) && (func_800EC644() == 0)) {
+    if ((temp_s0 >= 0) && (value80137900Get() == 0)) {
         D_802DF570[temp_s0] = 1;
     }
 }
@@ -249,7 +249,7 @@ s32 func_800A90E0(void)
 }
 
 #include "game/sys_80076000.h"
-s32 func_800A933C(void)
+s32 controllerCheckAllStillPresent(void)
 {
     s32 stillPresent;
     s32 i;
@@ -264,7 +264,7 @@ s32 func_800A933C(void)
     }
     return stillPresent;
 }
-void func_800A93C8(void)
+void controllerRefreshPresence(void)
 {
     s32 i;
     func_800A90E0();
@@ -276,7 +276,7 @@ void func_800A93C8(void)
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-s32 func_800A942C(void)
+s32 controllerFirstConnectedIndex(void)
 {
     s32 found;
     s32 i;

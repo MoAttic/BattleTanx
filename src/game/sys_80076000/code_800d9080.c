@@ -297,7 +297,7 @@ loop_2:
     }
     func_8010698C((Unknown800AB128 **) &D_803276D4);
     textSetColor(0xFF, 0xAA, 0, 0xFF);
-    func_801054E0(3);
+    tableSelectIndex(3);
     textSetPosition(0xDF, 0x87);
     temp_v1_3 = *(s32 *)((u8 *)&D_auto_801355F4 + (D_8013566C * 4));
     switch (temp_v1_3) {
@@ -313,7 +313,7 @@ block_26:
         var_a1 = &D_80074140;
         goto block_26;
     }
-    func_801054E0(3);
+    tableSelectIndex(3);
     textSetPosition(0x22, 0x42);
     var_s2_3 = 0;
     textDrawString((s32 *) &D_803276D4, *(s32 *)((u8 *)&D_801354EC + (D_8013566C * 4)));
@@ -363,7 +363,7 @@ block_26:
     }
     func_8010698C((Unknown800AB128 **) &D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
-    func_801054E0(3);
+    tableSelectIndex(3);
     textSetPosition(0x31, 0xCE);
     textDrawString((s32 *) &D_803276D4, &D_80074148);
     sp44 = func_800AB95C(0U);
@@ -457,7 +457,7 @@ block_26:
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x54, 0x92, 9, 9, 0, 0, temp_f20_4, temp_f20_4);
         func_8010698C((Unknown800AB128 **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
-        func_801054E0(3);
+        tableSelectIndex(3);
         textSetPosition(0x67, 0x56);
         textDrawString((s32 *) &D_803276D4, &D_80074150);
         textSetPosition(0x67, 0x65);
@@ -528,8 +528,8 @@ s32 func_800DA9B4(void) {
     var_v1_2 = 0 & 0xFF;
     if (var_v0_2 == 0) {
         do {
-            func_800A8ECC();
-            func_800A8EE0();
+            flag802E17D0Set();
+            flag802E17D0WaitClear();
             temp_s0_2 = func_800DAC4C();
             func_8007D850();
             D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
@@ -541,14 +541,14 @@ s32 func_800DA9B4(void) {
             frameCallList0(D_803276D0 + (D_803276D8 * 0x11000));
             temp_v1_2 = D_803276D8 + 1;
             D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
-            func_8007968C();
+            audioSlotsEnableAll();
             func_8007D998();
             var_v1_2 = temp_s0_2 & 0xFF;
         } while (!(temp_s0_2 & 0xFF));
     }
     if (var_v1_2 == 1) {
         if (D_80134E5C == 0) {
-            func_800D68D0();
+            menuSelectionReset();
             var_v0 = 0xB;
             if (D_auto_80135767 != 0) {
                 (*(s8 *)((u8 *)(D_80134E78) + 8)) = (s8) D_80135674;
@@ -604,11 +604,11 @@ s32 func_800DAC4C(void)
     delta = 0;
     if (buttons & 2) {
         delta = -1;
-        func_800ABF70();
+        soundSlot26Volume6200();
     }
     if (buttons & 4) {
         delta++;
-        func_800ABF70();
+        soundSlot26Volume6200();
     }
     index = D_8013566C += delta;
     if (index < 0) {
@@ -918,7 +918,7 @@ void func_800DAE30(s32 index) {
     D_803276D4 = temp_v0_11 + 6;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x1C))] + 0x200, 2, 1, 0xF6, 5, 0x20, 0x20, D_auto_803275F8 + 0x25, 0x8A, 0xF6, 5, 0, 0, temp_f20, temp_f20);
     func_8010698C((Unknown800AB128 **) &D_803276D4);
-    func_801054E0(2);
+    tableSelectIndex(2);
     textSetScale(temp_f20, temp_f20);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     var_v1 = D_80135680;
@@ -967,7 +967,7 @@ block_7:
             var_fp_2 += 1;
         } while (var_fp_2 < D_80328428);
     }
-    func_801054E0(3);
+    tableSelectIndex(3);
     if ((D_80328424 == 2) && (D_80328420 == 0)) {
         textSetColor(0xFF, 0x96, 0, 0xFF);
     }
@@ -997,7 +997,7 @@ block_20:
         textDrawString((s32 *) &D_803276D4, *(s32 *)((u8 *)&D_auto_80135724 + (D_80328440 * 4)));
     }
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
-    func_801054E0(3);
+    tableSelectIndex(3);
     textSetPosition(D_auto_803275F8 + 0xFB, 0xD1);
     textDrawString((s32 *) &D_803276D4, &D_80074278);
     sp44 = func_800AB95C(0U);
@@ -1131,7 +1131,7 @@ block_20:
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x54, 0xA1, 9, 9, 0, 0, temp_f20_2, temp_f20_2);
         func_8010698C((Unknown800AB128 **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
-        func_801054E0(3);
+        tableSelectIndex(3);
         textSetPosition(0x67, 0x56);
         textDrawString((s32 *) &D_803276D4, &D_80074280);
         textSetPosition(0x67, 0x65);
@@ -1189,8 +1189,8 @@ s32 func_800DC93C(void) {
     do {
         Gfx *cmd;
 
-        func_800A8ECC();
-        func_800A8EE0();
+        flag802E17D0Set();
+        flag802E17D0WaitClear();
         done = func_800DCCC0();
         func_8007D850();
         D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
@@ -1199,7 +1199,7 @@ s32 func_800DC93C(void) {
         gSPEndDisplayList(cmd);
         frameCallList0(D_803276D0 + D_803276D8 * 0x2200);
         D_803276D8 = (D_803276D8 + 1 < 3) ? D_803276D8 + 1 : 0;
-        func_8007968C();
+        audioSlotsEnableAll();
         func_8007D998();
     } while (!done);
     return 2;
@@ -1294,11 +1294,11 @@ s32 func_800DCCC0(void) {
     delta = 0;
     if (buttons & 1) {
         delta = -1;
-        func_800ABF40();
+        soundSlot26Volume4AAA();
     }
     if (buttons & 8) {
         delta++;
-        func_800ABF40();
+        soundSlot26Volume4AAA();
     }
     D_80328424 += delta;
     if (D_80328424 < 0) {
@@ -1310,11 +1310,11 @@ s32 func_800DCCC0(void) {
     delta = 0;
     if (buttons & 2) {
         delta = -1;
-        func_800ABF70();
+        soundSlot26Volume6200();
     }
     if (buttons & 4) {
         delta++;
-        func_800ABF70();
+        soundSlot26Volume6200();
     }
     D_80328420 += delta;
     if (D_80328420 < 0) {
@@ -1324,7 +1324,7 @@ s32 func_800DCCC0(void) {
         D_80328420 = 0;
     }
     if (buttons & 0x50) {
-        func_800ABF1C();
+        soundPlaySlot26();
         switch (D_80328424) {
         case 2:
             if (D_80328420 == 0) {
@@ -1432,7 +1432,7 @@ s32 func_800DD0DC(u8 *password, s32 *outValue) {
 #include "game/sys_80076000.h"
 
 
-u32 func_800DD200(u32 arg0, s32 arg1, s32 arg2) {
+u32 bitsToggleStride(u32 arg0, s32 arg1, s32 arg2) {
     u32 var_a0;
     u32 var_a1;
 

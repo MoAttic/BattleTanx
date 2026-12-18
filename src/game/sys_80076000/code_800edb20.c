@@ -27,7 +27,7 @@ s32 func_800EDB20(void *source, u32 indexX, u32 yz) {
     effect->state[0] = 0;
     effect->state[1] = 0;
     effect->size = D_auto_80137940[effect->index]->initialSize;
-    effect->timer = effect->start = (u32)func_8007B268() >> 16;
+    effect->timer = effect->start = (u32)value801257A0Get() >> 16;
     effect->elapsed = 0;
     effect->position = position[2];
     effect->position.x += (s16)indexX;
@@ -47,7 +47,7 @@ void func_800EDC64(OffsetEffect *effect, s32 *result) {
     u32 duration;
     EffectProfile *profile = D_auto_80137940[effect->index];
 
-    effect->timer = (u32)func_8007B268() >> 16;
+    effect->timer = (u32)value801257A0Get() >> 16;
     effect->elapsed = effect->timer - effect->start;
     duration = profile->timing.duration;
     if (effect->elapsed <= duration) {

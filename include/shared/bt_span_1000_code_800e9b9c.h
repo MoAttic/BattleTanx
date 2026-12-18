@@ -3,7 +3,7 @@
 #include <ultra64.h>
 #include "shared/bt_ai_team.h"
 #include "shared/bt_callback_queue.h"
-extern void func_800EA1B0(int *slot);
+extern void slotClear(int *slot);
 
 
 

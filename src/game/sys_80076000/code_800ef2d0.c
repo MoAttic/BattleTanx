@@ -38,8 +38,8 @@ void func_800EF2D0(void *arg0) {
             model = first + 1;
         }
         object->model = model;
-        func_800A7650(matrix);
-        func_800A76BC(matrix, effect->x, effect->z, effect->heading);
+        matrixIdentity(matrix);
+        matrixSetYRotationScaled(matrix, effect->x, effect->z, effect->heading);
         matrixPackFixed(matrix, (s32 *)object->transform);
     }
 }
@@ -55,7 +55,7 @@ void func_800EF380(ModelEffect *effect) {
 
     if (effect->tilt != 0) {
         model.flags = 0;
-        func_800A7650(matrix);
+        matrixIdentity(matrix);
         angle = effect->angle - effect->heading;
         if (angle < 0) {
             angle = effect->heading - effect->angle;
@@ -68,7 +68,7 @@ void func_800EF380(ModelEffect *effect) {
 }
 
 #ifdef NON_MATCHING
-u16 func_800F3BA8(f32);
+u16 angleFromRadiansShifted(f32);
 s32 func_80107A14(AreaBox *, s32, s32 *, s32 *);
 #include "game/contact_data.h"
 
@@ -197,7 +197,7 @@ block_23:
                 if (var_s1 != 0) {
                     temp_f2 = hit.z - (*(f32 *)((u8 *)(arg0) + 0x10));
                     temp_f0 = hit.x - (*(f32 *)((u8 *)(arg0) + 0xC));
-                    (*(u16 *)((u8 *)(arg0) + 0x18)) = func_800F3BA8(sqrtf((temp_f2 * temp_f2) + (temp_f0 * temp_f0)) / (f32) (*(s16 *)((u8 *)(arg0) + 0x28)));
+                    (*(u16 *)((u8 *)(arg0) + 0x18)) = angleFromRadiansShifted(sqrtf((temp_f2 * temp_f2) + (temp_f0 * temp_f0)) / (f32) (*(s16 *)((u8 *)(arg0) + 0x28)));
                 }
             }
         }
@@ -241,8 +241,8 @@ block_23:
                 var_v0_4 = temp_v0_4 + 3;
             }
             (*(s16 *)((u8 *)(temp_s0) + 0x54)) = var_v0_4;
-            func_800A7650((f32 (*)[4]) spC0);
-            func_800A76BC(spC0, (*(s32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0xC)), (s32) (*(u16 *)((u8 *)(arg0) + 0x16)));
+            matrixIdentity((f32 (*)[4]) spC0);
+            matrixSetYRotationScaled(spC0, (*(s32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0xC)), (s32) (*(u16 *)((u8 *)(arg0) + 0x16)));
             matrixPackFixed(spC0, temp_s0 + 8);
         }
         *arg1 = 2;
@@ -310,7 +310,7 @@ void func_800EFAD8(void *arg0, void *arg1, void *arg2, s32 *arg3) {
                 *arg3 = 0;
                 return;
             }
-            func_80106CCC((*(s32 *)((u8 *)(arg0) + 0x1C)), 0x10);
+            modeFlagsClear((*(s32 *)((u8 *)(arg0) + 0x1C)), 0x10);
             *arg3 = 0;
             return;
         }
@@ -352,7 +352,7 @@ INCLUDE_ASM("span_1000", func_800EFAD8);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800EFCA8(Unknown800EFCA8 *effect, s32 arg1, s32 arg2, Unknown800EFCA8Part1 *report)
+void effectReportValuesEFCA8(Unknown800EFCA8 *effect, s32 arg1, s32 arg2, Unknown800EFCA8Part1 *report)
 {
     if (effect->value18 == 0) {
         report->value00 = 1;

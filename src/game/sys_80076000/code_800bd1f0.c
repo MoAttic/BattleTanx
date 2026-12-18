@@ -4,7 +4,7 @@
 #include "game/sys_80076000.h"
 
 
-void func_800BD1F0(void) {
+void menuValuesReset800BD1F0(void) {
     D_80327C30 = 0xFF;
     D_80327D2C = 0;
 }
@@ -84,7 +84,7 @@ s32 func_800BD20C(void) {
         D_auto_80327CB8 = temp_ret_18 >> 32;
         D_auto_80327CBC = (u32)temp_ret_18;
         gameMusicStop();
-        func_80079BB4(0xD);
+        audioForwardCall80079C20(0xD);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
     }
     D_80132EF0 = 1;
@@ -429,7 +429,7 @@ void func_800BE99C(f32 unused) {
     temp_ret_2 = osGetTime() * 1000000ULL / D_80145DA0;
     temp_s2 = (u32)(temp_ret_2 >> 32);
     temp_s3 = (u32) temp_ret_2;
-    func_801054E0(3);
+    tableSelectIndex(3);
     switch ((*(u8 *)((u8 *)(&D_80327C30) + 0))) {
     case 0:
         if (((u32) D_auto_80327C60 < temp_s2) || ((temp_s2 == D_auto_80327C60) && ((u32) D_auto_80327C64 < temp_s3))) {
@@ -478,7 +478,7 @@ block_34:
         D_80327C34 = 0;
         D_80327C54 = 0x4C4B40;
         gameMusicStop();
-        func_80079BB4(6);
+        audioForwardCall80079C20(6);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
     case 2:
@@ -624,7 +624,7 @@ block_76:
         D_auto_80327D20 = (u32)(temp_ret_22 >> 32);
         D_auto_80327D24 = (u32)temp_ret_22;
         gameMusicStop();
-        func_80079BB4(0);
+        audioForwardCall80079C20(0);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         if (D_auto_80327D38 != -1) {
             soundStopSlot(D_auto_80327D38);
@@ -677,8 +677,8 @@ s32 func_800BFDB4(void)
 
     func_800BD20C();
     while (D_80327D2C == 0) {
-        func_800A8ECC();
-        func_800A8EE0();
+        flag802E17D0Set();
+        flag802E17D0WaitClear();
         D_80327D2C = func_800BFF68();
         func_8007D850();
         D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
@@ -693,7 +693,7 @@ s32 func_800BFDB4(void)
         next = D_803276D8 + 1;
         mask = -(next < 3);
         D_803276D8 = next & mask;
-        func_8007968C();
+        audioSlotsEnableAll();
         func_8007D998();
     }
     if (D_auto_80327D38 != -1) {
@@ -706,11 +706,11 @@ s32 func_800BFDB4(void)
     if (D_80327C30 == 1) {
         D_80132EF0 = 1;
         D_80327B4C = 0x11;
-        func_800EC380(7);
+        gameModeSet80137904(7);
         return 0xD;
     }
     if (D_80135770 != 0) {
-        func_800C0880();
+        menuValuesReset800C0880();
         return 0x12;
     }
     return 0xB;

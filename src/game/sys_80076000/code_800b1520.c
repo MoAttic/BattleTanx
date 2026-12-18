@@ -73,7 +73,7 @@ void func_800B1520(f32 unused) {
     gDPSetTextureConvert(D_803276D4++, G_TC_FILT);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
     now = (osGetTime() * 1000000ULL / D_80145DA0);
-    func_801054E0(3);
+    tableSelectIndex(3);
     switch ((u8) D_803276E0) {
     case 0x0:
         if (D_803276E8 < now) {
@@ -105,7 +105,7 @@ block_51:
         D_80327710 = (osGetTime() * 1000000ULL / D_80145DA0) + 0x2DC6C0ULL;
         D_80327728 = (osGetTime() * 1000000ULL / D_80145DA0) + 0xB71B00ULL;
         gameMusicStop();
-        func_80079BB4(0xE);
+        audioForwardCall80079C20(0xE);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
         } else {
@@ -148,7 +148,7 @@ block_78:
         D_80327764 = 0xFF;
         D_80327758 = (osGetTime() * 1000000ULL / D_80145DA0);
         gameMusicStop();
-        func_80079BB4(0xD);
+        audioForwardCall80079C20(0xD);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
         } else {
@@ -192,7 +192,7 @@ block_93:
             }
             if (D_80327758 < now) {
                 D_80327758 = (osGetTime() * 1000000ULL / D_80145DA0) + 0xF4240ULL;
-                func_800B9C34(0x29, 0x3800);
+                soundStartWithVolumeB9C34(0x29, 0x3800);
             }
             {
                 u64 unused_delta = D_80327738 - now;
@@ -223,7 +223,7 @@ block_111:
         D_80327B20 = 1;
         D_80327B22 = 1;
         gameMusicStop();
-        func_80079BB4(8);
+        audioForwardCall80079C20(8);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
         } else {
@@ -277,9 +277,9 @@ block_111:
                 soundStopSlot(D_80327B34);
                 D_80327B34 = -1;
             }
-            func_800B9C34(0x27, 0x7000);
-            D_80327B38 = func_800B9C34(0x28, 0x7000);
-            D_80327B34 = func_800B9C34(0x24, 0x7000);
+            soundStartWithVolumeB9C34(0x27, 0x7000);
+            D_80327B38 = soundStartWithVolumeB9C34(0x28, 0x7000);
+            D_80327B34 = soundStartWithVolumeB9C34(0x24, 0x7000);
             return;
         }
         if (D_80327800 < now) {
@@ -314,7 +314,7 @@ block_111:
         }
         if (D_803277F0 < now) {
             if (D_8032780C == 0) {
-                D_80327B34 = func_800B9C34(0x24, 0x7000);
+                D_80327B34 = soundStartWithVolumeB9C34(0x24, 0x7000);
                 D_8032780C = 1;
             }
             D_80327809 = 0xFF;
@@ -340,7 +340,7 @@ block_111:
         }
         if (D_803277F8 < now) {
             if (D_8032780C == 1) {
-                D_80327B34 = func_800B9C34(0x24, 0x7000);
+                D_80327B34 = soundStartWithVolumeB9C34(0x24, 0x7000);
             }
             D_8032780C = 2;
             D_8032780A = 0xFF;
@@ -382,7 +382,7 @@ block_111:
                 D_80327B38 = -1;
             }
             gameMusicStop();
-            func_80079BB4(0xD);
+            audioForwardCall80079C20(0xD);
             musicSetVolume((s32) (s16) (D_80125794 << 0xC));
             return;
         }
@@ -410,8 +410,8 @@ block_111:
         }
         if (D_80327830 < now) {
             if (D_8032784C == 0) {
-                func_800B9C34(0x27, 0x7000);
-                D_80327B34 = func_800B9C34(0x24, 0x7000);
+                soundStartWithVolumeB9C34(0x27, 0x7000);
+                D_80327B34 = soundStartWithVolumeB9C34(0x24, 0x7000);
                 D_8032784C = 1;
             }
             D_80327849 = 0xFF;
@@ -440,7 +440,7 @@ block_111:
                     soundStopSlot(D_80327B38);
                     D_80327B38 = -1;
                 }
-                D_80327B34 = func_800B9C34(0x24, 0x7000);
+                D_80327B34 = soundStartWithVolumeB9C34(0x24, 0x7000);
                 D_8032784C = 2;
             }
             D_8032784A = 0xFF;
@@ -527,7 +527,7 @@ block_298:
         D_80327B20 = 1;
         D_803278D8 = 0;
         gameMusicStop();
-        func_80079BB4(8);
+        audioForwardCall80079C20(8);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
         } else {
@@ -644,7 +644,7 @@ block_370:
         D_80327990 = temp_ret_102 + 0x1E8480ULL;
         D_803279E9 = 1;
         gameMusicStop();
-        func_80079BB4(0xF);
+        audioForwardCall80079C20(0xF);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
         } else {
@@ -735,7 +735,7 @@ block_416:
             }
             if ((D_803279D9 != 0) && (D_803279E9 != 0)) {
                 D_803279E8 = 1;
-                func_800B9C34(0xB, 0x7000);
+                soundStartWithVolumeB9C34(0xB, 0x7000);
             }
             if (D_803279A0 < now || now < D_803279C0) {
                 D_803279D9 = 0;

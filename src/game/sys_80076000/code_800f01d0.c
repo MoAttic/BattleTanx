@@ -45,7 +45,7 @@ void func_800F0294(EffectKind21 *effect) {
     if (effect->flags & 4) {
         matrix.value00[16] = 0;
         func_800A7744(matrix.value00, *(s32 *)&effect->x, 0, *(s32 *)&effect->z, effect->angle);
-        func_800A823C((f32 (*)[4])matrix.value00, D_auto_80074C78,
+        matrixScaleRows((f32 (*)[4])matrix.value00, D_auto_80074C78,
                       (17 - effect->count) / D_80074C74, D_auto_80074C78);
         scene = sceneGet();
         slot = effect->slot;
@@ -116,7 +116,7 @@ void func_800F03B4(void *arg0, s32 *arg1) {
         if ((temp_a0_2 & 0xF) == 0xF) {
             *temp_a1 = temp_a0_2 & 0xF0;
         }
-        func_80106CCC((*(s32 *)((u8 *)(arg0) + 0x1C)), 4);
+        modeFlagsClear((*(s32 *)((u8 *)(arg0) + 0x1C)), 4);
         (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) & 0xFB);
         var_v0 = 1;
 block_13:

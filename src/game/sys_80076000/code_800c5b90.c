@@ -540,7 +540,7 @@ loop_2:
     D_803276D4 = temp_v0_22 + 6;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x20))] + 0x200, 2, 1, 0xBB, 7, 0x20, 0x20, 0x17, 0x93, 0xBB, 7, 0, 0, temp_f20_3, temp_f20_3);
     func_8010698C((Unknown800AB128 **) &D_803276D4);
-    func_801054E0(1);
+    tableSelectIndex(1);
     textSetColor(0xFF, 0xBF, 0x17, 0xFF);
     textSetPosition(0x23, 0xA0);
     func_80105C68(&D_803276D4, *(s32 *)((u8 *)&D_auto_80134960 + (sp5C[D_80327EE8] * 4)), 5, 0xA, 0);
@@ -598,8 +598,8 @@ s32 func_800C7D74(void) {
     func_800C80E0();
     func_801053B0(1U);
     do {
-        func_800A8ECC();
-        func_800A8EE0();
+        flag802E17D0Set();
+        flag802E17D0WaitClear();
         temp_s0_2 = func_800C7FC0();
         func_8007D850();
         D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
@@ -611,7 +611,7 @@ s32 func_800C7D74(void) {
         frameCallList0(D_803276D0 + (D_803276D8 * 0x11000));
         temp_v1_2 = D_803276D8 + 1;
         D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
-        func_8007968C();
+        audioSlotsEnableAll();
         func_8007D998();
         var_a1 = 0;
     } while (!(temp_s0_2 & 0xFF));
@@ -1206,7 +1206,7 @@ block_27:
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x24))] + 0x200, 2, 1, 0x8F, 0x18, 0x20, 0x20, 0x59, 0x12, 0x8F, 0x18, 0, 0, temp_f20_3, temp_f20_3);
     func_8010698C((Unknown800AB128 **) &D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
-    func_801054E0(3);
+    tableSelectIndex(3);
     textSetPosition(0x24, 0xD1);
     textDrawString((s32 *) &D_803276D4, &D_800736A0);
     sp44 = func_800AB95C(0U);
@@ -1355,7 +1355,7 @@ block_27:
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x5E, 0xA5, 9, 9, 0, 0, temp_f20_3, temp_f20_3);
         func_8010698C((Unknown800AB128 **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
-        func_801054E0(3);
+        tableSelectIndex(3);
         textSetPosition(0x73, 0x52);
         textDrawString((s32 *) &D_803276D4, &D_800736A8);
         textSetPosition(0x73, 0x61);
@@ -1416,7 +1416,7 @@ static inline void drawFrame(f32 *value)
     next = D_803276D8 + 1;
     mask = -(next < 3);
     D_803276D8 = next & mask;
-    func_8007968C();
+    audioSlotsEnableAll();
     func_8007D998();
 }
 s32 func_800CA398(void) {
@@ -1425,8 +1425,8 @@ s32 func_800CA398(void) {
 
     func_800C8210();
     do {
-        func_800A8ECC();
-        func_800A8EE0();
+        flag802E17D0Set();
+        flag802E17D0WaitClear();
         result = func_800CA5BC();
         drawFrame(&D_80073700);
     } while (result == 0);
@@ -1550,7 +1550,7 @@ void func_800CA980(void)
         func_801053B0(1);
         D_80327F40 = 0;
         D_80327F44 = 1;
-        func_80079BB4(6);
+        audioForwardCall80079C20(6);
         musicSetVolume((D_80125794 << 28) >> 16);
     }
 }
@@ -1681,7 +1681,7 @@ void func_800CAA04(s32 unused) {
     D_803276D4 = temp_v0_4 + 6;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 4))] + 0x200, 2, 1, 0xA6, 0x1E, 0x20, 0x20, D_auto_803275F8 + 0x4D, 0x16, 0xA6, 0x1E, 0, 0, temp_f20, temp_f20);
     func_8010698C((Unknown800AB128 **) &D_803276D4);
-    func_801054E0(2);
+    tableSelectIndex(2);
     if (D_80134E54 != 0) {
         var_a0 = 0x96;
         var_a1 = 0xA;
@@ -1765,7 +1765,7 @@ void func_800CAA04(s32 unused) {
     textSetPosition(D_auto_803275F8 + 0xB8, 0x60);
     textDrawString((s32 *) &D_803276D4, *(s32 *)((u8 *)&D_auto_80134E40 + (D_80134E5C * 4)));
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
-    func_801054E0(3);
+    tableSelectIndex(3);
     textSetPosition(D_auto_803275F8 + 0x31, 0xCE);
     textDrawString((s32 *) &D_803276D4, &D_auto_80073758);
     if (D_auto_80135766 != 0) {
@@ -1818,7 +1818,7 @@ void func_800CAA04(s32 unused) {
     sp44 = func_800AB95C(0U);
     func_8010698C((Unknown800AB128 **) &D_803276D4);
     textSetColor(0xC8, 0xC8, 0x14, 0xA0);
-    func_801054E0(3);
+    tableSelectIndex(3);
     if (D_80327614 != 0) {
         func_800F4DFC(&D_803276D4, 0x3E, 0x4C, 0xC3, 0x55, 0, 0, 0, 0xC8);
         temp_v0_5 = D_803276D4;
@@ -1920,7 +1920,7 @@ void func_800CAA04(s32 unused) {
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x63, 0x92, 9, 9, 0, 0, temp_f20_2, temp_f20_2);
         func_8010698C((Unknown800AB128 **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
-        func_801054E0(3);
+        tableSelectIndex(3);
         textSetPosition(0x76, 0x56);
         textDrawString((s32 *) &D_803276D4, &D_80073760);
         textSetPosition(0x76, 0x65);
@@ -1966,8 +1966,8 @@ s32 func_800CBDBC(void) {
 
     func_800CA980();
     do {
-        func_800A8ECC();
-        func_800A8EE0();
+        flag802E17D0Set();
+        flag802E17D0WaitClear();
         done = func_800CC1A8();
         func_8007D850();
         D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
@@ -1975,7 +1975,7 @@ s32 func_800CBDBC(void) {
         gSPEndDisplayList(D_803276D4++);
         frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
         D_803276D8 = (D_803276D8 + 1) % 3;
-        func_8007968C();
+        audioSlotsEnableAll();
         func_8007D998();
     } while (!done);
     for (i = 0; i < 3; i++) {
@@ -1985,15 +1985,15 @@ s32 func_800CBDBC(void) {
         gSPEndDisplayList(D_803276D4++);
         frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
         D_803276D8 = (D_803276D8 + 1) % 3;
-        func_8007968C();
+        audioSlotsEnableAll();
         func_8007D998();
     }
     switch (D_80134E54) {
     case 2:
         return 5;
     case 3:
-        func_800EC380(11);
-        func_8010527C();
+        gameModeSet80137904(11);
+        value801416F0SetFA();
         D_80327B4C = 2;
         return 13;
     case 4:
@@ -2058,11 +2058,11 @@ s32 func_800CC1A8(void)
     delta = 0;
     if (buttons & 1) {
         delta = -1;
-        func_800ABF40();
+        soundSlot26Volume4AAA();
     }
     if (buttons & 8) {
         delta++;
-        func_800ABF40();
+        soundSlot26Volume4AAA();
     }
     D_80134E54 += delta;
     if ((D_80134E74 == 0 || D_80134E5C != 0) && D_80134E54 == 5) {
@@ -2085,7 +2085,7 @@ s32 func_800CC1A8(void)
     switch (item) {
     case 0:
         if (delta != 0) {
-            func_800ABF70();
+            soundSlot26Volume6200();
             D_80134E58 += delta;
             func_800A90E0();
             if (D_80134E58 <= 0) {
@@ -2101,7 +2101,7 @@ s32 func_800CC1A8(void)
         break;
     case 1:
         if (delta != 0) {
-            func_800ABF70();
+            soundSlot26Volume6200();
         }
         if (D_80134E58 >= 2) {
             D_80134E5C += delta;
@@ -2124,13 +2124,13 @@ s32 func_800CC1A8(void)
     }
     if (buttons & 0x40) {
         D_80134E54 = 6;
-        func_800ABF1C();
+        soundPlaySlot26();
         return 1;
     }
     if (D_80134E54 >= 2) {
         delta = buttons & 0x10;
         if (delta) {
-            func_800ABF1C();
+            soundPlaySlot26();
         }
         return delta;
     }
@@ -2306,7 +2306,7 @@ s32 func_800CC4E4(s32 unused) {
     D_803276D4 = temp_v0_5 + 6;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x14))] + 0x200, 2, 1, 0x6D, 9, 0x20, 0x20, D_auto_803275F8 + 0x33, 0x67, 0x6D, 9, 0, 0, temp_f20, temp_f20);
     func_8010698C((Unknown800AB128 **) &D_803276D4);
-    func_801054E0(2);
+    tableSelectIndex(2);
     var_a0 = 0x96;
     if (D_80134E60 == 0) {
         var_a0 = 0xFF;
@@ -2498,7 +2498,7 @@ block_43:
     }
     func_80105F24(&D_803276D4, var_a1_15, D_auto_803275F8 + 0x82, 0xBC);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
-    func_801054E0(3);
+    tableSelectIndex(3);
     textSetPosition(D_auto_803275F8 + 0x31, 0xCE);
     textDrawString((s32 *) &D_803276D4, &D_auto_80073858);
     sp44 = func_800AB95C(0U);
@@ -2618,7 +2618,7 @@ block_43:
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x54, 0xA1, 9, 9, 0, 0, temp_f20_2, temp_f20_2);
         func_8010698C((Unknown800AB128 **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
-        func_801054E0(3);
+        tableSelectIndex(3);
         textSetPosition(0x76, 0x56);
         textDrawString((s32 *) &D_803276D4, &D_80073860);
         textSetPosition(0x76, 0x65);
@@ -2670,8 +2670,8 @@ s32 func_800CDFFC(void) {
     func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
     func_801053B0(1U);
     do {
-        func_800A8ECC();
-        func_800A8EE0();
+        flag802E17D0Set();
+        flag802E17D0WaitClear();
         temp_s1 = func_800CE214();
         func_8007D850();
         D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
@@ -2683,7 +2683,7 @@ s32 func_800CDFFC(void) {
         frameCallList0(D_803276D0 + (D_803276D8 * 0x11000));
         temp_v1_2 = D_803276D8 + 1;
         D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
-        func_8007968C();
+        audioSlotsEnableAll();
         func_8007D998();
     } while (!(temp_s1 & 0xFF));
     var_s0 = 0;
@@ -2699,7 +2699,7 @@ s32 func_800CDFFC(void) {
         frameCallList0(D_803276D0 + (D_803276D8 * 0x11000));
         temp_v1_4 = D_803276D8 + 1;
         D_803276D8 = temp_v1_4 & -(temp_v1_4 < 3);
-        func_8007968C();
+        audioSlotsEnableAll();
         func_8007D998();
     } while (var_s0 < 3);
     return (-((temp_s1 & 0xFF) == 2) & 6) | 2;

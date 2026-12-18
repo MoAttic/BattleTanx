@@ -25,7 +25,7 @@ void func_800BC4A8(Gfx **list) {
     Gfx *gfx = *list;
     u64 now;
     f32 f;
-    func_801054E0(4);
+    tableSelectIndex(4);
     now = (osGetTime() * 1000000 / D_80145DA0);
     if (D_80327C12) {
         D_80327C12 = 0;

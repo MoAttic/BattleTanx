@@ -115,7 +115,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
         unit->health = 1;
         return 1;
     }
-    if (!func_8007C6D8() || !(unit->flags & 0x900)) {
+    if (!gameStateModeIs3To6() || !(unit->flags & 0x900)) {
         player->value030++;
     }
     if (attacker < 4) {
@@ -155,7 +155,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
     }
     player->count--;
     if ((gameGetCurrentState()->unk0 == 5 || gameGetCurrentState()->unk0 == 7) && unit->player) {
-        count = func_800A5D5C();
+        count = playerSumValues22And208();
         if (count > 0) {
             formatString(text, count == 1 ? D_800721E0 : D_800721F8, count);
             formatString(label, count == 1 ? D_auto_800721E8 : D_80072204);
@@ -184,10 +184,10 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
     }
     unit->visible = 0;
     func_800E445C(unit);
-    if (!func_800EC644()) {
+    if (!value80137900Get()) {
         playerGetCamera(player);
         if (unit->primary) {
-            func_800A4368((s32)player);
+            callbackControlSetFF((s32)player);
             if (!player->isAi) {
                 mode = player->count || player->roundKills || player->value308 ? 3 : 2;
                 scale = mode == 3 ? D_80072214 : D_auto_8007221C;
@@ -242,7 +242,7 @@ s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
     if (amount == 0) {
         return 0;
     }
-    defender = (unit->flags & 0x100) && func_8007C6D8() ? 1 : unit->player;
+    defender = (unit->flags & 0x100) && gameStateModeIs3To6() ? 1 : unit->player;
     damage = amount * (playerGetRecord(defender)->defense / D_8007222C);
     if ((u32)entityId < 4) {
         damage = damage / (playerGetRecord(entityId)->offense / D_8007222C);
@@ -296,7 +296,7 @@ INCLUDE_ASM("span_1000", func_80097DD0);
 INCLUDE_ASM("span_1000", func_800983E0);
 #endif
 
-void func_80098780(void *arg0) {
+void playerAdvanceSlot474(void *arg0) {
     s32 temp_v0;
 
     if (!((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) && ((*(s32 *)((u8 *)(arg0) + 0x474)) != 0)) {
@@ -653,10 +653,10 @@ block_163:
                         (*(s16 *)((u8 *)(arg0) + 0x496)) = 1;
                     }
                     if (unitIsState2(arg0) == 0) {
-                        func_800A4D34(temp_s0, temp_v0_2);
+                        entityResetValueF0SetAnchor(temp_s0, temp_v0_2);
                         temp_s0_2 = &temp_s0->camera;
                         cameraSetEyeOffsetBlended(temp_s0_2, &D_auto_801256F0);
-                        func_800786B0(temp_s0_2, temp_v0_2 + 0x28);
+                        cameraSetTargetOffset(temp_s0_2, temp_v0_2 + 0x28);
                     }
                 }
                 goto block_139;
@@ -1057,7 +1057,7 @@ void func_80099D90(void *arg0, s32 arg1, s32 arg2) {
 
     temp_s2 = playerGetRecord((*(u8 *)((u8 *)(arg0) + 4)));
     var_v0 = arg1 < 0x14U;
-    if ((func_800EC644() == 0) && (arg2 != 0)) {
+    if ((value80137900Get() == 0) && (arg2 != 0)) {
         func_80085B4C(0x2B, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
         playerShowTimedMessage(temp_s2, arg1 + 0xB, 0x40400000);
         playerRecordAddScore(temp_s2, 0x64);
@@ -1608,22 +1608,22 @@ s32 func_8009BBC0(void *self, f32 *rawInput) {
     }
 
     func_80099A08(unit);
-    func_800A7650(m1);
-    func_800A7650(m2);
+    matrixIdentity(m1);
+    matrixIdentity(m2);
     func_800A82B8((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1]));
     func_800A8580(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0]));
     func_800A841C(m2, m1, ANGLE_UNITS(unit->value400));
-    func_800A7650(m3);
-    func_800A76A0(m3, unit->position);
+    matrixIdentity(m3);
+    vec3CopyToUnk30(m3, unit->position);
     matrixMultiply4x4(m1, m3, (f32 (*)[4])&unit->matrix);
 
-    func_800A7650(m1);
-    func_800A7650(m2);
+    matrixIdentity(m1);
+    matrixIdentity(m2);
     func_800A82B8((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1]));
     func_800A8580(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0]));
     func_800A841C(m2, m1, ANGLE_UNITS(unit->value3FC));
-    func_800A7650(m3);
-    func_800A76A0(m3, unit->position);
+    matrixIdentity(m3);
+    vec3CopyToUnk30(m3, unit->position);
     matrixMultiply4x4(m1, m3, (f32 (*)[4])&unit->savedMatrix);
 
     if (input->flagC) {
@@ -1912,7 +1912,7 @@ s32 func_8009A354(void *self, f32 *rawInput, u8 mode) {
         for (;;) {
             blocked = 0;
             objectOut = 0;
-            func_80109354(motion, (s32)target[0], (s32)target[1], (u16)(u32)(k.heading * 182.04444444));
+            recordSetThree(motion, (s32)target[0], (s32)target[1], (u16)(u32)(k.heading * 182.04444444));
             if (func_80107F14(unit->value4A4, (void *)motion, unit->value40A, (s32 *)impact, &objectOut) & 0xFF) {
                 blocked = 1;
                 if (attempt == 1) {
@@ -2130,25 +2130,25 @@ settle:
     }
 
     func_80099A08(unit);
-    func_800A7650(m1);
-    func_800A7650(m2);
+    matrixIdentity(m1);
+    matrixIdentity(m2);
     func_800A82B8((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1] + UNIT_F32(unit, 0x3DC)));
     func_800A8580(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0] + UNIT_F32(unit, 0x3D8)));
     func_800A841C(m2, m1, ANGLE_UNITS(unit->value400));
-    func_800A7650(m3);
+    matrixIdentity(m3);
     unit->position[1] += UNIT_F32(unit, 0x3EC);
-    func_800A76A0(m3, unit->position);
+    vec3CopyToUnk30(m3, unit->position);
     unit->position[1] -= UNIT_F32(unit, 0x3EC);
     matrixMultiply4x4(m1, m3, (f32 (*)[4])&unit->matrix);
 
-    func_800A7650(m1);
-    func_800A7650(m2);
+    matrixIdentity(m1);
+    matrixIdentity(m2);
     func_800A82B8((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1] + UNIT_F32(unit, 0x3DC)));
     func_800A8580(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0] + UNIT_F32(unit, 0x3D8)));
     func_800A841C(m2, m1, ANGLE_UNITS(unit->value3FC));
-    func_800A7650(m3);
+    matrixIdentity(m3);
     unit->position[1] += UNIT_F32(unit, 0x3EC);
-    func_800A76A0(m3, unit->position);
+    vec3CopyToUnk30(m3, unit->position);
     unit->position[1] -= UNIT_F32(unit, 0x3EC);
     matrixMultiply4x4(m1, m3, (f32 (*)[4])&unit->savedMatrix);
 
@@ -2463,8 +2463,8 @@ block_43:
             }
         }
         func_80099A08(arg0);
-        func_800A7650((f32 (*)[4]) &sp18[0]);
-        func_800A7650((f32 (*)[4]) &sp58[0]);
+        matrixIdentity((f32 (*)[4]) &sp18[0]);
+        matrixIdentity((f32 (*)[4]) &sp58[0]);
         temp_f2_6 = (*(f32 *)&arg0->value3C8[1]) * D_auto_80072798;
         if (!(D_auto_8007279C <= temp_f2_6)) {
             var_a2 = (s32) temp_f2_6;
@@ -2486,11 +2486,11 @@ block_43:
             var_a2_3 = (s32) (temp_f2_8 - D_auto_800727AC) | 0x80000000;
         }
         func_800A841C((f32 (*)[4]) &sp58[0], (f32 (*)[4]) &sp18[0], var_a2_3 & 0xFFFF);
-        func_800A7650((f32 (*)[4]) &sp98[0]);
-        func_800A76A0(&sp98[0], arg0->position);
+        matrixIdentity((f32 (*)[4]) &sp98[0]);
+        vec3CopyToUnk30(&sp98[0], arg0->position);
         matrixMultiply4x4((f32 (*)[4]) &sp18[0], (f32 (*)[4]) &sp98[0], (f32 (*)[4]) &arg0->matrix);
-        func_800A7650((f32 (*)[4]) &sp18[0]);
-        func_800A7650((f32 (*)[4]) &sp58[0]);
+        matrixIdentity((f32 (*)[4]) &sp18[0]);
+        matrixIdentity((f32 (*)[4]) &sp58[0]);
         temp_f2_9 = (*(f32 *)&arg0->value3C8[1]) * D_auto_800727B0;
         if (!(D_auto_800727B4 <= temp_f2_9)) {
             var_a2_4 = (s32) temp_f2_9;
@@ -2512,8 +2512,8 @@ block_43:
             var_a2_6 = (s32) (temp_f2_11 - D_auto_800727C4) | 0x80000000;
         }
         func_800A841C((f32 (*)[4]) &sp58[0], (f32 (*)[4]) &sp18[0], var_a2_6 & 0xFFFF);
-        func_800A7650((f32 (*)[4]) &sp98[0]);
-        func_800A76A0(&sp98[0], arg0->position);
+        matrixIdentity((f32 (*)[4]) &sp98[0]);
+        vec3CopyToUnk30(&sp98[0], arg0->position);
         matrixMultiply4x4((f32 (*)[4]) &sp18[0], (f32 (*)[4]) &sp98[0], (f32 (*)[4]) &arg0->savedMatrix);
         temp_v0 = func_800EC738((*(u16 *)((u8 *)(arg0->effect) + 0x12)));
         if (temp_v0 & 0x80) {
@@ -2602,7 +2602,7 @@ typedef struct Record8009D4B4A {
     s32 value450;
 } Record8009D4B4A;
 
-void func_8009D4B4(void *arg0) {
+void playerRecordSyncValue450(void *arg0) {
     Record8009D4B4A *arg0Record = arg0;
     if (arg0Record->value450 != D_801B4AA0) {
         arg0Record->value94 = 0;
@@ -2699,7 +2699,7 @@ void func_8009D4DC(void *member) {
     temp_a0 = temp_s1->id;
     local.sp104 = 0;
     var_s5 = NULL;
-    local.spF4 = func_800A68C0(temp_a0);
+    local.spF4 = tableEntry72Get(temp_a0);
     var_s6 = 0;
     var_s7 = NULL;
     local.spFC = (u32) temp_s1->soundClass;
@@ -2778,7 +2778,7 @@ block_14:
             goto block_28;
         }
         temp_s0 = (*(u8 *)((u8 *)(member) + 4));
-        if ((s32) temp_s0 < func_8007AAA0()) {
+        if ((s32) temp_s0 < gameModeGet()) {
             local.sp48 = 0xFA000000;
             local.sp4C = (temp_s1->value1BC << 0x18) | (temp_s1->value1BD << 0x10) | (temp_s1->value1BE << 8) | 0x18;
             var_fp = 1 << (*(u8 *)((u8 *)(member) + 4));
@@ -2866,7 +2866,7 @@ block_69:
                 transform[0] = (*(f32 *)((u8 *)(member) + 0x24)) + 0.0f;
                 transform[1] = (*(f32 *)((u8 *)(member) + 0x28)) + D_auto_800728A4;
                 transform[2] = (*(f32 *)((u8 *)(member) + 0x2C)) + 0.0f;
-                if ((func_8007C6D8() != 0) && ((*(u8 *)((u8 *)(member) + 4)) != 0) && ((*(u16 *)((u8 *)(member) + 0x14)) & 4)) {
+                if ((gameStateModeIs3To6() != 0) && ((*(u8 *)((u8 *)(member) + 4)) != 0) && ((*(u16 *)((u8 *)(member) + 0x14)) & 4)) {
                     temp_f20_2 = D_auto_800728A8;
                     func_800830DC(temp_v0, D_auto_802D5AF2, (s32 *) &transform[0], temp_f20_2, temp_f20_2, 0, 0, 0, 0, local.sp11C);
                     func_800830DC(temp_v0, D_auto_802D5AF4, (s32 *) &transform[0], (f32) (*(s32 *)((u8 *)(member) + 0x1C)) / (f32) (*(s32 *)((u8 *)(member) + 0x20)), temp_f20_2, 0, 0, 0, 0, local.sp11C);
@@ -2944,7 +2944,7 @@ block_69:
 block_80:
                 func_80082AA8(temp_v0, var_a1_2, var_s1_2, var_s4, local.spFC, var_s0_5, var_s5, var_s6, var_s7);
             }
-            if (func_800EC644() != 0) {
+            if (value80137900Get() != 0) {
                 temp_s0_5 = var_fp & 0xFF;
                 func_800849B0(temp_v0, (s32) D_auto_802D5B9A, member + 0x40C, 1, 0, (u8) temp_s0_5);
                 func_800849B0(temp_v0, (s32) D_auto_802D5B98, member + 0x54, 1, 0, (u8) temp_s0_5);

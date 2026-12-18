@@ -37,7 +37,7 @@ u8 func_800B8750(void) {
 
                                                   /* size = 0x10 */
 
-void func_800B87F4(void) {
+void noopStub800B87F4(void) {
     s32 unused[4];
 }
 
@@ -54,7 +54,7 @@ void func_800B8804(Gfx **list) {
         }
     }
     gfx = *list;
-    func_801054E0(4);
+    tableSelectIndex(4);
     switch (D_803276E0) {
     case 4:
     func_800F4DFC(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
@@ -67,7 +67,7 @@ void func_800B8804(Gfx **list) {
             D_803277D4 = stringLength(D_8013250C);
             D_803277D8 = stringLength(D_8013259C);
             D_80327B22 = 0;
-            D_80327B34 = func_800B9C34(36, 0x7000);
+            D_80327B34 = soundStartWithVolumeB9C34(36, 0x7000);
         }
         D_80327B28 = (osGetTime() * 1000000 / D_80145DA0) - D_803277A0;
         D_80327B30 = (f32)D_80327B28 / 66666.0f;
@@ -135,7 +135,7 @@ void func_800B8804(Gfx **list) {
             D_803278D0 = stringLength(D_80132BB0);
             D_803278D4 = stringLength(D_80132C30);
             D_80327B23 = 0;
-            D_80327B34 = func_800B9C34(36, 0x7000);
+            D_80327B34 = soundStartWithVolumeB9C34(36, 0x7000);
         }
         D_80327B28 = (osGetTime() * 1000000 / D_80145DA0) - D_803278C0;
         D_80327B30 = (f32)D_80327B28 / 66666.0f;

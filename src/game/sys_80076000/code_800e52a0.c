@@ -39,7 +39,7 @@ static void unitAddPairing(s16 a, s16 b, u8 connected) {
 
     if (*index == 0xFF) {
         *index = D_8033B448;
-        func_800E5688(&D_8033AAE8[*index], first, second, connected);
+        unitPairingInit(&D_8033AAE8[*index], first, second, connected);
         D_8033B448++;
     }
 }
@@ -95,7 +95,7 @@ struct Rec;
 
 
 
-void func_800E566C(struct Rec *r) {
+void recordClearSixFields(struct Rec *r) {
     r->b = 0;
     r->c = 0;
     r->d = 0;
@@ -104,7 +104,7 @@ void func_800E566C(struct Rec *r) {
     r->a = 0;
 }
 
-void func_800E5688(UnitPairing *pair, u8 first, u8 second, u8 connected)
+void unitPairingInit(UnitPairing *pair, u8 first, u8 second, u8 connected)
 {
     pair->first = first;
     pair->second = second;
@@ -185,7 +185,7 @@ typedef struct Record800E5A70A {
     s32 value364;
 } Record800E5A70A;
 
-void func_800E5A70(void *arg0, s32 arg1) {
+void aiOpBoostParameter1002(void *arg0, s32 arg1) {
     Record800E5A70A *arg0Record = arg0;
     if (arg1 != 0) {
         aiSetParameter(arg0, 0x1002U, 1.0f);
@@ -417,7 +417,7 @@ block_31:
         break;
     case 1:
         temp_s1 = (*(void **)((u8 *)(command) + 0x10));
-        if (((*(u8 *)((u8 *)(temp_s1) + 1)) != 0) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(command) + 0x14))) + 5)) != 0) && (func_8009FB8C(temp_s1) != 0)) {
+        if (((*(u8 *)((u8 *)(temp_s1) + 1)) != 0) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(command) + 0x14))) + 5)) != 0) && (unitIsIdleLongEnough(temp_s1) != 0)) {
             (*(f32 *)((u8 *)((*(f32 **)((u8 *)(command) + 4))) + 4)) = (f32) (*(f32 *)((u8 *)(temp_s1) + 0x24));
             (*(f32 *)((u8 *)((*(f32 **)((u8 *)(command) + 4))) + 0)) = (*(f32 *)((u8 *)(temp_s1) + 0x2C));
             var_a1 = (*(f32 **)((u8 *)(command) + 4));
@@ -606,7 +606,7 @@ EffectKind11 *func_800E66BC(u16 id, AiTeam *arg)
 {
     EffectKind11 *effect;
 
-    if (func_800EC644() != 0) {
+    if (value80137900Get() != 0) {
         return 0;
     }
     effect = func_8008AD10(1, 0xB, 0x10);
@@ -711,7 +711,7 @@ INCLUDE_ASM("span_1000", func_800E6754);
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
 #include "span_1000/code_800e9538.h"
-s32 func_800E6970(struct ResetState *context)
+s32 aiOpSelectObjectiveForOwner(struct ResetState *context)
 {
     PlayerRecord *player = context->owner;
     func_800E3980(context->selection, context->unk18, player->objectiveId, 1);
@@ -721,7 +721,7 @@ s32 func_800E6970(struct ResetState *context)
 #include "game/sys_80076000.h"
 #include "span_1000/code_800e9538.h"
 
-s32 func_800E69A4(struct ResetState *arg0) {
+s32 aiOpSelectObjectiveFromContext(struct ResetState *arg0) {
     func_800E3980(arg0->selection, arg0->unk18, arg0->unk1A, 1);
     return -1;
 }
@@ -743,7 +743,7 @@ typedef struct Record800E6A30A {
     s16 value18;
 } Record800E6A30A;
 
-s32 func_800E6A30(void *arg0) {
+s32 aiOpSelectTargetFromUnit(void *arg0) {
     Record800E6A30A *arg0Record = arg0;
     func_800E3B38(arg0Record->value0C, arg0Record->value18, func_800E3F90(arg0));
     return -1;
@@ -751,11 +751,11 @@ s32 func_800E6A30(void *arg0) {
 
 #include "shared/bt_span_1000_code_800e5328.h"
 
-s32 func_800E6A70(void) {
+s32 aiOpDoNothing6A70(void) {
     return -1;
 }
 
-s32 func_800E6A78(struct ResetState *context) {
+s32 aiOpSetSegmentToOrigin(struct ResetState *context) {
     f32 point[2];
 
     point[1] = 0.0f;
@@ -775,7 +775,7 @@ s32 aiOpResetSelectionPath(struct ResetState *context) {
 #include "game/sys_80076000.h"
 #include "span_1000/code_800e9538.h"
 
-s32 func_800E6B14(struct ResetState *arg0) {
+s32 aiOpUpdateSelectionOffset18(struct ResetState *arg0) {
     func_800E3554(arg0->selection + 0x18, arg0->unk18);
     return -1;
 }
@@ -801,7 +801,7 @@ s32 func_800E6B3C(s32 arg0) {
 }
 #include "game/ai_commands.h"
 
-s32 func_800E6BBC(struct ResetState *context) {
+s32 aiOpSelectObjectiveFromCommand(struct ResetState *context) {
     PlayerRecord *player = context->owner;
     SelectionState *selection = context->selection;
 

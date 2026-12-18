@@ -89,7 +89,7 @@ void func_800F3770(void *arg0) {
     scale = D_80074F0C;
     sine = angleSin((*(u16 *)((u8 *)(arg0) + 0x26))) * scale;
     cosine = angleCos((*(u16 *)((u8 *)(arg0) + 0x26))) * scale;
-    func_800A76A0(matrix.m, arg0 + 0xC);
+    vec3CopyToUnk30(matrix.m, arg0 + 0xC);
     matrix.m[5] = scale;
     matrix.m[8] = sine;
     matrix.m[2] = -sine;

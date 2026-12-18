@@ -36,8 +36,8 @@ void func_8010BEFC(EffectKind2B *effect, s32 *result)
 INCLUDE_DATA("span_1000", D_80075520);
 #ifdef NON_MATCHING
 s32 sceneGet(s32, s32, s32 *, s32 *);
-s32 func_8008332C(s32, s32, f32, f32);
-s32 func_800A77D4(s32 *, f32, s32, s32, f32, f32);
+s32 pointInsideRadius(s32, s32, f32, f32);
+s32 matrixSetYRotationTranslation(s32 *, f32, s32, s32, f32, f32);
 #include "game/display_state.h"
 
 void func_8010BFDC(Unknown8010CAE8 *obj) {
@@ -125,10 +125,10 @@ void func_8010BFDC(Unknown8010CAE8 *obj) {
         }
     case 3:
 block_25:
-        func_800A77D4(&local.sp28, (*(f32 *)((u8 *)(obj) + 0x10)), (*(s32 *)((u8 *)(obj) + 0x14)), (*(s32 *)((u8 *)(obj) + 0x18)), (*(f32 *)((u8 *)(obj) + 0x28)), (*(f32 *)((u8 *)(obj) + 0x24)));
+        matrixSetYRotationTranslation(&local.sp28, (*(f32 *)((u8 *)(obj) + 0x10)), (*(s32 *)((u8 *)(obj) + 0x14)), (*(s32 *)((u8 *)(obj) + 0x18)), (*(f32 *)((u8 *)(obj) + 0x28)), (*(f32 *)((u8 *)(obj) + 0x24)));
         matrixAppendCachedList1(&local.sp28, 2);
         temp_s6 = obj + 0x10;
-        temp_s7 = func_8007AAA0();
+        temp_s7 = gameModeGet();
         if ((*(u8 *)((u8 *)(obj) + 0x30)) != 3) {
             func_800AA3D0(1);
             if (obj->value0C != 0) {
@@ -151,7 +151,7 @@ block_25:
             var_s5_2 = 0x584;
             if (temp_s7 > 0) {
                 do {
-                    if (func_8008332C(temp_fp, var_s3_2, (*(f32 *)((u8 *)(obj) + 0x10)), (*(f32 *)((u8 *)(temp_s6) + 8))) == 0) {
+                    if (pointInsideRadius(temp_fp, var_s3_2, (*(f32 *)((u8 *)(obj) + 0x10)), (*(f32 *)((u8 *)(temp_s6) + 8))) == 0) {
                         var_s3_2 += 1;
                     } else if (sceneViewSphereIsCulled((*(f32 *)((u8 *)(obj) + 0x10)), (*(f32 *)((u8 *)(temp_s6) + 8)), var_f22, temp_fp + var_s5_2) != 0) {
                         var_s3_2 += 1;
@@ -258,7 +258,7 @@ void func_8010C450(void *obj) {
     var_s5 = 0;
     temp_a0 = (*(u8 *)((u8 *)(obj) + 0x3E));
     temp_f20 = D_80075588;
-    local.sp5C = func_8007AAA0();
+    local.sp5C = gameModeGet();
     func_800AB24C(&local.sp48, &D_80142CB0, &D_auto_80142CB4, (f32) ((temp_a0 ^ ((s32) (temp_a0 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
     temp_a0_2 = (*(u8 *)((u8 *)(obj) + 0x3F));
     func_800AB24C(&local.sp50, &D_auto_80142CB8, &D_auto_80142CBC, (f32) ((temp_a0_2 ^ ((s32) (temp_a0_2 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
@@ -390,7 +390,7 @@ void func_8010CAE8(Unknown8010CAE8 *obj) {
         }
     }
 }
-void func_8010CB4C(Unknown8009F34C *record, s32 enabled)
+void unitCancelValue1C(Unknown8009F34C *record, s32 enabled)
 {
     if (enabled == 0) {
         record->value1C = 0;

@@ -19,7 +19,7 @@ struct Unknown800A76A0;
 
 
 
-void func_800A76A0(Unknown800A76A0 *dst, float *src) {
+void vec3CopyToUnk30(Unknown800A76A0 *dst, float *src) {
     float value;
 
     value = src[0];

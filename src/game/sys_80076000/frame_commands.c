@@ -9,7 +9,7 @@
 #include "game/video_fade.h"
 
 #ifdef NON_MATCHING
-s32 func_80081A30(void);
+s32 value80125854Get(void);
 
 void *func_8007DC5C(s32 frame, u32 *cmd) {
     u32 color;
@@ -52,7 +52,7 @@ void *func_8007DC5C(s32 frame, u32 *cmd) {
         *cmd++ = 0xE7000000;
         *cmd++ = 0;
     }
-    if ((u8)func_80081A30() && !D_auto_801B4BF8) {
+    if ((u8)value80125854Get() && !D_auto_801B4BF8) {
         *cmd++ = 0xB7000000;
         *cmd++ = 0x10000;
         *cmd++ = 0xF8000000;

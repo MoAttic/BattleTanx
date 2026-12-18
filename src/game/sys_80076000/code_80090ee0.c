@@ -16,14 +16,14 @@
 #include "span_1000/code_80077930.h"
 #include "span_1000/code_8008f4ec.h"
 
-void func_80090EE0(void) {
+void stringBuffer802D5BA0Clear(void) {
     bzero((s32) D_802D5BA0, 0x17);
     D_802D5BB7 = 0;
 }
 
-/* func_80090F10 -- picks an index at random, weighted by the byte table D_802D5BA0 whose total is D_802D5BB7. */
+/* weightedRandomIndex -- picks an index at random, weighted by the byte table D_802D5BA0 whose total is D_802D5BB7. */
 
-int func_80090F10(void) {
+int weightedRandomIndex(void) {
     int r;
     int i = 0;
     r = randomNext() % D_802D5BB7;
@@ -48,7 +48,7 @@ void func_80090F94(void *object) {
                 (*(u8 *)((u8 *)(effect) + 0x30)) = 0xFU;
             } else {
                 (*(u8 *)((u8 *)(effect) + 0x30)) = 0U;
-                for (i = 0; i < func_8007AAA0(); i++) {
+                for (i = 0; i < gameModeGet(); i++) {
                     if ((*(u8 *)((u8 *)(playerGetRecord(i)) + 0x1AE)) != (*(s32 *)((u8 *)(effect) + 0x2C))) {
                         (*(u8 *)((u8 *)(effect) + 0x30)) = (u8) ((*(u8 *)((u8 *)(effect) + 0x30)) | (1U << i));
                     }
@@ -136,7 +136,7 @@ void func_800913AC(void *arg0, s32 *arg1) {
     u32 var_a0;
     u8 *var_a1;
 
-    if (((*(u8 *)((u8 *)(arg0) + 0x20)) == 0) || ((func_8007C6D8() == 0) && (D_80134E66 != 0))) {
+    if (((*(u8 *)((u8 *)(arg0) + 0x20)) == 0) || ((gameStateModeIs3To6() == 0) && (D_80134E66 != 0))) {
         temp_v1 = (*(s32 *)((u8 *)(arg0) + 0x28));
         if (temp_v1 != 0) {
             if (((*(u8 *)((u8 *)(arg0) + 0x20)) != 0) || (D_801B4AA8 >= temp_v1)) {

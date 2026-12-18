@@ -22,7 +22,7 @@ void func_8007AD2C(void) {
         D_80125788 = D_801257B4;
         D_801257B4 = 0;
         var_s0 = 0x14;
-        if (func_8007C6D8() != 0) {
+        if (gameStateModeIs3To6() != 0) {
             var_s0 = 0x1A;
         }
         if (var_s0 < D_80125788) {
@@ -68,7 +68,7 @@ f32 rangeFraction(s32 *r, s32 value) {
     return (f32)value / (f32)len;
 }
 
-u64 func_8007B268(void) {
+u64 value801257A0Get(void) {
     return D_801257A0;
 }
 
@@ -176,7 +176,7 @@ s32 func_8007B590(s32 mode) {
     if ((u16)mode != 2 && D_80134E58 == 1 && D_80134E5C == 0) {
         stage = D_80134E78;
         D_80135674 = stage->stage;
-        func_800D68D0(1);
+        menuSelectionReset(1);
         stage = D_80134E78;
         func_8007B280(0, D_80135674, stage->value, stage->flags);
         return 0;
@@ -318,7 +318,7 @@ void func_8007B9E4(ScreenshotState *state, ScreenshotRequest *request) {
 
 s32 cartCommandString202(s32 *, s32);
 s32 cartCommand404(s32);
-void func_8007C678();
+void cameraResetForPlayer0();
 s32 func_8007F2A0();
 s32 sceneRenderFrame();
 s32 func_800803A4();
@@ -328,15 +328,15 @@ s32 func_80081AD0(s32, void *);
 s32 effectNotifyAllLists();
 s32 func_8008B9E8();
 s32 markerSlotsClear();
-s32 func_800A3070();
-s32 func_800A42B0(void *);
+s32 playerIndexTablesInit();
+s32 callbackWordValueGet(void *);
 s32 func_800A5FF0(void *);
-s32 func_800B87F4();
+s32 noopStub800B87F4();
 s32 levelHasAlternateStart(s32, s32, s32, s32);
-s32 func_800EC3F0(u32);
-s32 func_800EC654();
+s32 gameModeTableGet(u32);
+s32 value80137900Doubled();
 s32 func_800F5960();
-s32 func_8010D9A0();
+s32 counter803C4D70Clear();
 
 void debugHandleScreenshot(ScreenshotState *state, ScreenshotRequest *request) {
     u8 *arg0 = (u8 *)state;
@@ -373,7 +373,7 @@ void debugHandleScreenshot(ScreenshotState *state, ScreenshotRequest *request) {
     }
     temp_s5 = playerGetRecord(0);
     temp_s7 = (*(s32 *)((u8 *)(temp_s5) + 0x210));
-    func_8010D9A0();
+    counter803C4D70Clear();
 loop_3:
     D_8012578C = temp_fp;
     D_auto_801B4AE8 = 1;
@@ -388,18 +388,18 @@ loop_3:
     D_801B4AA0 = 0;
     D_801B4ABC = arg0;
     scratchPoolReset();
-    func_800B87F4();
+    noopStub800B87F4();
     func_8008B9E8();
     temp_v1 = (*(u32 *)((u8 *)(arg0) + 0));
     if ((temp_v1 < 3U) || (temp_v1 == 9)) {
         func_800A30A8();
     } else {
-        func_800A3070();
+        playerIndexTablesInit();
     }
     levelHasAlternateStart((*(s32 *)((u8 *)(arg0) + 4)), -1, (*(s32 *)((u8 *)(arg0) + 0x1D0)), (*(s32 *)((u8 *)(arg0) + 0x1CC)));
     if ((*(u32 *)((u8 *)(arg0) + 0)) == 8) {
         if (func_800EC410() >= 0) {
-            temp_v0 = func_800EC654();
+            temp_v0 = value80137900Doubled();
             D_801B4AB8 = temp_v0;
             (*(s32 *)((u8 *)(arg0) + 0x1D0)) = temp_v0;
             D_801B4AB4 = 1;
@@ -421,15 +421,15 @@ block_12:
         D_801B4AA8 = 0;
         D_801257B0 = D_8007116C;
         if (temp_a0_2 == 8) {
-            var_a0 = func_800EC3F0(temp_a0_2);
+            var_a0 = gameModeTableGet(temp_a0_2);
         } else {
             var_a0 = (*(s32 *)((u8 *)(arg0) + 4));
         }
         func_80081AD0(var_a0, arg0 + 0xC);
         markerSlotsClear();
         func_800A5FF0(arg0);
-        if (func_800EC644() != 0) {
-            func_8007C678();
+        if (value80137900Get() != 0) {
+            cameraResetForPlayer0();
         } else {
             func_8007C2A0(arg0);
         }
@@ -438,7 +438,7 @@ block_12:
             gameMusicStop();
         }
         D_auto_80125798 = 0;
-        func_800A8ECC();
+        flag802E17D0Set();
         temp_ret_2 = osGetTime();
         temp_v0_3 = temp_ret_2;
         temp_v1_3 = (u32) (u64) temp_ret_2;
@@ -455,16 +455,16 @@ block_12:
         func_801053B0(0);
         if ((D_8012578C != 0) && (D_auto_80125798 == 0)) {
 loop_23:
-            func_8008054C(0, 0, 0, 0, 0);
+            colorSet801257F0(0, 0, 0, 0, 0);
             colorTableSetRgba(0, 0, 0, 0, 0);
             colorTableSetRgba(0, 0, 0, 0, 1);
             colorTableSetRgba(0, 0, 0, 0, 2);
             colorTableSetRgba(0, 0, 0, 0, 3);
-            func_800A8EE0();
+            flag802E17D0WaitClear();
             frameResetScratchBuffers();
-            func_8007968C();
+            audioSlotsEnableAll();
             func_8007F2A0();
-            func_800A8ECC();
+            flag802E17D0Set();
             func_8007D850();
             sceneRenderFrame();
             func_800803A4();
@@ -501,7 +501,7 @@ loop_23:
             temp_v0_4 = playerGetRecord(temp_s1_2);
             temp_s0_2 = (temp_s1_2 * 0xC) + arg1;
             (*(s32 *)((u8 *)(temp_s0_2) + 0)) = (s32) (*(s32 *)((u8 *)(temp_v0_4) + 0x210));
-            (*(s32 *)((u8 *)(temp_s0_2) + 4)) = (s32) (func_800A42B0(temp_v0_4) == 2);
+            (*(s32 *)((u8 *)(temp_s0_2) + 4)) = (s32) (callbackWordValueGet(temp_v0_4) == 2);
             var_s3 += 1;
             (*(u16 *)((u8 *)(temp_s0_2) + 8)) = (u16) (*(u16 *)((u8 *)(temp_v0_4) + 0x3A));
         } while ((u32) (var_s3 & 0xFFFF) < 4U);
@@ -518,13 +518,13 @@ INCLUDE_ASM("span_1000", func_8007B9E4);
 INCLUDE_ASM("span_1000", debugHandleScreenshot);
 #endif
 #include "shared/bt_span_1000_code_8007a470.h"
-/* func_8007C298 -- does nothing.
+/* noopStub8007C298 -- does nothing.
  *
  * Two words: the return and an empty delay slot. The cartridge keeps the entry point, so
  * something calls it; what it was meant to do, if anything, is not in the image.
  */
 
-void func_8007C298(void) {
+void noopStub8007C298(void) {
 }
 
 #include "game/mapped_calls.h"
@@ -559,13 +559,13 @@ void func_8007C2A0(void *arg0) {
 }
 
 #include "shared/bt_span_1000_code_8007a470.h"
-/* func_8007C33C -- returns 11.
+/* returnEleven -- returns 11.
  *
  * A bare constant. What the eleven counts is not visible from here, so it is left as the number
  * the cartridge loads.
  */
 
-int func_8007C33C(void) {
+int returnEleven(void) {
     return 11;
 }
 

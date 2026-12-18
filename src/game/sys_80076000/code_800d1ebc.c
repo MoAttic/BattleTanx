@@ -131,11 +131,11 @@ void func_800D20E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     textSetColor(0xFA, 0x1E, 0x1E, 0xFF);
     func_80102050(0x1C, 0x17, 1, 1);
     func_8010316C();
-    func_801054C0(8);
+    value803B75ACSet(8);
     textSetColor(0xFF, 0, 0, 0xFF);
     func_8010698C((Unknown800AB128 **) &D_8037A174);
     textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
-    func_801054E0(4);
+    tableSelectIndex(4);
     if (arg9 != 0) {
         func_800DD310(arg10, (arg6 + arg7) - 1, arg1 + arg5, arg11, (s32) D_80134E64, &local.sp28);
         formatString(&local.sp38, D_80073C80, &local.sp28);
@@ -495,7 +495,7 @@ void func_800D39A4(s32 level, s32 value)
 
     textSetColor(0xFA, 0x1E, 0x1E, 0xFF);
     func_8010698C(&D_8037A174);
-    func_801054E0(2);
+    tableSelectIndex(2);
     formatString(buffer, D_80073D70, value);
     textSetPosition(0x49, 0x50);
     func_80105A50(&D_8037A174, buffer, 0, 0x140);
@@ -508,7 +508,7 @@ void func_800D39A4(s32 level, s32 value)
 #include "game/sys_80076000.h"
 
 
-void func_800D3A7C(s32 arg0, s32 arg1) {
+void menuSetListBounds(s32 arg0, s32 arg1) {
     s32 temp_v1;
 
     temp_v1 = D_80134FD4 + (arg0 * 6) + 0xF;
@@ -539,12 +539,12 @@ void func_800D3B2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     func_8010316C();
     textSetColor(0xFF, 0, 0, 0xFF);
     func_8010698C(&D_8037A174);
-    func_801054E0(2);
+    tableSelectIndex(2);
     formatString(title, D_80073D90);
     textSetPosition(0x49, 0x1E);
     func_80105A50(&D_8037A174, title, 0, 0x140);
     textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
-    func_801054E0(4);
+    tableSelectIndex(4);
     func_800DD310(arg0, arg1, arg2, arg3, D_80134E64, value);
     formatString(line, D_80073C80, value);
     textSetPosition(0, 0xBE);
@@ -552,7 +552,7 @@ void func_800D3B2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
-void func_800D3C84(s32 value)
+void menuDrawNumber(s32 value)
 {
     char text[32];
     formatString(text, D_80073D9C, value);
@@ -563,7 +563,7 @@ void func_800D3C84(s32 value)
 #include "shared/bt_menu_render.h"
 #include "game/sys_80076000.h"
 
-void func_800D3CD4(void) {
+void menuDrawLabel800D3CD4(void) {
     textSetPosition(0x2E, 0x56);
     textDrawString(&D_8037A174, &D_80073DB0);
 }

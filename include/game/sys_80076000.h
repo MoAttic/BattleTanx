@@ -70,7 +70,7 @@ extern u64 D_80145DA0;
 extern u64 D_801257A8;
 extern s32 D_801257B4;
 extern s32 D_80125788;
-extern s32 func_8007C6D8(void);
+extern s32 gameStateModeIs3To6(void);
 extern void viewDistanceStepUp(void);
 extern void viewDistanceStepDown(void);
 extern s32 D_8012578C;
@@ -87,14 +87,14 @@ extern void func_800A6E30(EffectKind15 *node, u8 player);
 #include "shared/bt_gfx.h"
 #include "span_1000/code_800e9538.h"
 extern s32 func_800AB690(void);
-extern s32 func_800A942C(void);
+extern s32 controllerFirstConnectedIndex(void);
 extern s32 func_800A9484(s32);
 extern s32 func_800A95C0(s32, void *, s32 *);
 
 extern volatile s32 D_802E17D0;
 
 extern s32 D_802DF540[];
-extern s32 func_800EC644(void);
+extern s32 value80137900Get(void);
 extern s32 D_802DF570[];
 
 extern TextureTable D_8013227C[];
@@ -125,10 +125,10 @@ extern f32 D_8007471C;
 
 extern s32 func_800E6B3C(s32);
 
-extern s32 func_800E69A4(struct ResetState *);
-extern s32 func_800E6C80(struct ResetState *);
+extern s32 aiOpSelectObjectiveFromContext(struct ResetState *);
+extern s32 aiOpRunUnitRoutine(struct ResetState *);
 
-extern s32 func_800E6FD8(struct ResetState *);
+extern s32 aiOpRunContextRoutine(struct ResetState *);
 
 extern void aiPushParam(Unknown800E9A00 *context, f32 value);
 extern s32 aiSetRailSpeed(struct ResetState *);
@@ -149,7 +149,7 @@ extern s32 aiOpCopyFlag(struct ResetState *context);
 
 extern s32 D_80137908;
 
-extern s32 func_80079AB4(s32, s32);
+extern s32 soundPlaySlotWithVolume(s32, s32);
 extern s32 func_800796F0(s32, s32);
 
 extern void cartWaitReady(void);
@@ -158,17 +158,17 @@ extern s32 func_800CEE2C(void);
 
 extern s32 D_8033AAC8[];
 
-extern s32 func_800E6FB0(struct ResetState *);
-extern s32 func_800E6B14(struct ResetState *);
+extern s32 aiOpClearParameter1003(struct ResetState *);
+extern s32 aiOpUpdateSelectionOffset18(struct ResetState *);
 
-extern s32 func_800E6970(struct ResetState *context);
+extern s32 aiOpSelectObjectiveForOwner(struct ResetState *context);
 
 extern s32 aiOpFlagPlayer(struct ResetState *);
 
 extern s32 aiSetObjective(struct ResetState *context);
 
 extern s32 aiClearDeadline(struct ResetState *context);
-extern s32 func_800E73BC(struct ResetState *);
+extern s32 aiOpRunUnitRoutine4494(struct ResetState *);
 
 extern s32 D_80137900;
 
@@ -202,7 +202,7 @@ extern s32 D_801352A4;
 
 extern s32 func_800E69D4(s32);
 
-extern s32 func_800E72FC(struct ResetState *);
+extern s32 aiOpUnitCall99D90(struct ResetState *);
 
 extern u8 D_80135778[];
 
@@ -551,7 +551,7 @@ void func_80107170(s32);
 
 f32 rangeFraction(s32 *r, s32 value);
 
-extern void func_8010CB4C(Unknown8009F34C *record, s32 enabled);
+extern void unitCancelValue1C(Unknown8009F34C *record, s32 enabled);
 
 void func_80084CC4(Scene *, s32, void *, void *, s32, s32, f32 *, f32);
 extern f32 D_80071E90;
@@ -640,7 +640,7 @@ extern s32 D_80137648;
 
 extern s32 D_80137670;
 
-int func_800A70BC(EffectKind15 *node);
+int effectKind15Update(EffectKind15 *node);
 
 int func_8007A004();
 void audioAllocateFrames(void);
@@ -660,9 +660,9 @@ extern u8 D_80135773;
 extern s32 D_80327EE8;
 extern s32 D_80327EF0;
 
-extern void func_800ABF1C(void);
-extern void func_800ABF40(void);
-extern void func_800ABF70(void);
+extern void soundPlaySlot26(void);
+extern void soundSlot26Volume4AAA(void);
+extern void soundSlot26Volume6200(void);
 extern void func_800DCA7C(void);
 extern u8 D_80135680[];
 extern u8 D_8013568C[];
@@ -786,16 +786,16 @@ extern void func_8011CC10(void *sound);
 extern s16 D_801B4A58[];
 
 extern s32 func_80095CDC(s32 value0, s32 value1, s32 value2, s32 value3, s32 arg4, s32 key);
-s32 func_80095EAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 key);
+s32 lookupAndResolveEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 key);
 
 void cartWriteByte(u32 address, u8 value);
 
 void soundStopAllSlots(void);
 
 extern s16 D_802D5A36;
-s32 func_8008CED0(void);
+s32 sceneTableEntryResolve(void);
 
-void func_800A7ECC(f32 src[4][4], f32 dst[4][4], f32 scale);
+void matrixScaleRotationPart(f32 src[4][4], f32 dst[4][4], f32 scale);
 
 void aiFlagAllPlayers(void);
 
@@ -810,8 +810,8 @@ u16 meshPreviousCorner(u16 index);
 void func_800D1EBC(u32 kind);
 
 extern char D_80073D9C[];
-void func_800D3C84(s32 value);
-void func_800D3CD4(void);
+void menuDrawNumber(s32 value);
+void menuDrawLabel800D3CD4(void);
 
 u8 *scratchPoolAlloc(s32 size);
 
@@ -824,37 +824,37 @@ extern u8 D_80152F80;
 extern AudioDmaLists D_80152F84;
 extern u8 *D_80152F88;
 extern u32 func_8007A7E0(u32 address, u32 length);
-void *func_8007A79C(u8 **state);
+void *audioDriverStateInit(u8 **state);
 
 s32 func_800E289C(s32 from, s32 to);
 
-s32 func_800EC390(void);
+s32 gameModeIsRaceKind(void);
 
-s32 func_800796B4(s16 value);
+s32 soundPlayerSelectAndCheck(s16 value);
 
 s32 func_800E27E4(u16 angle, u16 reference);
 
 extern u8 D_80135820;
-u32 func_800DDB94(void);
+u32 counterNextId(void);
 
-f32 *func_800EC700(s32 index);
+f32 *tableEntryOrNull8033B61C(s32 index);
 
 void func_800DEC28(u8 *workspace, u16 index, s32 arg2, u16 increment);
 
 extern u8 D_802DF5D0[];
-void func_800A8E9C(void);
+void controllerSendWakeMessage(void);
 
 extern void *D_8033B610[];
-void *func_800ECB68(s32 index);
+void *tableEntryOrNull8033B610(s32 index);
 
 extern s16 D_801B4A96[];
-void func_8007968C(void);
+void audioSlotsEnableAll(void);
 
 extern u8 D_80125D50[];
 void *controllerGetPreset(s32 index);
 
 extern u8 D_801262D8[];
-void *func_800A68C0(s32 index);
+void *tableEntry72Get(s32 index);
 
 extern s32 D_80126714;
 extern s32 D_80134E54;
@@ -866,10 +866,10 @@ extern void cartCopyCartImage(void);
 extern u32 D_801471C8;
 void func_800769B0(void);
 
-extern void func_800B9C80(void);
-extern void func_800BD1F0(void);
-extern void func_800C0880(void);
-extern void func_800C3EF0(void);
+extern void menuValuesReset800B9C80(void);
+extern void menuValuesReset800BD1F0(void);
+extern void menuValuesReset800C0880(void);
+extern void value80327E50Clear(void);
 extern s32 func_8007B590(s32 mode);
 extern s8 D_801B4AE0;
 extern s32 D_80327B4C;
@@ -884,16 +884,16 @@ struct Scheduler;
 void schedulerMessageLoop(struct Scheduler *scheduler);
 
 s32 func_800A90E0(void);
-void func_8007968C(void);
+void audioSlotsEnableAll(void);
 u16 *func_8007D998(void);
-void func_800A8EE0(void);
+void flag802E17D0WaitClear(void);
 void cartDelay(s32 count);
-extern void func_8007902C(Unknown8007902C *record);
+extern void recordResetState1E8(Unknown8007902C *record);
 void cartWriteByte(u32 address, u8 value);
 void soundStopAllSlots(void);
 s32 func_8007C344(s32 mode);
 struct AiUnitContext;
-int func_800E6C14(struct AiUnitContext *context);
+int aiOpCopyValue20ToPlayer(struct AiUnitContext *context);
 
 extern s8 D_8012579D;
 
@@ -908,7 +908,7 @@ u16 func_800E2820(f32 *from, f32 *to);
 extern f32 D_8007488C;
 extern f32 D_80074890;
 
-s32 func_800EB4A4(void *context);
+s32 aiOpPushParam5(void *context);
 
 void func_800ECBA8(void);
 
@@ -1015,10 +1015,10 @@ f32 func_800E0C8C(f32 *a, f32 *b);
 void matrixRotateVector(EffectMatrix16 *matrix, Vec3f *v, Vec3f *out);
 
 extern s32 D_802DF560[];
-s32 func_800A933C(void);
-void func_800A93C8(void);
+s32 controllerCheckAllStillPresent(void);
+void controllerRefreshPresence(void);
 
-void func_800A823C(f32 matrix[4][4], f32 x, f32 y, f32 z);
+void matrixScaleRows(f32 matrix[4][4], f32 x, f32 y, f32 z);
 
 void func_800DDBCC(void);
 
@@ -1036,10 +1036,10 @@ s32 func_80093F3C(void *);
 void sequenceEffectAdvanceStepFlagged(SequenceEffect *effect);
 
 extern f32 D_800730B0;
-void func_800A7650(f32 matrix[4][4]);
+void matrixIdentity(f32 matrix[4][4]);
 
 extern s8 D_80327E31;
-s32 func_800C36E8(void);
+s32 menuReadConfirmButtons(void);
 
 void frameSetTextureShift(s32 arg0, s32 arg1);
 
@@ -1067,7 +1067,7 @@ s32 sceneViewSphereIsCulled(f32 x, f32 y, f32 r, SceneView *c);
 
 void listNodeUnlink(ListNode *node);
 
-s32 func_800EB990(struct ResetState *context);
+s32 aiOpSetObjective1(struct ResetState *context);
 
 extern f32 D_80126038[];
 extern f32 D_80072C80;
@@ -1220,16 +1220,16 @@ struct PlayerRecord;
 void playerSetTwoLineMessage(struct PlayerRecord *, char *, char *, f32);
 void playerAddScoreById(u16, s32);
 void func_800A5B6C(u16, s32);
-s32 func_800A5D5C(void);
+s32 playerSumValues22And208(void);
 void func_800A6FC0(EffectKind15 *, f32, f32, s32);
 struct CombatUnit;
 void func_800E445C(struct CombatUnit *);
 extern s32 func_80085B4C(s32 soundId, f32 x, f32 z);
 void func_800F3490(GrenadeEffect *e, s32 *status);
 
-s32 func_800E7320(struct ResetState *context);
-s32 func_800E7340(struct ResetState *context);
-s32 func_800E7360(struct ResetState *context);
+s32 aiOpSetMode8(struct ResetState *context);
+s32 aiOpSetMode3(struct ResetState *context);
+s32 aiOpSetMode2(struct ResetState *context);
 s32 aiOpSetSelectionFlag(struct ResetState *context);
 
 s32 func_800EB2CC(struct ResetState *arg0);
@@ -1257,11 +1257,11 @@ EffectKind0A *func_800DD970(f32 *pos, s32 arg);
 
 void func_8010BEFC(EffectKind2B *effect, s32 *result);
 
-s32 func_800EBA00(struct ResetState *context);
+s32 aiOpSetObjective2(struct ResetState *context);
 
-s32 func_800EACEC(struct ResetState *context);
+s32 aiOpPushParam4(struct ResetState *context);
 
-s32 func_800EBBBC(struct ResetState *context);
+s32 aiOpPushParam6(struct ResetState *context);
 
 extern s32 func_800AB95C(u32 mode);
 extern s16 D_80133FE0;
@@ -1269,18 +1269,18 @@ extern u32 D_80134058[];
 extern u32 D_80134080[];
 extern s32 D_80327EE4;
 
-s32 func_800E6A78(struct ResetState *);
-s32 func_800E6BBC(struct ResetState *);
+s32 aiOpSetSegmentToOrigin(struct ResetState *);
+s32 aiOpSelectObjectiveFromCommand(struct ResetState *);
 s32 func_800E70DC(struct ResetState *);
-s32 func_800E73A4(struct ResetState *);
+s32 aiOpClearUnitChildValue18(struct ResetState *);
 s32 aiOpSetDeadline(struct ResetState *);
 s32 aiSetThresholdBelowHealth(struct ResetState *);
 s32 aiSetHealthThreshold(struct ResetState *);
 s32 aiSetMaxHealthThreshold(struct ResetState *);
 s32 aiSetStatusTicksByScore(struct ResetState *);
 s32 aiOpSetUnitStatus(struct ResetState *);
-extern s32 func_800EB71C(Unknown800E26DCPart2 *context);
-extern s32 func_800EB764(Unknown800E26DCPart2 *context);
+extern s32 aiOpPushParam3AndRunB71C(Unknown800E26DCPart2 *context);
+extern s32 aiOpPushParam1AndRunB764(Unknown800E26DCPart2 *context);
 extern s32 func_800EB7AC(Unknown800E26DCPart2 *context);
 
 extern f32 D_800749A0;
@@ -1320,11 +1320,11 @@ extern s32 D_803B8234;
 extern s32 D_803B8240;
 void func_80106B60(s32 width, s32 height);
 
-s32 func_800EB840(struct ResetState *context);
+s32 aiOpPushParam1AndRunB840(struct ResetState *context);
 
-s32 func_800EC314(struct ResetState *context);
+s32 aiOpPushParam1AndRunC314(struct ResetState *context);
 
-void func_800E5688(UnitPairing *pair, u8 first, u8 second, u8 connected);
+void unitPairingInit(UnitPairing *pair, u8 first, u8 second, u8 connected);
 
 void func_800E2ACC(s32 unused, DriveCommand *command);
 
@@ -1337,14 +1337,14 @@ extern struct Rule D_801377F8;
 s32 func_800EC26C(struct ResetState *context);
 
 extern struct Rule D_80135D80;
-s32 func_800EABB0(struct ResetState *context);
+s32 aiOpSelectRuleStatusTicks(struct ResetState *context);
 
 extern void func_8007D850(void);
-extern void func_800A8ECC(void);
+extern void flag802E17D0Set(void);
 extern void func_800B9C9C(void);
 extern void func_800BB69C(f32);
 extern u8 func_800BC448(void);
-extern void func_800EC380(s32);
+extern void gameModeSet80137904(s32);
 extern f32 D_80073440;
 extern u8 D_80135770;
 extern s32 D_803276D8;
@@ -1379,7 +1379,7 @@ extern s32 D_803283C8[4];
 extern s32 D_803283D8[4];
 extern s32 D_803283E8;
 extern s32 D_803283F0[4];
-extern s32 func_800D9024(void);
+extern s32 menuCountDistinctSlots(void);
 void func_800D6908(void);
 
 extern EffectScriptStep *D_80138F3C[];
@@ -1427,7 +1427,7 @@ extern s32 D_80125C40;
 
 
 extern s32 D_80125778;
-void func_8007A758(AudioFrameInfo *frame);
+void audioCheckFrameLength(AudioFrameInfo *frame);
 
 extern s32 func_801181B0(OSPfs *pfs);
 
@@ -1504,7 +1504,7 @@ extern void func_800F0738(EffectKind21 *effect, void *sender, void *input, void 
 extern void func_800F09D0(EffectKind21 *effect, void *sender, void *input, void *output);
 extern void func_800F0B60(EffectKind21 *effect, void *sender, void *input);
 
-extern void func_80106CCC(s32 index, s32 flags);
+extern void modeFlagsClear(s32 index, s32 flags);
 
 extern void func_800E5FA8(CombatUnit *unit, void *command, f32 *point, s32 *flags, f32 *a, f32 *b);
 
@@ -1558,4 +1558,4 @@ extern EffectMatrix16 D_80074D28, D_auto_80074D68;
 
 extern Gfx *D_803276D0;
 
-u64 func_8007B268(void);
+u64 value801257A0Get(void);

@@ -5,7 +5,7 @@
 #include "shared/bt_unit.h"
 
 
-extern int func_80090F10(void);
+extern int weightedRandomIndex(void);
 
 
 extern s32 func_800907CC(s32 arg0, s32 arg1, s32 arg2, unsigned short arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, signed char arg8);

@@ -8,7 +8,7 @@ void gameAudioThreadStart(void) {
     audioCreateThread(0x14);
 }
 
-void func_8007963C(s32 input)
+void audioInitAfterSlotsEnable(s32 input)
 {
     s16 *flag;
     s32 i;

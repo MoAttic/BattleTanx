@@ -4,7 +4,7 @@
 #include <ultra64.h>
 
 /* code_800a3070 */
-void func_800A3070(void);
+void playerIndexTablesInit(void);
 
 /* code_800a30a8 */
 void func_800A31C0(void *arg0, void *arg1);

@@ -4,7 +4,7 @@
 #include "game/sys_80076000.h"
 #include "game/sys_8011c210.h"
 #include "span_1000/code_8007963c.h"
-s32 func_800796B4(s16 value)
+s32 soundPlayerSelectAndCheck(s16 value)
 {
     soundPlayerSelectSlot(D_80150380, value);
     return func_8011C300(D_80150380) != 0;

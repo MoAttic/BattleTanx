@@ -68,7 +68,7 @@ void func_800D0DAC(void) {
     }
     func_8010698C(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
-    func_801054E0(1);
+    tableSelectIndex(1);
     textSetPosition(0x1E, 0x73);
     func_80105A50(&D_803276D4, &D_80134E80, 0, 0x140);
     textSetPosition(0x1E, 0x7F);
@@ -102,7 +102,7 @@ s32 func_800D11B0(void) {
         gSPEndDisplayList(D_803276D4++);
         frameCallList0(list);
         D_803276D8 = (D_803276D8 + 1) % 3;
-        func_8007968C();
+        audioSlotsEnableAll();
         func_8007D998();
         elapsed = (osGetTime() - start) * 1000000 / D_80145DA0;
         if (elapsed > 2000000) {

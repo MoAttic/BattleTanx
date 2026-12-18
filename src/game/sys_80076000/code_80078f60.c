@@ -14,7 +14,7 @@
 
 /* This entry returns the address without reading the object. */
 
-unsigned char *func_80078F60(void) {
+unsigned char *scratchBufferGet(void) {
     return &D_8014E0D0;
 }
 
@@ -37,7 +37,7 @@ void schedulerMessageLoop(Scheduler *scheduler) {
                 schedulerRequestGraphics(scheduler);
                 break;
             case 0x29E:
-                func_800794B4(scheduler);
+                flag801502E0Set(scheduler);
                 break;
         }
     }
@@ -47,7 +47,7 @@ INCLUDE_DATA("span_1000", D_800710D4);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_8007902C(Unknown8007902C *record)
+void recordResetState1E8(Unknown8007902C *record)
 {
     record->value1E8 = 0;
     record->value1EE = 0;
@@ -88,7 +88,7 @@ void func_800790EC(void *state) {
     void *queued;
     void *current;
 
-    func_800A8E9C();
+    controllerSendWakeMessage();
     fade = D_801502E0;
     if (fade != 0) {
         D_801502E0 = fade + 1;
@@ -105,7 +105,7 @@ void func_800790EC(void *state) {
         scheduler->value1EE = ticks;
         scheduler->value1E8++;
         if ((ticks >= scheduler->value1EC) && (scheduler->value200 == 0)) {
-            audioTask = func_800795B0();
+            audioTask = audioSendStartMessage();
             scheduler->value200 = audioTask;
             if (audioTask != 0) {
                 if (scheduler->flags != 0) {
@@ -164,7 +164,7 @@ void func_800792C8(void *state) {
         scheduler->flags = 0U;
         return;
     }
-    func_800795E4();
+    audioSendReplyMessage();
     scheduler->value200 = 0;
     if (scheduler->flags & 4) {
         temp_a0 = scheduler->task;
@@ -248,7 +248,7 @@ void schedulerRequestGraphics(void *state) {
 #include "game/sys_80076000.h"
 
 
-void func_800794B4(void) {
+void flag801502E0Set(void) {
     D_801502E0 = 1;
 }
 

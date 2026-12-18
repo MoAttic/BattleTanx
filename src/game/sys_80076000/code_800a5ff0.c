@@ -11,7 +11,7 @@ u8 func_8007D1F8(void *, u16, void *);
 void *sceneGet();
 s32 func_800A31C0(PlayerRecord *, s16 *);
 s32 func_800E4DF8();
-s32 func_800EC3D0();
+s32 gameModeIsActive();
 s32 func_800EC668(s32);
 s32 func_8010D850();
 #include "game/display_state.h"
@@ -75,7 +75,7 @@ void func_800A5FF0(void *arg0) {
     local.sp4C = sceneGet();
     D_auto_802DF348 = (*(s32 *)((u8 *)(arg0) + 0x1D0));
     var_s2 = 0;
-    if (func_800EC644() != 0) {
+    if (value80137900Get() != 0) {
         var_s1 = 0;
         if ((*(s32 *)((u8 *)(arg0) + 0x1D0)) > 0) {
             var_s0 = 0 & 0xFFFF;
@@ -86,15 +86,15 @@ void func_800A5FF0(void *arg0) {
                 local.sp12 = var_s0 * 5;
                 local.sp14 = NULL;
                 local.sp20 = (s8) var_s1;
-                local.sp24 = func_800ECB68(var_s0);
+                local.sp24 = tableEntryOrNull8033B610(var_s0);
                 if (var_s0 == 0) {
                     var_v1 = &D_auto_01000138;
-                    if (func_800EC3D0() != 0) {
+                    if (gameModeIsActive() != 0) {
                         var_v1 = &D_auto_010001E0;
                     }
                     local.sp1C = var_v1;
                     var_v0 = ((s32) &D_auto_01000070 & 0xFFFFFF) + &D_auto_803C8880;
-                    if (func_800EC3D0() == 0) {
+                    if (gameModeIsActive() == 0) {
                         var_v0 = ((s32) &D_auto_01000000 & 0xFFFFFF) + &D_auto_803C8880;
                     }
                     local.sp18 = var_v0;
@@ -103,7 +103,7 @@ void func_800A5FF0(void *arg0) {
                     local.sp18 = NULL;
                 }
                 local.sp21 = 0;
-                temp_v1 = (*(u8 *)((u8 *)(func_800A68C0((s32) local.sp24)) + 0x3C));
+                temp_v1 = (*(u8 *)((u8 *)(tableEntry72Get((s32) local.sp24)) + 0x3C));
                 local.sp30 = temp_v1;
                 temp_v1_2 = temp_v1 * 4;
                 local.sp2D = *(&D_auto_80126290 + temp_v1_2);
@@ -323,17 +323,17 @@ PlayerRecord *playerGetRecord(u16 index) {
               /* size 0x0 */
 
 
-s32 func_800A66B0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
+s32 value802DF34AGet(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     return (s32) D_802DF34A;
 }
 
-/* func_800A66C0 -- does nothing.
+/* noopStub800A66C0 -- does nothing.
  *
  * Two words: the return and an empty delay slot. The cartridge keeps the entry point, so
  * something calls it; what it was meant to do, if anything, is not in the image.
  */
 
-void func_800A66C0(void) {
+void noopStub800A66C0(void) {
 }
 
 #include "game/mapped_data.h"

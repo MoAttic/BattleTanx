@@ -34,7 +34,7 @@ void func_800E4820(u16 slot)
         } else if (unit->valueCC != 0 && unit->valueD4 != 16) {
             func_800E9894(&query, id);
             func_800EA1FC(&query, 0);
-            func_800EA1B8(query.value10, 16);
+            callbackStackPush(query.value10, 16);
         }
     }
 }
@@ -110,7 +110,7 @@ void func_800E4AA4(void) {
             } else if (unit->callbackQueue && unit->firstAction != 16) {
                 func_800E9894(&context, id);
                 func_800EA1FC(&context, 0);
-                func_800EA1B8(context.value10, 16);
+                callbackStackPush(context.value10, 16);
             }
         }
         if (D_8033AAC8[i]) {
@@ -134,7 +134,7 @@ void func_800E4AA4(void) {
         }
     }
 }
-void func_800E4D2C(Unknown800E4D2C *fields)
+void fieldsClearFive(Unknown800E4D2C *fields)
 {
     fields->value2E = 0;
     fields->value4E = 0;
@@ -164,7 +164,7 @@ void func_800E4D44(Unknown800E4D44 *lists, s16 id)
 #ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
-s32 func_800A66B0(s32, s32, s32, s32 *);
+s32 value802DF34AGet(s32, s32, s32, s32 *);
 
 void func_800E4DF8(void) {
     s32 active[4];
@@ -182,7 +182,7 @@ void func_800E4DF8(void) {
         team->allies.entityCount = team->allies.unitCount = 0;
         team->active = 0;
     }
-    count = func_800A66B0(4, 4, (s32)active, (s32 *)D_8033A980);
+    count = value802DF34AGet(4, 4, (s32)active, (s32 *)D_8033A980);
     for (i = 0; i < count; i++) {
         id = playerGetRecord(i)->team;
         active[id] = 1;
@@ -228,9 +228,9 @@ INCLUDE_ASM("span_1000", func_800E4DF8);
 #endif
 #include "shared/bt_span_1000_code_800e3bc0.h"
 #include "shared/bt_rom_assets.h"
-/* func_800E5198 -- does nothing: the return and its empty delay slot. */
+/* noopStub800E5198 -- does nothing: the return and its empty delay slot. */
 
-void func_800E5198(void) {
+void noopStub800E5198(void) {
 }
 
 s32 levelHasAlternateStart(s32 index)
@@ -244,7 +244,7 @@ s32 levelHasAlternateStart(s32 index)
 #include "shared/bt_unit.h"
 #include "span_1000/code_8007eba0.h"
 
-void func_800E51B8(void) {
+void noopStub800E51B8(void) {
 }
 
 void func_800E51C0(void)

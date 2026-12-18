@@ -569,7 +569,7 @@ void func_80087D30(Unknown80087D30Part6 *ctx, s32 player, u32 *slots) {
     s32 b;
     s32 c;
 
-    for (; i < func_8007AAA0(); i++) {
+    for (; i < gameModeGet(); i++) {
         if (slots[i] >= 9) {
             continue;
         }
@@ -612,7 +612,7 @@ void func_80087D30(Unknown80087D30Part6 *ctx, s32 player, u32 *slots) {
         }
     }
 }
-s32 func_80088004(Unknown80088004Part2 *owner, s32 id) {
+s32 tableFindIndexById9370(Unknown80088004Part2 *owner, s32 id) {
     Unknown80088004Part1 *table = owner->value28;
     s32 i;
 
@@ -623,7 +623,7 @@ s32 func_80088004(Unknown80088004Part2 *owner, s32 id) {
     }
     return 0;
 }
-s32 func_8008805C(Unknown8008805CPart2 *handle, s32 key) {
+s32 tableFindIndexByKeyA378(Unknown8008805CPart2 *handle, s32 key) {
     Unknown8008805CPart1 *owner = handle->value28;
     s32 i;
 

@@ -42,7 +42,7 @@ void *func_8007E320(s32 *arg0, void *arg1) {
         var_v1 = 0;
     }
     (*(s32 *)((u8 *)((*(void **)((u8 *)(activeFrameLists) + 0xD4))) + 0x40)) = var_v1;
-    osSendMesg(func_80078F60(), (void *)0x29D, 1);
+    osSendMesg(scratchBufferGet(), (void *)0x29D, 1);
     return temp_s2;
 }
 #else
@@ -420,7 +420,7 @@ FrameSlot *frameCurrentSlot(void) {
 
               /* size 0x0 */
 
-void *func_8007F030(void) {
+void *frameListsOffsetD8Get(void) {
     return activeFrameLists + 0xD8;
 }
 
@@ -498,13 +498,13 @@ s32 func_8008B2C8(s32);
 s32 func_80096920(s32, s32);
 s32 unitsStopAllSounds();
 s32 func_800A3DE0(PlayerRecord *);
-s32 func_800A42B0(PlayerRecord *);
-s32 func_800A42C4(PlayerRecord *);
+s32 callbackWordValueGet(PlayerRecord *);
+s32 callbackWordFlagGet(PlayerRecord *);
 s32 func_800A5050(PlayerRecord *);
-s32 func_800A66C0();
+s32 noopStub800A66C0();
 s32 func_800A6798();
-s32 func_800DDC3C();
-s32 func_800ECB34();
+s32 forwardCallEC644();
+s32 timerReset8033B628();
 #include "game/scene_resources.h"
 
 s32 func_8007F2A0(void) {
@@ -577,7 +577,7 @@ s32 func_8007F2A0(void) {
         return 1;
     case 9:
         var_s1 = 0;
-        func_800A66C0();
+        noopStub800A66C0();
         if (temp_s2 > 0) {
             do {
                 func_800A3DE0(playerGetRecord(var_s1 & 0xFFFF));
@@ -585,7 +585,7 @@ s32 func_8007F2A0(void) {
             } while ((var_s1 & 0xFFFF) < temp_s2);
         }
         if (D_auto_801B4AD4 != 0) {
-            if (func_800A933C() != 0) {
+            if (controllerCheckAllStillPresent() != 0) {
                 D_8012578C = 3;
                 D_auto_801B4AD4 = 0xFF;
                 return 0;
@@ -610,7 +610,7 @@ loop_10:
             var_v0 = 0xFF;
 block_132:
             D_auto_801B4AD4 = var_v0;
-            func_800A93C8();
+            controllerRefreshPresence();
             return 0;
         }
     default:
@@ -618,7 +618,7 @@ block_163:
         return 0;
     case 10:
         var_s1_3 = 0;
-        func_800A66C0();
+        noopStub800A66C0();
         if (temp_s2 > 0) {
             do {
                 func_800A3DE0(playerGetRecord(var_s1_3 & 0xFFFF));
@@ -626,7 +626,7 @@ block_163:
             } while ((var_s1_3 & 0xFFFF) < temp_s2);
         }
         if (D_auto_801B4AD4 != 0) {
-            if (func_800A933C() == 0) {
+            if (controllerCheckAllStillPresent() == 0) {
                 goto block_17;
             }
 block_28:
@@ -653,7 +653,7 @@ loop_20:
         goto block_163;
     case 3:
         var_s1_5 = 0;
-        func_800A66C0();
+        noopStub800A66C0();
         if (temp_s2 > 0) {
             do {
                 func_800A3DE0(playerGetRecord(var_s1_5 & 0xFFFF));
@@ -673,7 +673,7 @@ loop_20:
         return 0;
     case 4:
         var_s1_6 = 0;
-        func_800A66C0();
+        noopStub800A66C0();
         if (temp_s2 > 0) {
             do {
                 func_800A3DE0(playerGetRecord(var_s1_6 & 0xFFFF));
@@ -688,7 +688,7 @@ loop_20:
                 formatString(&local.sp38, &D_800713E0, (((*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)) - 5) / 3) + 1);
                 playerSetTwoLineMessage(playerGetRecord(0U), &local.sp18, &local.sp38, 0x40400000);
             }
-            if (func_800EC644() == 0) {
+            if (value80137900Get() == 0) {
                 func_8007D2A0(gameGetCurrentState()->unk4);
             }
             D_8012578C = 1;
@@ -699,12 +699,12 @@ loop_20:
         return 0;
     case 8:
         var_s0 = 0;
-        func_800A66C0();
+        noopStub800A66C0();
         func_8008B2C8(0);
         do {
             var_s0 += 1;
             if ((*(s32 *)((u8 *)(controllerReadMirrored(playerGetRecord(var_s0 & 0xFFFF)->type)) + 4)) & 0x9000) {
-                func_800ECB34();
+                timerReset8033B628();
                 D_80327B44 = 1;
             }
         } while ((u32) (var_s0 & 0xFFFF) < 4U);
@@ -718,8 +718,8 @@ block_134:
         return 0;
     case 1:
         var_s1_7 = 0;
-        func_800DDC3C();
-        func_800A66C0();
+        forwardCallEC644();
+        noopStub800A66C0();
         func_8008B2C8(0);
         do {
             (&local.sp10)[var_s1_7 & 0xFFFF] = 0;
@@ -746,7 +746,7 @@ block_134:
         if (temp_s2 > 0) {
             do {
                 var_s1_9 += 1;
-                if (func_800A42C4(playerGetRecord(var_s1_9 & 0xFFFF)) != 0) {
+                if (callbackWordFlagGet(playerGetRecord(var_s1_9 & 0xFFFF)) != 0) {
                     D_801416EC = 0;
                     D_8012578C = 2;
                     func_800A9010();
@@ -827,7 +827,7 @@ loop_80:
                         } else {
                             var_a1 = 0;
                         }
-                        func_800A42BC(temp_s0, var_a1);
+                        valueSetter800A42BC(temp_s0, var_a1);
                     }
                     if (temp_s0->isAi == 0) {
                         func_800A5050(temp_s0);
@@ -846,7 +846,7 @@ loop_80:
     case 2:
         var_s1_13 = 0;
         unitsStopAllSounds();
-        func_800A66C0();
+        noopStub800A66C0();
         func_8008B2C8(1);
         if (temp_s2 > 0) {
             do {
@@ -859,7 +859,7 @@ loop_80:
         if (temp_s2 > 0) {
             do {
                 var_s1_14 += 1;
-                if (func_800A42C4(playerGetRecord(var_s1_14 & 0xFFFF)) != 0) {
+                if (callbackWordFlagGet(playerGetRecord(var_s1_14 & 0xFFFF)) != 0) {
                     D_8012578C = 2;
                 }
             } while ((var_s1_14 & 0xFFFF) < temp_s2);
@@ -868,7 +868,7 @@ loop_80:
         goto block_163;
     case 5:
         var_s1_15 = 0;
-        func_800A66C0();
+        noopStub800A66C0();
         func_8008B2C8(0);
         if (temp_s2 > 0) {
             do {
@@ -884,14 +884,14 @@ loop_80:
                 do {
                     temp_s0_2 = playerGetRecord(var_s1_16 & 0xFFFF);
                     if (gameGetCurrentState()->unk0 == 9U) {
-                        if (func_800A42B0(temp_s0_2) == 1) {
+                        if (callbackWordValueGet(temp_s0_2) == 1) {
                             var_a1_2 = 0;
                             goto block_107;
                         }
-                    } else if (func_800A42B0(temp_s0_2) == 1) {
+                    } else if (callbackWordValueGet(temp_s0_2) == 1) {
                         var_a1_2 = 2;
 block_107:
-                        func_800A42BC(temp_s0_2, var_a1_2);
+                        valueSetter800A42BC(temp_s0_2, var_a1_2);
                     }
                     var_v0_3 = var_s1_16 & 0xFFFF;
                     if (temp_s0_2->isAi == 0) {
@@ -899,7 +899,7 @@ block_107:
                         var_v0_3 = var_s1_16 & 0xFFFF;
                     }
                     if ((var_v0_3 == 0) && (gameGetCurrentState()->unk0 == 7U)) {
-                        temp_v0_6 = func_800A42B0(temp_s0_2);
+                        temp_v0_6 = callbackWordValueGet(temp_s0_2);
                         if ((temp_v0_6 != 0) && (temp_v0_6 == 2)) {
                             if ((*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)) >= 0xB) {
                                 formatString(&local.sp58, &D_auto_800713EC);
@@ -920,7 +920,7 @@ block_107:
         goto block_163;
     case 6:
         var_s1_17 = 0;
-        func_800A66C0();
+        noopStub800A66C0();
         func_8008B2C8(2);
         if (temp_s2 > 0) {
             do {
@@ -933,7 +933,7 @@ block_107:
         if (temp_v0_7 <= 0) {
             D_auto_801B4AAC = D_801B4AA8 - D_auto_801B4ADC;
             if ((gameGetCurrentState()->unk0 != 7U) || (playerGetRecord(0U)->state != 2)) {
-                if ((func_8007C6D8() != 0) && (playerGetRecord(0U)->state == 2)) {
+                if ((gameStateModeIs3To6() != 0) && (playerGetRecord(0U)->state == 2)) {
                     playerAddScoreById(0, timeBonusCompute(&local.sp98));
                 }
                 D_8012578C = 7;
@@ -951,7 +951,7 @@ block_107:
             D_auto_801B4AD4 = 0;
         }
         var_s1_18 = 0;
-        func_800A66C0();
+        noopStub800A66C0();
         func_8008B2C8(2);
         if (temp_s2 > 0) {
             do {
@@ -967,8 +967,8 @@ loop_142:
             if (D_80134E5C == 0) {
                 if (gameGetCurrentState()->unk0 == 7U) {
                     var_v0_4 = temp_s0_3 & 0x30;
-                    if (func_800A42B0(playerGetRecord(0U)) != 2) {
-                        if (func_800A42B0(playerGetRecord(0U)) == 0) {
+                    if (callbackWordValueGet(playerGetRecord(0U)) != 2) {
+                        if (callbackWordValueGet(playerGetRecord(0U)) == 0) {
                             var_v0_4 = temp_s0_3 & 0x10;
                             if (temp_s0_3 & 0x20) {
                                 D_auto_8012579B = 1;
@@ -980,7 +980,7 @@ loop_142:
                         goto block_158;
                     }
                 } else {
-                    if (func_800A42B0(playerGetRecord(0U)) == 2) {
+                    if (callbackWordValueGet(playerGetRecord(0U)) == 2) {
                         if (gameGetCurrentState()->unk4 != 0x10) {
                             var_v0_4 = temp_s0_3 & 0x10;
                             if (temp_s0_3 & 0x20) {
@@ -994,13 +994,13 @@ block_152:
                         }
                         goto block_158;
                     }
-                    if (func_800A42B0(playerGetRecord(0U)) == 0) {
+                    if (callbackWordValueGet(playerGetRecord(0U)) == 0) {
                         var_v0_4 = temp_s0_3 & 0x20;
                         if (temp_s0_3 & 0x10) {
                             D_auto_8012579B = 0;
                             D_auto_80125799 = 1;
                             if (D_80134E64 == 0) {
-                                func_8010D984();
+                                counter803C4D70Increment();
                             }
                             D_8012578C = 0;
                             var_v0_4 = temp_s0_3 & 0x20;
@@ -1070,7 +1070,7 @@ void sceneRenderFrame(void) {
     s32 var_s1;
     PlayerRecord *player;
     AttachedCamera *camera;
-    temp_v0 = func_8007AAA0();
+    temp_v0 = gameModeGet();
     var_s1 = 0;
     if (temp_v0 > 0) {
         do {
@@ -1084,7 +1084,7 @@ void sceneRenderFrame(void) {
     temp_v0_4 = sceneGet();
     if (temp_v0_4 != 0) {
         func_8008228C(temp_v0_4);
-        if (func_80081A30() & 0xFF) {
+        if (value80125854Get() & 0xFF) {
             func_80083394(temp_v0_4);
             return;
         }
@@ -1126,7 +1126,7 @@ void func_8008011C(u8 red, u8 green, u8 blue, u8 alpha, s32 viewport)
     Gfx *command;
 
     D_801B6C00 = (Gfx *)(D_801B4C00 + D_801257F5 * 0x400);
-    switch (func_8007AAA0()) {
+    switch (gameModeGet()) {
     case 1:
         func_800F4DFC(&D_801B6C00, 0, 0, 320, 240, red, green, blue, alpha);
         break;
@@ -1217,7 +1217,7 @@ void func_800803A4(void) {
     }
     var_s0 = 0;
 loop_6:
-    if (var_s1 < func_8007AAA0()) {
+    if (var_s1 < gameModeGet()) {
         temp_a3 = D_801257E3[var_s0];
         if (temp_a3 != 0) {
             func_8008011C(D_801257E0[var_s0], D_801257E1[var_s0], D_801257E2[var_s0], temp_a3, var_s1);
@@ -1235,7 +1235,7 @@ INCLUDE_ASM("span_1000", func_800803A4);
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "span_1000/code_8008011c.h"
 
-void func_8008054C(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
+void colorSet801257F0(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     D_801257F0 = arg0;
     D_801257F1 = arg1;
     D_801257F2 = arg2;
@@ -1253,7 +1253,7 @@ void colorTableSetRgba(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     D_801257E3[temp_v0] = arg3;
 }
 
-unsigned char *func_800805C0(void) {
+unsigned char *bufferD801B6C20Get(void) {
     return (unsigned char *)D_801B6C20;
 }
 
@@ -1263,7 +1263,7 @@ unsigned char *func_800805C0(void) {
  * loaded, so the return type is int rather than anything narrower.
  */
 
-int func_800805D0(void) {
+int returnConst12320(void) {
     return 0x12320;
 }
 
@@ -1300,7 +1300,7 @@ Gfx *gfxCopyListWithBranch(Gfx *src, s32 count, Gfx *next) {
 s32 func_80080728(Gfx *key, Gfx *list, void *view, void *fixed, Gfx *commands,
                   s32 player, s32 layer) {
     FrameSlot *slot = frameCurrentSlot();
-    FrameState *state = func_8007F030();
+    FrameState *state = frameListsOffsetD8Get();
     ViewMatrix *matrix = view;
     DrawGroup **head;
     DrawGroup *group;
@@ -1405,7 +1405,7 @@ void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms)
 
     lastPlayer = -1;
     lastMatrix = 0;
-    playerCount = func_8007AAA0();
+    playerCount = gameModeGet();
     for (bucketIndex = 0; bucketIndex < 32; bucketIndex++) {
         for (group = D_801C0840[layer][bucketIndex]; group != 0; group = group->next) {
             lastCommands = 0;
@@ -1435,7 +1435,7 @@ void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms)
 #ifdef NON_MATCHING
 void func_80080C60(s32 bucket, void *matrices, u16 *indices) {
     FrameSlot *slot = frameCurrentSlot();
-    FrameState *state = func_8007F030();
+    FrameState *state = frameListsOffsetD8Get();
     AttachedCamera *camera = NULL;
     ViewMatrix *views = matrices;
     EffectMatrix16 scale, model;
@@ -1443,7 +1443,7 @@ void func_80080C60(s32 bucket, void *matrices, u16 *indices) {
     BillboardItem *item;
     PlayerRecord *record;
     Vec3f position;
-    s32 count = func_8007AAA0();
+    s32 count = gameModeGet();
     s32 last = -1;
     s32 i, player;
 
@@ -1459,7 +1459,7 @@ void func_80080C60(s32 bucket, void *matrices, u16 *indices) {
                         last = player;
                         func_8007E8EC(&views[player], indices[player]);
                     }
-                    func_800A7650(scale.m);
+                    matrixIdentity(scale.m);
                     scale.m[0][0] = item->scaleX;
                     scale.m[1][1] = item->scaleY;
                     if (item->angle) {
@@ -1468,7 +1468,7 @@ void func_80080C60(s32 bucket, void *matrices, u16 *indices) {
                         model = scale;
                     }
                     matrixTransformPoint((f32 (*)[4])&camera->view, (Vec3f *)item->position, &position);
-                    func_800A76A0(&model, &position);
+                    vec3CopyToUnk30(&model, &position);
                     if ((u32)state->matrices >= slot->words[5] + 0xC000) {
                         return;
                     }
@@ -1588,7 +1588,7 @@ s32 func_80080EEC(void) {
     void *var_s3_6;
     void *var_s3_7;
 
-    temp_v0_2 = func_8007AAA0();
+    temp_v0_2 = gameModeGet();
     var_s1 = 0;
     if (temp_v0_2 > 0) {
         var_s4 = D_801C9050;
@@ -1607,7 +1607,7 @@ s32 func_80080EEC(void) {
     }
     sp14 = -1;
     sp1C = 0;
-    sp24 = func_8007AAA0();
+    sp24 = gameModeGet();
     sp2C = 0;
     sp134 = D_801C0840;
     do {
@@ -1661,7 +1661,7 @@ s32 func_80080EEC(void) {
     } while (temp_v1 < 0x20);
     sp34 = -1;
     sp3C = 0;
-    sp44 = func_8007AAA0();
+    sp44 = gameModeGet();
     sp4C = 0;
     sp12C = &D_auto_801C0B40;
     do {
@@ -1715,7 +1715,7 @@ s32 func_80080EEC(void) {
     } while (temp_v1_2 < 0x20);
     sp54 = -1;
     sp5C = 0;
-    sp64 = func_8007AAA0();
+    sp64 = gameModeGet();
     sp6C = 0;
     sp124 = &D_auto_801C0AC0;
     do {
@@ -1769,7 +1769,7 @@ s32 func_80080EEC(void) {
     } while (temp_v1_3 < 0x20);
     sp74 = -1;
     sp7C = 0;
-    sp84 = func_8007AAA0();
+    sp84 = gameModeGet();
     sp8C = 0;
     sp11C = &D_auto_801C08C0;
     do {
@@ -1823,7 +1823,7 @@ s32 func_80080EEC(void) {
     } while (temp_v1_4 < 0x20);
     sp94 = -1;
     sp9C = 0;
-    spA4 = func_8007AAA0();
+    spA4 = gameModeGet();
     spAC = 0;
     sp114 = &D_auto_801C0940;
     do {
@@ -1877,7 +1877,7 @@ s32 func_80080EEC(void) {
     } while (temp_v1_5 < 0x20);
     spB4 = -1;
     spBC = 0;
-    spC4 = func_8007AAA0();
+    spC4 = gameModeGet();
     spCC = 0;
     sp10C = &D_auto_801C09C0;
     do {
@@ -1947,7 +1947,7 @@ INCLUDE_ASM("span_1000", func_80081788);
 #include "span_1000/code_8007eba0.h"
 void func_80081934(void)
 {
-    s32 count = func_8007AAA0();
+    s32 count = gameModeGet();
     u16 i;
     for (i = 0; i < count; i++) {
         PlayerRecord *player = playerGetRecord(i);
@@ -1962,13 +1962,13 @@ void func_80081934(void)
 #include "shared/audio_callbacks.h"
 #include "game/sys_80076000.h"
 
-s32 func_80081A30(void) {
+s32 value80125854Get(void) {
     return (s32) D_80125854;
 }
 
               /* size 0x0 */
 
-void func_80081A40(s32 arg0) {
+void value80125854Set(s32 arg0) {
     D_80125854 = (u8) arg0;
 }
 
@@ -1999,7 +1999,7 @@ u8 *scratchPoolAlloc(s32 size)
               /* size 0x0 */
 
 
-s32 func_80081AC0(void) {
+s32 value80125850Get(void) {
     return D_80125850;
 }
 
@@ -2007,8 +2007,8 @@ s32 func_80081AC0(void) {
 s32 func_80088CF0(s32, u8 *, s32, u8 *, s32, u8 *, s32, s32 *);
 s32 func_8008B080();
 s32 func_8008C8D0(s32, s32, u8, s32);
-s32 func_800EC3D0();
-s32 func_8010BC08();
+s32 gameModeIsActive();
+s32 noopStub8010BC08();
 #include "game/scene_resources.h"
 
 void func_80081AD0(s32 arg0, s32 *arg1) {
@@ -2030,7 +2030,7 @@ void func_80081AD0(s32 arg0, s32 *arg1) {
 
     sp24 = arg1;
     D_80125850 = arg0;
-    temp_v0 = func_8007AAA0();
+    temp_v0 = gameModeGet();
     switch (temp_v0) {
     default:
         var_f0 = D_80071490;
@@ -2041,7 +2041,7 @@ block_11:
         var_f0 = D_auto_80071494;
         goto block_11;
     case 1:
-        if ((func_800EC644() != 0) && (func_800EC3D0() != 0)) {
+        if ((value80137900Get() != 0) && (gameModeIsActive() != 0)) {
             var_f0 = D_auto_80071498;
         } else {
             var_f0 = D_auto_8007149C;
@@ -2150,11 +2150,11 @@ block_11:
             D_auto_802D5B96 = 0;
         }
         var_s0_2 = 0;
-        if (func_800EC644() != 0) {
+        if (value80137900Get() != 0) {
             D_auto_802D5B98 = 0;
             D_auto_802D5B9A = 0;
 loop_24:
-            temp_v1 = func_800A68C0(func_800ECB68(var_s0_2));
+            temp_v1 = tableEntry72Get(tableEntryOrNull8033B610(var_s0_2));
             temp_v0_2 = (*(u8 *)((u8 *)(temp_v1) + 0x3D));
             var_s0_2 += 1;
             if (temp_v0_2 != 0xFF) {
@@ -2172,7 +2172,7 @@ loop_24:
         } else {
             var_s1 = sp24;
             do {
-                temp_v0_3 = func_800A68C0(*var_s1);
+                temp_v0_3 = tableEntry72Get(*var_s1);
                 temp_v0_4 = (*(u8 *)((u8 *)(temp_v0_3) + 0x3D));
                 var_s0_2 += 1;
                 if (temp_v0_4 != 0xFF) {
@@ -2188,14 +2188,14 @@ loop_24:
             } while (var_s0_2 < 4);
         }
         D_801C9170 = (Scene *) D_801C918C;
-        temp_s0 = func_800805C0();
-        temp_v0_5 = func_80088CF0(arg0, D_801C918C, D_801C9188, D_803DA800, 0x25800, temp_s0, func_800805D0(), sp24);
+        temp_s0 = bufferD801B6C20Get();
+        temp_v0_5 = func_80088CF0(arg0, D_801C918C, D_801C9188, D_803DA800, 0x25800, temp_s0, returnConst12320(), sp24);
         if (temp_v0_5 >= 0) {
-            func_8010BC08();
+            noopStub8010BC08();
             if (D_80125854 != 0) {
-                func_80085460();
+                noopStub80085460();
             } else {
-                func_80085468();
+                noopStub80085468();
             }
             D_801C918C = &D_801C918C[temp_v0_5];
             D_801C9188 -= temp_v0_5;
@@ -2257,7 +2257,7 @@ s32 polygonPointDistanceClass(struct PolygonPoint *a, struct PolygonPoint *b, s3
 
 #ifdef NON_MATCHING
 void func_8008228C(Scene *scene) {
-    s32 count = func_8007AAA0();
+    s32 count = gameModeGet();
     s32 i;
     SceneView *view;
     AttachedCamera *camera;
@@ -2476,7 +2476,7 @@ static Gfx *sceneFrameCommands(Gfx *key, SceneModelPart *part, s32 frame) {
 
 void func_80082AA8(Scene *scene, s32 model, void *view, s32 layer, s32 frame,
                    u8 mask, Gfx *source, s32 count, Gfx *override) {
-    s32 players = func_8007AAA0();
+    s32 players = gameModeGet();
     s32 i, player;
     u8 *group;
     SceneModelPart *part;
@@ -2610,7 +2610,7 @@ typedef struct Record8008332CA {
     f32 value24;
 } Record8008332CA;
 
-s32 func_8008332C(s32 base, s32 index, f32 x, f32 z) {
+s32 pointInsideRadius(s32 base, s32 index, f32 x, f32 z) {
     f32 dz;
     f32 dx;
     s32 inside;

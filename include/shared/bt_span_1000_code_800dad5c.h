@@ -1,7 +1,7 @@
 #ifndef SHARED_BT_SPAN_1000_CODE_800DAD5C_H
 #define SHARED_BT_SPAN_1000_CODE_800DAD5C_H
 #include <ultra64.h>
-extern void func_800DDA00(void);
+extern void noopStub800DDA00(void);
 
 
 

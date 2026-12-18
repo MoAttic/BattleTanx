@@ -5,7 +5,7 @@
 #include "game/sys_80076000.h"
 
 
-void func_8010527C(void) {
+void value801416F0SetFA(void) {
     D_801416F0 = 0xFA;
 }
 
@@ -25,7 +25,7 @@ void func_80105290(void **gfxp)
             textSetColor(D_80142904[i].value04[0], D_80142904[i].value04[1],
                                    D_80142904[i].value04[2], D_80142904[i].value04[3]);
             textSetPosition(50, D_801416F0 + i * 14);
-            func_801054E0(D_80142904[i].value00);
+            tableSelectIndex(D_80142904[i].value00);
             func_80105A50(&gfx, D_80142904[i].value08, 0, 320);
         }
     }

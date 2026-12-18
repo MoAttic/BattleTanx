@@ -71,7 +71,7 @@ s32 func_800E7168(struct ResetState *context, s32 action) {
     void *temp_v1_2;
     void *temp_v1_3;
 
-    var_v0 = func_8007AAA0() < 2;
+    var_v0 = gameModeGet() < 2;
     if (var_v0 != 0) {
         temp_v1 = context->field40;
         switch (temp_v1) {
@@ -136,7 +136,7 @@ INCLUDE_ASM("span_1000", func_800E7168);
 #include "game/sys_80076000.h"
 #include "span_1000/code_800e9538.h"
 
-s32 func_800E72FC(struct ResetState *arg0) {
+s32 aiOpUnitCall99D90(struct ResetState *arg0) {
     func_80099D90(arg0->unit, 0);
     return -1;
 }
@@ -144,17 +144,17 @@ s32 func_800E72FC(struct ResetState *arg0) {
 #include "game/sys_80076000.h"
 #include "span_1000/code_800e9538.h"
 
-s32 func_800E7320(struct ResetState *arg0) {
+s32 aiOpSetMode8(struct ResetState *arg0) {
     func_800E7168(arg0, 8);
     return -1;
 }
 
-s32 func_800E7340(struct ResetState *arg0) {
+s32 aiOpSetMode3(struct ResetState *arg0) {
     func_800E7168(arg0, 3);
     return -1;
 }
 
-s32 func_800E7360(struct ResetState *arg0) {
+s32 aiOpSetMode2(struct ResetState *arg0) {
     func_800E7168(arg0, 2);
     return -1;
 }
@@ -173,7 +173,7 @@ s32 aiOpClearSelectionFlag(struct ResetState *context) {
     state[0x2BA] = 0;
     return -1;
 }
-s32 func_800E73A4(struct ResetState *arg0) {
+s32 aiOpClearUnitChildValue18(struct ResetState *arg0) {
     void *temp_v0;
 
     temp_v0 = (*(void **)((u8 *)(arg0->unit) + 0x4FC));
@@ -187,7 +187,7 @@ s32 func_800E73A4(struct ResetState *arg0) {
 #include "shared/bt_unit.h"
 #include "shared/bt_span_1000_code_8007a470.h"
 
-s32 func_800E73BC(struct ResetState *arg0) {
+s32 aiOpRunUnitRoutine4494(struct ResetState *arg0) {
     func_800E4494(arg0->unit);
     return -1;
 }

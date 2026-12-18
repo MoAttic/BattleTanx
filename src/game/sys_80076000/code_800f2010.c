@@ -61,7 +61,7 @@ void *func_800F2044(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
               /* size 0x0 */
 
-void func_800F2120(struct CallbackState *arg0) {
+void callbackStateClear(struct CallbackState *arg0) {
     ((arg0))->state = 0;
 }
 
@@ -269,7 +269,7 @@ void func_800F26B4(QueryObject *arg0) {
         }
         func_800AB24C(&local.sp40, var_a1, var_a2_2, var_a3_2);
         func_800AB24C(&local.sp48, var_s1, var_s0, var_f20);
-        func_800A76A0(&local.sp60, &local.sp30);
+        vec3CopyToUnk30(&local.sp60, &local.sp30);
         temp_f2 = (f32) (*(s32 *)((u8 *)(arg0) + 0x24)) * D_auto_80074E60;
         if (!(D_auto_80074E64 <= temp_f2)) {
             var_a2_3 = (s32) temp_f2;
@@ -278,7 +278,7 @@ void func_800F26B4(QueryObject *arg0) {
         }
         func_800A82B8(&local.sp60, &local.spA8, var_a2_3 & 0xFFFF);
         func_800A841C((f32 (*)[4]) &local.spA8, (f32 (*)[4]) &local.sp60, (*(u16 *)((u8 *)(arg0) + 0x18)));
-        func_800A823C((f32 (*)[4]) &local.sp60, var_f22, var_f22, var_f22);
+        matrixScaleRows((f32 (*)[4]) &local.sp60, var_f22, var_f22, var_f22);
         temp_a0 = sceneGet();
         local.spE8 = 0xFA000000;
         local.spF0 = 0xFB000000;
@@ -367,7 +367,7 @@ void func_800F2AE4(BouncingEffect *effect, s32 *state) {
         effect->sound = func_800796F0(20, 0);
     }
     if (!effect->timer) {
-        func_8008C2DC(effect->id);
+        value802C13F0Set(effect->id);
         soundStopSlot(effect->sound);
         func_800ED8C0((Unknown800ED8C0 *)pos, 8);
         func_800796F0(11, 0);
@@ -418,7 +418,7 @@ void func_800F2D58(void *arg0) {
     matrix = D_80074E90;
     sine = angleSin((*(u16 *)((u8 *)(arg0) + 0x26)));
     cosine = angleCos((*(u16 *)((u8 *)(arg0) + 0x26)));
-    func_800A76A0(matrix.m, arg0 + 0xC);
+    vec3CopyToUnk30(matrix.m, arg0 + 0xC);
     matrix.m[0] = cosine;
     matrix.m[10] = cosine;
     matrix.m[8] = sine;
@@ -469,10 +469,10 @@ void func_800F2EFC(void *arg0) {
 
     if (slot == -1) {
         flag = 0;
-        if (func_800EC644() != 0) {
+        if (value80137900Get() != 0) {
             flag = playerGetRecord(0)->value0F4 == (s32)&D_auto_010001E0;
         }
-        func_8008054C(fade->red, fade->green, fade->blue, ~((fade->elapsed << 8) / fade->duration), flag);
+        colorSet801257F0(fade->red, fade->green, fade->blue, ~((fade->elapsed << 8) / fade->duration), flag);
     } else {
         colorTableSetRgba(fade->red, fade->green, fade->blue, ~((fade->elapsed << 8) / fade->duration), slot);
     }

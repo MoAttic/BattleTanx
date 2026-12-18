@@ -6,15 +6,15 @@
 #include "shared/bt_menu_render.h"
 
 
-void func_801054C0(s32 arg0) {
+void value803B75ACSet(s32 arg0) {
     D_803B75AC = arg0;
 }
 
-void func_801054D0(u8 arg0) {
+void value803B75A9Set(u8 arg0) {
     D_803B75A9 = arg0;
 }
 
-void func_801054E0(s32 index)
+void tableSelectIndex(s32 index)
 {
     if (index >= D_803AAD80) {
         index = 0;

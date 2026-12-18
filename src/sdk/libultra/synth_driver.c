@@ -4,7 +4,7 @@
 
 #include "shared/bt_span_1000_code_8011dc00.h"
 
-void func_8011DD40(void) {
+void noopStub8011DD40(void) {
 }
 
 #ifdef NON_MATCHING
@@ -106,7 +106,7 @@ void func_8011DFE0(void *arg0, void *arg1) {
     (*(s32 *)((u8 *)(arg0) + 0x24)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x10));
     temp_v0 = audioHeapAllocate(0, 0, temp_s7, 1, 0x1C);
     sp5C = temp_v0;
-    func_8011E3F0((void *)temp_v0);
+    audioCallbackRecordInit((void *)temp_v0);
     (*(s32 **)((u8 *)(arg0) + 0x38)) = sp5C;
     (*(s32 **)((u8 *)(arg0) + 0x34)) = audioHeapAllocate(0, 0, temp_s7, 1, 0x4C);
     (*(s32 *)((u8 *)(arg0) + 0x40)) = 1;
@@ -116,7 +116,7 @@ void func_8011DFE0(void *arg0, void *arg1) {
     if ((*(u8 *)((u8 *)(arg1) + 0x1C)) != 0) {
         audioBusInitFilter(arg0, 0, arg1, temp_s7);
     } else {
-        func_80120360((*(s32 **)((u8 *)(arg0) + 0x30)), 2, (*(s32 **)((u8 *)(arg0) + 0x34)));
+        audioBufferListAppend((*(s32 **)((u8 *)(arg0) + 0x30)), 2, (*(s32 **)((u8 *)(arg0) + 0x34)));
     }
     (*(s32 *)((u8 *)(arg0) + 4)) = 0;
     (*(s32 *)((u8 *)(arg0) + 8)) = 0;
@@ -151,7 +151,7 @@ void func_8011DFE0(void *arg0, void *arg1) {
         } while (var_s4 < (*(s32 *)((u8 *)(arg1) + 4)));
         var_s4 = 0;
     }
-    func_80121400(sp5C, 1, (*(s32 **)((u8 *)(arg0) + 0x30)));
+    filterSetParameter(sp5C, 1, (*(s32 **)((u8 *)(arg0) + 0x30)));
     temp_v0_3 = audioHeapAllocate(0, 0, temp_s7, (*(s32 *)((u8 *)(arg1) + 8)), 0x1C);
     (*(s32 **)((u8 *)(arg0) + 0x2C)) = NULL;
     var_v1 = temp_v0_3;

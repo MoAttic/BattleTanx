@@ -20,13 +20,13 @@
 
 
 
-extern s32 func_800E6FA8(void);
+extern s32 aiOpDoNothing6FA8(void);
 
 
 
 
 
-extern s32 func_800E6FA0(void);
+extern s32 aiOpDoNothing6FA0(void);
 
 
 
@@ -35,7 +35,7 @@ extern s32 func_800E6FA0(void);
 
 
 
-extern s32 func_800E6A70(void);
+extern s32 aiOpDoNothing6A70(void);
 
 
 

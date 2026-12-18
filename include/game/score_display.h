@@ -52,6 +52,6 @@ extern s8 D_80073D34;
 extern s8 D_800740AC;
 extern s8 D_800740B4;
 
-s32 func_801054C0(s32);
+s32 value803B75ACSet(s32);
 
 #endif

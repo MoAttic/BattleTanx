@@ -79,7 +79,7 @@ checkPath:
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 
-float func_800E9458(void *context) {
+float aiScoreInvertContext9318(void *context) {
     return D_8007486C - func_800E9318(context);
 }
 

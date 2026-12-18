@@ -14,7 +14,7 @@ void func_800C54F0(void)
 
     cartDmaRead((u32)D_B049DCD0, D_803DA800, size);
     func_800F4F60(size, D_803DA800, 0x25800, D_803275F4);
-    func_80079BB4(6);
+    audioForwardCall80079C20(6);
     musicSetVolume((D_80125794 << 28) >> 16);
     func_801053B0(1);
 }
@@ -83,13 +83,13 @@ void func_800C5580(void) {
     D_803276D4 = temp_v0 + 0x88;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 4))] + 0x200, 2, 1, 0x140, 0xF0, 0x20, 0x18, 0, 0, 0x140, 0xF0, 0, 0, temp_f20, temp_f20);
     func_8010698C(&D_803276D4);
-    func_801054E0(3);
+    tableSelectIndex(3);
     textSetScale(temp_f20, temp_f20);
     textSetPosition(0, 0xB9);
     func_80105A50(&D_803276D4, &D_800735D0, 0, 0x140);
 }
 
-s32 func_800C5B64(void);
+s32 menuReadAnyButton(void);
 
 s32 func_800C5848(void) {
     u64 deadline;
@@ -98,16 +98,16 @@ s32 func_800C5848(void) {
     deadline = osGetTime() * 1000000 / D_80145DA0 + 7000000;
     D_auto_80327EC0 = 0;
     while (osGetTime() * 1000000 / D_80145DA0 < deadline) {
-        func_800A8ECC();
-        func_800A8EE0();
-        D_auto_80327EC0 = func_800C5B64();
+        flag802E17D0Set();
+        flag802E17D0WaitClear();
+        D_auto_80327EC0 = menuReadAnyButton();
         func_8007D850();
         D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
         func_800C5580();
         gSPEndDisplayList(D_803276D4++);
         frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
         D_803276D8 = (D_803276D8 + 1) % 3;
-        func_8007968C();
+        audioSlotsEnableAll();
         func_8007D998();
         if (D_auto_80327EC0 && ++D_auto_80327EC0) {
             break;
@@ -127,6 +127,6 @@ INCLUDE_ASM("span_1000", func_800C5848);
 #endif
 #include "span_1000/code_800abfd0.h"
 
-s32 func_800C5B64(void) {
+s32 menuReadAnyButton(void) {
     return (u8)func_80096920(0, 0) != 0;
 }

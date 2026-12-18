@@ -68,13 +68,13 @@ f32 func_800E9C24(AiScoreContext *context) {
 #include "span_1000/code_8008f4ec.h"
 #include "game/ai_commands.h"
 
-f32 func_800E9D30(AiScoreContext *context) {
+f32 aiScoreSamePlayState2(AiScoreContext *context) {
     if (context->memberPlay == context->slotPlay && unitIsState2(context->unit)) {
         return D_80074948;
     }
     return 0.0f;
 }
-f32 func_800E9D80(AiScoreContext *context) {
+f32 aiScoreSamePlayConstant(AiScoreContext *context) {
     f32 score = D_8007494C;
 
     if (context->memberPlay != context->slotPlay) {

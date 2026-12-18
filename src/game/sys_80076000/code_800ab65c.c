@@ -35,8 +35,8 @@ s32 func_800AB690(void) {
     D_803276D0 = (Gfx *)(base + 0xC5240);
 
     for (i = 0; i < 21; i++) {
-        D_auto_80327678[i] = func_800ABFA0;
-        D_auto_80327620[i] = func_800ABFA0;
+        D_auto_80327678[i] = noopStub800ABFA0;
+        D_auto_80327620[i] = noopStub800ABFA0;
     }
     D_auto_80327678[2] = func_800CA980;
     D_auto_80327620[2] = func_800CAA04;

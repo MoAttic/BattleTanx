@@ -3,13 +3,13 @@
 #include <ultra64.h>
 #include "shared/bt_callback_control.h"
 #include "shared/bt_callback_word.h"
-extern unsigned char func_800A42C4(CallbackWord * arg0);
+extern unsigned char callbackWordFlagGet(CallbackWord * arg0);
 
 
 
 
 
-extern s32 func_800A42B0(s32 arg0);
+extern s32 callbackWordValueGet(s32 arg0);
 
 
 struct PlayerRecord;

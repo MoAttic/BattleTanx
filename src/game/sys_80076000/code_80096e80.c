@@ -24,7 +24,7 @@ void func_80096E80(f32 x, f32 y, u16 flags, u32 shape, AreaBox *box, f32 scale)
     }
 }
 
-s32 func_80096FC8(void *arg0, s32 arg1) {
+s32 viewObjectIsSelectable(void *arg0, s32 arg1) {
     struct ViewObject {
         u8 reserved00[0x16];
         u16 kind;
@@ -83,7 +83,7 @@ s32 func_80097038(s32 arg0, void *arg1) {
 
     temp_s1 = unitGetRecord(arg0);
     temp_v0 = playerGetRecord((*(u16 *)((u8 *)(arg1) + 2)));
-    temp_s5 = func_800A68C0(temp_v0->id);
+    temp_s5 = tableEntry72Get(temp_v0->id);
     temp_v0_2 = func_8008AE18(1, 0, 0x14);
     if (temp_v0_2 != NULL) {
         (*(void **)((u8 *)(temp_s1) + 0x504)) = temp_v0_2;
@@ -105,7 +105,7 @@ s32 func_80097038(s32 arg0, void *arg1) {
         (*(f32 *)((u8 *)(temp_s1) + 0x30)) = 0.0f;
         (*(u16 *)((u8 *)(temp_s1) + 0x14)) = (u16) (*(u16 *)((u8 *)(arg1) + 0x1C));
         if ((*(u8 *)((u8 *)(temp_v0_2) + 0x11)) != 0) {
-            temp_v0_3 = func_800EC700((s32) (*(u16 *)((u8 *)(temp_v0_2) + 0x12)));
+            temp_v0_3 = tableEntryOrNull8033B61C((s32) (*(u16 *)((u8 *)(temp_v0_2) + 0x12)));
             (*(f32 *)((u8 *)(temp_s1) + 0x24)) = (f32) (*(f32 *)((u8 *)(temp_v0_3) + 0));
             (*(s32 *)((u8 *)(temp_s1) + 0x28)) = 0;
             (*(f32 *)((u8 *)(temp_s1) + 0x2C)) = (f32) (*(f32 *)((u8 *)(temp_v0_3) + 4));
@@ -222,7 +222,7 @@ block_23:
             (*(f32 *)((u8 *)(temp_s1) + 0x3C4)) = (f32) D_auto_80125F10;
             break;
         }
-        if ((temp_v0->isAi != 0) && (func_8007C6D8() != 0) && ((*(s32 *)((u8 *)(temp_s1) + 0x18)) == 2)) {
+        if ((temp_v0->isAi != 0) && (gameStateModeIs3To6() != 0) && ((*(s32 *)((u8 *)(temp_s1) + 0x18)) == 2)) {
             if ((*(u16 *)((u8 *)(temp_s1) + 0x14)) & 4) {
                 var_v0_2 = (*(s32 *)((u8 *)(temp_s1) + 0x20)) * 2;
             } else {
@@ -245,9 +245,9 @@ block_23:
         (*(s8 *)((u8 *)(temp_s1) + 0x404)) = 0;
         (*(s8 *)((u8 *)(temp_s1) + 0x405)) = 0;
         (*(s32 *)((u8 *)(temp_s1) + 0x1C)) = (s32) (*(s32 *)((u8 *)(temp_s1) + 0x20));
-        func_800A7650(var_s0);
+        matrixIdentity(var_s0);
         func_800A7964(var_s0, temp_s1 + 0x30);
-        func_800A76A0(var_s0, temp_s1 + 0x24);
+        vec3CopyToUnk30(var_s0, temp_s1 + 0x24);
         var_a2 = temp_s1 + 0x40C;
         (*(s32 *)((u8 *)(temp_s1) + 0x94)) = 0;
         do {

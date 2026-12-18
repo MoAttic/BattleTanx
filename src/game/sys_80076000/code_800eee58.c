@@ -37,7 +37,7 @@ void func_800EEE58(OffsetEffect *effect) {
     unit = (CombatUnit *)item->owner;
     position.x = unit->position[0];
     position.z = unit->position[2];
-    func_8009D4B4(unit);
+    playerRecordSyncValue450(unit);
     model = D_auto_802D5A30[unit->kind == 0 ? 69 : 70];
     func_80084DF4((s32)scene, model, (s32)((u8 *)unit + 0x40C), 0, 4, 0,
                   (s32)commands, 2, &position, 150.0f);
@@ -57,7 +57,7 @@ s32 func_800EF020(Vec3f *position, Vec3f *velocity) {
     effect->state[0] = 0;
     effect->state[1] = 1;
     effect->size = D_auto_80137940[effect->index]->initialSize;
-    effect->timer = effect->start = (u32)func_8007B268() >> 16;
+    effect->timer = effect->start = (u32)value801257A0Get() >> 16;
     effect->elapsed = 0;
     effect->position.x = position->x;
     effect->position.y = position->y;
@@ -73,12 +73,12 @@ s32 func_800EF020(Vec3f *position, Vec3f *velocity) {
 
 #include "game/sys_80076000.h"
 
-s32 func_800EF11C(s32 arg0) {
+s32 effectStartKind23Return1(s32 arg0) {
     func_800EF16C(arg0 + 0x18, 0x23, 2);
     return 1;
 }
 
-s32 func_800EF144(s32 arg0) {
+s32 effectStartKind20Return1(s32 arg0) {
     func_800EF16C(arg0 + 0x18, 0x20, 0);
     return 1;
 }
@@ -105,7 +105,7 @@ s32 func_800EF16C(s32 position, s32 index, s32 stage) {
     effect->state[0] = stage;
     effect->state[1] = 0;
     effect->size = D_auto_80137940[effect->index]->initialSize;
-    effect->timer = effect->start = (u32)func_8007B268() >> 16;
+    effect->timer = effect->start = (u32)value801257A0Get() >> 16;
     effect->elapsed = 0;
     effect->position.x = ((Vec3f *)position)->x;
     effect->position.y = ((Vec3f *)position)->y;

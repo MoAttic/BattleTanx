@@ -4,7 +4,7 @@
 #include <ultra64.h>
 
 /* code_8007c58c */
-void func_8007C678(void);
-s32 func_8007C728(void);
+void cameraResetForPlayer0(void);
+s32 gameStateModeIsInGroup(void);
 
 #endif

@@ -66,7 +66,7 @@ void func_80083394(Scene *scene)
     }
     view = 0;
     playerDepthTablesReset();
-    views = func_8007AAA0();
+    views = gameModeGet();
     count = scene->boundCount;
     sorted = scene->sortedCount;
     bounds = scene->bounds;
@@ -250,7 +250,7 @@ void func_80083F04(Scene *level)
     s32 zoneFlags;
     playerDepthTablesReset();
     i = 0;
-    views = func_8007AAA0();
+    views = gameModeGet();
     objectCount = level->boundCount;
     groupCount = level->sortedCount;
     groups = level->bounds;
@@ -353,7 +353,7 @@ void func_8008463C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5,
     Record8008463CA *temp_a2;
     void *var_v1;
 
-    temp_v0 = func_8007AAA0();
+    temp_v0 = gameModeGet();
     var_s0 = 0;
     if (temp_v0 > 0) {
         var_s1 = 0x584;
@@ -405,7 +405,7 @@ s32 func_80084778(Scene *scene, f32 (*quad)[2])
 {
     s32 i = 0;
     u8 mask = 0;
-    s32 count = func_8007AAA0();
+    s32 count = gameModeGet();
     s32 j;
     SceneView *view;
     while (i < count) {
@@ -427,7 +427,7 @@ s32 func_80084778(Scene *scene, f32 (*quad)[2])
 
 u8 func_8008488C(Unknown8008488CPart1 *table, f32 x, f32 y, f32 radius) {
     u8 mask = 0;
-    s32 count = func_8007AAA0();
+    s32 count = gameModeGet();
     s32 i;
     s32 j;
 
@@ -458,7 +458,7 @@ u8 func_8008488C(Unknown8008488CPart1 *table, f32 x, f32 y, f32 radius) {
 #include "shared/bt_span_1000_code_8007a470.h"
 void func_800849B0(Scene *level, s32 arg1, void *arg2, s32 arg3, s32 arg4, u8 mask) {
     s32 i = 0;
-    s32 count = func_8007AAA0();
+    s32 count = gameModeGet();
     for (; i < count; i++) {
         if ((mask >> i) & 1) {
             func_800824E4(level, arg1, arg2, 0, arg3, arg4, i);
@@ -474,7 +474,7 @@ static inline s32 levelPointInRadius(f32 y, f32 x, SceneView *view) {
 }
 
 void func_80084A74(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void *point) {
-    s32 count = func_8007AAA0();
+    s32 count = gameModeGet();
     s32 i;
     SceneView *view;
     f32 x, y;
@@ -490,7 +490,7 @@ void func_80084A74(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void 
 }
 
 void func_80084B90(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void *point, u8 enabled) {
-    s32 count = func_8007AAA0();
+    s32 count = gameModeGet();
     s32 i;
     SceneView *view;
     f32 x, y;
@@ -512,7 +512,7 @@ void func_80084B90(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void 
 void func_80084CC4(Scene *scene, s32 model, void *matrix, void *anchor, s32 layer, s32 phase, f32 *pos, f32 radius)
 {
     f32 y;
-    s32 count = func_8007AAA0();
+    s32 count = gameModeGet();
     s32 i;
     SceneView *view;
     for (i = 0; i < count; i++) {
@@ -526,7 +526,7 @@ void func_80084CC4(Scene *scene, s32 model, void *matrix, void *anchor, s32 laye
 
 void func_80084DF4(s32 scene, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, void *point, f32 radius) {
     u8 mask = 0;
-    s32 count = func_8007AAA0();
+    s32 count = gameModeGet();
     s32 i;
     SceneView *view;
     f32 x, y;
@@ -577,7 +577,7 @@ void func_80084F90(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 arg4, f32 arg
 
     var_s2 = 0;
     sp2E = arg6;
-    temp_v0 = func_8007AAA0();
+    temp_v0 = gameModeGet();
     var_s0 = 0;
     if (temp_v0 > 0) {
         var_s1 = 0x584;
@@ -769,27 +769,27 @@ nextCommand:
 
 #include "shared/bt_span_1000_code_800824e4.h"
 
-/* func_80085460 -- does nothing.
+/* noopStub80085460 -- does nothing.
  *
  * Two words: the return and an empty delay slot. The cartridge keeps the entry point, so
  * something calls it; what it was meant to do, if anything, is not in the image.
  */
 
-void func_80085460(void) {
+void noopStub80085460(void) {
 }
 
-/* func_80085468 -- does nothing.
+/* noopStub80085468 -- does nothing.
  *
  * Two words: the return and an empty delay slot. The cartridge keeps the entry point, so
  * something calls it; what it was meant to do, if anything, is not in the image.
  */
 
-void func_80085468(void) {
+void noopStub80085468(void) {
 }
 
 #ifdef NON_MATCHING
 s32 func_800F3BE4(f32);
-s32 func_80106D08(s32, s32, s32, s32, s32, s32 *);
+s32 noopStub80106D08(s32, s32, s32, s32, s32, s32 *);
 s32 matrixUnpackFixed(f32 (*)[4], void *, s32 *, f32 *);
 #include "game/scene_resources.h"
 
@@ -887,12 +887,12 @@ block_14:
     } else {
         var_v0 = func_800F3BE4(matrix[2][2]);
     }
-    func_80106D08(arg2, (s32) matrix[3][0], (s32) matrix[3][2], (s32) temp_f20, var_v0 & 0xFFFF, sp78);
+    noopStub80106D08(arg2, (s32) matrix[3][0], (s32) matrix[3][2], (s32) temp_f20, var_v0 & 0xFFFF, sp78);
 }
 
 void func_80085978(s32 session, s32 model, Unknown8008FC9C *xf, void *position, s32 frame)
 {
-    s32 count = func_8007AAA0();
+    s32 count = gameModeGet();
     s32 view;
     f32 *point = position;
     u8 *camera = (u8 *)session + 0x584;
@@ -938,7 +938,7 @@ s32 func_80085B4C(s32 soundId, f32 x, f32 z) {
     s32 var_a0;
     void *var_v1;
 
-    temp_v0_2 = func_8007AAA0();
+    temp_v0_2 = gameModeGet();
     var_f20 = 0.0f;
     var_a0 = 0;
     if (temp_v0_2 > 0) {
@@ -977,7 +977,7 @@ void func_80085C68(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     s32 var_a0;
     void *var_v1;
 
-    temp_v0 = func_8007AAA0();
+    temp_v0 = gameModeGet();
     var_f20 = 0.0f;
     var_a0 = 0;
     if (temp_v0 > 0) {
@@ -1011,7 +1011,7 @@ typedef struct Record80085D84A {
     f32 value0C;
 } Record80085D84A;
 
-s32 func_80085D84(f32 arg0, f32 arg1) {
+s32 pointInsideBounds(f32 arg0, f32 arg1) {
     s32 var_v0;
 
     var_v0 = 0;

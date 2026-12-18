@@ -113,7 +113,7 @@ void func_800A31C0(void *arg0, void *arg1) {
     temp_v1 = (*(u16 *)((u8 *)(arg1) + 0x2C));
     (*(u16 *)((u8 *)(arg0) + 0x3C)) = temp_v1;
     (*(u16 *)((u8 *)(arg0) + 0x3A)) = temp_v1;
-    if ((D_auto_80135772 != 0) && (temp_v1 == 0) && (func_8007C6D8() != 0) && ((*(u16 *)((u8 *)(arg0) + 0x16)) == 0)) {
+    if ((D_auto_80135772 != 0) && (temp_v1 == 0) && (gameStateModeIs3To6() != 0) && ((*(u16 *)((u8 *)(arg0) + 0x16)) == 0)) {
         (*(u16 *)((u8 *)(arg0) + 0x3C)) = 1U;
         (*(u16 *)((u8 *)(arg0) + 0x3A)) = 1U;
     }
@@ -122,10 +122,10 @@ void func_800A31C0(void *arg0, void *arg1) {
     (*(u16 *)((u8 *)(arg0) + 0x42)) = (u16) (*(u16 *)((u8 *)(arg1) + 0x32));
     temp_a0 = (*(s32 *)((u8 *)(arg1) + 0x14));
     (*(s32 *)((u8 *)(arg0) + 0xC)) = temp_a0;
-    temp_v0_2 = func_800A68C0(temp_a0);
+    temp_v0_2 = tableEntry72Get(temp_a0);
     func_8007C770(temp_v0_2 + 0x18, temp_s0);
     (*(s32 *)((u8 *)(arg0) + 0x10)) = 1;
-    if (func_800EC644() != 0) {
+    if (value80137900Get() != 0) {
         (*(s32 *)((u8 *)(arg0) + 0x148)) = 0;
         (*(s32 *)((u8 *)(arg0) + 0x144)) = 0;
     } else {
@@ -133,7 +133,7 @@ void func_800A31C0(void *arg0, void *arg1) {
         (*(s32 *)((u8 *)(arg0) + 0x144)) = (s32) (*(s32 *)((u8 *)((*(void **)((u8 *)(arg1) + 4))) + 4));
     }
     (*(s32 *)((u8 *)(arg0) + 0x14C)) = 1;
-    func_800EA1B0(arg0 + 0x150);
+    slotClear(arg0 + 0x150);
     var_v1_2 = 0;
     var_v0 = 0 & 0xFFFF;
     do {
@@ -212,7 +212,7 @@ void func_800A31C0(void *arg0, void *arg1) {
     (*(s8 *)((u8 *)(arg0) + 0x24)) = 0;
     (*(u8 *)((u8 *)(arg0) + 0x25)) = 0U;
     (*(u8 *)((u8 *)(arg0) + 0x38)) = (u8) (*(s32 *)((u8 *)(arg1) + 0x18));
-    if (func_800EC644() != 0) {
+    if (value80137900Get() != 0) {
         var_s2_4 = 0;
         if ((*(s32 *)((u8 *)(arg1) + 0x18)) > 0) {
             do {
@@ -220,7 +220,7 @@ void func_800A31C0(void *arg0, void *arg1) {
                 (*(s8 *)((u8 *)(&D_801260F8) + 0)) = (s8) (temp_s0_2 == 0);
                 (*(s8 *)((u8 *)(&D_801260F8) + 0x12)) = 1;
                 (*(u16 *)((u8 *)(&D_801260F8) + 2)) = (u16) (*(u16 *)((u8 *)(arg1) + 0));
-                (*(s16 *)((u8 *)(&D_801260F8) + 0x14)) = func_800EC6BC((*(u16 *)((u8 *)(arg1) + 0)), temp_s0_2);
+                (*(s16 *)((u8 *)(&D_801260F8) + 0x14)) = offsetForKind((*(u16 *)((u8 *)(arg1) + 0)), temp_s0_2);
                 (*(u8 *)((u8 *)(&D_801260F8) + 0x16)) = 0U;
                 (*(s32 *)((u8 *)(&D_801260F8) + 0x18)) = 0;
                 (*(s8 *)((u8 *)(&D_801260F8) + 0x1E)) = 0;
@@ -290,7 +290,7 @@ void func_800A31C0(void *arg0, void *arg1) {
                     }
                     var_v0_5 = var_s2_6 & 0xFFFF;
                     if ((*(u8 *)((u8 *)(arg0) + 0x1A6)) == 0) {
-                        if (((*(s32 *)((u8 *)(&D_801260F8) + 0x18)) == 2) && (func_80096FC8(arg0, temp_s3) != 0)) {
+                        if (((*(s32 *)((u8 *)(&D_801260F8) + 0x18)) == 2) && (viewObjectIsSelectable(arg0, temp_s3) != 0)) {
                             if ((*(u8 *)((u8 *)(arg0) + 0x25)) == 0) {
                                 (*(u8 *)((u8 *)(arg0) + 0x25)) = 1U;
                             } else {
@@ -382,7 +382,7 @@ void func_800A31C0(void *arg0, void *arg1) {
             }
         }
         var_a0_2 = arg0 + 0x100;
-        if (func_80081A30() & 0xFF) {
+        if (value80125854Get() & 0xFF) {
             nearPlane = D_auto_80072DBC;
             farPlane = viewDistanceLimit();
             var_a0_2 = arg0 + 0x100;
@@ -396,11 +396,11 @@ void func_800A31C0(void *arg0, void *arg1) {
         }
         func_80114970(var_a0_2, var_a1_2, 37.0f, var_f20, nearPlane, farPlane, var_f4);
         temp_s0_3 = unitGetRecord((s16) (*(u16 *)((u8 *)(arg0) + 0x20)));
-        if (func_800EC644() != 0) {
+        if (value80137900Get() != 0) {
             func_80077B10(arg0 + 0x48, D_80126128[0][0], cameraEffectCreate(0, 0, 0, 1, (s32) (*(u8 *)((u8 *)(arg0) + 0x17))), 3);
         } else {
             var_v1_3 = D_80126140;
-            if (func_8007AAA0() >= 2) {
+            if (gameModeGet() >= 2) {
                 var_v1_3 = (Vec3f *(*)[3]) D_80126140[1];
             }
             func_80077B10(arg0 + 0x48, (*var_v1_3)[(*(s32 *)((u8 *)(temp_s0_3) + 0x18))], (*(s32 *)((u8 *)(temp_s0_3) + 0x504)), 2);
@@ -471,10 +471,10 @@ void playerCameraAttachToUnit(PlayerRecord *player) {
     unit = unitGetRecord(player->selectedUnit);
     if (unit->visible != 0) {
         if (player->soundMode == 1) {
-            var_v0 = func_8007AAA0();
+            var_v0 = gameModeGet();
             offsets = (var_v0 >= 3) ? D_80126140[1] : D_80126140[0];
         } else {
-            var_v0 = func_8007AAA0();
+            var_v0 = gameModeGet();
             offsets = (var_v0 >= 3) ? D_80126128[1] : D_80126128[0];
         }
         cameraSetEyeOffsetBlended(&player->camera, offsets[unit->kind]);
@@ -484,8 +484,8 @@ void playerCameraAttachToUnit(PlayerRecord *player) {
 #ifdef NON_MATCHING
 #include "game/vehicle_data.h"
 void *controllerReadMirrored(u16);
-s32 func_80098780(void *);
-s32 func_800A4A00(s16 *);
+s32 playerAdvanceSlot474(void *);
+s32 unitResolveTargetRoute(s16 *);
 s32 func_800A5348(s16 *);
 s32 func_800A5784(s16 *);
 
@@ -522,14 +522,14 @@ s32 func_800A3DE0(s16 *arg0) {
     }
     if (player->active != 0) {
         var_s3 = 0;
-        if ((func_8007C6D8() != 0) && ((player->value03E != 0) || (player->value040 != 0)) && ((player->count - player->value024) < (player->maxUnits - 1))) {
+        if ((gameStateModeIs3To6() != 0) && ((player->value03E != 0) || (player->value040 != 0)) && ((player->count - player->value024) < (player->maxUnits - 1))) {
             func_800A5784(arg0);
         }
         var_s0 = 0;
         if (((player->roundKills != 0) || (player->value308 != 0)) && ((u8) player->count < (u8) player->maxUnits)) {
             var_s0 = 1;
         }
-        if ((func_8007C6D8() != 0) && (player->isAi == 0)) {
+        if ((gameStateModeIs3To6() != 0) && (player->isAi == 0)) {
             var_s0 &= -(player->value024 == 0);
         }
         temp_v1 = player->respawnTick;
@@ -554,12 +554,12 @@ s32 func_800A3DE0(s16 *arg0) {
             if ((D_80134E68 == 0) && ((*(s32 *)((u8 *)(var_s2) + 8)) & player->controlFlags[2])) {
                 temp_a0 = player->selectedUnit;
                 if (temp_a0 != 0xFF) {
-                    func_80098780(unitGetRecord(temp_a0));
+                    playerAdvanceSlot474(unitGetRecord(temp_a0));
                 }
             }
             if (((D_8012578C == 1) | (D_8012578C == 5)) != 0) {
                 if (((*(s32 *)((u8 *)(var_s2) + 8)) & player->controlFlags[4]) && (gameGetCurrentState()->unk0 != 2U)) {
-                    func_800A4A00(arg0);
+                    unitResolveTargetRoute(arg0);
                 }
                 if ((*(s32 *)((u8 *)(var_s2) + 8)) & player->controlFlags[3]) {
                     temp_a0_2 = player->selectedUnit;
@@ -568,7 +568,7 @@ s32 func_800A3DE0(s16 *arg0) {
                         if ((*(s32 *)((u8 *)(temp_v0_2) + 0x504)) == (*(s32 *)((u8 *)(arg0) + 0xEC))) {
                             if (player->soundMode == 0) {
                                 var_v1 = D_80126140;
-                                if (func_8007AAA0() >= 3) {
+                                if (gameModeGet() >= 3) {
                                     var_v1 = (Vec3f *(*)[3]) D_80126140[1];
                                 }
                                 temp_s0 = (s16 *)&player->camera;
@@ -577,7 +577,7 @@ s32 func_800A3DE0(s16 *arg0) {
                                 player->soundMode = 1U;
                             } else {
                                 var_v1_2 = D_80126128;
-                                if (func_8007AAA0() >= 3) {
+                                if (gameModeGet() >= 3) {
                                     var_v1_2 = (Vec3f *(*)[3]) D_80126128[1];
                                 }
                                 temp_s0_2 = (s16 *)&player->camera;
@@ -644,10 +644,10 @@ struct A;
 
 
 
-/* func_800A4254 -- the value func_800F3BE4 gives for the float at 0xB0, negated when the float at 0xB8 is negative, as a halfword. */
+/* angleFromTableSigned -- the value func_800F3BE4 gives for the float at 0xB0, negated when the float at 0xB8 is negative, as a halfword. */
 
 
-unsigned short func_800A4254(A *a) {
+unsigned short angleFromTableSigned(A *a) {
     unsigned short r;
     if (a->b8 < 0.0f) {
         r = -func_800F3BE4(a->b0);
@@ -661,7 +661,7 @@ s32 playerGetValue0F4(PlayerRecord *player) {
     return player->value0F4;
 }
 
-s32 func_800A42B0(s32 arg0) {
+s32 callbackWordValueGet(s32 arg0) {
     return ((CallbackWord *)arg0)->value;
 }
 

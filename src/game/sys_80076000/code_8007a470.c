@@ -21,7 +21,7 @@ void func_8007A470(void *arg)
         case 1:
             if (func_8007A5A4(D_801B4A48[(u32)D_80125768 % 3], previous) != 0) {
                 osRecvMesg(&D_801B4A28, &received, 1);
-                func_8007A758(audioMessageFrame(received));
+                audioCheckFrameLength(audioMessageFrame(received));
                 previous = audioMessageFrame(received);
             }
             break;

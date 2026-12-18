@@ -2,7 +2,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-void *func_8007A79C(u8 **state)
+void *audioDriverStateInit(u8 **state)
 {
     u8 *initialized;
     initialized = &D_80152F80;
