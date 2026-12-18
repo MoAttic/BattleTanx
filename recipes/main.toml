@@ -837,3 +837,58 @@ to = "bankPatchBank"
 op = "name"
 from = "func_80110AB4"
 to = "bankFilePatch"
+
+[[step]]
+op = "name"
+from = "func_80076CA8"
+to = "stringSize"
+
+[[step]]
+op = "name"
+from = "func_80078814"
+to = "cameraResetMotion"
+
+[[step]]
+op = "name"
+from = "func_800A6E10"
+to = "effectListCount"
+
+[[step]]
+op = "name"
+from = "func_8007EEF8"
+to = "frameCallList0"
+
+[[step]]
+op = "name"
+from = "func_8007EF1C"
+to = "frameCallList1"
+
+[[step]]
+op = "name"
+from = "func_8007EF40"
+to = "frameCallList2"
+
+[[step]]
+op = "name"
+from = "func_8007F00C"
+to = "frameCurrentSlot"
+
+[[step]]
+op = "name"
+from = "func_8007F040"
+to = "frameFlipLists"
+
+[[step]]
+op = "name"
+from = "func_800949B8"
+to = "bestKeepLowest"
+
+[[step]]
+op = "name"
+from = "func_800E7470"
+to = "aiSetThresholdHalfHealth"
+
+[[step]]
+op = "name"
+from = "func_800E99E0"
+to = "aiPushIntParam"

@@ -9,7 +9,7 @@ struct Best;
 
 
 
-/* func_800949B8 -- keeps the smallest value seen: it loads the current best from
+/* bestKeepLowest -- keeps the smallest value seen: it loads the current best from
  * the third argument with lw, compares the second argument against it with a
  * signed slt, and on a smaller value writes the value and the first argument
  * into the record's first two words. The lw/sw widths fix both record fields as
@@ -19,7 +19,7 @@ struct Best;
  */
 
 
-void func_800949B8(void *owner, int value, Best *best) {
+void bestKeepLowest(void *owner, int value, Best *best) {
     int t;
 
     t = best->value;

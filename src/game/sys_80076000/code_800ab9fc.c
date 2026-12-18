@@ -220,7 +220,7 @@ block_17:
         D_803276D4 = temp_v1 + 1;
         temp_v1->words.w0 = 0xB8000000;
         temp_v1->words.w1 = 0;
-        func_8007EEF8(D_803276D0 + (D_803276D8 * 0x11000));
+        frameCallList0(D_803276D0 + (D_803276D8 * 0x11000));
         temp_v1_2 = D_803276D8 + 1;
         D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
         func_8007968C();

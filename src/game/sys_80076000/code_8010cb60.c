@@ -223,7 +223,7 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
                 temp_s1 = playerGetCamera(temp_v0_2);
                 var_fp = &temp_v0_2->matrix;
                 var_s7 = (*(u16 *)((u8 *)(temp_v0_2) + 0xFC));
-                func_8007EF1C(func_800A42A4(temp_v0_2));
+                frameCallList1(func_800A42A4(temp_v0_2));
                 func_8007E9C8(var_fp, var_s7);
                 func_8007E824(&temp_s1->view, 1);
                 var_s2 += 1;
@@ -281,7 +281,7 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
             do {
                 temp_v0_3 = playerGetRecord(var_s2_2 & 0xFFFF);
                 temp_s1_2 = playerGetCamera(temp_v0_3);
-                func_8007EF1C(func_800A42A4(temp_v0_3));
+                frameCallList1(func_800A42A4(temp_v0_3));
                 func_8007E9C8(var_fp, var_s7 & 0xFFFF);
                 func_8007E824(&temp_s1_2->view, 1);
                 var_s2_2 += 1;

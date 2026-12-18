@@ -257,7 +257,7 @@ void schedulerStartGraphics(void *state) {
     Scheduler *scheduler = state;
     SchedulerTask *temp_v0;
 
-    temp_v0 = (SchedulerTask *)func_8007F040();
+    temp_v0 = (SchedulerTask *)frameFlipLists();
     scheduler->task = temp_v0;
     frameSetBuffer(2, (void *)temp_v0->value40);
     frameSetBuffer(3, 0);

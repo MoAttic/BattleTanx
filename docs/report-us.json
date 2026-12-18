@@ -215,7 +215,7 @@
           }
         },
         {
-          "name": "func_80076CA8",
+          "name": "stringSize",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -499,7 +499,7 @@
           }
         },
         {
-          "name": "func_80078814",
+          "name": "cameraResetMotion",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2433,7 +2433,7 @@
           }
         },
         {
-          "name": "func_8007EEF8",
+          "name": "frameCallList0",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2441,7 +2441,7 @@
           }
         },
         {
-          "name": "func_8007EF1C",
+          "name": "frameCallList1",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2449,7 +2449,7 @@
           }
         },
         {
-          "name": "func_8007EF40",
+          "name": "frameCallList2",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2473,7 +2473,7 @@
           }
         },
         {
-          "name": "func_8007F00C",
+          "name": "frameCurrentSlot",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2489,7 +2489,7 @@
           }
         },
         {
-          "name": "func_8007F040",
+          "name": "frameFlipLists",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -4519,7 +4519,7 @@
       },
       "functions": [
         {
-          "name": "func_800949B8",
+          "name": "bestKeepLowest",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6359,7 +6359,7 @@
           }
         },
         {
-          "name": "func_800A6E10",
+          "name": "effectListCount",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11823,7 +11823,7 @@
           }
         },
         {
-          "name": "func_800E7470",
+          "name": "aiSetThresholdHalfHealth",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13111,7 +13111,7 @@
       },
       "functions": [
         {
-          "name": "func_800E99E0",
+          "name": "aiPushIntParam",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {

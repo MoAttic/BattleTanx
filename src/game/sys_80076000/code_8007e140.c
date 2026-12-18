@@ -366,21 +366,21 @@ u32 func_8007EE48(u32 source, u8 flags) {
     }
     return matrix;
 }
-void func_8007EEF8(Gfx *displayList) {
+void frameCallList0(Gfx *displayList) {
     FrameLists *frame = activeFrameLists;
     Gfx *command = frame->lists[0]++;
 
     command->words.w0 = 0x06000000U;
     command->words.w1 = (u32)displayList;
 }
-void func_8007EF1C(void *displayList) {
+void frameCallList1(void *displayList) {
     FrameLists *frame = activeFrameLists;
     Gfx *command = frame->lists[1]++;
 
     command->words.w0 = 0x06000000U;
     command->words.w1 = (u32)displayList;
 }
-void func_8007EF40(void *displayList) {
+void frameCallList2(void *displayList) {
     FrameLists *frame = activeFrameLists;
     Gfx *command = frame->lists[2]++;
 
@@ -407,7 +407,7 @@ void frameAppendCommands(s32 count, Gfx *commands) {
     }
 }
 
-FrameSlot *func_8007F00C(void) {
+FrameSlot *frameCurrentSlot(void) {
     FrameLists *frame = activeFrameLists;
 
     return &frame->slots[frame->index];
@@ -424,7 +424,7 @@ void *func_8007F030(void) {
     return activeFrameLists + 0xD8;
 }
 
-s32 func_8007F040(void) {
+s32 frameFlipLists(void) {
     FrameLists *frame = activeFrameLists;
     s32 count = frame->count;
 
@@ -1115,7 +1115,7 @@ s32 func_8008001C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
                       arg0 & 0xFF, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF);
     }
     gSPEndDisplayList(D_801B6C00++);
-    func_8007EF40((s32)(D_801B4C00 + (D_801257F5 << 10)));
+    frameCallList2((s32)(D_801B4C00 + (D_801257F5 << 10)));
     next = (D_801257F5 + 1) & 7;
     D_801257F5 = next;
     return next;
@@ -1172,7 +1172,7 @@ void func_8008011C(u8 red, u8 green, u8 blue, u8 alpha, s32 viewport)
     }
     command = D_801B6C00++;
     gSPEndDisplayList(command);
-    func_8007EF40(D_801B4C00 + D_801257F5 * 0x400);
+    frameCallList2(D_801B4C00 + D_801257F5 * 0x400);
     D_801257F5 = (D_801257F5 + 1) & 7;
 }
 
@@ -1211,7 +1211,7 @@ void func_800803A4(void) {
         D_801B6C00 = temp_v1 + 8;
         (*(s32 *)((u8 *)(temp_v1) + 0)) = 0xB8000000;
         (*(s32 *)((u8 *)(temp_v1) + 4)) = 0;
-        func_8007EF40((D_801257F5 << 0xA) + D_801B4C00);
+        frameCallList2((D_801257F5 << 0xA) + D_801B4C00);
         D_801257F5 = (D_801257F5 + 1) & 7;
         var_s1 = 0;
     }
@@ -1299,7 +1299,7 @@ Gfx *func_8008067C(Gfx *src, s32 count, Gfx *next) {
 #ifdef NON_MATCHING
 s32 func_80080728(Gfx *key, Gfx *list, void *view, void *fixed, Gfx *commands,
                   s32 player, s32 layer) {
-    FrameSlot *slot = func_8007F00C();
+    FrameSlot *slot = frameCurrentSlot();
     FrameState *state = func_8007F030();
     ViewMatrix *matrix = view;
     DrawGroup **head;
@@ -1409,11 +1409,11 @@ void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms)
     for (bucketIndex = 0; bucketIndex < 32; bucketIndex++) {
         for (group = D_801C0840[layer][bucketIndex]; group != 0; group = group->next) {
             lastCommands = 0;
-            func_8007EEF8(group->displayList);
+            frameCallList0(group->displayList);
             for (player = 0; player < playerCount; player++) {
                 for (item = group->perPlayer[player]; item != 0; item = item->next) {
                     if (player != lastPlayer) {
-                        func_8007EEF8(func_800A42A4(playerGetRecord((u16)player)));
+                        frameCallList0(func_800A42A4(playerGetRecord((u16)player)));
                         lastPlayer = player;
                         func_8007E8EC(&views[player], perspNorms[player]);
                     }
@@ -1425,7 +1425,7 @@ void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms)
                         func_8007EF64(1, item->commands);
                         lastCommands = item->commands;
                     }
-                    func_8007EEF8(item->displayList);
+                    frameCallList0(item->displayList);
                 }
             }
         }
@@ -1434,7 +1434,7 @@ void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms)
 
 #ifdef NON_MATCHING
 void func_80080C60(s32 bucket, void *matrices, u16 *indices) {
-    FrameSlot *slot = func_8007F00C();
+    FrameSlot *slot = frameCurrentSlot();
     FrameState *state = func_8007F030();
     AttachedCamera *camera = NULL;
     ViewMatrix *views = matrices;
@@ -1449,13 +1449,13 @@ void func_80080C60(s32 bucket, void *matrices, u16 *indices) {
 
     for (i = 0; i < 32; i++) {
         for (group = D_auto_801C2EC0[bucket][i]; group; group = group->next) {
-            func_8007EEF8((Gfx *)group->key);
+            frameCallList0((Gfx *)group->key);
             for (player = 0; player < count; player++) {
                 for (item = group->perPlayer[player]; item; item = item->next) {
                     if (player != last) {
                         record = playerGetRecord(player);
                         camera = playerGetCamera(record);
-                        func_8007EEF8((Gfx *)func_800A42A4(record));
+                        frameCallList0((Gfx *)func_800A42A4(record));
                         last = player;
                         func_8007E8EC(&views[player], indices[player]);
                     }
@@ -1474,7 +1474,7 @@ void func_80080C60(s32 bucket, void *matrices, u16 *indices) {
                     }
                     matrixPackFixed(&model, state->matrices);
                     func_8007EB64((u32)state->matrices++, 2);
-                    func_8007EEF8((Gfx *)item->commands);
+                    frameCallList0((Gfx *)item->commands);
                 }
             }
         }
@@ -1616,7 +1616,7 @@ s32 func_80080EEC(void) {
         if (var_s2_2 != NULL) {
             do {
                 var_s7 = NULL;
-                func_8007EEF8(var_s2_2->displayList);
+                frameCallList0(var_s2_2->displayList);
                 var_s1_2 = 0;
                 if (sp24 > 0) {
                     var_s5 = D_801C9050;
@@ -1627,7 +1627,7 @@ s32 func_80080EEC(void) {
                         if (var_s0 != NULL) {
                             do {
                                 if (var_s1_2 != sp14) {
-                                    func_8007EEF8(func_800A42A4(playerGetRecord(var_s1_2 & 0xFFFF)));
+                                    frameCallList0(func_800A42A4(playerGetRecord(var_s1_2 & 0xFFFF)));
                                     sp14 = var_s1_2;
                                     func_8007E8EC(D_auto_801C8F40 + var_s4_2, (s32) *var_s5);
                                 }
@@ -1641,7 +1641,7 @@ s32 func_80080EEC(void) {
                                     func_8007EF64(1U, temp_a1);
                                     var_s7 = var_s0->commands;
                                 }
-                                func_8007EEF8(var_s0->displayList);
+                                frameCallList0(var_s0->displayList);
                                 var_s0 = var_s0->next;
                             } while (var_s0 != NULL);
                         }
@@ -1670,7 +1670,7 @@ s32 func_80080EEC(void) {
         if (var_s2_3 != NULL) {
             do {
                 var_s7_2 = NULL;
-                func_8007EEF8((*(Gfx **)((u8 *)(var_s2_3) + 0)));
+                frameCallList0((*(Gfx **)((u8 *)(var_s2_3) + 0)));
                 var_s1_3 = 0;
                 if (sp44 > 0) {
                     var_s5_2 = D_801C9050;
@@ -1681,7 +1681,7 @@ s32 func_80080EEC(void) {
                         if (var_s0_2 != NULL) {
                             do {
                                 if (var_s1_3 != sp34) {
-                                    func_8007EEF8(func_800A42A4(playerGetRecord(var_s1_3 & 0xFFFF)));
+                                    frameCallList0(func_800A42A4(playerGetRecord(var_s1_3 & 0xFFFF)));
                                     sp34 = var_s1_3;
                                     func_8007E8EC(D_auto_801C8F40 + var_s4_3, (s32) *var_s5_2);
                                 }
@@ -1695,7 +1695,7 @@ s32 func_80080EEC(void) {
                                     func_8007EF64(1U, temp_a1_2);
                                     var_s7_2 = (*(Gfx **)((u8 *)(var_s0_2) + 8));
                                 }
-                                func_8007EEF8((*(Gfx **)((u8 *)(var_s0_2) + 0)));
+                                frameCallList0((*(Gfx **)((u8 *)(var_s0_2) + 0)));
                                 var_s0_2 = (*(void **)((u8 *)(var_s0_2) + 0xC));
                             } while (var_s0_2 != NULL);
                         }
@@ -1724,7 +1724,7 @@ s32 func_80080EEC(void) {
         if (var_s2_4 != NULL) {
             do {
                 var_s7_3 = NULL;
-                func_8007EEF8((*(Gfx **)((u8 *)(var_s2_4) + 0)));
+                frameCallList0((*(Gfx **)((u8 *)(var_s2_4) + 0)));
                 var_s1_4 = 0;
                 if (sp64 > 0) {
                     var_s5_3 = D_801C9050;
@@ -1735,7 +1735,7 @@ s32 func_80080EEC(void) {
                         if (var_s0_3 != NULL) {
                             do {
                                 if (var_s1_4 != sp54) {
-                                    func_8007EEF8(func_800A42A4(playerGetRecord(var_s1_4 & 0xFFFF)));
+                                    frameCallList0(func_800A42A4(playerGetRecord(var_s1_4 & 0xFFFF)));
                                     sp54 = var_s1_4;
                                     func_8007E8EC(D_auto_801C8F40 + var_s4_4, (s32) *var_s5_3);
                                 }
@@ -1749,7 +1749,7 @@ s32 func_80080EEC(void) {
                                     func_8007EF64(1U, temp_a1_3);
                                     var_s7_3 = (*(Gfx **)((u8 *)(var_s0_3) + 8));
                                 }
-                                func_8007EEF8((*(Gfx **)((u8 *)(var_s0_3) + 0)));
+                                frameCallList0((*(Gfx **)((u8 *)(var_s0_3) + 0)));
                                 var_s0_3 = (*(void **)((u8 *)(var_s0_3) + 0xC));
                             } while (var_s0_3 != NULL);
                         }
@@ -1778,7 +1778,7 @@ s32 func_80080EEC(void) {
         if (var_s2_5 != NULL) {
             do {
                 var_s7_4 = NULL;
-                func_8007EEF8((*(Gfx **)((u8 *)(var_s2_5) + 0)));
+                frameCallList0((*(Gfx **)((u8 *)(var_s2_5) + 0)));
                 var_s1_5 = 0;
                 if (sp84 > 0) {
                     var_s5_4 = D_801C9050;
@@ -1789,7 +1789,7 @@ s32 func_80080EEC(void) {
                         if (var_s0_4 != NULL) {
                             do {
                                 if (var_s1_5 != sp74) {
-                                    func_8007EEF8(func_800A42A4(playerGetRecord(var_s1_5 & 0xFFFF)));
+                                    frameCallList0(func_800A42A4(playerGetRecord(var_s1_5 & 0xFFFF)));
                                     sp74 = var_s1_5;
                                     func_8007E8EC(D_auto_801C8F40 + var_s4_5, (s32) *var_s5_4);
                                 }
@@ -1803,7 +1803,7 @@ s32 func_80080EEC(void) {
                                     func_8007EF64(1U, temp_a1_4);
                                     var_s7_4 = (*(Gfx **)((u8 *)(var_s0_4) + 8));
                                 }
-                                func_8007EEF8((*(Gfx **)((u8 *)(var_s0_4) + 0)));
+                                frameCallList0((*(Gfx **)((u8 *)(var_s0_4) + 0)));
                                 var_s0_4 = (*(void **)((u8 *)(var_s0_4) + 0xC));
                             } while (var_s0_4 != NULL);
                         }
@@ -1832,7 +1832,7 @@ s32 func_80080EEC(void) {
         if (var_s2_6 != NULL) {
             do {
                 var_s7_5 = NULL;
-                func_8007EEF8((*(Gfx **)((u8 *)(var_s2_6) + 0)));
+                frameCallList0((*(Gfx **)((u8 *)(var_s2_6) + 0)));
                 var_s1_6 = 0;
                 if (spA4 > 0) {
                     var_s5_5 = D_801C9050;
@@ -1843,7 +1843,7 @@ s32 func_80080EEC(void) {
                         if (var_s0_5 != NULL) {
                             do {
                                 if (var_s1_6 != sp94) {
-                                    func_8007EEF8(func_800A42A4(playerGetRecord(var_s1_6 & 0xFFFF)));
+                                    frameCallList0(func_800A42A4(playerGetRecord(var_s1_6 & 0xFFFF)));
                                     sp94 = var_s1_6;
                                     func_8007E8EC(D_auto_801C8F40 + var_s4_6, (s32) *var_s5_5);
                                 }
@@ -1857,7 +1857,7 @@ s32 func_80080EEC(void) {
                                     func_8007EF64(1U, temp_a1_5);
                                     var_s7_5 = (*(Gfx **)((u8 *)(var_s0_5) + 8));
                                 }
-                                func_8007EEF8((*(Gfx **)((u8 *)(var_s0_5) + 0)));
+                                frameCallList0((*(Gfx **)((u8 *)(var_s0_5) + 0)));
                                 var_s0_5 = (*(void **)((u8 *)(var_s0_5) + 0xC));
                             } while (var_s0_5 != NULL);
                         }
@@ -1886,7 +1886,7 @@ s32 func_80080EEC(void) {
         if (var_s2_7 != NULL) {
             do {
                 var_s7_6 = NULL;
-                func_8007EEF8((*(Gfx **)((u8 *)(var_s2_7) + 0)));
+                frameCallList0((*(Gfx **)((u8 *)(var_s2_7) + 0)));
                 var_s1_7 = 0;
                 if (spC4 > 0) {
                     var_s5_6 = D_801C9050;
@@ -1897,7 +1897,7 @@ s32 func_80080EEC(void) {
                         if (var_s0_6 != NULL) {
                             do {
                                 if (var_s1_7 != spB4) {
-                                    func_8007EEF8(func_800A42A4(playerGetRecord(var_s1_7 & 0xFFFF)));
+                                    frameCallList0(func_800A42A4(playerGetRecord(var_s1_7 & 0xFFFF)));
                                     spB4 = var_s1_7;
                                     func_8007E8EC(D_auto_801C8F40 + var_s4_7, (s32) *var_s5_6);
                                 }
@@ -1911,7 +1911,7 @@ s32 func_80080EEC(void) {
                                     func_8007EF64(1U, temp_a1_6);
                                     var_s7_6 = (*(Gfx **)((u8 *)(var_s0_6) + 8));
                                 }
-                                func_8007EEF8((*(Gfx **)((u8 *)(var_s0_6) + 0)));
+                                frameCallList0((*(Gfx **)((u8 *)(var_s0_6) + 0)));
                                 var_s0_6 = (*(void **)((u8 *)(var_s0_6) + 0xC));
                             } while (var_s0_6 != NULL);
                         }

@@ -275,7 +275,7 @@ s32 func_800C4AE0(void) {
             func_800C4254(D_800735AC);
         }
         gSPEndDisplayList(D_803276D4++);
-        func_8007EEF8(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
+        frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
         D_803276D8 = (D_803276D8 + 1) % 3;
         func_8007968C();
         func_8007D998();

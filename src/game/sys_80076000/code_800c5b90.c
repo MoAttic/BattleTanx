@@ -608,7 +608,7 @@ s32 func_800C7D74(void) {
         D_803276D4 = temp_v1 + 8;
         temp_v1->words.w0 = 0xB8000000;
         temp_v1->words.w1 = 0;
-        func_8007EEF8(D_803276D0 + (D_803276D8 * 0x11000));
+        frameCallList0(D_803276D0 + (D_803276D8 * 0x11000));
         temp_v1_2 = D_803276D8 + 1;
         D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
         func_8007968C();
@@ -1412,7 +1412,7 @@ static inline void drawFrame(f32 *value)
     dl = D_803276D0 + D_803276D8 * 0x2200;
     D_803276D4 = cmd + 1;
     gSPEndDisplayList(cmd);
-    func_8007EEF8(dl);
+    frameCallList0(dl);
     next = D_803276D8 + 1;
     mask = -(next < 3);
     D_803276D8 = next & mask;
@@ -1973,7 +1973,7 @@ s32 func_800CBDBC(void) {
         D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
         func_800CAA04(D_803276D8);
         gSPEndDisplayList(D_803276D4++);
-        func_8007EEF8(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
+        frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
         D_803276D8 = (D_803276D8 + 1) % 3;
         func_8007968C();
         func_8007D998();
@@ -1983,7 +1983,7 @@ s32 func_800CBDBC(void) {
         D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
         func_800CAA04(D_803276D8);
         gSPEndDisplayList(D_803276D4++);
-        func_8007EEF8(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
+        frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
         D_803276D8 = (D_803276D8 + 1) % 3;
         func_8007968C();
         func_8007D998();
@@ -2680,7 +2680,7 @@ s32 func_800CDFFC(void) {
         D_803276D4 = temp_v1 + 8;
         temp_v1->words.w0 = 0xB8000000;
         temp_v1->words.w1 = 0;
-        func_8007EEF8(D_803276D0 + (D_803276D8 * 0x11000));
+        frameCallList0(D_803276D0 + (D_803276D8 * 0x11000));
         temp_v1_2 = D_803276D8 + 1;
         D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
         func_8007968C();
@@ -2696,7 +2696,7 @@ s32 func_800CDFFC(void) {
         D_803276D4 = temp_v1_3 + 8;
         temp_v1_3->words.w0 = 0xB8000000;
         temp_v1_3->words.w1 = 0;
-        func_8007EEF8(D_803276D0 + (D_803276D8 * 0x11000));
+        frameCallList0(D_803276D0 + (D_803276D8 * 0x11000));
         temp_v1_4 = D_803276D8 + 1;
         D_803276D8 = temp_v1_4 & -(temp_v1_4 < 3);
         func_8007968C();

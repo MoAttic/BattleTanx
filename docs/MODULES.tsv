@@ -17,7 +17,7 @@ rom	vram	bytes	symbol	module	body
 0x0068E4	0x800768E4	204	func_800768E4	src/game/sys_80076000/code_800768e4.c	C
 0x0069B0	0x800769B0	576	func_800769B0	src/game/sys_80076000/code_800768e4.c	C
 0x006BF0	0x80076BF0	184	func_80076BF0	src/game/sys_80076000/code_800768e4.c	C
-0x006CA8	0x80076CA8	32	func_80076CA8	src/game/sys_80076000/code_800768e4.c	C
+0x006CA8	0x80076CA8	32	stringSize	src/game/sys_80076000/code_800768e4.c	C
 0x006CC8	0x80076CC8	76	func_80076CC8	src/game/sys_80076000/code_800768e4.c	C
 0x006D14	0x80076D14	144	func_80076D14	src/game/sys_80076000/code_800768e4.c	C
 0x006DA4	0x80076DA4	144	func_80076DA4	src/game/sys_80076000/code_800768e4.c	C
@@ -47,7 +47,7 @@ rom	vram	bytes	symbol	module	body
 0x0086D4	0x800786D4	32	cameraSetAnchorMode	src/game/sys_80076000/code_80077b10.c	C
 0x0086F4	0x800786F4	112	func_800786F4	src/game/sys_80076000/code_80077b10.c	C
 0x008764	0x80078764	176	func_80078764	src/game/sys_80076000/code_80077b10.c	C
-0x008814	0x80078814	32	func_80078814	src/game/sys_80076000/code_80077b10.c	C
+0x008814	0x80078814	32	cameraResetMotion	src/game/sys_80076000/code_80077b10.c	C
 0x008834	0x80078834	184	func_80078834	src/game/sys_80076000/code_80077b10.c	C
 0x0088EC	0x800788EC	1036	func_800788EC	src/game/sys_80076000/code_80077b10.c	draft
 0x008CF8	0x80078CF8	152	func_80078CF8	src/game/sys_80076000/code_80077b10.c	C
@@ -166,14 +166,14 @@ rom	vram	bytes	symbol	module	body
 0x00ECE8	0x8007ECE8	176	func_8007ECE8	src/game/sys_80076000/code_8007e140.c	C
 0x00ED98	0x8007ED98	176	func_8007ED98	src/game/sys_80076000/code_8007e140.c	C
 0x00EE48	0x8007EE48	176	func_8007EE48	src/game/sys_80076000/code_8007e140.c	C
-0x00EEF8	0x8007EEF8	36	func_8007EEF8	src/game/sys_80076000/code_8007e140.c	C
-0x00EF1C	0x8007EF1C	36	func_8007EF1C	src/game/sys_80076000/code_8007e140.c	C
-0x00EF40	0x8007EF40	36	func_8007EF40	src/game/sys_80076000/code_8007e140.c	C
+0x00EEF8	0x8007EEF8	36	frameCallList0	src/game/sys_80076000/code_8007e140.c	C
+0x00EF1C	0x8007EF1C	36	frameCallList1	src/game/sys_80076000/code_8007e140.c	C
+0x00EF40	0x8007EF40	36	frameCallList2	src/game/sys_80076000/code_8007e140.c	C
 0x00EF64	0x8007EF64	84	func_8007EF64	src/game/sys_80076000/code_8007e140.c	C
 0x00EFB8	0x8007EFB8	84	frameAppendCommands	src/game/sys_80076000/code_8007e140.c	C
-0x00F00C	0x8007F00C	36	func_8007F00C	src/game/sys_80076000/code_8007e140.c	C
+0x00F00C	0x8007F00C	36	frameCurrentSlot	src/game/sys_80076000/code_8007e140.c	C
 0x00F030	0x8007F030	16	func_8007F030	src/game/sys_80076000/code_8007e140.c	C
-0x00F040	0x8007F040	32	func_8007F040	src/game/sys_80076000/code_8007e140.c	C
+0x00F040	0x8007F040	32	frameFlipLists	src/game/sys_80076000/code_8007e140.c	C
 0x00F060	0x8007F060	16	frameGetState	src/game/sys_80076000/code_8007e140.c	C
 0x00F070	0x8007F070	404	frameSetBuffer	src/game/sys_80076000/code_8007e140.c	draft
 0x00F204	0x8007F204	152	frameGetBuffer	src/game/sys_80076000/code_8007e140.c	C
@@ -366,7 +366,7 @@ rom	vram	bytes	symbol	module	body
 0x024704	0x80094704	112	func_80094704	src/game/sys_80076000/code_800942a8.c	C
 0x024774	0x80094774	424	func_80094774	src/game/sys_80076000/code_800942a8.c	C
 0x02491C	0x8009491C	156	func_8009491C	src/game/sys_80076000/code_800942a8.c	C
-0x0249B8	0x800949B8	32	func_800949B8	src/game/sys_80076000/code_800949b8.c	C
+0x0249B8	0x800949B8	32	bestKeepLowest	src/game/sys_80076000/code_800949b8.c	C
 0x0249D8	0x800949D8	640	func_800949D8	src/game/sys_80076000/code_800949d8.c	draft
 0x024C58	0x80094C58	1732	func_80094C58	src/game/sys_80076000/code_80094c58.c	C
 0x02531C	0x8009531C	144	func_8009531C	src/game/sys_80076000/code_8009531c.c	C
@@ -508,7 +508,7 @@ rom	vram	bytes	symbol	module	body
 0x036958	0x800A6958	348	func_800A6958	src/game/sys_80076000/code_800a6798.c	C
 0x036AB4	0x800A6AB4	300	func_800A6AB4	src/game/sys_80076000/code_800a6798.c	C
 0x036BE0	0x800A6BE0	560	func_800A6BE0	src/game/sys_80076000/code_800a6798.c	draft
-0x036E10	0x800A6E10	32	func_800A6E10	src/game/sys_80076000/code_800a6798.c	C
+0x036E10	0x800A6E10	32	effectListCount	src/game/sys_80076000/code_800a6798.c	C
 0x036E30	0x800A6E30	400	func_800A6E30	src/game/sys_80076000/code_800a6798.c	draft
 0x036FC0	0x800A6FC0	252	func_800A6FC0	src/game/sys_80076000/code_800a6798.c	draft
 0x0370BC	0x800A70BC	36	func_800A70BC	src/game/sys_80076000/code_800a6798.c	C
@@ -974,7 +974,7 @@ rom	vram	bytes	symbol	module	body
 0x0773E0	0x800E73E0	104	func_800E73E0	src/game/sys_80076000/ai_objective.c	C
 0x077448	0x800E7448	16	aiClearDeadline	src/game/sys_80076000/ai_objective.c	C
 0x077458	0x800E7458	24	aiSetThresholdBelowHealth	src/game/sys_80076000/ai_objective.c	C
-0x077470	0x800E7470	32	func_800E7470	src/game/sys_80076000/ai_objective.c	C
+0x077470	0x800E7470	32	aiSetThresholdHalfHealth	src/game/sys_80076000/ai_objective.c	C
 0x077490	0x800E7490	208	aiSetHealthThreshold	src/game/sys_80076000/ai_health.c	C
 0x077560	0x800E7560	116	aiSetMaxHealthThreshold	src/game/sys_80076000/ai_max_health.c	C
 0x0775D4	0x800E75D4	84	aiSetStatusTicks	src/game/sys_80076000/ai_status.c	C
@@ -1075,7 +1075,7 @@ rom	vram	bytes	symbol	module	body
 0x079894	0x800E9894	172	func_800E9894	src/game/sys_80076000/code_800e9894.c	C
 0x079940	0x800E9940	148	func_800E9940	src/game/sys_80076000/code_800e9894.c	C
 0x0799D4	0x800E99D4	12	aiResetParamStack	src/game/sys_80076000/code_800e99d4.c	C
-0x0799E0	0x800E99E0	32	func_800E99E0	src/game/sys_80076000/code_800e99e0.c	C
+0x0799E0	0x800E99E0	32	aiPushIntParam	src/game/sys_80076000/code_800e99e0.c	C
 0x079A00	0x800E9A00	32	aiPushParam	src/game/sys_80076000/code_800e99e0.c	C
 0x079A20	0x800E9A20	8	func_800E9A20	src/game/sys_80076000/code_800e99e0.c	C
 0x079A28	0x800E9A28	8	func_800E9A28	src/game/sys_80076000/code_800e99e0.c	C

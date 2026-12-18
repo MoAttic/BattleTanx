@@ -61,7 +61,7 @@ void func_8007C678(void) {
     D_8012578C = 8;
     func_80085E18();
     if (func_800EC390() != 0) {
-        func_80078814(&playerGetRecord(0)->camera);
+        cameraResetMotion(&playerGetRecord(0)->camera);
     }
 }
 

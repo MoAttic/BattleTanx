@@ -17,7 +17,7 @@ cartCopyCartImage	0x800767e4	256	func	game/sys_80076000/cart_transfer.c
 func_800768E4	0x800768e4	204	func	game/sys_80076000/code_800768e4.c
 func_800769B0	0x800769b0	576	func	game/sys_80076000/code_800768e4.c
 func_80076BF0	0x80076bf0	184	func	game/sys_80076000/code_800768e4.c
-func_80076CA8	0x80076ca8	32	func	game/sys_80076000/code_800768e4.c
+stringSize	0x80076ca8	32	func	game/sys_80076000/code_800768e4.c
 func_80076CC8	0x80076cc8	76	func	game/sys_80076000/code_800768e4.c
 func_80076D14	0x80076d14	144	func	game/sys_80076000/code_800768e4.c
 func_80076DA4	0x80076da4	144	func	game/sys_80076000/code_800768e4.c
@@ -45,7 +45,7 @@ func_800786B0	0x800786b0	36	func	game/sys_80076000/code_80077b10.c
 cameraSetAnchorMode	0x800786d4	32	func	game/sys_80076000/code_80077b10.c
 func_800786F4	0x800786f4	112	func	game/sys_80076000/code_80077b10.c
 func_80078764	0x80078764	176	func	game/sys_80076000/code_80077b10.c
-func_80078814	0x80078814	32	func	game/sys_80076000/code_80077b10.c
+cameraResetMotion	0x80078814	32	func	game/sys_80076000/code_80077b10.c
 func_80078834	0x80078834	184	func	game/sys_80076000/code_80077b10.c
 func_800788EC	0x800788ec	1036	func	game/sys_80076000/code_80077b10.c
 func_80078CF8	0x80078cf8	152	func	game/sys_80076000/code_80077b10.c
@@ -163,14 +163,14 @@ func_8007EC38	0x8007ec38	176	func	game/sys_80076000/code_8007e140.c
 func_8007ECE8	0x8007ece8	176	func	game/sys_80076000/code_8007e140.c
 func_8007ED98	0x8007ed98	176	func	game/sys_80076000/code_8007e140.c
 func_8007EE48	0x8007ee48	176	func	game/sys_80076000/code_8007e140.c
-func_8007EEF8	0x8007eef8	36	func	game/sys_80076000/code_8007e140.c
-func_8007EF1C	0x8007ef1c	36	func	game/sys_80076000/code_8007e140.c
-func_8007EF40	0x8007ef40	36	func	game/sys_80076000/code_8007e140.c
+frameCallList0	0x8007eef8	36	func	game/sys_80076000/code_8007e140.c
+frameCallList1	0x8007ef1c	36	func	game/sys_80076000/code_8007e140.c
+frameCallList2	0x8007ef40	36	func	game/sys_80076000/code_8007e140.c
 func_8007EF64	0x8007ef64	84	func	game/sys_80076000/code_8007e140.c
 frameAppendCommands	0x8007efb8	84	func	game/sys_80076000/code_8007e140.c
-func_8007F00C	0x8007f00c	36	func	game/sys_80076000/code_8007e140.c
+frameCurrentSlot	0x8007f00c	36	func	game/sys_80076000/code_8007e140.c
 func_8007F030	0x8007f030	16	func	game/sys_80076000/code_8007e140.c
-func_8007F040	0x8007f040	32	func	game/sys_80076000/code_8007e140.c
+frameFlipLists	0x8007f040	32	func	game/sys_80076000/code_8007e140.c
 frameGetState	0x8007f060	16	func	game/sys_80076000/code_8007e140.c
 frameSetBuffer	0x8007f070	404	func	game/sys_80076000/code_8007e140.c
 frameGetBuffer	0x8007f204	152	func	game/sys_80076000/code_8007e140.c
@@ -360,7 +360,7 @@ func_8009453C	0x8009453c	456	func	game/sys_80076000/code_800942a8.c
 func_80094704	0x80094704	112	func	game/sys_80076000/code_800942a8.c
 func_80094774	0x80094774	424	func	game/sys_80076000/code_800942a8.c
 func_8009491C	0x8009491c	156	func	game/sys_80076000/code_800942a8.c
-func_800949B8	0x800949b8	32	func	game/sys_80076000/code_800949b8.c
+bestKeepLowest	0x800949b8	32	func	game/sys_80076000/code_800949b8.c
 func_800949D8	0x800949d8	640	func	game/sys_80076000/code_800949d8.c
 func_80094C58	0x80094c58	1732	func	game/sys_80076000/code_80094c58.c
 func_8009531C	0x8009531c	144	func	game/sys_80076000/code_8009531c.c
@@ -500,7 +500,7 @@ func_800A6900	0x800a6900	88	func	game/sys_80076000/code_800a6798.c
 func_800A6958	0x800a6958	348	func	game/sys_80076000/code_800a6798.c
 func_800A6AB4	0x800a6ab4	300	func	game/sys_80076000/code_800a6798.c
 func_800A6BE0	0x800a6be0	560	func	game/sys_80076000/code_800a6798.c
-func_800A6E10	0x800a6e10	32	func	game/sys_80076000/code_800a6798.c
+effectListCount	0x800a6e10	32	func	game/sys_80076000/code_800a6798.c
 func_800A6E30	0x800a6e30	400	func	game/sys_80076000/code_800a6798.c
 func_800A6FC0	0x800a6fc0	252	func	game/sys_80076000/code_800a6798.c
 func_800A70BC	0x800a70bc	36	func	game/sys_80076000/code_800a6798.c
@@ -958,7 +958,7 @@ func_800E73BC	0x800e73bc	36	func	game/sys_80076000/ai_objective.c
 func_800E73E0	0x800e73e0	104	func	game/sys_80076000/ai_objective.c
 aiClearDeadline	0x800e7448	16	func	game/sys_80076000/ai_objective.c
 aiSetThresholdBelowHealth	0x800e7458	24	func	game/sys_80076000/ai_objective.c
-func_800E7470	0x800e7470	32	func	game/sys_80076000/ai_objective.c
+aiSetThresholdHalfHealth	0x800e7470	32	func	game/sys_80076000/ai_objective.c
 aiSetHealthThreshold	0x800e7490	208	func	game/sys_80076000/ai_health.c
 aiSetMaxHealthThreshold	0x800e7560	116	func	game/sys_80076000/ai_max_health.c
 aiSetStatusTicks	0x800e75d4	84	func	game/sys_80076000/ai_status.c
@@ -1059,7 +1059,7 @@ aiParameterAddress	0x800e9880	20	func	game/sys_80076000/code_800e9880.c
 func_800E9894	0x800e9894	172	func	game/sys_80076000/code_800e9894.c
 func_800E9940	0x800e9940	148	func	game/sys_80076000/code_800e9894.c
 aiResetParamStack	0x800e99d4	12	func	game/sys_80076000/code_800e99d4.c
-func_800E99E0	0x800e99e0	32	func	game/sys_80076000/code_800e99e0.c
+aiPushIntParam	0x800e99e0	32	func	game/sys_80076000/code_800e99e0.c
 aiPushParam	0x800e9a00	32	func	game/sys_80076000/code_800e99e0.c
 func_800E9A20	0x800e9a20	8	func	game/sys_80076000/code_800e99e0.c
 func_800E9A28	0x800e9a28	8	func	game/sys_80076000/code_800e99e0.c

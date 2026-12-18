@@ -5,7 +5,7 @@
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800E99E0(Unknown800E99E0 *params, s32 value)
+void aiPushIntParam(Unknown800E99E0 *params, s32 value)
 {
     params->value30[params->value44] = value;
     params->value44++;

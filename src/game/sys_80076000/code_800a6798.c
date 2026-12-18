@@ -227,11 +227,11 @@ struct L;
 
 
 
-/* func_800A6E10 -- counts the nodes of the list held at 0x10. */
+/* effectListCount -- counts the nodes of the list held at 0x10. */
 
 
 
-int func_800A6E10(L *arg0) {
+int effectListCount(L *arg0) {
     EffectKind15 *n = arg0->head;
     int count = 0;
     while (n != 0) {
@@ -263,7 +263,7 @@ void func_800A6E30(EffectKind15 *node, u8 player) {
     }
     record = playerGetRecord(player);
     station = (L *)record->pointId;
-    effectPlaceNode(node, record->points[0].x, record->points[0].z, func_800A6E10(station));
+    effectPlaceNode(node, record->points[0].x, record->points[0].z, effectListCount(station));
     node->next = station->head;
     station->head = node;
     func_800A6864(record->team);

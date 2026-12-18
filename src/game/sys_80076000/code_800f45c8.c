@@ -142,7 +142,7 @@ void func_800F4794(s32 arg0) {
     D_80141120 = (*(u8 *)((u8 *)(&D_8035BC72) + 1));
     func_800A9DA8(&D_80141120);
     var_s0 = 0;
-    func_8007EF1C(&D_auto_801410B8);
+    frameCallList1(&D_auto_801410B8);
     func_800AA518(3, arg0 & 0xFFFF);
     func_8007EB04(2);
     temp_f20_2 = func_800F3B40(0U);
@@ -193,7 +193,7 @@ void func_800F4794(s32 arg0) {
         func_800AA328(0, 2, 3);
     } while (var_s0 < 2);
     var_s0_2 = 0;
-    func_8007EF1C(&D_auto_80141058);
+    frameCallList1(&D_auto_80141058);
     func_800AACCC(0U, (u16) D_8035BC70, 1);
     do {
         temp_f2_3 = (f32) var_s0_2;

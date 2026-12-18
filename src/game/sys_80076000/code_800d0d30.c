@@ -100,7 +100,7 @@ s32 func_800D11B0(void) {
         D_803276D4 = list;
         func_800D0DAC();
         gSPEndDisplayList(D_803276D4++);
-        func_8007EEF8(list);
+        frameCallList0(list);
         D_803276D8 = (D_803276D8 + 1) % 3;
         func_8007968C();
         func_8007D998();

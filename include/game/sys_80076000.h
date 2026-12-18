@@ -543,7 +543,7 @@ void aiSetParameter(void *store, u32 key, f32 value);
 struct TargetSelection;
 void func_800E3554(struct TargetSelection *selection, s16 id);
 
-void func_8007EEF8(Gfx *displayList);
+void frameCallList0(Gfx *displayList);
 
 s32 func_800E3980(void *, s16, u16, s32);
 

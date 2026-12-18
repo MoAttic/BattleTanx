@@ -215,7 +215,7 @@ s32 aiSetThresholdBelowHealth(struct ResetState *context) {
     return -1;
 }
 
-s32 func_800E7470(struct ResetState *context) {
+s32 aiSetThresholdHalfHealth(struct ResetState *context) {
     CombatUnit *unit = context->unit;
     unit->threshold = unit->health / 2;
     return -1;

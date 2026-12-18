@@ -309,8 +309,8 @@ loadLevel:
 }
 
 #ifdef NON_MATCHING
-s32 func_8007EF1C(s32 *);
-s32 func_8007EF40(s32 *);
+s32 frameCallList1(s32 *);
+s32 frameCallList2(s32 *);
 s32 func_800C4E44(Gfx **);
 s32 func_800F4794(s32);
 void func_800F6934(s32);
@@ -343,8 +343,8 @@ s32 func_800F5B6C(void) {
     D_auto_8037A170 = 0xFF;
     D_auto_8037A140 = func_8007AAA0();
     D_8037A174 = (D_auto_801416F4 << 0xF) + &D_auto_80362120;
-    func_8007EF40(&D_auto_01000138);
-    func_8007EF1C(&D_auto_01000138);
+    frameCallList2(&D_auto_01000138);
+    frameCallList1(&D_auto_01000138);
     temp_v0 = D_8037A174;
     D_8037A174 = temp_v0 + 8;
     D_8037A174 = temp_v0 + 0x10;
@@ -584,7 +584,7 @@ block_63:
         D_8037A174 = temp_v1_5 + 8;
         temp_v1_5->words.w0 = 0xB8000000;
         temp_v1_5->words.w1 = 0;
-        func_8007EF40((D_auto_801416F4 << 0xF) + &D_auto_80362120);
+        frameCallList2((D_auto_801416F4 << 0xF) + &D_auto_80362120);
         temp_v0_5 = D_auto_801416F4 + 1;
         D_auto_801416F4 = temp_v0_5;
         var_v0 = temp_v0_5 < 3U;
@@ -4297,7 +4297,7 @@ block_6:
                     (*(s32 **)((u8 *)(temp_v1_3) + 0x10)) = (s32 *) (var_s4 + 3);
                 }
                 temp_a0_3 = temp_s6->pointId;
-                if ((temp_a0_3 != 0) && ((var_v0 = var_s7 & 0xFFFF, (func_800A6E10((struct L *)temp_a0_3) == 0)) || (var_v0 = var_s7 & 0xFFFF, ((((u32) D_801B4AA0 >> 3) & 3) != 0)))) {
+                if ((temp_a0_3 != 0) && ((var_v0 = var_s7 & 0xFFFF, (effectListCount((struct L *)temp_a0_3) == 0)) || (var_v0 = var_s7 & 0xFFFF, ((((u32) D_801B4AA0 >> 3) & 3) != 0)))) {
                     temp_v0_4 = (D_801260A0[var_v0] * 2) + (temp_s2 * 0x28);
                     func_800F4DFC(&D_8037A174, local.sp6C + *(u8 *)((u8 *)&D_auto_80141328 + temp_v0_4), var_fp + *(u8 *)((u8 *)&D_auto_80141329 + temp_v0_4), 4, 4, (s32) (*(u8 *)((u8 *)(var_s4) + 0)), (s32) (*(u8 *)((u8 *)(var_s4) + 1)), (s32) (*(u8 *)((u8 *)(var_s4) + 2)), 0xFF);
                 }

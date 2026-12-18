@@ -25,7 +25,7 @@ extern Gfx *D_801B6C00;
 
 
 
-extern void func_8007EF40(void *);
+extern void frameCallList2(void *);
 
 
 

@@ -107,7 +107,7 @@ s32 func_80076BF0(s32 command, s32 first, s32 second, s32 third) {
     return cartReadWord((void *)0xB1FFFFDC);
 }
 
-int func_80076CA8(u8 *arg0) {
+int stringSize(u8 *arg0) {
     u8 *end = arg0;
 
     while (*end++) {
@@ -135,7 +135,7 @@ s32 func_80076D14(u8 *arg0, s32 arg1) {
     s32 var_s0;
 
     temp_s2 = cartDisableInterrupts();
-    temp_v0 = func_80076CA8(arg0);
+    temp_v0 = stringSize(arg0);
     cartWriteBlock(0xB1FF0000, arg0, temp_v0);
     var_s0 = func_80076BF0(0x202, temp_v0, arg1, 0);
     if (var_s0 & 0x8000) {
@@ -150,7 +150,7 @@ s32 func_80076DA4(u8 *arg0, s32 arg1) {
     s32 var_s0;
 
     temp_s2 = cartDisableInterrupts();
-    temp_v0 = func_80076CA8(arg0);
+    temp_v0 = stringSize(arg0);
     cartWriteBlock(0xB1FF0000, arg0, temp_v0);
     var_s0 = func_80076BF0(0x303, temp_v0, arg1, 0);
     if (var_s0 & 0x8000) {

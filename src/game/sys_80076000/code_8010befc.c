@@ -159,11 +159,11 @@ block_25:
                         temp_v0_2 = playerGetRecord(var_s3_2 & 0xFFFF);
                         temp_s1 = (*(u16 *)((u8 *)(temp_v0_2) + 0xFC));
                         temp_s2 = playerGetCamera(temp_v0_2);
-                        func_8007EF1C(func_800A42A4(temp_v0_2));
+                        frameCallList1(func_800A42A4(temp_v0_2));
                         func_8007E9C8(&temp_v0_2->matrix, temp_s1);
                         func_8007E824(&temp_s2->view, 1);
                         var_s3_2 += 1;
-                        func_8007EF1C((*(s32 *)((u8 *)(obj) + 0x2C)));
+                        frameCallList1((*(s32 *)((u8 *)(obj) + 0x2C)));
                     }
                     var_s5_2 += 0x2C;
                 } while (var_s3_2 < temp_s7);
@@ -273,7 +273,7 @@ void func_8010C450(void *obj) {
             temp_v0 = playerGetRecord(var_s5 & 0xFFFF);
             temp_s1 = (*(u16 *)((u8 *)(temp_v0) + 0xFC));
             temp_s3 = playerGetCamera(temp_v0);
-            func_8007EF1C(func_800A42A4(temp_v0));
+            frameCallList1(func_800A42A4(temp_v0));
             func_8007E9C8(&temp_v0->matrix, temp_s1);
             func_8007E824(&temp_s3->view, 1);
             temp_v1 = (*(u32 *)((u8 *)(obj) + 0xC));

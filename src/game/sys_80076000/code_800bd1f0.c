@@ -689,7 +689,7 @@ s32 func_800BFDB4(void)
         dl = D_803276D0 + D_803276D8 * 0x2200;
         D_803276D4 = cmd + 1;
         gSPEndDisplayList(cmd);
-        func_8007EEF8(dl);
+        frameCallList0(dl);
         next = D_803276D8 + 1;
         mask = -(next < 3);
         D_803276D8 = next & mask;

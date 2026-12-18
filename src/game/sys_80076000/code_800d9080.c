@@ -538,7 +538,7 @@ s32 func_800DA9B4(void) {
             D_803276D4 = temp_v1 + 8;
             temp_v1->words.w0 = 0xB8000000;
             temp_v1->words.w1 = 0;
-            func_8007EEF8(D_803276D0 + (D_803276D8 * 0x11000));
+            frameCallList0(D_803276D0 + (D_803276D8 * 0x11000));
             temp_v1_2 = D_803276D8 + 1;
             D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
             func_8007968C();
@@ -1197,7 +1197,7 @@ s32 func_800DC93C(void) {
         func_800DAE30(D_803276D8);
         cmd = D_803276D4++;
         gSPEndDisplayList(cmd);
-        func_8007EEF8(D_803276D0 + D_803276D8 * 0x2200);
+        frameCallList0(D_803276D0 + D_803276D8 * 0x2200);
         D_803276D8 = (D_803276D8 + 1 < 3) ? D_803276D8 + 1 : 0;
         func_8007968C();
         func_8007D998();
