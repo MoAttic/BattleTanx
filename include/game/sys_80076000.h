@@ -1032,7 +1032,7 @@ void frameSetOverlayEnvColor(u8 color[4]);
 extern void textDrawNumberDigits(void **displayList, s64 value);
 void menuDrawValueWhite46(s32 value);
 
-s32 effectKind04ReleaseByOwner(void *);
+void effectKind04ReleaseByOwner(void *);
 void sequenceEffectAdvanceStepFlagged(SequenceEffect *effect);
 
 extern f32 D_800730B0;

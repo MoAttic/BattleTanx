@@ -24,7 +24,9 @@ void entityResetValueF0SetAnchor(Unknown800A4D34 *entity, s32 value) { entity->v
 typedef struct Record800A4D58A {
     u8 reserved00[0x44];
     u16 value44;
-    u8 reserved46[0xA6];
+    u8 reserved46[0x2];
+    u8 value48;
+    u8 reserved49[0xA3];
     void *valueEC;
 } Record800A4D58A;
 
@@ -56,8 +58,8 @@ void cameraApplyModeFromRecord(void *arg0) {
             var_v0 = gameModeGet() < 3;
             var_v1 = &D_80126140;
         } else {
-            var_v0 = gameModeGet() < 3;
             var_v1 = &D_80126128;
+            var_v0 = gameModeGet() < 3;
         }
         if (var_v0 == 0) {
             var_v1 += 3;
@@ -65,7 +67,7 @@ void cameraApplyModeFromRecord(void *arg0) {
         temp_s0_2 = arg0 + 0x48;
         cameraSetEyeOffset(temp_s0_2, *(s32 *)((u8 *)var_v1 + temp_s0->value18 * 4));
         cameraSetAnchorMode(temp_s0_2, 2);
-        cameraSetTargetOffset(arg0 + 0x48, &D_auto_801256D8);
+        cameraSetTargetOffset(&((Record800A4D58A *)arg0)->value48, &D_auto_801256D8);
         return;
     case 7:
         cameraSetEyeOffset(arg0 + 0x48, &D_801256C0);
@@ -76,7 +78,7 @@ void cameraApplyModeFromRecord(void *arg0) {
 void cameraAttachEffect(void *arg0, EffectHeader *arg1) {
     AttachedCamera *temp_s0;
     EffectHeader *temp_v0;
-    Vec3f *(*var_v1)[3];
+    s32 *var_v1;
     s32 var_v0;
     u32 temp_v1;
     void *temp_s2;
@@ -91,16 +93,16 @@ void cameraAttachEffect(void *arg0, EffectHeader *arg1) {
         case 0:
             temp_s2 = (*(void **)((u8 *)(temp_v0) + 0xC));
             if ((*(u16 *)((u8 *)(arg0) + 0x44)) == 1) {
-                var_v1 = D_80126140;
+                var_v1 = &D_80126140;
                 var_v0 = gameModeGet() < 3;
             } else {
-                var_v1 = D_80126128;
+                var_v1 = &D_80126128;
                 var_v0 = gameModeGet() < 3;
             }
             if (var_v0 == 0) {
-                var_v1 += 0xC;
+                var_v1 += 3;
             }
-            cameraSetEyeOffset(temp_s0, (*var_v1)[(*(s32 *)((u8 *)(temp_s2) + 0x18))]);
+            cameraSetEyeOffset(temp_s0, *(s32 *)((u8 *)var_v1 + (*(s32 *)((u8 *)(temp_s2) + 0x18)) * 4));
             cameraSetAnchorMode(temp_s0, 2);
             cameraSetTargetOffset(arg0 + 0x48, &D_auto_801256D8);
             return;
@@ -158,7 +160,7 @@ void cameraAttachEffectOnce(void *arg0) {
             if (var_v0 == 0) {
                 var_v1 += 3;
             }
-            cameraSetEyeOffset(temp_s1, *((temp_s2->value18 * 4) + var_v1));
+            cameraSetEyeOffset(temp_s1, *(s32 *)((u8 *)var_v1 + temp_s2->value18 * 4));
             cameraSetAnchorMode(temp_s1, 2);
             cameraSetTargetOffset(arg0 + 0x48, &D_auto_801256D8);
             return;

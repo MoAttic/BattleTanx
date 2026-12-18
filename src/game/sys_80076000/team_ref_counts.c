@@ -242,7 +242,7 @@ int effectListCount(L *arg0) {
 }
 
 #ifdef NON_MATCHING
-static void effectPlaceNode(EffectKind15 *node, f32 x, f32 z, s32 index) {
+static inline void effectPlaceNode(EffectKind15 *node, f32 x, f32 z, s32 index) {
     PointZX *offset = &D_auto_801266D0[index];
 
     node->value18 = spatialRecordInsert((s32)node, x + offset->x, z + offset->z, -20, 20, -20, 20, 2, 0);
@@ -276,21 +276,22 @@ void effectNodeRelease(EffectKind15 *node, u8 player) {
     }
     node->value28 = (s32)station;
 }
+#else
+INCLUDE_ASM("span_1000", effectNodeRelease);
+#endif
 
 void effectNodeCancel(EffectKind15 *node, f32 x, f32 z, s32 index) {
     node->state = 2;
-    node->next = NULL;
+    node->next = 0;
     if (node->value18 == -1) {
-        effectPlaceNode(node, x, z, index);
+        node->value18 = spatialRecordInsert((s32)node, x + D_auto_801266D0[index].x, z + D_auto_801266D0[index].z, -20, 20, -20, 20, 2, 0);
+        node->point.x = x + D_auto_801266D0[index].x;
+        node->point.z = z + D_auto_801266D0[index].z;
         node->deadline = D_801B4AA8 + 120;
         effectMoveToFreeList(node);
         node->value28 = 0;
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectNodeRelease);
-INCLUDE_ASM("span_1000", effectNodeCancel);
-#endif
 
 #include "game/sys_80076000.h"
 #include "span_1000/code_800a6864.h"

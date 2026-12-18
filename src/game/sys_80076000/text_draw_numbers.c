@@ -113,9 +113,9 @@ s32 textDrawLineCentered(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     s32 var_s1;
     u8 *var_s0;
     u8 *var_t0;
-    u8 temp_a1;
-    u8 temp_a1_2;
-    u8 var_a1;
+    s32 temp_a1;
+    s32 temp_a1_2;
+    s32 var_a1;
 
     var_a0 = 0;
     var_t0 = arg1;

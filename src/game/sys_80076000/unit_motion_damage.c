@@ -1259,78 +1259,72 @@ block_56:
 #include <ultra64.h>
 #include "shared/bt_span_1000_code_80094704.h"
 void unitDropRewardByKind(ButtonBinding *arg0, u32 arg1) {
-    u32 temp_v1;
-    u32 var_a1;
-
-    var_a1 = arg1;
-    switch (var_a1) {                               /* switch 1; irregular */
-    case 23:                                        /* switch 1 */
-        return;
-    case 22:                                        /* switch 1 */
-        temp_v1 = randomNext() & 0x1F;
-        switch (temp_v1) {                          /* switch 2 */
-        case 0:                                     /* switch 2 */
-            var_a1 = 1;
-        default:                                    /* switch 1 */
-block_21:
-            unitAwardKillPoints(arg0, (s32) var_a1, 0);
+    switch (arg1) {
+    case 23:
+        break;
+    case 22:
+        switch (randomNext() & 0x1F) {
+        case 0:
+            unitAwardKillPoints(arg0, 1, 0);
             break;
-        case 1:                                     /* switch 2 */
-        case 2:                                     /* switch 2 */
-        case 3:                                     /* switch 2 */
-        case 4:                                     /* switch 2 */
-        case 5:                                     /* switch 2 */
-        case 6:                                     /* switch 2 */
-            var_a1 = 2;
-            goto block_21;
-        case 7:                                     /* switch 2 */
-        case 8:                                     /* switch 2 */
-        case 9:                                     /* switch 2 */
-        case 10:                                    /* switch 2 */
-        case 11:                                    /* switch 2 */
-        case 12:                                    /* switch 2 */
-            var_a1 = 3;
-            goto block_21;
-        case 13:                                    /* switch 2 */
-        case 14:                                    /* switch 2 */
-            var_a1 = 4;
-            goto block_21;
-        case 15:                                    /* switch 2 */
-        case 16:                                    /* switch 2 */
-        case 17:                                    /* switch 2 */
-        case 18:                                    /* switch 2 */
-        case 19:                                    /* switch 2 */
-            var_a1 = 7;
-            goto block_21;
-        case 20:                                    /* switch 2 */
-        case 21:                                    /* switch 2 */
-            var_a1 = 9;
-            goto block_21;
-        case 22:                                    /* switch 2 */
-        case 23:                                    /* switch 2 */
-            var_a1 = 0xF;
-            goto block_21;
-        case 24:                                    /* switch 2 */
-        case 25:                                    /* switch 2 */
-            var_a1 = 0xC;
-            goto block_21;
-        case 26:                                    /* switch 2 */
-        case 27:                                    /* switch 2 */
-        case 28:                                    /* switch 2 */
-        case 29:                                    /* switch 2 */
-            var_a1 = 0x12;
-            goto block_21;
-        case 30:                                    /* switch 2 */
-        case 31:                                    /* switch 2 */
-            var_a1 = 0x13;
-            goto block_21;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+            unitAwardKillPoints(arg0, 2, 0);
+            break;
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+            unitAwardKillPoints(arg0, 3, 0);
+            break;
+        case 13:
+        case 14:
+            unitAwardKillPoints(arg0, 4, 0);
+            break;
+        case 15:
+        case 16:
+        case 17:
+        case 18:
+        case 19:
+            unitAwardKillPoints(arg0, 7, 0);
+            break;
+        case 20:
+        case 21:
+            unitAwardKillPoints(arg0, 9, 0);
+            break;
+        case 22:
+        case 23:
+            unitAwardKillPoints(arg0, 0xF, 0);
+            break;
+        case 24:
+        case 25:
+            unitAwardKillPoints(arg0, 0xC, 0);
+            break;
+        case 26:
+        case 27:
+        case 28:
+        case 29:
+            unitAwardKillPoints(arg0, 0x12, 0);
+            break;
+        case 30:
+        case 31:
+            unitAwardKillPoints(arg0, 0x13, 0);
+            break;
         }
-        return;
-    case 1:                                         /* switch 1 */
+        break;
+    case 1:
         if ((arg0->channel != 0) && (D_801B4AA8 <= 0)) {
-            var_a1 = 1;
-            goto block_21;
+            unitAwardKillPoints(arg0, 1, 0);
         }
+        break;
+    default:
+        unitAwardKillPoints(arg0, arg1, 0);
         break;
     }
 }

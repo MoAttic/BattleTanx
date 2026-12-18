@@ -148,7 +148,7 @@ rom	vram	bytes	symbol	module	body
 0x00E18C	0x8007E18C	88	frameFindPixelBuffer	src/game/sys_80076000/frame_lists.c	C
 0x00E1E4	0x8007E1E4	100	frameFindFreeBuffer	src/game/sys_80076000/frame_lists.c	C
 0x00E248	0x8007E248	216	frameAcquireBuffer	src/game/sys_80076000/frame_lists.c	C
-0x00E320	0x8007E320	252	frameFinishAndSendTask	src/game/sys_80076000/frame_matrix_lists.c	draft
+0x00E320	0x8007E320	252	frameFinishAndSendTask	src/game/sys_80076000/frame_matrix_lists.c	C
 0x00E41C	0x8007E41C	216	frameLoadMatrixMain	src/game/sys_80076000/frame_matrix_lists.c	C
 0x00E4F4	0x8007E4F4	216	frameLoadMatrixOverlay	src/game/sys_80076000/frame_matrix_lists.c	C
 0x00E5CC	0x8007E5CC	200	matrixAppendCachedList0	src/game/sys_80076000/frame_matrix_lists.c	C
@@ -300,11 +300,11 @@ rom	vram	bytes	symbol	module	body
 0x01EBA0	0x8008EBA0	216	effectPlaceModelKindB	src/game/sys_80076000/effect_slot_lists.c	C
 0x01EC80	0x8008EC80	388	effectUpdateFallingDebris	src/game/sys_80076000/effect_falling_debris.c	C
 0x01EE04	0x8008EE04	280	effectDrawScaledModel	src/game/sys_80076000/effect_falling_debris.c	C
-0x01EF1C	0x8008EF1C	292	effectSpawnKind08	src/game/sys_80076000/effect_falling_debris.c	draft
+0x01EF1C	0x8008EF1C	292	effectSpawnKind08	src/game/sys_80076000/effect_falling_debris.c	C
 0x01F040	0x8008F040	520	effectSpawnDebrisBurst	src/game/sys_80076000/effect_debris_burst.c	C
 0x01F248	0x8008F248	676	effectKind10SpawnDebris	src/game/sys_80076000/effect_debris_burst.c	draft
 0x01F4EC	0x8008F4EC	232	vertexBoundsExtend	src/game/sys_80076000/effect_debris_burst.c	C
-0x01F5D4	0x8008F5D4	288	effectKind11ComputeBounds	src/game/sys_80076000/effect_debris_burst.c	draft
+0x01F5D4	0x8008F5D4	288	effectKind11ComputeBounds	src/game/sys_80076000/effect_debris_burst.c	C
 0x01F6F4	0x8008F6F4	1064	effectSpawnKind11	src/game/sys_80076000/effect_debris_burst.c	draft
 0x01FB1C	0x8008FB1C	384	effectUpdateEmber	src/game/sys_80076000/effect_debris_burst.c	C
 0x01FC9C	0x8008FC9C	208	objectDrawTransformed	src/game/sys_80076000/effect_debris_burst.c	C
@@ -356,7 +356,7 @@ rom	vram	bytes	symbol	module	body
 0x023D50	0x80093D50	424	effectKind04Spawn	src/game/sys_80076000/effect_child_release.c	draft
 0x023EF8	0x80093EF8	60	effectReleaseChild	src/game/sys_80076000/effect_child_release.c	C
 0x023F34	0x80093F34	8	noopStub80093F34	src/game/sys_80076000/effect_child_release.c	C
-0x023F3C	0x80093F3C	288	effectKind04ReleaseByOwner	src/game/sys_80076000/effect_child_release.c	draft
+0x023F3C	0x80093F3C	288	effectKind04ReleaseByOwner	src/game/sys_80076000/effect_child_release.c	C
 0x024060	0x80094060	76	viewConeSet	src/game/sys_80076000/view_cone.c	C
 0x0240AC	0x800940AC	128	viewConeIsCulled	src/game/sys_80076000/view_cone.c	C
 0x02412C	0x8009412C	180	viewConeClassifySide	src/game/sys_80076000/view_cone.c	C
@@ -510,7 +510,7 @@ rom	vram	bytes	symbol	module	body
 0x036BE0	0x800A6BE0	560	effectKind15Draw	src/game/sys_80076000/team_ref_counts.c	draft
 0x036E10	0x800A6E10	32	effectListCount	src/game/sys_80076000/team_ref_counts.c	C
 0x036E30	0x800A6E30	400	effectNodeRelease	src/game/sys_80076000/team_ref_counts.c	draft
-0x036FC0	0x800A6FC0	252	effectNodeCancel	src/game/sys_80076000/team_ref_counts.c	draft
+0x036FC0	0x800A6FC0	252	effectNodeCancel	src/game/sys_80076000/team_ref_counts.c	C
 0x0370BC	0x800A70BC	36	effectKind15Update	src/game/sys_80076000/team_ref_counts.c	C
 0x0370E0	0x800A70E0	488	effectNodeAwardAndRelease	src/game/sys_80076000/team_ref_counts.c	draft
 0x0372C8	0x800A72C8	96	unitReleaseEffectChain	src/game/sys_80076000/team_ref_counts.c	C
@@ -558,7 +558,7 @@ rom	vram	bytes	symbol	module	body
 0x03942C	0x800A942C	88	controllerFirstConnectedIndex	src/game/sys_80076000/controller_system.c	C
 0x039484	0x800A9484	224	controllerPakProbe	src/game/sys_80076000/controller_system.c	C
 0x039564	0x800A9564	92	entryNameDecode	src/game/sys_80076000/controller_system.c	C
-0x0395C0	0x800A95C0	268	pakGetFileStateLocked	src/game/sys_80076000/controller_system.c	draft
+0x0395C0	0x800A95C0	268	pakGetFileStateLocked	src/game/sys_80076000/controller_system.c	C
 0x0396CC	0x800A96CC	208	controllerPakFindFile	src/game/sys_80076000/controller_system.c	C
 0x03979C	0x800A979C	180	controllerPakFileOpA	src/game/sys_80076000/controller_system.c	C
 0x039850	0x800A9850	208	controllerPakReadPageChecked	src/game/sys_80076000/controller_system.c	C

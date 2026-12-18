@@ -327,39 +327,29 @@ void entryNameDecode(u8 *name, u8 *entry) {
     }
     *name = 0;
 }
-#ifdef NON_MATCHING
 s32 pakGetFileStateLocked(s32 arg0, void *arg1, s32 *arg2) {
     s32 var_s0;
     s32 var_s2;
-    void *var_s1;
 
-    var_s1 = arg1;
     osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
+    arg0 -= 1;
     var_s2 = 0;
     *arg2 = 0;
-loop_1:
-    var_s0 = pakGetFileState(&D_802DF3A0[arg0 - 1], var_s2, var_s1);
-    if (var_s0 == 0) {
-        *arg2 += 1;
-        goto block_5;
-    }
-    if (var_s0 == 5) {
-        var_s0 = 0;
-        (*(s32 *)((u8 *)(var_s1) + 0)) = 0;
-        (*(s8 *)((u8 *)(var_s1) + 0xE)) = 0;
-block_5:
-        var_s2 += 1;
-        var_s1 += 0x20;
-        if (var_s2 < 0x10) {
-            goto loop_1;
+    for (; var_s2 < 0x10; var_s2++, arg1 += 0x20) {
+        var_s0 = pakGetFileState(&D_802DF3A0[arg0], var_s2, arg1);
+        if (var_s0 == 0) {
+            *arg2 += 1;
+        } else if (var_s0 == 5) {
+            var_s0 = 0;
+            *(s32 *)arg1 = 0;
+            *((s8 *)arg1 + 0xE) = 0;
+        } else {
+            break;
         }
     }
     osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
     return var_s0;
 }
-#else
-INCLUDE_ASM("span_1000", pakGetFileStateLocked);
-#endif
 s32 controllerPakFindFile(s32 channel, s32 *fileNumber) {
     s32 status;
 

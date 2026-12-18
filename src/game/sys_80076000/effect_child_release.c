@@ -106,54 +106,50 @@ int effectReleaseChild(EffectKind04 *arg0, s32 *arg1) {
 void noopStub80093F34(void) {
 }
 
-#ifdef NON_MATCHING
-s32 effectKind04ReleaseByOwner(void *arg0) {
-    s16 var_v0;
-    s32 temp_v0;
-    s32 var_s0;
-    void *temp_a0;
+typedef struct EffectChildNode {
+    u8 reserved00[0x20];
+    s32 owner;
+    u8 reserved24[4];
+    struct EffectChildNode *next;
+} EffectChildNode;
 
-    var_v0 = (s16) D_80125D48;
+void effectKind04ReleaseByOwner(void *arg0) {
+    EffectChildNode *var_s0;
+    EffectChildNode *temp_a0;
+    s16 var_v0;
+
+    var_v0 = D_80125D48;
     if (var_v0 != 0) {
         if (D_80125D40 != 0) {
 loop_2:
-            if ((*(s32 *)((u8 *)(D_80125D40) + 0x20)) == arg0) {
+            if (((EffectChildNode *)D_80125D40)->owner == (s32)arg0) {
                 effectMoveToFreeList((void *)D_80125D40);
-                temp_v0 = (*(s32 *)((u8 *)(D_80125D40) + 0x28));
                 D_80125D48 -= 1;
-                D_80125D40 = temp_v0;
-                if (temp_v0 != 0) {
+                D_80125D40 = (s32)((EffectChildNode *)D_80125D40)->next;
+                if (D_80125D40 != 0) {
                     goto loop_2;
                 }
             }
         }
-        if ((s16) D_80125D48 == 0) {
+        var_v0 = D_80125D48;
+        if (var_v0 == 0) {
             D_80125D44 = 0;
-            return (s32) (s16) D_80125D48;
+            return;
         }
-        var_s0 = D_80125D40;
-loop_7:
-        var_v0 = (s16) (*(void **)((u8 *)(var_s0) + 0x28));
-        if (var_v0 != 0) {
-            temp_a0 = (*(void **)((u8 *)(var_s0) + 0x28));
-            if ((*(s32 *)((u8 *)(temp_a0) + 0x20)) != arg0) {
-                var_s0 = (s32) temp_a0;
-            } else {
+        var_s0 = (EffectChildNode *)D_80125D40;
+        while (var_s0->next != 0) {
+            temp_a0 = var_s0->next;
+            if (temp_a0->owner == (s32)arg0) {
                 effectMoveToFreeList(temp_a0);
-                if (D_80125D44 == (*(void **)((u8 *)(var_s0) + 0x28))) {
-                    D_80125D44 = var_s0;
+                if (D_80125D44 == (s32)var_s0->next) {
+                    D_80125D44 = (s32)var_s0;
                 }
                 D_80125D48 -= 1;
-                (*(void **)((u8 *)(var_s0) + 0x28)) = (void *) (*(void **)((u8 *)((*(void **)((u8 *)(var_s0) + 0x28))) + 0x28));
+                var_s0->next = var_s0->next->next;
+            } else {
+                var_s0 = temp_a0;
             }
-            goto loop_7;
         }
-
-        return (s32) var_v0;
     }
-    return (s32) var_v0;
 }
-#else
-INCLUDE_ASM("span_1000", effectKind04ReleaseByOwner);
-#endif
 INCLUDE_DATA("span_1000", D_8009405C);

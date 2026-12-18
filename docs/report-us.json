@@ -1,22 +1,22 @@
 {
   "version": 2,
   "measures": {
-    "fuzzy_match_percent": 60.2065,
+    "fuzzy_match_percent": 60.4349,
     "total_code": "705412",
-    "matched_code": "263284",
-    "matched_code_percent": 37.3234,
+    "matched_code": "264924",
+    "matched_code_percent": 37.5559,
     "total_data": "137968",
     "matched_data": "0",
     "matched_data_percent": 0.0,
     "total_functions": 1736,
-    "matched_functions": 1372,
-    "matched_functions_percent": 79.0323,
-    "complete_code": "149812",
-    "complete_code_percent": 21.2375,
+    "matched_functions": 1378,
+    "matched_functions_percent": 79.3779,
+    "complete_code": "150772",
+    "complete_code_percent": 21.3736,
     "complete_data": "0",
     "complete_data_percent": 0.0,
     "total_units": 425,
-    "complete_units": 315
+    "complete_units": 316
   },
   "units": [
     {
@@ -2270,16 +2270,16 @@
     {
       "name": "game/sys_80076000/frame_matrix_lists.c",
       "measures": {
-        "fuzzy_match_percent": 55.0687,
+        "fuzzy_match_percent": 55.568,
         "total_code": "20592",
-        "matched_code": "6168",
-        "matched_code_percent": 29.9534,
+        "matched_code": "6420",
+        "matched_code_percent": 31.1772,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 63,
-        "matched_functions": 47,
-        "matched_functions_percent": 74.6032,
+        "matched_functions": 48,
+        "matched_functions_percent": 76.1905,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -2291,7 +2291,7 @@
         {
           "name": "frameFinishAndSendTask",
           "size": "252",
-          "fuzzy_match_percent": 59.2,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148000544"
           }
@@ -3686,22 +3686,22 @@
     {
       "name": "game/sys_80076000/effect_falling_debris.c",
       "measures": {
-        "fuzzy_match_percent": 87.3781,
+        "fuzzy_match_percent": 100.0,
         "total_code": "960",
-        "matched_code": "668",
-        "matched_code_percent": 69.5833,
+        "matched_code": "960",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 3,
-        "matched_functions": 2,
-        "matched_functions_percent": 66.6667,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 3,
+        "matched_functions_percent": 100.0,
+        "complete_code": "960",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -3723,14 +3723,14 @@
         {
           "name": "effectSpawnKind08",
           "size": "292",
-          "fuzzy_match_percent": 58.5034,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148069148"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "src/game/sys_80076000/effect_falling_debris.c",
         "progress_categories": [
           "game"
@@ -3740,16 +3740,16 @@
     {
       "name": "game/sys_80076000/effect_debris_burst.c",
       "measures": {
-        "fuzzy_match_percent": 55.6023,
+        "fuzzy_match_percent": 57.8921,
         "total_code": "6876",
-        "matched_code": "2556",
-        "matched_code_percent": 37.1728,
+        "matched_code": "2844",
+        "matched_code_percent": 41.3613,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 15,
-        "matched_functions": 9,
-        "matched_functions_percent": 60.0,
+        "matched_functions": 10,
+        "matched_functions_percent": 66.6667,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -3785,7 +3785,7 @@
         {
           "name": "effectKind11ComputeBounds",
           "size": "288",
-          "fuzzy_match_percent": 45.3333,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148070868"
           }
@@ -4298,16 +4298,16 @@
     {
       "name": "game/sys_80076000/effect_child_release.c",
       "measures": {
-        "fuzzy_match_percent": 57.9303,
+        "fuzzy_match_percent": 72.6483,
         "total_code": "812",
-        "matched_code": "100",
-        "matched_code_percent": 12.3153,
+        "matched_code": "388",
+        "matched_code_percent": 47.7833,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 5,
-        "matched_functions": 3,
-        "matched_functions_percent": 60.0,
+        "matched_functions": 4,
+        "matched_functions_percent": 80.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -4351,7 +4351,7 @@
         {
           "name": "effectKind04ReleaseByOwner",
           "size": "288",
-          "fuzzy_match_percent": 58.5034,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148089660"
           }
@@ -5030,7 +5030,7 @@
     {
       "name": "game/sys_80076000/unit_motion_damage.c",
       "measures": {
-        "fuzzy_match_percent": 33.6665,
+        "fuzzy_match_percent": 34.5583,
         "total_code": "26424",
         "matched_code": "412",
         "matched_code_percent": 1.5592,
@@ -5115,7 +5115,7 @@
         {
           "name": "unitDropRewardByKind",
           "size": "296",
-          "fuzzy_match_percent": 20.2899,
+          "fuzzy_match_percent": 99.9,
           "metadata": {
             "virtual_address": "2148114988"
           }
@@ -5226,7 +5226,7 @@
     {
       "name": "game/sys_80076000/unit_damage_events.c",
       "measures": {
-        "fuzzy_match_percent": 50.2989,
+        "fuzzy_match_percent": 50.5155,
         "total_code": "6120",
         "matched_code": "752",
         "matched_code_percent": 12.2876,
@@ -5351,7 +5351,7 @@
         {
           "name": "unitSpawnDeathEffect",
           "size": "284",
-          "fuzzy_match_percent": 62.9371,
+          "fuzzy_match_percent": 67.6056,
           "metadata": {
             "virtual_address": "2148137584"
           }
@@ -6024,7 +6024,7 @@
     {
       "name": "game/sys_80076000/camera_effect_mode.c",
       "measures": {
-        "fuzzy_match_percent": 55.5384,
+        "fuzzy_match_percent": 54.3225,
         "total_code": "4784",
         "matched_code": "1612",
         "matched_code_percent": 33.6957,
@@ -6053,7 +6053,7 @@
         {
           "name": "cameraApplyModeFromRecord",
           "size": "232",
-          "fuzzy_match_percent": 79.3103,
+          "fuzzy_match_percent": 54.2373,
           "metadata": {
             "virtual_address": "2148158808"
           }
@@ -6252,16 +6252,16 @@
     {
       "name": "game/sys_80076000/team_ref_counts.c",
       "measures": {
-        "fuzzy_match_percent": 76.0237,
+        "fuzzy_match_percent": 85.1412,
         "total_code": "3756",
-        "matched_code": "2056",
-        "matched_code_percent": 54.7391,
+        "matched_code": "2308",
+        "matched_code_percent": 61.4483,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 25,
-        "matched_functions": 21,
-        "matched_functions_percent": 84.0,
+        "matched_functions": 22,
+        "matched_functions_percent": 88.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -6369,7 +6369,7 @@
         {
           "name": "effectNodeRelease",
           "size": "400",
-          "fuzzy_match_percent": 36.25,
+          "fuzzy_match_percent": 67.3575,
           "metadata": {
             "virtual_address": "2148167216"
           }
@@ -6377,7 +6377,7 @@
         {
           "name": "effectNodeCancel",
           "size": "252",
-          "fuzzy_match_percent": 13.4831,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148167616"
           }
@@ -6808,16 +6808,16 @@
     {
       "name": "game/sys_80076000/controller_system.c",
       "measures": {
-        "fuzzy_match_percent": 88.0337,
+        "fuzzy_match_percent": 91.9432,
         "total_code": "4820",
-        "matched_code": "4020",
-        "matched_code_percent": 83.4025,
+        "matched_code": "4288",
+        "matched_code_percent": 88.9627,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 22,
-        "matched_functions": 20,
-        "matched_functions_percent": 90.9091,
+        "matched_functions": 21,
+        "matched_functions_percent": 95.4545,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -6941,7 +6941,7 @@
         {
           "name": "pakGetFileStateLocked",
           "size": "268",
-          "fuzzy_match_percent": 29.6875,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148177344"
           }
@@ -8940,7 +8940,7 @@
     {
       "name": "game/sys_80076000/save_screen.c",
       "measures": {
-        "fuzzy_match_percent": 39.418,
+        "fuzzy_match_percent": 39.3586,
         "total_code": "11028",
         "matched_code": "2752",
         "matched_code_percent": 24.9547,
@@ -9041,7 +9041,7 @@
         {
           "name": "gameStageRequestInit",
           "size": "280",
-          "fuzzy_match_percent": 68.0556,
+          "fuzzy_match_percent": 65.7143,
           "metadata": {
             "virtual_address": "2148337704"
           }
@@ -13248,7 +13248,7 @@
     {
       "name": "game/sys_80076000/ai_queue_run.c",
       "measures": {
-        "fuzzy_match_percent": 43.8587,
+        "fuzzy_match_percent": 46.7913,
         "total_code": "3584",
         "matched_code": "872",
         "matched_code_percent": 24.3304,
@@ -13317,7 +13317,7 @@
         {
           "name": "aiChooseAction",
           "size": "300",
-          "fuzzy_match_percent": 64.8649,
+          "fuzzy_match_percent": 99.9,
           "metadata": {
             "virtual_address": "2148442788"
           }
@@ -15536,7 +15536,7 @@
     {
       "name": "game/sys_80076000/angle_tables.c",
       "measures": {
-        "fuzzy_match_percent": 43.499,
+        "fuzzy_match_percent": 43.5573,
         "total_code": "2792",
         "matched_code": "312",
         "matched_code_percent": 11.1748,
@@ -15581,7 +15581,7 @@
         {
           "name": "angleFromRadiansLookup",
           "size": "296",
-          "fuzzy_match_percent": 51.7986,
+          "fuzzy_match_percent": 52.349,
           "metadata": {
             "virtual_address": "2148482020"
           }
@@ -16162,7 +16162,7 @@
     {
       "name": "game/sys_80076000/text_draw_numbers.c",
       "measures": {
-        "fuzzy_match_percent": 70.3499,
+        "fuzzy_match_percent": 70.0954,
         "total_code": "1304",
         "matched_code": "384",
         "matched_code_percent": 29.4479,
@@ -16215,7 +16215,7 @@
         {
           "name": "textDrawLineCentered",
           "size": "288",
-          "fuzzy_match_percent": 36.3636,
+          "fuzzy_match_percent": 35.2113,
           "metadata": {
             "virtual_address": "2148555592"
           }
@@ -19113,7 +19113,7 @@
     {
       "name": "sdk/libultra/code_80114520_80114858.c",
       "measures": {
-        "fuzzy_match_percent": 4.0404,
+        "fuzzy_match_percent": 13.3333,
         "total_code": "280",
         "matched_code": "0",
         "matched_code_percent": 0.0,
@@ -19134,7 +19134,7 @@
         {
           "name": "matrixUnpackFixed",
           "size": "280",
-          "fuzzy_match_percent": 4.0404,
+          "fuzzy_match_percent": 13.3333,
           "metadata": {
             "virtual_address": "2148616280"
           }
@@ -21279,7 +21279,7 @@
     {
       "name": "sdk/libultra/code_80119b60_80119fe0.c",
       "measures": {
-        "fuzzy_match_percent": 13.7931,
+        "fuzzy_match_percent": 29.5082,
         "total_code": "120",
         "matched_code": "0",
         "matched_code_percent": 0.0,
@@ -21300,7 +21300,7 @@
         {
           "name": "sequenceHandleTempoEvent",
           "size": "120",
-          "fuzzy_match_percent": 13.7931,
+          "fuzzy_match_percent": 29.5082,
           "metadata": {
             "virtual_address": "2148638908"
           }
@@ -24777,7 +24777,7 @@
     {
       "name": "sdk/libultra/code_8011ed84.c",
       "measures": {
-        "fuzzy_match_percent": 5.9017,
+        "fuzzy_match_percent": 15.1467,
         "total_code": "2668",
         "matched_code": "0",
         "matched_code_percent": 0.0,
@@ -24798,7 +24798,7 @@
         {
           "name": "audioVolumeRampRate",
           "size": "464",
-          "fuzzy_match_percent": 13.1455,
+          "fuzzy_match_percent": 18.3406,
           "metadata": {
             "virtual_address": "2148658564"
           }
@@ -24806,7 +24806,7 @@
         {
           "name": "audioVolumeRampApply",
           "size": "664",
-          "fuzzy_match_percent": 2.2923,
+          "fuzzy_match_percent": 4.8048,
           "metadata": {
             "virtual_address": "2148659028"
           }
@@ -24814,7 +24814,7 @@
         {
           "name": "audioAdvanceVolume",
           "size": "176",
-          "fuzzy_match_percent": 17.5,
+          "fuzzy_match_percent": 31.4607,
           "metadata": {
             "virtual_address": "2148659692"
           }
@@ -24822,7 +24822,7 @@
         {
           "name": "audioVoiceUpdateEnvelope",
           "size": "1364",
-          "fuzzy_match_percent": 3.698,
+          "fuzzy_match_percent": 16.9896,
           "metadata": {
             "virtual_address": "2148659868"
           }
@@ -26662,29 +26662,29 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 60.0472,
+        "fuzzy_match_percent": 60.26,
         "total_code": "619876",
-        "matched_code": "213536",
-        "matched_code_percent": 34.4482,
+        "matched_code": "215176",
+        "matched_code_percent": 34.7127,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1426,
-        "matched_functions": 1106,
-        "matched_functions_percent": 77.5596,
-        "complete_code": "100104",
-        "complete_code_percent": 16.149,
+        "matched_functions": 1112,
+        "matched_functions_percent": 77.9804,
+        "complete_code": "101064",
+        "complete_code_percent": 16.3039,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 190,
-        "complete_units": 109
+        "complete_units": 110
       }
     },
     {
       "id": "sdk",
       "name": "SDK",
       "measures": {
-        "fuzzy_match_percent": 61.3613,
+        "fuzzy_match_percent": 61.7022,
         "total_code": "85536",
         "matched_code": "49748",
         "matched_code_percent": 58.1603,

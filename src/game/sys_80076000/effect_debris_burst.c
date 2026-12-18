@@ -163,40 +163,45 @@ void vertexBoundsExtend(f32 *max, f32 *min, FrameVertex *vertices, s32 count) {
     }
 }
 
-#ifdef NON_MATCHING
-void effectKind11ComputeBounds(void *arg0, void *arg1, void *arg2) {
-    struct {
-        f32 sp10;
-        f32 sp14;
-        f32 sp18;
-        u8 reserved1C[0x4];
-        f32 sp20;
-        f32 sp24;
-        f32 sp28;
-    } local;
-    s32 *temp_a0;
-    s32 *var_s0;
+#include "game/mapped_data.h"
+#include "shared/bt_span_1000_code_800824e4.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
-    local.sp10 = (*(f32 *)((u8 *)(&D_80071C64) + 0));
-    local.sp14 = (*(f32 *)((u8 *)(&D_80071C64) + 4));
-    local.sp18 = (*(f32 *)((u8 *)(&D_80071C64) + 8));
-    local.sp20 = (*(f32 *)((u8 *)(&D_80071C70) + 0));
-    local.sp24 = (*(f32 *)((u8 *)(&D_80071C70) + 4));
-    local.sp28 = (*(f32 *)((u8 *)(&D_80071C70) + 8));
-    temp_a0 = (*(s32 *)((u8 *)(arg0) + 0x580)) + ((*(s32 *)((u8 *)(arg1) + 4)) * 8);
-    if (*temp_a0 != 0xB8000000) {
-        var_s0 = temp_a0;
-        do {
-            if ((*(u8 *)((u8 *)(var_s0) + 0)) == 4) {
-                vertexBoundsExtend(&local.sp20, &local.sp10, (*(s32 *)((u8 *)(var_s0) + 4)), (u16) (*(u16 *)((u8 *)(var_s0) + 2)) >> 0xA);
-            }
-            var_s0 += 2;
-        } while (*var_s0 != 0xB8000000);
+typedef struct BoundsCommand {
+    union {
+        u32 word;
+        struct {
+            u8 op;
+            u8 reserved01;
+            u16 count;
+        } fields;
+    } head;
+    FrameVertex *vertices;
+} BoundsCommand;
+
+void effectKind11ComputeBounds(void *arg0, void *arg1, f32 *arg2) {
+    struct {
+        Vec3f min;
+        u8 reserved0C[0x4];
+        Vec3f max;
+    } local;
+    BoundsCommand *start;
+    s32 i;
+
+    local.min = *(Vec3f *)&D_80071C64;
+    local.max = *(Vec3f *)&D_80071C70;
+    start = (BoundsCommand *)((u8 *)((Scene *)arg0)->parts + ((s32 *)arg1)[1] * 8);
+    for (i = 0; start[i].head.word != 0xB8000000; i++) {
+        if (start[i].head.fields.op == 4) {
+            vertexBoundsExtend(&local.max, &local.min, start[i].vertices, start[i].head.fields.count >> 0xA);
+        }
     }
-    (*(f32 *)((u8 *)(arg2) + 0)) = (f32) ((local.sp10 + local.sp20) / D_80071C7C);
-    (*(f32 *)((u8 *)(arg2) + 4)) = (f32) ((local.sp14 + local.sp24) / D_80071C7C);
-    (*(f32 *)((u8 *)(arg2) + 8)) = (f32) ((local.sp18 + local.sp28) / D_80071C7C);
+    arg2[0] = (local.min.x + local.max.x) / *(const f32 *)&D_80071C7C;
+    arg2[1] = (local.min.y + local.max.y) / *(const f32 *)&D_80071C7C;
+    arg2[2] = (local.min.z + local.max.z) / *(const f32 *)&D_80071C7C;
 }
+
+#ifdef NON_MATCHING
 
 #include "game/effect_drawing.h"
 
@@ -337,7 +342,6 @@ void effectSpawnKind11(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 
     }
 }
 #else
-INCLUDE_ASM("span_1000", effectKind11ComputeBounds);
 INCLUDE_ASM("span_1000", effectSpawnKind11);
 #endif
 #include <ultra64.h>

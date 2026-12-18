@@ -183,28 +183,29 @@ void aiQueueRunUntil(AiUnitContext *arg0, u32 arg1) {
 #ifdef NON_MATCHING
 s32 aiChooseAction(AiUnitContext *context) {
     S *settings = gameGetCurrentState();
+    s32 temp;
 
     switch (context->mode) {
     case 1:
-        if (!context->player->isAi) {
-            return settings->unk0 == 2 ? 26 : 10;
+        if (context->player->isAi) {
+            switch (settings->unk0) {
+            case 0:
+            case 1:
+            case 3:
+            case 6:
+                return 15;
+            case 2:
+                return 25;
+            case 4:
+            case 5:
+            case 7:
+            case 9:
+                return 2;
+            default:
+                return 12;
+            }
         }
-        switch (settings->unk0) {
-        case 0:
-        case 1:
-        case 3:
-        case 6:
-            return 15;
-        case 2:
-            return 25;
-        case 4:
-        case 5:
-        case 7:
-        case 9:
-            return 2;
-        default:
-            return 12;
-        }
+        return settings->unk0 == 2 ? 26 : 10;
     case 2:
         switch (context->unit->value357) {
         case 66:
@@ -218,7 +219,11 @@ s32 aiChooseAction(AiUnitContext *context) {
         if (context->unit->flags & 4) {
             return 1;
         }
-        return unitIsState1(context->unit) ? 11 : 5;
+        temp = unitIsState1(context->unit);
+        if (temp) {
+            return 11;
+        }
+        return 5;
     default:
         return 12;
     }

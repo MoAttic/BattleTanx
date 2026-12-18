@@ -69,7 +69,6 @@ void effectDrawScaledModel(void *arg0) {
 }
 
 
-#ifdef NON_MATCHING
 typedef struct Record8008EF1CA {
     u8 reserved00[0xC];
     s32 value0C;
@@ -96,42 +95,25 @@ typedef struct Record8008EF1CB {
     s32 value08;
 } Record8008EF1CB;
 
-typedef struct Record8008EF1CC {
-    f32 value00;
-    f32 value04;
-    f32 value08;
-} Record8008EF1CC;
-
 s32 effectSpawnKind08(void *arg0, void *arg1, s16 arg2, u16 arg3, u16 arg4, f32 arg5, s32 arg6, u8 arg7, f32 arg8, s32 arg9) {
-    Record8008EF1CB *arg0Record = arg0;
-    Record8008EF1CC *arg1Record = arg1;
-    s32 var_v0;
     Record8008EF1CA *temp_v0;
 
     temp_v0 = effectAllocate(1U, 8, 0x40);
-    var_v0 = -1;
-    if (temp_v0 != NULL) {
-        temp_v0->value0C = (s32) arg0Record->value00;
-        temp_v0->value10 = (s32) arg0Record->value04;
-        temp_v0->value14 = (s32) arg0Record->value08;
-        temp_v0->value18 = (f32) arg1Record->value00;
-        temp_v0->value1C = (f32) arg1Record->value04;
-        temp_v0->value20 = (f32) arg1Record->value08;
-        var_v0 = 0;
-        temp_v0->value2C = arg5;
-        temp_v0->value24 = arg2;
-        temp_v0->value26 = arg3;
-        temp_v0->value28 = arg4;
-        temp_v0->value30 = arg6;
-        temp_v0->value34 = arg7;
-        temp_v0->value38 = arg9;
-        temp_v0->value3C = arg8;
-        temp_v0->value18 = (f32) (temp_v0->value18 * arg5);
-        temp_v0->value1C = (f32) (temp_v0->value1C * arg5);
-        temp_v0->value20 = (f32) (temp_v0->value20 * arg5);
+    if (temp_v0 == NULL) {
+        return -1;
     }
-    return var_v0;
+    *(Record8008EF1CB *)&temp_v0->value0C = *(Record8008EF1CB *)arg0;
+    *(Record8008EF1CB *)&temp_v0->value18 = *(Record8008EF1CB *)arg1;
+    temp_v0->value2C = arg5;
+    temp_v0->value24 = arg2;
+    temp_v0->value26 = arg3;
+    temp_v0->value28 = arg4;
+    temp_v0->value30 = arg6;
+    temp_v0->value34 = arg7;
+    temp_v0->value38 = arg9;
+    temp_v0->value3C = arg8;
+    temp_v0->value18 = (f32) (temp_v0->value18 * arg5);
+    temp_v0->value1C = (f32) (temp_v0->value1C * arg5);
+    temp_v0->value20 = (f32) (temp_v0->value20 * arg5);
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", effectSpawnKind08);
-#endif

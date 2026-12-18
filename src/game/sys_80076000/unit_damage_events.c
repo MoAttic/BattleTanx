@@ -945,8 +945,9 @@ void unitSpawnDeathEffect(s16 arg0, u16 arg1, void *arg2, s32 arg3, u8 arg4, u8 
     local.sp28 = arg3;
     local.sp20 = (*(u16 *)((u8 *)(arg2) + 8));
     temp_s0 = (arg5 != 0) << 8;
-    var_v0 = temp_s0 | 0x1000;
-    if ((gameGetCurrentState()->unk0 != 9U) && (arg6 == 0)) {
+    if ((gameGetCurrentState()->unk0 == 9U) || (arg6 != 0)) {
+        var_v0 = temp_s0 | 0x1000;
+    } else {
         var_v0 = temp_s0;
     }
     local.sp2C = var_v0;

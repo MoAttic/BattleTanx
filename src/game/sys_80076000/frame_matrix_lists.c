@@ -16,38 +16,56 @@
 #include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_span_1000_code_8007c700.h"
 
-#ifdef NON_MATCHING
-void *frameFinishAndSendTask(s32 *arg0, void *arg1) {
-    s16 temp_a0;
-    s32 var_v1;
-    void *temp_s0;
-    void *temp_s2;
-    void *temp_s2_2;
+typedef struct FrameFinishTask {
+    u8 reserved00[0x30];
+    s32 start;
+    s32 size;
+    u8 reserved38[8];
+    s32 value40;
+    u8 reserved44[4];
+} FrameFinishTask;
 
-    temp_s2_2 = arg1 + 8;
-    (*(s32 *)((u8 *)(arg1) + 0)) = 0xE9000000;
-    (*(s32 *)((u8 *)(arg1) + 4)) = 0;
-    (*(s32 *)((u8 *)(arg1) + 8)) = 0xB8000000;
-    (*(s32 *)((u8 *)(temp_s2_2) + 4)) = 0;
-    temp_s0 = activeFrameLists + ((*(u16 *)((u8 *)(activeFrameLists) + 0xD0)) * 0x48);
+typedef struct FrameFinishLists {
+    FrameFinishTask tasks[2];
+    u8 reserved90[0x30];
+    s16 bufferC0;
+    u8 reservedC2[6];
+    s32 strideC8;
+    u16 *pixelsCC;
+    u16 indexD0;
+    u8 reservedD2[2];
+    FrameFinishTask *currentD4;
+} FrameFinishLists;
+
+void *frameFinishAndSendTask(s32 *arg0, void *arg1) {
+    FrameFinishLists *lists = activeFrameLists;
+    Gfx *cmd;
+    Gfx *cmd2;
+    FrameFinishTask *task;
+    s32 value;
+
+    task = &lists->tasks[lists->indexD0];
+    cmd = arg1;
+    arg1 += 8;
+    cmd->words.w0 = 0xE9000000;
+    cmd->words.w1 = 0;
+    cmd2 = arg1;
+    arg1 += 8;
+    cmd2->words.w0 = 0xB8000000;
+    cmd2->words.w1 = 0;
     osWritebackDCacheAll();
-    (*(s32 *)((u8 *)(temp_s0) + 0x30)) = (s32) *arg0;
-    temp_s2 = temp_s2_2 + 8;
-    (*(s32 *)((u8 *)(temp_s0) + 0x34)) = (s32) (((s32) (temp_s2 - *arg0) >> 3) * 8);
-    temp_a0 = (*(s16 *)((u8 *)(activeFrameLists) + 0xC0));
-    (*(void **)((u8 *)(activeFrameLists) + 0xD4)) = temp_s0;
-    if (temp_a0 != -1) {
-        var_v1 = (*(s32 *)((u8 *)(activeFrameLists) + 0xCC)) + (temp_a0 * (*(s32 *)((u8 *)(activeFrameLists) + 0xC8)) * 2);
+    task->start = *arg0;
+    task->size = (((s32)arg1 - *arg0) >> 3) * 8;
+    ((FrameFinishLists *)activeFrameLists)->currentD4 = task;
+    if (((FrameFinishLists *)activeFrameLists)->bufferC0 != -1) {
+        value = (s32)(((FrameFinishLists *)activeFrameLists)->pixelsCC + ((FrameFinishLists *)activeFrameLists)->bufferC0 * ((FrameFinishLists *)activeFrameLists)->strideC8);
     } else {
-        var_v1 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)((*(void **)((u8 *)(activeFrameLists) + 0xD4))) + 0x40)) = var_v1;
+    ((FrameFinishLists *)activeFrameLists)->currentD4->value40 = value;
     osSendMesg(scratchBufferGet(), (void *)0x29D, 1);
-    return temp_s2;
+    return arg1;
 }
-#else
-INCLUDE_ASM("span_1000", frameFinishAndSendTask);
-#endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_records.h"

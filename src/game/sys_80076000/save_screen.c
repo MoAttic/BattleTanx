@@ -984,14 +984,14 @@ typedef struct Record800D0828B {
     s32 value0C;
 } Record800D0828B;
 
-s32 gameStageRequestInit(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 *arg5) {
-    s32 *var_a2;
-    s32 *var_t3;
-    s32 temp_a0;
-    s32 temp_a1;
-    s32 temp_a3;
+typedef struct Record800D0828C {
+    s32 words[17];
+} Record800D0828C;
 
-    var_t3 = arg5;
+s32 gameStageRequestInit(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 *arg5) {
+    Record800D0828C *var_t3;
+
+    var_t3 = (Record800D0828C *)arg5;
     ((Record800D0828A *)D_80134E78)->value08 = arg0;
     ((Record800D0828A *)D_80134E78)->value16 = (u8) D_80134E64;
     ((Record800D0828A *)D_80134E78)->value0C = arg1;
@@ -1004,19 +1004,7 @@ s32 gameStageRequestInit(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 *ar
     ((Record800D0828A *)D_80134E78)->value1A = (u8) D_80134E67;
     ((Record800D0828A *)D_80134E78)->value1B = (u8) D_80134E69;
     ((Record800D0828A *)D_80134E78)->value19 = arg4;
-    temp_a3 = var_t3 + 0x40;
-    var_a2 = D_80134E78 + 0x24;
-    do {
-        temp_a0 = ((Record800D0828B *)var_t3)->value08;
-        temp_a1 = ((Record800D0828B *)var_t3)->value0C;
-        ((Record800D0828B *)var_a2)->value00 = ((Record800D0828B *)var_t3)->value00;
-        ((Record800D0828B *)var_a2)->value04 = (s32) ((Record800D0828B *)var_t3)->value04;
-        ((Record800D0828B *)var_a2)->value08 = temp_a0;
-        ((Record800D0828B *)var_a2)->value0C = temp_a1;
-        var_t3 += 4;
-        var_a2 += 4;
-    } while (var_t3 != temp_a3);
-    *var_a2 = *var_t3;
+    *(Record800D0828C *)((u8 *)D_80134E78 + 0x24) = *var_t3;
     if (controllerPakFindSaveEntry() != 0) {
         cartWaitCommandDone();
     }
