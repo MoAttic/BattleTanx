@@ -65,30 +65,24 @@ void textDrawStringRightAligned(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     var_a1 = *var_s0;
     var_a0 = 0;
     var_t0 = var_s0 + 1;
-    if (var_a1 != 0) {
-        do {
-            if (var_a1 == 0x20) {
-                var_f0 = (f32) (D_803B75A0 * 3) * D_803AAD90;
-                goto block_6;
-            }
+    while (var_a1 != 0) {
+        if (var_a1 == 0x20) {
+            var_f0 = (f32) (D_803B75A0 * 3) * D_803AAD90;
+            var_a0 += (s32) var_f0;
+        } else {
             temp_a1 = (*(u8 *)((u8 *)(&D_803AAD98[var_a1]) + 0x18));
             if (temp_a1 != 0xFF) {
                 var_f0 = (f32) (*(u8 *)((u8 *)((D_803AAD98 + (temp_a1 * 4))) + 0x9A)) * D_803AAD90;
-block_6:
                 var_a0 += (s32) var_f0;
             }
-            var_a1 = *var_t0;
-            var_t0 += 1;
-        } while (var_a1 != 0);
+        }
+        var_a1 = *var_t0;
+        var_t0 += 1;
     }
     D_803AAD8C = arg3;
     D_803AAD88 = arg2 - var_a0;
-loop_10:
-    temp_a1_2 = *var_s0;
-    var_s0 += 1;
-    if (temp_a1_2 != 0) {
+    while ((temp_a1_2 = *var_s0++) != 0) {
         textDrawGlyph(arg0, temp_a1_2);
-        goto loop_10;
     }
 }
 

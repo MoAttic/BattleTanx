@@ -621,9 +621,11 @@ s32 meshCellFirstBlockedEdge(s32 arg0) {
     for (i = 0; (u16)i < 3; i++) {
         u16 value = triangles[(u16)i].value02;
 
-        if (value != 0 && !(meshCellEnabled((value / 3) & 0xFFFF) & 0xFF)) {
-            edge = i + (arg0 & 0xFFFF) * 3;
-            break;
+        if (value) {
+            if (!(meshCellEnabled((value / 3) & 0xFFFF) & 0xFF)) {
+                edge = i + (arg0 & 0xFFFF) * 3;
+                break;
+            }
         }
     }
     if ((edge & 0xFFFF) == 0) {
@@ -646,9 +648,11 @@ s32 meshCountOpenTrianglesNearPoint(void *point) {
     for (i = 0; (u16)i < 3; i++) {
         u16 value = triangles[(u16)i].value02;
 
-        if (value != 0 && !(meshCellEnabled((value / 3) & 0xFFFF) & 0xFF)) {
-            edge = i + (cell & 0xFFFF) * 3;
-            break;
+        if (value) {
+            if (!(meshCellEnabled((value / 3) & 0xFFFF) & 0xFF)) {
+                edge = i + (cell & 0xFFFF) * 3;
+                break;
+            }
         }
     }
     if ((edge & 0xFFFF) == 0) {

@@ -939,10 +939,10 @@ s32 soundSetVolumeByNearestPlayer(s32 soundId, f32 x, f32 z) {
     void *var_v1;
 
     temp_v0_2 = gameModeGet();
+    var_v1 = D_801C9170;
     var_f20 = 0.0f;
     var_a0 = 0;
     if (temp_v0_2 > 0) {
-        var_v1 = D_801C9170;
         do {
             temp_f0 = x - ((Record80085B4CA *)var_v1)->value5A8;
             temp_f2 = z - ((Record80085B4CA *)var_v1)->value5A4;
@@ -954,12 +954,12 @@ s32 soundSetVolumeByNearestPlayer(s32 soundId, f32 x, f32 z) {
             var_v1 += 0x2C;
         } while (var_a0 < temp_v0_2);
     }
-    if (!(0.2 < (f64) var_f20)) {
-        return -1;
+    if (0.2 < (f64) var_f20) {
+        temp_v0 = soundPlayEffectSlot(soundId, 0);
+        soundSetVolume(temp_v0, (s16) (s32) (var_f20 * 28672.0f));
+        return temp_v0;
     }
-    temp_v0 = soundPlayEffectSlot(soundId, 0);
-    soundSetVolume(temp_v0, (s16) (s32) (var_f20 * 28672.0f));
-    return temp_v0;
+    return -1;
 }
 
 typedef struct Record80085C68A {
@@ -978,10 +978,10 @@ void soundPlayEffectByNearestPlayerDistance(s32 arg0, f32 arg1, f32 arg2, f32 ar
     void *var_v1;
 
     temp_v0 = gameModeGet();
+    var_v1 = D_801C9170;
     var_f20 = 0.0f;
     var_a0 = 0;
     if (temp_v0 > 0) {
-        var_v1 = D_801C9170;
         do {
             temp_f0 = arg1 - ((Record80085C68A *)var_v1)->value5A8;
             temp_f2 = arg2 - ((Record80085C68A *)var_v1)->value5A4;
