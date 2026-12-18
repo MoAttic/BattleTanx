@@ -4,7 +4,7 @@
 #include "game/sys_80076000.h"
 
 
-void func_8007961C(void) {
+void gameAudioThreadStart(void) {
     audioCreateThread(0x14);
 }
 

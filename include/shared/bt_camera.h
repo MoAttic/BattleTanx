@@ -19,5 +19,5 @@ extern Vec3f *D_80126128[2][3];
 extern Vec3f *D_80126140[2][3];
 extern void cameraSetAnchorMode(AttachedCamera *camera, s32 mode);
 s32 cameraSetAnchor(AttachedCamera *camera, EffectHeader *anchor);
-void func_80078654(AttachedCamera *camera, Vec3f *offset);
+void cameraSetEyeOffset(AttachedCamera *camera, Vec3f *offset);
 #endif

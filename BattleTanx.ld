@@ -2806,7 +2806,9 @@ SECTIONS
         . = MAX(., 0xAD60C);
         src/sdk/libultra/code_8011e3f0_8011e60c.c.o(.text);
         src/sdk/libultra/code_8011e3f0_8011e60c.c.o(.rodata .rdata);
+        src/sdk/libultra/filter_coefficients.c.o(.text);
         src/sdk/libultra/filter_taps.c.o(.text);
+        src/sdk/libultra/filter_coefficients.c.o(.rodata .rdata);
         src/sdk/libultra/filter_taps.c.o(.rodata .rdata);
         . = MAX(., 0xADB90);
         src/sdk/libultra/code_8011eb90.c.o(.text);
@@ -4169,6 +4171,7 @@ SECTIONS
         src/sdk/libultra/code_8011e3f0_8011e4dc.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011e3f0_8011e564.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011e3f0_8011e60c.c.o(.bss .sbss COMMON);
+        src/sdk/libultra/filter_coefficients.c.o(.bss .sbss COMMON);
         src/sdk/libultra/filter_taps.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011eb90.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011ebb8.c.o(.bss .sbss COMMON);

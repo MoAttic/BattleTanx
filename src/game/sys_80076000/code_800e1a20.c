@@ -58,7 +58,7 @@ NavigationItem *func_800E1A84(CombatUnit *unit) {
             current = func_800E0C8C(point, &item->point.z);
             if (!(distance <= current)) {
                 cell = func_800DE3EC(&buffer.header, &item->point);
-                if (cell && !(u8)func_800E1A08(meshCellEnabled(cell), 3)) {
+                if (cell && !(u8)byteAnd(meshCellEnabled(cell), 3)) {
                     best = item;
                     distance = current;
                 }
@@ -310,7 +310,7 @@ s32 func_800E2110(CombatUnit *unit, f32 *target) {
 
 
 f32 func_800E21B4(void) {
-    return (f32) func_8007B1DC() * D_80074500;
+    return (f32) gameGetTick() * D_80074500;
 }
 
 #ifdef NON_MATCHING
@@ -429,7 +429,7 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
                 }
             } else {
                 temp_f20 = (*(f32 *)((u8 *)(func_8007AAF4()) + 0x21C)) * D_auto_80074580 * D_auto_80074584;
-                var_f22 = (f32) func_8007B1DC() / temp_f20;
+                var_f22 = (f32) gameGetTick() / temp_f20;
                 temp_f24 = D_auto_80074588;
                 if (temp_f24 < var_f22) {
                     var_f22 = temp_f24;
@@ -485,7 +485,7 @@ block_50:
             out->buttons[2] = secondary;
             out->buttons[3] = secondary;
             if ((var_s5 == 0) && ((secondary | primary) != 0)) {
-                unit->reserved368 = func_8007B1DC();
+                unit->reserved368 = gameGetTick();
             }
         }
     }

@@ -155,7 +155,7 @@ void func_800AC2E0(void) {
     }
     func_80079BD4();
     func_80079BB4(music);
-    func_80079BF4((s16)((u32)D_80125794 << 12));
+    musicSetVolume((s16)((u32)D_80125794 << 12));
 }
 
 void func_800AD340(void) {

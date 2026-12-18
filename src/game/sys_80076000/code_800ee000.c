@@ -73,13 +73,13 @@ void func_800EE28C(OffsetEffect *effect) {
     f32 scale;
 
     effectBlendColors(profile, (f32)effect->elapsed / profile->timing.duration, 0, 0, commands);
-    func_800821C0();
+    sceneGet();
     matrix.m[3][0] = effect->position.x;
     matrix.m[3][1] = effect->position.y;
     matrix.m[3][2] = effect->position.z;
     scale = effect->size / D_auto_80074BC0;
     func_800A823C(matrix.m, scale, 1.0f, scale);
-    func_80084F4C(func_800821C0(), D_auto_802D5ABE, (s32)&matrix, 0, 3, 0, (s32)commands, 2);
+    func_80084F4C(sceneGet(), D_auto_802D5ABE, (s32)&matrix, 0, 3, 0, (s32)commands, 2);
 }
 #else
 INCLUDE_ASM("span_1000", func_800EE28C);

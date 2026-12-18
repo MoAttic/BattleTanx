@@ -1,22 +1,22 @@
 {
   "version": 2,
   "measures": {
-    "fuzzy_match_percent": 59.5508,
+    "fuzzy_match_percent": 59.5525,
     "total_code": "705412",
-    "matched_code": "262188",
-    "matched_code_percent": 37.1681,
+    "matched_code": "262348",
+    "matched_code_percent": 37.1907,
     "total_data": "137968",
     "matched_data": "0",
     "matched_data_percent": 0.0,
     "total_functions": 1736,
-    "matched_functions": 1367,
-    "matched_functions_percent": 78.7442,
-    "complete_code": "148776",
-    "complete_code_percent": 21.0907,
+    "matched_functions": 1368,
+    "matched_functions_percent": 78.8018,
+    "complete_code": "148936",
+    "complete_code_percent": 21.1133,
     "complete_data": "0",
     "complete_data_percent": 0.0,
-    "total_units": 423,
-    "complete_units": 312
+    "total_units": 424,
+    "complete_units": 313
   },
   "units": [
     {
@@ -451,7 +451,7 @@
           }
         },
         {
-          "name": "func_80078654",
+          "name": "cameraSetEyeOffset",
           "size": "44",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -459,7 +459,7 @@
           }
         },
         {
-          "name": "func_80078680",
+          "name": "cameraSetEyeOffsetBlended",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -741,7 +741,7 @@
       },
       "functions": [
         {
-          "name": "func_8007961C",
+          "name": "gameAudioThreadStart",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -933,7 +933,7 @@
       },
       "functions": [
         {
-          "name": "func_800799C0",
+          "name": "soundSetMasterVolume",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -941,7 +941,7 @@
           }
         },
         {
-          "name": "func_800799D0",
+          "name": "soundSetVolume",
           "size": "140",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -979,7 +979,7 @@
       },
       "functions": [
         {
-          "name": "func_80079A5C",
+          "name": "soundSetPitch",
           "size": "88",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1087,7 +1087,7 @@
       },
       "functions": [
         {
-          "name": "func_80079BF4",
+          "name": "musicSetVolume",
           "size": "44",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1133,7 +1133,7 @@
       },
       "functions": [
         {
-          "name": "func_80079D58",
+          "name": "musicStop",
           "size": "68",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1171,7 +1171,7 @@
       },
       "functions": [
         {
-          "name": "func_80079D9C",
+          "name": "musicGetDivision",
           "size": "44",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1701,7 +1701,7 @@
           }
         },
         {
-          "name": "func_8007B1DC",
+          "name": "gameGetTick",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1709,7 +1709,7 @@
           }
         },
         {
-          "name": "func_8007B1EC",
+          "name": "gameSecondsToTicks",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1717,7 +1717,7 @@
           }
         },
         {
-          "name": "func_8007B208",
+          "name": "rangeFraction",
           "size": "96",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2457,7 +2457,7 @@
           }
         },
         {
-          "name": "func_8007EF64",
+          "name": "frameCopyCommands",
           "size": "84",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -2713,7 +2713,7 @@
           }
         },
         {
-          "name": "func_800821C0",
+          "name": "sceneGet",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3007,7 +3007,7 @@
           }
         },
         {
-          "name": "func_80085DE4",
+          "name": "sceneMarkModelRef",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3023,7 +3023,7 @@
           }
         },
         {
-          "name": "func_800862B4",
+          "name": "viewDistanceStepDown",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3031,7 +3031,7 @@
           }
         },
         {
-          "name": "func_800862E8",
+          "name": "viewDistanceStepUp",
           "size": "84",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3069,7 +3069,7 @@
       },
       "functions": [
         {
-          "name": "func_80086378",
+          "name": "formatZeroPadded",
           "size": "124",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3123,7 +3123,7 @@
           }
         },
         {
-          "name": "func_80086AE8",
+          "name": "viewDistanceLimit",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3443,7 +3443,7 @@
           }
         },
         {
-          "name": "func_8008B030",
+          "name": "effectFreeListPush",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -3483,7 +3483,7 @@
           }
         },
         {
-          "name": "func_8008B66C",
+          "name": "effectNotifyAllLists",
           "size": "560",
           "fuzzy_match_percent": 2.4691,
           "metadata": {
@@ -10447,7 +10447,7 @@
           }
         },
         {
-          "name": "func_800E1818",
+          "name": "meshEdgeVertices",
           "size": "152",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -10479,7 +10479,7 @@
           }
         },
         {
-          "name": "func_800E1A08",
+          "name": "byteAnd",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11703,7 +11703,7 @@
           }
         },
         {
-          "name": "func_800E70B0",
+          "name": "aiOpCopyFlag",
           "size": "20",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11711,7 +11711,7 @@
           }
         },
         {
-          "name": "func_800E70C4",
+          "name": "aiOpCopyFlagInverted",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11767,7 +11767,7 @@
           }
         },
         {
-          "name": "func_800E7380",
+          "name": "aiOpSetSelectionFlag",
           "size": "20",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11775,7 +11775,7 @@
           }
         },
         {
-          "name": "func_800E7394",
+          "name": "aiOpClearSelectionFlag",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11799,7 +11799,7 @@
           }
         },
         {
-          "name": "func_800E73E0",
+          "name": "aiOpSetDeadline",
           "size": "104",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -15555,7 +15555,7 @@
       },
       "functions": [
         {
-          "name": "func_800F3AE0",
+          "name": "angleSin",
           "size": "96",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -15563,7 +15563,7 @@
           }
         },
         {
-          "name": "func_800F3B40",
+          "name": "angleCos",
           "size": "104",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -15711,7 +15711,7 @@
       },
       "functions": [
         {
-          "name": "func_800F5128",
+          "name": "randomFillState",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16127,7 +16127,7 @@
           }
         },
         {
-          "name": "func_80105584",
+          "name": "textDrawString",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -24555,16 +24555,54 @@
       }
     },
     {
+      "name": "sdk/libultra/filter_coefficients.c",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "160",
+        "matched_code": "160",
+        "matched_code_percent": 100.0,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "160",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "functions": [
+        {
+          "name": "audioSetFilterTaps",
+          "size": "160",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "virtual_address": "2148656816"
+          }
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "source_path": "src/sdk/libultra/filter_coefficients.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
       "name": "sdk/libultra/filter_taps.c",
       "measures": {
-        "fuzzy_match_percent": 33.3023,
-        "total_code": "1248",
+        "fuzzy_match_percent": 24.5968,
+        "total_code": "1088",
         "matched_code": "0",
         "matched_code_percent": 0.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "matched_functions": 0,
         "matched_functions_percent": 0.0,
         "complete_code": "0",
@@ -24575,14 +24613,6 @@
         "complete_units": 0
       },
       "functions": [
-        {
-          "name": "audioSetFilterTaps",
-          "size": "160",
-          "fuzzy_match_percent": 92.5,
-          "metadata": {
-            "virtual_address": "2148656816"
-          }
-        },
         {
           "name": "func_8011E750",
           "size": "1088",
@@ -26624,22 +26654,22 @@
       "id": "sdk",
       "name": "SDK",
       "measures": {
-        "fuzzy_match_percent": 61.1933,
+        "fuzzy_match_percent": 61.2073,
         "total_code": "85536",
-        "matched_code": "49296",
-        "matched_code_percent": 57.6319,
+        "matched_code": "49456",
+        "matched_code_percent": 57.8189,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 310,
-        "matched_functions": 264,
-        "matched_functions_percent": 85.1613,
-        "complete_code": "49256",
-        "complete_code_percent": 57.5851,
+        "matched_functions": 265,
+        "matched_functions_percent": 85.4839,
+        "complete_code": "49416",
+        "complete_code_percent": 57.7722,
         "complete_data": "0",
         "complete_data_percent": 100.0,
-        "total_units": 233,
-        "complete_units": 204
+        "total_units": 234,
+        "complete_units": 205
       }
     }
   ]

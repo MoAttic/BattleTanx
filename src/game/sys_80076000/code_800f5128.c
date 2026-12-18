@@ -11,11 +11,11 @@
 #include "shared/bt_span_1000_code_800f45c8.h"
 #include "span_1000/code_800f45c8.h"
 
-/* func_800F5128 -- shifts seventeen fresh bits from func_800F58F0 into D_8035CD24. */
+/* randomFillState -- shifts seventeen fresh bits from func_800F58F0 into D_8035CD24. */
 
 
 
-void func_800F5128(void) {
+void randomFillState(void) {
     int i;
     for (i = 0; i <= 16; i++) {
         D_8035CD24 = D_8035CD24 * 2 + func_800F58F0();
@@ -384,7 +384,7 @@ s32 func_800F5B6C(void) {
             func_801054E0(4);
             func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
             func_8010552C(0x64, 0x8C);
-            func_80105584((s32 *) &D_8037A174, &D_80075018);
+            textDrawString((s32 *) &D_8037A174, &D_80075018);
             temp_v0_2 = D_8037A174;
             temp_v0_2->words.w0 = 0xFCFFFFFF;
             temp_v0_2->words.w1 = 0xFFFCF279;
@@ -4857,23 +4857,23 @@ void func_80102F8C(void) {
     func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
     func_801054E0(4);
     func_8010552C(0x28, 0x43);
-    func_80105584((s32 *)&D_8037A174, &D_800750D8);
+    textDrawString((s32 *)&D_8037A174, &D_800750D8);
     func_8010552C(0xB4, 0x43);
     func_801055D4(&D_8037A174, player->counter);
     func_8010552C(0x28, 0x4F);
-    func_80105584((s32 *)&D_8037A174, &D_800750E0);
+    textDrawString((s32 *)&D_8037A174, &D_800750E0);
     func_8010552C(0xB4, 0x4F);
     func_801055D4(&D_8037A174, player->value030);
     func_8010552C(0x28, 0x5B);
-    func_80105584((s32 *)&D_8037A174, &D_800750EC);
+    textDrawString((s32 *)&D_8037A174, &D_800750EC);
     func_8010552C(0xB4, 0x5B);
     func_801055D4(&D_8037A174, player->value02C);
     func_8010552C(0x28, 0x67);
-    func_80105584((s32 *)&D_8037A174, &D_800750FC);
+    textDrawString((s32 *)&D_8037A174, &D_800750FC);
     func_8010552C(0xBE, 0x67);
     func_8010595C((s32)&D_8037A174, D_auto_801B4AAC / 30);
     func_8010552C(0x28, 0x73);
-    func_80105584((s32 *)&D_8037A174, &D_80075104);
+    textDrawString((s32 *)&D_8037A174, &D_80075104);
     func_8010552C(0xB4, 0x73);
     func_801055D4(&D_8037A174, player->value210);
     func_8010316C();
@@ -4916,9 +4916,9 @@ void func_8010316C(void) {
     case 2:
     case 9:
         func_8010552C(0x72, 0x7E);
-        func_80105584(&D_8037A174, &D_8007510C);
+        textDrawString(&D_8037A174, &D_8007510C);
         func_8010552C(0xBC, 0x7E);
-        func_80105584(&D_8037A174, &D_80075114);
+        textDrawString(&D_8037A174, &D_80075114);
         temp_v0 = D_8037A174;
         temp_s5 = (u8 *)&D_auto_8037FD88 - 8;
         temp_f20 = D_auto_80075158;
@@ -4968,7 +4968,7 @@ void func_8010316C(void) {
         if (func_800A42B0(temp_s1) == 2) {
             if ((*(s32 *)((u8 *)(func_8007AAF4()) + 4)) != 0x10) {
                 func_8010552C(0x8D, 0x9C);
-                func_80105584(&D_8037A174, &D_8007511C);
+                textDrawString(&D_8037A174, &D_8007511C);
                 func_8010552C(0x3A, 0x9C);
                 var_a1_2 = &D_80075068;
             } else {
@@ -4979,11 +4979,11 @@ void func_8010316C(void) {
         }
         if (func_800A42B0(temp_s1) == 0) {
             func_8010552C(0x72, 0x9C);
-            func_80105584(&D_8037A174, &D_8007510C);
+            textDrawString(&D_8037A174, &D_8007510C);
             func_8010552C(0xBC, 0x9C);
             var_a1_2 = &D_80075114;
 block_11:
-            func_80105584(&D_8037A174, var_a1_2);
+            textDrawString(&D_8037A174, var_a1_2);
         }
         temp_v0_3 = D_8037A174;
         (*(s32 *)((u8 *)(temp_v0_3) + 8)) = 0xBA000E02;
@@ -5064,7 +5064,7 @@ block_11:
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         if (func_800A42B0(temp_s1) == 0) {
             func_8010552C(0x8D, 0x9C);
-            func_80105584(&D_8037A174, &D_8007511C);
+            textDrawString(&D_8037A174, &D_8007511C);
             var_a0 = 0x3A;
             goto block_22;
         }
@@ -5072,7 +5072,7 @@ block_11:
             var_a0 = 0xBC;
 block_22:
             func_8010552C(var_a0, 0x9C);
-            func_80105584(&D_8037A174, &D_80075068);
+            textDrawString(&D_8037A174, &D_80075068);
         }
         temp_v1_2 = D_8037A174;
         D_8037A174 = temp_v1_2 + 0x10;
@@ -5181,29 +5181,29 @@ void func_80103E50(void) {
         temp_s1 = var_s0 * 0x6C;
         temp_s0 = temp_s1 + 0x32;
         func_8010552C(0x28, temp_s0);
-        func_80105584(&D_8037A174, &D_800750D8);
+        textDrawString(&D_8037A174, &D_800750D8);
         func_8010552C(0xC8, temp_s0);
         func_801055D4(&D_8037A174, temp_s2->counter);
         temp_s0_2 = temp_s1 + 0x3C;
         func_8010552C(0x28, temp_s0_2);
-        func_80105584(&D_8037A174, &D_800750E0);
+        textDrawString(&D_8037A174, &D_800750E0);
         func_8010552C(0xC8, temp_s0_2);
         func_801055D4(&D_8037A174, temp_s2->value030);
         temp_s0_3 = temp_s1 + 0x46;
         func_8010552C(0x28, temp_s0_3);
-        func_80105584(&D_8037A174, &D_800750EC);
+        textDrawString(&D_8037A174, &D_800750EC);
         func_8010552C(0xC8, temp_s0_3);
         func_801055D4(&D_8037A174, temp_s2->value02C);
         temp_s0_4 = temp_s1 + 0x50;
         func_8010552C(0x28, temp_s0_4);
-        func_80105584(&D_8037A174, &D_800750FC);
+        textDrawString(&D_8037A174, &D_800750FC);
         func_8010552C(0xD2, temp_s0_4);
         func_8010595C((s32)&D_8037A174, D_auto_801B4AAC / 30);
         temp_s0_5 = temp_s1 + 0x60;
         func_8010552C(0x72, temp_s0_5);
-        func_80105584(&D_8037A174, &D_8007510C);
+        textDrawString(&D_8037A174, &D_8007510C);
         func_8010552C(0xBC, temp_s0_5);
-        func_80105584(&D_8037A174, &D_80075114);
+        textDrawString(&D_8037A174, &D_80075114);
         temp_v1 = D_8037A174;
         temp_v1[1].words.w0 = 0xBA000E02;
         temp_v1[0].words.w0 = 0xFCFFFFFF;
@@ -5284,27 +5284,27 @@ void func_8010435C(void) {
     func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFF);
     func_801054E0(4);
     func_8010552C(0x28, 0x32);
-    func_80105584(&D_8037A174, &D_800750D8);
+    textDrawString(&D_8037A174, &D_800750D8);
     func_8010552C(0xC8, 0x32);
     func_801055D4(&D_8037A174, temp_s2->counter);
     func_8010552C(0x28, 0x3C);
-    func_80105584(&D_8037A174, &D_800750E0);
+    textDrawString(&D_8037A174, &D_800750E0);
     func_8010552C(0xC8, 0x3C);
     func_801055D4(&D_8037A174, temp_s2->value030);
     func_8010552C(0x28, 0x46);
-    func_80105584(&D_8037A174, &D_800750EC);
+    textDrawString(&D_8037A174, &D_800750EC);
     func_8010552C(0xC8, 0x46);
     func_801055D4(&D_8037A174, temp_s2->value02C);
     func_8010552C(0x28, 0x50);
-    func_80105584(&D_8037A174, &D_800750FC);
+    textDrawString(&D_8037A174, &D_800750FC);
     func_8010552C(0xD2, 0x50);
     sp44 = 0xF5000100;
     sp4C = 0x073FC000;
     func_8010595C((s32)&D_8037A174, D_auto_801B4AAC / 30);
     func_8010552C(0x72, 0x60);
-    func_80105584(&D_8037A174, &D_8007510C);
+    textDrawString(&D_8037A174, &D_8007510C);
     func_8010552C(0xBC, 0x60);
-    func_80105584(&D_8037A174, &D_80075114);
+    textDrawString(&D_8037A174, &D_80075114);
     temp_v0_4 = D_8037A174;
     temp_f20 = D_80075174;
     temp_v0_4[1].words.w0 = 0xBA000E02;
@@ -5356,25 +5356,25 @@ void func_8010435C(void) {
             temp_a1 = *temp_s0_2;
             var_s5 += 1;
             func_8010552C(temp_a0, temp_a1);
-            func_80105584(&D_8037A174, &D_800750D8);
+            textDrawString(&D_8037A174, &D_800750D8);
             func_8010552C(*temp_s1 + 0x64, *temp_s0_2);
             func_801055D4(&D_8037A174, temp_s2_2->counter);
             func_8010552C(*temp_s1, *temp_s0_2 + 0xA);
-            func_80105584(&D_8037A174, &D_800750E0);
+            textDrawString(&D_8037A174, &D_800750E0);
             func_8010552C(*temp_s1 + 0x64, *temp_s0_2 + 0xA);
             func_801055D4(&D_8037A174, temp_s2_2->value030);
             func_8010552C(*temp_s1, *temp_s0_2 + 0x14);
-            func_80105584(&D_8037A174, &D_800750EC);
+            textDrawString(&D_8037A174, &D_800750EC);
             func_8010552C(*temp_s1 + 0x64, *temp_s0_2 + 0x14);
             func_801055D4(&D_8037A174, temp_s2_2->value02C);
             func_8010552C(*temp_s1, *temp_s0_2 + 0x1E);
-            func_80105584(&D_8037A174, &D_800750FC);
+            textDrawString(&D_8037A174, &D_800750FC);
             func_8010552C(*temp_s1 + 0x6E, *temp_s0_2 + 0x1E);
             func_8010595C((s32)&D_8037A174, D_auto_801B4AAC / 30);
             func_8010552C(*temp_s1 + 0xF, *temp_s0_2 + 0x32);
-            func_80105584(&D_8037A174, &D_8007510C);
+            textDrawString(&D_8037A174, &D_8007510C);
             func_8010552C(*temp_s1 + 0x55, *temp_s0_2 + 0x32);
-            func_80105584(&D_8037A174, &D_80075114);
+            textDrawString(&D_8037A174, &D_80075114);
             temp_v1 = D_8037A174;
             temp_v1[1].words.w0 = 0xBA000E02;
             temp_v1[0].words.w0 = 0xFCFFFFFF;
@@ -5457,25 +5457,25 @@ void func_80104CD8(void) {
             temp_s0_2 = temp_s0 + (u8 *)&D_auto_801428F4;
             var_s5 += 1;
             func_8010552C(*temp_s1, *temp_s0_2);
-            func_80105584(&D_8037A174, &D_800750D8);
+            textDrawString(&D_8037A174, &D_800750D8);
             func_8010552C(*temp_s1 + 0x64, *temp_s0_2);
             func_801055D4(&D_8037A174, temp_s2->counter);
             func_8010552C(*temp_s1, *temp_s0_2 + 0xA);
-            func_80105584(&D_8037A174, &D_800750E0);
+            textDrawString(&D_8037A174, &D_800750E0);
             func_8010552C(*temp_s1 + 0x64, *temp_s0_2 + 0xA);
             func_801055D4(&D_8037A174, temp_s2->value030);
             func_8010552C(*temp_s1, *temp_s0_2 + 0x14);
-            func_80105584(&D_8037A174, &D_800750EC);
+            textDrawString(&D_8037A174, &D_800750EC);
             func_8010552C(*temp_s1 + 0x64, *temp_s0_2 + 0x14);
             func_801055D4(&D_8037A174, temp_s2->value02C);
             func_8010552C(*temp_s1, *temp_s0_2 + 0x1E);
-            func_80105584(&D_8037A174, &D_800750FC);
+            textDrawString(&D_8037A174, &D_800750FC);
             func_8010552C(*temp_s1 + 0x6E, *temp_s0_2 + 0x1E);
             func_8010595C((s32)&D_8037A174, D_auto_801B4AAC / 30);
             func_8010552C(*temp_s1 + 0xD, *temp_s0_2 + 0x32);
-            func_80105584(&D_8037A174, &D_8007510C);
+            textDrawString(&D_8037A174, &D_8007510C);
             func_8010552C(*temp_s1 + 0x53, *temp_s0_2 + 0x32);
-            func_80105584(&D_8037A174, &D_80075114);
+            textDrawString(&D_8037A174, &D_80075114);
             temp_v1 = D_8037A174;
             temp_v1[1].words.w0 = 0xBA000E02;
             temp_v1[0].words.w0 = 0xFCFFFFFF;

@@ -102,8 +102,8 @@ s32 func_800F2270(EffectKind17 *wall, void *sender, WallHit *hit, void *output) 
         goto ignore;
     }
     if (hit->owner != wall->owner) {
-        point[1] = hit->position.x + func_800F3AE0(hit->angle);
-        point[0] = hit->position.z + func_800F3B40(hit->angle);
+        point[1] = hit->position.x + angleSin(hit->angle);
+        point[0] = hit->position.z + angleCos(hit->angle);
         func_80108E74(wall->motion, corners);
         if (func_80094774(corners, &point[0]) == 0) {
             goto ignore;
@@ -279,7 +279,7 @@ void func_800F26B4(QueryObject *arg0) {
         func_800A82B8(&local.sp60, &local.spA8, var_a2_3 & 0xFFFF);
         func_800A841C((f32 (*)[4]) &local.spA8, (f32 (*)[4]) &local.sp60, (*(u16 *)((u8 *)(arg0) + 0x18)));
         func_800A823C((f32 (*)[4]) &local.sp60, var_f22, var_f22, var_f22);
-        temp_a0 = func_800821C0();
+        temp_a0 = sceneGet();
         local.spE8 = 0xFA000000;
         local.spF0 = 0xFB000000;
         local.spEC = (local.sp48 << 0x18) | (local.sp49 << 0x10) | (local.sp4A << 8) | local.sp4B;
@@ -325,10 +325,10 @@ s32 func_800F29F0(f32 *origin, u16 heading, u8 player, s32 owner) {
     }
     speed = D_80074E70;
     effect->value28 = player;
-    velocity = func_800F3AE0(angle) * speed;
+    velocity = angleSin(angle) * speed;
     effect->value1C = (f32) D_auto_80074E74;
     effect->value18 = velocity;
-    effect->value20 = (f32) (func_800F3B40(angle) * speed);
+    effect->value20 = (f32) (angleCos(angle) * speed);
     effect->value0C = origin[0];
     effect->value10 = origin[1];
     effect->value14 = origin[2];
@@ -416,14 +416,14 @@ void func_800F2D58(void *arg0) {
     s32 scene;
 
     matrix = D_80074E90;
-    sine = func_800F3AE0((*(u16 *)((u8 *)(arg0) + 0x26)));
-    cosine = func_800F3B40((*(u16 *)((u8 *)(arg0) + 0x26)));
+    sine = angleSin((*(u16 *)((u8 *)(arg0) + 0x26)));
+    cosine = angleCos((*(u16 *)((u8 *)(arg0) + 0x26)));
     func_800A76A0(matrix.m, arg0 + 0xC);
     matrix.m[0] = cosine;
     matrix.m[10] = cosine;
     matrix.m[8] = sine;
     matrix.m[2] = -sine;
-    scene = (s32)func_800821C0();
+    scene = (s32)sceneGet();
     point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
     point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
     func_80084A74(scene, D_auto_802D5A7A, (s32)&matrix, 3, 0, point);
@@ -619,12 +619,12 @@ s32 func_800F3344(void *arg0, s32 arg1, s8 arg2, s32 arg3) {
     if (temp_v0 != NULL) {
         temp_f26 = D_80074ED4;
         temp_v0->value28 = arg2;
-        temp_f20 = func_800F3AE0(temp_s0);
+        temp_f20 = angleSin(temp_s0);
         temp_f24 = 3e+01f;
         temp_f22 = 0.8f;
         temp_v0->value18 = (f32) (temp_f20 * temp_f24 * (func_800F3880(temp_f26) + temp_f22));
         temp_v0->value1C = (f32) ((func_800F3880(0.2f) + 0.9f) * 1e+01f);
-        temp_f20_2 = func_800F3B40(temp_s0);
+        temp_f20_2 = angleCos(temp_s0);
         temp_v0->value20 = (f32) (temp_f20_2 * temp_f24 * (func_800F3880(temp_f26) + temp_f22));
         temp_v0->value0C = (f32) arg0Record->value00;
         temp_v0->value10 = (f32) arg0Record->value04;

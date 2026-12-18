@@ -26,9 +26,9 @@ void func_8007AD2C(void) {
             var_s0 = 0x1A;
         }
         if (var_s0 < D_80125788) {
-            func_800862E8();
+            viewDistanceStepUp();
         } else {
-            func_800862B4();
+            viewDistanceStepDown();
         }
     } else {
         D_801257B4 += 1;
@@ -46,11 +46,11 @@ void func_8007AD2C(void) {
               /* size 0x0 */
 
 
-s32 func_8007B1DC(void) {
+s32 gameGetTick(void) {
     return D_801B4AA8;
 }
 
-s32 func_8007B1EC(f32 arg0) {
+s32 gameSecondsToTicks(f32 arg0) {
     return (s32) (arg0 * D_800710FC);
 }
 
@@ -59,7 +59,7 @@ INCLUDE_RODATA("span_1000", D_80071100);
 INCLUDE_DATA("span_1000", D_80071104);
 #include "game/sys_80076000.h"
 
-f32 func_8007B208(s32 *r, s32 value) {
+f32 rangeFraction(s32 *r, s32 value) {
     s32 len = r[1] - r[0];
     value -= r[0];
     if (value >= len) return D_80071100;
@@ -325,7 +325,7 @@ s32 func_800803A4();
 s32 func_800805DC();
 s32 func_80081A50(void);
 s32 func_80081AD0(s32, void *);
-s32 func_8008B66C();
+s32 effectNotifyAllLists();
 s32 func_8008B9E8();
 s32 func_800A0380();
 s32 func_800A3070();
@@ -495,7 +495,7 @@ loop_23:
             }
         }
         var_s3 = 0;
-        func_8008B66C();
+        effectNotifyAllLists();
         do {
             temp_s1_2 = var_s3 & 0xFFFF;
             temp_v0_4 = playerGetRecord(temp_s1_2);

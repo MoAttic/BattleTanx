@@ -100,7 +100,7 @@ extern s32 D_auto_801256F0;
 extern s32 D_auto_80125ED4;
 extern u8 D_auto_80125EC3;
 
-s32 func_80078680(void *, s32 *);
+s32 cameraSetEyeOffsetBlended(void *, s32 *);
 s32 func_8008D660(f32 *, f32 *, f32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_8008E29C(f32 *, f32 *, f32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800A4D34(void *, s32);

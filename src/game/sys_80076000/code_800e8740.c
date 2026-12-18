@@ -32,7 +32,7 @@ INCLUDE_RODATA("span_1000", D_80074814);
 #include <ultra64.h>
 
 void func_800E8768(DmaRegion *arg0) {
-    func_8007B208(arg0->flags + 0x198, func_8007B1DC());
+    rangeFraction(arg0->flags + 0x198, gameGetTick());
 }
 
 #include "game/mapped_data.h"

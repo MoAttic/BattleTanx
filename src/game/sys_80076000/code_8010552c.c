@@ -21,7 +21,7 @@ void func_8010555C(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     D_803B75A7 = arg3;
 }
 
-void func_80105584(int *context, void *text)
+void textDrawString(int *context, void *text)
 {
     u8 *cursor = text;
     u8 ch;

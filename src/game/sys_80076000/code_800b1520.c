@@ -106,7 +106,7 @@ block_51:
         D_80327728 = (osGetTime() * 1000000ULL / D_80145DA0) + 0xB71B00ULL;
         func_80079BD4();
         func_80079BB4(0xE);
-        func_80079BF4((s32) (s16) (D_80125794 << 0xC));
+        musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
         } else {
             func_8010698C(&D_803276D4);
@@ -149,7 +149,7 @@ block_78:
         D_80327758 = (osGetTime() * 1000000ULL / D_80145DA0);
         func_80079BD4();
         func_80079BB4(0xD);
-        func_80079BF4((s32) (s16) (D_80125794 << 0xC));
+        musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
         } else {
             func_800AD340();
@@ -224,7 +224,7 @@ block_111:
         D_80327B22 = 1;
         func_80079BD4();
         func_80079BB4(8);
-        func_80079BF4((s32) (s16) (D_80125794 << 0xC));
+        musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
         } else {
             if (D_80327778 < now) {
@@ -245,7 +245,7 @@ block_111:
                 ratio = magnitude / 3000000.0f;
                 D_80327734 = (s32) (ratio * 255.0f);
                 ratio = (f32) (1.0 - (f64) ratio);
-                func_80079BF4((s32) (s16) (s32) (ratio * (f32) (D_80125794 << 0xC)));
+                musicSetVolume((s32) (s16) (s32) (ratio * (f32) (D_80125794 << 0xC)));
             }
             func_800AD828();
             return;
@@ -383,7 +383,7 @@ block_111:
             }
             func_80079BD4();
             func_80079BB4(0xD);
-            func_80079BF4((s32) (s16) (D_80125794 << 0xC));
+            musicSetVolume((s32) (s16) (D_80125794 << 0xC));
             return;
         }
         if (D_80327828 < now) {
@@ -528,7 +528,7 @@ block_298:
         D_803278D8 = 0;
         func_80079BD4();
         func_80079BB4(8);
-        func_80079BF4((s32) (s16) (D_80125794 << 0xC));
+        musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
         } else {
             if (D_803278B0 < now) {
@@ -539,7 +539,7 @@ block_298:
                 fade = ratio * 255.0f;
                 D_803278BB = (u8) fade;
                 ratio = (f32) (1.0 - (f64) ratio);
-                func_80079BF4((s32) (s16) (s32) (ratio * (f32) (D_80125794 << 0xC)));
+                musicSetVolume((s32) (s16) (s32) (ratio * (f32) (D_80125794 << 0xC)));
             }
             if (D_80327898 < now) {
                 D_803278B8 = 0xFF;
@@ -645,7 +645,7 @@ block_370:
         D_803279E9 = 1;
         func_80079BD4();
         func_80079BB4(0xF);
-        func_80079BF4((s32) (s16) (D_80125794 << 0xC));
+        musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
         } else {
             if (D_80327940 < now) {
@@ -856,7 +856,7 @@ block_547:
                 ratio = magnitude / 3000000.0f;
                 D_80327A0C = (s32) (ratio * 255.0f);
                 ratio = (f32) (1.0 - (f64) ratio);
-                func_80079BF4((s32) (s16) (s32) (ratio * (f32) (D_80125794 << 0xC)));
+                musicSetVolume((s32) (s16) (s32) (ratio * (f32) (D_80125794 << 0xC)));
             }
             if (D_80327A20 < now) {
                 D_80327A08 = 1;

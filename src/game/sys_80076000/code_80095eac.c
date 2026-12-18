@@ -38,7 +38,7 @@ s32 func_80095F30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 var_v0_5;
     void *temp_v0;
 
-    temp_v0 = &func_800821C0()->views[arg5];
+    temp_v0 = &sceneGet()->views[arg5];
     temp_f4 = (s32) (*(f32 *)((u8 *)(temp_v0) + 0x24));
     temp_f0 = (s32) (*(f32 *)((u8 *)(temp_v0) + 0x20));
     if (temp_f4 < arg0) {
@@ -170,7 +170,7 @@ s32 func_800962B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     s32 var_v0_5;
     void *temp_v0;
 
-    temp_v0 = &func_800821C0()->views[arg5];
+    temp_v0 = &sceneGet()->views[arg5];
     temp_f4 = (s32) (*(f32 *)((u8 *)(temp_v0) + 0x24));
     temp_f0 = (s32) (*(f32 *)((u8 *)(temp_v0) + 0x20));
     if (temp_f4 < arg0) {

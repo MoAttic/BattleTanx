@@ -355,8 +355,8 @@ void func_8010B740(Unknown8010B740Part1 *rect, Unknown8010B740 *out) {
     s32 first;
     s32 i;
 
-    s = -func_800F3AE0(rect->value10);
-    c = func_800F3B40(rect->value10);
+    s = -angleSin(rect->value10);
+    c = angleCos(rect->value10);
     corners[0].value04 = c * rect->value06 - s * rect->value0A + rect->value02;
     corners[0].value00 = s * rect->value06 + c * rect->value0A + rect->value04;
     corners[1].value04 = c * rect->value06 - s * rect->value0C + rect->value02;
@@ -392,8 +392,8 @@ u8 func_8010B9C8(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4
     bounds[3] = other->values[5];
     x = body->values[1] - other->values[1];
     z = body->values[2] - other->values[2];
-    c = func_800F3B40((u16)other->values[8]);
-    s = func_800F3AE0((u16)other->values[8]);
+    c = angleCos((u16)other->values[8]);
+    s = angleSin((u16)other->values[8]);
     rect.value02 = c * x - s * z;
     rect.value04 = s * x + c * z;
     rect.value10 = body->values[8] - other->values[8];
@@ -401,8 +401,8 @@ u8 func_8010B9C8(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4
     rect.value08 = body->values[4];
     rect.value0A = body->values[5];
     rect.value0C = body->values[6];
-    s = func_800F3AE0((u16)other->values[8]);
-    c = func_800F3B40((u16)other->values[8]);
+    s = angleSin((u16)other->values[8]);
+    c = angleCos((u16)other->values[8]);
     local[1] = c * delta[1] - s * delta[0];
     local[0] = s * delta[1] + c * delta[0];
     func_8010B740(&rect, corners);

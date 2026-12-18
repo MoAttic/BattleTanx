@@ -56,7 +56,7 @@ void func_80090F94(void *object) {
             }
         }
         func_800A7744(matrix.value00, (*(s32 *)((u8 *)(effect) + 0x10)), 0, (*(s32 *)((u8 *)(effect) + 0xC)), (s32) (*(u16 *)((u8 *)(effect) + 0x14)));
-        func_80084B90(func_800821C0(), D_auto_802D5A30[D_auto_80125CE0[(*(s32 *)((u8 *)(effect) + 0x18))]], matrix.value00, 3, 0, effect + 0xC, (s32) (*(u8 *)((u8 *)(effect) + 0x30)));
+        func_80084B90(sceneGet(), D_auto_802D5A30[D_auto_80125CE0[(*(s32 *)((u8 *)(effect) + 0x18))]], matrix.value00, 3, 0, effect + 0xC, (s32) (*(u8 *)((u8 *)(effect) + 0x30)));
     }
 }
 

@@ -73,7 +73,7 @@ s32 func_800C3EA4(s32 arg0, s16 arg1) {
     s32 temp_v0;
 
     temp_v0 = func_800796F0(arg0, 0);
-    func_800799D0(temp_v0, (s32) arg1);
+    soundSetVolume(temp_v0, (s32) arg1);
     return temp_v0;
 }
 
@@ -225,7 +225,7 @@ block_8:
         D_auto_80327E84 = (u32)temp_ret_12;
         D_80327E8C = 0xFF;
         func_80079BB4(0xD);
-        func_80079BF4((s32) (s16) (D_80125794 << 0xC));
+        musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
     case 1:
         if ((u32) D_80327E68 >= temp_s0) {
@@ -241,7 +241,7 @@ block_8:
                     D_80327E88 = 2;
                     D_80327E8E = 0xFF;
                     func_80079BB4(6);
-                    func_80079BF4((s32) (s16) (D_80125794 << 0xC));
+                    musicSetVolume((s32) (s16) (D_80125794 << 0xC));
                 }
                 func_800C4090();
                 return;

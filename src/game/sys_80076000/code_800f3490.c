@@ -65,7 +65,7 @@ void func_800F3490(GrenadeEffect *e, s32 *status)
         e->ignore = 0;
         e->spin = -e->spin;
         if (e->vy > 5.0f) {
-            func_80079A5C(func_80085B4C(0x1A, e->x, e->z), 2.0f);
+            soundSetPitch(func_80085B4C(0x1A, e->x, e->z), 2.0f);
         }
     } else {
         e->x = next[0];
@@ -87,15 +87,15 @@ void func_800F3770(void *arg0) {
 
     matrix = D_80074E90;
     scale = D_80074F0C;
-    sine = func_800F3AE0((*(u16 *)((u8 *)(arg0) + 0x26))) * scale;
-    cosine = func_800F3B40((*(u16 *)((u8 *)(arg0) + 0x26))) * scale;
+    sine = angleSin((*(u16 *)((u8 *)(arg0) + 0x26))) * scale;
+    cosine = angleCos((*(u16 *)((u8 *)(arg0) + 0x26))) * scale;
     func_800A76A0(matrix.m, arg0 + 0xC);
     matrix.m[5] = scale;
     matrix.m[8] = sine;
     matrix.m[2] = -sine;
     matrix.m[0] = cosine;
     matrix.m[10] = cosine;
-    scene = (s32)func_800821C0();
+    scene = (s32)sceneGet();
     point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
     point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
     func_80084A74(scene, D_auto_802D5A7A, (s32)&matrix, 3, 0, point);

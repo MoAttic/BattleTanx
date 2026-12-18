@@ -26,5 +26,5 @@ struct Unknown800A4D1C {
     int countdown;
 };
 
-void func_80078680(AttachedCamera *camera, Vec3f *offset);
+void cameraSetEyeOffsetBlended(AttachedCamera *camera, Vec3f *offset);
 

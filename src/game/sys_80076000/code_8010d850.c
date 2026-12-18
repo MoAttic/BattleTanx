@@ -93,7 +93,7 @@ void func_8010D9B0(EffectKind1D *effect) {
     matrix = D_auto_800755D0;
     if (effect->startTick == 0) {
         func_800A7744(matrix.value00, *(s32 *)&effect->center.x, 0, *(s32 *)&effect->center.z, 0);
-        func_80084CC4(func_800821C0(), D_auto_802D5ACA, matrix.value00, NULL, 3,
+        func_80084CC4(sceneGet(), D_auto_802D5ACA, matrix.value00, NULL, 3,
                       (D_801B4AA8 / 8) % 2, &effect->center.z, D_80075614);
     }
 }

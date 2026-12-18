@@ -37,14 +37,14 @@ s32 aiSetRailSpeed(struct ResetState *context) {
     return -1;
 }
 
-s32 func_800E70B0(struct ResetState *context) {
+s32 aiOpCopyFlag(struct ResetState *context) {
     u8 *owner = context->owner;
 
     owner[0x1A4] = owner[0x1A5];
     return -1;
 }
 
-s32 func_800E70C4(struct ResetState *context) {
+s32 aiOpCopyFlagInverted(struct ResetState *context) {
     u8 *owner = context->owner;
 
     owner[0x1A4] = !owner[0x1A5];
@@ -53,11 +53,11 @@ s32 func_800E70C4(struct ResetState *context) {
 s32 func_800E70DC(struct ResetState *context) {
     s32 start = (s32)context->params[0];
     s32 range = (s32)context->params[1] - start;
-    s32 first = start + func_8007B1DC();
+    s32 first = start + gameGetTick();
     f32 offset = (f32)range * func_800F3880(D_800746DC);
 
     ((PlayerRecord *)context->owner)->timerRange[0] = first;
-    ((PlayerRecord *)context->owner)->timerRange[1] = first + func_8007B1EC(offset);
+    ((PlayerRecord *)context->owner)->timerRange[1] = first + gameSecondsToTicks(offset);
     return -1;
 }
 #ifdef NON_MATCHING
@@ -160,14 +160,14 @@ s32 func_800E7360(struct ResetState *arg0) {
 }
 
 
-s32 func_800E7380(struct ResetState *context) {
+s32 aiOpSetSelectionFlag(struct ResetState *context) {
     u8 *state = context->selection;
 
     state[0x2BA] = 1;
     return -1;
 }
 
-s32 func_800E7394(struct ResetState *context) {
+s32 aiOpClearSelectionFlag(struct ResetState *context) {
     u8 *state = context->selection;
 
     state[0x2BA] = 0;
@@ -192,9 +192,9 @@ s32 func_800E73BC(struct ResetState *arg0) {
     return -1;
 }
 
-s32 func_800E73E0(struct ResetState *context) {
+s32 aiOpSetDeadline(struct ResetState *context) {
     f32 amount = context->params[0];
-    s32 now = func_8007B1DC();
+    s32 now = gameGetTick();
     s32 delay = (amount * D_800746E8) / D_800746EC;
     CombatUnit *unit = context->unit;
     unit->deadline = now + delay;

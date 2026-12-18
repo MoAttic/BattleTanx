@@ -958,7 +958,7 @@ s32 func_80085B4C(s32 soundId, f32 x, f32 z) {
         return -1;
     }
     temp_v0 = func_800796F0(soundId, 0);
-    func_800799D0(temp_v0, (s16) (s32) (var_f20 * 28672.0f));
+    soundSetVolume(temp_v0, (s16) (s32) (var_f20 * 28672.0f));
     return temp_v0;
 }
 
@@ -994,7 +994,7 @@ void func_80085C68(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
         } while (var_a0 < temp_v0);
     }
     if (0.2 < (f64) var_f20) {
-        func_800799D0(func_800796F0(arg0, 0), (s16) (s32) (arg3 * var_f20 * 28672.0f));
+        soundSetVolume(func_800796F0(arg0, 0), (s16) (s32) (arg3 * var_f20 * 28672.0f));
     }
 }
 #else
@@ -1021,7 +1021,7 @@ s32 func_80085D84(f32 arg0, f32 arg1) {
     return var_v0;
 }
 
-void func_80085DE4(s32 arg0) {
+void sceneMarkModelRef(s32 arg0) {
     u8 *ref;
 
     if (arg0 != -1) {
@@ -1036,7 +1036,7 @@ void func_80085E18(void) {
     for (i = 0; i < 36; i++) {
         if (i < 4 || (i >= 6 && i < 10) || i == 14 ||
             (i >= 16 && i < 24) || i >= 28) {
-            func_80085DE4(D_auto_802D5A46[i]);
+            sceneMarkModelRef(D_auto_802D5A46[i]);
         }
     }
 }
@@ -1044,7 +1044,7 @@ void func_80085E18(void) {
 INCLUDE_ASM("span_1000", func_80085E18);
 #endif
 #include "game/sys_80076000.h"
-void func_800862B4(void)
+void viewDistanceStepDown(void)
 {
     s32 value = viewDistance;
     if (value >= 1801) {
@@ -1053,8 +1053,8 @@ void func_800862B4(void)
     }
 }
 
-void func_800862E8(void) {
-    if (viewDistance < func_80086AE8()) {
+void viewDistanceStepUp(void) {
+    if (viewDistance < viewDistanceLimit()) {
         viewDistance += 50;
         D_801C9174 = viewDistance * viewDistance;
     }

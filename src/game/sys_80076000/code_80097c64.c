@@ -655,7 +655,7 @@ block_163:
                     if (func_800E3460(arg0) == 0) {
                         func_800A4D34(temp_s0, temp_v0_2);
                         temp_s0_2 = &temp_s0->camera;
-                        func_80078680(temp_s0_2, &D_auto_801256F0);
+                        cameraSetEyeOffsetBlended(temp_s0_2, &D_auto_801256F0);
                         func_800786B0(temp_s0_2, temp_v0_2 + 0x28);
                     }
                 }
@@ -1021,7 +1021,7 @@ void func_80099CD8(CombatUnit *unit, s32 sound) {
     if (!unit->value464 && unit->value3B4 > D_800723B0 && func_800E3470(unit)) {
         handle = func_800796F0(sound, 0);
         if (unit->value3B4 < D_auto_800723B8) {
-            func_800799D0(handle, (s16)((unit->value3B4 + unit->value3B4) * D_auto_800723BC));
+            soundSetVolume(handle, (s16)((unit->value3B4 + unit->value3B4) * D_auto_800723BC));
         }
         unit->value464 = 32;
     }
@@ -1395,19 +1395,19 @@ void func_8009C8C8(void *arg0, f32 arg1, f32 arg2, s32 arg3) {
         var_a0 = (s32) temp_f2_2;
     }
     temp_f4 = arg0Record->value34 * 182.04445f;
-    temp_f22 = func_800F3AE0(var_a0 & 0xFFFF);
+    temp_f22 = angleSin(var_a0 & 0xFFFF);
     if (!(2.1474836e+09f <= temp_f4)) {
         var_a0_2 = (s32) temp_f4;
     } else {
         var_a0_2 = (s32) (temp_f4 - 2.1474836e+09f) | 0x80000000;
     }
-    temp_f2_3 = ((temp_f22 * (arg1 - arg0Record->value24)) + (func_800F3B40(var_a0_2 & 0xFFFF) * (arg2 - arg0Record->value2C))) * 13.0f;
+    temp_f2_3 = ((temp_f22 * (arg1 - arg0Record->value24)) + (angleCos(var_a0_2 & 0xFFFF) * (arg2 - arg0Record->value2C))) * 13.0f;
     temp_f0 = var_f20 * 0.0055555557f;
     arg0Record->value404 = (s8) (s32) (temp_f2_3 + temp_f0);
     arg0Record->value405 = (s8) (s32) (temp_f2_3 - temp_f0);
 }
 
-s32 func_80079A5C(s32, f32);
+s32 soundSetPitch(s32, f32);
 s32 func_800EC738(u16);
 
 void func_8009CA6C(CombatUnit *arg0, void *arg1) {
@@ -1494,13 +1494,13 @@ void func_8009CA6C(CombatUnit *arg0, void *arg1) {
             var_a0 = (s32) temp_f2_2;
         }
         temp_f4 = arg0->heading * D_auto_80072758;
-        temp_f22 = func_800F3AE0(var_a0 & 0xFFFF);
+        temp_f22 = angleSin(var_a0 & 0xFFFF);
         if (!(D_auto_8007275C <= temp_f4)) {
             var_a0_2 = (s32) temp_f4;
         } else {
             var_a0_2 = (s32) (temp_f4 - D_auto_8007275C) | 0x80000000;
         }
-        temp_f2_3 = ((temp_f22 * (temp_f24 - arg0->position[0])) + (func_800F3B40(var_a0_2 & 0xFFFF) * (temp_f26 - arg0->position[2]))) * D_auto_80072760;
+        temp_f2_3 = ((temp_f22 * (temp_f24 - arg0->position[0])) + (angleCos(var_a0_2 & 0xFFFF) * (temp_f26 - arg0->position[2]))) * D_auto_80072760;
         temp_f0 = var_f20 * D_auto_80072764;
         arg0->value404 = (u8) (s32) (temp_f2_3 + temp_f0);
         arg0->value405 = (u8) (s32) (temp_f2_3 - temp_f0);
@@ -1577,7 +1577,7 @@ block_43:
                         temp_f2_5 = arg0->value3B4;
                         temp_a0 = func_800796F0(0x11, 0);
                         if (temp_f2_5 < D_auto_80072790) {
-                            func_800799D0(temp_a0, (s16) (s32) (2.0f * temp_f2_5 * D_auto_80072794));
+                            soundSetVolume(temp_a0, (s16) (s32) (2.0f * temp_f2_5 * D_auto_80072794));
                         }
                         arg0->value464 = 0x20;
                     }
@@ -1696,13 +1696,13 @@ block_87:
             if (arg0->value458 == -1) {
                 arg0->value458 = func_800796F0(0x10, 1);
             }
-            func_80079A5C(arg0->value458, arg0->value3B4 + D_auto_800727EC);
-            func_800799D0(arg0->value458, 0x3800);
+            soundSetPitch(arg0->value458, arg0->value3B4 + D_auto_800727EC);
+            soundSetVolume(arg0->value458, 0x3800);
             if (D_auto_800727F0 < (f64) arg0->value3B4) {
                 if (arg0->value45C == -1) {
                     arg0->value45C = func_800796F0(0x12, 1);
                 }
-                func_800799D0(arg0->value45C, (s16) (s32) (2.0f * (arg0->value3B4 - D_auto_800727F8) * D_auto_800727FC));
+                soundSetVolume(arg0->value45C, (s16) (s32) (2.0f * (arg0->value3B4 - D_auto_800727F8) * D_auto_800727FC));
                 return;
             }
             temp_a0_2 = arg0->value45C;
@@ -1736,7 +1736,7 @@ void func_8009D4B4(void *arg0) {
 }
 
 #ifdef NON_MATCHING
-Scene *func_800821C0(u32);
+Scene *sceneGet(u32);
 s32 func_800830DC(Scene *, s16, s32 *, f32, f32, s32, s32, s32, s32, s32);
 #include "game/scene_resources.h"
 
@@ -1840,7 +1840,7 @@ void func_8009D4DC(void *member) {
     local.sp38 = (*(f32 *)((u8 *)(member) + 0x2C)) + D_80072884;
     local.sp44 = (*(f32 *)((u8 *)(member) + 0x24)) + D_80072884;
     local.sp40 = (*(f32 *)((u8 *)(member) + 0x2C)) - D_80072884;
-    temp_v0 = func_800821C0(D_801B4AA0);
+    temp_v0 = sceneGet(D_801B4AA0);
     var_fp = func_80084778(temp_v0, &local.sp28);
     (*(s8 *)((u8 *)(member) + 0x370)) = var_fp;
     if (((*(s32 *)((u8 *)(member) + 0xC)) != 0) && (((*(void **)((u8 *)(member) + 0x98)) == NULL) || ((*(s32 *)((u8 *)(member) + 0x10)) != 0))) {

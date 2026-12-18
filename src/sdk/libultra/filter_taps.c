@@ -7,27 +7,6 @@
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
-void audioSetFilterTaps(DelayFilter *filter) {
-    s16 cutoff = filter->cutoff;
-    s32 scaled = cutoff * 16384;
-    s16 pole = scaled >> 15;
-    s32 i;
-    f64 ratio, power;
-
-    filter->gain = 0x4000 - pole;
-    filter->flags = 1;
-    for (i = 0; i < 8; i++) {
-        filter->coefficients[i] = 0;
-    }
-    filter->coefficients[i++] = pole;
-    ratio = pole / 16384.0;
-    power = ratio;
-    for (; i < 16; i++) {
-        power *= ratio;
-        filter->coefficients[i] = (s32)(power * 16384.0);
-    }
-}
-
 #include "sdk/audio_data.h"
 
 #include "sdk/delay_line.h"
@@ -96,6 +75,5 @@ void func_8011E750(FilterState *filter, void *config, void *heap) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", audioSetFilterTaps);
 INCLUDE_ASM("span_1000", func_8011E750);
 #endif

@@ -10,9 +10,9 @@
 #include <ultra64.h>
 #include "span_1000/code_8007963c.h"
 #include "span_1000/code_80077930.h"
-/* func_80079A5C -- unless the handle is -1, sets it and then the float value on the object D_80150380 holds. */
+/* soundSetPitch -- unless the handle is -1, sets it and then the float value on the object D_80150380 holds. */
 
-void func_80079A5C(int a, float b) {
+void soundSetPitch(int a, float b) {
     if (a != -1) {
         soundPlayerSelectSlot(D_80150380, a);
         soundPlayerSetPitch(D_80150380, b);

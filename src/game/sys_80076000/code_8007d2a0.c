@@ -29,7 +29,7 @@ void func_8007D2A0(u32 id) {
     }
     if (transition != -1) {
         func_80079BB4(transition);
-        func_80079BF4((D_80125794 << 28) >> 16);
+        musicSetVolume((D_80125794 << 28) >> 16);
     } else {
         func_80079BD4();
     }

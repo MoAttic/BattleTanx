@@ -31,7 +31,7 @@ void func_800EDE64(OffsetEffect *effect) {
     commands[2] = 0xFB000000;
     commands[3] = ((u32)env[0] << 24) | ((u32)env[1] << 16) | ((u32)env[2] << 8) | env[3];
 
-    scene = func_800821C0();
+    scene = sceneGet();
     scale = item->size * 0.8f;
     func_80084F90(scene, D_auto_802D5A7C, &item->position, 0,
                   scale, scale, item->angle, (Gfx *)commands, 2, scale);

@@ -35,7 +35,7 @@ void func_8010BEFC(EffectKind2B *effect, s32 *result)
 
 INCLUDE_DATA("span_1000", D_80075520);
 #ifdef NON_MATCHING
-s32 func_800821C0(s32, s32, s32 *, s32 *);
+s32 sceneGet(s32, s32, s32 *, s32 *);
 s32 func_8008332C(s32, s32, f32, f32);
 s32 func_800A77D4(s32 *, f32, s32, s32, f32, f32);
 #include "game/display_state.h"
@@ -106,7 +106,7 @@ void func_8010BFDC(Unknown8010CAE8 *obj) {
     var_f20 = D_80075564;
     var_s1 = 0xFF;
     temp_v1 = (*(u8 *)((u8 *)(obj) + 0x30));
-    temp_fp = func_800821C0(temp_a0, temp_a1, var_a2, var_a3);
+    temp_fp = sceneGet(temp_a0, temp_a1, var_a2, var_a3);
     switch (temp_v1) {
     case 0:
         temp_v0 = (*(u16 *)((u8 *)(obj) + 0x32));

@@ -494,7 +494,7 @@ block_27:
         D_auto_80327D9C = (u32)temp_ret_4;
         func_80079BD4();
         func_80079BB4(7);
-        func_80079BF4((s32) (s16) (D_80125794 << 0xC));
+        musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
     case 1:
         if (((u32) D_auto_80327D98 < temp_s2) || ((temp_s2 == D_auto_80327D98) && ((u32) D_auto_80327D9C < temp_s3)) || ((u8) D_80327E31 != 0)) {
@@ -611,7 +611,7 @@ block_61:
         D_80327D64 = var_a0;
         func_80079BD4();
         func_80079BB4(8);
-        func_80079BF4((s32) (s16) (D_80125794 << 0xC));
+        musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         if (D_80327E40 != -1) {
 block_102:
             func_800798C0(D_80327E40);

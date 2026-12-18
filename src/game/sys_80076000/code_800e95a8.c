@@ -12,7 +12,7 @@
 #include "shared/bt_unit.h"
 f32 func_800E95A8(s32 startTime)
 {
-    s32 elapsed = func_8007B1DC() - startTime;
+    s32 elapsed = gameGetTick() - startTime;
     if (elapsed >= 9000) {
         return D_80074890;
     }
@@ -22,7 +22,7 @@ f32 func_800E95A8(s32 startTime)
 f32 func_800E9600(struct ResetState *context) {
     CombatUnit *unit = context->unit;
     s32 start = unit->startTick;
-    s32 elapsed = func_8007B1DC() - start;
+    s32 elapsed = gameGetTick() - start;
     if (elapsed >= 9000) return D_80074898;
     return (f32)elapsed / D_80074894;
 }
@@ -30,7 +30,7 @@ f32 func_800E9600(struct ResetState *context) {
 f32 aiScoreElapsedTicks(struct ResetState *context) {
     CombatUnit *unit = context->unit;
     s32 start = unit->reserved368;
-    s32 elapsed = func_8007B1DC() - start;
+    s32 elapsed = gameGetTick() - start;
 
     if (elapsed >= 9000) {
         return D_auto_800748A0;
@@ -44,7 +44,7 @@ f32 aiScoreDeadline(struct ResetState *context) {
     if (!deadline) {
         return 0.0f;
     } else {
-        s32 now = func_8007B1DC();
+        s32 now = gameGetTick();
         f32 score = D_800748A4;
 
         if (now >= deadline) {

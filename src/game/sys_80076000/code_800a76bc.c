@@ -30,8 +30,8 @@ void func_800A76BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0Record->value30 = arg1;
     arg0Record->value38 = arg2;
     if (temp_s1 != 0) {
-        temp_f20 = func_800F3B40(temp_s1);
-        temp_f0 = func_800F3AE0(temp_s1);
+        temp_f20 = angleCos(temp_s1);
+        temp_f0 = angleSin(temp_s1);
         arg0Record->value20 = temp_f0;
         arg0Record->value00 = temp_f20;
         arg0Record->value28 = temp_f20;
@@ -70,8 +70,8 @@ void func_800A7744(void *target, s32 value14, f32 height, s32 value10, u16 flags
     temp_s1 = flags & 0xFFFF;
     targetRecord->value38 = value10;
     if (temp_s1 != 0) {
-        temp_f20 = func_800F3B40(temp_s1);
-        temp_f0 = func_800F3AE0(temp_s1);
+        temp_f20 = angleCos(temp_s1);
+        temp_f0 = angleSin(temp_s1);
         targetRecord->value20 = temp_f0;
         targetRecord->value00 = temp_f20;
         targetRecord->value28 = temp_f20;
@@ -99,12 +99,12 @@ void func_800A77D4(f32 matrix[4][4], f32 x, f32 y, f32 z, f32 sine, f32 cosine) 
 #include <ultra64.h>
 
 void func_800A7800(f32 matrix[4][4], u16 yaw, u16 pitch, u16 roll) {
-    f32 sinRoll = func_800F3AE0(roll);
-    f32 cosRoll = func_800F3B40(roll);
-    f32 sinPitch = func_800F3AE0(pitch);
-    f32 cosPitch = func_800F3B40(pitch);
-    f32 sinYaw = func_800F3AE0(yaw);
-    f32 cosYaw = func_800F3B40(yaw);
+    f32 sinRoll = angleSin(roll);
+    f32 cosRoll = angleCos(roll);
+    f32 sinPitch = angleSin(pitch);
+    f32 cosPitch = angleCos(pitch);
+    f32 sinYaw = angleSin(yaw);
+    f32 cosYaw = angleCos(yaw);
 
     matrix[0][0] = cosPitch * cosYaw;
     matrix[0][1] = cosPitch * sinYaw;

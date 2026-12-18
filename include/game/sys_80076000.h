@@ -71,8 +71,8 @@ extern u64 D_801257A8;
 extern s32 D_801257B4;
 extern s32 D_80125788;
 extern s32 func_8007C6D8(void);
-extern void func_800862E8(void);
-extern void func_800862B4(void);
+extern void viewDistanceStepUp(void);
+extern void viewDistanceStepDown(void);
 extern s32 D_8012578C;
 extern u64 D_801257A0;
 extern f32 D_801257B0;
@@ -100,7 +100,7 @@ extern s32 D_802DF570[];
 extern TextureTable D_8013227C[];
 
 
-extern void func_800799D0(s32 id, s16 volume);
+extern void soundSetVolume(s32 id, s16 volume);
 
 extern u8 D_80327B50;
 extern u8 D_80327C0F;
@@ -133,11 +133,11 @@ extern s32 func_800E6FD8(struct ResetState *);
 extern void aiPushParam(Unknown800E9A00 *context, f32 value);
 extern s32 aiSetRailSpeed(struct ResetState *);
 
-extern s32 func_800E70C4(struct ResetState *context);
+extern s32 aiOpCopyFlagInverted(struct ResetState *context);
 
 s32 aiSetStatusTicks(struct ResetState *context);
 s32 func_800E6AAC(struct ResetState *context);
-extern s32 func_800E7394(struct ResetState *context);
+extern s32 aiOpClearSelectionFlag(struct ResetState *context);
 
 extern s8 D_8032900F;
 
@@ -145,7 +145,7 @@ s32 func_800E7168(struct ResetState *context, s32 action);
 
 extern s32 func_800E6BF0(struct ResetState *);
 
-extern s32 func_800E70B0(struct ResetState *context);
+extern s32 aiOpCopyFlag(struct ResetState *context);
 
 extern s32 D_80137908;
 
@@ -442,7 +442,7 @@ extern f32 D_80074F18;
 
 int func_800E3470(struct CombatUnit *unit);
 
-s32 func_80079D58();
+s32 musicStop();
 
 f32 func_800E9318();
 extern f32 D_8007486C;
@@ -485,7 +485,7 @@ extern s32 D_80135DDC;
 
 extern s32 D_80135DB4;
 
-void func_80105584(int * arg0, void * arg1);
+void textDrawString(int * arg0, void * arg1);
 #include "shared/bt_gfx.h"
 extern Gfx *D_8037A174;
 extern s32 D_80073DB0;
@@ -549,7 +549,7 @@ s32 func_800E3980(void *, s16, u16, s32);
 
 void func_80107170(s32);
 
-f32 func_8007B208(s32 *r, s32 value);
+f32 rangeFraction(s32 *r, s32 value);
 
 extern void func_8010CB4C(Unknown8009F34C *record, s32 enabled);
 
@@ -901,7 +901,7 @@ extern void func_8011CBB0(void *sound, s16 volume);
 
 extern s32 D_801C9174;
 
-extern s16 func_80086AE8(void);
+extern s16 viewDistanceLimit(void);
 
 u16 func_800E2820(f32 *from, f32 *to);
 
@@ -1175,7 +1175,7 @@ s32 func_800DD544(unsigned char *code, s32 *level, s32 *stage, s32 *score, s32 *
 
 extern char D_80071560[];
 extern char D_80071564[];
-char *func_80086378(s32 value, s32 digits, char *out);
+char *formatZeroPadded(s32 value, s32 digits, char *out);
 
 extern u8 D_802DF360[];
 extern void *D_802DF380[];
@@ -1230,7 +1230,7 @@ void func_800F3490(GrenadeEffect *e, s32 *status);
 s32 func_800E7320(struct ResetState *context);
 s32 func_800E7340(struct ResetState *context);
 s32 func_800E7360(struct ResetState *context);
-s32 func_800E7380(struct ResetState *context);
+s32 aiOpSetSelectionFlag(struct ResetState *context);
 
 s32 func_800EB2CC(struct ResetState *arg0);
 
@@ -1273,7 +1273,7 @@ s32 func_800E6A78(struct ResetState *);
 s32 func_800E6BBC(struct ResetState *);
 s32 func_800E70DC(struct ResetState *);
 s32 func_800E73A4(struct ResetState *);
-s32 func_800E73E0(struct ResetState *);
+s32 aiOpSetDeadline(struct ResetState *);
 s32 aiSetThresholdBelowHealth(struct ResetState *);
 s32 aiSetHealthThreshold(struct ResetState *);
 s32 aiSetMaxHealthThreshold(struct ResetState *);
@@ -1417,7 +1417,7 @@ void func_8008B48C(void);
 void func_8008B1F0(void);
 
 extern s16 D_802C13E0;
-void func_8008B030(EffectSlot *node);
+void effectFreeListPush(EffectSlot *node);
 
 extern s32 func_800E2D40(void *member);
 
@@ -1434,7 +1434,7 @@ extern s32 func_801181B0(OSPfs *pfs);
 extern DrawGroup *D_801C0840[][32];
 extern void func_8007E8EC(void *view, u16 perspNorm);
 extern void func_8007EB64(u32 address, s32 params);
-extern void func_8007EF64(u32 count, const Gfx *commands);
+extern void frameCopyCommands(u32 count, const Gfx *commands);
 void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms);
 
 void func_8008F040(Vec3f *position, s32 count, f32 scale, s32 arg3);

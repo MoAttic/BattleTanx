@@ -189,7 +189,7 @@ void func_800E5A70(void *arg0, s32 arg1) {
     Record800E5A70A *arg0Record = arg0;
     if (arg1 != 0) {
         aiSetParameter(arg0, 0x1002U, 1.0f);
-        arg0Record->value364 = func_8007B1DC();
+        arg0Record->value364 = gameGetTick();
     }
 }
 
@@ -244,7 +244,7 @@ void func_800E5AB0(void) {
             if (var_v1 != temp_v0_2->value358) {
                 if (var_v1 != 0) {
                     aiSetParameter(temp_v0_2, 0x1002U, 1.0f);
-                    temp_v0_2->value364 = func_8007B1DC();
+                    temp_v0_2->value364 = gameGetTick();
                     temp_v0_2->value358 = 1U;
                 } else {
                     temp_v0_2->value34C = NULL;
@@ -278,7 +278,7 @@ static inline void clearUnitPairing(UnitPairing *p) {
 }
 static inline void restartPairedUnit(CombatUnit *unit) {
     aiSetParameter(unit, 0x1002, 1.0f);
-    unit->startTick = func_8007B1DC();
+    unit->startTick = gameGetTick();
 }
 void func_800E5BA0(s32 arg0, s32 arg1) {
     s16 i;
@@ -576,11 +576,11 @@ clear:
                 goto finish;
 update:
                 if (unit->value36C == 0) {
-                    now = func_8007B1DC();
-                    unit->value36C = now + func_8007B1EC(D_800746B0);
+                    now = gameGetTick();
+                    unit->value36C = now + gameSecondsToTicks(D_800746B0);
                     goto finish;
                 }
-                if (unit->value36C < func_8007B1DC()) {
+                if (unit->value36C < gameGetTick()) {
                     func_800E4494(unit);
                 } else {
                     goto finish;
@@ -675,7 +675,7 @@ block_29:
                 if (var_v1 != (*(u8 *)((u8 *)(temp_v0_2) + 0x358))) {
                     if (var_v1 != 0) {
                         aiSetParameter(temp_v0_2, 0x1002U, 1.0f);
-                        (*(s32 *)((u8 *)(temp_v0_2) + 0x364)) = func_8007B1DC();
+                        (*(s32 *)((u8 *)(temp_v0_2) + 0x364)) = gameGetTick();
                         (*(u8 *)((u8 *)(temp_v0_2) + 0x358)) = 1U;
                     } else {
                         (*(void **)((u8 *)(temp_v0_2) + 0x34C)) = NULL;

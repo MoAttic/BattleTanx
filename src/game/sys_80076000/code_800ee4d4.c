@@ -36,7 +36,7 @@ s32 func_800EE4D4(void *source, u32 indexX, u32 yz) {
     effect->reserved[0] = 0;
     effect->reserved[1] = 0;
     effect->size = D_auto_80137940[effect->index]->initialSize;
-    effect->timer = effect->start = func_8007B1DC();
+    effect->timer = effect->start = gameGetTick();
     effect->elapsed = 0;
     effect->position = position[2];
     effect->position.x += (s16)indexX;
@@ -65,7 +65,7 @@ void func_800EE75C(PulseEffect *effect) {
     u32 period;
     u32 elapsed;
 
-    effect->timer = func_8007B1DC();
+    effect->timer = gameGetTick();
     effect->elapsed = effect->timer - effect->start;
     if (effect->countdown != 0) {
         effect->countdown--;
@@ -111,7 +111,7 @@ void func_800EE8B4(PulseEffect *effect) {
     func_800A841C(matrix.m, rotated.m, effect->angles[2]);
     point[0] = effect->position.z;
     point[1] = effect->position.x;
-    func_80084DF4((s32)func_800821C0(), D_auto_802D5ABE, (s32)&rotated, 0, 3, 0,
+    func_80084DF4((s32)sceneGet(), D_auto_802D5ABE, (s32)&rotated, 0, 3, 0,
                   (s32)commands, 2, point, D_auto_80074BDC);
 }
 #else

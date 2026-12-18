@@ -240,11 +240,11 @@ void func_800ABF1C(void) {
 }
 
 void func_800ABF40(void) {
-    func_800799D0(func_800796F0(0x26, 0), 0x4AAA);
+    soundSetVolume(func_800796F0(0x26, 0), 0x4AAA);
 }
 
 void func_800ABF70(void) {
-    func_800799D0(func_800796F0(0x26, 0), 0x6200);
+    soundSetVolume(func_800796F0(0x26, 0), 0x6200);
 }
 
 /* func_800ABFA0 -- does nothing.

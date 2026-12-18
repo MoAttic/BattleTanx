@@ -23,7 +23,7 @@ typedef struct ModelEffect {
 void func_800EF2D0(void *arg0) {
     f32 matrix[4][4];
     ModelEffect *effect = arg0;
-    Scene *scene = func_800821C0();
+    Scene *scene = sceneGet();
     SceneObject *object = &scene->objects[effect->object];
     s32 index = object->alternateModel;
 
@@ -63,7 +63,7 @@ void func_800EF380(ModelEffect *effect) {
         func_800A7744(matrix, effect->x, height, effect->z, (u16)angle);
         func_800A8580(matrix, rotated, effect->tilt);
         func_800A841C(rotated, model.transform, effect->heading);
-        func_80084A74((s32)func_800821C0(), effect->model, (s32)model.transform, 3, 0, &effect->z);
+        func_80084A74((s32)sceneGet(), effect->model, (s32)model.transform, 3, 0, &effect->z);
     }
 }
 
@@ -129,11 +129,11 @@ void func_800EF440(QueryObject *arg0, s32 *arg1) {
 
     temp_v0 = (*(u16 *)((u8 *)(arg0) + 0x18)) + 0x800;
     (*(u16 *)((u8 *)(arg0) + 0x18)) = temp_v0;
-    temp_f20 = func_800F3AE0(temp_v0 & 0xFFFF) * (f32) (*(s16 *)((u8 *)(arg0) + 0x28));
-    local.sp3C = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * func_800F3AE0((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
+    temp_f20 = angleSin(temp_v0 & 0xFFFF) * (f32) (*(s16 *)((u8 *)(arg0) + 0x28));
+    local.sp3C = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * angleSin((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
     var_s0 = 0;
     var_s1 = 0;
-    local.sp38 = (*(f32 *)((u8 *)(arg0) + 0xC)) + (temp_f20 * func_800F3B40((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
+    local.sp38 = (*(f32 *)((u8 *)(arg0) + 0xC)) + (temp_f20 * angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
     if (func_8010874C(arg0 + 0xC, &local.sp38, 8, &hit.object, -1) != 0) {
         if (hit.object >= 4U) {
             local.sp60 = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0));
@@ -175,8 +175,8 @@ block_5:
                 var_v0_3 = temp_a0 + 0x400;
             }
             (*(u16 *)((u8 *)(arg0) + 0x16)) = var_v0_3;
-            local.sp3C = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * func_800F3AE0(var_v0_3 & 0xFFFF));
-            local.sp38 = (*(f32 *)((u8 *)(arg0) + 0xC)) + (temp_f20 * func_800F3B40((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
+            local.sp3C = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * angleSin(var_v0_3 & 0xFFFF));
+            local.sp38 = (*(f32 *)((u8 *)(arg0) + 0xC)) + (temp_f20 * angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
             if (func_8010874C(&arg0->prefix[0xC], &local.sp38, 8, &hit.object, -1) != 0) {
                 if (hit.object >= 4U) {
                     local.sp90 = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0));
@@ -230,7 +230,7 @@ block_23:
             var_a0_2 = 0x25;
         }
         func_80085B4C(var_a0_2, (*(f32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0xC)));
-        temp_v0_3 = func_800821C0();
+        temp_v0_3 = sceneGet();
         temp_s0 = temp_v0_3->objects + ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58);
         temp_a0_2 = (*(s16 *)((u8 *)(temp_s0) + 0x52));
         if (temp_a0_2 != -1) {
@@ -246,7 +246,7 @@ block_23:
             matrixPackFixed(spC0, temp_s0 + 8);
         }
         *arg1 = 2;
-        temp_v0_5 = ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58) + func_800821C0()->objects;
+        temp_v0_5 = ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58) + sceneGet()->objects;
         *temp_v0_5 |= 0xF0;
     }
 }
@@ -261,7 +261,7 @@ s32 func_800EF984(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, s32 arg5) {
     if (temp_v0 == NULL) {
         return -1;
     }
-    temp_a1 = func_800821C0();
+    temp_a1 = sceneGet();
     (*(s32 *)((u8 *)(temp_v0) + 0x20)) = arg2;
     temp_a0 = arg2 * 0x58;
     temp_v1 = arg5 & 1;
@@ -314,7 +314,7 @@ void func_800EFAD8(void *arg0, void *arg1, void *arg2, s32 *arg3) {
             *arg3 = 0;
             return;
         }
-        temp_s3 = func_800821C0();
+        temp_s3 = sceneGet();
         func_80085B4C(7, (*(f32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0xC)));
         func_8008B89C(arg0);
         if ((*(u8 *)((u8 *)(arg0) + 0x2D)) & 1) {
@@ -372,7 +372,7 @@ void func_800EFCD0(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos)
     if (effect->value18 != 0) {
         return;
     }
-    session = func_800821C0();
+    session = sceneGet();
     func_8008B89C(effect);
     effect->value18 = 1;
     dz = pos->value04 - effect->value10;
@@ -400,7 +400,7 @@ void func_800EFE4C(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos)
     if (effect->value18 != 0) {
         return;
     }
-    session = func_800821C0();
+    session = sceneGet();
     func_8008B89C(effect);
     effect->value18 = 1;
     dz = pos->value04 - effect->value10;
@@ -449,7 +449,7 @@ void func_800EFFC8(SceneMarker *marker, s32 sender, u32 event, f32 *point, s32 *
         break;
     case 3:
         if (!marker->active) {
-            scene = func_800821C0();
+            scene = sceneGet();
             func_8008B89C(marker);
             marker->active = 1;
             dx = point[1] - marker->x;

@@ -25,8 +25,8 @@ void func_800A841C(f32 src[4][4], f32 dst[4][4], u16 angle) {
     s32 i;
     s32 j;
     setIdentity(rot);
-    c = func_800F3B40(angle);
-    s = func_800F3AE0(angle);
+    c = angleCos(angle);
+    s = angleSin(angle);
     rot[2][0] = s;
     rot[0][0] = c;
     rot[2][2] = c;
@@ -63,8 +63,8 @@ void func_800A8580(f32 source[4][4], f32 output[4][4], u16 angle) {
             }
         }
     }
-    cosine = func_800F3B40(angle);
-    sine = func_800F3AE0(angle);
+    cosine = angleCos(angle);
+    sine = angleSin(angle);
     rotation[1][1] = cosine;
     rotation[1][2] = sine;
     rotation[2][1] = -sine;
@@ -113,14 +113,14 @@ void func_800A86E4(void *arg0, void *arg1, void *arg2, s32 arg3, u16 arg4, u16 a
     (*(f32 *)((u8 *)(arg0) + 0x34)) = (f32) (*(f32 *)((u8 *)(arg2) + 4));
     temp_s1 = arg5 & 0xFFFF;
     (*(f32 *)((u8 *)(arg0) + 0x38)) = (f32) (*(f32 *)((u8 *)(arg2) + 8));
-    temp_f28 = func_800F3AE0(temp_s1);
+    temp_f28 = angleSin(temp_s1);
     temp_s3 = arg4 & 0xFFFF;
-    temp_f26 = func_800F3B40(temp_s1);
-    temp_f24 = func_800F3AE0(temp_s3);
+    temp_f26 = angleCos(temp_s1);
+    temp_f24 = angleSin(temp_s3);
     temp_s2 = arg3 & 0xFFFF;
-    temp_f22 = func_800F3B40(temp_s3);
-    temp_f20 = func_800F3AE0(temp_s2);
-    temp_f0 = func_800F3B40(temp_s2);
+    temp_f22 = angleCos(temp_s3);
+    temp_f20 = angleSin(temp_s2);
+    temp_f0 = angleCos(temp_s2);
     temp_f4 = temp_f28 * temp_f24;
     temp_f2 = temp_f26 * temp_f24;
     (*(f32 *)((u8 *)(arg0) + 0)) = (f32) (temp_f22 * temp_f0);

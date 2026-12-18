@@ -194,7 +194,7 @@ int func_80091D04(void *unused, int *out) {
 }
 
 void func_80091D10(Data80135834Ptr *arg0) {
-    func_80084CC4(func_800821C0(), arg0->unkC, 0, arg0->unk10, 6, 0, arg0->unk14, D_80071E90);
+    func_80084CC4(sceneGet(), arg0->unkC, 0, arg0->unk10, 6, 0, arg0->unk14, D_80071E90);
 }
 
 Unknown80091D6C *func_80091D6C(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 flags, u8 value0C)
@@ -210,7 +210,7 @@ Unknown80091D6C *func_80091D6C(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     }
     effect->value0C = value0C;
     effect->value12 = index;
-    context = func_800821C0();
+    context = sceneGet();
     entry = &context->value568[effect->value12];
     slot = &context->value56C[entry->value52];
     effect->value14 = func_80106D18(effect, arg1, arg2, arg3, arg4, arg5, arg6, 0x56, flags);
@@ -240,7 +240,7 @@ Unknown80091E98Part3 *func_80091E98(s32 group, s32 arg1, s32 arg2, s32 arg3, s32
         return 0;
     }
     effect->value14 = group;
-    tables = func_800821C0();
+    tables = sceneGet();
     groupInfo = &tables->value568[effect->value14];
     set = &tables->value56C[groupInfo->value52];
     effect->value18 = func_80106D18(effect, arg1, arg2, arg3, arg4, arg5, arg6, 0xF85F, arg7);
@@ -280,7 +280,7 @@ void func_8009201C(Unknown80091D6C *effect, s32 *result) {
     s16 weight;
 
     if (effect->value0C & 2) {
-        scene = func_800821C0();
+        scene = sceneGet();
         object = &scene->objects[effect->value12];
         models = (SceneModelRange *)scene->reserved56C + object->alternateModel;
         position[0] = object->x;
@@ -300,7 +300,7 @@ void func_8009201C(Unknown80091D6C *effect, s32 *result) {
 
     left = 15 - ++effect->value10;
     weight = (225 - left * left) * 256 / 225;
-    scene = func_800821C0();
+    scene = sceneGet();
     object = &scene->objects[effect->value12];
     models = (SceneModelRange *)scene->reserved56C + object->alternateModel;
     refs = scene->modelRefs;
@@ -523,7 +523,7 @@ void func_80092734(QueryObject *arg0, s32 *arg1) {
         temp_v0_4 = 0x3C - temp_a0_2;
         (*(u16 *)((u8 *)(arg0) + 0x10)) = (u16) temp_a0_2;
         local.sp6E = (u16) ((s32) ((0xE10 - (temp_v0_4 * temp_v0_4)) << 8) / 3600);
-        temp_v0_5 = func_800821C0();
+        temp_v0_5 = sceneGet();
         temp_a1 = temp_v0_5->modelRefs;
         temp_a2 = arg0->prefix[0xE];
         temp_s2 = temp_v0_5->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
@@ -640,8 +640,8 @@ block_21:
                 local.sp2C = (*(f32 *)((u8 *)(temp_s2) + 0x4C));
                 local.sp34 = (*(f32 *)((u8 *)(temp_s2) + 0x48));
                 temp_s0_2 = temp_v0_5->parts + ((*(s32 *)((u8 *)(&temp_v0_5->modelParts[(*(u16 *)((u8 *)(temp_s7) + 2)) + temp_a0_5]) + -8)) * 8);
-                local.sp38 = func_800F3AE0((u32) (*(u16 *)((u8 *)(temp_s2) + 0x50)));
-                temp_f0_2 = func_800F3B40((u32) (*(u16 *)((u8 *)(temp_s2) + 0x50)));
+                local.sp38 = angleSin((u32) (*(u16 *)((u8 *)(temp_s2) + 0x50)));
+                temp_f0_2 = angleCos((u32) (*(u16 *)((u8 *)(temp_s2) + 0x50)));
                 local.sp44 = -1;
                 local.sp4A = 0x64;
                 local.sp48 = 0x64;
@@ -671,7 +671,7 @@ block_21:
                 temp_v1_4 = (u8) arg0->prefix[0xC];
                 if (!(temp_v1_4 & 8)) {
                     if (temp_v1_4 & 4) {
-                        temp_v0_12 = func_800821C0();
+                        temp_v0_12 = sceneGet();
                         temp_s2_2 = temp_v0_12->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
                         (*(s32 *)((u8 *)(temp_s2_2) + 4)) = 0x1C;
                         (*(s16 *)((u8 *)(temp_s2_2) + 0x54)) = (s16) ((*(u16 *)((u8 *)((temp_v0_12->reserved56C + ((*(s16 *)((u8 *)(temp_s2_2) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE] + 1);
@@ -680,7 +680,7 @@ block_21:
                     *local.sp5C = 2;
                     goto block_66;
                 }
-                temp_v0_13 = func_800821C0();
+                temp_v0_13 = sceneGet();
                 temp_s2_3 = temp_v0_13->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
                 (*(u16 *)((u8 *)(temp_s2_3) + 0x54)) = (u16) ((*(u16 *)((u8 *)((temp_v0_13->reserved56C + ((*(s16 *)((u8 *)(temp_s2_3) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE] + 1);
                 (*(s32 *)((u8 *)(temp_s2_3) + 4)) = 0x1D;
@@ -700,7 +700,7 @@ block_66:
         temp_v1_5 = (u8) arg0->prefix[0xE];
         if ((s32) temp_v1_5 < ((u8) arg0->prefix[0xD] - 1)) {
             arg0->prefix[0xE] = temp_v1_5 + 1;
-            temp_v0_14 = func_800821C0();
+            temp_v0_14 = sceneGet();
             temp_s2_4 = temp_v0_14->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
             (*(s16 *)((u8 *)(temp_s2_4) + 0x54)) = (s16) ((*(u16 *)((u8 *)((temp_v0_14->reserved56C + ((*(s16 *)((u8 *)(temp_s2_4) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE]);
             if ((u8) arg0->prefix[0xC] & 2) {
@@ -743,7 +743,7 @@ void func_80093080(void *target, EffectContact *sender, void *data, s32 *result)
     case 12:
     case 22:
     case 34:
-        object = &func_800821C0()->objects[effect->object];
+        object = &sceneGet()->objects[effect->object];
         if (object->kind == 20 && !hit->value18) {
             hit->damage = 0;
         }
@@ -791,7 +791,7 @@ void func_80093338(void *arg0, s32 unused1, s32 unused2, void *arg3) {
 
     if ((s32) (*(u8 *)((u8 *)(arg0) + 0xE)) < ((*(u8 *)((u8 *)(arg0) + 0xD)) - 1)) {
         (*(s8 *)((u8 *)(arg3) + 0)) = 1;
-        temp_v0 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
+        temp_v0 = (*(s32 *)((u8 *)(sceneGet()) + 0x568)) + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
         (*(f32 *)((u8 *)(arg3) + 8)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x4C));
         (*(f32 *)((u8 *)(arg3) + 4)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x48));
     }
@@ -825,7 +825,7 @@ void func_8009345C(void *arg0, EffectContact *sender, u32 event, void *arg3, voi
     case 2:
         if (effect->step < effect->stepCount - 1) {
             *(s8 *)arg4 = 1;
-            entry = &func_800821C0()->objects[*(s16 *)((u8 *)arg0 + 0x14)];
+            entry = &sceneGet()->objects[*(s16 *)((u8 *)arg0 + 0x14)];
             ((f32 *)arg4)[2] = entry->x;
             ((f32 *)arg4)[1] = entry->z;
             return;
@@ -918,7 +918,7 @@ void func_80093744(void *arg0, s32 unused1, s32 unused2, void *arg3) {
 
     if (!((*(u8 *)((u8 *)(arg0) + 0xC)) & 4)) {
         (*(s8 *)((u8 *)(arg3) + 0)) = 1;
-        temp_v0 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + ((*(s16 *)((u8 *)(arg0) + 0x12)) * 0x58);
+        temp_v0 = (*(s32 *)((u8 *)(sceneGet()) + 0x568)) + ((*(s16 *)((u8 *)(arg0) + 0x12)) * 0x58);
         (*(f32 *)((u8 *)(arg3) + 8)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x4C));
         (*(f32 *)((u8 *)(arg3) + 4)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x48));
     }
@@ -940,7 +940,7 @@ void func_800937BC(void *arg0, s32 unused1, void *arg2) {
     temp_v1 = (*(u8 *)((u8 *)(arg0) + 0xC));
     if (!(temp_v1 & 4)) {
         (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) (temp_v1 | 3);
-        temp_v0 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + ((*(s16 *)((u8 *)(arg0) + 0x12)) * 0x58);
+        temp_v0 = (*(s32 *)((u8 *)(sceneGet()) + 0x568)) + ((*(s16 *)((u8 *)(arg0) + 0x12)) * 0x58);
         temp_f4 = (*(f32 *)((u8 *)(arg2) + 4)) - (*(f32 *)((u8 *)(temp_v0) + 0x4C));
         var_v0 = 1;
         temp_f12 = (*(f32 *)((u8 *)(arg2) + 0)) - (*(f32 *)((u8 *)(temp_v0) + 0x48));
@@ -990,7 +990,7 @@ void func_8009390C(void *arg0, s32 unused1, void *arg2) {
     temp_v1 = (*(u8 *)((u8 *)(arg0) + 0xC));
     if (!(temp_v1 & 4)) {
         (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) (temp_v1 | 3);
-        temp_v0 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + ((*(s16 *)((u8 *)(arg0) + 0x12)) * 0x58);
+        temp_v0 = (*(s32 *)((u8 *)(sceneGet()) + 0x568)) + ((*(s16 *)((u8 *)(arg0) + 0x12)) * 0x58);
         temp_f4 = (*(f32 *)((u8 *)(arg2) + 4)) - (*(f32 *)((u8 *)(temp_v0) + 0x4C));
         var_v0 = 1;
         temp_f12 = (*(f32 *)((u8 *)(arg2) + 0)) - (*(f32 *)((u8 *)(temp_v0) + 0x48));

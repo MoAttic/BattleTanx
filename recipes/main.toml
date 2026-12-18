@@ -892,3 +892,163 @@ to = "aiSetThresholdHalfHealth"
 op = "name"
 from = "func_800E99E0"
 to = "aiPushIntParam"
+
+[[step]]
+op = "name"
+from = "func_800E70B0"
+to = "aiOpCopyFlag"
+
+[[step]]
+op = "name"
+from = "func_800E70C4"
+to = "aiOpCopyFlagInverted"
+
+[[step]]
+op = "name"
+from = "func_800E7380"
+to = "aiOpSetSelectionFlag"
+
+[[step]]
+op = "name"
+from = "func_800E7394"
+to = "aiOpClearSelectionFlag"
+
+[[step]]
+op = "name"
+from = "func_800E73E0"
+to = "aiOpSetDeadline"
+
+[[step]]
+op = "name"
+from = "func_80078654"
+to = "cameraSetEyeOffset"
+
+[[step]]
+op = "name"
+from = "func_80078680"
+to = "cameraSetEyeOffsetBlended"
+
+[[step]]
+op = "name"
+from = "func_8007961C"
+to = "gameAudioThreadStart"
+
+[[step]]
+op = "name"
+from = "func_800799C0"
+to = "soundSetMasterVolume"
+
+[[step]]
+op = "name"
+from = "func_800799D0"
+to = "soundSetVolume"
+
+[[step]]
+op = "name"
+from = "func_80079A5C"
+to = "soundSetPitch"
+
+[[step]]
+op = "name"
+from = "func_80079D58"
+to = "musicStop"
+
+[[step]]
+op = "name"
+from = "func_80079BF4"
+to = "musicSetVolume"
+
+[[step]]
+op = "name"
+from = "func_80079D9C"
+to = "musicGetDivision"
+
+[[step]]
+op = "name"
+from = "func_8007B1DC"
+to = "gameGetTick"
+
+[[step]]
+op = "name"
+from = "func_8007B1EC"
+to = "gameSecondsToTicks"
+
+[[step]]
+op = "name"
+from = "func_8007B208"
+to = "rangeFraction"
+
+[[step]]
+op = "name"
+from = "func_8007EF64"
+to = "frameCopyCommands"
+
+[[step]]
+op = "name"
+from = "func_800821C0"
+to = "sceneGet"
+
+[[step]]
+op = "name"
+from = "func_80085DE4"
+to = "sceneMarkModelRef"
+
+[[step]]
+op = "name"
+from = "func_800862B4"
+to = "viewDistanceStepDown"
+
+[[step]]
+op = "name"
+from = "func_800862E8"
+to = "viewDistanceStepUp"
+
+[[step]]
+op = "name"
+from = "func_80086AE8"
+to = "viewDistanceLimit"
+
+[[step]]
+op = "name"
+from = "func_80086378"
+to = "formatZeroPadded"
+
+[[step]]
+op = "name"
+from = "func_8008B030"
+to = "effectFreeListPush"
+
+[[step]]
+op = "name"
+from = "func_8008B66C"
+to = "effectNotifyAllLists"
+
+[[step]]
+op = "name"
+from = "func_80105584"
+to = "textDrawString"
+
+[[step]]
+op = "name"
+from = "func_800E1818"
+to = "meshEdgeVertices"
+
+[[step]]
+op = "name"
+from = "func_800E1A08"
+to = "byteAnd"
+
+[[step]]
+op = "name"
+from = "func_800F3AE0"
+to = "angleSin"
+
+[[step]]
+op = "name"
+from = "func_800F3B40"
+to = "angleCos"
+
+[[step]]
+op = "name"
+from = "func_800F5128"
+to = "randomFillState"

@@ -40,7 +40,7 @@ void func_800E1710(f32 *from, f32 *to, f32 scale, f32 *out) {
     out[0] = delta[0] * scale / length;
 }
 
-void func_800E1818(s32 index, u16 *first, u16 *second) {
+void meshEdgeVertices(s32 index, u16 *first, u16 *second) {
     u16 corner = (u16)index % 3;
     u16 next;
 
@@ -94,6 +94,6 @@ u8 meshCellEnabled(u16 cell) {
 
               /* size 0x0 */
 
-s32 func_800E1A08(s32 arg0, s32 arg1) {
+s32 byteAnd(s32 arg0, s32 arg1) {
     return arg0 & arg1 & 0xFF;
 }

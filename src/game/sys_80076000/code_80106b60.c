@@ -451,8 +451,8 @@ void func_80107754(s32 arg0, void *arg1) {
             (*(f32 *)((u8 *)(arg1) + 0x18)) = (f32) ((f32) temp_s0->body.values[5] + temp_f24);
             return;
         }
-        temp_f20 = -func_800F3AE0((u16) temp_s0->body.values[8]);
-        temp_f0 = func_800F3B40((u16) temp_s0->body.values[8]);
+        temp_f20 = -angleSin((u16) temp_s0->body.values[8]);
+        temp_f0 = angleCos((u16) temp_s0->body.values[8]);
         (*(f32 *)((u8 *)(arg1) + 4)) = (f32) (((temp_f0 * (f32) temp_s0->body.values[3]) - (temp_f20 * (f32) temp_s0->body.values[5])) + temp_f22);
         (*(f32 *)((u8 *)(arg1) + 0)) = (f32) ((temp_f20 * (f32) temp_s0->body.values[3]) + (temp_f0 * (f32) temp_s0->body.values[5]) + temp_f24);
         (*(f32 *)((u8 *)(arg1) + 0xC)) = (f32) (((temp_f0 * (f32) temp_s0->body.values[3]) - (temp_f20 * (f32) temp_s0->body.values[6])) + temp_f22);
@@ -858,8 +858,8 @@ u8 func_80108B68(QueryBox *body, s32 self, u16 mask, f32 *delta, f32 *out, s32 a
 
 void func_80108E74(s32 index, Unknown80108E74Part1 *out) {
     Unknown80108E74 *area = &D_803B8254[index];
-    f32 s = -func_800F3AE0(area->value10);
-    f32 c = func_800F3B40(area->value10);
+    f32 s = -angleSin(area->value10);
+    f32 c = angleCos(area->value10);
 
     out[0].value04 = ((c * (f32)area->value06) - (s * (f32)area->value0A)) + (f32)area->value02;
     out[0].value00 = (s * (f32)area->value06) + (c * (f32)area->value0A) + (f32)area->value04;
@@ -1014,8 +1014,8 @@ s32 func_80109498(s16 x, s16 z, QueryBox *box) {
         localX = dx;
         localZ = dz;
     } else {
-        sine = func_800F3AE0(box->values[8]);
-        cosine = func_800F3B40(box->values[8]);
+        sine = angleSin(box->values[8]);
+        cosine = angleCos(box->values[8]);
         localZ = sine * dx + cosine * dz;
         localX = cosine * dx - sine * dz;
     }
@@ -1105,8 +1105,8 @@ s32 func_801095D0(f32 *arg0, f32 *arg1, struct QueryBox *arg2, f32 *arg3, f32 *a
             sp1C = (*(f32 *)((u8 *)(arg1) + 4)) - (f32) (*(s16 *)((u8 *)(arg2) + 2));
             var_f0 = (*(f32 *)((u8 *)(arg1) + 0)) - (f32) (*(s16 *)((u8 *)(arg2) + 4));
         } else {
-            temp_f20 = func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-            temp_f0 = func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+            temp_f20 = angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+            temp_f0 = angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
             temp_f14 = -temp_f20;
             temp_f8 = (temp_f0 * ((*(f32 *)((u8 *)(arg0) + 4)) - (f32) (*(s16 *)((u8 *)(arg2) + 2)))) + (temp_f14 * ((*(f32 *)((u8 *)(arg0) + 0)) - (f32) (*(s16 *)((u8 *)(arg2) + 4))));
             sp14 = temp_f8;
@@ -1132,8 +1132,8 @@ s32 func_801095D0(f32 *arg0, f32 *arg1, struct QueryBox *arg2, f32 *arg3, f32 *a
                         if ((temp_f16 <= temp_f2_3) && (temp_f2_3 <= (f32) (*(s16 *)((u8 *)(arg2) + 8)))) {
                             (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_2 * sp2C));
                             (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_2 * sp28));
-                            (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            var_f0_2 = -func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                            (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                            var_f0_2 = -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
                             goto block_98;
                         }
                     }
@@ -1145,8 +1145,8 @@ s32 func_801095D0(f32 *arg0, f32 *arg1, struct QueryBox *arg2, f32 *arg3, f32 *a
                         if (temp_f2_4 <= (f32) (*(s16 *)((u8 *)(arg2) + 0xC))) {
                             (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_3 * sp2C));
                             (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_3 * sp28));
-                            (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            var_f0_2 = func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                            (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                            var_f0_2 = angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
                             goto block_99;
                         }
                     }
@@ -1161,8 +1161,8 @@ s32 func_801095D0(f32 *arg0, f32 *arg1, struct QueryBox *arg2, f32 *arg3, f32 *a
                     if ((temp_f10 <= temp_f2_5) && (temp_f2_5 <= temp_f8_2)) {
                         (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_4 * sp2C));
                         (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_4 * sp28));
-                        (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                        var_f0_2 = func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                        (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                        var_f0_2 = angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
                         goto block_99;
                     }
 
@@ -1177,8 +1177,8 @@ s32 func_801095D0(f32 *arg0, f32 *arg1, struct QueryBox *arg2, f32 *arg3, f32 *a
                         if (temp_f2_7 <= (f32) (*(s16 *)((u8 *)(arg2) + 0xC))) {
                             (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_5 * sp2C));
                             (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_5 * sp28));
-                            (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            var_f0_2 = func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                            (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                            var_f0_2 = angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
                             goto block_99;
                         }
                     }
@@ -1202,8 +1202,8 @@ s32 func_801095D0(f32 *arg0, f32 *arg1, struct QueryBox *arg2, f32 *arg3, f32 *a
                         if ((temp_f16 <= temp_f2_8) && (temp_f2_8 <= temp_f14_2)) {
                             (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_6 * sp2C));
                             (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_6 * sp28));
-                            (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            var_f0_2 = -func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                            (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                            var_f0_2 = -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
                             goto block_98;
                         }
                     }
@@ -1215,8 +1215,8 @@ s32 func_801095D0(f32 *arg0, f32 *arg1, struct QueryBox *arg2, f32 *arg3, f32 *a
                         if (temp_f2_9 <= (f32) (*(s16 *)((u8 *)(arg2) + 0xC))) {
                             (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_7 * sp2C));
                             (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_7 * sp28));
-                            (*(f32 *)((u8 *)(arg4) + 4)) = func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            var_f0_2 = -func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                            (*(f32 *)((u8 *)(arg4) + 4)) = angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                            var_f0_2 = -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
                             goto block_98;
                         }
                     }
@@ -1231,8 +1231,8 @@ s32 func_801095D0(f32 *arg0, f32 *arg1, struct QueryBox *arg2, f32 *arg3, f32 *a
                     if ((temp_f10_2 <= temp_f2_10) && (temp_f2_10 <= temp_f8_3)) {
                         (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_8 * sp2C));
                         (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_8 * sp28));
-                        (*(f32 *)((u8 *)(arg4) + 4)) = func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                        var_f0_2 = -func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                        (*(f32 *)((u8 *)(arg4) + 4)) = angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                        var_f0_2 = -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
                         goto block_98;
                     }
 
@@ -1247,8 +1247,8 @@ s32 func_801095D0(f32 *arg0, f32 *arg1, struct QueryBox *arg2, f32 *arg3, f32 *a
                         if (temp_f2_12 <= (f32) (*(s16 *)((u8 *)(arg2) + 0xC))) {
                             (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_9 * sp2C));
                             (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_9 * sp28));
-                            (*(f32 *)((u8 *)(arg4) + 4)) = func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            var_f0_2 = -func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                            (*(f32 *)((u8 *)(arg4) + 4)) = angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                            var_f0_2 = -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
                             goto block_98;
                         }
                     }
@@ -1272,8 +1272,8 @@ s32 func_801095D0(f32 *arg0, f32 *arg1, struct QueryBox *arg2, f32 *arg3, f32 *a
                     if (temp_f2_13 <= (f32) (*(s16 *)((u8 *)(arg2) + 0xC))) {
                         (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_10 * sp2C));
                         (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_10 * sp28));
-                        (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                        var_f0_2 = func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                        (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                        var_f0_2 = angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
                         goto block_99;
                     }
                     goto block_58;
@@ -1287,8 +1287,8 @@ block_58:
                     if (temp_f2_14 <= (f32) (*(s16 *)((u8 *)(arg2) + 8))) {
                         (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_11 * sp2C));
                         (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_11 * sp28));
-                        (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                        var_f0_2 = -func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                        (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                        var_f0_2 = -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
                         goto block_98;
                     }
                 }
@@ -1302,8 +1302,8 @@ block_58:
                 if ((temp_f16 <= temp_f2_15) && (temp_f2_15 <= temp_f14_2)) {
                     (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_12 * sp2C));
                     (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_12 * sp28));
-                    (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                    var_f0_2 = -func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                    (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                    var_f0_2 = -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
                     goto block_98;
                 }
 
@@ -1314,8 +1314,8 @@ block_58:
             if ((temp_f10_3 <= temp_f2_16) && (temp_f2_16 <= (f32) (*(s16 *)((u8 *)(arg2) + 0xC)))) {
                 (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_13 * sp2C));
                 (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_13 * sp28));
-                (*(f32 *)((u8 *)(arg4) + 4)) = func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                var_f0_2 = -func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                (*(f32 *)((u8 *)(arg4) + 4)) = angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                var_f0_2 = -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
                 goto block_98;
             }
             temp_f4_14 = ((f32) (*(s16 *)((u8 *)(arg2) + 0xA)) - sp10) / sp20;
@@ -1326,8 +1326,8 @@ block_58:
                 if (temp_f2_17 <= (f32) (*(s16 *)((u8 *)(arg2) + 8))) {
                     (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_14 * sp2C));
                     (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_14 * sp28));
-                    (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                    var_f0_2 = -func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                    (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                    var_f0_2 = -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
                     goto block_98;
                 }
             }
@@ -1354,8 +1354,8 @@ block_58:
             if ((temp_f10_3 <= temp_f2_18) && (temp_f2_18 <= temp_f12)) {
                 (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_15 * sp2C));
                 (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_15 * sp28));
-                (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                var_f0_2 = func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+                var_f0_2 = angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
                 goto block_99;
             }
             var_f4 = ((f32) temp_v0 - sp10) / sp20;
@@ -1385,8 +1385,8 @@ block_58:
         if ((temp_f10_3 <= temp_f2_21) && (temp_f2_21 <= temp_f12)) {
             (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_16 * sp2C));
             (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_16 * sp28));
-            (*(f32 *)((u8 *)(arg4) + 4)) = func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-            var_f0_2 = -func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+            (*(f32 *)((u8 *)(arg4) + 4)) = angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+            var_f0_2 = -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
             goto block_98;
         }
         var_f4 = ((f32) (*(s16 *)((u8 *)(arg2) + 0xC)) - sp10) / sp20;
@@ -1399,8 +1399,8 @@ block_58:
 block_97:
             (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (var_f4 * sp2C));
             (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (var_f4 * sp28));
-            (*(f32 *)((u8 *)(arg4) + 4)) = func_800F3AE0((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-            var_f0_2 = func_800F3B40((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+            (*(f32 *)((u8 *)(arg4) + 4)) = angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
+            var_f0_2 = angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
 block_98:
 block_99:
             (*(f32 *)((u8 *)(arg4) + 0)) = var_f0_2;
@@ -1418,8 +1418,8 @@ INCLUDE_ASM("span_1000", func_801095D0);
 void func_8010A474(void *source, void *output) {
     Unknown80108E74 *area = source;
     Unknown80108E74Part1 *out = output;
-    f32 s = -func_800F3AE0(area->value10);
-    f32 c = func_800F3B40(area->value10);
+    f32 s = -angleSin(area->value10);
+    f32 c = angleCos(area->value10);
 
     out[0].value04 = ((c * (f32)area->value06) - (s * (f32)area->value0A)) + (f32)area->value02;
     out[0].value00 = (s * (f32)area->value06) + (c * (f32)area->value0A) + (f32)area->value04;
@@ -1456,8 +1456,8 @@ s32 func_8010A680(struct QueryBox *dst, struct QueryBox *base,
 
     dx = other->values[1] - base->values[1];
     dy = other->values[2] - base->values[2];
-    cosine = func_800F3B40((u16)base->values[8]);
-    sine = func_800F3AE0((u16)base->values[8]);
+    cosine = angleCos((u16)base->values[8]);
+    sine = angleSin((u16)base->values[8]);
     rotated_x = cosine * dx - sine * dy;
     rotated_y = sine * dx + cosine * dy;
     x = (s16)(s32)rotated_x;
@@ -1504,8 +1504,8 @@ s32 func_8010A8A8(QueryBox *a, QueryBox *b, f32 *normal) {
     }
     dx = a->values[1] - b->values[1];
     dz = a->values[2] - b->values[2];
-    cosine = func_800F3B40((u16)b->values[8]);
-    sine = func_800F3AE0((u16)b->values[8]);
+    cosine = angleCos((u16)b->values[8]);
+    sine = angleSin((u16)b->values[8]);
     localA.values[1] = cosine * dx - sine * dz;
     localA.values[2] = sine * dx + cosine * dz;
     localA.values[8] = a->values[8] - b->values[8];
@@ -1513,9 +1513,9 @@ s32 func_8010A8A8(QueryBox *a, QueryBox *b, f32 *normal) {
     localA.values[4] = a->values[4];
     localA.values[5] = a->values[5];
     localA.values[6] = a->values[6];
-    normalSine = func_800F3AE0((u16)b->values[8]);
+    normalSine = angleSin((u16)b->values[8]);
     negSine = -normalSine;
-    normalCosine = func_800F3B40((u16)b->values[8]);
+    normalCosine = angleCos((u16)b->values[8]);
     normal[1] = 0.0f;
     normal[0] = 0.0f;
     if (localA.values[1] < 0) {

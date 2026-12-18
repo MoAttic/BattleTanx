@@ -13,7 +13,7 @@ void func_800953AC(s32 x0, s32 z0, s32 x1, s32 z1, s32 arg4, s32 arg5, s32 key) 
     s32 v2;
     s32 v3;
 
-    zone = &func_800821C0()->views[key];
+    zone = &sceneGet()->views[key];
     cx = zone->x;
     cz = zone->z;
     if (cx < x0) {
@@ -92,7 +92,7 @@ void func_80095768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     s32 var_a3;
     void *temp_v0;
 
-    temp_v0 = func_800821C0() + ((arg6 * 0x2C) + 0x584);
+    temp_v0 = sceneGet() + ((arg6 * 0x2C) + 0x584);
     temp_f4 = (s32) (*(f32 *)((u8 *)(temp_v0) + 0x24));
     temp_f0 = (s32) (*(f32 *)((u8 *)(temp_v0) + 0x20));
     if (temp_f4 < arg0) {

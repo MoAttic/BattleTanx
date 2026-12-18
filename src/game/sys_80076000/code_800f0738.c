@@ -17,7 +17,7 @@
 #include "shared/bt_span_1000_code_8010bfdc.h"
 static inline void releaseGate(EffectKind21 *effect)
 {
-    SceneObject *object = &func_800821C0()->objects[effect->slot];
+    SceneObject *object = &sceneGet()->objects[effect->slot];
     if ((object->flags & 15) == 15) object->flags &= 240;
     func_8008B89C(effect);
 }
@@ -51,7 +51,7 @@ void func_800F0738(EffectKind21 *effect, void *sender, void *input, void *output
         if (effect->count == 0) {
             releaseGate(effect);
             effect->flags |= 4;
-            func_800821C0()->objects[effect->slot].flags &= 15;
+            sceneGet()->objects[effect->slot].flags &= 15;
             now = D_801B4AA8;
             if (effect->lastTick + 10 < now) {
                 *result = 5;
@@ -81,7 +81,7 @@ void func_800F0958(void *arg0, s32 unused1, s32 unused2, void *arg3) {
 
     if (!((*(u8 *)((u8 *)(arg0) + 0xC)) & 4)) {
         (*(s8 *)((u8 *)(arg3) + 0)) = 1;
-        temp_v0 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58);
+        temp_v0 = (*(s32 *)((u8 *)(sceneGet()) + 0x568)) + ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58);
         (*(f32 *)((u8 *)(arg3) + 8)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x4C));
         (*(f32 *)((u8 *)(arg3) + 4)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x48));
     }
@@ -95,7 +95,7 @@ void func_800F09D0(EffectKind21 *effect, void *sender, void *input, void *output
         return;
     }
     effect->flags |= 3;
-    object = &func_800821C0()->objects[effect->slot];
+    object = &sceneGet()->objects[effect->slot];
     dx = point[1] - object->x;
     dz = point[0] - object->z;
     if ((dx != 0.0f) | (dz != 0.0f)) {
@@ -117,7 +117,7 @@ void func_800F0B60(EffectKind21 *effect, void *sender, void *input) {
         return;
     }
     effect->flags |= 3;
-    object = &func_800821C0()->objects[effect->slot];
+    object = &sceneGet()->objects[effect->slot];
     dx = point[1] - object->x;
     dz = point[0] - object->z;
     if ((dx != 0.0f) | (dz != 0.0f)) {
@@ -143,7 +143,7 @@ void func_800F0CF0(EffectKind21 *effect, void *sender, u32 message, void *input,
     case 2:
         if (!(effect->flags & 4)) {
             report->valid = 1;
-            object = &func_800821C0()->objects[effect->slot];
+            object = &sceneGet()->objects[effect->slot];
             report->x = object->x;
             report->z = object->z;
         }
@@ -195,11 +195,11 @@ void func_800F0E4C(BeamSegment *effect) {
     rotated.m[3][0] = effect->position.x;
     rotated.m[3][1] = effect->position.y;
     rotated.m[3][2] = effect->position.z;
-    scene = func_800821C0();
+    scene = sceneGet();
     corners[0][0] = corners[3][0] = effect->position.z;
     corners[0][1] = corners[1][1] = effect->position.x;
-    corners[2][1] = corners[3][1] = effect->position.x + func_800F3AE0(effect->angle) * effect->length;
-    corners[1][0] = corners[2][0] = effect->position.z + func_800F3B40(effect->angle) * effect->length;
+    corners[2][1] = corners[3][1] = effect->position.x + angleSin(effect->angle) * effect->length;
+    corners[1][0] = corners[2][0] = effect->position.z + angleCos(effect->angle) * effect->length;
     func_8008463C((s32)scene, D_auto_802D5A44, (s32)&rotated, 3, 0, corners, 4);
 }
 
@@ -265,8 +265,8 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
     local.sp24 = (*(f32 *)((u8 *)(spawnArgs) + 0));
     temp_s0 = arg1 & 0xFFFF;
     local.sp20 = (*(f32 *)((u8 *)(spawnArgs) + 8));
-    local.sp2C = local.sp24 + (func_800F3AE0(temp_s0) * temp_f20);
-    temp_f2 = local.sp20 + (func_800F3B40(temp_s0) * temp_f20);
+    local.sp2C = local.sp24 + (angleSin(temp_s0) * temp_f20);
+    temp_f2 = local.sp20 + (angleCos(temp_s0) * temp_f20);
     local.sp8C = &local.sp68;
     local.sp28 = temp_f2;
     do {
@@ -302,9 +302,9 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
                     var_s3 = 1;
                     break;
                 case 1:
-                    local.sp24 = hit.x + func_800F3AE0(temp_s0);
+                    local.sp24 = hit.x + angleSin(temp_s0);
                     temp_f4 = local.sp24 - local.sp2C;
-                    temp_f6 = hit.z + func_800F3B40(temp_s0);
+                    temp_f6 = hit.z + angleCos(temp_s0);
                     temp_f2_2 = temp_f6 - local.sp28;
                     var_s5 = 0;
                     local.sp20 = temp_f6;
@@ -319,8 +319,8 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
                     break;
                 case 7:
                     local.sp7C = (*(f32 *)((u8 *)(spawnArgs) + 4));
-                    local.sp78 = hit.x + func_800F3AE0((u32) (u16) local.sp74);
-                    local.sp80 = hit.z + func_800F3B40((u32) (u16) local.sp74);
+                    local.sp78 = hit.x + angleSin((u32) (u16) local.sp74);
+                    local.sp80 = hit.z + angleCos((u32) (u16) local.sp74);
                     func_800F0FD8(&local.sp78, (u16) local.sp74, 0xFFU, arg3, arg4, arg5 - 1, -1, (s32) (u8) arg7);
                     var_s5 = 0;
                     var_s3 = 1;
@@ -351,13 +351,13 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
             temp_s0_2 = ((var_s7 + (func_800F38F4() & 0x1FFF)) - 0x1000) & 0xFFFF;
             temp_a0 = temp_s0_2;
             local.sp4C = (*(f32 *)((u8 *)(spawnArgs) + 4));
-            local.sp48 = hit.x + func_800F3AE0(temp_a0);
-            local.sp50 = hit.z + func_800F3B40(temp_s0_2);
+            local.sp48 = hit.x + angleSin(temp_a0);
+            local.sp50 = hit.z + angleCos(temp_s0_2);
             temp_s2 = arg5 - 1;
             func_800F15A0(&local.sp48, (s16) temp_s0_2, temp_s4, arg3, arg4, temp_s2, arg6, func_800F38F4() % 3);
             temp_s0_3 = ((var_s7 + (func_800F38F4() & 0xFFF)) - 0x800) & 0xFFFF;
-            local.sp48 = hit.x + func_800F3AE0(temp_s0_3);
-            local.sp50 = hit.z + func_800F3B40(temp_s0_3);
+            local.sp48 = hit.x + angleSin(temp_s0_3);
+            local.sp50 = hit.z + angleCos(temp_s0_3);
             func_800F15A0(&local.sp48, (s16) temp_s0_3, temp_s4, arg3, arg4, temp_s2, arg6, func_800F38F4() % 3);
         }
     }
@@ -459,7 +459,7 @@ void func_800F1708(EffectKind23 *effect) {
     matrix.m[3][0] = effect->position.x;
     matrix.m[3][1] = effect->position.y;
     matrix.m[3][2] = effect->position.z;
-    scene = func_800821C0();
+    scene = sceneGet();
     color[0] = 0xFA000000;
     color[1] = ((u32)effect->red << 24) | ((u32)effect->green << 16) |
                ((u32)effect->blue << 8) | 255;
@@ -594,10 +594,10 @@ void func_800F1E74(Unknown800F1DC4 *origin) {
     for (i = 1; i < 7; i++) {
         yaw = func_800F38F4() % 65535;
         pitch = func_800F38F4() & 0x1FFF;
-        sinPitch = func_800F3AE0(pitch);
-        velocity.value00 = sinPitch * scale * func_800F3AE0(yaw);
-        velocity.value04 = func_800F3B40(pitch) * scale;
-        velocity.value08 = sinPitch * scale * func_800F3B40(yaw);
+        sinPitch = angleSin(pitch);
+        velocity.value00 = sinPitch * scale * angleSin(yaw);
+        velocity.value04 = angleCos(pitch) * scale;
+        velocity.value08 = sinPitch * scale * angleCos(yaw);
         red = (i & 1) ? -6 : 0;
         green = (i & 2) ? -6 : 0;
         blue = (i & 4) ? -6 : 0;

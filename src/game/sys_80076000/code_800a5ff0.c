@@ -8,7 +8,7 @@
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 u8 func_8007D1F8(void *, u16, void *);
-void *func_800821C0();
+void *sceneGet();
 s32 func_800A31C0(PlayerRecord *, s16 *);
 s32 func_800E4DF8();
 s32 func_800EC3D0();
@@ -72,7 +72,7 @@ void func_800A5FF0(void *arg0) {
     void *var_v0;
 
     D_auto_801262D0 = 0;
-    local.sp4C = func_800821C0();
+    local.sp4C = sceneGet();
     D_auto_802DF348 = (*(s32 *)((u8 *)(arg0) + 0x1D0));
     var_s2 = 0;
     if (func_800EC644() != 0) {

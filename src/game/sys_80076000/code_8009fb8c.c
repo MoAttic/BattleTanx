@@ -203,7 +203,7 @@ INCLUDE_ASM("span_1000", func_8009FEE0);
 
 s32 func_800A0134(Unknown800A75EC *entity)
 {
-    void *session = func_800821C0();
+    void *session = sceneGet();
     s32 i;
     s32 j;
     s32 offset;

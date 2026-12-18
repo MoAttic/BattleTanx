@@ -389,7 +389,7 @@ void frameCallList2(void *displayList) {
 }
 #include "game/frame_lists.h"
 
-void func_8007EF64(u32 count, const Gfx *commands) {
+void frameCopyCommands(u32 count, const Gfx *commands) {
     FrameLists *frame = activeFrameLists;
     Gfx **lists = frame->lists;
 
@@ -1081,7 +1081,7 @@ void func_8007FF68(void) {
             player->matrix.fixed = 0;
         } while ((var_s1 & 0xFFFF) < temp_v0);
     }
-    temp_v0_4 = func_800821C0();
+    temp_v0_4 = sceneGet();
     if (temp_v0_4 != 0) {
         func_8008228C(temp_v0_4);
         if (func_80081A30() & 0xFF) {
@@ -1422,7 +1422,7 @@ void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms)
                         lastMatrix = item->matrixAddress;
                     }
                     if (item->commands != lastCommands && item->commands != 0) {
-                        func_8007EF64(1, item->commands);
+                        frameCopyCommands(1, item->commands);
                         lastCommands = item->commands;
                     }
                     frameCallList0(item->displayList);
@@ -1638,7 +1638,7 @@ s32 func_80080EEC(void) {
                                 }
                                 temp_a1 = var_s0->commands;
                                 if ((temp_a1 != var_s7) && (temp_a1 != NULL)) {
-                                    func_8007EF64(1U, temp_a1);
+                                    frameCopyCommands(1U, temp_a1);
                                     var_s7 = var_s0->commands;
                                 }
                                 frameCallList0(var_s0->displayList);
@@ -1692,7 +1692,7 @@ s32 func_80080EEC(void) {
                                 }
                                 temp_a1_2 = (*(Gfx **)((u8 *)(var_s0_2) + 8));
                                 if ((temp_a1_2 != var_s7_2) && (temp_a1_2 != NULL)) {
-                                    func_8007EF64(1U, temp_a1_2);
+                                    frameCopyCommands(1U, temp_a1_2);
                                     var_s7_2 = (*(Gfx **)((u8 *)(var_s0_2) + 8));
                                 }
                                 frameCallList0((*(Gfx **)((u8 *)(var_s0_2) + 0)));
@@ -1746,7 +1746,7 @@ s32 func_80080EEC(void) {
                                 }
                                 temp_a1_3 = (*(Gfx **)((u8 *)(var_s0_3) + 8));
                                 if ((temp_a1_3 != var_s7_3) && (temp_a1_3 != NULL)) {
-                                    func_8007EF64(1U, temp_a1_3);
+                                    frameCopyCommands(1U, temp_a1_3);
                                     var_s7_3 = (*(Gfx **)((u8 *)(var_s0_3) + 8));
                                 }
                                 frameCallList0((*(Gfx **)((u8 *)(var_s0_3) + 0)));
@@ -1800,7 +1800,7 @@ s32 func_80080EEC(void) {
                                 }
                                 temp_a1_4 = (*(Gfx **)((u8 *)(var_s0_4) + 8));
                                 if ((temp_a1_4 != var_s7_4) && (temp_a1_4 != NULL)) {
-                                    func_8007EF64(1U, temp_a1_4);
+                                    frameCopyCommands(1U, temp_a1_4);
                                     var_s7_4 = (*(Gfx **)((u8 *)(var_s0_4) + 8));
                                 }
                                 frameCallList0((*(Gfx **)((u8 *)(var_s0_4) + 0)));
@@ -1854,7 +1854,7 @@ s32 func_80080EEC(void) {
                                 }
                                 temp_a1_5 = (*(Gfx **)((u8 *)(var_s0_5) + 8));
                                 if ((temp_a1_5 != var_s7_5) && (temp_a1_5 != NULL)) {
-                                    func_8007EF64(1U, temp_a1_5);
+                                    frameCopyCommands(1U, temp_a1_5);
                                     var_s7_5 = (*(Gfx **)((u8 *)(var_s0_5) + 8));
                                 }
                                 frameCallList0((*(Gfx **)((u8 *)(var_s0_5) + 0)));
@@ -1908,7 +1908,7 @@ s32 func_80080EEC(void) {
                                 }
                                 temp_a1_6 = (*(Gfx **)((u8 *)(var_s0_6) + 8));
                                 if ((temp_a1_6 != var_s7_6) && (temp_a1_6 != NULL)) {
-                                    func_8007EF64(1U, temp_a1_6);
+                                    frameCopyCommands(1U, temp_a1_6);
                                     var_s7_6 = (*(Gfx **)((u8 *)(var_s0_6) + 8));
                                 }
                                 frameCallList0((*(Gfx **)((u8 *)(var_s0_6) + 0)));
@@ -2199,7 +2199,7 @@ loop_24:
             }
             D_801C918C = &D_801C918C[temp_v0_5];
             D_801C9188 -= temp_v0_5;
-            temp_v0_6 = func_80086AE8();
+            temp_v0_6 = viewDistanceLimit();
             viewDistance = (s32) temp_v0_6;
             D_801C9178 = (s32) temp_v0_6;
             D_801C9174 = temp_v0_6 * temp_v0_6;
@@ -2224,7 +2224,7 @@ INCLUDE_ASM("span_1000", func_80081AD0);
                  /* size 0x0 */
 
 
-Scene *func_800821C0(void) {
+Scene *sceneGet(void) {
     return D_801C9170;
 }
 

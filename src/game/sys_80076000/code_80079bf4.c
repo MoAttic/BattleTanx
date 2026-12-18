@@ -5,7 +5,7 @@
 #include "span_1000/code_8007963c.h"
 
 
-void func_80079BF4(s16 arg0) {
+void musicSetVolume(s16 arg0) {
     func_8011B9A0(D_80150350, (s32) arg0);
 }
 
@@ -27,7 +27,7 @@ void func_80079C20(s32 track) {
         return;
     }
     if (D_80125710 != -1) {
-        func_80079D58();
+        musicStop();
     }
     start = D_80125714[track];
     length = D_80125714[track + 1] - start;

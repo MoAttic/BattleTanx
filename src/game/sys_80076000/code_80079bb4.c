@@ -10,6 +10,6 @@ void func_80079BB4(s32 arg0) {
 }
 
 int func_80079BD4(void) {
-    return func_80079D58();
+    return musicStop();
 }
 

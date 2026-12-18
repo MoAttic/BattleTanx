@@ -24,8 +24,8 @@ void func_800F45C8(void)
 #include "shared/bt_externs.h"
 
 void func_800F46C8(Unknown800F46C8 *extents, Vec3f *center, Vec3f *corners) {
-    f32 cosine = func_800F3B40(0);
-    f32 offsetZ = extents->value28 * -func_800F3AE0(0);
+    f32 cosine = angleCos(0);
+    f32 offsetZ = extents->value28 * -angleSin(0);
     f32 halfHeight = extents->value2C;
     f32 offsetX = extents->value28 * cosine;
 
@@ -145,17 +145,17 @@ void func_800F4794(s32 arg0) {
     frameCallList1(&D_auto_801410B8);
     func_800AA518(3, arg0 & 0xFFFF);
     func_8007EB04(2);
-    temp_f20_2 = func_800F3B40(0U);
+    temp_f20_2 = angleCos(0U);
     temp_f30 = temp_f20_2 * D_auto_80074FE0;
-    temp_f28 = func_800F3AE0(0U) * D_auto_80074FE0;
+    temp_f28 = angleSin(0U) * D_auto_80074FE0;
     do {
         temp_f2 = (f32) var_s0;
         temp_f4 = (temp_f28 * temp_f2) + D_auto_80074FE4;
         local.sp5C = D_auto_80074FEC;
         local.sp58 = temp_f4;
         local.sp60 = (temp_f30 * temp_f2) + D_auto_80074FE8;
-        temp_f20_3 = func_800F3B40(0U);
-        temp_f0 = D_8035BC68 * -func_800F3AE0(0U);
+        temp_f20_3 = angleCos(0U);
+        temp_f0 = D_8035BC68 * -angleSin(0U);
         temp_f12 = local.sp5C - D_8035BC6C;
         temp_f2_2 = local.sp5C + D_8035BC6C;
         temp_f8 = D_8035BC68 * temp_f20_3;
@@ -201,8 +201,8 @@ void func_800F4794(s32 arg0) {
         local.sp5C = D_auto_80074FF8;
         local.sp58 = temp_f4_3;
         local.sp60 = (temp_f30 * temp_f2_3) + D_auto_80074FF4;
-        temp_f20_4 = func_800F3B40(0U);
-        temp_f0_2 = D_8035BC68 * -func_800F3AE0(0U);
+        temp_f20_4 = angleCos(0U);
+        temp_f0_2 = D_8035BC68 * -angleSin(0U);
         temp_f12_2 = local.sp5C - D_8035BC6C;
         temp_f2_4 = local.sp5C + D_8035BC6C;
         temp_f8_2 = D_8035BC68 * temp_f20_4;
@@ -317,7 +317,7 @@ s32 func_800F4F60(u32 sourceSize, u8 *source, u32 destinationSize, u8 *destinati
     if (D_auto_8035BCD0 == 0 || destinationSize < D_auto_8035BCD0) {
         return -1;
     }
-    func_800F5128();
+    randomFillState();
     func_800F5178();
     for (i = 4096 - 60 - 1; i >= 0; i--) {
         D_auto_8035BCE0[i] = ' ';

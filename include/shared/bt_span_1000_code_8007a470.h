@@ -28,7 +28,7 @@ extern s32 playerGetCount(void);
 extern int func_8007AAC0(void);
 
 
-extern s32 func_8007B1DC();
+extern s32 gameGetTick();
 
 
 extern int func_8007C33C(void);

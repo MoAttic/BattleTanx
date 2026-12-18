@@ -85,7 +85,7 @@ s32 func_800BD20C(void) {
         D_auto_80327CBC = (u32)temp_ret_18;
         func_80079BD4();
         func_80079BB4(0xD);
-        func_80079BF4((s32) (s16) (D_80125794 << 0xC));
+        musicSetVolume((s32) (s16) (D_80125794 << 0xC));
     }
     D_80132EF0 = 1;
     return 1;
@@ -479,7 +479,7 @@ block_34:
         D_80327C54 = 0x4C4B40;
         func_80079BD4();
         func_80079BB4(6);
-        func_80079BF4((s32) (s16) (D_80125794 << 0xC));
+        musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
     case 2:
         if ((u32) D_auto_80327C88 >= temp_s2) {
@@ -625,7 +625,7 @@ block_76:
         D_auto_80327D24 = (u32)temp_ret_22;
         func_80079BD4();
         func_80079BB4(0);
-        func_80079BF4((s32) (s16) (D_80125794 << 0xC));
+        musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         if (D_auto_80327D38 != -1) {
             func_800798C0(D_auto_80327D38);
             D_auto_80327D38 = -1;

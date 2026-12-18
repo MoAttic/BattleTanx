@@ -371,7 +371,8 @@ sdk/libultra/code_8011e3f0.c	main	0x8011e3f0	0x8011e4dc	code
 sdk/libultra/code_8011e3f0_8011e4dc.c	main	0x8011e4dc	0x8011e564	code
 sdk/libultra/code_8011e3f0_8011e564.c	main	0x8011e564	0x8011e60c	code
 sdk/libultra/code_8011e3f0_8011e60c.c	main	0x8011e60c	0x8011e6b0	code
-sdk/libultra/filter_taps.c	main	0x8011e6b0	0x8011eb90	code
+sdk/libultra/filter_coefficients.c	main	0x8011e6b0	0x8011e750	code
+sdk/libultra/filter_taps.c	main	0x8011e750	0x8011eb90	code
 sdk/libultra/code_8011eb90.c	main	0x8011eb90	0x8011ebb8	code
 sdk/libultra/code_8011ebb8.c	main	0x8011ebb8	0x8011eca4	code
 sdk/libultra/code_8011eca4.c	main	0x8011eca4	0x8011ed84	code

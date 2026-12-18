@@ -109,7 +109,7 @@ void func_800ECE4C(void *arg0, void *arg1, f32 *arg2, s32 *arg3) {
     case 44:
         if ((*(u8 *)((u8 *)(arg0) + 0x1C)) == 0) {
             (*(u8 *)((u8 *)(arg0) + 0x1C)) = 1U;
-            temp_a1 = func_800821C0()->objects + ((*(s16 *)((u8 *)(arg0) + 0x18)) * 0x58);
+            temp_a1 = sceneGet()->objects + ((*(s16 *)((u8 *)(arg0) + 0x18)) * 0x58);
             (*(s8 *)((u8 *)(temp_a1) + 1)) = 1;
             (*(s32 *)((u8 *)(temp_a1) + 4)) = 0x1C;
             (*(u16 *)((u8 *)(temp_a1) + 0x54)) = (u16) ((*(u16 *)((u8 *)(temp_a1) + 0x54)) + 1);
@@ -187,7 +187,7 @@ block_12:
                 *arg3 = 0;
             } else {
                 (*(u8 *)((u8 *)(arg0) + 0x1C)) = 1U;
-                temp_a1_3 = func_800821C0()->objects + ((*(s16 *)((u8 *)(arg0) + 0x18)) * 0x58);
+                temp_a1_3 = sceneGet()->objects + ((*(s16 *)((u8 *)(arg0) + 0x18)) * 0x58);
                 (*(s8 *)((u8 *)(temp_a1_3) + 1)) = 1;
                 (*(s32 *)((u8 *)(temp_a1_3) + 4)) = 0x1C;
                 (*(u16 *)((u8 *)(temp_a1_3) + 0x54)) = (u16) ((*(u16 *)((u8 *)(temp_a1_3) + 0x54)) + 1);
@@ -254,7 +254,7 @@ void func_800ED380(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *h
 
     if (!effect->value1C) {
         effect->value1C = 1;
-        object = &func_800821C0()->objects[effect->value18];
+        object = &sceneGet()->objects[effect->value18];
         object->mode = 1;
         object->kind = 0x1C;
         object->model++;
@@ -306,7 +306,7 @@ void func_800ED5C8(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *h
 
     if (!effect->value1C) {
         effect->value1C = 1;
-        object = &func_800821C0()->objects[effect->value18];
+        object = &sceneGet()->objects[effect->value18];
         object->mode = 1;
         object->kind = 0x1C;
         object->model++;

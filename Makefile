@@ -537,6 +537,7 @@ CFLAGS.src/sdk/libultra/event_post.c := -O3
 OMIT.src/sdk/libultra/event_post.c := -O2
 FILE.src/sdk/libultra/filter_taps.c := ido_5_3
 endif
+FILE.src/sdk/libultra/filter_coefficients.c := ido_5_3
 FILE.src/sdk/libultra/voice_start.c := ido_5_3
 FILE.src/sdk/libultra/epi_raw.c := ido_5_3
 CFLAGS.src/sdk/libultra/epi_raw.c := -O1

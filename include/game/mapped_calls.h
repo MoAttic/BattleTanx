@@ -32,7 +32,7 @@ void func_80078E30(s32 threadId, s32 priority, u8 mode, u8 retraceCount, s32 buf
 void func_800794B4();
 int func_800795B0(void);
 int func_800795E4(void);
-void func_8007961C(void);
+void gameAudioThreadStart(void);
 void func_8007963C();
 void func_8007A470(void *arg);
 void func_8007AA70(s32 mode);
@@ -88,7 +88,7 @@ struct TargetSelection;
 struct U16HistoryQueue;
 struct Vec3f;
 
-s32 func_8007B1EC(f32 arg0);
+s32 gameSecondsToTicks(f32 arg0);
 void *func_8007DC5C();
 void *func_8007E320(s32 *arg0, void *arg1);
 void func_8008054C(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);

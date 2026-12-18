@@ -33,7 +33,7 @@ void func_800EEE58(OffsetEffect *effect) {
     commands[2] = 0xFB000000;
     commands[3] = ((u32)env[0] << 24) | ((u32)env[1] << 16) | ((u32)env[2] << 8) | env[3];
 
-    scene = func_800821C0();
+    scene = sceneGet();
     unit = (CombatUnit *)item->owner;
     position.x = unit->position[0];
     position.z = unit->position[2];

@@ -246,9 +246,9 @@ s32 func_80077E94(void *camera) {
             } else {
                 var_s0 = func_800F3BE4(temp_f20_3);
             }
-            (*(f32 *)((u8 *)(camera) + 0x3C)) = (f32) (-temp_f20_3 * func_800F3AE0(((*(u16 *)((u8 *)(camera) + 0x8C)) + var_s0) & 0xFFFF));
-            (*(f32 *)((u8 *)(temp_s3) + 8)) = (f32) (temp_f22_2 * func_800F3AE0(((*(u16 *)((u8 *)(camera) + 0x8C)) + var_s0) & 0xFFFF));
-            (*(f32 *)((u8 *)(temp_s3) + 4)) = func_800F3B40(((*(u16 *)((u8 *)(camera) + 0x8C)) + var_s0) & 0xFFFF);
+            (*(f32 *)((u8 *)(camera) + 0x3C)) = (f32) (-temp_f20_3 * angleSin(((*(u16 *)((u8 *)(camera) + 0x8C)) + var_s0) & 0xFFFF));
+            (*(f32 *)((u8 *)(temp_s3) + 8)) = (f32) (temp_f22_2 * angleSin(((*(u16 *)((u8 *)(camera) + 0x8C)) + var_s0) & 0xFFFF));
+            (*(f32 *)((u8 *)(temp_s3) + 4)) = angleCos(((*(u16 *)((u8 *)(camera) + 0x8C)) + var_s0) & 0xFFFF);
             (*(u16 *)((u8 *)(camera) + 0x8C)) = (u16) ((*(u16 *)((u8 *)(camera) + 0x8C)) + 0x400);
         } else {
             temp_v1_2 = (*(QueryResult **)((u8 *)(camera) + 0x18));
@@ -264,9 +264,9 @@ s32 func_80077E94(void *camera) {
                         var_f0 = sqrtf(temp_f12_2);
                     }
                     temp_s0_2 = temp_s0 & 0xFFFF;
-                    (*(f32 *)((u8 *)(camera) + 0x3C)) = (f32) (-(temp_f20_4 / var_f0) * func_800F3AE0(temp_s0_2));
-                    (*(f32 *)((u8 *)(temp_s3) + 8)) = (f32) ((temp_f22_3 / var_f0) * func_800F3AE0(temp_s0_2));
-                    (*(f32 *)((u8 *)(temp_s3) + 4)) = func_800F3B40(temp_s0_2);
+                    (*(f32 *)((u8 *)(camera) + 0x3C)) = (f32) (-(temp_f20_4 / var_f0) * angleSin(temp_s0_2));
+                    (*(f32 *)((u8 *)(temp_s3) + 8)) = (f32) ((temp_f22_3 / var_f0) * angleSin(temp_s0_2));
+                    (*(f32 *)((u8 *)(temp_s3) + 4)) = angleCos(temp_s0_2);
                 } else {
                     goto block_22;
                 }
@@ -324,14 +324,14 @@ s32 cameraSetAnchor(AttachedCamera *camera, EffectHeader *anchor) {
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_camera.h"
-void func_80078654(AttachedCamera *camera, Vec3f *offset) {
+void cameraSetEyeOffset(AttachedCamera *camera, Vec3f *offset) {
     camera->previousOffset = camera->eyeOffset;
     camera->eyeOffset = offset;
     camera->blend = 0;
     func_80077E94(camera);
 }
 
-void func_80078680(AttachedCamera *camera, Vec3f *offset) {
+void cameraSetEyeOffsetBlended(AttachedCamera *camera, Vec3f *offset) {
     camera->previousOffset = camera->eyeOffset;
     camera->eyeOffset = offset;
     camera->blend = 64;
@@ -415,8 +415,8 @@ void *func_80078834(f32 x, f32 z, s16 angle, s8 mode, u8 index) {
 void *controllerReadMirrored(u8);
 s32 func_80085D84(f32, f32);
 void *func_800A4374(PlayerRecord *, s32);
-f32 func_800F3AE0(u32);
-f32 func_800F3B40(u32);
+f32 angleSin(u32);
+f32 angleCos(u32);
 
 void func_800788EC(QueryObject *arg0, s32 *arg1) {
     struct {
@@ -509,8 +509,8 @@ block_20:
         temp_a0 = (*(u16 *)((u8 *)(arg0) + 0xE)) - var_v1;
         (*(u16 *)((u8 *)(arg0) + 0xE)) = temp_a0;
         temp_f20 = (f32) (*(s8 *)((u8 *)(temp_v0_2) + 1)) * D_auto_800710BC * D_801257B0;
-        local.sp1C = (*(f32 *)((u8 *)(arg0) + 0x14)) + (temp_f20 * func_800F3AE0(temp_a0 & 0xFFFF));
-        temp_f14 = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * func_800F3B40((*(u16 *)((u8 *)(arg0) + 0xE))));
+        local.sp1C = (*(f32 *)((u8 *)(arg0) + 0x14)) + (temp_f20 * angleSin(temp_a0 & 0xFFFF));
+        temp_f14 = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * angleCos((*(u16 *)((u8 *)(arg0) + 0xE))));
         local.sp18 = temp_f14;
         if (func_80085D84(local.sp1C, temp_f14) != 0) {
             if (func_8010874C(arg0 + 0x10, &local.sp18, 1, &local.sp20, -1) != 0) {
@@ -538,12 +538,12 @@ block_35:
                 }
             }
             if (var_s0_2 != 0) {
-                var_f0 = func_800F3AE0((*(u16 *)((u8 *)(arg0) + 0xE)));
+                var_f0 = angleSin((*(u16 *)((u8 *)(arg0) + 0xE)));
                 if (temp_f20 > 0.0f) {
                     var_f0 = -var_f0;
                 }
                 (*(f32 *)((u8 *)(arg0) + 0x14)) = (f32) (local.sp24 + var_f0);
-                temp_f0 = func_800F3B40((*(u16 *)((u8 *)(arg0) + 0xE)));
+                temp_f0 = angleCos((*(u16 *)((u8 *)(arg0) + 0xE)));
                 if (!(temp_f20 > 0.0f)) {
                     var_f0_2 = local.sp2C + temp_f0;
                 } else {

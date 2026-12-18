@@ -209,7 +209,7 @@ void func_800E4104(s16 arg0, s32 arg1, s8 arg2) {
     (*(s8 *)((u8 *)(temp_s1) + 0x2BF)) = 0;
     (*(s16 *)((u8 *)(temp_s1) + 0x2C0)) = 0;
     (*(s16 *)((u8 *)(temp_s1) + 0x2C2)) = 0x546;
-    temp_v0_2 = func_8007B1DC();
+    temp_v0_2 = gameGetTick();
     (*(s32 *)((u8 *)(temp_s1) + 0x2C4)) = 0;
     (*(s32 *)((u8 *)(temp_s1) + 0x2C8)) = temp_v0_2;
     (*(s32 *)((u8 *)(temp_s1) + 0x2CC)) = temp_v0_2;

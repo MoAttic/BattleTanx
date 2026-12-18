@@ -149,7 +149,7 @@ void func_800D20E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
         }
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x3A);
-        func_80105584((s32 *) &D_8037A174, &D_80073C8C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C8C);
         if (local.sp24 >= 0x10) {
             func_8010555C(0xFF, 0xFF, 0, 0xFF);
             func_8010552C(0x10C, 0x3A);
@@ -170,10 +170,10 @@ block_12:
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg1 >> 0x1F)) << 32) | (u32)(arg1)));
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x3A);
-        func_80105584((s32 *) &D_8037A174, &D_80073C8C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C8C);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x46);
-        func_80105584((s32 *) &D_8037A174, &D_80073C94);
+        textDrawString((s32 *) &D_8037A174, &D_80073C94);
         if (local.sp24 >= 0x10) {
             func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
             func_8010552C(0x10C, 0x46);
@@ -191,16 +191,16 @@ block_12:
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg1 >> 0x1F)) << 32) | (u32)(arg1)));
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x3A);
-        func_80105584((s32 *) &D_8037A174, &D_80073C8C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C8C);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x10C, 0x46);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg2 >> 0x1F)) << 32) | (u32)(arg2)));
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x46);
-        func_80105584((s32 *) &D_8037A174, &D_80073C94);
+        textDrawString((s32 *) &D_8037A174, &D_80073C94);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x52);
-        func_80105584((s32 *) &D_8037A174, &D_80073C9C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C9C);
         if (local.sp24 >= 0x10) {
             formatString(&local.sp28, D_80073D14, ((arg4 / 30) % 60) + 0x64);
             formatString(&local.sp30, D_80073D18, (arg4 / 30) / 60, &local.sp29);
@@ -221,13 +221,13 @@ block_21:
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg1 >> 0x1F)) << 32) | (u32)(arg1)));
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x3A);
-        func_80105584((s32 *) &D_8037A174, &D_80073C8C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C8C);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x10C, 0x46);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg2 >> 0x1F)) << 32) | (u32)(arg2)));
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x46);
-        func_80105584((s32 *) &D_8037A174, &D_80073C94);
+        textDrawString((s32 *) &D_8037A174, &D_80073C94);
         formatString(&local.sp28, D_80073D14, ((arg4 / 30) % 60) + 0x64);
         formatString(&local.sp30, D_80073D18, (arg4 / 30) / 60, &local.sp29);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -235,10 +235,10 @@ block_21:
         func_80105750((void **) &D_8037A174, &local.sp30);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x52);
-        func_80105584((s32 *) &D_8037A174, &D_80073C9C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C9C);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x5E);
-        func_80105584((s32 *) &D_8037A174, &D_80073D08);
+        textDrawString((s32 *) &D_8037A174, &D_80073D08);
         if (local.sp24 >= 0x10) {
             formatString(&local.sp28, D_80073D14, ((arg3 / 30) % 60) + 0x64);
             formatString(&local.sp30, D_80073D18, (arg3 / 30) / 60, &local.sp29);
@@ -262,13 +262,13 @@ block_21:
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((var_s2 >> 0x1F)) << 32) | (u32)(var_s2)));
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x3A);
-        func_80105584((s32 *) &D_8037A174, &D_80073C8C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C8C);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x10C, 0x46);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg2 >> 0x1F)) << 32) | (u32)(arg2)));
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x46);
-        func_80105584((s32 *) &D_8037A174, &D_80073C94);
+        textDrawString((s32 *) &D_8037A174, &D_80073C94);
         formatString(&local.sp58, D_80073D14, ((arg4 / 30) % 60) + 0x64);
         formatString(&local.sp60, D_80073D18, (arg4 / 30) / 60, &local.sp59);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -276,7 +276,7 @@ block_21:
         func_80105750((void **) &D_8037A174, &local.sp60);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x52);
-        func_80105584((s32 *) &D_8037A174, &D_80073C9C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C9C);
         formatString(&local.sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg3 / 30) / 60, &local.sp49);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -284,11 +284,11 @@ block_21:
         func_80105750((void **) &D_8037A174, &local.sp50);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x5E);
-        func_80105584((s32 *) &D_8037A174, &D_80073D08);
+        textDrawString((s32 *) &D_8037A174, &D_80073D08);
         formatString(&local.sp28, &D_80073D34, arg5 - (var_s2 - arg1));
         func_8010555C(0, 0xFF, 0, 0xFF);
         func_8010552C(0x2E, 0x76);
-        func_80105584((s32 *) &D_8037A174, &local.sp28);
+        textDrawString((s32 *) &D_8037A174, &local.sp28);
         return;
     case 6:
         temp_s0 = arg1 + arg5;
@@ -297,13 +297,13 @@ block_21:
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((temp_s0 >> 0x1F)) << 32) | (u32)(temp_s0)));
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x3A);
-        func_80105584((s32 *) &D_8037A174, &D_80073C8C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C8C);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x10C, 0x46);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg2 >> 0x1F)) << 32) | (u32)(arg2)));
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x46);
-        func_80105584((s32 *) &D_8037A174, &D_80073C94);
+        textDrawString((s32 *) &D_8037A174, &D_80073C94);
         formatString(&local.sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg4 / 30) / 60, &local.sp49);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -311,7 +311,7 @@ block_21:
         func_80105750((void **) &D_8037A174, &local.sp50);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x52);
-        func_80105584((s32 *) &D_8037A174, &D_80073C9C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C9C);
         formatString(&local.sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg3 / 30) / 60, &local.sp49);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -319,10 +319,10 @@ block_21:
         func_80105750((void **) &D_8037A174, &local.sp50);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x5E);
-        func_80105584((s32 *) &D_8037A174, &D_80073D08);
+        textDrawString((s32 *) &D_8037A174, &D_80073D08);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x6A);
-        func_80105584((s32 *) &D_8037A174, &D_80073CA8);
+        textDrawString((s32 *) &D_8037A174, &D_80073CA8);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x10C, 0x6A);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg6 >> 0x1F)) << 32) | (u32)(arg6)));
@@ -349,13 +349,13 @@ block_54:
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((temp_s0_2 >> 0x1F)) << 32) | (u32)(temp_s0_2)));
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x3A);
-        func_80105584((s32 *) &D_8037A174, &D_80073C8C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C8C);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x10C, 0x46);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg2 >> 0x1F)) << 32) | (u32)(arg2)));
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x46);
-        func_80105584((s32 *) &D_8037A174, &D_80073C94);
+        textDrawString((s32 *) &D_8037A174, &D_80073C94);
         formatString(&local.sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg4 / 30) / 60, &local.sp49);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -363,7 +363,7 @@ block_54:
         func_80105750((void **) &D_8037A174, &local.sp50);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x52);
-        func_80105584((s32 *) &D_8037A174, &D_80073C9C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C9C);
         formatString(&local.sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg3 / 30) / 60, &local.sp49);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -371,18 +371,18 @@ block_54:
         func_80105750((void **) &D_8037A174, &local.sp50);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x5E);
-        func_80105584((s32 *) &D_8037A174, &D_80073D08);
+        textDrawString((s32 *) &D_8037A174, &D_80073D08);
         if (arg7 != 0) {
             func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
             func_8010552C(0x2E, 0x6A);
-            func_80105584((s32 *) &D_8037A174, &D_80073CC8);
+            textDrawString((s32 *) &D_8037A174, &D_80073CC8);
             func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
             func_8010552C(0x10C, 0x6A);
             func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg7 >> 0x1F)) << 32) | (u32)(arg7)));
         } else {
             func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
             func_8010552C(0x2E, 0x6A);
-            func_80105584((s32 *) &D_8037A174, &D_80073CDC);
+            textDrawString((s32 *) &D_8037A174, &D_80073CDC);
         }
         var_s0_2 = local.sp24 / 40;
         if (arg7 < var_s0_2) {
@@ -399,13 +399,13 @@ block_54:
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((temp_s0_3 >> 0x1F)) << 32) | (u32)(temp_s0_3)));
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x3A);
-        func_80105584((s32 *) &D_8037A174, &D_80073C8C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C8C);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x10C, 0x46);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg2 >> 0x1F)) << 32) | (u32)(arg2)));
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x46);
-        func_80105584((s32 *) &D_8037A174, &D_80073C94);
+        textDrawString((s32 *) &D_8037A174, &D_80073C94);
         formatString(&local.sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg4 / 30) / 60, &local.sp49);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -413,7 +413,7 @@ block_54:
         func_80105750((void **) &D_8037A174, &local.sp50);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x52);
-        func_80105584((s32 *) &D_8037A174, &D_80073C9C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C9C);
         formatString(&local.sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg3 / 30) / 60, &local.sp49);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -421,18 +421,18 @@ block_54:
         func_80105750((void **) &D_8037A174, &local.sp50);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x5E);
-        func_80105584((s32 *) &D_8037A174, &D_80073D08);
+        textDrawString((s32 *) &D_8037A174, &D_80073D08);
         if (arg8 != 0) {
             func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
             func_8010552C(0x2E, 0x6A);
-            func_80105584((s32 *) &D_8037A174, &D_80073CEC);
+            textDrawString((s32 *) &D_8037A174, &D_80073CEC);
             func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
             func_8010552C(0x10C, 0x6A);
             func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg8 >> 0x1F)) << 32) | (u32)(arg8)));
         } else {
             func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
             func_8010552C(0x2E, 0x6A);
-            func_80105584((s32 *) &D_8037A174, &D_80073CF8);
+            textDrawString((s32 *) &D_8037A174, &D_80073CF8);
         }
         var_s0_3 = local.sp24 / 40;
         if (arg8 < var_s0_3) {
@@ -449,13 +449,13 @@ block_54:
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((temp_s0_4 >> 0x1F)) << 32) | (u32)(temp_s0_4)));
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x3A);
-        func_80105584((s32 *) &D_8037A174, &D_80073C8C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C8C);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x10C, 0x46);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg2 >> 0x1F)) << 32) | (u32)(arg2)));
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x46);
-        func_80105584((s32 *) &D_8037A174, &D_80073C94);
+        textDrawString((s32 *) &D_8037A174, &D_80073C94);
         formatString(&local.sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg4 / 30) / 60, &local.sp49);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -463,7 +463,7 @@ block_54:
         func_80105750((void **) &D_8037A174, &local.sp50);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x52);
-        func_80105584((s32 *) &D_8037A174, &D_80073C9C);
+        textDrawString((s32 *) &D_8037A174, &D_80073C9C);
         formatString(&local.sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg3 / 30) / 60, &local.sp49);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -471,10 +471,10 @@ block_54:
         func_80105750((void **) &D_8037A174, &local.sp50);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x5E);
-        func_80105584((s32 *) &D_8037A174, &D_80073D08);
+        textDrawString((s32 *) &D_8037A174, &D_80073D08);
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x2E, 0x6A);
-        func_80105584((s32 *) &D_8037A174, &D_80073CBC);
+        textDrawString((s32 *) &D_8037A174, &D_80073CBC);
         var_s0 = (arg6 + arg7) - arg8;
         func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
         func_8010552C(0x10C, 0x6A);
@@ -565,5 +565,5 @@ void func_800D3C84(s32 value)
 
 void func_800D3CD4(void) {
     func_8010552C(0x2E, 0x56);
-    func_80105584(&D_8037A174, &D_80073DB0);
+    textDrawString(&D_8037A174, &D_80073DB0);
 }

@@ -6,7 +6,7 @@
 void func_800D153C(void) {
     func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     func_8010552C(0x2E, 0x3A);
-    func_80105584(&D_8037A174, &D_80073C8C);
+    textDrawString(&D_8037A174, &D_80073C8C);
 }
 
 #include "shared/bt_menu_render.h"
@@ -15,7 +15,7 @@ void func_800D153C(void) {
 void func_800D158C(void) {
     func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     func_8010552C(0x2E, 0x46);
-    func_80105584(&D_8037A174, &D_80073C94);
+    textDrawString(&D_8037A174, &D_80073C94);
 }
 
 #include "shared/bt_menu_render.h"
@@ -24,7 +24,7 @@ void func_800D158C(void) {
 void func_800D15DC(void) {
     func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     func_8010552C(0x2E, 0x52);
-    func_80105584(&D_8037A174, &D_80073C9C);
+    textDrawString(&D_8037A174, &D_80073C9C);
 }
 
 #include "shared/bt_menu_render.h"
@@ -33,7 +33,7 @@ void func_800D15DC(void) {
 void func_800D162C(void) {
     func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     func_8010552C(0x2E, 0x6A);
-    func_80105584(&D_8037A174, &D_80073CA8);
+    textDrawString(&D_8037A174, &D_80073CA8);
 }
 
 #include "shared/bt_menu_render.h"
@@ -42,7 +42,7 @@ void func_800D162C(void) {
 void func_800D167C(void) {
     func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     func_8010552C(0x2E, 0x6A);
-    func_80105584(&D_8037A174, &D_80073CBC);
+    textDrawString(&D_8037A174, &D_80073CBC);
 }
 
 #include "shared/bt_menu_render.h"
@@ -51,7 +51,7 @@ void func_800D167C(void) {
 void func_800D16CC(void) {
     func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     func_8010552C(0x2E, 0x6A);
-    func_80105584(&D_8037A174, &D_80073CC8);
+    textDrawString(&D_8037A174, &D_80073CC8);
 }
 
 #include "shared/bt_menu_render.h"
@@ -60,7 +60,7 @@ void func_800D16CC(void) {
 void func_800D171C(void) {
     func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     func_8010552C(0x2E, 0x6A);
-    func_80105584(&D_8037A174, &D_80073CDC);
+    textDrawString(&D_8037A174, &D_80073CDC);
 }
 
 void func_800D176C(s32 value) {
@@ -74,7 +74,7 @@ void func_800D176C(s32 value) {
 void func_800D17D4(void) {
     func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     func_8010552C(0x2E, 0x6A);
-    func_80105584(&D_8037A174, &D_80073CEC);
+    textDrawString(&D_8037A174, &D_80073CEC);
 }
 
 #include "shared/bt_menu_render.h"
@@ -83,7 +83,7 @@ void func_800D17D4(void) {
 void func_800D1824(void) {
     func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     func_8010552C(0x2E, 0x6A);
-    func_80105584(&D_8037A174, &D_80073CF8);
+    textDrawString(&D_8037A174, &D_80073CF8);
 }
 
 #include "shared/bt_menu_render.h"
@@ -94,13 +94,13 @@ void func_800D1824(void) {
 void func_800D1874(void) {
     func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
     func_8010552C(0x2E, 0x5E);
-    func_80105584(&D_8037A174, &D_80073D08);
+    textDrawString(&D_8037A174, &D_80073D08);
 }
 
 void func_800D18C4(s32 arg0, void *arg1) {
     func_8010555C(0, 0xFF, 0, 0xFF);
     func_8010552C(0x2E, (arg0 * 0xC) + 0x3A);
-    func_80105584(&D_8037A174, arg1);
+    textDrawString(&D_8037A174, arg1);
 }
 
 void func_800D1930(s32 value) {

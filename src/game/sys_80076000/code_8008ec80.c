@@ -56,7 +56,7 @@ void func_8008EE04(void *arg0) {
     s32 scene;
 
     matrix = D_80071C04;
-    scene = (s32)func_800821C0();
+    scene = (s32)sceneGet();
     func_800A7800((f32 (*)[4])matrix.value00, (*(u16 *)((u8 *)(arg0) + 0x28)), (*(u16 *)((u8 *)(arg0) + 0x26)), (*(u16 *)((u8 *)(arg0) + 0x24)));
     func_800A76A0(matrix.value00, arg0 + 0xC);
     scale = (*(f32 *)((u8 *)(arg0) + 0x3C));

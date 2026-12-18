@@ -187,7 +187,7 @@ void func_800A6BE0(EffectKind15 *node) {
         position.coords[0] = node->point.x;
         position.coords[1] = 0.0f;
         position.coords[2] = node->point.z;
-        scene = func_800821C0();
+        scene = sceneGet();
         sprite = 95 - playerGetRecord(node->value0D)->team;
         if (func_8007AAF4()->unk4 == 16 && node->value0D != 0) {
             sprite = 179;

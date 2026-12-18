@@ -45,7 +45,7 @@ s32 func_80096FC8(void *arg0, s32 arg1) {
 }
 #ifdef NON_MATCHING
 #include "game/vehicle_data.h"
-s32 func_800821C0();
+s32 sceneGet();
 s32 func_800E4104(s16, s32, u8);
 s32 func_800F3BE4(f32);
 s32 func_80106D18(void *, s32, s32, s32, s32, s32, s32, u16, u16);
@@ -125,7 +125,7 @@ s32 func_80097038(s32 arg0, void *arg1) {
         (*(s32 *)((u8 *)(temp_s1) + 0x450)) = 0;
         (*(f32 *)((u8 *)(temp_s1) + 0x3F8)) = (f32) (*(f32 *)((u8 *)(temp_s1) + 0x34));
         if ((*(s32 *)((u8 *)(temp_s1) + 0x18)) == 2) {
-            temp_s0 = func_800821C0();
+            temp_s0 = sceneGet();
             if (((*(u8 *)((u8 *)(temp_s1) + 3)) == 0) || (temp_v0->isAi != 0) || (var_a0 = temp_s1 + 0x378, (func_8007AAF4()->unk0 == 7U))) {
                 var_a0 = temp_s1 + 0x378;
                 if (((*(u8 *)((u8 *)((temp_s0 + (D_801260A0[(*(u8 *)((u8 *)(temp_s1) + 4))] * 0x14))) + 0xC8)) != 0) && !(temp_v0->value023 & 2)) {

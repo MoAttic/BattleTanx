@@ -561,9 +561,9 @@ block_98:
                                     var_s3 = var_v0_8 & 0xFFFF;
                                 }
                                 temp_s1 = (temp_s4 * 2) + &D_auto_80125FC0;
-                                local.sp7C = func_800F3AE0(var_s3) * (f32) *temp_s1;
+                                local.sp7C = angleSin(var_s3) * (f32) *temp_s1;
                                 temp_a0_4 = (temp_s4 * 4) + &D_auto_80126028;
-                                local.sp68.values[8] = func_800F3B40(var_s3) * (f32) *temp_s1;
+                                local.sp68.values[8] = angleCos(var_s3) * (f32) *temp_s1;
                                 switch ((*(s32 *)((u8 *)(temp_a0_4) + 0))) {
                                 case 3:
                                     func_800F0FD8(&local.sp68, var_s3, (*(u8 *)((u8 *)(arg0) + 0x13)), 0x12, (s32) (*(s16 *)((u8 *)(&temp_s7->unitIds[temp_s4]) + 0x338)), 5, (s32) arg0, 0);
@@ -709,10 +709,10 @@ block_151:
                         local.spE8 = local.spC0.z;
                         temp_s2_2 = (*(u16 *)((u8 *)(arg0) + 0x18));
                         temp_s1_3 = (temp_s4 * 2) + &D_auto_80125FC0;
-                        local.spD4 = func_800F3AE0(temp_s2_2) * (f32) *temp_s1_3;
+                        local.spD4 = angleSin(temp_s2_2) * (f32) *temp_s1_3;
                         temp_s6 = temp_s4 * 4;
                         temp_a0_6 = temp_s6 + &D_auto_80126028;
-                        local.spD0 = func_800F3B40(temp_s2_2) * (f32) *temp_s1_3;
+                        local.spD0 = angleCos(temp_s2_2) * (f32) *temp_s1_3;
                         switch ((*(s32 *)((u8 *)(temp_a0_6) + 0))) {
                         case 3:
                             func_800F0FD8(&local.spC0, temp_s2_2, (*(u8 *)((u8 *)(arg0) + 0x13)), 0x12, (s32) (*(s16 *)((u8 *)(&temp_s7->unitIds[temp_s4]) + 0x338)), 5, (s32) arg0, 0);

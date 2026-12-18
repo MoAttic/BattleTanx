@@ -51,7 +51,7 @@ void func_8007AB04(void) {
     ButtonState *input;
 
     D_auto_801B4AA4 = (s32 *)D_801C9190;
-    func_8007961C();
+    gameAudioThreadStart();
     func_8007963C(5);
     func_8007D4E8();
     func_800A8940();

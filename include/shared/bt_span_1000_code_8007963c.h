@@ -32,7 +32,7 @@ struct Func79EFCArg_Shared80079EFC {
 extern void func_8007967C(void);
 
 
-extern void func_80079A5C(int a, float b);
+extern void soundSetPitch(int a, float b);
 
 
 
@@ -47,7 +47,7 @@ extern void func_80079A5C(int a, float b);
 
 
 
-extern void func_800799C0(s32 arg0);
+extern void soundSetMasterVolume(s32 arg0);
 
 
 extern void func_80079EFC(void);

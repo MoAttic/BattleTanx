@@ -11,7 +11,7 @@
 #include "shared/bt_span_1000_code_8008b1f0.h"
 void func_800F01D0(EffectKind21 *effect)
 {
-    SceneObject *object = &func_800821C0()->objects[effect->slot];
+    SceneObject *object = &sceneGet()->objects[effect->slot];
     if (object->alternateModel != -1) {
         u16 model = effect->secondaryModel;
         object->kind = 28;
@@ -25,7 +25,7 @@ void func_800F0234(EffectKind21 *effect)
 {
     SceneObject *object;
     u8 flags;
-    object = &func_800821C0()->objects[effect->slot];
+    object = &sceneGet()->objects[effect->slot];
     flags = object->flags;
     if ((flags & 15) == 15) {
         object->flags = flags & 240;
@@ -47,7 +47,7 @@ void func_800F0294(EffectKind21 *effect) {
         func_800A7744(matrix.value00, *(s32 *)&effect->x, 0, *(s32 *)&effect->z, effect->angle);
         func_800A823C((f32 (*)[4])matrix.value00, D_auto_80074C78,
                       (17 - effect->count) / D_80074C74, D_auto_80074C78);
-        scene = func_800821C0();
+        scene = sceneGet();
         slot = effect->slot;
         object = &scene->objects[slot];
         flags = object->flags & 15;
@@ -78,7 +78,7 @@ void func_800F03B4(void *arg0, s32 *arg1) {
     void *temp_v0_2;
 
     if ((*(u8 *)((u8 *)(arg0) + 0xC)) & 2) {
-        temp_s1 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58);
+        temp_s1 = (*(s32 *)((u8 *)(sceneGet()) + 0x568)) + ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58);
         temp_f0 = (*(f32 *)((u8 *)(temp_s1) + 0x4C));
         local.sp24 = 0;
         local.sp20 = temp_f0;
@@ -103,12 +103,12 @@ void func_800F03B4(void *arg0, s32 *arg1) {
     temp_v0 = (u16) (*(s16 *)((u8 *)(arg0) + 0x32)) + 1;
     (*(s16 *)((u8 *)(arg0) + 0x32)) = temp_v0;
     if (temp_v0 >= 0xF) {
-        temp_a0 = (*(s32 *)((u8 *)(func_800821C0()) + 0x568)) + ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58);
+        temp_a0 = (*(s32 *)((u8 *)(sceneGet()) + 0x568)) + ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58);
         if ((*(s16 *)((u8 *)(temp_a0) + 0x52)) != -1) {
             (*(s32 *)((u8 *)(temp_a0) + 4)) = 0x1C;
             (*(u16 *)((u8 *)(temp_a0) + 0x54)) = (u16) (*(u16 *)((u8 *)(arg0) + 0x30));
         }
-        temp_v0_2 = func_800821C0();
+        temp_v0_2 = sceneGet();
         temp_v0_3 = ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58) + (*(s32 *)((u8 *)(temp_v0_2) + 0x568));
         *temp_v0_3 |= 0xF0;
         temp_a1 = ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58) + (*(s32 *)((u8 *)(temp_v0_2) + 0x568));
@@ -140,7 +140,7 @@ s32 func_800F05F4(f32 x, f32 y, s32 slot, u16 id, s32 minX, s32 maxX, s32 minY, 
     if (effect == 0) {
         return -1;
     }
-    session = func_800821C0();
+    session = sceneGet();
     effect->value20 = slot;
     effect->value2C = session->value568[slot].value54;
     effect->value30 = session->value568[slot].value54 + 1;

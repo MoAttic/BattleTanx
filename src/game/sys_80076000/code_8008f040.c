@@ -41,10 +41,10 @@ void func_8008F040(Vec3f *position, s32 count, f32 scale, s32 arg3) {
     for (i = 0; i < count; i++) {
         yaw = func_800F38F4() % 0xFFFF;
         pitch = func_800F38F4() & 0x1FFF;
-        horizontal = func_800F3AE0(pitch);
-        dir.x = horizontal * 9.0f * func_800F3B40(yaw);
-        dir.y = func_800F3B40(pitch) * 9.0f;
-        dir.z = horizontal * 9.0f * func_800F3AE0(yaw);
+        horizontal = angleSin(pitch);
+        dir.x = horizontal * 9.0f * angleCos(yaw);
+        dir.y = angleCos(pitch) * 9.0f;
+        dir.z = horizontal * 9.0f * angleSin(yaw);
         rx = func_800F38F4() % 0xFFFF;
         ry = func_800F38F4() % 0xFFFF;
         rz = func_800F38F4() % 0xFFFF;
@@ -107,8 +107,8 @@ void func_8008F248(void *arg0, s32 arg1, u16 arg2, f32 arg3, f32 arg4, f32 arg5,
             temp_ret_2 = func_800F38F4();
             temp_ret_3 = func_800F38F4();
             temp_s0 = ((sp36 + (func_800F38F4() & 0xFFF)) - 0x800) & 0xFFFF;
-            sp20 = func_800F3AE0(temp_s0) * 9.0f;
-            sp28 = func_800F3B40(temp_s0) * 9.0f;
+            sp20 = angleSin(temp_s0) * 9.0f;
+            sp28 = angleCos(temp_s0) * 9.0f;
             sp24 = func_800F3880(D_auto_80071C5C) + D_auto_80071C60;
             temp_v0 = func_8008AD10(1, 8, 0x40);
             var_s1 += 1;
@@ -273,7 +273,7 @@ void func_8008F6F4(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angl
         (*(s32 *)((u8 *)(temp_v0) + 0x3C)) = arg12;
         if (part != NULL) {
             temp_s2 = temp_v0 + 0x18;
-            temp_v0_2 = func_800821C0();
+            temp_v0_2 = sceneGet();
             local.sp60 = (*(f32 *)((u8 *)(&D_80071C64) + 0));
             local.sp64 = (*(f32 *)((u8 *)(&D_80071C64) + 4));
             local.sp68 = (*(f32 *)((u8 *)(&D_80071C64) + 8));
@@ -300,24 +300,24 @@ void func_8008F6F4(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angl
         }
         temp_s0 = (local.sp9E + (func_800F38F4() & 0x1FFF)) - 0x1000;
         temp_s2_2 = ((u16) arg9 + (func_800F38F4() % (u32) (local.spA6 - (u16) arg9))) & 0xFFFF;
-        temp_f20 = func_800F3AE0(temp_s2_2);
+        temp_f20 = angleSin(temp_s2_2);
         if ((u8) arg13 & 8) {
             temp_f22 = D_auto_80071CC4;
             temp_f24 = D_auto_80071CC8;
             temp_s0_2 = temp_s0 & 0xFFFF;
             (*(f32 *)((u8 *)(temp_v0) + 0x28)) = (f32) ((func_800F3880(temp_f22) + temp_f24) * D_auto_80071CCC);
             temp_f26 = D_auto_80071CD0;
-            temp_f20_2 = func_800F3AE0(temp_s0_2);
+            temp_f20_2 = angleSin(temp_s0_2);
             (*(f32 *)((u8 *)(temp_v0) + 0x24)) = (f32) (temp_f20_2 * temp_f26 * (func_800F3880(temp_f22) + temp_f24));
-            temp_f20_3 = func_800F3B40(temp_s0_2);
+            temp_f20_3 = angleCos(temp_s0_2);
             var_f20 = temp_f20_3 * temp_f26 * (func_800F3880(temp_f22) + temp_f24);
         } else {
             temp_f22_2 = D_auto_80071CD4;
             temp_f20_4 = temp_f20 * temp_f22_2;
             temp_s0_3 = temp_s0 & 0xFFFF;
-            (*(f32 *)((u8 *)(temp_v0) + 0x24)) = (f32) (temp_f20_4 * func_800F3AE0(temp_s0_3) * arg10);
-            (*(f32 *)((u8 *)(temp_v0) + 0x28)) = (f32) (func_800F3B40(temp_s2_2) * temp_f22_2);
-            var_f20 = temp_f20_4 * func_800F3B40(temp_s0_3) * arg10;
+            (*(f32 *)((u8 *)(temp_v0) + 0x24)) = (f32) (temp_f20_4 * angleSin(temp_s0_3) * arg10);
+            (*(f32 *)((u8 *)(temp_v0) + 0x28)) = (f32) (angleCos(temp_s2_2) * temp_f22_2);
+            var_f20 = temp_f20_4 * angleCos(temp_s0_3) * arg10;
         }
         (*(f32 *)((u8 *)(temp_v0) + 0x2C)) = var_f20;
         func_800A7800((f32 (*)[4]) &local.sp20[0], local.sp96, local.sp8E, local.sp86);
@@ -380,7 +380,7 @@ void func_8008FC9C(Unknown8008FC9CPart1 *obj) {
     s32 session;
 
     if (obj->value44 != 0) {
-        session = func_800821C0();
+        session = sceneGet();
         func_800A86E4(&xf, obj->value18, obj->value0C, obj->value34, obj->value32, obj->value30);
         func_80085978(session, obj->value44, &xf, obj->value0C, obj->value3C);
     }
@@ -430,7 +430,7 @@ void func_8008FD6C(QueryObject *object, s32 *state) {
         func_80085B4C(4, pos[0], pos[2]);
     }
     *options &= ~8;
-    scene = func_800821C0();
+    scene = sceneGet();
     item = &scene->objects[((s32 *)object)[5]];
     model = item->model;
     if (item->alternateModel != -1) {
@@ -499,7 +499,7 @@ void func_80090428(s32 arg0, f32 *arg1, u16 arg2, s32 arg3, u16 arg4, u16 arg5, 
 
     sp3C = arg1;
     sp46 = arg2;
-    temp_v0 = func_800821C0();
+    temp_v0 = sceneGet();
     temp_s3 = (*(s32 *)((u8 *)(temp_v0) + 0x574)) + ((*(u16 *)((u8 *)(((*(s32 *)((u8 *)(temp_v0) + 0x570)) + (arg0 * 0xC))) + 2)) * 4);
     var_s2 = 0;
     if ((s32) (*(u8 *)((u8 *)(temp_s3) + 0)) > 0) {
@@ -532,7 +532,7 @@ void func_800905D8(s32 sound, f32 *position, s32 arg2, s32 arg3, s32 arg4, s32 a
     sp46 = (u16) arg2;
     sp4E = (u16) arg3;
     sp56 = (u16) arg4;
-    temp_v0 = func_800821C0();
+    temp_v0 = sceneGet();
     temp_s5 = (*(s32 *)((u8 *)(temp_v0) + 0x574)) + ((*(u16 *)((u8 *)(((*(s32 *)((u8 *)(temp_v0) + 0x570)) + (sound * 0xC))) + 2)) * 4);
     var_s1 = 0;
     if ((s32) (*(u8 *)((u8 *)(temp_s5) + 0)) > 0) {

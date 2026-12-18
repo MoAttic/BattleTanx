@@ -64,12 +64,12 @@ void func_800A4D58(void *arg0) {
             var_v1 += 3;
         }
         temp_s0_2 = arg0 + 0x48;
-        func_80078654(temp_s0_2, *((temp_s0->value18 * 4) + var_v1));
+        cameraSetEyeOffset(temp_s0_2, *((temp_s0->value18 * 4) + var_v1));
         cameraSetAnchorMode(temp_s0_2, 2);
         func_800786B0(arg0 + 0x48, &D_auto_801256D8);
         return;
     case 7:
-        func_80078654(arg0 + 0x48, &D_801256C0);
+        cameraSetEyeOffset(arg0 + 0x48, &D_801256C0);
         return;
     }
 }
@@ -101,12 +101,12 @@ void func_800A4E40(void *arg0, EffectHeader *arg1) {
             if (var_v0 == 0) {
                 var_v1 += 0xC;
             }
-            func_80078654(temp_s0, (*var_v1)[(*(s32 *)((u8 *)(temp_s2) + 0x18))]);
+            cameraSetEyeOffset(temp_s0, (*var_v1)[(*(s32 *)((u8 *)(temp_s2) + 0x18))]);
             cameraSetAnchorMode(temp_s0, 2);
             func_800786B0(arg0 + 0x48, &D_auto_801256D8);
             return;
         case 7:
-            func_80078654(temp_s0, (Vec3f *) &D_801256C0);
+            cameraSetEyeOffset(temp_s0, (Vec3f *) &D_801256C0);
             break;
         }
     }
@@ -159,12 +159,12 @@ void func_800A4F44(void *arg0) {
             if (var_v0 == 0) {
                 var_v1 += 3;
             }
-            func_80078654(temp_s1, *((temp_s2->value18 * 4) + var_v1));
+            cameraSetEyeOffset(temp_s1, *((temp_s2->value18 * 4) + var_v1));
             cameraSetAnchorMode(temp_s1, 2);
             func_800786B0(arg0 + 0x48, &D_auto_801256D8);
             return;
         case 7:
-            func_80078654(temp_s1, &D_801256C0);
+            cameraSetEyeOffset(temp_s1, &D_801256C0);
             break;
         }
     }
@@ -217,12 +217,12 @@ void func_800A5050(void *arg0) {
                 if (var_v0 == 0) {
                     var_v1 += 0xC;
                 }
-                func_80078654(temp_s1, *(((*(s32 *)((u8 *)(temp_s2) + 0x18)) * 4) + var_v1));
+                cameraSetEyeOffset(temp_s1, *(((*(s32 *)((u8 *)(temp_s2) + 0x18)) * 4) + var_v1));
                 cameraSetAnchorMode(temp_s1, 2);
                 func_800786B0(arg0 + 0x48, &D_auto_801256D8);
                 return;
             case 7:
-                func_80078654(temp_s1, &D_801256C0);
+                cameraSetEyeOffset(temp_s1, &D_801256C0);
                 break;
             }
         } else {
@@ -281,7 +281,7 @@ typedef struct SpawnPoint {
 
 s32 func_800A5348(s16 *units) {
     u8 *player = (u8 *)units;
-    u8 *scene = (u8 *)func_800821C0();
+    u8 *scene = (u8 *)sceneGet();
     u8 *choices = func_800A68C0(*(s32 *)(player + 12));
     u16 id = *(u16 *)(player + 0x16);
     u8 variant = 0;
@@ -377,7 +377,7 @@ s32 func_800A5784(s16 *arg0) {
     void *temp_s2;
     void *temp_s3;
 
-    local.sp9C = func_800821C0();
+    local.sp9C = sceneGet();
     var_s4 = 1;
     local.sp94 = (*(s16 *)((u8 *)(arg0) + 0x3E)) == 0;
     if ((*(s32 *)((u8 *)((((*(u16 *)((u8 *)(arg0) + 0x16)) * 4) + local.sp9C)) + 0x370)) > 1) {

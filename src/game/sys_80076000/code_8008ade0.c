@@ -80,7 +80,7 @@ void *effectTakeFreeSlot(void) {
 
 
 
-void func_8008B030(EffectSlot *node)
+void effectFreeListPush(EffectSlot *node)
 {
     s16 oldHead;
 
@@ -233,14 +233,14 @@ static void effectNotifyList(s16 id) {
     }
 }
 
-void func_8008B66C(void) {
+void effectNotifyAllLists(void) {
     effectNotifyList(D_802C13F4);
     effectNotifyList(D_802C3A28);
     effectNotifyList(D_802C13E2);
     effectNotifyList(D_802C13F6);
 }
 #else
-INCLUDE_ASM("span_1000", func_8008B66C);
+INCLUDE_ASM("span_1000", effectNotifyAllLists);
 #endif
 
 void func_8008B89C(void *object) {
@@ -610,9 +610,9 @@ void func_8008C9E4(void *arg0, s32 *arg1) {
         goto block_17;
     }
     temp_f22 = D_80071A74;
-    (*(f32 *)((u8 *)(arg0) + 0xC)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0xC)) + (func_800F3AE0((*(u16 *)((u8 *)(arg0) + 0x14))) * temp_f22));
+    (*(f32 *)((u8 *)(arg0) + 0xC)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0xC)) + (angleSin((*(u16 *)((u8 *)(arg0) + 0x14))) * temp_f22));
     temp_f4 = (*(f32 *)((u8 *)(arg0) + 0xC));
-    (*(f32 *)((u8 *)(arg0) + 0x10)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x10)) + (func_800F3B40((*(u16 *)((u8 *)(arg0) + 0x14))) * temp_f22));
+    (*(f32 *)((u8 *)(arg0) + 0x10)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x10)) + (angleCos((*(u16 *)((u8 *)(arg0) + 0x14))) * temp_f22));
     if (temp_f4 < D_auto_80071A78) {
         (*(f32 *)((u8 *)(arg0) + 0xC)) = (f32) (temp_f4 + D_auto_80071A7C);
     }
@@ -696,7 +696,7 @@ void func_8008CDB0(void *arg0) {
 
     matrix = D_80071AA0;
     func_800A76BC(matrix.value00, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(s32 *)((u8 *)(arg0) + 0x10)), (*(u16 *)((u8 *)(arg0) + 0x14)));
-    scene = (s32)func_800821C0();
+    scene = (s32)sceneGet();
     point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
     point[0] = (*(f32 *)((u8 *)(arg0) + 0x10));
     func_80084A74(scene, D_auto_802D5A60, (s32)&matrix, 2, 0, point);
@@ -737,7 +737,7 @@ s32 func_8008CED0(void)
     u8 *table;
     u8 *group;
     u8 *entry;
-    context = func_800821C0();
+    context = sceneGet();
     table = *(u8 **)(context + 0x570) + D_802D5A36 * 0xC;
     group = *(u8 **)(context + 0x574) + *(u16 *)(table + 2) * 4;
     entry = *(u8 **)(context + 0x578) + *(u16 *)(group + 2) * 0xC;
@@ -851,7 +851,7 @@ void func_8008CF40(QueryObject *arg0, s32 *arg1) {
                     case 2:
                         var_s1 = 1;
                         if ((*(s16 *)((u8 *)(arg0) + 0x2E)) != 1) {
-                            temp_v0_2 = func_800821C0();
+                            temp_v0_2 = sceneGet();
                             func_80093D50(&local.sp1C, local.sp2C, local.sp28, local.sp18, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)((temp_v0_2->modelGroups + ((*(u16 *)((u8 *)((temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                         }
                         break;
@@ -864,8 +864,8 @@ void func_8008CF40(QueryObject *arg0, s32 *arg1) {
                         if (var_f20 != var_f20) {
                             var_f20 = sqrtf(temp_f12);
                         }
-                        (*(f32 *)((u8 *)(arg0) + 0x1C)) = (f32) (var_f20 * func_800F3AE0((u32) (*(u16 *)((u8 *)(arg0) + 0x28))));
-                        temp_f0_2 = var_f20 * func_800F3B40((u32) (*(u16 *)((u8 *)(arg0) + 0x28)));
+                        (*(f32 *)((u8 *)(arg0) + 0x1C)) = (f32) (var_f20 * angleSin((u32) (*(u16 *)((u8 *)(arg0) + 0x28))));
+                        temp_f0_2 = var_f20 * angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x28)));
                         (*(f32 *)((u8 *)(arg0) + 0x24)) = 0.0f;
                         (*(f32 *)((u8 *)(arg0) + 0x20)) = 0.0f;
                         (*(u8 *)((u8 *)(arg0) + 0x2D)) = 0xFFU;
@@ -879,7 +879,7 @@ void func_8008CF40(QueryObject *arg0, s32 *arg1) {
             } else {
                 var_s1 = 1;
                 if (((*(s16 *)((u8 *)(arg0) + 0x2E)) != 1) && (local.sp18 != 1)) {
-                    temp_v0_3 = func_800821C0();
+                    temp_v0_3 = sceneGet();
                     func_80093D50(&local.sp1C, local.sp2C, local.sp28, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)((temp_v0_3->modelGroups + ((*(u16 *)((u8 *)((temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                 }
                 if (local.sp18 == 2) {
@@ -946,7 +946,7 @@ void func_8008D588(void *arg0) {
     matrix = D_80071B10;
     if ((*(s16 *)((u8 *)(arg0) + 0x2E)) == 1) {
         func_800A7744(matrix.m, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x28)));
-        scene = (s32)func_800821C0();
+        scene = (s32)sceneGet();
         point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
         point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
         func_80084A74(scene, D_auto_802D5A78, (s32)&matrix, 3, 0, point);
@@ -1067,16 +1067,16 @@ void func_8008D768(QueryObject *arg0, s32 *arg1) {
             }
             local.sp54 = (*(f32 *)((u8 *)(arg0) + 0xC));
             local.sp50 = (*(f32 *)((u8 *)(arg0) + 0x14));
-            local.sp4C = (*(f32 *)((u8 *)(arg0) + 0xC)) + (arg0->index * func_800F3AE0((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * D_801257B0);
-            temp_f0 = (*(f32 *)((u8 *)(arg0) + 0x14)) + (arg0->index * func_800F3B40((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * D_801257B0);
+            local.sp4C = (*(f32 *)((u8 *)(arg0) + 0xC)) + (arg0->index * angleSin((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * D_801257B0);
+            temp_f0 = (*(f32 *)((u8 *)(arg0) + 0x14)) + (arg0->index * angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * D_801257B0);
             local.sp38 = local.sp4C;
             local.sp48 = temp_f0;
             local.sp40 = temp_f0;
             local.sp3C = (*(f32 *)((u8 *)(arg0) + 0x10));
             if ((*(u8 *)((u8 *)(arg0) + 0x46)) != 0) {
                 temp_f20 = D_auto_80071B5C;
-                local.sp38 += func_800F3AE0((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * temp_f20;
-                local.sp40 += func_800F3B40((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * temp_f20;
+                local.sp38 += angleSin((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * temp_f20;
+                local.sp40 += angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * temp_f20;
             }
             temp_a1 = (*(s16 *)((u8 *)(arg0) + 0x20));
             if (temp_a1 != 0) {
@@ -1113,14 +1113,14 @@ void func_8008D768(QueryObject *arg0, s32 *arg1) {
                         break;
                     case 2:
                         var_s2 = 1;
-                        temp_v0_2 = func_800821C0();
+                        temp_v0_2 = sceneGet();
                         func_80093D50(&local.sp24, local.sp34, local.sp30, local.sp20, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)((temp_v0_2->modelGroups + ((*(u16 *)((u8 *)((temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                         break;
                     }
                 } else {
                     var_s2 = 1;
                     if (local.sp20 != 1) {
-                        temp_v0_3 = func_800821C0();
+                        temp_v0_3 = sceneGet();
                         func_80093D50(&local.sp24, local.sp34, local.sp30, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)((temp_v0_3->modelGroups + ((*(u16 *)((u8 *)((temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                     }
                     if (local.sp20 == 2) {
@@ -1178,7 +1178,7 @@ void func_8008DDCC(void *object) {
         if (((*(u8 *)((u8 *)(arg0) + 0x46)) != 0) && ((*(s16 *)((u8 *)(arg0) + 0x44)) >= 0)) {
             func_800A823C((f32 (*)[4]) matrix.m, D_80071B68, D_80071B68, D_80071B68);
         }
-        scene = (s32)func_800821C0();
+        scene = (s32)sceneGet();
         point[1] = *(f32 *)(arg0 + 0xC);
         point[0] = *(f32 *)(arg0 + 0x14);
         func_80084A74(scene, D_auto_802D5AB2, (s32)&matrix, 3, (D_801B4AA8 / 8) % 2, point);
@@ -1310,8 +1310,8 @@ s32 func_8008E29C(f32 *origin, f32 *velocity, f32 speed, s16 angle, u8 value38,
     effect->velocity[0] = velocity[0];
     start[1] = origin[0];
     start[0] = origin[2];
-    end[1] = origin[0] + func_800F3AE0(angle) * D_auto_80071BB8;
-    end[0] = origin[2] + func_800F3B40(angle) * D_auto_80071BB8;
+    end[1] = origin[0] + angleSin(angle) * D_auto_80071BB8;
+    end[0] = origin[2] + angleCos(angle) * D_auto_80071BB8;
     if (func_8010874C(start, end, 4, hit, effect->owner)) {
         dx = hit[1] - start[1];
         dz = hit[3] - start[0];
@@ -1432,7 +1432,7 @@ void func_8008E480(QueryObject *arg0, s32 *arg1) {
                 case 2:
                     var_s1 = 1;
                     if ((*(u8 *)((u8 *)(arg0) + 0x34)) != 1) {
-                        temp_v0_2 = func_800821C0();
+                        temp_v0_2 = sceneGet();
                         func_80093D50(&hit.x, hit.normalZ, hit.normalX, hit.object, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)((temp_v0_2->modelGroups + ((*(u16 *)((u8 *)((temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                     }
                     goto block_35;
@@ -1440,8 +1440,8 @@ void func_8008E480(QueryObject *arg0, s32 *arg1) {
                     local.sp80 = hit.x;
                     local.sp88 = hit.z;
                     local.sp84 = (*(f32 *)((u8 *)(arg0) + 0x10));
-                    local.sp94 = (*(f32 *)((u8 *)(arg0) + 0x20)) * func_800F3AE0((u32) (u16) local.sp7C);
-                    local.sp90 = (*(f32 *)((u8 *)(arg0) + 0x20)) * func_800F3B40((u32) (u16) local.sp7C);
+                    local.sp94 = (*(f32 *)((u8 *)(arg0) + 0x20)) * angleSin((u32) (u16) local.sp7C);
+                    local.sp90 = (*(f32 *)((u8 *)(arg0) + 0x20)) * angleCos((u32) (u16) local.sp7C);
                     temp_s2 = (*(u8 *)((u8 *)(arg0) + 0x34));
                     temp_s3 = (*(u8 *)((u8 *)(arg0) + 0x35));
                     temp_f20 = (*(f32 *)((u8 *)(arg0) + 0x20));
@@ -1468,8 +1468,8 @@ void func_8008E480(QueryObject *arg0, s32 *arg1) {
                         temp_s0_2 = (u16) local.sp7C & 0xFFFF;
                         local.sp9C = local.sp80;
                         local.sp98 = local.sp88;
-                        local.spA4 = (f32) ((f64) local.sp80 + ((f64) func_800F3AE0(temp_s0_2) * temp_f20_2));
-                        local.spA0 = (f32) ((f64) local.sp88 + ((f64) func_800F3B40(temp_s0_2) * temp_f20_2));
+                        local.spA4 = (f32) ((f64) local.sp80 + ((f64) angleSin(temp_s0_2) * temp_f20_2));
+                        local.spA0 = (f32) ((f64) local.sp88 + ((f64) angleCos(temp_s0_2) * temp_f20_2));
                         if (func_8010874C(&local.sp98, &local.spA0, 4, &otherHit.object, (*(u32 *)((u8 *)(temp_v0_3) + 0x2C))) != 0) {
                             temp_f2 = otherHit.x - local.sp9C;
                             temp_f0 = otherHit.z - local.sp98;
@@ -1487,7 +1487,7 @@ void func_8008E480(QueryObject *arg0, s32 *arg1) {
             } else {
                 var_s1 = 1;
                 if (((*(u8 *)((u8 *)(arg0) + 0x34)) != 1) && (hit.object != 1)) {
-                    temp_v0_4 = func_800821C0();
+                    temp_v0_4 = sceneGet();
                     func_80093D50(&hit.x, hit.normalZ, hit.normalX, 0U, temp_v0_4->parts + ((*(s32 *)((u8 *)((temp_v0_4->modelParts + ((*(u16 *)((u8 *)((temp_v0_4->modelGroups + ((*(u16 *)((u8 *)((temp_v0_4->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                 }
                 if (hit.object == 2) {
@@ -1552,7 +1552,7 @@ void func_8008EBA0(void *arg0) {
     matrix = D_80071B10;
     if ((*(u8 *)((u8 *)(arg0) + 0x34)) == 1) {
         func_800A7744(matrix.m, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x30)));
-        scene = (s32)func_800821C0();
+        scene = (s32)sceneGet();
         point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
         point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
         func_80084A74(scene, D_auto_802D5A78, (s32)&matrix, 3, 0, point);

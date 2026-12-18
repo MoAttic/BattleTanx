@@ -263,7 +263,7 @@ s32 func_800EB2CC(struct ResetState *arg0) {
     func_800E7320(arg0);
     func_800E7340(arg0);
     func_800E7360(arg0);
-    func_800E7380(arg0);
+    aiOpSetSelectionFlag(arg0);
     return -1;
 }
 
@@ -344,7 +344,7 @@ s32 func_800EB504(struct ResetState *arg0) {
     aiSetStatusTicks(arg0);
     aiResetParamStack(arg0);
     func_800E6AAC(arg0);
-    func_800E7394(arg0);
+    aiOpClearSelectionFlag(arg0);
     return -1;
 }
 
@@ -375,7 +375,7 @@ s32 func_800EB5E8(Unknown800E26DCPart2 *context)
     func_800E7320(context);
     aiResetParamStack(context);
     func_800E7360(context);
-    func_800E7380(context);
+    aiOpSetSelectionFlag(context);
     func_800E6BBC(context);
     return -1;
 }
@@ -543,7 +543,7 @@ s32 func_800EBAE0(struct ResetState *context)
     func_800E69A4(context);
     func_800E6C80(context);
     aiPushParam(context, 0.39996f);
-    func_800E73E0(context);
+    aiOpSetDeadline(context);
     aiResetParamStack(context);
     return -1;
 }
@@ -610,7 +610,7 @@ void func_800EBCBC(struct ResetState *arg0) {
 
 
 s32 func_800EBCE4(s32 arg0) {
-    func_800E70C4(arg0);
+    aiOpCopyFlagInverted(arg0);
     return -1;
 }
 
@@ -622,7 +622,7 @@ void func_800EBD04(s32 arg0) {
 
 
 s32 func_800EBD2C(s32 arg0) {
-    func_800E70B0(arg0);
+    aiOpCopyFlag(arg0);
     return -1;
 }
 
@@ -650,7 +650,7 @@ void func_800EBDB4(s32 arg0) {
 
 
 s32 func_800EBDDC(s32 arg0) {
-    func_800E70C4(arg0);
+    aiOpCopyFlagInverted(arg0);
     return -1;
 }
 
@@ -662,7 +662,7 @@ void func_800EBDFC(s32 arg0) {
 
 
 s32 func_800EBE24(s32 arg0) {
-    func_800E70B0(arg0);
+    aiOpCopyFlag(arg0);
     return -1;
 }
 
@@ -688,7 +688,7 @@ void func_800EBEAC(s32 arg0) {
 
 s32 func_800EBED4(struct ResetState *context)
 {
-    func_800E70C4(context);
+    aiOpCopyFlagInverted(context);
     aiPushParam(context, 2.0f);
     aiPushParam(context, 10.0f);
     func_800E70DC(context);
@@ -704,7 +704,7 @@ void func_800EBF28(s32 arg0) {
 
 s32 func_800EBF50(Unknown800E26DCPart2 *context)
 {
-    func_800E70B0(context);
+    aiOpCopyFlag(context);
     aiPushParam(context, 2.0f);
     aiPushParam(context, 10.0f);
     func_800E70DC(context);
@@ -755,7 +755,7 @@ s32 func_800EC084(s32 arg0) {
     aiSetStatusTicks(arg0);
     aiResetParamStack(arg0);
     func_800E6AAC(arg0);
-    func_800E7394(arg0);
+    aiOpClearSelectionFlag(arg0);
     return -1;
 }
 

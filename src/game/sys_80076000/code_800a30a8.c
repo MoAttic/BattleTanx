@@ -85,7 +85,7 @@ void func_800A31C0(void *arg0, void *arg1) {
     void *temp_s6;
     void *var_a0_2;
 
-    temp_s3 = func_800821C0();
+    temp_s3 = sceneGet();
     temp_v0 = func_8007AAF4();
     sp24 = temp_v0;
     var_s2 = 0;
@@ -384,7 +384,7 @@ void func_800A31C0(void *arg0, void *arg1) {
         var_a0_2 = arg0 + 0x100;
         if (func_80081A30() & 0xFF) {
             nearPlane = D_auto_80072DBC;
-            farPlane = func_80086AE8();
+            farPlane = viewDistanceLimit();
             var_a0_2 = arg0 + 0x100;
             var_a1_2 = arg0 + 0xFC;
             var_f4 = D_auto_80072DC0;
@@ -477,7 +477,7 @@ void func_800A3D30(PlayerRecord *player) {
             var_v0 = func_8007AAA0();
             offsets = (var_v0 >= 3) ? D_80126128[1] : D_80126128[0];
         }
-        func_80078680(&player->camera, offsets[unit->kind]);
+        cameraSetEyeOffsetBlended(&player->camera, offsets[unit->kind]);
         cameraSetAnchor(&player->camera, unit->effect);
     }
 }
@@ -572,7 +572,7 @@ s32 func_800A3DE0(s16 *arg0) {
                                     var_v1 = (Vec3f *(*)[3]) D_80126140[1];
                                 }
                                 temp_s0 = (s16 *)&player->camera;
-                                func_80078654((AttachedCamera *) temp_s0, (*var_v1)[(*(s32 *)((u8 *)(temp_v0_2) + 0x18))]);
+                                cameraSetEyeOffset((AttachedCamera *) temp_s0, (*var_v1)[(*(s32 *)((u8 *)(temp_v0_2) + 0x18))]);
                                 cameraSetAnchorMode((AttachedCamera *) temp_s0, 2);
                                 player->soundMode = 1U;
                             } else {
@@ -581,7 +581,7 @@ s32 func_800A3DE0(s16 *arg0) {
                                     var_v1_2 = (Vec3f *(*)[3]) D_80126128[1];
                                 }
                                 temp_s0_2 = (s16 *)&player->camera;
-                                func_80078654((AttachedCamera *) temp_s0_2, (*var_v1_2)[(*(s32 *)((u8 *)(temp_v0_2) + 0x18))]);
+                                cameraSetEyeOffset((AttachedCamera *) temp_s0_2, (*var_v1_2)[(*(s32 *)((u8 *)(temp_v0_2) + 0x18))]);
                                 cameraSetAnchorMode((AttachedCamera *) temp_s0_2, 2);
                                 player->soundMode = 0U;
                             }

@@ -24,7 +24,7 @@ s32 func_800DA9B4(void);
 void func_8010527C(void);
 void func_80079BB4(s32);
 int func_80079BD4(void);
-void func_80079BF4(int);
+void musicSetVolume(int);
 void func_800AD340(void);
 void func_800AD5A0(void);
 void func_800AD828(void);

@@ -55,13 +55,13 @@ s32 func_800CE214(void)
         D_80125790 += delta;
         D_80125790 = (D_80125790 < 0) ? 0 : D_80125790;
         D_80125790 = (D_80125790 >= 8) ? 7 : D_80125790;
-        func_800799C0((D_80125790 << 12) & 0xF000);
+        soundSetMasterVolume((D_80125790 << 12) & 0xF000);
         break;
     case 1:
         D_80125794 += delta;
         D_80125794 = (D_80125794 < 0) ? 0 : D_80125794;
         D_80125794 = (D_80125794 >= 8) ? 7 : D_80125794;
-        func_80079BF4((D_80125794 << 28) >> 16);
+        musicSetVolume((D_80125794 << 28) >> 16);
         break;
     case 2:
         D_80134E64 += delta;
@@ -846,9 +846,9 @@ void func_800CFEB0(u8 highlight) {
     func_8010698C((Unknown800AB128 **)&D_803276D4);
     func_801054E0(1);
     func_8010552C(x + 259, 141);
-    func_80105584((s32 *)&D_803276D4, D_80073C48);
+    textDrawString((s32 *)&D_803276D4, D_80073C48);
     func_8010552C(x + 240, 210);
-    func_80105584((s32 *)&D_803276D4, D_80073C50);
+    textDrawString((s32 *)&D_803276D4, D_80073C50);
     func_8010552C(x + 281, 210);
     func_801055D4(&D_803276D4, D_80328164 / 256);
     for (i = 0; i < 5; i++) {
@@ -866,12 +866,12 @@ void func_800CFEB0(u8 highlight) {
         entry = D_80327F5E + index * 32;
         if (*entry) {
             func_800A9564(name, entry);
-            func_80105584((s32 *)&D_803276D4, name);
-            func_80105584((s32 *)&D_803276D4, D_80073C60);
+            textDrawString((s32 *)&D_803276D4, name);
+            textDrawString((s32 *)&D_803276D4, D_80073C60);
             func_800A9564(name, entry - 4);
-            func_80105584((s32 *)&D_803276D4, name);
+            textDrawString((s32 *)&D_803276D4, name);
         } else {
-            func_80105584((s32 *)&D_803276D4, D_80073C58);
+            textDrawString((s32 *)&D_803276D4, D_80073C58);
         }
         func_8010552C(x + 276, y);
         bytes = *(u32 *)((u8 *)&D_80327F50 + index * 32);

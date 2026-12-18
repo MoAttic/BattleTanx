@@ -6,7 +6,7 @@
 #include "span_1000/code_8007963c.h"
 
 
-s16 func_80079D9C(void) {
+s16 musicGetDivision(void) {
     return sequenceGetDivision(D_80150350);
 }
 

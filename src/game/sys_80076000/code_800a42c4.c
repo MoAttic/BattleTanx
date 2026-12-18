@@ -19,7 +19,7 @@ void func_800A42D0(PlayerRecord *player, s32 unused, CombatUnit *unit)
     } else {
         table = D_80126128[func_8007AAA0() >= 3];
     }
-    func_80078654(&player->camera, table[unit->kind]);
+    cameraSetEyeOffset(&player->camera, table[unit->kind]);
     cameraSetAnchorMode(&player->camera, 2);
 }
 
@@ -404,7 +404,7 @@ void func_800A4B2C(void) {
     void *temp_s6;
     void *temp_v0;
 
-    temp_v0 = func_800821C0();
+    temp_v0 = sceneGet();
     var_s7 = 0;
     if ((*(s32 *)((u8 *)(temp_v0) + 0x634)) > 0) {
         sp24 = 0;

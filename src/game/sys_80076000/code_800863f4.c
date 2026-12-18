@@ -152,7 +152,7 @@ void func_800865E0(void) {
 
 #include "span_1000/code_8007a470.h"
 #include "game/sys_80076000.h"
-s16 func_80086AE8(void)
+s16 viewDistanceLimit(void)
 {
     return D_80125A30[func_8007AAF4()->unk4];
 }

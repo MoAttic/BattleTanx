@@ -213,8 +213,8 @@ void func_800A82B8(EffectMatrix16 *target, EffectMatrix16 *matrix, u16 angle) {
     s32 i;
     s32 j;
     setIdentity(rot, &D_800730C8);
-    c = func_800F3B40(angle);
-    s = func_800F3AE0(angle);
+    c = angleCos(angle);
+    s = angleSin(angle);
     rot[0][1] = s;
     rot[0][0] = c;
     rot[1][1] = c;

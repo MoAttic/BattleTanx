@@ -47,7 +47,7 @@ void func_800E0B00(s32 arg0, struct PolygonPoint *arg1) {
     u16 sp12;
     struct PolygonPoint *var_a1;
     struct PolygonPoint *var_v1;
-    func_800E1818(arg0 & 0xFFFF, &sp10, &sp12);
+    meshEdgeVertices(arg0 & 0xFFFF, &sp10, &sp12);
     var_a1 = ((void *)0);
     if ((sp10 < D_80135834->vertexCount) && (sp10 != 0)) {
         var_a1 = &D_80135834->vertices[sp10];

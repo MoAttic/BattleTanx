@@ -13,7 +13,7 @@ static inline s32 intPower(s32 base, s32 exponent)
     }
     return result;
 }
-char *func_80086378(s32 value, s32 digits, char *out)
+char *formatZeroPadded(s32 value, s32 digits, char *out)
 {
     char buffer[16];
 

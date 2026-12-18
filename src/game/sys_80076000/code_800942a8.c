@@ -106,7 +106,7 @@ s32 func_8009453C(f32 *point, f32 *screen, s32 index) {
     if (record->viewport == 0) {
         return -1;
     }
-    result = classifyViewSector(point[0], point[2], &func_800821C0()->views[index]);
+    result = classifyViewSector(point[0], point[2], &sceneGet()->views[index]);
     if (result != 0) {
         return result;
     }

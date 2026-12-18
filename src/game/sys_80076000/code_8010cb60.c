@@ -79,8 +79,8 @@ void func_8010CC44(EffectKind2D *effect) {
 #include "shared/bt_span_1000_code_800f29f0.h"
 void func_8010CD4C(EffectKind2D *quad, f32 *center, f32 corners[4][3]) {
     u16 angle = quad->value18;
-    f32 cosValue = func_800F3B40(angle);
-    f32 dz = quad->value28 * -func_800F3AE0(angle);
+    f32 cosValue = angleCos(angle);
+    f32 dz = quad->value28 * -angleSin(angle);
     f32 h = quad->value2C;
     f32 dx = quad->value28 * cosValue;
 
@@ -181,22 +181,22 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
     func_8007EB04(2);
     var_s7 = 0;
     temp_s5 = func_8007AAA0();
-    temp_f20_2 = func_800F3B40((u32) line->value18);
+    temp_f20_2 = angleCos((u32) line->value18);
     temp_f28 = temp_f20_2 * D_auto_80075594;
     var_fp = NULL;
     temp_f24 = D_auto_80075598;
     var_s3 = 0;
-    temp_f26 = func_800F3AE0((u32) line->value18) * D_auto_80075594;
+    temp_f26 = angleSin((u32) line->value18) * D_auto_80075594;
     do {
         temp_f2 = (f32) var_s3;
         sp50 = (*(f32 *)((u8 *)(pos) + 0)) + (temp_f26 * temp_f2);
         sp58 = (*(f32 *)((u8 *)(pos) + 8)) + (temp_f28 * temp_f2);
         sp54 = (*(f32 *)((u8 *)(pos) + 4));
         temp_s0 = line->value18;
-        temp_f20_3 = func_800F3B40((u32) temp_s0);
+        temp_f20_3 = angleCos((u32) temp_s0);
         temp_f8 = line->value28;
         temp_f6 = (*(f32 *)((u8 *)(line) + 0x2C));
-        temp_f0 = temp_f8 * -func_800F3AE0((u32) temp_s0);
+        temp_f0 = temp_f8 * -angleSin((u32) temp_s0);
         temp_f12 = sp54 - temp_f6;
         temp_f2_2 = sp54 + temp_f6;
         temp_f8_2 = temp_f8 * temp_f20_3;
@@ -253,10 +253,10 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
         sp58 = (*(f32 *)((u8 *)(pos) + 8)) + (temp_f28 * temp_f2_3);
         sp54 = (*(f32 *)((u8 *)(pos) + 4));
         temp_s0_2 = line->value18;
-        temp_f20_4 = func_800F3B40((u32) temp_s0_2);
+        temp_f20_4 = angleCos((u32) temp_s0_2);
         temp_f8_3 = line->value28;
         temp_f6_3 = (*(f32 *)((u8 *)(line) + 0x2C));
-        temp_f0_2 = temp_f8_3 * -func_800F3AE0((u32) temp_s0_2);
+        temp_f0_2 = temp_f8_3 * -angleSin((u32) temp_s0_2);
         temp_f12_2 = sp54 - temp_f6_3;
         temp_f2_4 = sp54 + temp_f6_3;
         temp_f8_4 = temp_f8_3 * temp_f20_4;
@@ -315,8 +315,8 @@ void func_8010D388(Unknown8010D388 *line) {
     s32 i;
 
     i = 0;
-    c = func_800F3B40(line->value18);
-    s = func_800F3AE0(line->value18);
+    c = angleCos(line->value18);
+    s = angleSin(line->value18);
     step = line->value28 + line->value28;
     dz = step * -s;
     dx = step * c;
@@ -374,7 +374,7 @@ s32 func_8010D480(void *owner, s32 packed, f32 x, f32 z, u16 angle, u8 value) {
     effect->angle = angle;
     effect->value30 = value;
     effect->mode = (bits >> 12) & 3;
-    counts = (u8 *)func_800821C0() + effect->index;
+    counts = (u8 *)sceneGet() + effect->index;
     counts[0x560]++;
     return 0;
 }

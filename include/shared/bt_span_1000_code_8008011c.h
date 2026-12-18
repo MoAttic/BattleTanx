@@ -13,7 +13,7 @@ extern s32 func_80081AC0(void);
 extern s32 func_80081A30(void);
 
 
-extern Scene *func_800821C0(void);
+extern Scene *sceneGet(void);
 
 
 extern unsigned char *func_800805C0();
