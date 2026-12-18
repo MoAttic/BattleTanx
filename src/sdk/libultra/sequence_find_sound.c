@@ -3,7 +3,7 @@
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
-ALSound *func_8011A260(ALSeqPlayer *player, u8 key, u8 velocity, u8 channel) {
+ALSound *sequenceFindSound(ALSeqPlayer *player, u8 key, u8 velocity, u8 channel) {
     ALInstrument *instrument = player->chanState[channel].instrument;
     s32 low = 1;
     s32 high = instrument->soundCount;
@@ -28,5 +28,5 @@ ALSound *func_8011A260(ALSeqPlayer *player, u8 key, u8 velocity, u8 channel) {
     return 0;
 }
 #else
-INCLUDE_ASM("span_1000", func_8011A260);
+INCLUDE_ASM("span_1000", sequenceFindSound);
 #endif

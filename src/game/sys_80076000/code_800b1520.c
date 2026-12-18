@@ -62,7 +62,7 @@ void introScreenDrawFrame(f32 unused) {
     s32 var_v0_7;
     s32 var_v1_4;
 
-    func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
+    gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
     gDPPipeSync(D_803276D4++);
     gDPSetCycleType(D_803276D4++, G_CYC_1CYCLE);
     gDPSetCombineLERP(D_803276D4++, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0);
@@ -112,8 +112,8 @@ block_51:
             gfxSetTextRenderState(&D_803276D4);
             textSetColor(0xC8, 0xC8, 0xC8, D_803276E1);
             textSetPosition(0, 0x46);
-            func_80105A50(&D_803276D4, D_800731C0, 0, 0x140);
-            func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327708);
+            textDrawStringCentered(&D_803276D4, D_800731C0, 0, 0x140);
+            gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327708);
             return;
         }
     case 0x1:
@@ -152,7 +152,7 @@ block_78:
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
         } else {
-            func_800AD340();
+            introScreenDrawState01();
             return;
         }
     case 0x2:
@@ -199,7 +199,7 @@ block_93:
                 D_80327B28 = unused_delta;
                 magnitude = (f32) unused_delta;
             }
-            func_800AD5A0();
+            introScreenDrawState02();
             return;
         }
     case 0x3:
@@ -247,7 +247,7 @@ block_111:
                 ratio = (f32) (1.0 - (f64) ratio);
                 musicSetVolume((s32) (s16) (s32) (ratio * (f32) (D_80125794 << 0xC)));
             }
-            func_800AD828();
+            introScreenDrawState03();
             return;
         }
     case 0x5:
@@ -364,7 +364,7 @@ block_111:
             }
             D_80327B30 = var_v0_3;
         }
-        func_800ADD70();
+        introScreenDrawState05();
         return;
     case 0x6:
         if (D_80327820 < now || (D_80327B21 != 0)) {
@@ -471,7 +471,7 @@ block_111:
             fade = ratio * 255.0f;
             D_8032784B = (u8) fade;
         }
-        func_800AE2B8();
+        introScreenDrawState06();
         return;
     case 0x7:
         if (D_80327860 < now || (D_80327B21 != 0)) {
@@ -516,7 +516,7 @@ block_111:
             var_v0_4 = 1;
         }
         D_8032787C = var_v0_4;
-        func_800AE800();
+        introScreenDrawState07();
         return;
     case 0x8:
         if (D_80327888 < now || D_80327B21 != 0) {
@@ -552,7 +552,7 @@ block_298:
                 D_803278BC = 2;
                 D_803278BA = 0xFF;
             }
-            func_800AEA50();
+            introScreenDrawState08();
             return;
         }
     case 0xA:
@@ -616,7 +616,7 @@ block_298:
             var_v0_5 = 1;
         }
         D_803278F8 = var_v0_5;
-        func_800AEF98();
+        introScreenDrawState0A();
         return;
     case 0xB:
         if (D_80327928 < now || D_80327B21 != 0) {
@@ -698,7 +698,7 @@ block_370:
                 var_v0_6 = 1;
             }
             D_80327950 = var_v0_6;
-            func_800AF534();
+            introScreenDrawState0B();
             return;
         }
     case 0xC:
@@ -783,7 +783,7 @@ block_416:
                 ratio = magnitude / -7000000.0f;
                 D_803279E0 = (s32) (ratio * 255.0f);
             }
-            func_800AFB08();
+            introScreenDrawState0C();
             return;
         }
     case 0xFF:
@@ -824,9 +824,9 @@ block_531:
             gfxSetTextRenderState(&D_803276D4);
             textSetColor(0xC8, 0xC8, 0xC8, D_803276E1);
             textSetPosition(0, 0x46);
-            func_80105A50(&D_803276D4, D_800731CC, 0, 0x140);
+            textDrawStringCentered(&D_803276D4, D_800731CC, 0, 0x140);
 
-            func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327708);
+            gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327708);
             return;
         }
     case 0xD:
@@ -864,7 +864,7 @@ block_547:
             if (D_80327A28 < now) {
                 D_80327A08 = 2;
             }
-            func_800B0210();
+            introScreenDrawState0D();
             return;
         }
     case 0xF:
@@ -905,7 +905,7 @@ block_569:
                 var_v0_7 = 1;
             }
             D_80327A70 = var_v0_7;
-            func_800B0440();
+            introScreenDrawState0F();
             return;
         }
     case 0x10:
@@ -933,7 +933,7 @@ block_595:
                 D_80327AA0 = 0xFF;
                 D_80327AA1 = 0;
             }
-            func_800B098C();
+            introScreenDrawState10();
             return;
         }
     case 0x11:
@@ -970,7 +970,7 @@ block_606:
                 fade = ratio * 255.0f;
                 D_80327AD9 = (u8) fade;
             }
-            func_800B0D1C();
+            introScreenDrawState11();
             return;
         }
     case 0x12:
@@ -1004,7 +1004,7 @@ block_606:
                 D_80327AF8 = 1;
                 D_80327B08 = 0xFF;
             }
-            func_800B1264();
+            introScreenDrawState12();
             return;
         }
     }

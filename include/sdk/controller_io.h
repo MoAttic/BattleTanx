@@ -43,7 +43,7 @@ u8 __osContAddressCrc(u16 address);
 void pakPackStatusRequest(u8 command);
 void pakDecodeStatus(u8 *pattern, OSContStatus *status);
 s32 pakCheckStatus(OSMesgQueue *queue, s32 channel);
-s32 func_80116EE0(OSPfs *pak);
+s32 pakRepairDirectory(OSPfs *pak);
 s32 pakVerifyId(OSPfs *pak);
 s32 pakTransferInode(OSPfs *pak, u16 *inode, u8 direction, u8 bank);
 s32 pakSumBytes(const u8 *bytes, s32 count);

@@ -254,7 +254,7 @@ void playerShowTimedMessage(void *owner, s32 key, f32 seconds) {
         return;
     }
     if (key == 1) {
-        func_800796F0(44, 0);
+        soundPlayEffectSlot(44, 0);
     }
     player->messageColor = key;
     player->messageExpireTick = D_801B4AA8 + (s32)(seconds * D_80072DE4);
@@ -313,7 +313,7 @@ s32 func_800A5348(s16 *units) {
         areaBoxInitForShape(point->x, point->z, point->heading, shape, &box,
                       special ? D_80072DF0 : D_auto_80072DF4);
         available = 1;
-        if (func_80107A14(&box, 16, hits, &count)) {
+        if (spatialQueryBox(&box, 16, hits, &count)) {
             for (j = 0; j < count; j++) {
                 if ((u32)hits[j] >= 4) {
                     if (hits[j]->kind != 26) {
@@ -392,7 +392,7 @@ loop_2:
             local.sp80 = temp_a2;
             local.spA7 = (*(u8 *)((u8 *)(temp_s2) + 0x10));
             areaBoxInitForShape(local.sp78, local.sp7C, temp_a2, local.sp94, &local.sp20, D_80072DF8);
-            if (func_80107A14(&local.sp20, 0x10, &local.sp38, &local.sp88) & 0xFF) {
+            if (spatialQueryBox(&local.sp20, 0x10, &local.sp38, &local.sp88) & 0xFF) {
                 var_s1 = 0;
                 if (local.sp88 > 0) {
                     var_s0 = &local.sp20;
@@ -663,7 +663,7 @@ loop_1:
                     var_f2 = 1.3333334f;
                 }
             }
-            func_80114970(temp_v0_2 + 0x100, temp_v0_2 + 0xFC, 0x42140000, var_f2, temp_f22, (f32) arg0, temp_f20);
+            perspectiveBuildMatrix(temp_v0_2 + 0x100, temp_v0_2 + 0xFC, 0x42140000, var_f2, temp_f22, (f32) arg0, temp_f20);
             var_s0 += 1;
         }
         goto loop_1;

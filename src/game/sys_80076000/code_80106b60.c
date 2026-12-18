@@ -76,7 +76,7 @@ s32 returnZero6D10(void) {
 }
 
 #ifdef NON_MATCHING
-s32 func_80106D18(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 arg7, u16 arg8) {
+s32 spatialRecordInsert(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 arg7, u16 arg8) {
     SpatialRecord *temp_s0;
     SpatialRecord *var_a3;
     s16 (*var_t0)[0x14][0x14];
@@ -239,7 +239,7 @@ block_5:
     return -1;
 }
 #else
-INCLUDE_ASM("span_1000", func_80106D18);
+INCLUDE_ASM("span_1000", spatialRecordInsert);
 INCLUDE_ASM("span_1000", func_80106F94);
 #endif
 #include "shared/bt_span_1000_code_80107168.h"
@@ -251,7 +251,7 @@ s32 returnMinusOne7168(void) {
 }
 
 #ifdef NON_MATCHING
-void func_80107170(s32 index) {
+void spatialRecordRemove(s32 index) {
     s16 id = index;
     SpatialRecord *record;
     s16 *link;
@@ -398,7 +398,7 @@ block_17:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80107170);
+INCLUDE_ASM("span_1000", spatialRecordRemove);
 INCLUDE_ASM("span_1000", func_801074AC);
 #endif
 #include "shared/bt_span_1000_code_80107168.h"
@@ -464,7 +464,7 @@ void spatialRecordGetCorners(s32 arg0, void *arg1) {
     }
 }
 #ifdef NON_MATCHING
-u8 func_80107A14(QueryBox *box, s32 mask, struct QueryResult **results, s32 *count) {
+u8 spatialQueryBox(QueryBox *box, s32 mask, struct QueryResult **results, s32 *count) {
     f32 normal[2];
     s16 id;
     SpatialRecord *record;
@@ -550,7 +550,7 @@ u8 func_80107B44(s32 id, ContactResult *results, s32 *count) {
     return overlap;
 }
 #else
-INCLUDE_ASM("span_1000", func_80107A14);
+INCLUDE_ASM("span_1000", spatialQueryBox);
 INCLUDE_ASM("span_1000", func_80107B44);
 #endif
 s32 spatialQueryBodyHit(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *owner)
@@ -630,7 +630,7 @@ s32 spatialQueryBodyHit(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch,
     return 0;
 }
 #ifdef NON_MATCHING
-s32 func_8010823C(s32 x, s32 z, s32 radius, s32 mask, u32 *results, s32 *count) {
+s32 spatialCollectInRadius(s32 x, s32 z, s32 radius, s32 mask, u32 *results, s32 *count) {
     SpatialRecord *other;
     s32 layer, row, col, i, n = 0;
     s16 id;
@@ -681,7 +681,7 @@ typedef struct SpatialHit {
 } SpatialHit;
 
 
-s32 func_80108538(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
+s32 spatialRayCastInt(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
     s32 dx = end[1] - start[1];
     s32 dz = end[0] - start[0];
     f32 point[2], normal[2];
@@ -715,7 +715,7 @@ s32 func_80108538(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
     return found;
 }
 
-s32 func_8010874C(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
+s32 spatialRayCast(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
     f32 best = D_80075494;
     f32 dx = end[1] - start[1];
     f32 dz = end[0] - start[0];
@@ -776,9 +776,9 @@ s32 func_8010874C(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
     return found;
 }
 #else
-INCLUDE_ASM("span_1000", func_8010823C);
-INCLUDE_ASM("span_1000", func_80108538);
-INCLUDE_ASM("span_1000", func_8010874C);
+INCLUDE_ASM("span_1000", spatialCollectInRadius);
+INCLUDE_ASM("span_1000", spatialRayCastInt);
+INCLUDE_ASM("span_1000", spatialRayCast);
 #endif
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"

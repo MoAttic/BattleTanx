@@ -17,7 +17,7 @@ void demoCameraInit(void)
     D_8035BC78 = 0x80;
     D_8035BC68 = D_80074F78;
     D_8035BC6C = D_80074F78;
-    func_80114970(&D_8035BC80, &D_8035BCC4, 37.0f, 4.0f / 3.0f, D_80074F7C, D_80074F80, D_80074F84);
+    perspectiveBuildMatrix(&D_8035BC80, &D_8035BCC4, 37.0f, 4.0f / 3.0f, D_80074F7C, D_80074F80, D_80074F84);
 }
 
 #include "shared/bt_records.h"
@@ -115,7 +115,7 @@ void func_800F4794(s32 arg0) {
     D_auto_8035BCC0 = 0;
     matrixIdentity((f32 (*)[4]) &local.sp78[0]);
     temp_f22 = D_auto_80074FD8;
-    func_80113460((f32 (*)[4]) &local.sp78[0], D_80074FCC, D_auto_80074FD0, -1500.0f, D_80074FCC, D_auto_80074FD0, D_auto_80074FD4, 0.0f, temp_f22, 0.0f);
+    matrixBuildLookAt((f32 (*)[4]) &local.sp78[0], D_80074FCC, D_auto_80074FD0, -1500.0f, D_80074FCC, D_auto_80074FD0, D_auto_80074FD4, 0.0f, temp_f22, 0.0f);
     temp_a3 = (*(u8 *)((u8 *)(&D_8035BC74) + 0)) + 1;
     temp_v0 = (u16) D_8035BC76 + (u16) D_8035BC78;
     (*(u8 *)((u8 *)(&D_8035BC74) + 0)) = temp_a3;
@@ -258,7 +258,7 @@ typedef struct Record800F4DFCC {
     s32 value04;
 } Record800F4DFCC;
 
-void func_800F4DFC(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
+void gfxAppendFilledRect(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     void *temp_t1;
     void *temp_t1_2;
     void *temp_t1_3;
@@ -296,7 +296,7 @@ void func_800F4DFC(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
 #include "shared/bt_span_1000_code_800f45c8.h"
 
 
-s32 func_800F4F60(u32 sourceSize, u8 *source, u32 destinationSize, u8 *destination) {
+s32 arithDecompressBlock(u32 sourceSize, u8 *source, u32 destinationSize, u8 *destination) {
     s32 i, symbol, offset, length;
     s32 cursor;
     u32 written;
@@ -347,6 +347,6 @@ s32 func_800F4F60(u32 sourceSize, u8 *source, u32 destinationSize, u8 *destinati
 }
 #else
 INCLUDE_ASM("span_1000", func_800F4794);
-INCLUDE_ASM("span_1000", func_800F4DFC);
-INCLUDE_ASM("span_1000", func_800F4F60);
+INCLUDE_ASM("span_1000", gfxAppendFilledRect);
+INCLUDE_ASM("span_1000", arithDecompressBlock);
 #endif

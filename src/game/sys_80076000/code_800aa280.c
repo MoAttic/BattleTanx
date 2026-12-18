@@ -80,7 +80,7 @@ void frameEmitTriangleOverlay(s32 arg0, s32 arg1, s32 arg2) {
 #ifdef NON_MATCHING
 #include "game/mapped_data.h"
 
-void func_800AA3D0(u16 index) {
+void menuAppendBackgroundList(u16 index) {
     Gfx **cursor = (Gfx **)frameGetState() + 1;
     Gfx *list;
 
@@ -97,5 +97,5 @@ void func_800AA3D0(u16 index) {
     gSPDisplayList((*cursor)++, list);
 }
 #else
-INCLUDE_ASM("span_1000", func_800AA3D0);
+INCLUDE_ASM("span_1000", menuAppendBackgroundList);
 #endif

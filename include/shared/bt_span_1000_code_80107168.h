@@ -24,7 +24,7 @@ struct QueryBox;
 
 struct QueryResult;
 
-extern u8 func_80107A14(struct QueryBox *, int, struct QueryResult **, int *);
+extern u8 spatialQueryBox(struct QueryBox *, int, struct QueryResult **, int *);
 
 
 struct QueryBox;

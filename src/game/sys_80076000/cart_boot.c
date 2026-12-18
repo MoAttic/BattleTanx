@@ -1,6 +1,6 @@
 #include "include_asm.h"
 
-INCLUDE_ASM("span_1000", func_80077110);
+INCLUDE_ASM("span_1000", cartInstallExceptionVector);
 /* The loop delay slot advances the index even on the last cache line. */
 void cartFlushDataCache(void) {
     __asm__ volatile(
@@ -36,7 +36,7 @@ void cartWriteStatus(int status) {
 }
 
 #ifdef NON_MATCHING
-void func_8007720C(void) {
+void cartExceptionHandler(void) {
     __asm__(
         ".set noat\n"
         ".set noreorder\n"
@@ -89,7 +89,7 @@ void func_8007720C(void) {
         ".word 0xDF410328\n"
         ".word 0xDF420330\n"
         ".word 0xFF5F00F8\n"
-        "jal func_80077620\n"
+        "jal cartExceptionSaveContext\n"
         "nop\n"
         "lui $sp, %%hi(D_auto_801479D0)\n"
         "addiu $sp, $sp, %%lo(D_auto_801479D0)\n"
@@ -319,7 +319,7 @@ void func_8007720C(void) {
         ".set at\n"
         : : : "memory");
 }
-void func_80077620(void) {
+void cartExceptionSaveContext(void) {
     __asm__(
         ".set noat\n"
         ".set noreorder\n"
@@ -522,8 +522,8 @@ void func_80077620(void) {
         : : : "memory");
 }
 #else
-INCLUDE_ASM("span_1000", func_8007720C);
-INCLUDE_ASM("span_1000", func_80077620);
+INCLUDE_ASM("span_1000", cartExceptionHandler);
+INCLUDE_ASM("span_1000", cartExceptionSaveContext);
 #endif
 INCLUDE_ASM("span_1000", func_80077924);
 #include "shared/bt_span_1000_code_80077930.h"

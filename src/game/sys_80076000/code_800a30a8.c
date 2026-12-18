@@ -394,16 +394,16 @@ void func_800A31C0(void *arg0, void *arg1) {
             var_f4 = D_auto_80072DCC;
             var_a1_2 = arg0 + 0xFC;
         }
-        func_80114970(var_a0_2, var_a1_2, 37.0f, var_f20, nearPlane, farPlane, var_f4);
+        perspectiveBuildMatrix(var_a0_2, var_a1_2, 37.0f, var_f20, nearPlane, farPlane, var_f4);
         temp_s0_3 = unitGetRecord((s16) (*(u16 *)((u8 *)(arg0) + 0x20)));
         if (value80137900Get() != 0) {
-            func_80077B10(arg0 + 0x48, D_80126128[0][0], cameraEffectCreate(0, 0, 0, 1, (s32) (*(u8 *)((u8 *)(arg0) + 0x17))), 3);
+            queryObjectInit(arg0 + 0x48, D_80126128[0][0], cameraEffectCreate(0, 0, 0, 1, (s32) (*(u8 *)((u8 *)(arg0) + 0x17))), 3);
         } else {
             var_v1_3 = D_80126140;
             if (gameModeGet() >= 2) {
                 var_v1_3 = (Vec3f *(*)[3]) D_80126140[1];
             }
-            func_80077B10(arg0 + 0x48, (*var_v1_3)[(*(s32 *)((u8 *)(temp_s0_3) + 0x18))], (*(s32 *)((u8 *)(temp_s0_3) + 0x504)), 2);
+            queryObjectInit(arg0 + 0x48, (*var_v1_3)[(*(s32 *)((u8 *)(temp_s0_3) + 0x18))], (*(s32 *)((u8 *)(temp_s0_3) + 0x504)), 2);
             (*(s8 *)((u8 *)(arg0) + 0xF0)) = 1;
             (*(s32 *)((u8 *)(arg0) + 0xEC)) = (s32) (*(s32 *)((u8 *)(temp_s0_3) + 0x504));
         }
@@ -644,15 +644,15 @@ struct A;
 
 
 
-/* angleFromTableSigned -- the value func_800F3BE4 gives for the float at 0xB0, negated when the float at 0xB8 is negative, as a halfword. */
+/* angleFromTableSigned -- the value angleFromRadiansLookup gives for the float at 0xB0, negated when the float at 0xB8 is negative, as a halfword. */
 
 
 unsigned short angleFromTableSigned(A *a) {
     unsigned short r;
     if (a->b8 < 0.0f) {
-        r = -func_800F3BE4(a->b0);
+        r = -angleFromRadiansLookup(a->b0);
     } else {
-        r = func_800F3BE4(a->b0);
+        r = angleFromRadiansLookup(a->b0);
     }
     return r;
 }

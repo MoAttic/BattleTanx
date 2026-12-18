@@ -17,7 +17,7 @@
 u8 inputReadHoldFlagsC(void) {
     s32 temp_v0;
 
-    temp_v0 = func_80096920(0, 0);
+    temp_v0 = menuRepeatUpdate(0, 0);
     if (temp_v0 & 0x40) {
         D_80327B20 = 1;
     }
@@ -57,10 +57,10 @@ void introScreenOverlayDraw(Gfx **list) {
     tableSelectIndex(4);
     switch (D_803276E0) {
     case 4:
-    func_800F4DFC(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
-    func_800F4DFC(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
-    func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
-    func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
+    gfxAppendFilledRect(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
+    gfxAppendFilledRect(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
+    gfxAppendFilledRect(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
+    gfxAppendFilledRect(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         if (D_80327B22) {
             D_803277A0 = (osGetTime() * 1000000 / D_80145DA0);
             D_803277D0 = stringLength(D_801324CC);
@@ -124,10 +124,10 @@ void introScreenOverlayDraw(Gfx **list) {
         }
         break;
     case 9:
-    func_800F4DFC(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
-    func_800F4DFC(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
-    func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
-    func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
+    gfxAppendFilledRect(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
+    gfxAppendFilledRect(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
+    gfxAppendFilledRect(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
+    gfxAppendFilledRect(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         if (D_80327B23) {
             D_803278C0 = (osGetTime() * 1000000 / D_80145DA0);
             D_803278C8 = stringLength(D_80132AC8);
@@ -206,10 +206,10 @@ void introScreenOverlayDraw(Gfx **list) {
         }
         break;
     case 14:
-    func_800F4DFC(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
-    func_800F4DFC(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
-    func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
-    func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
+    gfxAppendFilledRect(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
+    gfxAppendFilledRect(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
+    gfxAppendFilledRect(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
+    gfxAppendFilledRect(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         now = (osGetTime() * 1000000 / D_80145DA0);
         if (D_80327B24) {
             D_80327A30 = (osGetTime() * 1000000 / D_80145DA0) + D_80327A38;

@@ -15,7 +15,7 @@ f32 floatPowInt(s16);
 s32 audioAllocateVoice(s32, void *, s16 *);
 s32 audioStartVoice(s32, void *, s32, f32, s32, s32, s32, s32);
 
-void func_8011A35C(void *arg0, void *player) {
+void sequenceNoteOn(void *arg0, void *player) {
     struct {
         void * sp34;
         u8 reserved38[76];
@@ -88,7 +88,7 @@ void func_8011A35C(void *arg0, void *player) {
         case 0x90:
             if (temp_s4 != 0) {
                 if ((*(s32 *)((u8 *)(player) + 0x2C)) == 1) {
-                    temp_v0 = func_8011A260(player, temp_s3 & 0xFF, temp_s4 & 0xFF, temp_t6 & 0xFF);
+                    temp_v0 = sequenceFindSound(player, temp_s3 & 0xFF, temp_s4 & 0xFF, temp_t6 & 0xFF);
                     if (temp_v0 != NULL) {
                         temp_fp = temp_t6 * 0x10;
                         local.sp9E = 0;
@@ -315,7 +315,7 @@ void func_8011A35C(void *arg0, void *player) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8011A35C);
+INCLUDE_ASM("span_1000", sequenceNoteOn);
 #endif
 #include "shared/bt_span_1000_code_80119b60.h"
 
@@ -332,7 +332,7 @@ s32 audioPostEvent(s32, s16 *, s32);
 s32 audioVoiceRelease(s32, s32 *);
 #include "sdk/audio_data.h"
 
-ALMicroTime func_8011AB7C(void *arg0) {
+ALMicroTime sequencePlayerUpdate(void *arg0) {
     struct {
         u8 reserved48[4];
         s32 sp4C;
@@ -391,7 +391,7 @@ ALMicroTime func_8011AB7C(void *arg0) {
                 switch (local.sp88) {
                 case 1:
                     local.sp4C = var_s5;
-                    func_8011A35C(&local.sp88, arg0);
+                    sequenceNoteOn(&local.sp88, arg0);
                     var_s5 = local.sp4C;
                     sequencePostNextEvent(arg0);
                     break;
@@ -465,7 +465,7 @@ ALMicroTime func_8011AB7C(void *arg0) {
             break;
         case 2:
             local.sp4C = var_s5;
-            func_8011A35C(local.sp50, arg0);
+            sequenceNoteOn(local.sp50, arg0);
             break;
         case 7:
             func_8011A0BC(local.sp50, arg0);
@@ -563,5 +563,5 @@ ALMicroTime func_8011AB7C(void *arg0) {
     return temp_v0;
 }
 #else
-INCLUDE_ASM("span_1000", func_8011AB7C);
+INCLUDE_ASM("span_1000", sequencePlayerUpdate);
 #endif

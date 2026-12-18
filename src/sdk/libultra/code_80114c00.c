@@ -11,7 +11,7 @@
 
 s32 pakCountFreePages(Unknown800A979CPart1 *, s32 *);
 
-s32 func_80114C00(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension, s32 size, s32 *index) {
+s32 pakCreateFile(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension, s32 size, s32 *index) {
     u16 inode[128], previous[128];
     PakEntry entry;
     s32 freeBytes, count, first = -1, tail, last = 0, i, result;
@@ -138,6 +138,6 @@ s32 func_80115084(OSPfs *pak, u16 *inode, s32 wanted, s32 *first, u8 bank, s32 *
     return result;
 }
 #else
-INCLUDE_ASM("span_1000", func_80114C00);
+INCLUDE_ASM("span_1000", pakCreateFile);
 INCLUDE_ASM("span_1000", func_80115084);
 #endif

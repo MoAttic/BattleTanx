@@ -13,7 +13,7 @@ void screenLoadImage1(void)
     u32 size = D_B04AC150 - D_B049DCD0;
 
     cartDmaRead((u32)D_B049DCD0, D_803DA800, size);
-    func_800F4F60(size, D_803DA800, 0x25800, D_803275F4);
+    arithDecompressBlock(size, D_803DA800, 0x25800, D_803275F4);
     audioForwardCall80079C20(6);
     musicSetVolume((D_80125794 << 28) >> 16);
     fontInitTable(1);
@@ -24,7 +24,7 @@ void screenLoadImage1(void)
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
-void func_800C5580(void) {
+void imageScreen1Draw(void) {
     Gfx *temp_v0;
     f32 temp_f20;
 
@@ -81,17 +81,17 @@ void func_800C5580(void) {
     D_803276D4 = temp_v0 + 0x80;
     (*(u8 **)((u8 *)(temp_v0) + 0x5C)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 4))];
     D_803276D4 = temp_v0 + 0x88;
-    func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 4))] + 0x200, 2, 1, 0x140, 0xF0, 0x20, 0x18, 0, 0, 0x140, 0xF0, 0, 0, temp_f20, temp_f20);
+    gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 4))] + 0x200, 2, 1, 0x140, 0xF0, 0x20, 0x18, 0, 0, 0x140, 0xF0, 0, 0, temp_f20, temp_f20);
     gfxSetTextRenderState(&D_803276D4);
     tableSelectIndex(3);
     textSetScale(temp_f20, temp_f20);
     textSetPosition(0, 0xB9);
-    func_80105A50(&D_803276D4, &D_800735D0, 0, 0x140);
+    textDrawStringCentered(&D_803276D4, &D_800735D0, 0, 0x140);
 }
 
 s32 menuReadAnyButton(void);
 
-s32 func_800C5848(void) {
+s32 imageScreen1Run(void) {
     u64 deadline;
 
     screenLoadImage1();
@@ -103,17 +103,17 @@ s32 func_800C5848(void) {
         D_auto_80327EC0 = menuReadAnyButton();
         frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
-        func_800C5580();
+        imageScreen1Draw();
         gSPEndDisplayList(D_803276D4++);
         frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
         D_803276D8 = (D_803276D8 + 1) % 3;
         audioSlotsEnableAll();
-        func_8007D998();
+        frameSubmitFramebuffer();
         if (D_auto_80327EC0 && ++D_auto_80327EC0) {
             break;
         }
     }
-    func_800796F0(1, 0);
+    soundPlayEffectSlot(1, 0);
     if (D_auto_80327EC0) {
         D_80134E75 = 1;
         return 10;
@@ -122,11 +122,11 @@ s32 func_800C5848(void) {
     return 13;
 }
 #else
-INCLUDE_ASM("span_1000", func_800C5580);
-INCLUDE_ASM("span_1000", func_800C5848);
+INCLUDE_ASM("span_1000", imageScreen1Draw);
+INCLUDE_ASM("span_1000", imageScreen1Run);
 #endif
 #include "span_1000/code_800abfd0.h"
 
 s32 menuReadAnyButton(void) {
-    return (u8)func_80096920(0, 0) != 0;
+    return (u8)menuRepeatUpdate(0, 0) != 0;
 }

@@ -173,7 +173,7 @@ block_16:
             ((Record800E1D40C *)temp_s1)->value14 = 0;
             ((Record800E1D40C *)temp_s1)->value15 = 0;
             ((Record800E1D40C *)temp_s1)->value10 = 0;
-            if ((var_a2 == 0) || (func_800DDE88(temp_s0, 1) != 0)) {
+            if ((var_a2 == 0) || (historyQueueDropOldest(temp_s0, 1) != 0)) {
                 temp_v0 = historyAt(temp_s0, 0);
                 temp_s0_2 = temp_v0 & 0xFFFF;
                 if (temp_s0_2 != 0) {
@@ -246,7 +246,7 @@ void unitResolveEncounter(s16 firstId, s16 secondId, f32 distance) {
             return;
         }
         if (*(u16 *)&second->value344 != 0) {
-            func_800E36FC(&first->state, firstId, secondId);
+            followSelectionInit(&first->state, firstId, secondId);
             second->target = 0;
             second->value34A = 0;
         }
@@ -297,7 +297,7 @@ s32 unitLineOfFireBlocked(CombatUnit *unit, f32 *target) {
     if (unit != NULL) {
         query.start[0] = unit->position[2];
         query.start[1] = unit->position[0];
-        if (!func_8010874C(query.start, target, 4, &query.object, unit->effect)
+        if (!spatialRayCast(query.start, target, 4, &query.object, unit->effect)
             || (u32)query.object < 4 || query.object->kind != 0
             || unitGetTeam(query.object->unit) != unitGetTeam(unit)) {
             return 1;
@@ -364,7 +364,7 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
         if (unit != 0) {
             query.start[0] = unit->position[2];
             query.start[1] = unit->position[0];
-            if (!func_8010874C(&query.start[0], target, 4, &query.object, unit->effect)
+            if (!spatialRayCast(&query.start[0], target, 4, &query.object, unit->effect)
                 || query.object < 4U || *(s32 *)(query.object + 8) != 0
                 || unitGetTeam(*(CombatUnit **)(query.object + 12)) != unitGetTeam(unit)) {
                 var_v0 = 1;
@@ -586,9 +586,9 @@ u16 headingFromTo(f32 *from, f32 *to)
     offset[1] /= length;
     offset[0] /= length;
     if (offset[1] < 0.0f) {
-        heading = -func_800F3BE4(offset[0]);
+        heading = -angleFromRadiansLookup(offset[0]);
     } else {
-        heading = func_800F3BE4(offset[0]);
+        heading = angleFromRadiansLookup(offset[0]);
     }
     return heading;
 }

@@ -342,7 +342,7 @@ typedef struct Record8008463CB {
     f32 value04;
 } Record8008463CB;
 
-void func_8008463C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, s32 arg6) {
+void sceneQueueQuadForVisibleViews(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, s32 arg6) {
     f32 temp_f0;
     f32 temp_f2;
     s32 temp_v0;
@@ -390,7 +390,7 @@ block_9:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8008463C);
+INCLUDE_ASM("span_1000", sceneQueueQuadForVisibleViews);
 #endif
 
 #include "game/sys_80076000.h"
@@ -540,7 +540,7 @@ void sceneQueueDrawForVisibleViews(s32 scene, s32 arg1, s32 arg2, s32 arg3, s32 
         }
     }
     if ((u8)mask) {
-        func_80082D60(scene, arg1, arg2, arg3, arg4, arg5, arg6, arg7, (u8)mask);
+        sceneQueueModelPartsForViews(scene, arg1, arg2, arg3, arg4, arg5, arg6, arg7, (u8)mask);
     }
 }
 
@@ -548,11 +548,11 @@ void sceneQueueDrawForVisibleViews(s32 scene, s32 arg1, s32 arg2, s32 arg3, s32 
 
 void tableInsertDefaultLimit(void *table, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
                               s32 a7) {
-    func_80082D60(table, a1, a2, a3, a4, a5, a6, a7, 0xF);
+    sceneQueueModelPartsForViews(table, a1, a2, a3, a4, a5, a6, a7, 0xF);
 }
 
 #ifdef NON_MATCHING
-void func_80084F90(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 arg4, f32 arg5, u16 arg6, Gfx *arg7, s32 arg8, f32 arg9) {
+void sceneQueueSphereForVisibleViews(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 arg4, f32 arg5, u16 arg6, Gfx *arg7, s32 arg8, f32 arg9) {
     u16 sp2E;
     Gfx *temp_s4;
     SceneView *temp_a3;
@@ -610,7 +610,7 @@ loop_13:
                 var_v0_2 = temp_a0 >> 0;
                 do {
                     if (var_v0_2 & 1) {
-                        func_80080910((*(s32 *)((u8 *)(arg0) + 0x57C)) + (*(s32 *)((*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s2) + 2)) + var_s1_2) * 0xC)) * 8), temp_s4, arg2, arg4, arg5, (s32) sp2E, var_s0_2, arg3);
+                        billboardGroupAddItem((*(s32 *)((u8 *)(arg0) + 0x57C)) + (*(s32 *)((*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s2) + 2)) + var_s1_2) * 0xC)) * 8), temp_s4, arg2, arg4, arg5, (s32) sp2E, var_s0_2, arg3);
                     }
                     var_s0_2 += 1;
                     var_v0_2 = temp_a0 >> var_s0_2;
@@ -629,7 +629,7 @@ loop_13:
                     if ((s32) (*(u8 *)((u8 *)(temp_s2) + 0)) > 0) {
                         do {
                             temp_a2 = (*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s2) + 2)) + var_s1_3) * 0xC);
-                            func_80080910((*(s32 *)((u8 *)(arg0) + 0x57C)) + ((*(s32 *)((u8 *)(temp_a2) + 0)) * 8), (*(s32 *)((u8 *)(arg0) + 0x580)) + ((*(s32 *)((u8 *)(temp_a2) + 4)) * 8), arg2, arg4, arg5, (s32) sp2E, var_s0_3, arg3);
+                            billboardGroupAddItem((*(s32 *)((u8 *)(arg0) + 0x57C)) + ((*(s32 *)((u8 *)(temp_a2) + 0)) * 8), (*(s32 *)((u8 *)(arg0) + 0x580)) + ((*(s32 *)((u8 *)(temp_a2) + 4)) * 8), arg2, arg4, arg5, (s32) sp2E, var_s0_3, arg3);
                             var_s1_3 += 1;
                         } while (var_s1_3 < (s32) (*(u8 *)((u8 *)(temp_s2) + 0)));
                     }
@@ -641,7 +641,7 @@ loop_13:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80084F90);
+INCLUDE_ASM("span_1000", sceneQueueSphereForVisibleViews);
 #endif
 #include "shared/bt_gfx.h"
 #include "game/sys_80076000.h"
@@ -788,7 +788,7 @@ void noopStub80085468(void) {
 }
 
 #ifdef NON_MATCHING
-s32 func_800F3BE4(f32);
+s32 angleFromRadiansLookup(f32);
 s32 noopStub80106D08(s32, s32, s32, s32, s32, s32 *);
 s32 matrixUnpackFixed(f32 (*)[4], void *, s32 *, f32 *);
 #include "game/scene_resources.h"
@@ -883,14 +883,14 @@ block_14:
     }
     temp_f20 = sqrtf(var_f2_2 + (var_f0_2 * var_f0_2));
     if (matrix[2][0] < 0.0f) {
-        var_v0 = -func_800F3BE4(matrix[2][2]);
+        var_v0 = -angleFromRadiansLookup(matrix[2][2]);
     } else {
-        var_v0 = func_800F3BE4(matrix[2][2]);
+        var_v0 = angleFromRadiansLookup(matrix[2][2]);
     }
     noopStub80106D08(arg2, (s32) matrix[3][0], (s32) matrix[3][2], (s32) temp_f20, var_v0 & 0xFFFF, sp78);
 }
 
-void func_80085978(s32 session, s32 model, Unknown8008FC9C *xf, void *position, s32 frame)
+void sceneQueuePointForVisibleViews(s32 session, s32 model, Unknown8008FC9C *xf, void *position, s32 frame)
 {
     s32 count = gameModeGet();
     s32 view;
@@ -918,7 +918,7 @@ void func_80085978(s32 session, s32 model, Unknown8008FC9C *xf, void *position, 
             }
             commands = lists[0] + offsets[0] + (animation & 0x7FF) + index;
         }
-        func_80080728(lists[0] + offsets[0], lists[1] + offsets[1], xf, NULL, commands, view, 3);
+        drawGroupAddItem(lists[0] + offsets[0], lists[1] + offsets[1], xf, NULL, commands, view, 3);
     }
 }
 
@@ -928,7 +928,7 @@ typedef struct Record80085B4CA {
     f32 value5A8;
 } Record80085B4CA;
 
-s32 func_80085B4C(s32 soundId, f32 x, f32 z) {
+s32 soundSetVolumeByNearestPlayer(s32 soundId, f32 x, f32 z) {
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f2;
@@ -957,7 +957,7 @@ s32 func_80085B4C(s32 soundId, f32 x, f32 z) {
     if (!(0.2 < (f64) var_f20)) {
         return -1;
     }
-    temp_v0 = func_800796F0(soundId, 0);
+    temp_v0 = soundPlayEffectSlot(soundId, 0);
     soundSetVolume(temp_v0, (s16) (s32) (var_f20 * 28672.0f));
     return temp_v0;
 }
@@ -994,13 +994,13 @@ void func_80085C68(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
         } while (var_a0 < temp_v0);
     }
     if (0.2 < (f64) var_f20) {
-        soundSetVolume(func_800796F0(arg0, 0), (s16) (s32) (arg3 * var_f20 * 28672.0f));
+        soundSetVolume(soundPlayEffectSlot(arg0, 0), (s16) (s32) (arg3 * var_f20 * 28672.0f));
     }
 }
 #else
 INCLUDE_ASM("span_1000", func_80085470);
-INCLUDE_ASM("span_1000", func_80085978);
-INCLUDE_ASM("span_1000", func_80085B4C);
+INCLUDE_ASM("span_1000", sceneQueuePointForVisibleViews);
+INCLUDE_ASM("span_1000", soundSetVolumeByNearestPlayer);
 INCLUDE_ASM("span_1000", func_80085C68);
 #endif
 
@@ -1030,7 +1030,7 @@ void sceneMarkModelRef(s32 arg0) {
     }
 }
 #ifdef NON_MATCHING
-void func_80085E18(void) {
+void sceneMarkPlayerModelRefs(void) {
     s32 i;
 
     for (i = 0; i < 36; i++) {
@@ -1041,7 +1041,7 @@ void func_80085E18(void) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80085E18);
+INCLUDE_ASM("span_1000", sceneMarkPlayerModelRefs);
 #endif
 #include "game/sys_80076000.h"
 void viewDistanceStepDown(void)

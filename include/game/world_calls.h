@@ -21,7 +21,7 @@ void bufferClearBB8(void);
 void func_800DEE8C(void *arg0, s32 unused1, void *arg2, s32 unused3, void *arg4, s32 arg5);
 
 /* code_800df214 */
-u16 func_800DFA68(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+u16 meshPathSearchRun(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 void meshSelectCell(s16 arg0);
 void meshSetField20(s32 arg0);
 

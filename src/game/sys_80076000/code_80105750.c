@@ -10,7 +10,7 @@ void textDrawDigitAware(void **displayList, char *text) {
         } else {
             D_803B75A9 = 0;
         }
-        func_8010647C(displayList, ch);
+        textDrawGlyphDigit(displayList, ch);
     }
     D_803B75A9 = 0;
 }
@@ -20,7 +20,7 @@ void textDrawDigitAware(void **displayList, char *text) {
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_8011d1a0.h"
-void func_801057DC(void *context, s32 unused, s64 value) {
+void textDrawNumber(void *context, s32 unused, s64 value) {
     s64 remaining = value;
     s32 width = 0;
     u8 glyph;
@@ -36,13 +36,13 @@ void func_801057DC(void *context, s32 unused, s64 value) {
     }
     D_803B75A0 = -1;
     do {
-        func_80106010(context, '0' + value % 10);
+        textDrawGlyph(context, '0' + value % 10);
         value /= 10;
     } while (value != 0);
     D_803B75A0 = 1;
 }
 #else
-INCLUDE_ASM("span_1000", func_801057DC);
+INCLUDE_ASM("span_1000", textDrawNumber);
 #endif
 #include "shared/bt_span_1000_code_8011d1a0.h"
 #include "shared/bt_records.h"
@@ -63,12 +63,12 @@ void textDrawTimeReversed(s32 ctx, s64 total) {
     len = audioStringLength(text);
     D_803B75A0 = -1;
     for (i = 0; i < len; i++) {
-        func_8010647C(ctx, text[len - 1 - i]);
+        textDrawGlyphDigit(ctx, text[len - 1 - i]);
     }
     D_803B75A0 = 1;
 }
 #ifdef NON_MATCHING
-void func_80105A50(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
+void textDrawStringCentered(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     f32 var_f0;
     s32 var_a0;
     u8 *var_s0;
@@ -102,12 +102,12 @@ loop_10:
     temp_a1_2 = *var_s0;
     var_s0 += 1;
     if (temp_a1_2 != 0) {
-        func_80106010(arg0, temp_a1_2);
+        textDrawGlyph(arg0, temp_a1_2);
         goto loop_10;
     }
 }
 
-s32 func_80105B48(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
+s32 textDrawLineCentered(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     f32 var_f0;
     s32 var_a0;
     s32 var_s1;
@@ -141,7 +141,7 @@ block_6:
     var_s0 = arg1 + 1;
     if (var_a1 != 0xA) {
         do {
-            func_80106010(arg0, var_a1);
+            textDrawGlyph(arg0, var_a1);
             var_a1 = *var_s0;
             var_s1 += 1;
             var_s0 += 1;
@@ -150,6 +150,6 @@ block_6:
     return var_s1 + 1;
 }
 #else
-INCLUDE_ASM("span_1000", func_80105A50);
-INCLUDE_ASM("span_1000", func_80105B48);
+INCLUDE_ASM("span_1000", textDrawStringCentered);
+INCLUDE_ASM("span_1000", textDrawLineCentered);
 #endif

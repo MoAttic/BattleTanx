@@ -20,7 +20,7 @@ void audioPostEventType0D(s32, s32);
 void audioPostEventType0E(s32, s32);
 void audioPostEventType0F(u8 *);
 
-void func_80079C20(s32 track) {
+void musicStartTrack(s32 track) {
     s32 start, length;
 
     if (track == D_80125710) {
@@ -42,5 +42,5 @@ void func_80079C20(s32 track) {
     D_80125710 = track;
 }
 #else
-INCLUDE_ASM("span_1000", func_80079C20);
+INCLUDE_ASM("span_1000", musicStartTrack);
 #endif

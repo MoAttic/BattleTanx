@@ -18,7 +18,7 @@
 void effectKind20Update(EffectKind20 *arg0, s32 *arg1) {
     if (arg0->value18 <= 0) {
         *arg1 = 2;
-        func_80107170(arg0->value1C);
+        spatialRecordRemove(arg0->value1C);
     }
 }
 
@@ -47,7 +47,7 @@ void *effectSpawnKind17(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         effect->value20 = arg2;
         effect->value18 = arg3;
         effect->value0C = arg4;
-        effect->value1C = func_80106D18((s32) effect, arg0, arg1, -0x55, 0x55, -0x55, 0x55, 4, 0);
+        effect->value1C = spatialRecordInsert((s32) effect, arg0, arg1, -0x55, 0x55, -0x55, 0x55, 4, 0);
         return effect;
     }
 }
@@ -114,9 +114,9 @@ s32 effectWallHandleHit(EffectKind17 *wall, void *sender, WallHit *hit, void *ou
         dx /= length;
         dz /= length;
         if (-dx < 0.0f) {
-            angle = -func_800F3BE4(-dz);
+            angle = -angleFromRadiansLookup(-dz);
         } else {
-            angle = func_800F3BE4(-dz);
+            angle = angleFromRadiansLookup(-dz);
         }
         halfAngle = (s32) (hit->angle + (angle & 0xFFFF) + 0x8000) >> 1;
         (*(s32 *)((u8 *)(output) + 0)) = 7;
@@ -125,7 +125,7 @@ s32 effectWallHandleHit(EffectKind17 *wall, void *sender, WallHit *hit, void *ou
         offset.y = hit->position.y;
         offset.z = hit->position.z - wall->z;
         effectSpawnKind18((EffectHeader *)wall->value0C, &offset, (halfAngle + 0x4000) & 0xFFFF);
-        func_80085B4C(0x21, hit->position.x, hit->position.z);
+        soundSetVolumeByNearestPlayer(0x21, hit->position.x, hit->position.z);
         remaining = wall->active - hit->damage;
         wall->active = remaining;
         return remaining;
@@ -336,7 +336,7 @@ s32 effectSpawnKind0E(f32 *origin, u16 heading, u8 player, s32 owner) {
     effect->value26 = 0;
     effect->value2C = owner;
     effect->value30 = -1;
-    func_800796F0(0x14, 0);
+    soundPlayEffectSlot(0x14, 0);
     return 0;
 }
 
@@ -364,13 +364,13 @@ void func_800F2AE4(BouncingEffect *effect, s32 *state) {
     f32 *v = effect->velocity;
 
     if (--effect->timer == 50) {
-        effect->sound = func_800796F0(20, 0);
+        effect->sound = soundPlayEffectSlot(20, 0);
     }
     if (!effect->timer) {
         value802C13F0Set(effect->id);
         soundStopSlot(effect->sound);
         effectSpawnKind26((Unknown800ED8C0 *)pos, 8);
-        func_800796F0(11, 0);
+        soundPlayEffectSlot(11, 0);
         *state = 2;
     }
     effect->angle += 0x800;
@@ -383,7 +383,7 @@ void func_800F2AE4(BouncingEffect *effect, s32 *state) {
         pos[1] = D_auto_80074E7C;
         drag = D_auto_80074E80;
         if (D_auto_80074E84 < v[1]) {
-            func_80085B4C(26, pos[0], pos[2]);
+            soundSetVolumeByNearestPlayer(26, pos[0], pos[2]);
         }
     } else {
         drag = D_auto_80074E88;
@@ -392,7 +392,7 @@ void func_800F2AE4(BouncingEffect *effect, s32 *state) {
     v[2] -= v[2] * drag;
     start[0] = pos[2];
     start[1] = pos[0];
-    if (func_8010874C(start, end, 16, &hit, effect->ignore)) {
+    if (spatialRayCast(start, end, 16, &hit, effect->ignore)) {
         dot = hit.normal[1] * -v[0] + hit.normal[0] * -v[2];
         v[0] = 2.0f * (dot * hit.normal[1] + v[0]) - v[0];
         v[2] = 2.0f * (dot * hit.normal[0] + v[2]) - v[2];
@@ -604,7 +604,7 @@ typedef struct Record800F3344B {
     f32 value08;
 } Record800F3344B;
 
-s32 func_800F3344(void *arg0, s32 arg1, s8 arg2, s32 arg3) {
+s32 effectSpawnKind0F(void *arg0, s32 arg1, s8 arg2, s32 arg3) {
     Record800F3344B *arg0Record = arg0;
     f32 temp_f20;
     f32 temp_f20_2;
@@ -637,5 +637,5 @@ s32 func_800F3344(void *arg0, s32 arg1, s8 arg2, s32 arg3) {
     return -1;
 }
 #else
-INCLUDE_ASM("span_1000", func_800F3344);
+INCLUDE_ASM("span_1000", effectSpawnKind0F);
 #endif

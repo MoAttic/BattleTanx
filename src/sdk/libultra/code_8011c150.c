@@ -15,7 +15,7 @@ void audioSynthDriverDetach(s32 arg0) {
 void audioSynthDriverAttach(s32 arg0, s32 arg1) {
     if (audioSynthDriver == 0) {
         audioSynthDriver = arg0;
-        func_8011DFE0(arg0, arg1);
+        synthDriverInitClient(arg0, arg1);
     }
 }
 

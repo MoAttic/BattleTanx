@@ -24,7 +24,7 @@ s32 controllerSystemInit(void) {
 
     osCreateMesgQueue(D_802DF5B0, D_802DF5C8, 1);
     osCreateMesgQueue(D_802DF5D0, D_802DF5E8, 2);
-    osCreateThread(D_802DF5F0, 5, func_800A8C88, 0, &D_802E17A0, 0x10);
+    osCreateThread(D_802DF5F0, 5, controllerPollReadData, 0, &D_802E17A0, 0x10);
     osStartThread(D_802DF5F0);
     osCreateMesgQueue(D_802DF360, D_802DF380, 4);
     osSetEventMesg(5, D_802DF360, 1);
@@ -71,7 +71,7 @@ s32 controllerSystemInit(void) {
 #ifdef NON_MATCHING
 s32 pakReadReplyStatusB(OSPfs *);
 
-void func_800A8C88(void *arg) {
+void controllerPollReadData(void *arg) {
     OSPfs *var_s1;
     s32 *var_s0;
     s32 *var_s3;
@@ -132,7 +132,7 @@ loop_1:
     goto loop_1;
 }
 #else
-INCLUDE_ASM("span_1000", func_800A8C88);
+INCLUDE_ASM("span_1000", controllerPollReadData);
 #endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
@@ -364,7 +364,7 @@ s32 controllerPakFindFile(s32 channel, s32 *fileNumber) {
     s32 status;
 
     osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
-    status = func_80114C00(&D_802DF3A0[--channel], D_8012672C, D_80126730, D_80126718, &D_auto_80126728, 0x100, fileNumber);
+    status = pakCreateFile(&D_802DF3A0[--channel], D_8012672C, D_80126730, D_80126718, &D_auto_80126728, 0x100, fileNumber);
     osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
     return status;
 }
@@ -383,7 +383,7 @@ s32 controllerPakReadPageChecked(s32 channel, s32 fileNumber, s32 *page) {
     s32 status;
 
     osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
-    status = func_80117DAC(&D_802DF3A0[--channel], fileNumber, 0, 0, 0x100, page);
+    status = pakTransferFileRange(&D_802DF3A0[--channel], fileNumber, 0, 0, 0x100, page);
     if ((status == 0) && (pagePayloadChecksum(page) != *page)) {
         status = -0x45;
     }
@@ -397,11 +397,11 @@ s32 controllerPakWritePageVerified(s32 arg0, s32 arg1, s32 *arg2) {
     osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
     checksum = pagePayloadChecksum(arg2);
     *arg2 = checksum;
-    status = func_80117DAC((arg0 * 0x68) + &D_auto_802DF338, arg1, 1, 0, 0x100, arg2);
+    status = pakTransferFileRange((arg0 * 0x68) + &D_auto_802DF338, arg1, 1, 0, 0x100, arg2);
     osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
     if (status == 0) {
         osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
-        status = func_80117DAC(((arg0 - 1) * 0x68) + (&D_auto_802DF338 + 0x68), arg1, 0, 0, 0x100, arg2);
+        status = pakTransferFileRange(((arg0 - 1) * 0x68) + (&D_auto_802DF338 + 0x68), arg1, 0, 0, 0x100, arg2);
         if ((status == 0) && (pagePayloadChecksum(arg2) != *arg2)) {
             status = -0x45;
         }

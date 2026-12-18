@@ -10,7 +10,7 @@
 u8 inputReadHoldFlagsB(void) {
     s32 temp_v0;
 
-    temp_v0 = func_80096920(0, 0);
+    temp_v0 = menuRepeatUpdate(0, 0);
     if (temp_v0 & 0x40) {
         D_80327D2C = 1;
     }
@@ -47,10 +47,10 @@ void warningScreenOverlayDraw(Gfx **list) {
         }
     }
     if (D_80327C30 == 1) {
-        func_800F4DFC(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         gfxSetTextRenderState(&gfx);
         textSetPosition(0, 150);
         textSetColor(200, 200, 200, D_80327C50);
@@ -94,7 +94,7 @@ INCLUDE_DATA("span_1000", D_800734F4);
 s32 soundPlayAtVolumeB(s32 arg0, s16 arg1) {
     s32 temp_v0;
 
-    temp_v0 = func_800796F0(arg0, 0);
+    temp_v0 = soundPlayEffectSlot(arg0, 0);
     soundSetVolume(temp_v0, arg1);
     return temp_v0;
 }

@@ -3,7 +3,7 @@
 #include <ultra64.h>
 #pragma once
 
-void func_8008228C();
+void sceneUpdateViewCones();
 void sceneSweepVisibleBounds(Scene *scene);
 void sceneDispatchViewZones(Scene *scene);
 #include "shared/bt_player.h"

@@ -85,7 +85,7 @@ typedef struct PickupEffect {
     u8 value30, reserved31[3];
 } PickupEffect;
 
-s32 func_800911A0(struct PolygonPoint *position, s32 kind, s32 duration, s32 owner) {
+s32 pickupEffectSpawn(struct PolygonPoint *position, s32 kind, s32 duration, s32 owner) {
     PickupEffect *effect;
     struct PolygonPoint corners[4];
 
@@ -104,7 +104,7 @@ s32 func_800911A0(struct PolygonPoint *position, s32 kind, s32 duration, s32 own
     effect->state = 0;
     effect->position = *position;
     quadOffsetFromOrigin(&effect->position, corners);
-    effect->motion = func_80106D18((s32)effect, (s32)position->x, (s32)position->y,
+    effect->motion = spatialRecordInsert((s32)effect, (s32)position->x, (s32)position->y,
                                    -35, 35, -35, 35, 2, 0);
     effect->deadline = duration > 0 ? D_801B4AA8 + duration : 0;
     effect->value24 = 0;
@@ -145,7 +145,7 @@ void func_800913AC(void *arg0, s32 *arg1) {
         } else {
             if ((*(u8 *)((u8 *)(arg0) + 0x20)) != 0) {
                 (*(u8 *)((u8 *)(arg0) + 0x20)) = 0U;
-                func_80107170((*(s32 *)((u8 *)(arg0) + 0x1C)));
+                spatialRecordRemove((*(s32 *)((u8 *)(arg0) + 0x1C)));
                 (*(s32 *)((u8 *)(arg0) + 0x24)) = (s32) (D_801B4AA8 + ((randomNext() % 3600) + 0x708));
                 return;
             }
@@ -182,17 +182,17 @@ void func_800913AC(void *arg0, s32 *arg1) {
                     (*(f32 *)((u8 *)(var_a0_2) + 0)) = temp_f2;
                     var_a0_2 += 2;
                 } while (var_a1_2 < 4);
-                (*(s32 *)((u8 *)(arg0) + 0x1C)) = func_80106D18(arg0, (s32) (*(f32 *)((u8 *)(arg0) + 0x10)), (s32) (*(f32 *)((u8 *)(arg0) + 0xC)), -0x23, 0x23, -0x23, 0x23, 2, 0);
+                (*(s32 *)((u8 *)(arg0) + 0x1C)) = spatialRecordInsert(arg0, (s32) (*(f32 *)((u8 *)(arg0) + 0x10)), (s32) (*(f32 *)((u8 *)(arg0) + 0xC)), -0x23, 0x23, -0x23, 0x23, 2, 0);
             }
         }
     } else {
 block_6:
         *arg1 = 2;
-        func_80107170((*(s32 *)((u8 *)(arg0) + 0x1C)));
+        spatialRecordRemove((*(s32 *)((u8 *)(arg0) + 0x1C)));
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800911A0);
+INCLUDE_ASM("span_1000", pickupEffectSpawn);
 INCLUDE_ASM("span_1000", func_800913AC);
 #endif
 #include "shared/bt_span_1000_code_8008f248.h"

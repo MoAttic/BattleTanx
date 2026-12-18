@@ -17,7 +17,7 @@
 #include "shared/bt_span_1000_code_8007c700.h"
 
 #ifdef NON_MATCHING
-void *func_8007E320(s32 *arg0, void *arg1) {
+void *frameFinishAndSendTask(s32 *arg0, void *arg1) {
     s16 temp_a0;
     s32 var_v1;
     void *temp_s0;
@@ -46,7 +46,7 @@ void *func_8007E320(s32 *arg0, void *arg1) {
     return temp_s2;
 }
 #else
-INCLUDE_ASM("span_1000", func_8007E320);
+INCLUDE_ASM("span_1000", frameFinishAndSendTask);
 #endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
@@ -494,8 +494,8 @@ INCLUDE_ASM("span_1000", func_8007F29C);
 #ifdef NON_MATCHING
 void *controllerReadMirrored(u16);
 s32 timeBonusCompute(s32 *);
-s32 func_8008B2C8(s32);
-s32 func_80096920(s32, s32);
+s32 effectUpdateAllLists(s32);
+s32 menuRepeatUpdate(s32, s32);
 s32 unitsStopAllSounds();
 s32 func_800A3DE0(PlayerRecord *);
 s32 callbackWordValueGet(PlayerRecord *);
@@ -599,7 +599,7 @@ block_17:
             var_a0 = 0 & 0xFFFF;
 loop_10:
             var_s1_2 += 1;
-            if (!(func_80096920(var_a0, 0) & 0x10)) {
+            if (!(menuRepeatUpdate(var_a0, 0) & 0x10)) {
                 var_a0 = var_s1_2 & 0xFFFF;
                 if ((var_s1_2 & 0xFFFF) >= D_80126714) {
                     return 0;
@@ -639,7 +639,7 @@ block_28:
             var_a0_2 = 0 & 0xFFFF;
 loop_20:
             var_s1_4 += 1;
-            if (!(func_80096920(var_a0_2, 0) & 0x10)) {
+            if (!(menuRepeatUpdate(var_a0_2, 0) & 0x10)) {
                 var_a0_2 = var_s1_4 & 0xFFFF;
                 if ((var_s1_4 & 0xFFFF) >= D_80126714) {
                     return 0;
@@ -660,7 +660,7 @@ loop_20:
                 var_s1_5 += 1;
             } while ((var_s1_5 & 0xFFFF) < temp_s2);
         }
-        temp_v0 = func_80096920(0, 0);
+        temp_v0 = menuRepeatUpdate(0, 0);
         temp_v1 = D_auto_801B4AD4 - 4;
         D_auto_801B4AD4 = temp_v1;
         if (temp_v1 < 0) {
@@ -700,7 +700,7 @@ loop_20:
     case 8:
         var_s0 = 0;
         noopStub800A66C0();
-        func_8008B2C8(0);
+        effectUpdateAllLists(0);
         do {
             var_s0 += 1;
             if ((*(s32 *)((u8 *)(controllerReadMirrored(playerGetRecord(var_s0 & 0xFFFF)->type)) + 4)) & 0x9000) {
@@ -720,7 +720,7 @@ block_134:
         var_s1_7 = 0;
         forwardCallEC644();
         noopStub800A66C0();
-        func_8008B2C8(0);
+        effectUpdateAllLists(0);
         do {
             (&local.sp10)[var_s1_7 & 0xFFFF] = 0;
             var_s1_7 += 1;
@@ -847,7 +847,7 @@ loop_80:
         var_s1_13 = 0;
         unitsStopAllSounds();
         noopStub800A66C0();
-        func_8008B2C8(1);
+        effectUpdateAllLists(1);
         if (temp_s2 > 0) {
             do {
                 func_800A3DE0(playerGetRecord(var_s1_13 & 0xFFFF));
@@ -869,7 +869,7 @@ loop_80:
     case 5:
         var_s1_15 = 0;
         noopStub800A66C0();
-        func_8008B2C8(0);
+        effectUpdateAllLists(0);
         if (temp_s2 > 0) {
             do {
                 func_800A3DE0(playerGetRecord(var_s1_15 & 0xFFFF));
@@ -921,7 +921,7 @@ block_107:
     case 6:
         var_s1_17 = 0;
         noopStub800A66C0();
-        func_8008B2C8(2);
+        effectUpdateAllLists(2);
         if (temp_s2 > 0) {
             do {
                 func_800A3DE0(playerGetRecord(var_s1_17 & 0xFFFF));
@@ -952,7 +952,7 @@ block_107:
         }
         var_s1_18 = 0;
         noopStub800A66C0();
-        func_8008B2C8(2);
+        effectUpdateAllLists(2);
         if (temp_s2 > 0) {
             do {
                 func_800A3DE0(playerGetRecord(var_s1_18 & 0xFFFF));
@@ -963,7 +963,7 @@ block_107:
         if (D_80126714 > 0) {
             var_a0_3 = 0;
 loop_142:
-            temp_s0_3 = func_80096920(var_a0_3, 0);
+            temp_s0_3 = menuRepeatUpdate(var_a0_3, 0);
             if (D_80134E5C == 0) {
                 if (gameGetCurrentState()->unk0 == 7U) {
                     var_v0_4 = temp_s0_3 & 0x30;
@@ -1083,7 +1083,7 @@ void sceneRenderFrame(void) {
     }
     temp_v0_4 = sceneGet();
     if (temp_v0_4 != 0) {
-        func_8008228C(temp_v0_4);
+        sceneUpdateViewCones(temp_v0_4);
         if (value80125854Get() & 0xFF) {
             sceneSweepVisibleBounds(temp_v0_4);
             return;
@@ -1108,10 +1108,10 @@ s32 frameFillScreen(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     u32 next;
     D_801B6C00 = (void *)(D_801B4C00 + (D_801257F5 << 10));
     if (arg4) {
-        func_800F4DFC(&D_801B6C00, 0x22, 0x13, 0xFC, 0x72,
+        gfxAppendFilledRect(&D_801B6C00, 0x22, 0x13, 0xFC, 0x72,
                       arg0 & 0xFF, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF);
     } else {
-        func_800F4DFC(&D_801B6C00, 0, 0, 0x140, 0xF0,
+        gfxAppendFilledRect(&D_801B6C00, 0, 0, 0x140, 0xF0,
                       arg0 & 0xFF, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF);
     }
     gSPEndDisplayList(D_801B6C00++);
@@ -1128,44 +1128,44 @@ void viewportFillColor(u8 red, u8 green, u8 blue, u8 alpha, s32 viewport)
     D_801B6C00 = (Gfx *)(D_801B4C00 + D_801257F5 * 0x400);
     switch (gameModeGet()) {
     case 1:
-        func_800F4DFC(&D_801B6C00, 0, 0, 320, 240, red, green, blue, alpha);
+        gfxAppendFilledRect(&D_801B6C00, 0, 0, 320, 240, red, green, blue, alpha);
         break;
     case 2:
         switch (viewport) {
         case 0:
-            func_800F4DFC(&D_801B6C00, 0, 0, 320, 119, red, green, blue, alpha);
+            gfxAppendFilledRect(&D_801B6C00, 0, 0, 320, 119, red, green, blue, alpha);
             break;
         case 1:
-            func_800F4DFC(&D_801B6C00, 0, 121, 320, 240, red, green, blue, alpha);
+            gfxAppendFilledRect(&D_801B6C00, 0, 121, 320, 240, red, green, blue, alpha);
             break;
         }
         break;
     case 3:
         switch (viewport) {
         case 0:
-            func_800F4DFC(&D_801B6C00, 0, 0, 320, 119, red, green, blue, alpha);
+            gfxAppendFilledRect(&D_801B6C00, 0, 0, 320, 119, red, green, blue, alpha);
             break;
         case 1:
-            func_800F4DFC(&D_801B6C00, 0, 121, 159, 240, red, green, blue, alpha);
+            gfxAppendFilledRect(&D_801B6C00, 0, 121, 159, 240, red, green, blue, alpha);
             break;
         case 2:
-            func_800F4DFC(&D_801B6C00, 161, 121, 320, 240, red, green, blue, alpha);
+            gfxAppendFilledRect(&D_801B6C00, 161, 121, 320, 240, red, green, blue, alpha);
             break;
         }
         break;
     case 4:
         switch (viewport) {
         case 0:
-            func_800F4DFC(&D_801B6C00, 0, 0, 159, 119, red, green, blue, alpha);
+            gfxAppendFilledRect(&D_801B6C00, 0, 0, 159, 119, red, green, blue, alpha);
             break;
         case 1:
-            func_800F4DFC(&D_801B6C00, 161, 0, 320, 119, red, green, blue, alpha);
+            gfxAppendFilledRect(&D_801B6C00, 161, 0, 320, 119, red, green, blue, alpha);
             break;
         case 2:
-            func_800F4DFC(&D_801B6C00, 0, 121, 159, 240, red, green, blue, alpha);
+            gfxAppendFilledRect(&D_801B6C00, 0, 121, 159, 240, red, green, blue, alpha);
             break;
         case 3:
-            func_800F4DFC(&D_801B6C00, 161, 121, 320, 240, red, green, blue, alpha);
+            gfxAppendFilledRect(&D_801B6C00, 161, 121, 320, 240, red, green, blue, alpha);
             break;
         }
         break;
@@ -1177,7 +1177,7 @@ void viewportFillColor(u8 red, u8 green, u8 blue, u8 alpha, s32 viewport)
 }
 
 #ifdef NON_MATCHING
-void func_800803A4(void) {
+void frameDrawSceneLayers(void) {
     s32 var_a1;
     s32 var_a2;
     s32 var_a3;
@@ -1188,10 +1188,10 @@ void func_800803A4(void) {
     void *temp_v1;
 
     effectDrawAllLists();
-    func_80080EEC();
+    frameBuildViewMatrices();
     frameStoreCameraMatrices();
-    func_80081788();
-    func_800F5B6C();
+    frameDrawLayer4();
+    hudDrawAll();
     var_s1 = 0;
     if (D_801257F3 != 0) {
         D_801B6C00 = (D_801257F5 << 0xA) + D_801B4C00;
@@ -1206,7 +1206,7 @@ void func_800803A4(void) {
             var_a3 = 0x140;
             var_v0 = 0xF0;
         }
-        func_800F4DFC(&D_801B6C00, var_a1, var_a2, var_a3, var_v0, (s32) D_801257F0, (s32) D_801257F1, (s32) D_801257F2, (s32) D_801257F3);
+        gfxAppendFilledRect(&D_801B6C00, var_a1, var_a2, var_a3, var_v0, (s32) D_801257F0, (s32) D_801257F1, (s32) D_801257F2, (s32) D_801257F3);
         temp_v1 = D_801B6C00;
         D_801B6C00 = temp_v1 + 8;
         (*(s32 *)((u8 *)(temp_v1) + 0)) = 0xB8000000;
@@ -1228,7 +1228,7 @@ loop_6:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800803A4);
+INCLUDE_ASM("span_1000", frameDrawSceneLayers);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/audio_callbacks.h"
@@ -1297,7 +1297,7 @@ Gfx *gfxCopyListWithBranch(Gfx *src, s32 count, Gfx *next) {
 }
 
 #ifdef NON_MATCHING
-s32 func_80080728(Gfx *key, Gfx *list, void *view, void *fixed, Gfx *commands,
+s32 drawGroupAddItem(Gfx *key, Gfx *list, void *view, void *fixed, Gfx *commands,
                   s32 player, s32 layer) {
     FrameSlot *slot = frameCurrentSlot();
     FrameState *state = frameListsOffsetD8Get();
@@ -1348,7 +1348,7 @@ s32 func_80080728(Gfx *key, Gfx *list, void *view, void *fixed, Gfx *commands,
 
 #include "game/billboard.h"
 
-s32 func_80080910(u32 key, s32 commands, void *position, f32 scaleX, f32 scaleY,
+s32 billboardGroupAddItem(u32 key, s32 commands, void *position, f32 scaleX, f32 scaleY,
                   u16 angle, s32 player, s32 layer) {
     u32 bucket = ((key >> 2) * 17) & 31;
     BillboardGroup **head = &D_auto_801C2EC0[layer][bucket];
@@ -1385,8 +1385,8 @@ s32 func_80080910(u32 key, s32 commands, void *position, f32 scaleX, f32 scaleY,
     return 0;
 }
 #else
-INCLUDE_ASM("span_1000", func_80080728);
-INCLUDE_ASM("span_1000", func_80080910);
+INCLUDE_ASM("span_1000", drawGroupAddItem);
+INCLUDE_ASM("span_1000", billboardGroupAddItem);
 #endif
 
 #include "game/sys_80076000.h"
@@ -1433,7 +1433,7 @@ void drawLayerRenderGroups(s32 layer, ViewMatrix *views, u16 *perspNorms)
 }
 
 #ifdef NON_MATCHING
-void func_80080C60(s32 bucket, void *matrices, u16 *indices) {
+void billboardGroupsRender(s32 bucket, void *matrices, u16 *indices) {
     FrameSlot *slot = frameCurrentSlot();
     FrameState *state = frameListsOffsetD8Get();
     AttachedCamera *camera = NULL;
@@ -1483,7 +1483,7 @@ void func_80080C60(s32 bucket, void *matrices, u16 *indices) {
 
 #include "game/scene_resources.h"
 
-s32 func_80080EEC(void) {
+s32 frameBuildViewMatrices(void) {
     s32 sp14;
     u32 sp1C;
     s32 sp24;
@@ -1933,14 +1933,14 @@ s32 func_80080EEC(void) {
     return temp_v0;
 }
 
-s32 func_80081788(void) {
+s32 frameDrawLayer4(void) {
     drawLayerRenderGroups(4, D_auto_801C8F40, D_801C9050);
     return 0;
 }
 #else
-INCLUDE_ASM("span_1000", func_80080C60);
-INCLUDE_ASM("span_1000", func_80080EEC);
-INCLUDE_ASM("span_1000", func_80081788);
+INCLUDE_ASM("span_1000", billboardGroupsRender);
+INCLUDE_ASM("span_1000", frameBuildViewMatrices);
+INCLUDE_ASM("span_1000", frameDrawLayer4);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
@@ -1955,7 +1955,7 @@ void frameStoreCameraMatrices(void)
         memcpy(D_801C9058[i].matrix, player->matrix.matrix, sizeof(player->matrix.matrix));
         D_801C9058[i].fixed = 0;
     }
-    func_80080C60(0, D_801C9058, D_801C9050);
+    billboardGroupsRender(0, D_801C9058, D_801C9050);
 }
 
 #include "shared/bt_span_1000_code_8008011c.h"
@@ -2055,7 +2055,7 @@ block_11:
         D_801C918C = var_a1 + 0x9C40;
     }
     if (var_a1 != NULL) {
-        func_800DDA08(0x9C40, var_a1, arg0);
+        meshLoadForLevel(0x9C40, var_a1, arg0);
         var_s0 = 0xB5;
         var_v0 = &D_auto_802D5B9A;
         do {
@@ -2256,7 +2256,7 @@ s32 polygonPointDistanceClass(struct PolygonPoint *a, struct PolygonPoint *b, s3
 }
 
 #ifdef NON_MATCHING
-void func_8008228C(Scene *scene) {
+void sceneUpdateViewCones(Scene *scene) {
     s32 count = gameModeGet();
     s32 i;
     SceneView *view;
@@ -2283,7 +2283,7 @@ void func_8008228C(Scene *scene) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8008228C);
+INCLUDE_ASM("span_1000", sceneUpdateViewCones);
 #endif
 
 #include "game/sys_80076000.h"
@@ -2371,7 +2371,7 @@ block_11:
                     }
                     commands = (Gfx *)var_a0_2 + (temp_a2->animation & 0x7FF) + frame;
                 }
-                func_80080728(var_a0_2, var_a1, arg2, arg3, commands, index,
+                drawGroupAddItem(var_a0_2, var_a1, arg2, arg3, commands, index,
                               arg4);
                 var_s0 += 1;
             } while (var_s0 < (s32) (*(u8 *)((u8 *)(temp_s2) + 0)));
@@ -2452,7 +2452,7 @@ block_11:
                     }
                     commands = (Gfx *)var_a0_2 + (temp_a2->animation & 0x7FF) + frame;
                 }
-                func_80080728(var_a0_2, var_a1, arg2, arg3, commands, arg7,
+                drawGroupAddItem(var_a0_2, var_a1, arg2, arg3, commands, arg7,
                               var_s0 == *(u8 *)temp_s1 - 1 ? arg5 : arg4);
                 var_s0 += 1;
             } while (var_s0 < (s32) (*(u8 *)((u8 *)(temp_s1) + 0)));
@@ -2474,7 +2474,7 @@ static Gfx *sceneFrameCommands(Gfx *key, SceneModelPart *part, s32 frame) {
     return key + (part->animation & 0x7FF) + frame;
 }
 
-void func_80082AA8(Scene *scene, s32 model, void *view, s32 layer, s32 frame,
+void sceneQueueModelPartsMasked(Scene *scene, s32 model, void *view, s32 layer, s32 frame,
                    u8 mask, Gfx *source, s32 count, Gfx *override) {
     s32 players = gameModeGet();
     s32 i, player;
@@ -2504,14 +2504,14 @@ void func_80082AA8(Scene *scene, s32 model, void *view, s32 layer, s32 frame,
         key = override ? override : (Gfx *)(scene->frames + part->frame * 8);
         for (player = 0; player < players; player++) {
             if (mask & (1 << player)) {
-                func_80080728(key, list, view, NULL,
+                drawGroupAddItem(key, list, view, NULL,
                               override ? NULL : sceneFrameCommands(key, part, frame), player, layer);
             }
         }
     }
 }
 
-void func_80082D60(void *table, s32 model, s32 view, s32 fixed, s32 layer,
+void sceneQueueModelPartsForViews(void *table, s32 model, s32 view, s32 fixed, s32 layer,
                    s32 frame, s32 source, s32 count, s32 mask) {
     Scene *scene = table;
     u8 *group;
@@ -2533,14 +2533,14 @@ void func_80082D60(void *table, s32 model, s32 view, s32 fixed, s32 layer,
         key = (Gfx *)(scene->frames + part->frame * 8);
         for (player = 0; player < 4; player++) {
             if (mask & (1 << player)) {
-                func_80080728(key, list, (void *)view, (void *)fixed,
+                drawGroupAddItem(key, list, (void *)view, (void *)fixed,
                               sceneFrameCommands(key, part, frame), player, layer);
             }
         }
     }
 }
 
-void func_800830DC(void *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4, u16 arg5, Gfx *arg6, s32 arg7, s32 arg8, u8 arg9) {
+void sceneQueueBillboardParts(void *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4, u16 arg5, Gfx *arg6, s32 arg7, s32 arg8, u8 arg9) {
     Gfx *temp_s4;
     s32 temp_s6;
     s32 temp_s7;
@@ -2565,7 +2565,7 @@ loop_4:
                 var_v0 = temp_s7 >> 0;
                 do {
                     if (var_v0 & 1) {
-                        func_80080910((*(s32 *)((u8 *)(arg0) + 0x57C)) + (*(s32 *)((*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s3) + 2)) + var_s1) * 0xC)) * 8), temp_s4, arg2, arg3, arg4, arg5 & 0xFFFF, var_s0, arg8);
+                        billboardGroupAddItem((*(s32 *)((u8 *)(arg0) + 0x57C)) + (*(s32 *)((*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s3) + 2)) + var_s1) * 0xC)) * 8), temp_s4, arg2, arg3, arg4, arg5 & 0xFFFF, var_s0, arg8);
                     }
                     var_s0 += 1;
                     var_v0 = temp_s7 >> var_s0;
@@ -2585,7 +2585,7 @@ loop_4:
                     if ((s32) (*(u8 *)((u8 *)(temp_s3) + 0)) > 0) {
                         do {
                             temp_a2 = (*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s3) + 2)) + var_s1_2) * 0xC);
-                            func_80080910((*(s32 *)((u8 *)(arg0) + 0x57C)) + ((*(s32 *)((u8 *)(temp_a2) + 0)) * 8), (*(s32 *)((u8 *)(arg0) + 0x580)) + ((*(s32 *)((u8 *)(temp_a2) + 4)) * 8), arg2, arg3, arg4, arg5 & 0xFFFF, var_s0_2, arg8);
+                            billboardGroupAddItem((*(s32 *)((u8 *)(arg0) + 0x57C)) + ((*(s32 *)((u8 *)(temp_a2) + 0)) * 8), (*(s32 *)((u8 *)(arg0) + 0x580)) + ((*(s32 *)((u8 *)(temp_a2) + 4)) * 8), arg2, arg3, arg4, arg5 & 0xFFFF, var_s0_2, arg8);
                             var_s1_2 += 1;
                         } while (var_s1_2 < (s32) (*(u8 *)((u8 *)(temp_s3) + 0)));
                     }
@@ -2599,9 +2599,9 @@ loop_4:
 #else
 INCLUDE_ASM("span_1000", func_800824E4);
 INCLUDE_ASM("span_1000", func_800827AC);
-INCLUDE_ASM("span_1000", func_80082AA8);
-INCLUDE_ASM("span_1000", func_80082D60);
-INCLUDE_ASM("span_1000", func_800830DC);
+INCLUDE_ASM("span_1000", sceneQueueModelPartsMasked);
+INCLUDE_ASM("span_1000", sceneQueueModelPartsForViews);
+INCLUDE_ASM("span_1000", sceneQueueBillboardParts);
 #endif
 
 typedef struct Record8008332CA {

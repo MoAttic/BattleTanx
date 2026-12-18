@@ -15,7 +15,7 @@ void gameStateMachineRun(u16 state) {
             state = func_8007B590(1);
             break;
         case 0:
-            state = func_8007C344(0);
+            state = gameRunScreenStateMachine(0);
             break;
         }
     }

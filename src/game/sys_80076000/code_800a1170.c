@@ -106,7 +106,7 @@ s32 areaIsClearAt(f32 x, f32 y, s32 sizeIndex)
     f32 half;
     half = D_80126038[sizeIndex] * D_80072C80;
     areaBoxInit(&box, x, y, -half, half, -half, half, 0);
-    return !func_80107A14(&box, 16, results, &count);
+    return !spatialQueryBox(&box, 16, results, &count);
 }
 
 #include "shared/bt_records.h"
@@ -125,7 +125,7 @@ s32 areaIsClearAtSized(f32 x, f32 y, s32 unused2, s32 unused3, s32 sizeIndex)
 
     half = D_80126038[sizeIndex] * D_80072C84;
     buildBox(&box, x, y, half);
-    return !func_80107A14(&box, 16, results, &count);
+    return !spatialQueryBox(&box, 16, results, &count);
 }
 #ifdef NON_MATCHING
 #include "span_1000/code_8008f4ec.h"
@@ -138,7 +138,7 @@ typedef struct PlacedEffect {
     s32 value34;
 } PlacedEffect;
 
-s32 func_800A1408(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from,
+s32 effectSpawnKind1B(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from,
                   PointZX *to, s32 check, s32 flags, s32 variant) {
     struct QueryResult *results[16];
     AreaBox box;
@@ -151,7 +151,7 @@ s32 func_800A1408(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from,
         for (i = 0; i < 2; i++) {
             size = D_80126038[sizeIndex] * D_80072C88;
             areaBoxInit(&box, from->x, from->z, -size, size, -size, size, 0);
-            if (func_80107A14((struct QueryBox *)&box, 16, results, &count)) return -1;
+            if (spatialQueryBox((struct QueryBox *)&box, 16, results, &count)) return -1;
         }
     }
     effect = effectAllocate(1, 0x1B, 0x3C);
@@ -175,7 +175,7 @@ s32 func_800A1408(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from,
     size = D_80126038[sizeIndex];
     low = size * D_auto_80072C8C;
     high = size * D_auto_80072C90;
-    base->spatialHandle = func_80106D18((s32)base, base->point.x, base->point.z,
+    base->spatialHandle = spatialRecordInsert((s32)base, base->point.x, base->point.z,
                                         low, high, low, high, 0xD6, 0);
     if ((u8)flags) base->state |= 4;
     effect->value34 = -1;
@@ -328,14 +328,14 @@ void func_800A16C0(void *arg0, s32 *arg1) {
             temp_f2 = (s32) temp_f0;
             temp_f2_2 = (s32) -temp_f0;
             areaBoxInit(&local.sp68, (s32) (*(f32 *)((u8 *)(arg0) + 0x20)), (s32) (*(f32 *)((u8 *)(arg0) + 0x1C)), temp_f2_2, temp_f2, temp_f2_2, temp_f2, 0U);
-            if (!(func_80107A14(&local.sp68, 0x10, &local.sp28, &local.sp80) & 0xFF)) {
+            if (!(spatialQueryBox(&local.sp68, 0x10, &local.sp28, &local.sp80) & 0xFF)) {
                 (*(s32 *)((u8 *)(arg0) + 0x28)) = 0;
                 (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) & 0xF6);
                 (*(u8 *)((u8 *)(arg0) + 0x30)) = 0xFFU;
                 (*(u16 *)((u8 *)(arg0) + 0x2C)) = (u16) D_auto_80126010[(*(s32 *)((u8 *)(arg0) + 0x14))];
                 func_800A1170(arg0);
                 temp_f2_3 = (s32) (temp_f26 * D_auto_80072C98);
-                (*(s32 *)((u8 *)(arg0) + 0x24)) = func_80106D18(arg0, (s32) (*(f32 *)((u8 *)(arg0) + 0x20)), (s32) (*(f32 *)((u8 *)(arg0) + 0x1C)), temp_f2_3, temp_f2, temp_f2_3, temp_f2, 0xD6, 0);
+                (*(s32 *)((u8 *)(arg0) + 0x24)) = spatialRecordInsert(arg0, (s32) (*(f32 *)((u8 *)(arg0) + 0x20)), (s32) (*(f32 *)((u8 *)(arg0) + 0x1C)), temp_f2_3, temp_f2, temp_f2_3, temp_f2, 0xD6, 0);
             }
         }
     } else {
@@ -350,7 +350,7 @@ void func_800A16C0(void *arg0, s32 *arg1) {
             return;
         }
         if ((s16) (*(u16 *)((u8 *)(arg0) + 0x2C)) <= 0) {
-            func_80107170((*(s32 *)((u8 *)(arg0) + 0x24)));
+            spatialRecordRemove((*(s32 *)((u8 *)(arg0) + 0x24)));
             temp_v1_2 = (*(u8 *)((u8 *)(arg0) + 0xC));
             if (temp_v1_2 & 0x14) {
                 (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((temp_v1_2 | 8) & 0xEF);
@@ -383,12 +383,12 @@ void func_800A16C0(void *arg0, s32 *arg1) {
                 if ((var_v0_3 | var_v1) != 0) {
                     var_f0 = sqrtf(temp_f12);
                     if (temp_f6 < 0.0f) {
-                        var_a1 = -func_800F3BE4(temp_f20 / var_f0);
+                        var_a1 = -angleFromRadiansLookup(temp_f20 / var_f0);
                     } else {
                         if (var_f0 != var_f0) {
                             var_f0 = sqrtf(temp_f12);
                         }
-                        var_a1 = func_800F3BE4(temp_f20 / var_f0);
+                        var_a1 = angleFromRadiansLookup(temp_f20 / var_f0);
                     }
                 }
                 temp_a0_2 = (*(u16 *)((u8 *)(arg0) + 0x18));
@@ -491,7 +491,7 @@ block_61:
                             local.sp98 = (f32) local.sp68.values[4];
                             local.spA4 = (*(f32 *)((u8 *)(temp_v0_3) + 0x24));
                             local.spA0 = (*(f32 *)((u8 *)(temp_v0_3) + 0x2C));
-                            if (func_8010874C(&local.sp98, &local.spA0, 4, &local.spA8, -1) == 0) {
+                            if (spatialRayCast(&local.sp98, &local.spA0, 4, &local.spA8, -1) == 0) {
                                 (*(u8 *)((u8 *)(arg0) + 0x32)) = 0U;
                             } else if (local.spA8 < 3U) {
                                 (*(u8 *)((u8 *)(arg0) + 0x32)) = 0U;
@@ -551,10 +551,10 @@ block_85:
                                     }
                                     temp_f2_8 = temp_f6_2 * temp_f6_2;
                                     if (temp_f6_2 < 0.0f) {
-                                        var_v0_8 = -func_800F3BE4(temp_f20_4 / sqrtf(temp_f2_8 + (temp_f20_4 * temp_f20_4)));
+                                        var_v0_8 = -angleFromRadiansLookup(temp_f20_4 / sqrtf(temp_f2_8 + (temp_f20_4 * temp_f20_4)));
                                         goto block_98;
                                     }
-                                    var_s3 = func_800F3BE4(temp_f20_4 / sqrtf(temp_f2_8 + (temp_f20_4 * temp_f20_4))) & 0xFFFF;
+                                    var_s3 = angleFromRadiansLookup(temp_f20_4 / sqrtf(temp_f2_8 + (temp_f20_4 * temp_f20_4))) & 0xFFFF;
                                 } else {
                                     var_v0_8 = (s32) (*(u16 *)((u8 *)(arg0) + 0x18));
 block_98:
@@ -569,12 +569,12 @@ block_98:
                                     func_800F0FD8(&local.sp68, var_s3, (*(u8 *)((u8 *)(arg0) + 0x13)), 0x12, (s32) (*(s16 *)((u8 *)(&temp_s7->unitIds[temp_s4]) + 0x338)), 5, (s32) arg0, 0);
                                     var_a0_3 = 9;
 block_111:
-                                    func_80085B4C(var_a0_3, (*(f32 *)&local.sp68), (*(f32 *)&local.sp68.values[4]));
+                                    soundSetVolumeByNearestPlayer(var_a0_3, (*(f32 *)&local.sp68), (*(f32 *)&local.sp68.values[4]));
                                     break;
                                 case 0:
 
                                 default:
-                                    func_8008E29C(&local.sp68, &local.sp68.values[8], (f32) *temp_s1, var_s3, arg0, 0);
+                                    effectSpawnRay(&local.sp68, &local.sp68.values[8], (f32) *temp_s1, var_s3, arg0, 0);
                                     if (temp_s4 != 1) {
                                         if (temp_s4 != 0) {
                                             var_a0_3 = 0x16;
@@ -716,14 +716,14 @@ block_151:
                         switch ((*(s32 *)((u8 *)(temp_a0_6) + 0))) {
                         case 3:
                             func_800F0FD8(&local.spC0, temp_s2_2, (*(u8 *)((u8 *)(arg0) + 0x13)), 0x12, (s32) (*(s16 *)((u8 *)(&temp_s7->unitIds[temp_s4]) + 0x338)), 5, (s32) arg0, 0);
-                            func_80085B4C(9, (*(f32 *)&local.spC0), local.spC0.z);
+                            soundSetVolumeByNearestPlayer(9, (*(f32 *)&local.spC0), local.spC0.z);
                             var_v0_12 = randomNext();
                             var_v1_9 = *(s32 *)((u8 *)&D_auto_80126048 + temp_s6);
                             break;
                         case 0:
 
                         default:
-                            func_8008E29C((AreaBox *) &local.spC0, (s16 *) &local.spD0, (f32) *temp_s1_3, temp_s2_2, arg0, 0);
+                            effectSpawnRay((AreaBox *) &local.spC0, (s16 *) &local.spD0, (f32) *temp_s1_3, temp_s2_2, arg0, 0);
                             if (temp_s4 != 1) {
                                 if (temp_s4 != 0) {
                                     var_a0_8 = 0x16;
@@ -739,7 +739,7 @@ block_151:
                             } else {
                                 var_a0_8 = 1;
 block_167:
-                                func_80085B4C(var_a0_8, (*(f32 *)&local.spC0), local.spC0.z);
+                                soundSetVolumeByNearestPlayer(var_a0_8, (*(f32 *)&local.spC0), local.spC0.z);
                             }
                             var_v0_12 = randomNext();
                             var_v1_9 = *(s32 *)((u8 *)&D_auto_80126048 + (temp_s4 * 4));
@@ -787,7 +787,7 @@ void func_800A27D0(void *arg0, void *arg1, void *arg2, s32 *arg3) {
             point[0] = (*(f32 *)((u8 *)(arg0) + 0x20));
             point[2] = (*(f32 *)((u8 *)(arg0) + 0x1C));
             effectSpawnKind26((Unknown800ED8C0 *) &point[0], 5);
-            func_8008EF1C(&point[0], &velocity[0], 0, (*(u16 *)((u8 *)(arg0) + 0x18)), 0, D_auto_80072D84, D_80125FB0[*(s32 *)((u8 *)arg0 + 0x14)], 1, D_80126038[(*(s32 *)((u8 *)(arg0) + 0x14))], (s32) playerGetRecord((*(u16 *)((u8 *)(arg0) + 0x12)))->soundClass);
+            effectSpawnKind08(&point[0], &velocity[0], 0, (*(u16 *)((u8 *)(arg0) + 0x18)), 0, D_auto_80072D84, D_80125FB0[*(s32 *)((u8 *)arg0 + 0x14)], 1, D_80126038[(*(s32 *)((u8 *)(arg0) + 0x14))], (s32) playerGetRecord((*(u16 *)((u8 *)(arg0) + 0x12)))->soundClass);
             (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) | 1);
             temp_v0_3 = playerGetRecord((*(u16 *)((u8 *)(arg2) + 0x16)));
             if (temp_v0_3->team != (*(u8 *)((u8 *)(arg0) + 0xD))) {
@@ -840,7 +840,7 @@ block_21:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800A1408);
+INCLUDE_ASM("span_1000", effectSpawnKind1B);
 INCLUDE_ASM("span_1000", func_800A16C0);
 INCLUDE_ASM("span_1000", func_800A27D0);
 #endif
@@ -864,7 +864,7 @@ static void effectPlayImpact(EffectKind1B *effect, f32 dx, f32 dz) {
     u16 angle = 0;
 
     if (dx != 0.0f || dz != 0.0f) {
-        angle = func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+        angle = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
         if (dx > 0.0f) {
             angle = -angle;
         }
@@ -876,7 +876,7 @@ static void effectPlayImpact(EffectKind1B *effect, f32 dx, f32 dz) {
                   effect->value18, 0, angle, playerGetRecord(effect->value12)->soundClass);
 }
 
-void func_800A2A44(EffectKind1B *effect, s32 unused, s32 input, s32 flags) {
+void effectKind1BApplyPointDamage(EffectKind1B *effect, s32 unused, s32 input, s32 flags) {
     PointZX *point = (PointZX *)input;
     f32 dx = point->x - effect->point.x;
     f32 dz = point->z - effect->point.z;
@@ -893,7 +893,7 @@ void func_800A2A44(EffectKind1B *effect, s32 unused, s32 input, s32 flags) {
     }
 }
 
-void func_800A2C38(EffectKind1B *effect, s32 unused, s32 input) {
+void effectKind1BApplyImpact(EffectKind1B *effect, s32 unused, s32 input) {
     EffectImpact *impact = (EffectImpact *)input;
 
     effect->remaining -= impact->amount;
@@ -903,8 +903,8 @@ void func_800A2C38(EffectKind1B *effect, s32 unused, s32 input) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800A2A44);
-INCLUDE_ASM("span_1000", func_800A2C38);
+INCLUDE_ASM("span_1000", effectKind1BApplyPointDamage);
+INCLUDE_ASM("span_1000", effectKind1BApplyImpact);
 #endif
 
 void effectKind1BExplode(EffectKind1B *effect) {
@@ -916,7 +916,7 @@ void effectKind1BExplode(EffectKind1B *effect) {
     position[1] = 0.0f;
     position[2] = effect->point.z;
     effectSpawnKind26((Unknown800ED8C0 *)position, 5);
-    func_8008EF1C(position, &velocity, 0, effect->value18, 0, D_80072D94,
+    effectSpawnKind08(position, &velocity, 0, effect->value18, 0, D_80072D94,
                   D_80125FB0[effect->value14], 1, D_80126038[effect->value14],
                   playerGetRecord(effect->value12)->soundClass);
     effect->state |= 0x11;
@@ -960,11 +960,11 @@ void effectKind1BReport(EffectKind1B *arg0, s32 arg1, u32 arg2, s32 arg3, Positi
         arg4->z = arg0->point.z;
         return;
     case 3:
-        func_800A2A44(arg0, 0, arg3, 0);
+        effectKind1BApplyPointDamage(arg0, 0, arg3, 0);
         break;
         return;
     case 7:
-        func_800A2C38(arg0, arg1, arg3);
+        effectKind1BApplyImpact(arg0, arg1, arg3);
         return;
     }
 }

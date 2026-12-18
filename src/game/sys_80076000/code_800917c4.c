@@ -68,7 +68,7 @@ typedef struct Record80091814B {
     u16 value0A;
 } Record80091814B;
 
-void func_80091814(s32 *arg0, s32 arg1) {
+void displayListCopyVertexTexCoords(s32 *arg0, s32 arg1) {
     s32 *var_t1;
     s32 var_t0;
     u16 temp_v0;
@@ -100,7 +100,7 @@ void func_80091814(s32 *arg0, s32 arg1) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80091814);
+INCLUDE_ASM("span_1000", displayListCopyVertexTexCoords);
 #endif
 
 #include "game/sys_80076000.h"
@@ -138,7 +138,7 @@ static s16 sceneBlendComponent(s32 from, s32 to, s32 weight) {
     return from + (((u32)(to - from) * weight) >> 8);
 }
 
-void func_80091A60(s32 weight, Gfx *start, Gfx *end, Gfx *output) {
+void modelBlendVertices(s32 weight, Gfx *start, Gfx *end, Gfx *output) {
     Gfx *source = weight == 256 ? end : start;
     Vtx *from, *to, *dst;
     u32 command, offset, count;
@@ -167,7 +167,7 @@ void func_80091A60(s32 weight, Gfx *start, Gfx *end, Gfx *output) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80091A60);
+INCLUDE_ASM("span_1000", modelBlendVertices);
 #endif
 Unknown80091CA4 *effectKind13Create(s32 value0C, s32 value10, s32 value14)
 {
@@ -213,7 +213,7 @@ Unknown80091D6C *effectSpawnKind09(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 
     context = sceneGet();
     entry = &context->value568[effect->value12];
     slot = &context->value56C[entry->value52];
-    effect->value14 = func_80106D18(effect, arg1, arg2, arg3, arg4, arg5, arg6, 0x56, flags);
+    effect->value14 = spatialRecordInsert(effect, arg1, arg2, arg3, arg4, arg5, arg6, 0x56, flags);
     {
         Unknown80091D6C *e = effect;
         u8 v = slot->value00;
@@ -243,7 +243,7 @@ Unknown80091E98Part3 *effectSpawnKind05Sprite(s32 group, s32 arg1, s32 arg2, s32
     tables = sceneGet();
     groupInfo = &tables->value568[effect->value14];
     set = &tables->value56C[groupInfo->value52];
-    effect->value18 = func_80106D18(effect, arg1, arg2, arg3, arg4, arg5, arg6, 0xF85F, arg7);
+    effect->value18 = spatialRecordInsert(effect, arg1, arg2, arg3, arg4, arg5, arg6, 0xF85F, arg7);
     if (flags & 8) {
         effect->value0D = set->value00 - 2;
     } else if (flags & 4) {
@@ -293,7 +293,7 @@ void func_8009201C(Unknown80091D6C *effect, s32 *result) {
             func_800905D8(model, position, 0, object->heading, 0, object->flags & 15, 0);
         }
         object->flags &= 15;
-        func_80107170(effect->value14);
+        spatialRecordRemove(effect->value14);
         *result = 2;
         return;
     }
@@ -313,7 +313,7 @@ void func_8009201C(Unknown80091D6C *effect, s32 *result) {
         return;
     }
     if (effect->value10 == 1) {
-        func_80085B4C(2, object->x, object->z);
+        soundSetVolumeByNearestPlayer(2, object->x, object->z);
         position[0] = object->x;
         position[1] = 0;
         position[2] = object->z;
@@ -327,7 +327,7 @@ void func_8009201C(Unknown80091D6C *effect, s32 *result) {
     lists = scene->parts;
     parts = scene->modelParts;
     for (i = 0; i < current->count; i++) {
-        func_80091A60(weight, &lists[parts[start->first + i].part],
+        modelBlendVertices(weight, &lists[parts[start->first + i].part],
                       &lists[parts[end->first + i].part], &lists[parts[current->first + i].part]);
     }
     if (effect->value10 == 15) {
@@ -386,7 +386,7 @@ void objectQueryRunCallbacks(QueryObject *object) {
     work.box.values[5] = (int)f2;
     work.box.values[6] = (int)f3;
     work.box.values[7] = (int)f4;
-    func_80107A14(&work.box, 0x20, work.results, &work.count);
+    spatialQueryBox(&work.box, 0x20, work.results, &work.count);
     for (i = 0; i < work.count; i++) {
         if ((u32)work.results[i] >= 4 && D_802C3804[work.results[i]->kind].callback != 0) {
             D_802C3804[work.results[i]->kind].callback(work.results[i], object, 0, work.callbackData, work.callbackOutput);
@@ -616,7 +616,7 @@ block_21:
             if (!((u8) arg0->prefix[0xC] & 0x10)) {
                 temp_v0_8 = &D_803B8248[arg0->index];
                 pointInitLoop(*temp_v0_8);
-                func_80085B4C(0, (*(f32 *)((u8 *)(temp_s2) + 0x4C)), (*(f32 *)((u8 *)(temp_s2) + 0x48)));
+                soundSetVolumeByNearestPlayer(0, (*(f32 *)((u8 *)(temp_s2) + 0x4C)), (*(f32 *)((u8 *)(temp_s2) + 0x48)));
             }
         }
         var_s0_3 = 0;
@@ -628,7 +628,7 @@ block_21:
                 temp_a1_4 = temp_a2_2[(*(u16 *)((u8 *)(local.sp64) + 2)) + var_s0_3].part;
                 var_s0_3 += 1;
                 temp_v0_9 = temp_v0_5->parts;
-                func_80091A60((s16) local.sp6E, temp_v0_9 + (temp_a1_4 * 8), temp_v0_9 + (temp_a3_2->part * 8), temp_v0_9 + (temp_t0_3->part * 8));
+                modelBlendVertices((s16) local.sp6E, temp_v0_9 + (temp_a1_4 * 8), temp_v0_9 + (temp_a3_2->part * 8), temp_v0_9 + (temp_t0_3->part * 8));
             } while (var_s0_3 < (s32) temp_s6);
         }
         if ((s16) (*(u16 *)((u8 *)(arg0) + 0x10)) == 0xF) {
@@ -676,7 +676,7 @@ block_21:
                         (*(s32 *)((u8 *)(temp_s2_2) + 4)) = 0x1C;
                         (*(s16 *)((u8 *)(temp_s2_2) + 0x54)) = (s16) ((*(u16 *)((u8 *)((temp_v0_12->reserved56C + ((*(s16 *)((u8 *)(temp_s2_2) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE] + 1);
                     }
-                    func_80107170(arg0->index);
+                    spatialRecordRemove(arg0->index);
                     *local.sp5C = 2;
                     goto block_66;
                 }
@@ -685,7 +685,7 @@ block_21:
                 (*(u16 *)((u8 *)(temp_s2_3) + 0x54)) = (u16) ((*(u16 *)((u8 *)((temp_v0_13->reserved56C + ((*(s16 *)((u8 *)(temp_s2_3) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE] + 1);
                 (*(s32 *)((u8 *)(temp_s2_3) + 4)) = 0x1D;
                 temp_s0_3 = temp_v0_13->modelRefs + ((*(u16 *)((u8 *)(temp_s2_3) + 0x54)) * 0xC);
-                func_80107170(arg0->index);
+                spatialRecordRemove(arg0->index);
                 effectSpawnKind10((*(s16 *)((u8 *)(arg0) + 0x14)), (s32) (*(f32 *)((u8 *)(temp_s2_3) + 0x4C)), (s32) (*(f32 *)((u8 *)(temp_s2_3) + 0x48)), (*(s16 *)((u8 *)(temp_s0_3) + 4)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 8)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 6)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 0xA)), (s32) (*(u16 *)((u8 *)(temp_s2_3) + 0x50)), (s32) (u8) arg0->prefix[0x16]);
                 var_v0_2 = 2;
                 goto block_72;
@@ -732,7 +732,7 @@ typedef struct SequenceHit {
     u8 value18;
 } SequenceHit;
 
-void func_80093080(void *target, EffectContact *sender, void *data, s32 *result) {
+void sequenceDamageHandleEvent(void *target, EffectContact *sender, void *data, s32 *result) {
     SequenceDamage *effect = target;
     SequenceHit *hit = data;
     SceneObject *object;
@@ -784,7 +784,7 @@ void func_80093080(void *target, EffectContact *sender, void *data, s32 *result)
 }
 #else
 INCLUDE_ASM("span_1000", func_80092734);
-INCLUDE_ASM("span_1000", func_80093080);
+INCLUDE_ASM("span_1000", sequenceDamageHandleEvent);
 #endif
 void effectReportNodePosition(void *arg0, s32 unused1, s32 unused2, void *arg3) {
     void *temp_v0;
@@ -820,7 +820,7 @@ void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *ar
 
     switch (event) {
     case 0:
-        func_80093080(arg0, sender, arg3, arg4);
+        sequenceDamageHandleEvent(arg0, sender, arg3, arg4);
         return;
     case 2:
         if (effect->step < effect->stepCount - 1) {
@@ -858,7 +858,7 @@ typedef struct SequenceContact {
 } SequenceContact;
 
 
-void func_80093590(SequenceContact *contact, EffectContact *sender, void *unused, s32 *result) {
+void sequenceContactHandleEvent(SequenceContact *contact, EffectContact *sender, void *unused, s32 *result) {
     SequenceEffect *effect = &contact->sequence;
     CombatUnit *unit;
 
@@ -910,7 +910,7 @@ void func_80093590(SequenceContact *contact, EffectContact *sender, void *unused
     *result = 1;
 }
 #else
-INCLUDE_ASM("span_1000", func_80093590);
+INCLUDE_ASM("span_1000", sequenceContactHandleEvent);
 #endif
 
 void effectReportNodePositionUnlessFlag(void *arg0, s32 unused1, s32 unused2, void *arg3) {
@@ -959,14 +959,14 @@ void func_800937BC(void *arg0, s32 unused1, void *arg2) {
                 if (var_f0 != var_f0) {
                     var_f0 = sqrtf(temp_f2);
                 }
-                var_v0_2 = -func_800F3BE4(-temp_f12 / var_f0);
+                var_v0_2 = -angleFromRadiansLookup(-temp_f12 / var_f0);
             } else {
                 temp_f2_2 = (temp_f4 * temp_f4) + (temp_f12 * temp_f12);
                 var_f0_2 = sqrtf(temp_f2_2);
                 if (var_f0_2 != var_f0_2) {
                     var_f0_2 = sqrtf(temp_f2_2);
                 }
-                var_v0_2 = func_800F3BE4(-temp_f12 / var_f0_2);
+                var_v0_2 = angleFromRadiansLookup(-temp_f12 / var_f0_2);
             }
             (*(s16 *)((u8 *)(arg0) + 0x1E)) = var_v0_2;
         }
@@ -1009,14 +1009,14 @@ void func_8009390C(void *arg0, s32 unused1, void *arg2) {
                 if (var_f0 != var_f0) {
                     var_f0 = sqrtf(temp_f2);
                 }
-                var_v0_2 = -func_800F3BE4(-temp_f12 / var_f0);
+                var_v0_2 = -angleFromRadiansLookup(-temp_f12 / var_f0);
             } else {
                 temp_f2_2 = (temp_f4 * temp_f4) + (temp_f12 * temp_f12);
                 var_f0_2 = sqrtf(temp_f2_2);
                 if (var_f0_2 != var_f0_2) {
                     var_f0_2 = sqrtf(temp_f2_2);
                 }
-                var_v0_2 = func_800F3BE4(-temp_f12 / var_f0_2);
+                var_v0_2 = angleFromRadiansLookup(-temp_f12 / var_f0_2);
             }
             (*(s16 *)((u8 *)(arg0) + 0x1E)) = var_v0_2;
         }
@@ -1024,10 +1024,10 @@ void func_8009390C(void *arg0, s32 unused1, void *arg2) {
     }
 }
 
-void func_80093A5C(SequenceContact *contact, EffectContact *sender, u32 event, void *data, void *result) {
+void sequenceContactDispatch(SequenceContact *contact, EffectContact *sender, u32 event, void *data, void *result) {
     switch (event) {
     case 0:
-        func_80093590(contact, sender, data, result);
+        sequenceContactHandleEvent(contact, sender, data, result);
         break;
     case 2:
         effectReportNodePositionUnlessFlag(contact, 0, 0, result);
@@ -1043,6 +1043,6 @@ void func_80093A5C(SequenceContact *contact, EffectContact *sender, u32 event, v
 #else
 INCLUDE_ASM("span_1000", func_800937BC);
 INCLUDE_ASM("span_1000", func_8009390C);
-INCLUDE_ASM("span_1000", func_80093A5C);
+INCLUDE_ASM("span_1000", sequenceContactDispatch);
 #endif
 INCLUDE_DATA("span_1000", D_80093D2C);

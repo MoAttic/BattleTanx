@@ -62,10 +62,10 @@ void meshSetField20(s32);
 void noopStub800E5198(void);
 void unitHandlerEmptyB(void);
 void meshSelectCell(s16);
-s32 func_800E05A4(f32 *);
+s32 meshFindNearestCell(f32 *);
 void bufferClearBB8(void);
 
-void func_800DDA08(u32 size, NavigationMesh *mesh, s32 index) {
+void meshLoadForLevel(u32 size, NavigationMesh *mesh, s32 index) {
     f32 origin[2];
     u32 length, base = (u32)mesh;
     u8 *packed;
@@ -89,7 +89,7 @@ void func_800DDA08(u32 size, NavigationMesh *mesh, s32 index) {
     meshSetField20(2);
     packed = (u8 *)((base + size - length) & ~15);
     cartDmaRead((s32)start, (s32)packed, length);
-    func_800F4F60(length, packed, size, (u8 *)mesh);
+    arithDecompressBlock(length, packed, size, (u8 *)mesh);
     D_80135820 = 0;
     mesh->end = (u8 *)mesh + size;
     mesh->section04 += base;
@@ -101,12 +101,12 @@ void func_800DDA08(u32 size, NavigationMesh *mesh, s32 index) {
     noopStub800E5198();
     unitHandlerEmptyB();
     origin[0] = origin[1] = 0;
-    meshSelectCell(func_800E05A4(origin));
+    meshSelectCell(meshFindNearestCell(origin));
     bufferClearBB8();
     meshSetField20(9);
 }
 #else
-INCLUDE_ASM("span_1000", func_800DDA08);
+INCLUDE_ASM("span_1000", meshLoadForLevel);
 #endif
 #include "game/sys_80076000.h"
 #include "span_1000/code_800e0b00.h"

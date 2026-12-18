@@ -3,7 +3,7 @@
 #ifdef NON_MATCHING
 #include "sdk/pak_directory.h"
 
-s32 func_80116EE0(OSPfs *pak) {
+s32 pakRepairDirectory(OSPfs *pak) {
     PakReferenceMap refs;
     PakEntry entry;
     u16 heads[16], inode[128], rebuilt[128];
@@ -101,5 +101,5 @@ s32 func_80116EE0(OSPfs *pak) {
     return 0;
 }
 #else
-INCLUDE_ASM("span_1000", func_80116EE0);
+INCLUDE_ASM("span_1000", pakRepairDirectory);
 #endif

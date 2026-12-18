@@ -23,7 +23,7 @@ s32 angleFromRadiansShifted(f32 radians) {
     u32 angle;
     u16 result;
 
-    angle = func_800F3BE4(radians) + 0x4000;
+    angle = angleFromRadiansLookup(radians) + 0x4000;
     result = angle;
     if ((angle & 0xFFFF) <= 0x8000U) {
         result = 0x8000 - angle;
@@ -32,7 +32,7 @@ s32 angleFromRadiansShifted(f32 radians) {
 }
 
 #ifdef NON_MATCHING
-s32 func_800F3BE4(f32 radians) {
+s32 angleFromRadiansLookup(f32 radians) {
     u32 index = 0;
     u32 step;
     f32 base;
@@ -52,7 +52,7 @@ s32 func_800F3BE4(f32 radians) {
     return (u16)((index << 8) + (u32)fraction);
 }
 #else
-INCLUDE_ASM("span_1000", func_800F3BE4);
+INCLUDE_ASM("span_1000", angleFromRadiansLookup);
 #endif
 
 #include "game/ai_commands.h"
@@ -68,7 +68,7 @@ u16 angleDistance(u16 a, u16 b) {
 #ifdef NON_MATCHING
 #include "game/effect_drawing.h"
 
-void func_800F3D40(void *list, void *texture, s32 format, s32 size, s32 width, s32 height,
+void gfxDrawTextureTileScaled(void *list, void *texture, s32 format, s32 size, s32 width, s32 height,
                    s32 tileWidth, s32 tileHeight, s32 x, s32 y, s32 drawWidth, s32 drawHeight,
                    s32 offsetX, s32 offsetY, f32 scaleX, f32 scaleY) {
     Gfx *cmd = *(Gfx **)list;
@@ -103,7 +103,7 @@ void func_800F3D40(void *list, void *texture, s32 format, s32 size, s32 width, s
 
 #include "game/effect_drawing.h"
 
-void func_800F41C0(void *list, void *texture, s32 format, s32 width, s32 height,
+void gfxDrawTextureTileScaledAlt(void *list, void *texture, s32 format, s32 width, s32 height,
                    s32 tileWidth, s32 tileHeight, s32 x, s32 y, s32 drawWidth, s32 drawHeight,
                    s32 offsetX, s32 offsetY, f32 scaleX, f32 scaleY) {
     Gfx *cmd = *(Gfx **)list;
@@ -135,6 +135,6 @@ void func_800F41C0(void *list, void *texture, s32 format, s32 width, s32 height,
     *(Gfx **)list = cmd;
 }
 #else
-INCLUDE_ASM("span_1000", func_800F3D40);
-INCLUDE_ASM("span_1000", func_800F41C0);
+INCLUDE_ASM("span_1000", gfxDrawTextureTileScaled);
+INCLUDE_ASM("span_1000", gfxDrawTextureTileScaledAlt);
 #endif

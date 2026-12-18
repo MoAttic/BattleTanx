@@ -170,10 +170,10 @@ Acmd *audioMixSources(AudioBufferList *list, s32 offset, s32 samples, s32 time, 
 
 extern s32 audioSynthDriver;
 
-extern void func_8011DFE0(void *, void *);
+extern void synthDriverInitClient(void *, void *);
 
-void func_8012059C();
+void resamplerPull();
 int resamplerSetParameter();
-void func_8011C3AC();
+void audioProcessSoundEvents();
 
 #endif

@@ -224,7 +224,7 @@ block_17:
         temp_v1_2 = D_803276D8 + 1;
         D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
         audioSlotsEnableAll();
-        func_8007D998();
+        frameSubmitFramebuffer();
     } while (var_s1 < 0x140);
     D_auto_803275F8 = 0;
     D_auto_80327674 = 1;
@@ -236,15 +236,15 @@ INCLUDE_ASM("span_1000", func_800ABAB8);
 #include "shared/bt_span_1000_code_800a9fc4.h"
 
 void soundPlaySlot26(void) {
-    func_800796F0(0x26, 0);
+    soundPlayEffectSlot(0x26, 0);
 }
 
 void soundSlot26Volume4AAA(void) {
-    soundSetVolume(func_800796F0(0x26, 0), 0x4AAA);
+    soundSetVolume(soundPlayEffectSlot(0x26, 0), 0x4AAA);
 }
 
 void soundSlot26Volume6200(void) {
-    soundSetVolume(func_800796F0(0x26, 0), 0x6200);
+    soundSetVolume(soundPlayEffectSlot(0x26, 0), 0x6200);
 }
 
 /* noopStub800ABFA0 -- does nothing.

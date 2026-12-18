@@ -19,50 +19,50 @@ void sceneDrawRectEdgesForView(s32 x0, s32 z0, s32 x1, s32 z1, s32 arg4, s32 arg
     if (cx < x0) {
         if (cz < z0) {
             if (sceneClipEdgeToView(x0, z0, x1, z0, key, &v0, &v1, &v2, &v3)) {
-                func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
+                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
             }
             if (sceneClipEdgeToView(x0, z0, x0, z1, key, &v0, &v1, &v2, &v3)) {
-                func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
+                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
             }
         } else if (z1 < cz) {
             if (sceneClipEdgeToView(x0, z0, x0, z1, key, &v0, &v1, &v2, &v3)) {
-                func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
+                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
             }
             if (sceneClipEdgeToView(x0, z1, x1, z1, key, &v0, &v1, &v2, &v3)) {
-                func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
+                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
             }
         } else {
             if (sceneClipEdgeToView(x0, z0, x0, z1, key, &v0, &v1, &v2, &v3)) {
-                func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
+                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
             }
         }
     } else if (x1 < cx) {
         if (cz < z0) {
             if (sceneClipEdgeToView(x0, z0, x1, z0, key, &v0, &v1, &v2, &v3)) {
-                func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
+                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
             }
             if (sceneClipEdgeToView(x1, z0, x1, z1, key, &v0, &v1, &v2, &v3)) {
-                func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
+                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
             }
         } else if (z1 < cz) {
             if (sceneClipEdgeToView(x1, z0, x1, z1, key, &v0, &v1, &v2, &v3)) {
-                func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
+                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
             }
             if (sceneClipEdgeToView(x1, z1, x0, z1, key, &v0, &v1, &v2, &v3)) {
-                func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
+                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
             }
         } else {
             if (sceneClipEdgeToView(x1, z0, x1, z1, key, &v0, &v1, &v2, &v3)) {
-                func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
+                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
             }
         }
     } else if (cz < z0) {
         if (sceneClipEdgeToView(x0, z0, x1, z0, key, &v0, &v1, &v2, &v3)) {
-            func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
+            depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
         }
     } else if (z1 < cz) {
         if (sceneClipEdgeToView(x0, z1, x1, z1, key, &v0, &v1, &v2, &v3)) {
-            func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
+            depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
         }
     }
 }
@@ -102,7 +102,7 @@ void func_80095768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
             if (arg8 >= ((temp_v1 * temp_v1) + (temp_v0_2 * temp_v0_2))) {
                 var_a0 = arg0;
                 if (sceneClipEdgeToView(arg0, arg1, arg2, arg1, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
-                    func_800949D8(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
+                    depthSamplesWriteRect(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
                     var_a0 = arg0;
                 }
                 var_a1 = arg1;
@@ -117,7 +117,7 @@ void func_80095768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
                 if (arg8 >= ((temp_v1_2 * temp_v1_2) + (temp_v0_3 * temp_v0_3))) {
                     var_a0 = arg0;
                     if (sceneClipEdgeToView(arg0, arg1, arg0, arg3, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
-                        func_800949D8(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
+                        depthSamplesWriteRect(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
                         var_a0 = arg0;
                     }
                     var_a1 = arg3;
@@ -144,7 +144,7 @@ void func_80095768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
                 if (arg8 >= ((temp_v1_3 * temp_v1_3) + (temp_v0_5 * temp_v0_5))) {
                     var_a0 = arg2;
                     if (sceneClipEdgeToView(arg0, arg1, arg2, arg1, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
-                        func_800949D8(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
+                        depthSamplesWriteRect(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
                         var_a0 = arg2;
                     }
                     var_a1 = arg1;
@@ -159,7 +159,7 @@ void func_80095768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
                     if (arg8 >= ((temp_v1_4 * temp_v1_4) + (temp_v0_6 * temp_v0_6))) {
                         var_a0 = arg2;
                         if (sceneClipEdgeToView(arg2, arg1, arg2, arg3, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
-                            func_800949D8(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
+                            depthSamplesWriteRect(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
                             var_a0 = arg2;
                         }
                         var_a1 = arg3;
@@ -193,7 +193,7 @@ block_32:
 block_33:
 block_34:
                 if (sceneClipEdgeToView(var_a0, var_a1, var_a2, var_a3, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
-                    func_800949D8(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
+                    depthSamplesWriteRect(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
                 }
             }
         }
@@ -226,7 +226,7 @@ s32 sceneCollectUniqueIds(s32 *ids, s32 view) {
     return count;
 }
 
-s32 func_80095CDC(s32 x0, s32 y0, s32 x1, s32 y1, s32 group, s32 view) {
+s32 depthSamplesTestSpan(s32 x0, s32 y0, s32 x1, s32 y1, s32 group, s32 view) {
     DepthSample *entries = D_802D5BC0[view][group - 1];
     s32 width = x1 - x0;
     s32 x;
@@ -253,5 +253,5 @@ s32 func_80095CDC(s32 x0, s32 y0, s32 x1, s32 y1, s32 group, s32 view) {
 #else
 INCLUDE_ASM("span_1000", func_80095768);
 INCLUDE_ASM("span_1000", sceneCollectUniqueIds);
-INCLUDE_ASM("span_1000", func_80095CDC);
+INCLUDE_ASM("span_1000", depthSamplesTestSpan);
 #endif

@@ -4,8 +4,8 @@
 #include "shared/bt_camera.h"
 
 void func_800A27D0();
-void func_800A2A44();
-void func_800A2C38();
+void effectKind1BApplyPointDamage();
+void effectKind1BApplyImpact();
 
 typedef struct A A;
 struct A {

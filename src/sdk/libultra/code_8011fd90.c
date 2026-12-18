@@ -4,7 +4,7 @@
 #include "sdk/decoder.h"
 
 /* The original helper receives its parameters in registers s0 through s6. */
-Acmd *func_8011FD90(Acmd *cmd, s32 bytes, Decoder *decoder, s16 input,
+Acmd *adpcmDecodeBlock(Acmd *cmd, s32 bytes, Decoder *decoder, s16 input,
                     s32 flags, s16 output, s32 samples) {
     u32 address;
     s32 offset = 0;
@@ -25,7 +25,7 @@ Acmd *func_8011FD90(Acmd *cmd, s32 bytes, Decoder *decoder, s16 input,
     return cmd;
 }
 
-Acmd *func_8011FEBC(AudioSource *source, s32 buffer, s32 samples, s32 time, Acmd *cmd) {
+Acmd *adpcmDecoderPull(AudioSource *source, s32 buffer, s32 samples, s32 time, Acmd *cmd) {
     Decoder *decoder = (Decoder *)source;
     ALWaveTable *wave = decoder->wave;
     s16 *output = (s16 *)buffer;
@@ -46,7 +46,7 @@ Acmd *func_8011FEBC(AudioSource *source, s32 buffer, s32 samples, s32 time, Acmd
     bytes = frames * 9;
 
     if (looping) {
-        cmd = func_8011FD90(cmd, bytes, decoder, 0, decoder->first, *output, needed);
+        cmd = adpcmDecodeBlock(cmd, bytes, decoder, 0, decoder->first, *output, needed);
         *output += decoder->partial ? decoder->partial * 2 : 32;
         decoder->partial = decoder->start & 15;
         decoder->cursor = wave->base + ((decoder->start >> 4) + 1) * 9;
@@ -62,7 +62,7 @@ Acmd *func_8011FEBC(AudioSource *source, s32 buffer, s32 samples, s32 time, Acmd
             if (needed < 0) needed = 0;
             frames = (needed + 15) >> 4;
             bytes = frames * 9;
-            cmd = func_8011FD90(cmd, bytes, decoder, 0, decoder->first | 2, scratch, needed);
+            cmd = adpcmDecodeBlock(cmd, bytes, decoder, 0, decoder->first | 2, scratch, needed);
             aDMEMMove(cmd++, scratch + decoder->partial * 2, destination, count * 2);
         }
         decoder->partial = (decoder->partial + samples) & 15;
@@ -78,7 +78,7 @@ Acmd *func_8011FEBC(AudioSource *source, s32 buffer, s32 samples, s32 time, Acmd
     if (padding > decoded) padding = decoded;
     offset = 0;
     if ((padding & ~15) < samples) {
-        cmd = func_8011FD90(cmd, bytes - overflow, decoder, 0, decoder->first,
+        cmd = adpcmDecodeBlock(cmd, bytes - overflow, decoder, 0, decoder->first,
                             *output, frames * 16 - padding);
         *output += decoder->partial ? decoder->partial * 2 : 32;
         decoder->partial = (decoder->partial + samples) & 15;
@@ -95,6 +95,6 @@ Acmd *func_8011FEBC(AudioSource *source, s32 buffer, s32 samples, s32 time, Acmd
     return cmd;
 }
 #else
-INCLUDE_ASM("span_1000", func_8011FD90);
-INCLUDE_ASM("span_1000", func_8011FEBC);
+INCLUDE_ASM("span_1000", adpcmDecodeBlock);
+INCLUDE_ASM("span_1000", adpcmDecoderPull);
 #endif

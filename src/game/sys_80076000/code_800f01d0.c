@@ -89,12 +89,12 @@ void func_800F03B4(void *arg0, s32 *arg1) {
             func_800905D8((s32) (*(s16 *)((u8 *)(arg0) + 0x2E)), &local.sp20, 0, (s32) (*(u16 *)((u8 *)(arg0) + 0x18)), 0, (*(u8 *)((u8 *)(temp_s1) + 0)) & 0xF, 0);
         }
         (*(u8 *)((u8 *)(temp_s1) + 0)) = (u8) ((*(u8 *)((u8 *)(temp_s1) + 0)) & 0xF);
-        func_80107170((*(s32 *)((u8 *)(arg0) + 0x1C)));
+        spatialRecordRemove((*(s32 *)((u8 *)(arg0) + 0x1C)));
         var_v0 = 2;
         goto block_13;
     }
     if ((*(s16 *)((u8 *)(arg0) + 0x32)) == 0) {
-        func_80085B4C(2, (*(f32 *)((u8 *)(arg0) + 0x14)), (*(f32 *)((u8 *)(arg0) + 0x10)));
+        soundSetVolumeByNearestPlayer(2, (*(f32 *)((u8 *)(arg0) + 0x14)), (*(f32 *)((u8 *)(arg0) + 0x10)));
         local.sp34 = 0;
         local.sp30 = (*(f32 *)((u8 *)(arg0) + 0x14));
         local.sp38 = (*(f32 *)((u8 *)(arg0) + 0x10));
@@ -151,6 +151,6 @@ s32 effectSpawnKind21Gate(f32 x, f32 y, s32 slot, u16 id, s32 minX, s32 maxX, s3
     effect->value18 = id;
     effect->value0C = 0;
     effect->value24 = 10;
-    effect->value1C = func_80106D18(effect, (s32)x, (s32)y, minX, maxX, minY, maxY, 0x56, id);
+    effect->value1C = spatialRecordInsert(effect, (s32)x, (s32)y, minX, maxX, minY, maxY, 0x56, id);
     return 0;
 }

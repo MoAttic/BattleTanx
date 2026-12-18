@@ -11,7 +11,7 @@
 
 #include "sdk/delay_line.h"
 
-void func_8011E750(FilterState *filter, void *config, void *heap) {
+void filterDelayLineInit(FilterState *filter, void *config, void *heap) {
     DelayLine *line = (DelayLine *)filter;
     s32 *preset;
     s16 *samples;
@@ -20,8 +20,8 @@ void func_8011E750(FilterState *filter, void *config, void *heap) {
     s32 sampleRate = settings->outputRate;
 
     callbackRecordSetup((struct CallbackRecord *)filter, NULL, filterSetInput, 5);
-    line->pull = func_801210BC;
-    line->setParameter = func_80120E48;
+    line->pull = delayLinePull;
+    line->setParameter = delayLineSetParameter;
     switch (settings->fxType) {
     case 1: preset = D_80145E20; break;
     case 2: preset = D_auto_80145E88; break;
@@ -75,5 +75,5 @@ void func_8011E750(FilterState *filter, void *config, void *heap) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8011E750);
+INCLUDE_ASM("span_1000", filterDelayLineInit);
 #endif

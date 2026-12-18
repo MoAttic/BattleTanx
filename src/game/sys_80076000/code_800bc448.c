@@ -10,7 +10,7 @@
 u8 inputReadHoldFlagsA(void) {
     s32 temp_v0;
 
-    temp_v0 = func_80096920(0, 0);
+    temp_v0 = menuRepeatUpdate(0, 0);
     if (temp_v0 & 0x40) {
         D_80327C0F = 1;
     }
@@ -48,10 +48,10 @@ void legalScreenOverlayDraw(Gfx **list) {
     }
     switch (D_80327B50) {
     case 0:
-        func_800F4DFC(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         gfxSetTextRenderState(&gfx);
         textSetPosition(0, 150);
         textSetColor(200, 200, 200, D_80327BE0);
@@ -81,10 +81,10 @@ void legalScreenOverlayDraw(Gfx **list) {
         }
         break;
     case 4:
-        func_800F4DFC(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         gfxSetTextRenderState(&gfx);
         textSetPosition(0, 150);
         textSetColor(200, 200, 200, D_80327BE0);
@@ -114,20 +114,20 @@ void legalScreenOverlayDraw(Gfx **list) {
         }
         break;
     case 6:
-        func_800F4DFC(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         gfxSetTextRenderState(&gfx);
         textSetPosition(0, 150);
         textSetColor(200, 200, 200, D_80327BE0);
         textDrawLinesCentered(&gfx, D_80133220, 4, 12, 0, 320);
         break;
     case 8:
-        func_800F4DFC(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         gfxSetTextRenderState(&gfx);
         gfxSetTextRenderState(&gfx);
         textSetPosition(0, 150);
@@ -158,7 +158,7 @@ INCLUDE_DATA("span_1000", D_80073464);
 s32 soundPlayAtVolumeA(s32 arg0, s16 arg1) {
     s32 temp_v0;
 
-    temp_v0 = func_800796F0(arg0, 0);
+    temp_v0 = soundPlayEffectSlot(arg0, 0);
     soundSetVolume(temp_v0, arg1);
     return temp_v0;
 }

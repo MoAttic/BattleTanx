@@ -59,9 +59,9 @@ u16 unitHeadingFromVelocity(Unknown8009FC0C *unit) {
     length = sqrtf(x * x + z * z);
     cosine = z / length;
     if (x < 0.0f) {
-        angle = -func_800F3BE4(cosine);
+        angle = -angleFromRadiansLookup(cosine);
     } else {
-        angle = func_800F3BE4(cosine);
+        angle = angleFromRadiansLookup(cosine);
     }
     return angle;
 }
@@ -78,9 +78,9 @@ u16 vectorHeadingFromXZ(Unknown8009FCD0 *vec) {
     length = sqrtf(x * x + z * z);
     cosine = z / length;
     if (x < 0.0f) {
-        angle = -func_800F3BE4(cosine);
+        angle = -angleFromRadiansLookup(cosine);
     } else {
-        angle = func_800F3BE4(cosine);
+        angle = angleFromRadiansLookup(cosine);
     }
     return angle;
 }
@@ -101,7 +101,7 @@ typedef struct Record8009FD94B {
     f32 value7C;
 } Record8009FD94B;
 
-u16 func_8009FD94(void *arg0, void *arg1) {
+u16 unitHeadingFromMotionVector(void *arg0, void *arg1) {
     Record8009FD94A *arg1Record = arg1;
     Record8009FD94B *arg0Record = arg0;
     f32 temp_f12;
@@ -129,16 +129,16 @@ u16 func_8009FD94(void *arg0, void *arg1) {
     if (!(var_v0_2 & var_v1)) {
         temp_f12 = temp_f20 / sqrtf((temp_f22 * temp_f22) + (temp_f20 * temp_f20));
         if (temp_f22 < 0.0f) {
-            var_v0_3 = -func_800F3BE4(temp_f12);
+            var_v0_3 = -angleFromRadiansLookup(temp_f12);
         } else {
-            var_v0_3 = func_800F3BE4(temp_f12);
+            var_v0_3 = angleFromRadiansLookup(temp_f12);
         }
         var_s2 = var_v0_3 & 0xFFFF;
     }
     if (arg0Record->value74 < 0.0f) {
-        var_s0 = -func_800F3BE4(arg0Record->value7C);
+        var_s0 = -angleFromRadiansLookup(arg0Record->value7C);
     } else {
-        var_s0 = func_800F3BE4(arg0Record->value7C);
+        var_s0 = angleFromRadiansLookup(arg0Record->value7C);
     }
     temp_s1 = var_s0 & 0xFFFF;
     var_v0 = temp_s1;
@@ -182,20 +182,20 @@ s32 func_8009FEE0(Unknown800A75EC *entity, s32 a, s32 b, u16 angle) {
     }
 
     areaBoxInit(&box, (s32)x.value, (s32)z.value, -radius, radius, -back, front, angle);
-    func_80107A14(&box, 16, hits, &count);
+    spatialQueryBox(&box, 16, hits, &count);
     if (count && (count != 1 || hits[0] != unit->effect)) {
         return -1;
     }
     unit->position[0] = unit->value384 = x.value;
     unit->position[2] = unit->value388 = z.value;
     unit->heading = unit->value400 = unit->value3FC = angle * D_80072AD0;
-    func_80107170(unit->value4A4);
-    unit->value4A4 = func_80106D18((s32)unit->effect, (s32)x.value, (s32)z.value,
+    spatialRecordRemove(unit->value4A4);
+    unit->value4A4 = spatialRecordInsert((s32)unit->effect, (s32)x.value, (s32)z.value,
                                    -radius, radius, -back, front, 0x4D6, angle);
     return 1;
 }
 #else
-INCLUDE_ASM("span_1000", func_8009FD94);
+INCLUDE_ASM("span_1000", unitHeadingFromMotionVector);
 INCLUDE_ASM("span_1000", func_8009FEE0);
 #endif
 #include "shared/bt_span_1000_code_8007a470.h"
@@ -245,7 +245,7 @@ s32 func_800A0218(CombatUnit *unit) {
             areaBoxInit(&box, x, z, -60, 60, -75, 81, heading);
             break;
     }
-    func_80107A14(&box, 0x10, hits, &count);
+    spatialQueryBox(&box, 0x10, hits, &count);
     return count == 0 || (count == 1 && hits[0] == unit->effect);
 }
 #else

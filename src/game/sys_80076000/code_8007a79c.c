@@ -12,14 +12,14 @@ void *audioDriverStateInit(u8 **state)
         *initialized = 1;
     }
     *state = initialized;
-    return func_8007A7E0;
+    return audioDmaGetBuffer;
 }
 
 #ifdef NON_MATCHING
 #include "game/music_data.h"
 #include "sdk/voice_lists.h"
 
-u32 func_8007A7E0(u32 address, u32 length) {
+u32 audioDmaGetBuffer(u32 address, u32 length) {
     AudioDmaBuffer *buffer = D_80152F84.firstUsed;
     AudioDmaBuffer *before = NULL;
     u32 odd;
@@ -55,5 +55,5 @@ u32 func_8007A7E0(u32 address, u32 length) {
     return osVirtualToPhysical(buffer->ptr) + odd;
 }
 #else
-INCLUDE_ASM("span_1000", func_8007A7E0);
+INCLUDE_ASM("span_1000", audioDmaGetBuffer);
 #endif

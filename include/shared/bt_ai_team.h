@@ -18,7 +18,7 @@ typedef struct AiScoreContext {
     void *target;
     s32 memberPlay, slotPlay;
 } AiScoreContext;
-extern void func_800E5328(u16 teamCount, AiTeam *teams);
+extern void aiBuildUnitPairings(u16 teamCount, AiTeam *teams);
 extern AiTeam D_8033A980[];
 /* The per-unit AI state: its team, player and unit, the unit's selection and callback queue. */
 typedef struct AiUnitContext {

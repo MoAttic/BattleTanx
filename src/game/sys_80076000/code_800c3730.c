@@ -36,10 +36,10 @@ void creditsScreenOverlayDraw(Gfx **list) {
         }
     }
     if (D_80327D40 == 5) {
-        func_800F4DFC(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
-        func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         gfxSetTextRenderState(&gfx);
         textSetPosition(0, 150);
         textSetColor(200, 200, 200, D_80327D60);
@@ -72,7 +72,7 @@ INCLUDE_DATA("span_1000", D_80073594);
 s32 soundStartWithVolumeC3EA4(s32 arg0, s16 arg1) {
     s32 temp_v0;
 
-    temp_v0 = func_800796F0(arg0, 0);
+    temp_v0 = soundPlayEffectSlot(arg0, 0);
     soundSetVolume(temp_v0, (s32) arg1);
     return temp_v0;
 }
@@ -86,7 +86,7 @@ void creditsScreenLoadImage(void) {
     s32 size;
     size = D_B05A1110 - D_B0596EA0;
     cartDmaRead(D_B0596EA0, D_803DA800, size);
-    func_800F4F60(size, D_803DA800, 0x25800, D_803275F4);
+    arithDecompressBlock(size, D_803DA800, 0x25800, D_803275F4);
     fontInitTable(1);
     D_80327EB2 = 0;
     D_80327EB1 = 0;
@@ -116,12 +116,12 @@ void func_800C4090(void) {
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
     gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, 255);
     gDPLoadTLUT_pal256(D_803276D4++, palette);
-    func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0x114, 0xD2, 0x20, 0x20, 0x16, 0xF, 0x114, 0xD2, 0, 0, D_800735A0, D_800735A0);
+    gfxDrawTextureTileScaled(&D_803276D4, palette + 0x200, 2, 1, 0x114, 0xD2, 0x20, 0x20, 0x16, 0xF, 0x114, 0xD2, 0, 0, D_800735A0, D_800735A0);
 }
 
 #include "game/menu_timing.h"
 
-void func_800C4254(f32 elapsed) {
+void creditsImageScreenDraw(f32 elapsed) {
     Gfx *temp_v0;
     f32 var_f2;
     s32 temp_a2;
@@ -136,7 +136,7 @@ void func_800C4254(f32 elapsed) {
     u64 temp_ret_8;
     u64 temp_s0;
 
-    func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
+    gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
     temp_v0 = D_803276D4;
     D_803276D4 = temp_v0 + 8;
     temp_v0->words.w0 = 0xE7000000;
@@ -260,10 +260,10 @@ block_18:
 }
 
 #include "shared/bt_span_1000_code_800abfd0.h"
-void func_800C4254(f32);
+void creditsImageScreenDraw(f32);
 s32 menuReadConfirmButtonsB(void);
 
-s32 func_800C4AE0(void) {
+s32 creditsImageScreenRun(void) {
     creditsScreenLoadImage();
     while (!D_80327EB1) {
         flag802E17D0Set();
@@ -272,13 +272,13 @@ s32 func_800C4AE0(void) {
         frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
         if (!D_80327EB1) {
-            func_800C4254(D_800735AC);
+            creditsImageScreenDraw(D_800735AC);
         }
         gSPEndDisplayList(D_803276D4++);
         frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
         D_803276D8 = (D_803276D8 + 1) % 3;
         audioSlotsEnableAll();
-        func_8007D998();
+        frameSubmitFramebuffer();
     }
     gameMusicStop();
     cartWaitReady();
@@ -300,14 +300,14 @@ s32 func_800C4AE0(void) {
 }
 #else
 INCLUDE_ASM("span_1000", func_800C4090);
-INCLUDE_ASM("span_1000", func_800C4254);
-INCLUDE_ASM("span_1000", func_800C4AE0);
+INCLUDE_ASM("span_1000", creditsImageScreenDraw);
+INCLUDE_ASM("span_1000", creditsImageScreenRun);
 #endif
 #include "span_1000/code_800abfd0.h"
 #include "game/sys_80076000.h"
 
 s32 menuReadConfirmButtonsB(void) {
-    s32 buttons = func_80096920(0, 0);
+    s32 buttons = menuRepeatUpdate(0, 0);
     s32 confirm = (buttons & 0x40) > 0;
     D_80327EB2 = 0;
     if (buttons & 0x10) {
@@ -344,10 +344,10 @@ void func_800C4E44(Gfx **arg0) {
     u64 temp_v0_5;
 
     sp28 = *arg0;
-    func_800F4DFC(&sp28, 0, 0, 0x22, 0xF0, 0, 0, 0, 0xFF);
-    func_800F4DFC(&sp28, 0, 0, 0x140, 0x13, 0, 0, 0, 0xFF);
-    func_800F4DFC(&sp28, 0, 0x86, 0x140, 0x86, 0, 0, 0, 0xFF);
-    func_800F4DFC(&sp28, 0x11E, 0, 0x22, 0xF0, 0, 0, 0, 0xFF);
+    gfxAppendFilledRect(&sp28, 0, 0, 0x22, 0xF0, 0, 0, 0, 0xFF);
+    gfxAppendFilledRect(&sp28, 0, 0, 0x140, 0x13, 0, 0, 0, 0xFF);
+    gfxAppendFilledRect(&sp28, 0, 0x86, 0x140, 0x86, 0, 0, 0, 0xFF);
+    gfxAppendFilledRect(&sp28, 0x11E, 0, 0x22, 0xF0, 0, 0, 0, 0xFF);
     tableSelectIndex(4);
     temp_ret_2 = osGetTime() * 1000000ULL / D_80145DA0;
     temp_s2 = (temp_ret_2 >> 32);

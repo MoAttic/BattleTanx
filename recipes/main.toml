@@ -6327,3 +6327,903 @@ to = "seqPlayerInit"
 op = "name"
 from = "func_800B1520"
 to = "introScreenDrawFrame"
+
+[[step]]
+op = "name"
+from = "func_80077B10"
+to = "queryObjectInit"
+
+[[step]]
+op = "name"
+from = "func_80077C78"
+to = "queryRayBlocked"
+
+[[step]]
+op = "name"
+from = "func_80079C20"
+to = "musicStartTrack"
+
+[[step]]
+op = "name"
+from = "func_8007A7E0"
+to = "audioDmaGetBuffer"
+
+[[step]]
+op = "name"
+from = "func_8007C344"
+to = "gameRunScreenStateMachine"
+
+[[step]]
+op = "name"
+from = "func_8007D4E8"
+to = "frameSystemInit"
+
+[[step]]
+op = "name"
+from = "func_8007D998"
+to = "frameSubmitFramebuffer"
+
+[[step]]
+op = "name"
+from = "func_8007E320"
+to = "frameFinishAndSendTask"
+
+[[step]]
+op = "name"
+from = "func_800803A4"
+to = "frameDrawSceneLayers"
+
+[[step]]
+op = "name"
+from = "func_80080728"
+to = "drawGroupAddItem"
+
+[[step]]
+op = "name"
+from = "func_80080910"
+to = "billboardGroupAddItem"
+
+[[step]]
+op = "name"
+from = "func_80080C60"
+to = "billboardGroupsRender"
+
+[[step]]
+op = "name"
+from = "func_80081788"
+to = "frameDrawLayer4"
+
+[[step]]
+op = "name"
+from = "func_800796F0"
+to = "soundPlayEffectSlot"
+
+[[step]]
+op = "name"
+from = "func_8007DC5C"
+to = "frameBuildFillCommands"
+
+[[step]]
+op = "name"
+from = "func_8008228C"
+to = "sceneUpdateViewCones"
+
+[[step]]
+op = "name"
+from = "func_80085978"
+to = "sceneQueuePointForVisibleViews"
+
+[[step]]
+op = "name"
+from = "func_80085B4C"
+to = "soundSetVolumeByNearestPlayer"
+
+[[step]]
+op = "name"
+from = "func_80085E18"
+to = "sceneMarkPlayerModelRefs"
+
+[[step]]
+op = "name"
+from = "func_80086C84"
+to = "vertexColorsScale"
+
+[[step]]
+op = "name"
+from = "func_8008716C"
+to = "modelCacheAddModel"
+
+[[step]]
+op = "name"
+from = "func_8008785C"
+to = "sceneLoadResourceLayout"
+
+[[step]]
+op = "name"
+from = "func_800880B4"
+to = "modelLoadFromCart"
+
+[[step]]
+op = "name"
+from = "func_8008B2C8"
+to = "effectUpdateAllLists"
+
+[[step]]
+op = "name"
+from = "func_8008C09C"
+to = "effectSortEntries"
+
+[[step]]
+op = "name"
+from = "func_8008E29C"
+to = "effectSpawnRay"
+
+[[step]]
+op = "name"
+from = "func_80090BE0"
+to = "impactMarkerHandleEvent"
+
+[[step]]
+op = "name"
+from = "func_800911A0"
+to = "pickupEffectSpawn"
+
+[[step]]
+op = "name"
+from = "func_80091A60"
+to = "modelBlendVertices"
+
+[[step]]
+op = "name"
+from = "func_80093080"
+to = "sequenceDamageHandleEvent"
+
+[[step]]
+op = "name"
+from = "func_80093590"
+to = "sequenceContactHandleEvent"
+
+[[step]]
+op = "name"
+from = "func_80093A5C"
+to = "sequenceContactDispatch"
+
+[[step]]
+op = "name"
+from = "func_800949D8"
+to = "depthSamplesWriteRect"
+
+[[step]]
+op = "name"
+from = "func_80095CDC"
+to = "depthSamplesTestSpan"
+
+[[step]]
+op = "name"
+from = "func_80096920"
+to = "menuRepeatUpdate"
+
+[[step]]
+op = "name"
+from = "func_800A2C38"
+to = "effectKind1BApplyImpact"
+
+[[step]]
+op = "name"
+from = "func_800A2A44"
+to = "effectKind1BApplyPointDamage"
+
+[[step]]
+op = "name"
+from = "func_800A8C88"
+to = "controllerPollReadData"
+
+[[step]]
+op = "name"
+from = "func_800AA3D0"
+to = "menuAppendBackgroundList"
+
+[[step]]
+op = "name"
+from = "func_800AC070"
+to = "titleScreenRun"
+
+[[step]]
+op = "name"
+from = "func_800AC2E0"
+to = "introScreenUpdateState"
+
+[[step]]
+op = "name"
+from = "func_800B9C9C"
+to = "legalScreenUpdateState"
+
+[[step]]
+op = "name"
+from = "func_800AD340"
+to = "introScreenDrawState01"
+
+[[step]]
+op = "name"
+from = "func_800AD5A0"
+to = "introScreenDrawState02"
+
+[[step]]
+op = "name"
+from = "func_800AD828"
+to = "introScreenDrawState03"
+
+[[step]]
+op = "name"
+from = "func_800ADD70"
+to = "introScreenDrawState05"
+
+[[step]]
+op = "name"
+from = "func_800AE2B8"
+to = "introScreenDrawState06"
+
+[[step]]
+op = "name"
+from = "func_800AE800"
+to = "introScreenDrawState07"
+
+[[step]]
+op = "name"
+from = "func_800AEA50"
+to = "introScreenDrawState08"
+
+[[step]]
+op = "name"
+from = "func_800AEF98"
+to = "introScreenDrawState0A"
+
+[[step]]
+op = "name"
+from = "func_800AF534"
+to = "introScreenDrawState0B"
+
+[[step]]
+op = "name"
+from = "func_800AFB08"
+to = "introScreenDrawState0C"
+
+[[step]]
+op = "name"
+from = "func_800B0210"
+to = "introScreenDrawState0D"
+
+[[step]]
+op = "name"
+from = "func_800B0440"
+to = "introScreenDrawState0F"
+
+[[step]]
+op = "name"
+from = "func_800B098C"
+to = "introScreenDrawState10"
+
+[[step]]
+op = "name"
+from = "func_800B0D1C"
+to = "introScreenDrawState11"
+
+[[step]]
+op = "name"
+from = "func_800B1264"
+to = "introScreenDrawState12"
+
+[[step]]
+op = "name"
+from = "func_800BA764"
+to = "legalScreenDrawState1"
+
+[[step]]
+op = "name"
+from = "func_800BA960"
+to = "legalScreenDrawState2"
+
+[[step]]
+op = "name"
+from = "func_800BAB5C"
+to = "legalScreenDrawState3"
+
+[[step]]
+op = "name"
+from = "func_800BAD58"
+to = "legalScreenDrawState5"
+
+[[step]]
+op = "name"
+from = "func_800BB254"
+to = "legalScreenDrawState7"
+
+[[step]]
+op = "name"
+from = "func_800BB450"
+to = "legalScreenDrawState9"
+
+[[step]]
+op = "name"
+from = "func_800BB69C"
+to = "legalScreenDrawFrame"
+
+[[step]]
+op = "name"
+from = "func_800BD20C"
+to = "warningScreenUpdateState"
+
+[[step]]
+op = "name"
+from = "func_800BE99C"
+to = "warningScreenDrawFrame"
+
+[[step]]
+op = "name"
+from = "func_800BD994"
+to = "warningScreenDrawState2"
+
+[[step]]
+op = "name"
+from = "func_800BDEF8"
+to = "warningScreenDrawState3"
+
+[[step]]
+op = "name"
+from = "func_800BE45C"
+to = "warningScreenDrawState4"
+
+[[step]]
+op = "name"
+from = "func_800C0898"
+to = "creditsScreenUpdateState"
+
+[[step]]
+op = "name"
+from = "func_800C224C"
+to = "creditsScreenDrawFrame"
+
+[[step]]
+op = "name"
+from = "func_800C0EDC"
+to = "creditsScreenDrawState1"
+
+[[step]]
+op = "name"
+from = "func_800C10D8"
+to = "creditsScreenDrawState2"
+
+[[step]]
+op = "name"
+from = "func_800C12D4"
+to = "creditsScreenDrawState3"
+
+[[step]]
+op = "name"
+from = "func_800C17D0"
+to = "creditsScreenDrawState4"
+
+[[step]]
+op = "name"
+from = "func_800C1B54"
+to = "creditsScreenDrawState6"
+
+[[step]]
+op = "name"
+from = "func_800C2050"
+to = "creditsScreenDrawState7"
+
+[[step]]
+op = "name"
+from = "func_800C4AE0"
+to = "creditsImageScreenRun"
+
+[[step]]
+op = "name"
+from = "func_800C4254"
+to = "creditsImageScreenDraw"
+
+[[step]]
+op = "name"
+from = "func_800C5848"
+to = "imageScreen1Run"
+
+[[step]]
+op = "name"
+from = "func_800C5580"
+to = "imageScreen1Draw"
+
+[[step]]
+op = "name"
+from = "func_800C7D74"
+to = "digitScreenRun"
+
+[[step]]
+op = "name"
+from = "func_800C5C60"
+to = "digitScreenDraw"
+
+[[step]]
+op = "name"
+from = "func_800CA5BC"
+to = "menuSelectionHandleInput"
+
+[[step]]
+op = "name"
+from = "func_800CBDBC"
+to = "optionsScreenRun"
+
+[[step]]
+op = "name"
+from = "func_800CAA04"
+to = "optionsScreenDraw"
+
+[[step]]
+op = "name"
+from = "func_800CDFFC"
+to = "settingsScreenRun"
+
+[[step]]
+op = "name"
+from = "func_800CC4E4"
+to = "settingsScreenDraw"
+
+[[step]]
+op = "name"
+from = "func_800CEE2C"
+to = "saveScreenRun"
+
+[[step]]
+op = "name"
+from = "func_800CE554"
+to = "saveScreenDraw"
+
+[[step]]
+op = "name"
+from = "func_800CF4C0"
+to = "saveScreenHandleInput"
+
+[[step]]
+op = "name"
+from = "func_800CFEB0"
+to = "saveScreenDrawEntries"
+
+[[step]]
+op = "name"
+from = "func_800D11B0"
+to = "imageScreen4Run"
+
+[[step]]
+op = "name"
+from = "func_800D0DAC"
+to = "imageScreen4Draw"
+
+[[step]]
+op = "name"
+from = "func_800D6060"
+to = "controllerSetupScreenRun"
+
+[[step]]
+op = "name"
+from = "func_800D455C"
+to = "controllerSetupScreenDraw"
+
+[[step]]
+op = "name"
+from = "func_800D64CC"
+to = "controllerSetupHandleInput"
+
+[[step]]
+op = "name"
+from = "func_800D8C20"
+to = "playerSelectHandleInput"
+
+[[step]]
+op = "name"
+from = "func_800DA9B4"
+to = "indexScreenRun"
+
+[[step]]
+op = "name"
+from = "func_800D9134"
+to = "indexScreenDraw"
+
+[[step]]
+op = "name"
+from = "func_800DCA7C"
+to = "passwordApplyProgress"
+
+[[step]]
+op = "name"
+from = "func_800DD310"
+to = "passwordFormatForLevel"
+
+[[step]]
+op = "name"
+from = "func_800DFA68"
+to = "meshPathSearchRun"
+
+[[step]]
+op = "name"
+from = "func_800DF7D0"
+to = "meshPathBuildFromParents"
+
+[[step]]
+op = "name"
+from = "func_800E05A4"
+to = "meshFindNearestCell"
+
+[[step]]
+op = "name"
+from = "func_800E3554"
+to = "selectionSetNearestShot"
+
+[[step]]
+op = "name"
+from = "func_800E360C"
+to = "followSelectionUpdate"
+
+[[step]]
+op = "name"
+from = "func_800E36FC"
+to = "followSelectionInit"
+
+[[step]]
+op = "name"
+from = "func_800E5328"
+to = "aiBuildUnitPairings"
+
+[[step]]
+op = "name"
+from = "func_800E6754"
+to = "aiUpdateFrame"
+
+[[step]]
+op = "name"
+from = "func_800ECE4C"
+to = "effectKind10HandleContact"
+
+[[step]]
+op = "name"
+from = "func_800F3BE4"
+to = "angleFromRadiansLookup"
+
+[[step]]
+op = "name"
+from = "func_800F3D40"
+to = "gfxDrawTextureTileScaled"
+
+[[step]]
+op = "name"
+from = "func_800F41C0"
+to = "gfxDrawTextureTileScaledAlt"
+
+[[step]]
+op = "name"
+from = "func_800F4F60"
+to = "arithDecompressBlock"
+
+[[step]]
+op = "name"
+from = "func_800F5B6C"
+to = "hudDrawAll"
+
+[[step]]
+op = "name"
+from = "func_800F66F0"
+to = "hudDrawSplitScreenDividers"
+
+[[step]]
+op = "name"
+from = "func_801057DC"
+to = "textDrawNumber"
+
+[[step]]
+op = "name"
+from = "func_80106010"
+to = "textDrawGlyph"
+
+[[step]]
+op = "name"
+from = "func_8010647C"
+to = "textDrawGlyphDigit"
+
+[[step]]
+op = "name"
+from = "func_80106D18"
+to = "spatialRecordInsert"
+
+[[step]]
+op = "name"
+from = "func_80107170"
+to = "spatialRecordRemove"
+
+[[step]]
+op = "name"
+from = "func_8010823C"
+to = "spatialCollectInRadius"
+
+[[step]]
+op = "name"
+from = "func_8010874C"
+to = "spatialRayCast"
+
+[[step]]
+op = "name"
+from = "func_80113460"
+to = "matrixBuildLookAt"
+
+[[step]]
+op = "name"
+from = "func_80114970"
+to = "perspectiveBuildMatrix"
+
+[[step]]
+op = "name"
+from = "func_80114C00"
+to = "pakCreateFile"
+
+[[step]]
+op = "name"
+from = "func_80116EE0"
+to = "pakRepairDirectory"
+
+[[step]]
+op = "name"
+from = "func_80117DAC"
+to = "pakTransferFileRange"
+
+[[step]]
+op = "name"
+from = "func_8011A260"
+to = "sequenceFindSound"
+
+[[step]]
+op = "name"
+from = "func_8011A35C"
+to = "sequenceNoteOn"
+
+[[step]]
+op = "name"
+from = "func_8011AB7C"
+to = "sequencePlayerUpdate"
+
+[[step]]
+op = "name"
+from = "func_8011C3AC"
+to = "audioProcessSoundEvents"
+
+[[step]]
+op = "name"
+from = "func_8011DD48"
+to = "synthDriverBuildFrame"
+
+[[step]]
+op = "name"
+from = "func_8011DFE0"
+to = "synthDriverInitClient"
+
+[[step]]
+op = "name"
+from = "func_8011E750"
+to = "filterDelayLineInit"
+
+[[step]]
+op = "name"
+from = "func_8011F810"
+to = "adpcmDecoderSetParameter"
+
+[[step]]
+op = "name"
+from = "func_8011FD90"
+to = "adpcmDecodeBlock"
+
+[[step]]
+op = "name"
+from = "func_8011FEBC"
+to = "adpcmDecoderPull"
+
+[[step]]
+op = "name"
+from = "func_8012059C"
+to = "resamplerPull"
+
+[[step]]
+op = "name"
+from = "func_80120E48"
+to = "delayLineSetParameter"
+
+[[step]]
+op = "name"
+from = "func_801210BC"
+to = "delayLinePull"
+
+[[step]]
+op = "name"
+from = "func_80122DC0"
+to = "formatRun"
+
+[[step]]
+op = "name"
+from = "func_80124060"
+to = "formatIntegerDigits"
+
+[[step]]
+op = "name"
+from = "func_80077110"
+to = "cartInstallExceptionVector"
+
+[[step]]
+op = "name"
+from = "func_8007720C"
+to = "cartExceptionHandler"
+
+[[step]]
+op = "name"
+from = "func_80077620"
+to = "cartExceptionSaveContext"
+
+[[step]]
+op = "name"
+from = "func_800EF984"
+to = "effectSpawnKind06"
+
+[[step]]
+op = "name"
+from = "func_8008EF1C"
+to = "effectSpawnKind08"
+
+[[step]]
+op = "name"
+from = "func_800F3344"
+to = "effectSpawnKind0F"
+
+[[step]]
+op = "name"
+from = "func_800A1408"
+to = "effectSpawnKind1B"
+
+[[step]]
+op = "name"
+from = "func_8008F6F4"
+to = "effectSpawnKind11"
+
+[[step]]
+op = "name"
+from = "func_80080EEC"
+to = "frameBuildViewMatrices"
+
+[[step]]
+op = "name"
+from = "func_8008463C"
+to = "sceneQueueQuadForVisibleViews"
+
+[[step]]
+op = "name"
+from = "func_80084F90"
+to = "sceneQueueSphereForVisibleViews"
+
+[[step]]
+op = "name"
+from = "func_800A4B2C"
+to = "effectSpawnStationsForPlayers"
+
+[[step]]
+op = "name"
+from = "func_80082AA8"
+to = "sceneQueueModelPartsMasked"
+
+[[step]]
+op = "name"
+from = "func_80082D60"
+to = "sceneQueueModelPartsForViews"
+
+[[step]]
+op = "name"
+from = "func_800830DC"
+to = "sceneQueueBillboardParts"
+
+[[step]]
+op = "name"
+from = "func_80088670"
+to = "sceneSpawnStageEffects"
+
+[[step]]
+op = "name"
+from = "func_800DDA08"
+to = "meshLoadForLevel"
+
+[[step]]
+op = "name"
+from = "func_8007D1F8"
+to = "settingsGetSelectionValue"
+
+[[step]]
+op = "name"
+from = "func_800F6934"
+to = "hudDrawForPlayers1"
+
+[[step]]
+op = "name"
+from = "func_800F8120"
+to = "hudDrawForPlayers2"
+
+[[step]]
+op = "name"
+from = "func_800F9F34"
+to = "hudDrawForPlayers3"
+
+[[step]]
+op = "name"
+from = "func_800FC674"
+to = "hudDrawForPlayers4"
+
+[[step]]
+op = "name"
+from = "func_80103E50"
+to = "hudDrawStatusTwoPlayers"
+
+[[step]]
+op = "name"
+from = "func_8010435C"
+to = "hudDrawStatusThreePlayers"
+
+[[step]]
+op = "name"
+from = "func_80104CD8"
+to = "hudDrawStatusFourPlayers"
+
+[[step]]
+op = "name"
+from = "func_80105A50"
+to = "textDrawStringCentered"
+
+[[step]]
+op = "name"
+from = "func_80105B48"
+to = "textDrawLineCentered"
+
+[[step]]
+op = "name"
+from = "func_80105F24"
+to = "textDrawStringRightAligned"
+
+[[step]]
+op = "name"
+from = "func_800F4DFC"
+to = "gfxAppendFilledRect"
+
+[[step]]
+op = "name"
+from = "func_80107A14"
+to = "spatialQueryBox"
+
+[[step]]
+op = "name"
+from = "func_80108538"
+to = "spatialRayCastInt"
+
+[[step]]
+op = "name"
+from = "func_800DDE88"
+to = "historyQueueDropOldest"
+
+[[step]]
+op = "name"
+from = "func_80086DC0"
+to = "displayListScaleVertexColors"
+
+[[step]]
+op = "name"
+from = "func_80091814"
+to = "displayListCopyVertexTexCoords"
+
+[[step]]
+op = "name"
+from = "func_8009FD94"
+to = "unitHeadingFromMotionVector"
+
+[[step]]
+op = "name"
+from = "func_800E0790"
+to = "meshCellFirstBlockedEdge"

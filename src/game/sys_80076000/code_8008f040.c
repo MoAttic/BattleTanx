@@ -200,7 +200,7 @@ void func_8008F5D4(void *arg0, void *arg1, void *arg2) {
 
 #include "game/effect_drawing.h"
 
-void func_8008F6F4(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angleY, s32 angleZ, s32 arg7, s32 arg8, s32 arg9, f32 arg10, void *part, s32 arg12, s32 arg13) {
+void effectSpawnKind11(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angleY, s32 angleZ, s32 arg7, s32 arg8, s32 arg9, f32 arg10, void *part, s32 arg12, s32 arg13) {
     struct {
         Vec3f sp10;
         u8 reserved1C[4];
@@ -338,7 +338,7 @@ void func_8008F6F4(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angl
 }
 #else
 INCLUDE_ASM("span_1000", func_8008F5D4);
-INCLUDE_ASM("span_1000", func_8008F6F4);
+INCLUDE_ASM("span_1000", effectSpawnKind11);
 #endif
 #include <ultra64.h>
 #include "shared/bt_records.h"
@@ -382,7 +382,7 @@ void objectDrawTransformed(Unknown8008FC9CPart1 *obj) {
     if (obj->value44 != 0) {
         session = sceneGet();
         func_800A86E4(&xf, obj->value18, obj->value0C, obj->value34, obj->value32, obj->value30);
-        func_80085978(session, obj->value44, &xf, obj->value0C, obj->value3C);
+        sceneQueuePointForVisibleViews(session, obj->value44, &xf, obj->value0C, obj->value3C);
     }
 }
 #ifdef NON_MATCHING
@@ -418,7 +418,7 @@ void func_8008FD6C(QueryObject *object, s32 *state) {
         } else {
             effectSpawnKind26((Unknown800ED8C0 *)pos, 5);
         }
-        func_80107A14(&D_803B8254[object->index].box, 0x100, hits, &count);
+        spatialQueryBox(&D_803B8254[object->index].box, 0x100, hits, &count);
         for (i = 0; i < count; i++) {
             if ((u32)hits[i] >= 4 && D_802C3804[hits[i]->kind].callback) {
                 D_802C3804[hits[i]->kind].callback(hits[i], object, 0, request, reply);
@@ -427,7 +427,7 @@ void func_8008FD6C(QueryObject *object, s32 *state) {
     }
     if ((((u32 *)object)[7] & 0xC0000) == 0x40000) {
         effectSpawnKind26((Unknown800ED8C0 *)pos, 20);
-        func_80085B4C(4, pos[0], pos[2]);
+        soundSetVolumeByNearestPlayer(4, pos[0], pos[2]);
     }
     *options &= ~8;
     scene = sceneGet();
@@ -447,7 +447,7 @@ void func_8008FD6C(QueryObject *object, s32 *state) {
         b = randomNext() % 1280;
         c = randomNext() % 1280;
         if ((u8)((u32 *)object)[7]) {
-            func_8008F6F4(pos, 0, item->heading, 0, a, b, c, *heading, 0x4000, 0x2000,
+            effectSpawnKind11(pos, 0, item->heading, 0, a, b, c, *heading, 0x4000, 0x2000,
                           D_80071CE0, &scene->modelParts[first + i], flags, *options & 1);
         } else {
             angle = randomNext() % 65535;
@@ -456,11 +456,11 @@ void func_8008FD6C(QueryObject *object, s32 *state) {
                 random = randomNext();
                 mode = random % (u32)(gameModeGet() * 8) == 0 ? 2 : 0;
             }
-            func_8008F6F4(pos, 0, item->heading, 0, a, b, c, angle, 0x2000, 0,
+            effectSpawnKind11(pos, 0, item->heading, 0, a, b, c, angle, 0x2000, 0,
                           D_auto_80071CE4, &scene->modelParts[first + i], flags, mode);
         }
     }
-    func_80107170(object->index);
+    spatialRecordRemove(object->index);
     *state = 2;
     item->flags &= 15;
 }
@@ -482,7 +482,7 @@ void effectSpawnSpinBurst(f32 *arg0, s32 count) {
         angleY = (randomNext() % 1280) & 0xFFFF;
         angleZ = (randomNext() % 1280) & 0xFFFF;
         spin = (randomNext() % 65535) & 0xFFFF;
-        func_8008F6F4(arg0, 0, 0, 0, angleX, angleY, angleZ, spin, 0x2000, 0,
+        effectSpawnKind11(arg0, 0, 0, 0, angleX, angleY, angleZ, spin, 0x2000, 0,
                           D_80071CE8, 0, 0, 0x12);
     }
 }
@@ -506,7 +506,7 @@ void func_80090428(s32 arg0, f32 *arg1, u16 arg2, s32 arg3, u16 arg4, u16 arg5, 
         do {
             temp_s1 = (randomNext() % 1280) & 0xFFFF;
             temp_s0 = (randomNext() % 1280) & 0xFFFF;
-            func_8008F6F4(sp3C, (s32) sp46, arg3 & 0xFFFF, arg4 & 0xFFFF, temp_s1, temp_s0, (randomNext() % 1280) & 0xFFFF, (s32) arg5, 0x4000, 0x2000, D_80071CEC, (*(s32 *)((u8 *)(temp_v0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s3) + 2)) + var_s2) * 0xC), arg6, 0);
+            effectSpawnKind11(sp3C, (s32) sp46, arg3 & 0xFFFF, arg4 & 0xFFFF, temp_s1, temp_s0, (randomNext() % 1280) & 0xFFFF, (s32) arg5, 0x4000, 0x2000, D_80071CEC, (*(s32 *)((u8 *)(temp_v0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s3) + 2)) + var_s2) * 0xC), arg6, 0);
             var_s2 += 1;
         } while (var_s2 < (s32) (*(u8 *)((u8 *)(temp_s3) + 0)));
     }
@@ -548,7 +548,7 @@ void func_800905D8(s32 sound, f32 *position, s32 arg2, s32 arg3, s32 arg4, s32 a
             } else {
                 var_a1 = temp_s6;
             }
-            func_8008F6F4(sp3C, (s32) sp46, (s32) sp4E, (s32) sp56, (temp_ret % 1280) & 0xFFFF, (temp_ret_2 % 1280) & 0xFFFF, (temp_ret_3 % 1280) & 0xFFFF, (temp_ret_4 % 65535) & 0xFFFF, 0x2000, 0, D_80071CF0, (*(s32 *)((u8 *)(temp_v0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s5) + 2)) + var_s1) * 0xC), arg5, var_a1);
+            effectSpawnKind11(sp3C, (s32) sp46, (s32) sp4E, (s32) sp56, (temp_ret % 1280) & 0xFFFF, (temp_ret_2 % 1280) & 0xFFFF, (temp_ret_3 % 1280) & 0xFFFF, (temp_ret_4 % 65535) & 0xFFFF, 0x2000, 0, D_80071CF0, (*(s32 *)((u8 *)(temp_v0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s5) + 2)) + var_s1) * 0xC), arg5, var_a1);
             var_s1 += 1;
         } while (var_s1 < (s32) (*(u8 *)((u8 *)(temp_s5) + 0)));
     }
@@ -563,11 +563,11 @@ INCLUDE_ASM("span_1000", func_800905D8);
 #include "span_1000/code_8008f4ec.h"
 
 /* effectAllocate: types.abi.declared: reuse existing C; propagated semantic conflicts remain named */
-/* func_80106D18: types.abi.declared: reuse existing C; propagated semantic conflicts remain named; types.abi.draft_words: complete O32 argument slots, including caller stack operands */
+/* spatialRecordInsert: types.abi.declared: reuse existing C; propagated semantic conflicts remain named; types.abi.draft_words: complete O32 argument slots, including caller stack operands */
 
-/* types.abi.stack_argument: func_80106D18: stack16: all mapped call sites prove the operand */
-/* types.abi.stack_argument: func_80106D18: stack20: all mapped call sites prove the operand */
-/* types.abi.stack_argument: func_80106D18: stack24: all mapped call sites prove the operand */
+/* types.abi.stack_argument: spatialRecordInsert: stack16: all mapped call sites prove the operand */
+/* types.abi.stack_argument: spatialRecordInsert: stack20: all mapped call sites prove the operand */
+/* types.abi.stack_argument: spatialRecordInsert: stack24: all mapped call sites prove the operand */
                                                   /* size = 0x50 */
 
 s32 effectSpawnKind12(s32 arg0, s32 arg1, s32 arg2, u16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s8 arg8) {
@@ -579,7 +579,7 @@ s32 effectSpawnKind12(s32 arg0, s32 arg1, s32 arg2, u16 arg3, s32 arg4, s32 arg5
     }
     effect->value14 = arg0;
     effect->value1D = arg8;
-    effect->value18 = func_80106D18((s32) effect, arg1, arg2, arg4, arg5, arg6, arg7, (arg8 & 1) ? 0x20 : 0xF95F, arg3 & 0xFFFF);
+    effect->value18 = spatialRecordInsert((s32) effect, arg1, arg2, arg4, arg5, arg6, arg7, (arg8 & 1) ? 0x20 : 0xF95F, arg3 & 0xFFFF);
     effect->value0C = arg1;
     effect->value10 = arg2;
     effect->value1C = 0;
@@ -599,9 +599,9 @@ void effectAimAtTarget(Unknown800908F0 *entity, s32 unused, f32 *target) {
     if ((dx != 0.0f) | (dz != 0.0f)) {
         entity->value1C = 1;
         if (-dx < 0.0f) {
-            entity->value1E = -func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+            entity->value1E = -angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
         } else {
-            entity->value1E = func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+            entity->value1E = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
         }
     }
     entity->value1D |= 8;
@@ -615,9 +615,9 @@ void effectAimAtPoint(Unknown80090A0C *mover, s32 unused, Unknown80090A0CPart1 *
     if (dy != 0.0f || dx != 0.0f) {
         mover->value1C = 1;
         if (-dy < 0.0f) {
-            heading = -func_800F3BE4(-dx / sqrtf(dy * dy + dx * dx));
+            heading = -angleFromRadiansLookup(-dx / sqrtf(dy * dy + dx * dx));
         } else {
-            heading = func_800F3BE4(-dx / sqrtf(dy * dy + dx * dx));
+            heading = angleFromRadiansLookup(-dx / sqrtf(dy * dy + dx * dx));
         }
         mover->value1E = heading;
     }

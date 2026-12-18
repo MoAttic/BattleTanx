@@ -38,9 +38,9 @@ void unitComputeHeadingErrors(CombatUnit *unit, f32 *point, s32 *bodyDelta, s32 
         offset.x = x;
         offset.z = z;
         if (x < 0.0f) {
-            heading = -func_800F3BE4(z);
+            heading = -angleFromRadiansLookup(z);
         } else {
-            heading = func_800F3BE4(z);
+            heading = angleFromRadiansLookup(z);
         }
     }
     if (bodyDelta != 0) {

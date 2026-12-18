@@ -84,6 +84,6 @@ extern s8 D_80073698;
 extern u8 D_auto_80135766;
 extern u8 D_auto_80327EEF;
 
-s32 func_800F41C0(Gfx **, u8 *, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32);
+s32 gfxDrawTextureTileScaledAlt(Gfx **, u8 *, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32);
 
 #endif

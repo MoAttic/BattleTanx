@@ -31,7 +31,7 @@ typedef struct SynthDriver {
     s32 voices, channels, rate, blockSize;
 } SynthDriver;
 
-u64 *func_8011DD48(u64 *commandList, s32 *commandCount, u32 outputBuffer, s16 samples) {
+u64 *synthDriverBuildFrame(u64 *commandList, s32 *commandCount, u32 outputBuffer, s16 samples) {
     SynthDriver *driver = (SynthDriver *)audioSynthDriver;
     SynthClient *client, *next;
     AudioSource *output;
@@ -80,9 +80,9 @@ s32 callbackSetupMixSources(s32 *, s32 *, s32);
 s32 callbackSetupAuxPull(s32 *, s32 *, s32);
 s32 callbackSetupSource4(s32 *, s32);
 s32 callbackSourceCommand(s32 *, s32, s32 *);
-s32 func_8011F810(s32 *, s32, s32);
+s32 adpcmDecoderSetParameter(s32 *, s32, s32);
 
-void func_8011DFE0(void *arg0, void *arg1) {
+void synthDriverInitClient(void *arg0, void *arg1) {
     void *sp48;
     s32 *sp5C;
     s32 *temp_v0;
@@ -136,7 +136,7 @@ void func_8011DFE0(void *arg0, void *arg1) {
             audioLinkNode(var_s0, sp48);
             (*(s32 *)((u8 *)(var_s0) + 8)) = 0;
             callbackSetupSource0((void *)var_s3, *(s32 (**)(void *))((u8 *)arg0 + 0x24), temp_s7);
-            func_8011F810(var_s3, 1, 0);
+            adpcmDecoderSetParameter(var_s3, 1, 0);
             callbackSetupResampler((void *)var_s2, temp_s7);
             resamplerSetParameter(var_s2, 1, var_s3);
             callbackSetupSource4(var_s1, temp_s7);
@@ -166,6 +166,6 @@ void func_8011DFE0(void *arg0, void *arg1) {
     (*(s32 *)((u8 *)(arg0) + 0x28)) = temp_s7;
 }
 #else
-INCLUDE_ASM("span_1000", func_8011DD48);
-INCLUDE_ASM("span_1000", func_8011DFE0);
+INCLUDE_ASM("span_1000", synthDriverBuildFrame);
+INCLUDE_ASM("span_1000", synthDriverInitClient);
 #endif

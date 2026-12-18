@@ -141,7 +141,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
         }
     }
     if (unit->flags & 0x10) {
-        func_80085B4C(31, unit->position[0], unit->position[2]);
+        soundSetVolumeByNearestPlayer(31, unit->position[0], unit->position[2]);
     } else {
         func_80085C68(13, unit->position[0], unit->position[2], 0.75f);
     }
@@ -201,11 +201,11 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
     }
     if (!spawn || effectSpawnShot(unit->kind, unit->position, (u16)(u32)(unit->heading * D_auto_80072224),
                                 unit->player, unit->value4A4, unit->flags & 0x10) < 0) {
-        func_80107170(unit->value4A4);
+        spatialRecordRemove(unit->value4A4);
     }
     point.x = unit->position[0];
     point.y = unit->position[2];
-    return func_800911A0(&point, 11, 210, unitGetTeam(unit));
+    return pickupEffectSpawn(&point, 11, 210, unitGetTeam(unit));
 }
 
 #include "span_1000/code_8008f4ec.h"
@@ -569,9 +569,9 @@ block_163:
                 local.sp44 = (*(f32 *)((u8 *)(arg0) + 0x42C)) * temp_f20;
                 local.sp40 = (*(f32 *)((u8 *)(arg0) + 0x434)) * temp_f20;
                 if ((*(f32 *)((u8 *)(arg0) + 0x42C)) < 0.0f) {
-                    var_s0 = -func_800F3BE4((*(f32 *)((u8 *)(arg0) + 0x434)));
+                    var_s0 = -angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
                 } else {
-                    var_s0 = func_800F3BE4((*(f32 *)((u8 *)(arg0) + 0x434)));
+                    var_s0 = angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
                 }
                 temp_t0 = unitIsState2(arg0) == 0;
                 if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 2) {
@@ -579,13 +579,13 @@ block_163:
                 } else {
                     var_v0_2 = 0x11;
                 }
-                if (func_8008E29C(&local.sp30, &local.sp40, temp_f20, var_s0 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), var_v0_2, 0, 0xF, (*(s32 *)((u8 *)(arg0) + 0x504)), temp_t0) >= 0) {
+                if (effectSpawnRay(&local.sp30, &local.sp40, temp_f20, var_s0 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), var_v0_2, 0, 0xF, (*(s32 *)((u8 *)(arg0) + 0x504)), temp_t0) >= 0) {
                     if (unitIsState2(arg0) == 0) {
                         var_a0_2 = 0x16;
                         if ((*(u32 *)((u8 *)(arg1) + 0)) == 1) {
                             var_a0_2 = 1;
                         }
-                        func_800796F0(var_a0_2, 0);
+                        soundPlayEffectSlot(var_a0_2, 0);
                     } else {
                         var_a0_3 = 0x16;
                         if ((*(u32 *)((u8 *)(arg1) + 0)) == 1) {
@@ -627,9 +627,9 @@ block_163:
                 local.sp7C = (*(f32 *)((u8 *)(arg0) + 0x42C)) * var_f20;
                 local.sp78 = (*(f32 *)((u8 *)(arg0) + 0x434)) * var_f20;
                 if ((*(f32 *)((u8 *)(arg0) + 0x42C)) < 0.0f) {
-                    var_s1 = -func_800F3BE4((*(f32 *)((u8 *)(arg0) + 0x434)));
+                    var_s1 = -angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
                 } else {
-                    var_s1 = func_800F3BE4((*(f32 *)((u8 *)(arg0) + 0x434)));
+                    var_s1 = angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
                 }
                 var_a2 = var_s1 & 0xFFFF;
                 if (unitIsState2(arg0) != 0) {
@@ -643,7 +643,7 @@ block_163:
                         ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) ? (*(s16 *)((u8 *)(arg0) + 0x496)) : 0);
                 }
                 if (temp_v0_2 != 0) {
-                    func_80085B4C(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
+                    soundSetVolumeByNearestPlayer(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                     effectSpawnProfile42Muzzle(arg0, 0x1D);
                     if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
                         (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
@@ -678,12 +678,12 @@ block_163:
                 local.sp7C = (*(f32 *)((u8 *)(arg0) + 0x74)) * temp_f20_2;
                 local.sp78 = (*(f32 *)((u8 *)(arg0) + 0x7C)) * temp_f20_2;
                 if ((*(f32 *)((u8 *)(arg0) + 0x74)) < 0.0f) {
-                    var_s0_2 = -func_800F3BE4((*(f32 *)((u8 *)(arg0) + 0x7C)));
+                    var_s0_2 = -angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x7C)));
                 } else {
-                    var_s0_2 = func_800F3BE4((*(f32 *)((u8 *)(arg0) + 0x7C)));
+                    var_s0_2 = angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x7C)));
                 }
-                if (func_8008E29C(&local.spA0, &local.sp78, temp_f20_2, var_s0_2 & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 2, 1, 0, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) {
-                    func_80085B4C(0x22, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
+                if (effectSpawnRay(&local.spA0, &local.sp78, temp_f20_2, var_s0_2 & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 2, 1, 0, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) {
+                    soundSetVolumeByNearestPlayer(0x22, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                     if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
                         (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
                     }
@@ -713,9 +713,9 @@ block_163:
                 local.spE0 = temp_f2;
                 local.spEC = temp_f2;
                 if ((*(f32 *)((u8 *)(arg0) + 0x42C)) < 0.0f) {
-                    var_fp = -func_800F3BE4((*(f32 *)((u8 *)(arg0) + 0x434)));
+                    var_fp = -angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
                 } else {
-                    var_fp = func_800F3BE4((*(f32 *)((u8 *)(arg0) + 0x434)));
+                    var_fp = angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
                 }
                 var_s0_3 = 0;
                 if ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) {
@@ -728,7 +728,7 @@ loop_73:
                     local.sp11C = local.spE4 + ((local.spEC * temp_f0_2) / temp_f22);
                     local.sp118 = local.spE0 + ((local.spE8 * temp_f0_2) / temp_f22);
                     if ((effectSpawnKind02(&local.spD0, &local.sp118, &local.spF0, var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) && (var_s0_3 == 0)) {
-                        func_80085B4C(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
+                        soundSetVolumeByNearestPlayer(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                         (*(s32 *)((u8 *)(arg1) + 4)) = (s32) D_801B4AA8;
                         if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
                             (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
@@ -749,7 +749,7 @@ loop_73:
                     local.spE4 += local.spEC / D_auto_80072314;
                     local.spE0 += local.spE8 / D_auto_80072314;
                     if (effectSpawnKind02(&local.spD0, &local.spE0, &local.spF0, temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) {
-                        func_80085B4C(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
+                        soundSetVolumeByNearestPlayer(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                         (*(s32 *)((u8 *)(arg1) + 4)) = (s32) D_801B4AA8;
                         if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
                             (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
@@ -795,7 +795,7 @@ loop_73:
                     var_v0_3 = 4;
                 }
                 if (func_800F0FD8(&local.sp120, var_s0_4 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), var_a3, 0x26, var_v0_3, (*(s32 *)((u8 *)(arg0) + 0x504)), temp_t0_2) == 0) {
-                    func_80085B4C(9, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
+                    soundSetVolumeByNearestPlayer(9, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                     if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
                         (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
                     }
@@ -815,19 +815,19 @@ loop_73:
                 local.sp154 = local.sp174;
                 local.sp158 = local.sp178;
                 if ((*(f32 *)((u8 *)(arg0) + 0x42C)) < 0.0f) {
-                    var_a1 = -func_800F3BE4((*(f32 *)((u8 *)(arg0) + 0x434)));
+                    var_a1 = -angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
                 } else {
-                    var_a1 = func_800F3BE4((*(f32 *)((u8 *)(arg0) + 0x434)));
+                    var_a1 = angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
                 }
                 temp_v1_5 = (*(u32 *)((u8 *)(arg1) + 0));
                 switch (temp_v1_5) {
                 case 6:
                     if (effectSpawnKind0E(&local.sp150, var_a1 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), (*(s32 *)((u8 *)(arg0) + 0x504))) >= 0) {
-                        func_800796F0(0x2D, 0);
+                        soundPlayEffectSlot(0x2D, 0);
                     }
                     break;
                 case 7:
-                    func_800F3344(&local.sp150, var_a1 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), (*(s32 *)((u8 *)(arg0) + 0x504)));
+                    effectSpawnKind0F(&local.sp150, var_a1 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), (*(s32 *)((u8 *)(arg0) + 0x504)));
                     break;
                 }
                 goto block_139;
@@ -848,7 +848,7 @@ loop_73:
                 local.sp11C = (*(f32 *)((u8 *)(arg0) + 0x24));
                 local.sp118 = (*(f32 *)((u8 *)(arg0) + 0x2C));
                 if (effectSpawnKind1DMarker(&local.sp118, (*(u8 *)((u8 *)(arg0) + 4))) >= 0) {
-                    func_80085B4C(0x19, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
+                    soundSetVolumeByNearestPlayer(0x19, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                     goto block_139;
                 }
                 break;
@@ -900,7 +900,7 @@ block_127:
                 } else {
                     var_a3_2 = (s32) temp_f2_6;
                 }
-                if (func_800A1408(temp_a0_3, (*(u8 *)((u8 *)(arg0) + 4)), 0, var_a3_2 & 0xFFFF, &local.spE8, &local.sp180, arg0, 0, 0) >= 0) {
+                if (effectSpawnKind1B(temp_a0_3, (*(u8 *)((u8 *)(arg0) + 4)), 0, var_a3_2 & 0xFFFF, &local.spE8, &local.sp180, arg0, 0, 0) >= 0) {
                     goto block_139;
                 }
                 break;
@@ -930,7 +930,7 @@ block_127:
                 goto block_139;
             }
         } else if ((((*(s16 *)((u8 *)((((*(u32 *)((u8 *)(arg1) + 0)) * 2) + arg0)) + 0x480)) == 0) & (arg2 & 0xFF)) && (unitIsState2(arg0) == 0)) {
-            func_80085B4C(0x20, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
+            soundSetVolumeByNearestPlayer(0x20, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
         }
     }
 }
@@ -1019,7 +1019,7 @@ void unitPlayHitSound(CombatUnit *unit, s32 sound) {
     s32 handle;
 
     if (!unit->value464 && unit->value3B4 > D_800723B0 && unitIsState1(unit)) {
-        handle = func_800796F0(sound, 0);
+        handle = soundPlayEffectSlot(sound, 0);
         if (unit->value3B4 < D_auto_800723B8) {
             soundSetVolume(handle, (s16)((unit->value3B4 + unit->value3B4) * D_auto_800723BC));
         }
@@ -1058,7 +1058,7 @@ void func_80099D90(void *arg0, s32 arg1, s32 arg2) {
     temp_s2 = playerGetRecord((*(u8 *)((u8 *)(arg0) + 4)));
     var_v0 = arg1 < 0x14U;
     if ((value80137900Get() == 0) && (arg2 != 0)) {
-        func_80085B4C(0x2B, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
+        soundSetVolumeByNearestPlayer(0x2B, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
         playerShowTimedMessage(temp_s2, arg1 + 0xB, 0x40400000);
         playerRecordAddScore(temp_s2, 0x64);
         var_v0 = arg1 < 0x14U;
@@ -1452,7 +1452,7 @@ s32 func_8009BBC0(void *self, f32 *rawInput) {
             unit->value388 = unit->position[2];
         } else if (unit->value4EC + 5 < D_801B4AA8) {
             if (unit->value4F0 == -1) {
-                unit->value4F0 = func_800796F0(0x15, 0);
+                unit->value4F0 = soundPlayEffectSlot(0x15, 0);
             }
         }
     } else {
@@ -1506,14 +1506,14 @@ s32 func_8009BBC0(void *self, f32 *rawInput) {
     unit->railPos = prevPos + *(f32 *)&unit->value4E8;
     if (unit->railPos < 0.0f) {
         if (*(f32 *)&unit->value4E8 < -15.9) {
-            func_80085B4C(0x17, unit->position[0], unit->position[2]);
+            soundSetVolumeByNearestPlayer(0x17, unit->position[0], unit->position[2]);
         }
         *(f32 *)&unit->value4E8 = -*(f32 *)&unit->value4E8 / 0.82f;
         unit->railPos = 0.0f;
     }
     if (unit->railLength < unit->railPos) {
         if (15.9 < *(f32 *)&unit->value4E8) {
-            func_80085B4C(0x17, unit->position[0], unit->position[2]);
+            soundSetVolumeByNearestPlayer(0x17, unit->position[0], unit->position[2]);
         }
         *(f32 *)&unit->value4E8 = -*(f32 *)&unit->value4E8 / 0.82f;
         unit->railPos = unit->railLength;
@@ -1540,7 +1540,7 @@ s32 func_8009BBC0(void *self, f32 *rawInput) {
                     event = 2;
                     if (unit->value464 == 0 && unit->value3B4 > 0.3) {
                         if (unitIsState1(unit)) {
-                            pending = func_800796F0(0x11, 0);
+                            pending = soundPlayEffectSlot(0x11, 0);
                             if (unit->value3B4 < 0.5f) {
                                 soundSetVolume(pending, (s16)(s32)((unit->value3B4 + unit->value3B4) * 28672.0f));
                             }
@@ -1548,7 +1548,7 @@ s32 func_8009BBC0(void *self, f32 *rawInput) {
                         }
                     }
                 } else {
-                    hitAngle = func_800F3BE4(unit->railDirX);
+                    hitAngle = angleFromRadiansLookup(unit->railDirX);
                     if (unit->railDirZ < 0.0f) {
                         hitAngle = -hitAngle;
                     }
@@ -1646,7 +1646,7 @@ s32 func_8009BBC0(void *self, f32 *rawInput) {
         }
         if (volume > 0.1) {
             if (unit->value45C == -1) {
-                unit->value45C = func_800796F0(0x18, 1);
+                unit->value45C = soundPlayEffectSlot(0x18, 1);
             }
             soundSetPitch(unit->value45C, volume + 0.8f);
             soundSetVolume(unit->value45C, (s16)(s32)(volume * 28672.0f));
@@ -1964,7 +1964,7 @@ s32 func_8009A354(void *self, f32 *rawInput, u8 mode) {
                 reply[1] = defaults[1];
                 reply[2] = defaults[2];
                 reply[3] = defaults[3];
-                probe.angle = func_8009FD94(unit, &k);
+                probe.angle = unitHeadingFromMotionVector(unit, &k);
                 probe.x = pos[1];
                 probe.y = 0.0f;
                 probe.z = pos[0];
@@ -1993,7 +1993,7 @@ s32 func_8009A354(void *self, f32 *rawInput, u8 mode) {
             if (unit->value3B4 > 0.2) {
                 if ((u32)objectOut < 4) {
                     if (unit->value464 == 0 && unit->value3B4 > 0.3 && unitIsState1(unit)) {
-                        pending = func_800796F0(0x11, 0);
+                        pending = soundPlayEffectSlot(0x11, 0);
                         if (unit->value3B4 < 0.5f) {
                             soundSetVolume(pending, (s16)(s32)((unit->value3B4 + unit->value3B4) * 28672.0f));
                         }
@@ -2008,7 +2008,7 @@ s32 func_8009A354(void *self, f32 *rawInput, u8 mode) {
                         } else if (((s32 *)objectOut)[2] == 0x10) {
                             sound = 0x23;
                         }
-                        pending = func_800796F0(sound, 0);
+                        pending = soundPlayEffectSlot(sound, 0);
                         if (unit->value3B4 < 0.5f) {
                             soundSetVolume(pending, (s16)(s32)((unit->value3B4 + unit->value3B4) * 28672.0f));
                         }
@@ -2048,7 +2048,7 @@ settle:
                 if ((u32)hit->object < 4) {
                     continue;
                 }
-                contactProbe.angle = func_8009FD94(unit, &k);
+                contactProbe.angle = unitHeadingFromMotionVector(unit, &k);
                 contactProbe.x = hit->x;
                 contactProbe.z = hit->z;
                 callback = D_802C3804[((s32 *)hit->object)[2]].callback;
@@ -2198,13 +2198,13 @@ settle:
 
     if (unit->primary != 0 && (D_80135834 == 0 || unitIsState1(unit))) {
         if (unit->value458 == -1) {
-            unit->value458 = func_800796F0(0x10, 1);
+            unit->value458 = soundPlayEffectSlot(0x10, 1);
         }
         soundSetPitch(unit->value458, (unit->value3B4 + 0.8f) * D_80125F94[unit->kind]);
         soundSetVolume(unit->value458, 0x3800);
         if (unit->value3B4 > 0.5) {
             if (unit->value45C == -1) {
-                unit->value45C = func_800796F0(0x12, 1);
+                unit->value45C = soundPlayEffectSlot(0x12, 1);
             }
             soundSetVolume(unit->value45C, (s16)(s32)((unit->value3B4 - 0.5f) * 2.0f * 28672.0f));
             soundSetPitch(unit->value45C, D_80125F94[unit->kind]);
@@ -2407,9 +2407,9 @@ void func_8009CA6C(CombatUnit *arg0, void *arg1) {
                 do {
                     if ((u32) (*(u32 *)((u8 *)(var_s0) + 0)) >= 4U) {
                         if (arg0->matrix.matrix[2][0] < 0.0f) {
-                            var_v0 = -func_800F3BE4(arg0->matrix.matrix[2][2]);
+                            var_v0 = -angleFromRadiansLookup(arg0->matrix.matrix[2][2]);
                         } else {
-                            var_v0 = func_800F3BE4(arg0->matrix.matrix[2][2]);
+                            var_v0 = angleFromRadiansLookup(arg0->matrix.matrix[2][2]);
                         }
                         local.sp27C = var_v0;
                         local.sp270 = (*(f32 *)((u8 *)(var_s0) + 4));
@@ -2451,7 +2451,7 @@ block_43:
                         }
                     } else if ((arg0->value464 == 0) && (D_auto_80072788 < (f64) arg0->value3B4) && (unitIsState1(arg0) != 0)) {
                         temp_f2_5 = arg0->value3B4;
-                        temp_a0 = func_800796F0(0x11, 0);
+                        temp_a0 = soundPlayEffectSlot(0x11, 0);
                         if (temp_f2_5 < D_auto_80072790) {
                             soundSetVolume(temp_a0, (s16) (s32) (2.0f * temp_f2_5 * D_auto_80072794));
                         }
@@ -2570,13 +2570,13 @@ block_87:
         }
         if ((*(u16 *)((u8 *)(arg0->effect) + 0x12)) == 0) {
             if (arg0->value458 == -1) {
-                arg0->value458 = func_800796F0(0x10, 1);
+                arg0->value458 = soundPlayEffectSlot(0x10, 1);
             }
             soundSetPitch(arg0->value458, arg0->value3B4 + D_auto_800727EC);
             soundSetVolume(arg0->value458, 0x3800);
             if (D_auto_800727F0 < (f64) arg0->value3B4) {
                 if (arg0->value45C == -1) {
-                    arg0->value45C = func_800796F0(0x12, 1);
+                    arg0->value45C = soundPlayEffectSlot(0x12, 1);
                 }
                 soundSetVolume(arg0->value45C, (s16) (s32) (2.0f * (arg0->value3B4 - D_auto_800727F8) * D_auto_800727FC));
                 return;
@@ -2613,7 +2613,7 @@ void playerRecordSyncValue450(void *arg0) {
 
 #ifdef NON_MATCHING
 Scene *sceneGet(u32);
-s32 func_800830DC(Scene *, s16, s32 *, f32, f32, s32, s32, s32, s32, s32);
+s32 sceneQueueBillboardParts(Scene *, s16, s32 *, f32, f32, s32, s32, s32, s32, s32);
 #include "game/scene_resources.h"
 
 void func_8009D4DC(void *member) {
@@ -2764,7 +2764,7 @@ block_14:
                     targetSetRotationBasis(local.sp10C, local.sp50, local.sp54, (*(s32 *)&local.sp58), (u16) (((D_801B4AA0 % 30) * 0x888) & 0xFFFF));
                     sceneSpawnForMaskedPlayers(temp_v0, (s32) D_auto_802D5A60, local.sp10C, 0, 0, (u8) local.sp114);
                 } else {
-                    func_800830DC(temp_v0, D_auto_802D5AAC, &local.sp50, temp_f20, temp_f20, 0, 0, 0, 0, local.sp114);
+                    sceneQueueBillboardParts(temp_v0, D_auto_802D5AAC, &local.sp50, temp_f20, temp_f20, 0, 0, 0, 0, local.sp114);
                 }
                 local.sp58 = (f32) ((f64) local.sp58 + D_auto_80072898);
                 var_s0 = (*(void **)((u8 *)(var_s0) + 0x2C));
@@ -2805,9 +2805,9 @@ block_29:
                 }
                 var_s1 = member + 0x54;
                 var_s0_2 = var_fp & 0xFF;
-                func_80082AA8(temp_v0, D_auto_802D5A64, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
-                func_80082AA8(temp_v0, D_auto_802D5A66, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
-                func_80082AA8(temp_v0, D_auto_802D5A62, var_s1, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A64, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A66, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A62, var_s1, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
                 temp_t1 = (*(s32 *)((u8 *)(member) + 0x46C));
                 temp_t0 = *(&D_80125EC0 + (*(s32 *)((u8 *)(member) + 0x468)));
                 var_a3_2 = &transform[0];
@@ -2828,15 +2828,15 @@ block_29:
                     matrixMultiply4x4((f32 (*)[4]) &transform[0], temp_s0_2, var_s1);
                     if ((*(u8 *)((u8 *)(member) + 0x470)) & 1) {
                         var_s0_2 = var_fp & 0xFF;
-                        func_80082AA8(temp_v0, D_auto_802D5A68, temp_s0_2, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
+                        sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A68, temp_s0_2, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
                         var_a1 = D_auto_802D5A6A;
                     } else {
                         var_s0_2 = var_fp & 0xFF;
-                        func_80082AA8(temp_v0, D_auto_802D5A6A, temp_s0_2, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
+                        sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A6A, temp_s0_2, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
                         var_a1 = D_auto_802D5A68;
                     }
                 } else {
-                    func_80082AA8(temp_v0, D_auto_802D5A68, var_s1, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
+                    sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A68, var_s1, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
                     var_a1 = D_auto_802D5A6A;
                 }
                 goto block_69;
@@ -2848,13 +2848,13 @@ block_29:
                 }
                 var_s1 = member + 0x54;
                 var_s0_2 = var_fp & 0xFF;
-                func_80082AA8(temp_v0, D_auto_802D5A64, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
-                func_80082AA8(temp_v0, D_auto_802D5A66, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
-                func_80082AA8(temp_v0, D_auto_802D5A72, var_s1, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
-                func_80082AA8(temp_v0, D_auto_802D5A74, var_s1, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A64, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A66, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A72, var_s1, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A74, var_s1, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
                 var_a1 = D_auto_802D5A6C;
 block_69:
-                func_80082AA8(temp_v0, var_a1, var_s1, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, var_a1, var_s1, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
                 return;
             }
             return;
@@ -2868,8 +2868,8 @@ block_69:
                 transform[2] = (*(f32 *)((u8 *)(member) + 0x2C)) + 0.0f;
                 if ((gameStateModeIs3To6() != 0) && ((*(u8 *)((u8 *)(member) + 4)) != 0) && ((*(u16 *)((u8 *)(member) + 0x14)) & 4)) {
                     temp_f20_2 = D_auto_800728A8;
-                    func_800830DC(temp_v0, D_auto_802D5AF2, (s32 *) &transform[0], temp_f20_2, temp_f20_2, 0, 0, 0, 0, local.sp11C);
-                    func_800830DC(temp_v0, D_auto_802D5AF4, (s32 *) &transform[0], (f32) (*(s32 *)((u8 *)(member) + 0x1C)) / (f32) (*(s32 *)((u8 *)(member) + 0x20)), temp_f20_2, 0, 0, 0, 0, local.sp11C);
+                    sceneQueueBillboardParts(temp_v0, D_auto_802D5AF2, (s32 *) &transform[0], temp_f20_2, temp_f20_2, 0, 0, 0, 0, local.sp11C);
+                    sceneQueueBillboardParts(temp_v0, D_auto_802D5AF4, (s32 *) &transform[0], (f32) (*(s32 *)((u8 *)(member) + 0x1C)) / (f32) (*(s32 *)((u8 *)(member) + 0x20)), temp_f20_2, 0, 0, 0, 0, local.sp11C);
                 }
             }
             temp_a0_4 = (*(s32 *)((u8 *)(member) + 0x1C));
@@ -2878,7 +2878,7 @@ block_69:
                 if ((temp_a1_3 != 0xFF) & (local.sp104 == 0)) {
                     sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5B1E + temp_a1_3), member + 0x40C, 2, 0, (u8) (var_fp & 0xFF));
                 }
-                func_80082AA8(temp_v0, D_auto_802D5A82, member + 0x40C, var_s4, local.spFC, var_fp & 0xFF, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A82, member + 0x40C, var_s4, local.spFC, var_fp & 0xFF, var_s5, var_s6, var_s7);
                 var_s0_3 = var_fp;
                 if (temp_s1->value0EC == (*(s32 *)((u8 *)(member) + 0x504))) {
                     if ((temp_s1->value0F0 != 0) && (temp_s1->soundMode == 0)) {
@@ -2887,13 +2887,13 @@ block_69:
                 }
                 var_s1 = member + 0x54;
                 var_s0_2 = var_s0_3 & 0xFF;
-                func_80082AA8(temp_v0, D_auto_802D5A7E, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
-                func_80082AA8(temp_v0, D_auto_802D5A80, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A7E, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A80, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
                 var_a1 = D_auto_802D5A84;
                 goto block_69;
             }
             if (temp_a0_4 > 0) {
-                func_80082AA8(temp_v0, D_auto_802D5A8A, member + 0x40C, var_s4, local.spFC, var_fp & 0xFF, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A8A, member + 0x40C, var_s4, local.spFC, var_fp & 0xFF, var_s5, var_s6, var_s7);
                 var_s0_4 = var_fp;
                 if (temp_s1->value0EC == (*(s32 *)((u8 *)(member) + 0x504))) {
                     if ((temp_s1->value0F0 != 0) && (temp_s1->soundMode == 0)) {
@@ -2902,8 +2902,8 @@ block_69:
                 }
                 var_s1 = member + 0x54;
                 var_s0_2 = var_s0_4 & 0xFF;
-                func_80082AA8(temp_v0, D_auto_802D5A86, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
-                func_80082AA8(temp_v0, D_auto_802D5A88, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A86, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A88, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
                 var_a1 = D_auto_802D5A8C;
                 goto block_69;
             }
@@ -2922,9 +2922,9 @@ block_69:
                 }
                 var_s1_2 = member + 0x54;
                 var_s0_5 = var_fp & 0xFF;
-                func_80082AA8(temp_v0, D_auto_802D5A46, var_s1_2, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_5, var_s5, var_s6, var_s7);
-                func_80082AA8(temp_v0, D_auto_802D5A48, var_s1_2, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_5, var_s5, var_s6, var_s7);
-                func_80082AA8(temp_v0, D_auto_802D5A4A, member + 0x40C, var_s4, local.spFC, var_s0_5, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A46, var_s1_2, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_5, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A48, var_s1_2, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_5, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A4A, member + 0x40C, var_s4, local.spFC, var_s0_5, var_s5, var_s6, var_s7);
                 var_a1_2 = D_auto_802D5A4C;
                 goto block_80;
             }
@@ -2937,12 +2937,12 @@ block_69:
                 }
                 var_s1_2 = member + 0x54;
                 var_s0_5 = var_fp & 0xFF;
-                func_80082AA8(temp_v0, D_auto_802D5A46, var_s1_2, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_5, var_s5, var_s6, var_s7);
-                func_80082AA8(temp_v0, D_auto_802D5A48, var_s1_2, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_5, var_s5, var_s6, var_s7);
-                func_80082AA8(temp_v0, D_auto_802D5A56, member + 0x40C, var_s4, local.spFC, var_s0_5, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A46, var_s1_2, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_5, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A48, var_s1_2, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_5, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A56, member + 0x40C, var_s4, local.spFC, var_s0_5, var_s5, var_s6, var_s7);
                 var_a1_2 = D_auto_802D5A58;
 block_80:
-                func_80082AA8(temp_v0, var_a1_2, var_s1_2, var_s4, local.spFC, var_s0_5, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, var_a1_2, var_s1_2, var_s4, local.spFC, var_s0_5, var_s5, var_s6, var_s7);
             }
             if (value80137900Get() != 0) {
                 temp_s0_5 = var_fp & 0xFF;

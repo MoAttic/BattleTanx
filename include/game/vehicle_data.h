@@ -78,7 +78,7 @@ extern f32 D_802D8154;
 
 s32 func_8009A354(void *unit, f32 *input, u8 mode);
 s32 func_8009BBC0(void *unit, f32 *input);
-u16 func_8009FD94(void *unit, void *kinematics);
+u16 unitHeadingFromMotionVector(void *unit, void *kinematics);
 void func_800E4660(struct CombatUnit *unit, void *object, s32 kind, f32 *point);
 
 #endif

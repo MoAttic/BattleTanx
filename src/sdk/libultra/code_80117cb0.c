@@ -3,7 +3,7 @@
 #ifdef NON_MATCHING
 #include "sdk/pak_directory.h"
 
-s32 func_80117DAC(OSPfs *pak, s32 index, u8 direction, s32 offset, s32 length, u8 *buffer) {
+s32 pakTransferFileRange(OSPfs *pak, s32 index, u8 direction, s32 offset, s32 length, u8 *buffer) {
     u16 block, link, inode[128];
     u8 bank = 0xFF;
     PakEntry entry;
@@ -77,5 +77,5 @@ s32 func_80117DAC(OSPfs *pak, s32 index, u8 direction, s32 offset, s32 length, u
     return 0;
 }
 #else
-INCLUDE_ASM("span_1000", func_80117DAC);
+INCLUDE_ASM("span_1000", pakTransferFileRange);
 #endif

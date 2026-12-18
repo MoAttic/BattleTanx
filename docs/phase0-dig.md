@@ -63,7 +63,7 @@ symbol table and map at the same revision each contain 1,756 function entries.
 CakeUnbake64 groups 22 of the 1,758 entries with the previous function when
 counting progress. That leaves 1,736 scored functions. The fragment heuristic
 looks for a missing normal return or an unmatched frame restore. Its 22 hits
-include 18 short anonymous spans, `func_80077110`, `send_mesg` and both newly
+include 18 short anonymous spans, `cartInstallExceptionVector`, `send_mesg` and both newly
 identified SDK entries. This explains why the split increases mapped code
 without increasing the function denominator. An exception return and a thread
 exit need no ordinary return to their caller.

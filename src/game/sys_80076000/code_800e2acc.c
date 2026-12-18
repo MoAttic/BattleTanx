@@ -496,7 +496,7 @@ void targetSelectUnitWithPoint(TargetSelection *arg0, s16 arg1, s16 arg2) {
 }
 
 #ifdef NON_MATCHING
-void func_800E3554(TargetSelection *selection, s16 id) {
+void selectionSetNearestShot(TargetSelection *selection, s16 id) {
     ShotEffect *shot = unitFindNearestShotKind1A(unitGetRecord(id));
 
     if (shot != NULL) {
@@ -512,7 +512,7 @@ void func_800E3554(TargetSelection *selection, s16 id) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800E3554);
+INCLUDE_ASM("span_1000", selectionSetNearestShot);
 #endif
 
 void targetSelectionReset(TargetSelection *selection) {
@@ -540,7 +540,7 @@ typedef struct FollowSelection {
     CombatUnit *source;
 } FollowSelection;
 
-void func_800E360C(void *data) {
+void followSelectionUpdate(void *data) {
     FollowSelection *selection = data;
     CombatUnit *source = selection->source;
     CombatUnit *unit = (CombatUnit *)unitGetRecord(selection->index);
@@ -578,7 +578,7 @@ void func_800E360C(void *data) {
     unit->value348 = 0;
 }
 
-void func_800E36FC(void *data, s16 index, s16 sourceId) {
+void followSelectionInit(void *data, s16 index, s16 sourceId) {
     FollowSelection *selection = data;
     CombatUnit *unit = unitGetRecord(index);
 
@@ -587,7 +587,7 @@ void func_800E36FC(void *data, s16 index, s16 sourceId) {
     selection->status = 0;
     selection->target = NULL;
     selection->mode = 8;
-    func_800E360C(selection);
+    followSelectionUpdate(selection);
     aiUnitRunPathStep(unit);
 }
 
@@ -682,8 +682,8 @@ block_7:
     return (void *) var_s2;
 }
 #else
-INCLUDE_ASM("span_1000", func_800E360C);
-INCLUDE_ASM("span_1000", func_800E36FC);
+INCLUDE_ASM("span_1000", followSelectionUpdate);
+INCLUDE_ASM("span_1000", followSelectionInit);
 INCLUDE_ASM("span_1000", func_800E377C);
 #endif
 

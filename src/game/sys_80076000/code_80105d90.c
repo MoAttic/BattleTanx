@@ -38,7 +38,7 @@ void textDrawLinesCentered(void *context, u8 *text, s32 lineCount, s32 lineHeigh
         len = 0;
         q++;
         while (c != '\n') {
-            func_80106010(context, c);
+            textDrawGlyph(context, c);
             c = *q;
             len++;
             q++;
@@ -52,7 +52,7 @@ void textDrawLinesCentered(void *context, u8 *text, s32 lineCount, s32 lineHeigh
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
-void func_80105F24(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
+void textDrawStringRightAligned(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     f32 var_f0;
     s32 var_a0;
     u8 *var_s0;
@@ -87,7 +87,7 @@ loop_10:
     temp_a1_2 = *var_s0;
     var_s0 += 1;
     if (temp_a1_2 != 0) {
-        func_80106010(arg0, temp_a1_2);
+        textDrawGlyph(arg0, temp_a1_2);
         goto loop_10;
     }
 }
@@ -129,7 +129,7 @@ static void emitFontTile(void **list, u8 *glyph, f64 scaleS, f64 scaleT, f32 ste
     *list = cmd;
 }
 
-void func_80106010(void *context, u8 ch) {
+void textDrawGlyph(void *context, u8 ch) {
     u8 index, *glyph;
 
     D_803B75A8++;
@@ -146,7 +146,7 @@ void func_80106010(void *context, u8 ch) {
 }
 
 
-void func_8010647C(void **displayList, u8 ch) {
+void textDrawGlyphDigit(void **displayList, u8 ch) {
     u8 index, *glyph;
     s32 advance;
 
@@ -169,9 +169,9 @@ void func_8010647C(void **displayList, u8 ch) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80105F24);
-INCLUDE_ASM("span_1000", func_80106010);
-INCLUDE_ASM("span_1000", func_8010647C);
+INCLUDE_ASM("span_1000", textDrawStringRightAligned);
+INCLUDE_ASM("span_1000", textDrawGlyph);
+INCLUDE_ASM("span_1000", textDrawGlyphDigit);
 #endif
 #include "shared/bt_menu_render.h"
 #include "shared/bt_records.h"

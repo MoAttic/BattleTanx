@@ -6,7 +6,7 @@
 #include "sdk/format_data.h"
 
 void func_80123980(void *, u8);
-void func_80124060(void *, s32);
+void formatIntegerDigits(void *, s32);
 int audioStringLength(u8 *);
 
 static u32 nextWord(u8 **args) {
@@ -64,7 +64,7 @@ void func_80122750(FormatState *state, u8 code, u8 **args, u8 *text) {
             }
         }
         state->buffer = text + state->prefix;
-        func_80124060(state, code);
+        formatIntegerDigits(state, code);
         return;
     case 'E':
     case 'G':
@@ -96,7 +96,7 @@ void func_80122750(FormatState *state, u8 code, u8 **args, u8 *text) {
     case 'p':
         state->value = (s32)nextWord(args);
         state->buffer = text;
-        func_80124060(state, 'x');
+        formatIntegerDigits(state, 'x');
         return;
     case 's':
         state->buffer = (u8 *)nextWord(args);
@@ -120,7 +120,7 @@ void func_80122750(FormatState *state, u8 code, u8 **args, u8 *text) {
     if (floating) {
         func_80123980(state, code);
     } else {
-        func_80124060(state, code);
+        formatIntegerDigits(state, code);
     }
 }
 
@@ -141,7 +141,7 @@ static s32 formatNumber(const u8 **cursor, u8 **args) {
     return number;
 }
 
-s32 func_80122DC0(u8 *(*append)(u8 *, const u8 *, u32), u8 *out, const char *format, void *args) {
+s32 formatRun(u8 *(*append)(u8 *, const u8 *, u32), u8 *out, const char *format, void *args) {
     FormatState state;
     u8 text[44];
     const u8 *cursor = (const u8 *)format;
@@ -224,5 +224,5 @@ s32 func_80122DC0(u8 *(*append)(u8 *, const u8 *, u32), u8 *out, const char *for
 }
 #else
 INCLUDE_ASM("span_1000", func_80122750);
-INCLUDE_ASM("span_1000", func_80122DC0);
+INCLUDE_ASM("span_1000", formatRun);
 #endif

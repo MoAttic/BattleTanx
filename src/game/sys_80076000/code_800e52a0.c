@@ -44,7 +44,7 @@ static void unitAddPairing(s16 a, s16 b, u8 connected) {
     }
 }
 
-void func_800E5328(u16 teamCount, AiTeam *teams) {
+void aiBuildUnitPairings(u16 teamCount, AiTeam *teams) {
     CombatUnit *unit;
     AiGroup *own, *allies;
     s32 i, j, team;
@@ -78,7 +78,7 @@ void func_800E5328(u16 teamCount, AiTeam *teams) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800E5328);
+INCLUDE_ASM("span_1000", aiBuildUnitPairings);
 #endif
 #include "shared/bt_span_1000_code_800e5328.h"
 #include <ultra64.h>
@@ -371,7 +371,7 @@ void aiUnitRunPathStep(CombatUnit *unit)
 }
 
 #ifdef NON_MATCHING
-s8 func_800DFA68(u8 *, f32 *, f32 *, CombatUnit *);
+s8 meshPathSearchRun(u8 *, f32 *, f32 *, CombatUnit *);
 f32 floatGetConstant4E4();
 #include "game/navigation_data.h"
 
@@ -430,7 +430,7 @@ block_31:
             if (var_s3 != 0) {
                 local.sp14 = (*(f32 *)((u8 *)(temp_v1_2) + 0x24));
                 local.sp10 = (*(f32 *)((u8 *)(temp_v1_2) + 0x2C));
-                (*(s8 *)((u8 *)(unit) + 0x35B)) = func_800DFA68(unit->reserved134, point, &local.sp10, unit);
+                (*(s8 *)((u8 *)(unit) + 0x35B)) = meshPathSearchRun(unit->reserved134, point, &local.sp10, unit);
 block_39:
                 *flags = 0;
             }
@@ -455,9 +455,9 @@ block_40:
         }
         break;
     case 8:
-        func_800E360C(command);
+        followSelectionUpdate(command);
         if (var_s3 != 0) {
-            (*(s8 *)((u8 *)(unit) + 0x35B)) = func_800DFA68(unit->reserved134, point, command + 8, unit);
+            (*(s8 *)((u8 *)(unit) + 0x35B)) = meshPathSearchRun(unit->reserved134, point, command + 8, unit);
             goto block_39;
         }
         goto block_40;
@@ -470,13 +470,13 @@ block_40:
         if ((temp_f0 < D_auto_800746A0) && ((temp_f0 < D_auto_800746A4) || ((*(u16 *)((u8 *)(unit) + 0x13C)) == 1))) {
             unitSetGoalPoint(unit, NULL);
         } else if (var_s3 != 0) {
-            (*(s8 *)((u8 *)(unit) + 0x35B)) = func_800DFA68(unit->reserved134, point, temp_s2, unit);
+            (*(s8 *)((u8 *)(unit) + 0x35B)) = meshPathSearchRun(unit->reserved134, point, temp_s2, unit);
             goto block_39;
         }
         goto block_40;
     case 7:
         if (var_s3 != 0) {
-            (*(s8 *)((u8 *)(unit) + 0x35B)) = func_800DFA68(unit->reserved134, point, command + 8, unit);
+            (*(s8 *)((u8 *)(unit) + 0x35B)) = meshPathSearchRun(unit->reserved134, point, command + 8, unit);
             goto block_39;
         }
         goto block_40;
@@ -613,7 +613,7 @@ EffectKind11 *aiSpawnEffectKind0B(u16 id, AiTeam *arg)
     if (effect == 0) {
         return 0;
     }
-    func_800E5328(id, arg);
+    aiBuildUnitPairings(id, arg);
     D_8033B44A = 1;
     D_8033B44C = 0;
     D_8033AAE0 = 0;
@@ -622,7 +622,7 @@ EffectKind11 *aiSpawnEffectKind0B(u16 id, AiTeam *arg)
 }
 
 #ifdef NON_MATCHING
-void func_800E6754(void *arg0, s32 *arg1) {
+void aiUpdateFrame(void *arg0, s32 *arg1) {
     struct {
         s32 sp10;
         u8 reserved14[0x14];
@@ -706,7 +706,7 @@ block_29:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800E6754);
+INCLUDE_ASM("span_1000", aiUpdateFrame);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
@@ -776,7 +776,7 @@ s32 aiOpResetSelectionPath(struct ResetState *context) {
 #include "span_1000/code_800e9538.h"
 
 s32 aiOpUpdateSelectionOffset18(struct ResetState *arg0) {
-    func_800E3554(arg0->selection + 0x18, arg0->unk18);
+    selectionSetNearestShot(arg0->selection + 0x18, arg0->unk18);
     return -1;
 }
 

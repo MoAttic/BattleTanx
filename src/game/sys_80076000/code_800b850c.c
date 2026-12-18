@@ -15,7 +15,7 @@ s32 introScreenRun(void)
     s32 next;
     s32 mask;
 
-    func_800AC2E0();
+    introScreenUpdateState();
     while (D_80327B20 == 0) {
         flag802E17D0Set();
         flag802E17D0WaitClear();
@@ -34,7 +34,7 @@ s32 introScreenRun(void)
         mask = -(next < 3);
         D_803276D8 = next & mask;
         audioSlotsEnableAll();
-        func_8007D998();
+        frameSubmitFramebuffer();
     }
     if (D_80327B34 != -1) {
         soundStopSlot(D_80327B34);

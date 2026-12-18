@@ -6,7 +6,7 @@
 
 
 void audioForwardCall80079C20(s32 arg0) {
-    func_80079C20(arg0);
+    musicStartTrack(arg0);
 }
 
 int gameMusicStop(void) {

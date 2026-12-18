@@ -8,7 +8,7 @@ static u32 *delayMix(u32 *cmd, s16 gain, u32 source, u32 destination) {
     return cmd;
 }
 
-void *func_801210BC(DelayLine *line, s32 buffer, s32 count, s32 offset, Acmd *commands) {
+void *delayLinePull(DelayLine *line, s32 buffer, s32 count, s32 offset, Acmd *commands) {
     u32 *cmd;
     u32 input, output, previous = 0;
     u32 source = 0, destination = 0x140, swap;
@@ -59,5 +59,5 @@ void *func_801210BC(DelayLine *line, s32 buffer, s32 count, s32 offset, Acmd *co
     return cmd;
 }
 #else
-INCLUDE_ASM("span_1000", func_801210BC);
+INCLUDE_ASM("span_1000", delayLinePull);
 #endif

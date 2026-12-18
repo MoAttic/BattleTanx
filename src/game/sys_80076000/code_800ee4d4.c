@@ -56,7 +56,7 @@ s32 effectSpawnProfile41Pulse(void *source, u32 indexX, u32 yz) {
     effect->direction = 1;
     effect->base = effect->size;
     effect->countdown = 30;
-    func_80106D18((s32)effect, effect->position.x, effect->position.z, -50, 50, -50, 50, 0x400, 0);
+    spatialRecordInsert((s32)effect, effect->position.x, effect->position.z, -50, 50, -50, 50, 0x400, 0);
     return 1;
 }
 

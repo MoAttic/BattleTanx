@@ -53,7 +53,7 @@ void gameInitSubsystems(void) {
     D_auto_801B4AA4 = (s32 *)D_801C9190;
     gameAudioThreadStart();
     audioInitAfterSlotsEnable(5);
-    func_8007D4E8();
+    frameSystemInit();
     controllerSystemInit();
     if (D_auto_80000300 == 2) {
         videoSchedulerStart(3, 0x1E, 0x1E, 1, 2);

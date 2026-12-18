@@ -28,7 +28,7 @@ void effectSpawnKind10(s32 arg0, s32 x, s32 z, s32 arg3, s32 arg4, s32 arg5, s32
         effect->value1A = value80137900Get() == 0 ? 5 : 0;
         effect->value1C = 0;
         effect->value24 = arg8;
-        effect->value20 = func_80106D18(effect, x, z, arg3, arg4, arg5, arg6, 0xF85F, (u16)arg7);
+        effect->value20 = spatialRecordInsert(effect, x, z, arg3, arg4, arg5, arg6, 0xF85F, (u16)arg7);
     }
 }
 void effectKind10Explode(Unknown800ECC1C *effect) {
@@ -61,7 +61,7 @@ void effectKind10Explode(Unknown800ECC1C *effect) {
 #ifdef NON_MATCHING
 #include "game/contact_data.h"
 
-void func_800ECE4C(void *arg0, void *arg1, f32 *arg2, s32 *arg3) {
+void effectKind10HandleContact(void *arg0, void *arg1, f32 *arg2, s32 *arg3) {
     f32 otherBounds[8];
     f32 bounds[8];
     f32 sp28;
@@ -151,7 +151,7 @@ block_12:
                 var_a1 = 7;
             }
             effectSpawnKind26((Unknown800ED8C0 *) var_a0, var_a1);
-            func_80085B4C(0x13, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x14)));
+            soundSetVolumeByNearestPlayer(0x13, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x14)));
             (*(s16 *)((u8 *)(arg0) + 0x1A)) = 0;
             return;
         }
@@ -218,7 +218,7 @@ block_12:
                     var_a1_2 = 7;
                 }
                 effectSpawnKind26((Unknown800ED8C0 *) &sp88, var_a1_2);
-                func_80085B4C(0x13, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x14)));
+                soundSetVolumeByNearestPlayer(0x13, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x14)));
                 *arg3 = 5;
                 return;
             }
@@ -230,7 +230,7 @@ block_12:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800ECE4C);
+INCLUDE_ASM("span_1000", effectKind10HandleContact);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_records.h"
@@ -272,9 +272,9 @@ void effectKind10OnHitA(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Par
         angle = 0;
         if ((hasX | hasZ) != 0) {
             if (-dx < 0.0f) {
-                angle = -func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+                angle = -angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
             } else {
-                angle = func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+                angle = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
             }
         }
         if (effect->value24 != 0) {
@@ -324,9 +324,9 @@ void effectKind10OnHitB(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Par
         angle = 0;
         if ((hasX | hasZ) != 0) {
             if (-dx < 0.0f) {
-                angle = -func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+                angle = -angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
             } else {
-                angle = func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+                angle = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
             }
         }
         if (effect->value24 != 0) {
@@ -379,7 +379,7 @@ void effectKind10OnHitB(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Par
 void effectKind10Report(EffectKind10 *arg0, s32 arg1, u32 arg2, s32 arg3, PositionReport *arg4) {
     switch (arg2) {                                 /* irregular */
     case 0:
-        func_800ECE4C(arg0, arg1, arg3, arg4);
+        effectKind10HandleContact(arg0, arg1, arg3, arg4);
         return;
     case 2:
         if (arg0->hidden == 0) {
@@ -470,7 +470,7 @@ s32 objectAgeAtLeast(Obj80137A3C *arg0, u32 arg1) {
 
 
 s32 soundSetVolume100Return1(s32 arg0, s32 arg1) {
-    soundPlaySlotWithVolume(func_800796F0(arg1, 0), 0x64);
+    soundPlaySlotWithVolume(soundPlayEffectSlot(arg1, 0), 0x64);
     return 1;
 }
 

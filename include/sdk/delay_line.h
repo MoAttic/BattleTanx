@@ -39,7 +39,7 @@ void *audioLowPassBuildCommands(void *filter, s32 destination, s32 count, void *
 void *func_80120910(void *line, u32 address, s32 source, s32 count, void *commands);
 void *func_80120A98(void *line, u32 address, s32 destination, s32 count, void *commands);
 void *func_80120C24(void *line, DelayTap *tap, s32 destination, s32 count, void *commands);
-s32 func_80120E48(DelayLine *line, s32 parameter, s32 *value);
-void *func_801210BC(DelayLine *line, s32 buffer, s32 count, s32 offset, Acmd *commands);
+s32 delayLineSetParameter(DelayLine *line, s32 parameter, s32 *value);
+void *delayLinePull(DelayLine *line, s32 buffer, s32 count, s32 offset, Acmd *commands);
 
 #endif

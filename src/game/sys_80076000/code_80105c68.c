@@ -23,7 +23,7 @@ void textDrawLinesLeft(void *context, u8 *text, s32 lineCount, s32 lineHeight, s
                 step = len;
                 goto next_line;
             }
-            func_80106010(context, c);
+            textDrawGlyph(context, c);
             c = *p;
             len++;
             p++;

@@ -13,10 +13,10 @@ extern s32 D_auto_80327610, D_auto_80327674, D_auto_803276CC;
 extern u8 D_auto_B02E2CD0;
 
 void screenLoadImage7(void);
-void func_800CAA04(s32);
+void optionsScreenDraw(s32);
 void screenLoadImage3(void);
 void screenLoadImage8(void);
-void func_800CE554(void);
+void saveScreenDraw(void);
 void screenLoadImage5(void);
 void screenLoadImage9(void);
 

@@ -892,7 +892,7 @@ void effectBroadcastRadius(void *sender, PointZX *center, f32 radius, f32 damage
     range = (s32) radius;
     local.radius = range;
     hit = local.hits;
-    if (func_8010823C((s32) center->x, (s32) center->z, range, 0x40, hit, &local.count) & 0xFF) {
+    if (spatialCollectInRadius((s32) center->x, (s32) center->z, range, 0x40, hit, &local.count) & 0xFF) {
         i = 0;
         if (local.count > 0) {
             do {

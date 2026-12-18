@@ -6,7 +6,7 @@
 s32 soundStartWithVolumeB9C34(s32 arg0, s16 arg1) {
     s32 temp_v0;
 
-    temp_v0 = func_800796F0(arg0, 0);
+    temp_v0 = soundPlayEffectSlot(arg0, 0);
     soundSetVolume(temp_v0, (s32) arg1);
     return temp_v0;
 }
@@ -24,7 +24,7 @@ void menuValuesReset800B9C80(void) {
 #include "game/menu_timing.h"
 #include "game/cart_boot.h"
 
-void func_800B9C9C(void) {
+void legalScreenUpdateState(void) {
     u32 temp_s0;
     u64 temp_ret_10;
     u64 temp_ret_12;
@@ -42,7 +42,7 @@ void func_800B9C9C(void) {
 
     temp_s0 = (u32)&D_auto_B0554D00 - (u32)&D_auto_B0533870;
     cartDmaRead(&D_auto_B0533870, D_803DA800, temp_s0);
-    func_800F4F60(temp_s0, D_803DA800, 0x3A980U, D_803275F4);
+    arithDecompressBlock(temp_s0, D_803DA800, 0x3A980U, D_803275F4);
     fontInitTable(1U);
     D_80327C10 = 0;
     D_80327C0F = 0;
@@ -134,7 +134,7 @@ void func_800B9C9C(void) {
 #include "game/mapped_data.h"
 #include "shared/bt_menu_render.h"
 
-void func_800BA764(void) {
+void legalScreenDrawState1(void) {
     u32 *offsets = (u32 *)D_803275F4;
     u8 *palette = D_803275F4 + offsets[1];
 
@@ -142,14 +142,14 @@ void func_800BA764(void) {
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
     gDPLoadTLUT_pal256(D_803276D4++, palette);
-    func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073410, D_80073410);
+    gfxDrawTextureTileScaled(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073410, D_80073410);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
     textSetPosition(0, 0x96);
     textDrawLinesCentered(&D_803276D4, &D_80132FE0, 3, 0xC, 0, 0x140);
 }
 
-void func_800BA960(void) {
+void legalScreenDrawState2(void) {
     u32 *offsets = (u32 *)D_803275F4;
     u8 *palette = D_803275F4 + offsets[2];
 
@@ -157,14 +157,14 @@ void func_800BA960(void) {
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
     gDPLoadTLUT_pal256(D_803276D4++, palette);
-    func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073414, D_80073414);
+    gfxDrawTextureTileScaled(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073414, D_80073414);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
     textSetPosition(0, 0x96);
     textDrawLinesCentered(&D_803276D4, &D_80133030, 2, 0xC, 0, 0x140);
 }
 
-void func_800BAB5C(void) {
+void legalScreenDrawState3(void) {
     u32 *offsets = (u32 *)D_803275F4;
     u8 *palette = D_803275F4 + offsets[3];
 
@@ -172,14 +172,14 @@ void func_800BAB5C(void) {
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
     gDPLoadTLUT_pal256(D_803276D4++, palette);
-    func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073418, D_80073418);
+    gfxDrawTextureTileScaled(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073418, D_80073418);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
     textSetPosition(0, 0x96);
     textDrawLinesCentered(&D_803276D4, &D_80133070, 3, 0xC, 0, 0x140);
 }
 
-void func_800BAD58(void) {
+void legalScreenDrawState5(void) {
     s32 *var_a1;
     s32 var_a2;
     f32 temp_f20;
@@ -213,7 +213,7 @@ void func_800BAD58(void) {
     temp_v0[9].words.w0 = 0xE7000000;
     temp_v0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x10)) + D_803275F4);
     temp_v0[9].words.w1 = 0;
-    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x10)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x10)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
     temp_v0_2 = D_803276D4;
     temp_v0_2[0].words.w0 = 0xFA000101;
     temp_v0_2[0].words.w1 = (s32) (D_80327BBD | ~0xFF);
@@ -230,7 +230,7 @@ void func_800BAD58(void) {
     temp_v0_2[6].words.w1 = 0;
     temp_v0_2[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x14)) + D_803275F4);
     D_803276D4 = temp_v0_2 + 7;
-    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x14)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x14)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
     temp_v0_3 = D_803276D4;
     temp_v0_3[0].words.w0 = 0xFA000101;
     temp_v0_3[0].words.w1 = (s32) (D_80327BBE | ~0xFF);
@@ -247,7 +247,7 @@ void func_800BAD58(void) {
     temp_v0_3[6].words.w1 = 0;
     temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x18)) + D_803275F4);
     D_803276D4 = temp_v0_3 + 7;
-    func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x18)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x18)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     textSetPosition(0, 0x96);
@@ -269,7 +269,7 @@ block_12:
     }
 }
 
-void func_800BB254(void) {
+void legalScreenDrawState7(void) {
     u32 *offsets = (u32 *)D_803275F4;
     u8 *palette = D_803275F4 + offsets[7];
 
@@ -277,14 +277,14 @@ void func_800BB254(void) {
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
     gDPLoadTLUT_pal256(D_803276D4++, palette);
-    func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073420, D_80073420);
+    gfxDrawTextureTileScaled(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073420, D_80073420);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
     textSetPosition(0, 0x96);
     textDrawLinesCentered(&D_803276D4, &D_80133298, 3, 0xC, 0, 0x140);
 }
 
-void func_800BB450(void) {
+void legalScreenDrawState9(void) {
     Gfx *temp_v0;
     s32 var_a2;
     u8 *var_a1;
@@ -320,7 +320,7 @@ void func_800BB450(void) {
     D_803276D4 = temp_v0 + 0x40;
     D_803276D4 = temp_v0 + 0x48;
     D_803276D4 = temp_v0 + 0x50;
-    func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x20))] + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073424, D_80073424);
+    gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x20))] + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073424, D_80073424);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     textSetPosition(0, 0x96);
@@ -340,7 +340,7 @@ block_5:
 
 #include "game/menu_timing.h"
 s32 soundPlayAtVolumeA(s32, s32);
-void func_800BB69C(f32 arg0) {
+void legalScreenDrawFrame(f32 arg0) {
     Gfx *temp_v0;
     f32 temp_f2;
     f32 var_f2;
@@ -359,7 +359,7 @@ void func_800BB69C(f32 arg0) {
     u64 temp_ret_6;
     u64 temp_s2;
 
-    func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
+    gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
     temp_v0 = D_803276D4;
     D_803276D4 = temp_v0 + 8;
     temp_v0->words.w0 = 0xE7000000;
@@ -439,8 +439,8 @@ void func_800BB69C(f32 arg0) {
                 gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
                 textSetColor(0xC8, 0xC8, 0xC8, (s32) D_80327B51);
                 textSetPosition(0, 0x46);
-                func_80105A50(&D_803276D4, &D_80073400, 0, 0x140);
-                func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327B78);
+                textDrawStringCentered(&D_803276D4, &D_80073400, 0, 0x140);
+                gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327B78);
                 return;
             }
             goto block_38;
@@ -462,7 +462,7 @@ block_38:
                 if ((u8) D_80327C10 != 0) {
                     goto block_44;
                 }
-                func_800BA764();
+                legalScreenDrawState1();
                 return;
             }
             goto block_45;
@@ -481,7 +481,7 @@ block_45:
                 if ((u8) D_80327C10 != 0) {
                     goto block_51;
                 }
-                func_800BA960();
+                legalScreenDrawState2();
                 return;
             }
             goto block_52;
@@ -500,7 +500,7 @@ block_52:
                 if ((u8) D_80327C10 != 0) {
                     goto block_58;
                 }
-                func_800BAB5C();
+                legalScreenDrawState3();
                 return;
             }
             goto block_59;
@@ -535,7 +535,7 @@ block_89:
                     D_80327BB8 = 2;
                     D_80327BBE = 0xFF;
                 }
-                func_800BAD58();
+                legalScreenDrawState5();
                 return;
             }
             goto block_66;
@@ -562,7 +562,7 @@ block_66:
                 if ((u8) D_80327C10 != 0) {
                     goto block_87;
                 }
-                func_800BB254();
+                legalScreenDrawState7();
                 return;
             }
             goto block_88;
@@ -583,7 +583,7 @@ block_88:
                 if (((u32) D_80327BF0 < temp_s2) || ((temp_s2 == D_80327BF0) && ((u32) D_auto_80327BF4 < temp_s3))) {
                     D_80327C0C = 0xFF;
                 }
-                func_800BB450();
+                legalScreenDrawState9();
             } else {
                 goto block_96;
             }
@@ -597,12 +597,12 @@ block_96:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800B9C9C);
-INCLUDE_ASM("span_1000", func_800BA764);
-INCLUDE_ASM("span_1000", func_800BA960);
-INCLUDE_ASM("span_1000", func_800BAB5C);
-INCLUDE_ASM("span_1000", func_800BAD58);
-INCLUDE_ASM("span_1000", func_800BB254);
-INCLUDE_ASM("span_1000", func_800BB450);
-INCLUDE_ASM("span_1000", func_800BB69C);
+INCLUDE_ASM("span_1000", legalScreenUpdateState);
+INCLUDE_ASM("span_1000", legalScreenDrawState1);
+INCLUDE_ASM("span_1000", legalScreenDrawState2);
+INCLUDE_ASM("span_1000", legalScreenDrawState3);
+INCLUDE_ASM("span_1000", legalScreenDrawState5);
+INCLUDE_ASM("span_1000", legalScreenDrawState7);
+INCLUDE_ASM("span_1000", legalScreenDrawState9);
+INCLUDE_ASM("span_1000", legalScreenDrawFrame);
 #endif

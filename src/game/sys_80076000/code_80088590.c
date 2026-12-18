@@ -48,7 +48,7 @@ s32 stringBuffer802D5BA0Clear();
 s32 effectSpawnKind1F(s32, s32, s16);
 s32 effectSpawnKind1C(s32, u16, s32, s32, s32, s32);
 
-void func_80088670(void *arg0, s32 arg1, s32 arg2) {
+void sceneSpawnStageEffects(void *arg0, s32 arg1, s32 arg2) {
     struct {
         s32 sp28;
         s32 sp2C;
@@ -170,7 +170,7 @@ block_17:
                                     local.sp28 = (*(s32 *)((u8 *)(temp_s0) + 0x10));
                                     temp_s0_2 = (*(u8 *)((u8 *)(temp_s0) + 2));
                                     var_a1 = effectKindRandomize(temp_s0_2);
-                                func_800911A0(&local.sp28, var_a1, 0, -1);
+                                pickupEffectSpawn(&local.sp28, var_a1, 0, -1);
                                 }
                             }
                         }
@@ -194,7 +194,7 @@ block_17:
                                 if (gameStateModeIs3To6() == 0) {
                                     var_v1 = (*(u8 *)((u8 *)(temp_s0) + 5)) & 1;
                                 }
-                                func_800A1408(temp_s2 & 0xFF, (s32) temp_s1, temp_s3, (*(u16 *)((u8 *)(temp_s0) + 0x14)), (PointZX *) &local.sp4E8, (PointZX *) &local.sp4E8, 0, var_v1, 0);
+                                effectSpawnKind1B(temp_s2 & 0xFF, (s32) temp_s1, temp_s3, (*(u16 *)((u8 *)(temp_s0) + 0x14)), (PointZX *) &local.sp4E8, (PointZX *) &local.sp4E8, 0, var_v1, 0);
                             }
                         }
                         break;
@@ -237,7 +237,7 @@ loop_55:
                             local.sp28 = (*(s32 *)((u8 *)(temp_v1_4) + 0));
                             (*(s32 *)((u8 *)(temp_v1_4) + 8)) = var_s4_4;
                             var_a1_2 = effectKindRandomize(var_s4_4);
-                            func_800911A0(&local.sp28, (u8) var_a1_2, 0, -1);
+                            pickupEffectSpawn(&local.sp28, (u8) var_a1_2, 0, -1);
                             var_s1 += 1;
                         } while (var_s1 < (*(s32 *)((u8 *)(var_s2) + 0x284)));
                     }
@@ -439,7 +439,7 @@ s32 func_80088CF0(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, u32 arg4, void *arg5, 
         local.spFC = temp_v1;
         cartDmaRead(temp_a0, arg1, ((((u8 **)&D_auto_80125A6C)[temp_s0] - temp_a0) + 7) & ~7);
         var_v0 = -1;
-        if (func_800F4F60(((u8 **)&D_auto_80125A6C)[temp_s0] - ((u8 **)&D_80125A68)[temp_s0], arg1, arg4, arg3) >= 0) {
+        if (arithDecompressBlock(((u8 **)&D_auto_80125A6C)[temp_s0] - ((u8 **)&D_80125A68)[temp_s0], arg1, arg4, arg3) >= 0) {
             (*(u8 **)((u8 *)(arg5) + 0x24)) = arg3;
             (*(u8 **)((u8 *)(arg5) + 0)) = &arg3[(*(s32 *)((u8 *)(arg3) + 0))];
             (*(u8 **)((u8 *)(arg5) + 4)) = &arg3[(*(s32 *)((u8 *)(arg3) + 4))];
@@ -469,7 +469,7 @@ block_7:
             value80125854Set(var_a0);
             sceneSwapPlayerTextures(arg5, 0, arg7);
             osGetTime();
-            temp_v0_2 = func_8008785C(arg5, 0);
+            temp_v0_2 = sceneLoadResourceLayout(arg5, 0);
             var_v0 = -1;
             if (temp_v0_2 >= 0) {
                 osGetTime();
@@ -716,7 +716,7 @@ block_77:
                                         temp_v1_14 = var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568));
                                         *temp_v1_14 &= 0xF0;
                                         temp_a0_3 = var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568));
-                                        *temp_a0_3 |= func_8007D1F8(local.sp11C, D_801260A4[(u32) ((*(u8 *)((u8 *)(temp_s1) + 0)) & 0xC) >> 2]);
+                                        *temp_a0_3 |= settingsGetSelectionValue(local.sp11C, D_801260A4[(u32) ((*(u8 *)((u8 *)(temp_s1) + 0)) & 0xC) >> 2]);
                                     }
                                     if (gameModeGet() >= 3) {
                                         temp_v0_10 = (*(s32 *)((u8 *)((var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568)))) + 4));
@@ -744,7 +744,7 @@ block_77:
                                         (*(f32 *)((u8 *)((arg1 + ((*(u8 *)((u8 *)(temp_s1) + 2)) * 0x14))) + 0xD4)) = (f32) (*(f32 *)((u8 *)(temp_s1) + 0x10));
                                         break;
                                     case 3:
-                                        func_800EF984((*(f32 *)((u8 *)(temp_s1) + 0xC)), (*(f32 *)((u8 *)(temp_s1) + 0x10)), local.sp114, (*(u16 *)((u8 *)(temp_s1) + 0x14)), 0xEA, (s32) (*(u8 *)((u8 *)(temp_s1) + 2)));
+                                        effectSpawnKind06((*(f32 *)((u8 *)(temp_s1) + 0xC)), (*(f32 *)((u8 *)(temp_s1) + 0x10)), local.sp114, (*(u16 *)((u8 *)(temp_s1) + 0x14)), 0xEA, (s32) (*(u8 *)((u8 *)(temp_s1) + 2)));
                                         break;
                                     case 1:
                                         var_a1 = (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC));
@@ -754,7 +754,7 @@ block_93:
                                         var_a2_7 = (s32) (*(f32 *)((u8 *)(temp_s1) + 0x10));
                                         var_a3_6 = (s16) (s32) var_f0_2;
 block_94:
-                                        func_80106D18(var_a0_3, var_a1, var_a2_7, (s32) var_a3_6, (s32) (*(u16 *)((u8 *)(temp_s1) + 0x14)));
+                                        spatialRecordInsert(var_a0_3, var_a1, var_a2_7, (s32) var_a3_6, (s32) (*(u16 *)((u8 *)(temp_s1) + 0x14)));
                                         break;
                                     case 30:
                                         var_a3_6 = (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 4));
@@ -1004,7 +1004,7 @@ block_138:
                         if (var_a0_4 < 0) {
                             var_a0_4 += 7;
                         }
-                        func_80086DC0((*(s32 *)((u8 *)(arg1) + 0x580)) + ((var_a0_4 >> 3) * 8), D_auto_80125C30);
+                        displayListScaleVertexColors((*(s32 *)((u8 *)(arg1) + 0x580)) + ((var_a0_4 >> 3) * 8), D_auto_80125C30);
                         var_fp_8 += 1;
                         var_s0_3 += 0x10;
                     } while (var_fp_8 < (*(s32 *)((u8 *)(local.spFC) + 0xA374)));
@@ -1012,7 +1012,7 @@ block_138:
                 if (gameStateModeIs3To6() == 0) {
                     meshDisableKinds9To14();
                 }
-                func_80088670(arg5, 0, (s32)arg1);
+                sceneSpawnStageEffects(arg5, 0, (s32)arg1);
                 effectWalkLists();
                 if (D_auto_8013576B || D_auto_80135771) {
                     effectSpawnKind20(0, 0, 0, 0, 0, 0, 60, 2);
@@ -1034,6 +1034,6 @@ block_10:
     return -1;
 }
 #else
-INCLUDE_ASM("span_1000", func_80088670);
+INCLUDE_ASM("span_1000", sceneSpawnStageEffects);
 INCLUDE_ASM("span_1000", func_80088CF0);
 #endif

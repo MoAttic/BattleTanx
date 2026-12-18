@@ -9,7 +9,7 @@
 #include "game/video_fade.h"
 
 #ifdef NON_MATCHING
-u16 *func_8007D998(void) {
+u16 *frameSubmitFramebuffer(void) {
     void *sp10;
     void *sp14;
     void *sp18;
@@ -29,7 +29,7 @@ u16 *func_8007D998(void) {
     sp10 = temp_v1;
     sp14 = D_801257C8 + 0xD8;
     sp18 = (*(void **)((u8 *)(sp10) + 0));
-    sp18 = func_8007DC5C(sp10, sp18);
+    sp18 = frameBuildFillCommands(sp10, sp18);
     temp_v1_2 = (*(void **)((u8 *)(sp14) + 0));
     (*(void **)((u8 *)(sp14) + 0)) = (void *) (temp_v1_2 + 8);
     sp20 = temp_v1_2;
@@ -69,9 +69,9 @@ u16 *func_8007D998(void) {
     sp20 = temp_v0_3;
     (*(s32 *)((u8 *)(temp_v0_3) + 0)) = 0x06000000;
     (*(s32 *)((u8 *)(temp_v0_3) + 4)) = (s32) (*(s32 *)((u8 *)(sp10) + 0xC));
-    sp18 = func_8007E320(sp10, sp18);
+    sp18 = frameFinishAndSendTask(sp10, sp18);
     return framebuffer;
 }
 #else
-INCLUDE_ASM("span_1000", func_8007D998);
+INCLUDE_ASM("span_1000", frameSubmitFramebuffer);
 #endif

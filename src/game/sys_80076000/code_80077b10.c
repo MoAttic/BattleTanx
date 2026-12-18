@@ -9,7 +9,7 @@
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
 #include "span_1000/code_80078e30.h"
-void func_80077B10(QueryObject *arg0, s32 arg1, QueryResult *arg2, s32 arg3) {
+void queryObjectInit(QueryObject *arg0, s32 arg1, QueryResult *arg2, s32 arg3) {
     f32 sp30[16];
     struct {
         s32 sp28;
@@ -40,10 +40,10 @@ void func_80077B10(QueryObject *arg0, s32 arg1, QueryResult *arg2, s32 arg3) {
     (*(f32 *)((u8 *)(arg0) + 0x40)) = temp_f20;
     (*(s32 *)((u8 *)(arg0) + 0x44)) = 0;
     (*(s16 *)((u8 *)(arg0) + 0x8C)) = 0;
-    func_80113460(arg0 + 0x48, (*(s32 *)((u8 *)(arg0) + 0x30)), (*(s32 *)((u8 *)(arg0) + 0x34)), (*(s32 *)((u8 *)(arg0) + 0x38)), (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x28)), (*(f32 *)((u8 *)(arg0) + 0x2C)), (*(s32 *)((u8 *)(arg0) + 0x3C)), (*(f32 *)((u8 *)(arg0) + 0x40)), (*(s32 *)((u8 *)(arg0) + 0x44)));
+    matrixBuildLookAt(arg0 + 0x48, (*(s32 *)((u8 *)(arg0) + 0x30)), (*(s32 *)((u8 *)(arg0) + 0x34)), (*(s32 *)((u8 *)(arg0) + 0x38)), (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x28)), (*(f32 *)((u8 *)(arg0) + 0x2C)), (*(s32 *)((u8 *)(arg0) + 0x3C)), (*(f32 *)((u8 *)(arg0) + 0x40)), (*(s32 *)((u8 *)(arg0) + 0x44)));
 }
 
-void func_80077C78(void *sender, Vec3f *target, Vec3f *result, f32 *start, f32 *fraction) {
+void queryRayBlocked(void *sender, Vec3f *target, Vec3f *result, f32 *start, f32 *fraction) {
     struct {
         u32 owner;
         Vec3f position;
@@ -57,7 +57,7 @@ void func_80077C78(void *sender, Vec3f *target, Vec3f *result, f32 *start, f32 *
 
     end[0] = target->z;
     end[1] = target->x;
-    if (func_8010874C(start, end, 1, &hit, -1)) {
+    if (spatialRayCast(start, end, 1, &hit, -1)) {
         if (hit.owner < 4) {
             blocked = 1;
         } else {
@@ -230,7 +230,7 @@ s32 func_80077E94(void *camera) {
         }
         local.spE4 = sp30[12];
         local.spE0 = sp30[14];
-        func_80077C78(camera, &local.spD0, temp_s2, &local.spE0, &local.sp118);
+        queryRayBlocked(camera, &local.spD0, temp_s2, &local.spE0, &local.sp118);
         (*(f32 *)((u8 *)(camera) + 0x20)) = (f32) ((*(f32 *)((u8 *)(camera) + 0x20)) * local.sp118);
         (*(f32 *)((u8 *)(camera) + 0x30)) = (f32) (local.spE4 + (((*(f32 *)((u8 *)(camera) + 0x30)) - local.spE4) * D_auto_800710A8));
         temp_f12 = local.spE0 + ((temp_s2[2] - local.spE0) * D_auto_800710A8);
@@ -242,9 +242,9 @@ s32 func_80077E94(void *camera) {
             temp_f22_2 = temp_f22 / temp_f4_2;
             temp_f20_3 = temp_f20_2 / temp_f4_2;
             if (temp_f22_2 < 0.0f) {
-                var_s0 = -func_800F3BE4(temp_f20_3);
+                var_s0 = -angleFromRadiansLookup(temp_f20_3);
             } else {
-                var_s0 = func_800F3BE4(temp_f20_3);
+                var_s0 = angleFromRadiansLookup(temp_f20_3);
             }
             (*(f32 *)((u8 *)(camera) + 0x3C)) = (f32) (-temp_f20_3 * angleSin(((*(u16 *)((u8 *)(camera) + 0x8C)) + var_s0) & 0xFFFF));
             (*(f32 *)((u8 *)(temp_s3) + 8)) = (f32) (temp_f22_2 * angleSin(((*(u16 *)((u8 *)(camera) + 0x8C)) + var_s0) & 0xFFFF));
@@ -275,7 +275,7 @@ block_22:
                 matrixRotateVectorArray((f32 (*)[4])sp30, (f32 *)&local.spE8, temp_s3);
             }
         }
-        func_80113460(camera + 0x48, (*(f32 *)((u8 *)(camera) + 0x30)), temp_s2[1], temp_s2[2], (*(f32 *)((u8 *)(camera) + 0x24)), temp_s4[1], temp_s4[2], (*(f32 *)((u8 *)(camera) + 0x3C)), (*(f32 *)((u8 *)(temp_s3) + 4)), (*(f32 *)((u8 *)(temp_s3) + 8)));
+        matrixBuildLookAt(camera + 0x48, (*(f32 *)((u8 *)(camera) + 0x30)), temp_s2[1], temp_s2[2], (*(f32 *)((u8 *)(camera) + 0x24)), temp_s4[1], temp_s4[2], (*(f32 *)((u8 *)(camera) + 0x3C)), (*(f32 *)((u8 *)(temp_s3) + 4)), (*(f32 *)((u8 *)(temp_s3) + 8)));
     }
     var_v0 = 0xF;
     if ((*(s32 *)((u8 *)(camera) + 0x90)) != -1) {
@@ -312,8 +312,8 @@ block_22:
     return var_v0;
 }
 #else
-INCLUDE_ASM("span_1000", func_80077B10);
-INCLUDE_ASM("span_1000", func_80077C78);
+INCLUDE_ASM("span_1000", queryObjectInit);
+INCLUDE_ASM("span_1000", queryRayBlocked);
 INCLUDE_ASM("span_1000", func_80077E94);
 #endif
 #include "game/sys_80076000.h"
@@ -353,7 +353,7 @@ void planePointFromBasis(Unknown800786F4Raw2 *arg0, Unknown800786F4Raw1 *arg1, f
     (arg4->value08) = (f32) ((arg1->value08) + (arg2 * (arg0->value68)) + (arg3 * (arg0->value6C)));
 }
 void cameraSetLookAt(Unknown80078764 *camera, f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ) {
-    func_80113460(camera->value48, eyeX, eyeY, eyeZ, atX, atY, atZ, 0.0f, D_800710B4, 0.0f);
+    matrixBuildLookAt(camera->value48, eyeX, eyeY, eyeZ, atX, atY, atZ, 0.0f, D_800710B4, 0.0f);
     camera->value88 = 0;
     camera->value30 = eyeX;
     camera->value34 = eyeY;
@@ -513,7 +513,7 @@ block_20:
         temp_f14 = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * angleCos((*(u16 *)((u8 *)(arg0) + 0xE))));
         local.sp18 = temp_f14;
         if (pointInsideBounds(local.sp1C, temp_f14) != 0) {
-            if (func_8010874C(arg0 + 0x10, &local.sp18, 1, &local.sp20, -1) != 0) {
+            if (spatialRayCast(arg0 + 0x10, &local.sp18, 1, &local.sp20, -1) != 0) {
                 if (local.sp20 >= 4U) {
                     local.sp58 = (*(s32 *)((u8 *)(&D_80071074) + 0));
                     local.sp5C = (*(s32 *)((u8 *)(&D_80071074) + 4));

@@ -41,7 +41,7 @@ void objectReleaseChild(Obj80137A3C *arg0, s32 *arg1) {
 
     temp_a0 = arg0->unk20;
     if (temp_a0 != 0) {
-        func_80107170(temp_a0);
+        spatialRecordRemove(temp_a0);
     }
     *arg1 = 2;
 }
@@ -202,14 +202,14 @@ void func_800A0930(ShotEffect *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 if (var_f0 != var_f0) {
                     var_f0 = sqrtf(temp_f2_2);
                 }
-                var_a1 = -func_800F3BE4(-temp_f12 / var_f0);
+                var_a1 = -angleFromRadiansLookup(-temp_f12 / var_f0);
             } else {
                 temp_f2_3 = temp_f2 + (temp_f12 * temp_f12);
                 var_f0_2 = sqrtf(temp_f2_3);
                 if (var_f0_2 != var_f0_2) {
                     var_f0_2 = sqrtf(temp_f2_3);
                 }
-                var_a1 = func_800F3BE4(-temp_f12 / var_f0_2);
+                var_a1 = angleFromRadiansLookup(-temp_f12 / var_f0_2);
             }
         }
         temp_v1 = arg0->kind;

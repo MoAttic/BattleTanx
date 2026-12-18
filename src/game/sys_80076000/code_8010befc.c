@@ -130,7 +130,7 @@ block_25:
         temp_s6 = obj + 0x10;
         temp_s7 = gameModeGet();
         if ((*(u8 *)((u8 *)(obj) + 0x30)) != 3) {
-            func_800AA3D0(1);
+            menuAppendBackgroundList(1);
             if (obj->value0C != 0) {
                 var_f22 = D_auto_80075584;
                 textureLoadTileFromTable(0U, (u16) (*(u8 *)((u8 *)(obj) + 0x3C)), 0);
@@ -251,7 +251,7 @@ void func_8010C450(void *obj) {
     void *temp_v0_8;
     void *temp_v0_9;
 
-    func_800AA3D0(1);
+    menuAppendBackgroundList(1);
     textureLoadTileFromTable(2U, (u16) (*(u8 *)((u8 *)(obj) + 0x3C)), 0);
     textureLoadTileFromTable(2U, (u16) (*(u8 *)((u8 *)(obj) + 0x3D)), 1);
     gfxAppendSlotMatrixList1(2);

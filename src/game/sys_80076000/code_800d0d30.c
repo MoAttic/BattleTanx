@@ -12,16 +12,16 @@ void screenLoadImage4(void) {
     fontInitTable(1U);
     temp_s0 = &D_auto_B04B39B0 - &D_auto_B04B3280;
     cartDmaRead(&D_auto_B04B3280, D_803DA800, temp_s0);
-    func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
+    arithDecompressBlock(temp_s0, D_803DA800, 0x25800U, D_803275F4);
     D_auto_80328280 = 0;
 }
 #ifdef NON_MATCHING
 #include "shared/bt_menu_render.h"
 
-void func_800D0DAC(void) {
+void imageScreen4Draw(void) {
     Gfx *temp_t5;
 
-    func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
+    gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
     temp_t5 = D_803276D4;
     D_803276D4 = temp_t5 + 8;
     temp_t5[7].words.w1 = 0xC00;
@@ -63,47 +63,47 @@ void func_800D0DAC(void) {
         temp_t5[16].words.w1 = 0;
         D_803276D4 = temp_t5 + 17;
         temp_t5[11].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4);
-        func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4 + 0x200, 2, 1, 0xB4, 0x3E, 0x20, 0x20, 0x46, 0x59, 0xB4, 0x3E, 0, 0, D_80073C70, D_80073C70);
+        gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4 + 0x200, 2, 1, 0xB4, 0x3E, 0x20, 0x20, 0x46, 0x59, 0xB4, 0x3E, 0, 0, D_80073C70, D_80073C70);
         return;
     }
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     tableSelectIndex(1);
     textSetPosition(0x1E, 0x73);
-    func_80105A50(&D_803276D4, &D_80134E80, 0, 0x140);
+    textDrawStringCentered(&D_803276D4, &D_80134E80, 0, 0x140);
     textSetPosition(0x1E, 0x7F);
-    func_80105A50(&D_803276D4, &D_auto_80134E8C, 0, 0x140);
+    textDrawStringCentered(&D_803276D4, &D_auto_80134E8C, 0, 0x140);
     textSetPosition(0x1E, 0x8B);
-    func_80105A50(&D_803276D4, &D_auto_80134EB8, 0, 0x140);
+    textDrawStringCentered(&D_803276D4, &D_auto_80134EB8, 0, 0x140);
     textSetPosition(0x1E, 0x97);
-    func_80105A50(&D_803276D4, &D_auto_80134EE4, 0, 0x140);
+    textDrawStringCentered(&D_803276D4, &D_auto_80134EE4, 0, 0x140);
     textSetPosition(0x1E, 0xA3);
-    func_80105A50(&D_803276D4, &D_80134F10, 0, 0x140);
+    textDrawStringCentered(&D_803276D4, &D_80134F10, 0, 0x140);
     textSetPosition(0x1E, 0xAF);
-    func_80105A50(&D_803276D4, &D_auto_80134F3C, 0, 0x140);
+    textDrawStringCentered(&D_803276D4, &D_auto_80134F3C, 0, 0x140);
     textSetPosition(0x1E, 0xBB);
-    func_80105A50(&D_803276D4, &D_80134F6C, 0, 0x140);
+    textDrawStringCentered(&D_803276D4, &D_80134F6C, 0, 0x140);
     textSetPosition(0x1E, 0xC7);
-    func_80105A50(&D_803276D4, &D_80134F9C, 0, 0x140);
+    textDrawStringCentered(&D_803276D4, &D_80134F9C, 0, 0x140);
 }
 
-s32 func_800D11B0(void) {
+s32 imageScreen4Run(void) {
     u64 start = osGetTime();
     u64 elapsed;
     Gfx *list;
 
     screenLoadImage4();
-    func_800796F0(0x30, 0);
+    soundPlayEffectSlot(0x30, 0);
     do {
         frameInitTarget();
         list = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
         D_803276D4 = list;
-        func_800D0DAC();
+        imageScreen4Draw();
         gSPEndDisplayList(D_803276D4++);
         frameCallList0(list);
         D_803276D8 = (D_803276D8 + 1) % 3;
         audioSlotsEnableAll();
-        func_8007D998();
+        frameSubmitFramebuffer();
         elapsed = (osGetTime() - start) * 1000000 / D_80145DA0;
         if (elapsed > 2000000) {
             D_auto_80328280 = 1;
@@ -112,7 +112,7 @@ s32 func_800D11B0(void) {
     return 1;
 }
 #else
-INCLUDE_ASM("span_1000", func_800D0DAC);
-INCLUDE_ASM("span_1000", func_800D11B0);
+INCLUDE_ASM("span_1000", imageScreen4Draw);
+INCLUDE_ASM("span_1000", imageScreen4Run);
 #endif
 INCLUDE_DATA("span_1000", D_800D1404);

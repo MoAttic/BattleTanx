@@ -39,7 +39,7 @@ void audioPlayerCallForwardA8EF8(int a, int b) {
 #ifdef NON_MATCHING
 #include "game/view_input.h"
 
-s32 func_80096920(s32 player, s32 ignoreCButtons) {
+s32 menuRepeatUpdate(s32 player, s32 ignoreCButtons) {
     s32 index = D_802E17A8[player];
     ButtonBinding *current = &D_802E17D8[index];
     ButtonBinding *previous = &D_802E17B8[index];
@@ -160,7 +160,7 @@ block_21:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80096920);
+INCLUDE_ASM("span_1000", menuRepeatUpdate);
 INCLUDE_ASM("span_1000", func_80096D04);
 #endif
 INCLUDE_DATA("span_1000", D_80096E74);

@@ -101,9 +101,9 @@ void effectGateHandleHitA(EffectKind21 *effect, void *sender, void *input, void 
     if ((dx != 0.0f) | (dz != 0.0f)) {
         effect->flags |= 8;
         if (-dx < 0.0f) {
-            effect->heading = -func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+            effect->heading = -angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
         } else {
-            effect->heading = func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+            effect->heading = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
         }
     }
     releaseGate(effect);
@@ -123,9 +123,9 @@ void effectGateHandleHitB(EffectKind21 *effect, void *sender, void *input) {
     if ((dx != 0.0f) | (dz != 0.0f)) {
         effect->flags |= 8;
         if (-dx < 0.0f) {
-            effect->heading = -func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+            effect->heading = -angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
         } else {
-            effect->heading = func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+            effect->heading = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
         }
     }
     releaseGate(effect);
@@ -168,7 +168,7 @@ void effectTickSoundTimer(EffectKind0C *effect, s32 *state)
     if (remaining <= 0.0f) {
         sound = effect->sound;
         if (sound != -1) {
-            func_800796F0(sound, 0);
+            soundPlayEffectSlot(sound, 0);
         }
         *state = 2;
     }
@@ -182,7 +182,7 @@ typedef struct BeamSegment {
     f32 length;
 } BeamSegment;
 
-void func_8008463C(s32, s32, s32, s32, s32, void *, s32);
+void sceneQueueQuadForVisibleViews(s32, s32, s32, s32, s32, void *, s32);
 
 void func_800F0E4C(BeamSegment *effect) {
     EffectMatrix16 matrix = D_80074D28;
@@ -200,7 +200,7 @@ void func_800F0E4C(BeamSegment *effect) {
     corners[0][1] = corners[1][1] = effect->position.x;
     corners[2][1] = corners[3][1] = effect->position.x + angleSin(effect->angle) * effect->length;
     corners[1][0] = corners[2][0] = effect->position.z + angleCos(effect->angle) * effect->length;
-    func_8008463C((s32)scene, D_auto_802D5A44, (s32)&rotated, 3, 0, corners, 4);
+    sceneQueueQuadForVisibleViews((s32)scene, D_auto_802D5A44, (s32)&rotated, 3, 0, corners, 4);
 }
 
 void func_80093D50(void *, f32, f32, s32, s32);
@@ -270,7 +270,7 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
     local.sp8C = &local.sp68;
     local.sp28 = temp_f2;
     do {
-        var_s5 = func_8010874C(&local.sp20, &local.sp28, 4, &hit.object, arg6);
+        var_s5 = spatialRayCast(&local.sp20, &local.sp28, 4, &hit.object, arg6);
         if (var_s5 != 0) {
             if (hit.object < 4U) {
                 var_s3 = 1;
@@ -343,9 +343,9 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
         local.sp28 = hit.z;
         if (arg5 >= 0x11) {
             if (hit.normalZ < 0.0f) {
-                var_s7 = -func_800F3BE4(hit.normalX);
+                var_s7 = -angleFromRadiansLookup(hit.normalX);
             } else {
-                var_s7 = func_800F3BE4(hit.normalX);
+                var_s7 = angleFromRadiansLookup(hit.normalX);
             }
             temp_s4 = arg2 & 0xFF;
             temp_s0_2 = ((var_s7 + (randomNext() & 0x1FFF)) - 0x1000) & 0xFFFF;
@@ -464,7 +464,7 @@ void func_800F1708(EffectKind23 *effect) {
     color[1] = ((u32)effect->red << 24) | ((u32)effect->green << 16) |
                ((u32)effect->blue << 8) | 255;
     region = sceneSphereVisibleMask((Unknown8008488CPart1 *)scene, effect->position.x, effect->position.z, 1.0f);
-    func_80082AA8(scene, D_auto_802D5A44, &matrix, 3, 0, region, color, 1, &D_80125808);
+    sceneQueueModelPartsMasked(scene, D_auto_802D5A44, &matrix, 3, 0, region, color, 1, &D_80125808);
 }
 
 void func_800F195C(f32 *origin, f32 *position, s32 arg2, s32 arg3, u8 byte0, u8 byte1, u8 byte2) {

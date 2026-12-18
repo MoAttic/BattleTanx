@@ -4,7 +4,7 @@
 #include "sdk/resampler.h"
 #include "sdk/audio_data.h"
 
-Acmd *func_8012059C(Resampler *state, s16 *output, s32 count, s32 time, Acmd *cmd) {
+Acmd *resamplerPull(Resampler *state, s16 *output, s32 count, s32 time, Acmd *cmd) {
     AudioSource *source = state->input;
     s16 input = 0x140;
     s32 samples;
@@ -32,5 +32,5 @@ Acmd *func_8012059C(Resampler *state, s16 *output, s32 count, s32 time, Acmd *cm
     return cmd;
 }
 #else
-INCLUDE_ASM("span_1000", func_8012059C);
+INCLUDE_ASM("span_1000", resamplerPull);
 #endif

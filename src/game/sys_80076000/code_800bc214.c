@@ -9,7 +9,7 @@ s32 legalScreenRun(void) {
     u8 result;
     s32 arg;
 
-    func_800B9C9C();
+    legalScreenUpdateState();
     result = 0;
     while (D_80327C0F == 0) {
         Gfx *dl;
@@ -21,7 +21,7 @@ s32 legalScreenRun(void) {
         frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
         if (D_80327C0F == 0) {
-            func_800BB69C(D_80073440);
+            legalScreenDrawFrame(D_80073440);
         }
         cmd = D_803276D4;
         dl = D_803276D0 + D_803276D8 * 0x2200;
@@ -32,7 +32,7 @@ s32 legalScreenRun(void) {
         mask = -(next < 3);
         D_803276D8 = next & mask;
         audioSlotsEnableAll();
-        func_8007D998();
+        frameSubmitFramebuffer();
     }
     if (D_80327C20 != -1) {
         soundStopSlot(D_80327C20);

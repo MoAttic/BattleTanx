@@ -8,7 +8,7 @@
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
-void func_80114970(void *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 near, f32 far, f32 scale) {
+void perspectiveBuildMatrix(void *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 near, f32 far, f32 scale) {
     f32 sp1C;
     f32 sp20;
     f32 temp_f12;
@@ -83,5 +83,5 @@ void func_80114970(void *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 near, f32 
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80114970);
+INCLUDE_ASM("span_1000", perspectiveBuildMatrix);
 #endif

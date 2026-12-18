@@ -16,7 +16,7 @@
 #include "shared/bt_span_1000_code_800dad5c.h"
 
 #ifdef NON_MATCHING
-s32 func_800DDE88(U16HistoryQueue *queue, s32 amount) {
+s32 historyQueueDropOldest(U16HistoryQueue *queue, s32 amount) {
     u16 skip = amount;
 
     if (queue->count < 2) {
@@ -33,12 +33,12 @@ s32 func_800DDE88(U16HistoryQueue *queue, s32 amount) {
     return 1;
 }
 #else
-INCLUDE_ASM("span_1000", func_800DDE88);
+INCLUDE_ASM("span_1000", historyQueueDropOldest);
 #endif
 
 
 void u16QueueRemoveLast(U16HistoryQueue *queue) {
-    func_800DDE88(queue, (u16)(queue->count - 1));
+    historyQueueDropOldest(queue, (u16)(queue->count - 1));
 }
 
 #ifdef NON_MATCHING

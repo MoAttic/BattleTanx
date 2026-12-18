@@ -22,7 +22,7 @@ extern u8 D_auto_80126116;
 extern u8 D_auto_80135772;
 
 s16 offsetForKind(u16, s32);
-s32 func_80077B10(void *, Vec3f *, s32, s32);
+s32 queryObjectInit(void *, Vec3f *, s32, s32);
 s32 cameraEffectCreate(s32, s32, s32, s32, s32);
 s32 sceneGet();
 s32 viewObjectIsSelectable(void *, s32);

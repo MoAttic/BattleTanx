@@ -3,7 +3,7 @@
 
 extern u8 D_803276E0;
 
-s32 func_80096920(s32 controller, s32 repeat);
+s32 menuRepeatUpdate(s32 controller, s32 repeat);
 extern u8 D_80327B20;
 extern u8 D_80327B21;
 extern s32 D_80327B34;

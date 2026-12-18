@@ -9,7 +9,7 @@ void cartProbeMemorySize(void) {
     s32 saved;
     u32 size;
     saved = cartDisableInterrupts();
-    func_80077110();
+    cartInstallExceptionVector();
     cartWriteWord(0xB1FFFFF0, 0);
     cartWriteWord(0xB1FFFFFC, 0);
     size = D_80000318;

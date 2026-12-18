@@ -176,7 +176,7 @@ void *func_80120C24(void *delay, DelayTap *tap, s32 destination, s32 count, void
 
 #include "sdk/audio_filters.h"
 
-s32 func_80120E48(DelayLine *line, s32 parameter, s32 *value) {
+s32 delayLineSetParameter(DelayLine *line, s32 parameter, s32 *value) {
     s32 index = parameter - 2;
     DelayTap *tap = &line->taps[index / 8];
     f32 frequency;
@@ -207,5 +207,5 @@ s32 func_80120E48(DelayLine *line, s32 parameter, s32 *value) {
 INCLUDE_ASM("span_1000", func_80120910);
 INCLUDE_ASM("span_1000", func_80120A98);
 INCLUDE_ASM("span_1000", func_80120C24);
-INCLUDE_ASM("span_1000", func_80120E48);
+INCLUDE_ASM("span_1000", delayLineSetParameter);
 #endif

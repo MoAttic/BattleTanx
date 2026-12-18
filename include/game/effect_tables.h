@@ -30,7 +30,7 @@ extern s32 D_auto_80126048;
 extern s32 D_auto_80126058;
 extern s32 D_auto_80126068;
 
-s32 func_8008E29C(AreaBox *, s16 *, f32, u16, void *, s32);
+s32 effectSpawnRay(AreaBox *, s16 *, f32, u16, void *, s32);
 s32 refCountGet(u8);
 s32 objectSetLinkIfEmpty(void *, void *);
 

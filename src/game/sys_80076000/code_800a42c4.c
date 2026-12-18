@@ -391,7 +391,7 @@ void playerAddPoint(s32 arg0, f32 *arg1, s32 arg2, s32 arg3) {
 }
 
 #ifdef NON_MATCHING
-void func_800A4B2C(void) {
+void effectSpawnStationsForPlayers(void) {
     s32 sp24;
     PlayerRecord *temp_v0_2;
     s32 temp_v0_4;
@@ -454,5 +454,5 @@ block_15:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800A4B2C);
+INCLUDE_ASM("span_1000", effectSpawnStationsForPlayers);
 #endif

@@ -12,6 +12,6 @@ void perspectiveBuildPacked(s32 arg0, u16 *arg1, f32 arg2, f32 arg3, f32 arg4, f
         u8 reserved2C[0x3C];
     } local;
 
-    func_80114970(&local.sp28, arg1, arg2, arg3, arg4, arg5, arg6);
+    perspectiveBuildMatrix(&local.sp28, arg1, arg2, arg3, arg4, arg5, arg6);
     matrixPackFixed(&local.sp28, arg0);
 }

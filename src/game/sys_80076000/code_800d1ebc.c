@@ -11,19 +11,19 @@
 void soundPlayForKind(u32 kind) {
     switch (kind) {
     case 0:
-        func_800796F0(0x26, 0);
+        soundPlayEffectSlot(0x26, 0);
         break;
     case 1:
-        func_800796F0(0x1C, 0);
+        soundPlayEffectSlot(0x1C, 0);
         break;
     case 2:
-        func_800796F0(1, 0);
+        soundPlayEffectSlot(1, 0);
         break;
     case 3:
-        func_800796F0(3, 0);
+        soundPlayEffectSlot(3, 0);
         break;
     case 4:
-        func_800796F0(0xD, 0);
+        soundPlayEffectSlot(0xD, 0);
         break;
     }
 }
@@ -137,15 +137,15 @@ void func_800D20E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
     tableSelectIndex(4);
     if (arg9 != 0) {
-        func_800DD310(arg10, (arg6 + arg7) - 1, arg1 + arg5, arg11, (s32) D_80134E64, &local.sp28);
+        passwordFormatForLevel(arg10, (arg6 + arg7) - 1, arg1 + arg5, arg11, (s32) D_80134E64, &local.sp28);
         formatString(&local.sp38, D_80073C80, &local.sp28);
         textSetPosition(0, 0xBE);
-        func_80105A50(&D_8037A174, &local.sp38, 0, 0x140);
+        textDrawStringCentered(&D_8037A174, &local.sp38, 0, 0x140);
     }
     switch (temp_fp) {
     case 1:
         if (local.sp20 != 0) {
-            func_800796F0(0x26, 0);
+            soundPlayEffectSlot(0x26, 0);
         }
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x3A);
@@ -163,7 +163,7 @@ block_12:
         return;
     case 2:
         if (local.sp20 != 0) {
-            func_800796F0(0x26, 0);
+            soundPlayEffectSlot(0x26, 0);
         }
         textSetColor(0xFF, 0xFF, 0, 0xFF);
         textSetPosition(0x10C, 0x3A);
@@ -184,7 +184,7 @@ block_12:
         break;
     case 3:
         if (local.sp20 != 0) {
-            func_800796F0(0x26, 0);
+            soundPlayEffectSlot(0x26, 0);
         }
         textSetColor(0xFF, 0xFF, 0, 0xFF);
         textSetPosition(0x10C, 0x3A);
@@ -214,7 +214,7 @@ block_21:
         break;
     case 4:
         if (local.sp20 != 0) {
-            func_800796F0(0x26, 0);
+            soundPlayEffectSlot(0x26, 0);
         }
         textSetColor(0xFF, 0xFF, 0, 0xFF);
         textSetPosition(0x10C, 0x3A);
@@ -254,7 +254,7 @@ block_21:
             var_s2 = temp_v1;
         } else if (local.sp24 != 0) {
             if (!(local.sp24 & 1)) {
-                func_800796F0(0x1C, 0);
+                soundPlayEffectSlot(0x1C, 0);
             }
         }
         textSetColor(0xFF, 0xFF, 0, 0xFF);
@@ -332,7 +332,7 @@ block_21:
         } else if (local.sp24 != 0) {
             var_a0 = var_s0;
             if (local.sp24 == (var_s0 * 6)) {
-                func_800796F0(1, 0);
+                soundPlayEffectSlot(1, 0);
                 var_a0 = var_s0;
             }
         } else {
@@ -388,7 +388,7 @@ block_54:
         if (arg7 < var_s0_2) {
             var_s0_2 = arg7;
         } else if ((local.sp24 != 0) && (local.sp24 == (var_s0_2 * 0x28))) {
-            func_800796F0(3, 0);
+            soundPlayEffectSlot(3, 0);
         }
         var_a0 = arg6 + var_s0_2;
         goto block_54;
@@ -438,7 +438,7 @@ block_54:
         if (arg8 < var_s0_3) {
             var_s0_3 = arg8;
         } else if ((local.sp24 != 0) && (local.sp24 == (var_s0_3 * 0x28))) {
-            func_800796F0(0xD, 0);
+            soundPlayEffectSlot(0xD, 0);
         }
         var_a0 = (arg6 + arg7) - var_s0_3;
         goto block_54;
@@ -498,11 +498,11 @@ void menuDrawLevelCounter(s32 level, s32 value)
     tableSelectIndex(2);
     formatString(buffer, D_80073D70, value);
     textSetPosition(0x49, 0x50);
-    func_80105A50(&D_8037A174, buffer, 0, 0x140);
+    textDrawStringCentered(&D_8037A174, buffer, 0, 0x140);
     textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
     if (level >= 0x2E) {
         textSetPosition(0x2E, 0x6E);
-        func_80105A50(&D_8037A174, D_80073D84, 0, 0x140);
+        textDrawStringCentered(&D_8037A174, D_80073D84, 0, 0x140);
     }
 }
 #include "game/sys_80076000.h"
@@ -542,13 +542,13 @@ void menuDrawTitledValue(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     tableSelectIndex(2);
     formatString(title, D_80073D90);
     textSetPosition(0x49, 0x1E);
-    func_80105A50(&D_8037A174, title, 0, 0x140);
+    textDrawStringCentered(&D_8037A174, title, 0, 0x140);
     textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
     tableSelectIndex(4);
-    func_800DD310(arg0, arg1, arg2, arg3, D_80134E64, value);
+    passwordFormatForLevel(arg0, arg1, arg2, arg3, D_80134E64, value);
     formatString(line, D_80073C80, value);
     textSetPosition(0, 0xBE);
-    func_80105A50(&D_8037A174, line, 0, 0x140);
+    textDrawStringCentered(&D_8037A174, line, 0, 0x140);
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
@@ -557,7 +557,7 @@ void menuDrawNumber(s32 value)
     char text[32];
     formatString(text, D_80073D9C, value);
     textSetPosition(0, 0x3E);
-    func_80105A50(&D_8037A174, text, 0, 0x140);
+    textDrawStringCentered(&D_8037A174, text, 0, 0x140);
 }
 
 #include "shared/bt_menu_render.h"

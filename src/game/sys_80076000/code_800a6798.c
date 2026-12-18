@@ -123,7 +123,7 @@ EffectKind15 *effectSpawnKind15Box(u8 player, PointZX *point) {
     corners[2].z = point->z + D_80073050;
     corners[3].x = point->x - D_80073050;
     corners[3].z = point->z + D_80073050;
-    node->value18 = func_80106D18((s32)node, point->x, point->z, -20, 20, -20, 20, 2, 0);
+    node->value18 = spatialRecordInsert((s32)node, point->x, point->z, -20, 20, -20, 20, 2, 0);
     node->point.x = point->x;
     node->point.z = point->z;
     node->allNext = (EffectKind15 *)D_802DF350;
@@ -148,7 +148,7 @@ s32 effectSpawnKind14Station(u8 player, PointZX *point, void *unused, u8 *source
         return 0;
     }
     station->effect.player = player;
-    index = func_80106D18((s32)station, point->x, point->z, -195, 195, -195, 195, 2,
+    index = spatialRecordInsert((s32)station, point->x, point->z, -195, 195, -195, 195, 2,
                           *(u16 *)(source + 0x50));
     if (gameGetCurrentState()->unk0 == 6 && !player) {
         station->head = NULL;
@@ -200,7 +200,7 @@ void func_800A6BE0(EffectKind15 *node) {
             matrixScaleRows((f32 (*)[4])transform, D_80073098, D_80073098, D_80073098);
             sceneDrawModelIfSphereVisible(scene, D_auto_802D5A60, transform, NULL, 2, 0, &node->point.z, D_auto_8007309C);
         } else {
-            func_80084F90(scene, D_auto_802D5A30[sprite], position.coords, 0,
+            sceneQueueSphereForVisibleViews(scene, D_auto_802D5A30[sprite], position.coords, 0,
                           D_auto_800730A0, D_auto_800730A0, 0, NULL, 0, D_auto_800730A4);
         }
         break;
@@ -245,7 +245,7 @@ int effectListCount(L *arg0) {
 static void effectPlaceNode(EffectKind15 *node, f32 x, f32 z, s32 index) {
     PointZX *offset = &D_auto_801266D0[index];
 
-    node->value18 = func_80106D18((s32)node, x + offset->x, z + offset->z, -20, 20, -20, 20, 2, 0);
+    node->value18 = spatialRecordInsert((s32)node, x + offset->x, z + offset->z, -20, 20, -20, 20, 2, 0);
     node->point.x = x + offset->x;
     node->point.z = z + offset->z;
 }
@@ -258,7 +258,7 @@ void func_800A6E30(EffectKind15 *node, u8 player) {
     node->value14 = player;
     node->next = NULL;
     if (node->value18 != -1) {
-        func_80107170(node->value18);
+        spatialRecordRemove(node->value18);
         node->value18 = -1;
     }
     record = playerGetRecord(player);
@@ -348,7 +348,7 @@ loop_11:
 block_15:
                 temp_a0_2 = (*(s32 *)((u8 *)(arg1) + 0x18));
                 if (temp_a0_2 != -1) {
-                    func_80107170(temp_a0_2);
+                    spatialRecordRemove(temp_a0_2);
                     (*(s32 *)((u8 *)(arg1) + 0x18)) = -1;
                 }
                 (*(s32 *)((u8 *)(arg1) + 0x10)) = 1;
@@ -364,7 +364,7 @@ block_15:
                 if ((gameStateModeIs3To6() != 0) && (temp_s2->type == 0) && (temp_v0_2->type != 0)) {
                     var_a0 = 0x2E;
                 }
-                func_800796F0(var_a0, 0);
+                soundPlayEffectSlot(var_a0, 0);
                 playerShowTimedMessage(temp_v0_2, 0x23, 3.0f);
                 if (!((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x100)) {
                     temp_s2->value023 |= 1;
@@ -522,7 +522,7 @@ void effectSpawnKind1F(f32 arg0, f32 arg1, s32 arg2) {
     effect = effectAllocate(0, 0x1F, 0x18);
     if (effect != ((void *)0)) {
         temp_a3 = -arg2;
-        effect->value0C = func_80106D18(effect, (s32) arg0, (s32) arg1, temp_a3, arg2, temp_a3, arg2, 2, 0);
+        effect->value0C = spatialRecordInsert(effect, (s32) arg0, (s32) arg1, temp_a3, arg2, temp_a3, arg2, 2, 0);
         effect->value14 = arg0;
         effect->value10 = arg1;
     }

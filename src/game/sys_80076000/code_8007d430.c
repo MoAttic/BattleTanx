@@ -13,7 +13,7 @@
 #include "shared/bt_span_1000_code_8007c700.h"
 #include "shared/bt_span_1000_code_80114520.h"
 
-void func_8007D4E8(void) {
+void frameSystemInit(void) {
     u16 index;
     u32 size;
     void *slot;
@@ -67,5 +67,5 @@ loop_1:
     cartDmaRead((s32)&D_auto_B00D7040, (s32)D_auto_801257C0, size);
 }
 #else
-INCLUDE_ASM("span_1000", func_8007D4E8);
+INCLUDE_ASM("span_1000", frameSystemInit);
 #endif

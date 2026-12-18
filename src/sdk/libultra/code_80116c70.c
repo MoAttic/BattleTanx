@@ -64,7 +64,7 @@ s32 pakInitSystem(void *queue, OSPfs *pak, s32 channel) {
     if (result) {
         return result;
     }
-    result = func_80116EE0(pak);
+    result = pakRepairDirectory(pak);
     pak->status |= 1;
     return result;
 }

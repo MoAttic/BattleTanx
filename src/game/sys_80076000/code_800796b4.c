@@ -14,7 +14,7 @@ s32 soundPlayerSelectAndCheck(s16 value)
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
-s32 func_800796F0(s32 arg0, s32 arg1) {
+s32 soundPlayEffectSlot(s32 arg0, s32 arg1) {
     s16 *var_s2;
     s16 var_s0;
     s16 var_s3;
@@ -64,5 +64,5 @@ block_11:
     return var_v0 >> 0x10;
 }
 #else
-INCLUDE_ASM("span_1000", func_800796F0);
+INCLUDE_ASM("span_1000", soundPlayEffectSlot);
 #endif

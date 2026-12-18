@@ -69,7 +69,7 @@ extern void *D_auto_8037A128;
 extern void *D_auto_8037A12C;
 
 s32 timeBonusCompute(s32 *);
-s32 func_801057DC(Gfx **);
+s32 textDrawNumber(Gfx **);
 void func_800D20E4(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void menuDrawLevelCounter(s32, s32);
 void func_800D3E28(s32, s32, s32, s32, s32, s32, s32);

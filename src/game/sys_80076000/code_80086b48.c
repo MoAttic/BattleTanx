@@ -43,7 +43,7 @@ INCLUDE_RODATA("span_1000", D_80071700);
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "game/view_transform.h"
 
-void func_80086C84(s32 arg0, FrameVertex *arg1, f32 arg2) {
+void vertexColorsScale(s32 arg0, FrameVertex *arg1, f32 arg2) {
     f32 temp_fv1;
     f32 temp_fv1_2;
     f32 temp_fv1_3;
@@ -105,7 +105,7 @@ typedef struct Record80086DC0B {
     u8 value0E;
 } Record80086DC0B;
 
-void func_80086DC0(s32 *arg0, f32 arg1) {
+void displayListScaleVertexColors(s32 *arg0, f32 arg1) {
     f32 temp_f2;
     f32 temp_f2_2;
     f32 temp_f2_3;
@@ -164,8 +164,8 @@ void func_80086DC0(s32 *arg0, f32 arg1) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80086C84);
-INCLUDE_ASM("span_1000", func_80086DC0);
+INCLUDE_ASM("span_1000", vertexColorsScale);
+INCLUDE_ASM("span_1000", displayListScaleVertexColors);
 #endif
 
 #include "shared/bt_records.h"
@@ -256,7 +256,7 @@ static s32 modelAddRange(ModelRange *ranges, s32 *count, s32 limit,
     return 0;
 }
 
-s32 func_8008716C(Unknown800874F4Part1 *bank, s32 index, s32 hold) {
+s32 modelCacheAddModel(Unknown800874F4Part1 *bank, s32 index, s32 hold) {
     ModelCache *cache = (ModelCache *)bank->value28;
     ModelSource *source;
 
@@ -279,7 +279,7 @@ s32 func_8008716C(Unknown800874F4Part1 *bank, s32 index, s32 hold) {
                          source->listKey, source->listSize, hold);
 }
 #else
-INCLUDE_ASM("span_1000", func_8008716C);
+INCLUDE_ASM("span_1000", modelCacheAddModel);
 #endif
 s32 sceneLoadGroupRefCounted(Unknown800874F4Part1 *bank, s32 group, s32 hold)
 {
@@ -294,7 +294,7 @@ s32 sceneLoadGroupRefCounted(Unknown800874F4Part1 *bank, s32 group, s32 hold)
     if (refs == 0) {
         state->value1028[group].value00 = (hold != 0) ? 2 : 1;
         for (i = 0; i < bank->value14[group].value00; i++) {
-            if (func_8008716C(bank, bank->value14[group].value02 + i, hold) < 0) {
+            if (modelCacheAddModel(bank, bank->value14[group].value02 + i, hold) < 0) {
                 return -1;
             }
         }
@@ -303,7 +303,7 @@ s32 sceneLoadGroupRefCounted(Unknown800874F4Part1 *bank, s32 group, s32 hold)
     if (hold != 0) {
         state->value1028[group].value00 = refs + 1;
         for (i = 0; i < bank->value14[group].value00; i++) {
-            if (func_8008716C(bank, bank->value14[group].value02 + i, hold) < 0) {
+            if (modelCacheAddModel(bank, bank->value14[group].value02 + i, hold) < 0) {
                 return -1;
             }
         }
@@ -358,7 +358,7 @@ s32 sceneLoadGroup(Unknown80087798Part3 *bank, s32 group) {
     return 0;
 }
 #ifdef NON_MATCHING
-s32 func_8008785C(Unknown80087634Part1 *arg0, s32 arg1) {
+s32 sceneLoadResourceLayout(Unknown80087634Part1 *arg0, s32 arg1) {
     struct ResourceIndex {
         s32 index, uses;
     };
@@ -548,7 +548,7 @@ block_21:
     return var_v0;
 }
 #else
-INCLUDE_ASM("span_1000", func_8008785C);
+INCLUDE_ASM("span_1000", sceneLoadResourceLayout);
 #endif
 #include "shared/bt_span_1000_code_8007a470.h"
 
@@ -642,7 +642,7 @@ typedef struct ModelList {
     u16 flags, reserved;
 } ModelList;
 
-s16 func_800880B4(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 index) {
+s16 modelLoadFromCart(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 index) {
     ModelCache *cache = (ModelCache *)src->value28;
     ModelSource *source = &src->models[index];
     s32 slot = cache->loaded++;
@@ -665,11 +665,11 @@ s16 func_800880B4(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 inde
     commands = &dst->commands[list->commands];
     cartDmaRead((s32)&D_auto_B03EA970 + source->listKey, (s32)commands, source->listSize);
     gfxRelocateVertexCommands(commands, source->listSize / 8, (s32)commands);
-    func_80086DC0((s32 *)commands, D_auto_80125C30);
+    displayListScaleVertexColors((s32 *)commands, D_auto_80125C30);
     return slot;
 }
 #else
-INCLUDE_ASM("span_1000", func_800880B4);
+INCLUDE_ASM("span_1000", modelLoadFromCart);
 #endif
 s32 sceneCopyEntryChain(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 index)
 {
@@ -682,9 +682,9 @@ s32 sceneCopyEntryChain(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s3
     out = &dst->value574[slot];
     in = &src->value14[index];
     out->value00 = in->value00;
-    out->value02 = func_800880B4(src, dst, in->value02);
+    out->value02 = modelLoadFromCart(src, dst, in->value02);
     for (i = 1; i < out->value00; i++) {
-        func_800880B4(src, dst, in->value02 + i);
+        modelLoadFromCart(src, dst, in->value02 + i);
     }
     return slot;
 }
@@ -699,9 +699,9 @@ static inline s32 copyGroup(Unknown80088280Part2 *src, Unknown80088280Part3 *dst
     out = &dst->value574[slot];
     in = &src->value14[index];
     out->value00 = in->value00;
-    out->value02 = func_800880B4(src, dst, in->value02);
+    out->value02 = modelLoadFromCart(src, dst, in->value02);
     for (i = 1; i < out->value00; i++) {
-        func_800880B4(src, dst, in->value02 + i);
+        modelLoadFromCart(src, dst, in->value02 + i);
     }
     return slot;
 }

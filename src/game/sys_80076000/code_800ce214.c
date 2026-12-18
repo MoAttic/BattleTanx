@@ -19,7 +19,7 @@ s32 menuHandleSettingsInput(void)
     s32 result;
     s32 delta;
     s32 value;
-    buttons = func_80096920(0, 0);
+    buttons = menuRepeatUpdate(0, 0);
     D_80327614 ^= buttons & 0x80;
     if (D_80327614 != 0) {
         return 0;
@@ -102,7 +102,7 @@ void screenLoadImage8(void) {
 
     temp_s0 = &D_auto_B04B3280 - &D_auto_B04B1300;
     cartDmaRead(&D_auto_B04B1300, D_803DA800, temp_s0);
-    func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
+    arithDecompressBlock(temp_s0, D_803DA800, 0x25800U, D_803275F4);
     fontInitTable(1U);
     D_80328150 = 0;
     D_80328158 = 0;
@@ -112,17 +112,17 @@ void screenLoadImage8(void) {
     D_auto_80328170 = 0;
 }
 #ifdef NON_MATCHING
-void func_800CFEB0(u8);
+void saveScreenDrawEntries(u8);
 
 static void pakDrawPanel(s32 index, s32 x, s32 y, s32 width, s32 height, f32 scale) {
     u8 *palette = D_803275F4 + ((u32 *)D_803275F4)[index];
 
     gDPLoadTLUT_pal256(D_803276D4++, palette);
-    func_800F3D40(&D_803276D4, palette + 512, 2, 1, width, height, 32, 32,
+    gfxDrawTextureTileScaled(&D_803276D4, palette + 512, 2, 1, width, height, 32, 32,
                   x, y, width, height, 0, 0, scale, scale);
 }
 
-void func_800CE554(void) {
+void saveScreenDraw(void) {
     s32 left = D_auto_803275F8;
     s32 right = left + 320;
     s32 mode;
@@ -139,7 +139,7 @@ void func_800CE554(void) {
     gDPSetTextureFilter(D_803276D4++, G_TF_POINT);
     gDPSetTextureConvert(D_803276D4++, G_TC_FILT);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
-    func_800F4DFC(&D_803276D4, left < 0 ? 0 : left, 70, right, 170, 0, 0, 0, 255);
+    gfxAppendFilledRect(&D_803276D4, left < 0 ? 0 : left, 70, right, 170, 0, 0, 0, 255);
     gDPSetCombine(D_803276D4++, 0xFFFFFF, 0xFFFCF279);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
     mode = tableSelectMode(0);
@@ -156,39 +156,39 @@ void func_800CE554(void) {
     textSetPosition(0, 85);
     switch (D_auto_80328170) {
     case 8:
-        func_80105A50(&D_803276D4, D_800738F0, left, right);
+        textDrawStringCentered(&D_803276D4, D_800738F0, left, right);
         prompt = D_auto_80073910;
         break;
     case 9:
-        func_80105A50(&D_803276D4, D_80073934, left, right);
+        textDrawStringCentered(&D_803276D4, D_80073934, left, right);
         textSetPosition(0, 125);
-        func_80105A50(&D_803276D4, D_auto_80073954, left, right);
+        textDrawStringCentered(&D_803276D4, D_auto_80073954, left, right);
         y = 140;
         prompt = D_8007397C;
         break;
     case 10:
-        func_80105A50(&D_803276D4, D_80073998, left, right);
+        textDrawStringCentered(&D_803276D4, D_80073998, left, right);
         textSetPosition(0, 105);
-        func_80105A50(&D_803276D4, D_auto_800739B8, left, right);
+        textDrawStringCentered(&D_803276D4, D_auto_800739B8, left, right);
         prompt = D_800739D4;
         break;
     case 11:
-        func_80105A50(&D_803276D4, D_auto_800739E8, left, right);
+        textDrawStringCentered(&D_803276D4, D_auto_800739E8, left, right);
         prompt = D_auto_800739F8;
         break;
     case 7:
-        func_80105A50(&D_803276D4, D_80073A10, left, right);
+        textDrawStringCentered(&D_803276D4, D_80073A10, left, right);
         prompt = D_80073A1C;
         break;
     case 6:
-        func_80105A50(&D_803276D4, D_80073A34, left, right);
+        textDrawStringCentered(&D_803276D4, D_80073A34, left, right);
         prompt = D_80073A4C;
         break;
     case 2:
     case 3:
-        func_80105A50(&D_803276D4, D_auto_80073A64, left, right);
+        textDrawStringCentered(&D_803276D4, D_auto_80073A64, left, right);
         textSetPosition(0, 100);
-        func_80105A50(&D_803276D4, D_auto_80328170 == 2 ? D_auto_80073A7C : D_80073AC4, left, right);
+        textDrawStringCentered(&D_803276D4, D_auto_80328170 == 2 ? D_auto_80073A7C : D_80073AC4, left, right);
         prompt = D_80073A98;
         break;
     case 0:
@@ -198,35 +198,35 @@ void func_800CE554(void) {
         left += 24;
         right -= 24;
         if (D_auto_80328170 >= 4) {
-            func_80105A50(&D_803276D4, D_80073AE4, left, right);
+            textDrawStringCentered(&D_803276D4, D_80073AE4, left, right);
             textSetPosition(left, 100);
             entryNameDecode(name, D_80327F5E + 32 * D_80328150);
-            func_80105A50(&D_803276D4, (char *)name, left, right);
+            textDrawStringCentered(&D_803276D4, (char *)name, left, right);
             prompt = D_auto_80073B04;
         } else {
-            func_80105A50(&D_803276D4, D_auto_80328170 ? D_80073B58 : D_auto_80073B1C, left, right);
+            textDrawStringCentered(&D_803276D4, D_auto_80328170 ? D_80073B58 : D_auto_80073B1C, left, right);
             prompt = D_80073B40;
         }
         textSetPosition(left, D_auto_80328170 == 1 ? 100 : 120);
-        func_80105A50(&D_803276D4, prompt, left, right);
-        func_800CFEB0(1);
+        textDrawStringCentered(&D_803276D4, prompt, left, right);
+        saveScreenDrawEntries(1);
         return;
     default:
         return;
     }
     textSetPosition(100, y);
-    func_80105A50(&D_803276D4, prompt, 0, 320);
+    textDrawStringCentered(&D_803276D4, prompt, 0, 320);
     if (D_auto_80328170 == 6 || D_auto_80328170 == 7 || D_auto_80328170 == 10) {
-        func_800CFEB0(0);
+        saveScreenDrawEntries(0);
     }
 }
 
-void func_800CE554(void);
+void saveScreenDraw(void);
 s32 savePakProbe(void);
 s32 saveFindSlotByName(void);
-s32 func_800CF4C0(void);
+s32 saveScreenHandleInput(void);
 
-s32 func_800CEE2C(void) {
+s32 saveScreenRun(void) {
     s32 mode, back = 10, next = 10;
     u8 action;
 
@@ -307,15 +307,15 @@ s32 func_800CEE2C(void) {
     do {
         flag802E17D0Set();
         flag802E17D0WaitClear();
-        action = func_800CF4C0();
+        action = saveScreenHandleInput();
         frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
-        func_800CE554();
+        saveScreenDraw();
         gSPEndDisplayList(D_803276D4++);
         frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
         D_803276D8 = (D_803276D8 + 1) % 3;
         audioSlotsEnableAll();
-        func_8007D998();
+        frameSubmitFramebuffer();
     } while (!action);
     switch (action) {
     case 3: return 11;
@@ -325,8 +325,8 @@ s32 func_800CEE2C(void) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800CE554);
-INCLUDE_ASM("span_1000", func_800CEE2C);
+INCLUDE_ASM("span_1000", saveScreenDraw);
+INCLUDE_ASM("span_1000", saveScreenRun);
 #endif
 #include "game/sys_80076000.h"
 s32 savePakProbe(void) {
@@ -386,7 +386,7 @@ s32 saveFindSlotByName(void) {
 s32 controllerPakFindFile(s32, s32 *);
 s32 controllerStatusLocked(s32);
 
-s32 func_800CF4C0(void) {
+s32 saveScreenHandleInput(void) {
     s32 temp_v0;
     s32 temp_v0_10;
     s32 temp_v0_11;
@@ -423,7 +423,7 @@ s32 func_800CF4C0(void) {
     s32 var_v0_3;
 
     var_s1 = 0;
-    temp_v0 = func_80096920(0, 0);
+    temp_v0 = menuRepeatUpdate(0, 0);
     if (temp_v0 & 0xFF) {
         D_auto_80134E70 = 1;
     }
@@ -818,7 +818,7 @@ block_116:
     }
 }
 
-void func_800CFEB0(u8 highlight) {
+void saveScreenDrawEntries(u8 highlight) {
     s32 i, index, y;
     s32 x = D_auto_803275F8;
     u8 name[32];
@@ -879,8 +879,8 @@ void func_800CFEB0(u8 highlight) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800CF4C0);
-INCLUDE_ASM("span_1000", func_800CFEB0);
+INCLUDE_ASM("span_1000", saveScreenHandleInput);
+INCLUDE_ASM("span_1000", saveScreenDrawEntries);
 #endif
 
 void saveSettingsInitDefaults(void) {
@@ -1035,7 +1035,7 @@ void cartWaitCommandDone(void) {
     D_80134E75 = 3;
     do {
 
-    } while ((func_800CEE2C() & 0xFFFF) == 0xA);
+    } while ((saveScreenRun() & 0xFFFF) == 0xA);
     cartWaitReady();
 }
 

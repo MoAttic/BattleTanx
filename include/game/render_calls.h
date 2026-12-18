@@ -20,7 +20,7 @@ void func_800F4794(s32 arg0);
 void creditsDrawScroll(void **gfxp);
 
 /* code_80105d90 */
-void func_80105F24(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
+void textDrawStringRightAligned(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
 
 /* code_8010cb60 */
 s32 effectSpawnKind1C(void *arg0, s32 arg1, f32 arg2, f32 arg3, u16 arg4, u8 arg5);

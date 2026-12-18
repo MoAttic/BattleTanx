@@ -69,7 +69,7 @@ void effectModelDrawTilted(ModelEffect *effect) {
 
 #ifdef NON_MATCHING
 u16 angleFromRadiansShifted(f32);
-s32 func_80107A14(AreaBox *, s32, s32 *, s32 *);
+s32 spatialQueryBox(AreaBox *, s32, s32 *, s32 *);
 #include "game/contact_data.h"
 
 void func_800EF440(QueryObject *arg0, s32 *arg1) {
@@ -134,7 +134,7 @@ void func_800EF440(QueryObject *arg0, s32 *arg1) {
     var_s0 = 0;
     var_s1 = 0;
     local.sp38 = (*(f32 *)((u8 *)(arg0) + 0xC)) + (temp_f20 * angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
-    if (func_8010874C(arg0 + 0xC, &local.sp38, 8, &hit.object, -1) != 0) {
+    if (spatialRayCast(arg0 + 0xC, &local.sp38, 8, &hit.object, -1) != 0) {
         if (hit.object >= 4U) {
             local.sp60 = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0));
             local.sp64 = (*(s32 *)((u8 *)(&D_auto_80074C10) + 4));
@@ -154,9 +154,9 @@ block_5:
         if (var_s0 != 0) {
             if ((*(u8 *)((u8 *)(arg0) + 0x2C)) == 0) {
                 if (hit.facing < 0.0f) {
-                    var_a0 = -func_800F3BE4(hit.angle);
+                    var_a0 = -angleFromRadiansLookup(hit.angle);
                 } else {
-                    var_a0 = func_800F3BE4(hit.angle);
+                    var_a0 = angleFromRadiansLookup(hit.angle);
                 }
                 temp_v1_2 = (*(u16 *)((u8 *)(arg0) + 0x16)) - (var_a0 | 0xFFFF0000);
                 var_v0 = temp_v1_2;
@@ -177,7 +177,7 @@ block_5:
             (*(u16 *)((u8 *)(arg0) + 0x16)) = var_v0_3;
             local.sp3C = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * angleSin(var_v0_3 & 0xFFFF));
             local.sp38 = (*(f32 *)((u8 *)(arg0) + 0xC)) + (temp_f20 * angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
-            if (func_8010874C(&arg0->prefix[0xC], &local.sp38, 8, &hit.object, -1) != 0) {
+            if (spatialRayCast(&arg0->prefix[0xC], &local.sp38, 8, &hit.object, -1) != 0) {
                 if (hit.object >= 4U) {
                     local.sp90 = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0));
                     local.sp94 = (*(s32 *)((u8 *)(&D_auto_80074C10) + 4));
@@ -204,7 +204,7 @@ block_23:
     }
     if ((u16) (*(u16 *)((u8 *)(arg0) + 0x18)) >= 0x4000U) {
         areaBoxInit(&sp40, (s32) (*(f32 *)((u8 *)(arg0) + 0x10)), (s32) (*(f32 *)((u8 *)(arg0) + 0xC)), -0x14, 0x14, 0, (s32) (*(s16 *)((u8 *)(arg0) + 0x28)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x16)));
-        func_80107A14(&sp40, 0x200, &local.sp58, &local.spB8);
+        spatialQueryBox(&sp40, 0x200, &local.sp58, &local.spB8);
         local.spA8 = 1;
         local.spAC = -1;
         local.spA4 = (*(f32 *)((u8 *)(arg0) + 0x10));
@@ -229,7 +229,7 @@ block_23:
         if ((*(u8 *)((u8 *)(arg0) + 0x2D)) & 1) {
             var_a0_2 = 0x25;
         }
-        func_80085B4C(var_a0_2, (*(f32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0xC)));
+        soundSetVolumeByNearestPlayer(var_a0_2, (*(f32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0xC)));
         temp_v0_3 = sceneGet();
         temp_s0 = temp_v0_3->objects + ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58);
         temp_a0_2 = (*(s16 *)((u8 *)(temp_s0) + 0x52));
@@ -251,7 +251,7 @@ block_23:
     }
 }
 
-s32 func_800EF984(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, s32 arg5) {
+s32 effectSpawnKind06(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, s32 arg5) {
     s32 temp_a0;
     s32 temp_v1;
     void *temp_a1;
@@ -277,7 +277,7 @@ s32 func_800EF984(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, s32 arg5) {
     (*(s16 *)((u8 *)(temp_v0) + 0x14)) = arg3;
     (*(u16 *)((u8 *)(temp_v0) + 0x28)) = arg4;
     (*(s8 *)((u8 *)(temp_v0) + 0x2D)) = (s8) arg5;
-    (*(s32 *)((u8 *)(temp_v0) + 0x1C)) = func_80106D18(temp_v0, (s32) arg0, (s32) arg1, 0xA, -0xA, 0xA, -0xA, 0x52, 0);
+    (*(s32 *)((u8 *)(temp_v0) + 0x1C)) = spatialRecordInsert(temp_v0, (s32) arg0, (s32) arg1, 0xA, -0xA, 0xA, -0xA, 0x52, 0);
     return 0;
 }
 
@@ -315,7 +315,7 @@ void func_800EFAD8(void *arg0, void *arg1, void *arg2, s32 *arg3) {
             return;
         }
         temp_s3 = sceneGet();
-        func_80085B4C(7, (*(f32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0xC)));
+        soundSetVolumeByNearestPlayer(7, (*(f32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0xC)));
         effectMoveToFreeList(arg0);
         if ((*(u8 *)((u8 *)(arg0) + 0x2D)) & 1) {
             local.sp24 = 0;
@@ -332,7 +332,7 @@ void func_800EFAD8(void *arg0, void *arg1, void *arg2, s32 *arg3) {
         if (temp_a0_2 < 0) {
             var_v0 = 4;
         } else {
-            func_80107170(temp_a0_2);
+            spatialRecordRemove(temp_a0_2);
             (*(s32 *)((u8 *)(arg0) + 0x1C)) = -1;
             var_v0 = 4;
         }
@@ -344,7 +344,7 @@ block_15:
 }
 #else
 INCLUDE_ASM("span_1000", func_800EF440);
-INCLUDE_ASM("span_1000", func_800EF984);
+INCLUDE_ASM("span_1000", effectSpawnKind06);
 INCLUDE_ASM("span_1000", func_800EFAD8);
 #endif
 #include <ultra64.h>
@@ -379,16 +379,16 @@ void effectHitFaceSource(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3
     dx = pos->value00 - effect->value0C;
     if ((dz != 0.0f) | (dx != 0.0f)) {
         if (-dz < 0.0f) {
-            effect->value16 = -func_800F3BE4(-dx / sqrtf(dz * dz + dx * dx));
+            effect->value16 = -angleFromRadiansLookup(-dx / sqrtf(dz * dz + dx * dx));
         } else {
-            effect->value16 = func_800F3BE4(-dx / sqrtf(dz * dz + dx * dx));
+            effect->value16 = angleFromRadiansLookup(-dx / sqrtf(dz * dz + dx * dx));
         }
     } else {
         effect->value16 = 0;
     }
     session->value568[effect->value20].value00 &= 0xF;
     if (effect->value1C >= 0) {
-        func_80107170(effect->value1C);
+        spatialRecordRemove(effect->value1C);
         effect->value1C = -1;
     }
 }
@@ -407,16 +407,16 @@ void effectHitFaceSourceAlt(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Pa
     dx = pos->value00 - effect->value0C;
     if ((dz != 0.0f) | (dx != 0.0f)) {
         if (-dz < 0.0f) {
-            effect->value16 = -func_800F3BE4(-dx / sqrtf(dz * dz + dx * dx));
+            effect->value16 = -angleFromRadiansLookup(-dx / sqrtf(dz * dz + dx * dx));
         } else {
-            effect->value16 = func_800F3BE4(-dx / sqrtf(dz * dz + dx * dx));
+            effect->value16 = angleFromRadiansLookup(-dx / sqrtf(dz * dz + dx * dx));
         }
     } else {
         effect->value16 = 0;
     }
     session->value568[effect->value20].value00 &= 0xF;
     if (effect->value1C >= 0) {
-        func_80107170(effect->value1C);
+        spatialRecordRemove(effect->value1C);
         effect->value1C = -1;
     }
 }
@@ -457,12 +457,12 @@ void func_800EFFC8(SceneMarker *marker, s32 sender, u32 event, f32 *point, s32 *
             if (dx == 0.0f && dz == 0.0f) {
                 marker->angle = 0;
             } else {
-                angle = func_800F3BE4(-dz / sqrtf(dx * dx + dz * dz));
+                angle = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
                 marker->angle = dx > 0.0f ? -angle : angle;
             }
             scene->objects[marker->object].flags &= 15;
             if (marker->handle >= 0) {
-                func_80107170(marker->handle);
+                spatialRecordRemove(marker->handle);
                 marker->handle = -1;
             }
         }

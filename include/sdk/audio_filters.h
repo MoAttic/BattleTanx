@@ -91,7 +91,7 @@ typedef struct AudioHeap {
     s32 count;
 } AudioHeap;
 
-void func_8011E750(FilterState *filter, void *config, void *heap);
+void filterDelayLineInit(FilterState *filter, void *config, void *heap);
 s32 audioBufferListAppend(AudioBufferList *list, s32 parameter, void *buffer);
 s32 filterSetInput(FilterState *filter, s32 parameter, void *value);
 

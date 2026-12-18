@@ -141,7 +141,7 @@ void effectListsRecycle(void) {
 }
 
 #ifdef NON_MATCHING
-void func_8008B2C8(s32 mode) {
+void effectUpdateAllLists(s32 mode) {
     s16 *link;
     s16 id;
     EffectSlot *slot;
@@ -179,7 +179,7 @@ void func_8008B2C8(s32 mode) {
     effectListsRecycle();
 }
 #else
-INCLUDE_ASM("span_1000", func_8008B2C8);
+INCLUDE_ASM("span_1000", effectUpdateAllLists);
 #endif
 
 #include "shared/bt_span_1000_code_8008b1f0.h"
@@ -331,7 +331,7 @@ void effectTablesInit(void) {
     D_802C3800[23].update = (EffectUpdate)effectKind20Update;
     D_802C3800[23].event = (EffectEvent)effectWallHandleEvent;
     D_802C3800[18].update = (EffectUpdate)func_8008FD6C;
-    D_802C3800[18].event = (EffectEvent)func_80090BE0;
+    D_802C3800[18].event = (EffectEvent)impactMarkerHandleEvent;
     D_802C3800[0].update = (EffectUpdate)func_8009E3A4;
     D_802C3800[0].draw = (EffectDraw)unitContextReleaseSub;
     D_802C3800[0].event = (EffectEvent)func_8009F5E0;
@@ -360,13 +360,13 @@ void effectTablesInit(void) {
     D_802C3800[29].event = (EffectEvent)effectKind1DHandleEvent;
     D_802C3800[29].draw = (EffectDraw)effectKind1DDraw;
     D_802C3800[9].update = (EffectUpdate)func_8009201C;
-    D_802C3800[9].event = (EffectEvent)func_80093A5C;
+    D_802C3800[9].event = (EffectEvent)sequenceContactDispatch;
     D_802C3800[33].update = (EffectUpdate)func_800F03B4;
     D_802C3800[33].event = (EffectEvent)effectKind21Report;
     D_802C3800[33].draw = (EffectDraw)effectDrawGateKind21;
     D_802C3800[10].update = (EffectUpdate)stateCompleteResult;
     D_802C3800[10].draw = (EffectDraw)D_auto_800DD8B8;
-    D_802C3800[11].update = (EffectUpdate)func_800E6754;
+    D_802C3800[11].update = (EffectUpdate)aiUpdateFrame;
     D_802C3800[16].update = (EffectUpdate)D_auto_800ECC10;
     D_802C3800[16].event = (EffectEvent)effectKind10Report;
     D_802C3800[20].event = (EffectEvent)unitReleaseEffectsForAllyB;
@@ -399,7 +399,7 @@ void effectTablesInit(void) {
     D_80125C40 = 0;
 }
 #ifdef NON_MATCHING
-void func_8008C09C(EffectSortEntry *entries, s32 count) {
+void effectSortEntries(EffectSortEntry *entries, s32 count) {
     EffectSortEntry temp;
     s32 pivot;
     s32 left = 1;
@@ -434,11 +434,11 @@ void func_8008C09C(EffectSortEntry *entries, s32 count) {
     temp = entries[left];
     entries[left] = entries[0];
     entries[0] = temp;
-    func_8008C09C(entries, left);
-    func_8008C09C(entries + left + 1, count - left - 1);
+    effectSortEntries(entries, left);
+    effectSortEntries(entries + left + 1, count - left - 1);
 }
 #else
-INCLUDE_ASM("span_1000", func_8008C09C);
+INCLUDE_ASM("span_1000", effectSortEntries);
 #endif
 
 #include "shared/bt_span_1000_code_8008b1f0.h"
@@ -498,7 +498,7 @@ void func_8008C2EC(void *position, s32 radius) {
     D_auto_802C13E8 = origin->z;
     effectCollectList(D_802C13F4);
     effectCollectList(D_802C3A28);
-    func_8008C09C(D_auto_802C13F8, D_auto_802C37FC);
+    effectSortEntries(D_auto_802C13F8, D_auto_802C37FC);
     D_auto_802C13E4 = 0;
     while (D_auto_802C13E4 < D_auto_802C37FC && D_auto_802C13F8[D_auto_802C13E4].key == -1) {
         D_auto_802C13E4++;
@@ -681,7 +681,7 @@ void func_8008C9E4(void *arg0, s32 *arg1) {
 block_17:
         temp_a0 = (*(s32 *)((u8 *)(arg0) + 0x18));
         if (temp_a0 >= 0) {
-            func_80107170(temp_a0);
+            spatialRecordRemove(temp_a0);
         }
     }
 }
@@ -821,7 +821,7 @@ void func_8008CF40(QueryObject *arg0, s32 *arg1) {
                 effectSpawnKind26((Unknown800ED8C0 *) &local.sp30, (s32) temp_a1);
             }
         }
-        if (func_8010874C(&local.sp48, &local.sp40, 4, &local.sp18, (*(u32 *)((u8 *)(arg0) + 0x34))) != 0) {
+        if (spatialRayCast(&local.sp48, &local.sp40, 4, &local.sp18, (*(u32 *)((u8 *)(arg0) + 0x34))) != 0) {
             local.sp20 = ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071B04) + randomFloatScaled(D_80071B00);
             if (local.sp18 >= 4U) {
                 if (local.sp18 != (*(u32 *)((u8 *)(arg0) + 0x34))) {
@@ -897,7 +897,7 @@ void func_8008CF40(QueryObject *arg0, s32 *arg1) {
                 } else {
                     var_a0 = 3;
                 }
-                func_80085B4C(var_a0, local.sp1C, local.sp24);
+                soundSetVolumeByNearestPlayer(var_a0, local.sp1C, local.sp24);
                 temp_v1_2 = (*(s16 *)((u8 *)(arg0) + 0x2E));
                 switch (temp_v1_2) {
                 case 0:
@@ -1082,7 +1082,7 @@ void func_8008D768(QueryObject *arg0, s32 *arg1) {
             if (temp_a1 != 0) {
                 effectSpawnKind26((Unknown800ED8C0 *) &local.sp38, (s32) temp_a1);
             }
-            if (func_8010874C(&local.sp50, &local.sp48, 4, &local.sp20, (*(s32 *)((u8 *)(arg0) + 0x40))) != 0) {
+            if (spatialRayCast(&local.sp50, &local.sp48, 4, &local.sp20, (*(s32 *)((u8 *)(arg0) + 0x40))) != 0) {
                 local.sp28 = ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071B64) + randomFloatScaled(D_auto_80071B60);
                 if (local.sp20 >= 4U) {
                     local.sp78 = (*(u32 *)((u8 *)(&D_auto_80071AF0) + 0));
@@ -1137,7 +1137,7 @@ void func_8008D768(QueryObject *arg0, s32 *arg1) {
                     } else {
                         var_a0 = 3;
                     }
-                    func_80085B4C(var_a0, local.sp24, local.sp2C);
+                    soundSetVolumeByNearestPlayer(var_a0, local.sp24, local.sp2C);
                     effectSpawnKind26((Unknown800ED8C0 *) &local.sp24, 0xB);
                 }
             } else if (pointInsideBounds(local.sp4C, local.sp48) == 0) {
@@ -1149,7 +1149,7 @@ void func_8008D768(QueryObject *arg0, s32 *arg1) {
             }
             if (((*(u8 *)((u8 *)(arg0) + 0x27)) != 0) && ((*(s16 *)((u8 *)(arg0) + 0x44)) > 0) && ((*(s32 *)((u8 *)(var_s3) + 8)) & temp_v0->controlFlags[0])) {
                 if (func_800F0FD8(&arg0->prefix[0xC], (*(u16 *)((u8 *)(arg0) + 0x1C)), (*(u8 *)((u8 *)(arg0) + 0x26)), 0x12, (s32) (*(u8 *)((u8 *)(arg0) + 0x25)), 5, (s32) arg0, 1) >= 0) {
-                    func_80085B4C(9, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x14)));
+                    soundSetVolumeByNearestPlayer(9, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x14)));
                     (*(s16 *)((u8 *)(arg0) + 0x44)) = (s16) ((u16) (*(s16 *)((u8 *)(arg0) + 0x44)) - 1);
                 }
             }
@@ -1283,7 +1283,7 @@ typedef struct RayEffect {
 } RayEffect;
 
 
-s32 func_8008E29C(f32 *origin, f32 *velocity, f32 speed, s16 angle, u8 value38,
+s32 effectSpawnRay(f32 *origin, f32 *velocity, f32 speed, s16 angle, u8 value38,
                   u8 value37, u16 value34, u16 value35, s32 owner, u8 enabled) {
     RayEffect *effect = effectAllocate(1, 0x22, sizeof(RayEffect));
     f32 start[2], end[2], hit[6];
@@ -1312,7 +1312,7 @@ s32 func_8008E29C(f32 *origin, f32 *velocity, f32 speed, s16 angle, u8 value38,
     start[0] = origin[2];
     end[1] = origin[0] + angleSin(angle) * D_auto_80071BB8;
     end[0] = origin[2] + angleCos(angle) * D_auto_80071BB8;
-    if (func_8010874C(start, end, 4, hit, effect->owner)) {
+    if (spatialRayCast(start, end, 4, hit, effect->owner)) {
         dx = hit[1] - start[1];
         dz = hit[3] - start[0];
         effect->distance = sqrtf(dx * dx + dz * dz);
@@ -1403,7 +1403,7 @@ void func_8008E480(QueryObject *arg0, s32 *arg1) {
         if ((*(f32 *)((u8 *)(arg0) + 0x28)) < (*(f32 *)((u8 *)(arg0) + 0x24))) {
             var_a2 = 4;
         }
-        if (func_8010874C(&local.sp48, &local.sp40, var_a2, &hit.object, (*(u32 *)((u8 *)(arg0) + 0x2C))) != 0) {
+        if (spatialRayCast(&local.sp48, &local.sp40, var_a2, &hit.object, (*(u32 *)((u8 *)(arg0) + 0x2C))) != 0) {
             hit.y = ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071BC4) + randomFloatScaled(D_80071BC0);
             if (hit.object >= 4U) {
                 local.sp70 = (*(u32 *)((u8 *)(&D_auto_80071AF0) + 0));
@@ -1470,7 +1470,7 @@ void func_8008E480(QueryObject *arg0, s32 *arg1) {
                         local.sp98 = local.sp88;
                         local.spA4 = (f32) ((f64) local.sp80 + ((f64) angleSin(temp_s0_2) * temp_f20_2));
                         local.spA0 = (f32) ((f64) local.sp88 + ((f64) angleCos(temp_s0_2) * temp_f20_2));
-                        if (func_8010874C(&local.sp98, &local.spA0, 4, &otherHit.object, (*(u32 *)((u8 *)(temp_v0_3) + 0x2C))) != 0) {
+                        if (spatialRayCast(&local.sp98, &local.spA0, 4, &otherHit.object, (*(u32 *)((u8 *)(temp_v0_3) + 0x2C))) != 0) {
                             temp_f2 = otherHit.x - local.sp9C;
                             temp_f0 = otherHit.z - local.sp98;
                             temp_f12 = (temp_f2 * temp_f2) + (temp_f0 * temp_f0);
@@ -1507,7 +1507,7 @@ block_35:
                     } else {
                         var_a0 = 3;
                     }
-                    func_80085B4C(var_a0, hit.x, hit.z);
+                    soundSetVolumeByNearestPlayer(var_a0, hit.x, hit.z);
                     temp_v1_2 = (*(u8 *)((u8 *)(arg0) + 0x34));
                     switch (temp_v1_2) {
                     case 0:
@@ -1541,7 +1541,7 @@ block_58:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8008E29C);
+INCLUDE_ASM("span_1000", effectSpawnRay);
 INCLUDE_ASM("span_1000", func_8008E480);
 #endif
 void effectPlaceModelKindB(void *arg0) {

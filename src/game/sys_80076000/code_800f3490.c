@@ -18,7 +18,7 @@
 
 
 
-int func_8010874C(void * arg0, float * arg1, int arg2, void * arg3, void * arg4);
+int spatialRayCast(void * arg0, float * arg1, int arg2, void * arg3, void * arg4);
 
 
 void effectUpdateGrenade(GrenadeEffect *e, s32 *status)
@@ -35,7 +35,7 @@ void effectUpdateGrenade(GrenadeEffect *e, s32 *status)
         effectSpawnKind26(&e->x, 0x1A);
         effectSpawnSpinBurst(&e->x, 4);
         effectBroadcastRadius(e, &start, 100.0f, 22.0f, e->owner);
-        func_80085B4C(5, e->x, e->z);
+        soundSetVolumeByNearestPlayer(5, e->x, e->z);
         *status = 2;
     }
     e->vy -= 2.0f;
@@ -56,7 +56,7 @@ void effectUpdateGrenade(GrenadeEffect *e, s32 *status)
     start.z = e->z;
     end.x = next[0];
     end.z = next[2];
-    if (func_8010874C(&start, &end, 0x10, &hit, e->ignore)) {
+    if (spatialRayCast(&start, &end, 0x10, &hit, e->ignore)) {
         dot = hit.normalX * -e->vx + hit.normalZ * -e->vz;
         e->vx = ((dot * hit.normalX + e->vx) * 2.0f - e->vx) * (randomFloatScaled(0.6f) + 0.7f);
         e->vz = ((dot * hit.normalZ + e->vz) * 2.0f - e->vz) * (randomFloatScaled(0.6f) + 0.7f);
@@ -65,7 +65,7 @@ void effectUpdateGrenade(GrenadeEffect *e, s32 *status)
         e->ignore = 0;
         e->spin = -e->spin;
         if (e->vy > 5.0f) {
-            soundSetPitch(func_80085B4C(0x1A, e->x, e->z), 2.0f);
+            soundSetPitch(soundSetVolumeByNearestPlayer(0x1A, e->x, e->z), 2.0f);
         }
     } else {
         e->x = next[0];

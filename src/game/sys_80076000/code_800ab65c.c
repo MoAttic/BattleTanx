@@ -39,25 +39,25 @@ s32 screenCallbackTablesInit(void) {
         D_auto_80327620[i] = noopStub800ABFA0;
     }
     D_auto_80327678[2] = screenLoadImage2;
-    D_auto_80327620[2] = func_800CAA04;
+    D_auto_80327620[2] = optionsScreenDraw;
     D_auto_80327678[5] = screenLoadImage3;
-    D_auto_80327620[5] = (MenuCallback)func_800CC4E4;
+    D_auto_80327620[5] = (MenuCallback)settingsScreenDraw;
     D_auto_80327678[3] = screenLoadImage7;
-    D_auto_80327620[3] = (MenuCallback)func_800C5C60;
+    D_auto_80327620[3] = (MenuCallback)digitScreenDraw;
     D_auto_80327678[3] = func_800C8210;
     D_auto_80327620[3] = (MenuCallback)func_800C83D4;
     D_auto_80327678[9] = screenLoadImage6;
     D_auto_80327620[9] = func_800DAE30;
     D_auto_80327678[10] = screenLoadImage8;
-    D_auto_80327620[10] = func_800CE554;
+    D_auto_80327620[10] = saveScreenDraw;
     D_auto_80327678[6] = screenLoadImage5;
-    D_auto_80327620[6] = (MenuCallback)func_800D455C;
+    D_auto_80327620[6] = (MenuCallback)controllerSetupScreenDraw;
     D_auto_80327678[8] = screenLoadImage9;
-    D_auto_80327620[8] = (MenuCallback)func_800D9134;
+    D_auto_80327620[8] = (MenuCallback)indexScreenDraw;
     D_auto_80327674 = 1;
     tableSelectMode(0);
     length = (u32)&D_auto_B02E2CD0 - (u32)D_B02D2790;
     cartDmaRead(D_B02D2790, D_803DA800, length);
-    func_800F4F60(length, D_803DA800, 0x25800, D_803275F4);
+    arithDecompressBlock(length, D_803DA800, 0x25800, D_803275F4);
     return tableSelectMode(1);
 }

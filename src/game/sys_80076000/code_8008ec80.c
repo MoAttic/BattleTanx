@@ -102,7 +102,7 @@ typedef struct Record8008EF1CC {
     f32 value08;
 } Record8008EF1CC;
 
-s32 func_8008EF1C(void *arg0, void *arg1, s16 arg2, u16 arg3, u16 arg4, f32 arg5, s32 arg6, u8 arg7, f32 arg8, s32 arg9) {
+s32 effectSpawnKind08(void *arg0, void *arg1, s16 arg2, u16 arg3, u16 arg4, f32 arg5, s32 arg6, u8 arg7, f32 arg8, s32 arg9) {
     Record8008EF1CB *arg0Record = arg0;
     Record8008EF1CC *arg1Record = arg1;
     s32 var_v0;
@@ -133,5 +133,5 @@ s32 func_8008EF1C(void *arg0, void *arg1, s16 arg2, u16 arg3, u16 arg4, f32 arg5
     return var_v0;
 }
 #else
-INCLUDE_ASM("span_1000", func_8008EF1C);
+INCLUDE_ASM("span_1000", effectSpawnKind08);
 #endif

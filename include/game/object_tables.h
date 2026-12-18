@@ -18,11 +18,11 @@ extern u8 D_auto_8013576B;
 extern u8 D_auto_80135771;
 
 s16 sceneCopyGroupSet(void *, u8 *, s16);
-s32 func_8007D1F8(S *, u8);
+s32 settingsGetSelectionValue(S *, u8);
 s32 value80125854Get(void);
 s32 value80125854Set(s32);
-s32 func_80086DC0(s32, s32);
-s32 func_8008785C(void *, s32);
+s32 displayListScaleVertexColors(s32, s32);
+s32 sceneLoadResourceLayout(void *, s32);
 s32 sceneSwapPlayerTextures(void *, s32, s32);
 s32 effectWalkLists();
 s32 effectSpawnKind12(s32, s32, s32, u16);
@@ -30,9 +30,9 @@ s32 effectSpawnKind09(s32, s32, s32, s16, s32, s32, s32, s32, s32);
 s32 matrixSetYRotationScaled(f32 *, f32, f32, u16);
 s32 matrixTransformPoint(f32 *, f32 *, s32 *);
 s32 effectSpawnKind10(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_800EF984(f32, f32, s32, u16, s32, s32);
+s32 effectSpawnKind06(f32, f32, s32, u16, s32, s32);
 s32 effectSpawnKind21Gate(f32, f32, u8 *, s32, u16, s32, s32, s32, s32);
-s32 func_80106D18(s32, s32, s32, s32, s32);
+s32 spatialRecordInsert(s32, s32, s32, s32, s32);
 void *effectSpawnKind05Sprite(s32, s32, s32, s16, s32, s32, s32, s32, s32, s32);
 
 #endif

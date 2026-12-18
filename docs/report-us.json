@@ -341,7 +341,7 @@
           }
         },
         {
-          "name": "func_8007720C",
+          "name": "cartExceptionHandler",
           "size": "1044",
           "fuzzy_match_percent": 99.2366,
           "metadata": {
@@ -349,7 +349,7 @@
           }
         },
         {
-          "name": "func_80077620",
+          "name": "cartExceptionSaveContext",
           "size": "772",
           "fuzzy_match_percent": 99.9,
           "metadata": {
@@ -419,7 +419,7 @@
       },
       "functions": [
         {
-          "name": "func_80077B10",
+          "name": "queryObjectInit",
           "size": "360",
           "fuzzy_match_percent": 60.4396,
           "metadata": {
@@ -427,7 +427,7 @@
           }
         },
         {
-          "name": "func_80077C78",
+          "name": "queryRayBlocked",
           "size": "540",
           "fuzzy_match_percent": 39.2453,
           "metadata": {
@@ -849,7 +849,7 @@
           }
         },
         {
-          "name": "func_800796F0",
+          "name": "soundPlayEffectSlot",
           "size": "464",
           "fuzzy_match_percent": 58.9744,
           "metadata": {
@@ -1095,7 +1095,7 @@
           }
         },
         {
-          "name": "func_80079C20",
+          "name": "musicStartTrack",
           "size": "312",
           "fuzzy_match_percent": 74.359,
           "metadata": {
@@ -1455,7 +1455,7 @@
           }
         },
         {
-          "name": "func_8007A7E0",
+          "name": "audioDmaGetBuffer",
           "size": "392",
           "fuzzy_match_percent": 46.0733,
           "metadata": {
@@ -1789,7 +1789,7 @@
           }
         },
         {
-          "name": "func_8007C344",
+          "name": "gameRunScreenStateMachine",
           "size": "584",
           "fuzzy_match_percent": 66.4384,
           "metadata": {
@@ -1899,7 +1899,7 @@
           }
         },
         {
-          "name": "func_8007D1F8",
+          "name": "settingsGetSelectionValue",
           "size": "168",
           "fuzzy_match_percent": 59.5238,
           "metadata": {
@@ -2029,7 +2029,7 @@
       },
       "functions": [
         {
-          "name": "func_8007D4E8",
+          "name": "frameSystemInit",
           "size": "872",
           "fuzzy_match_percent": 25.656,
           "metadata": {
@@ -2105,7 +2105,7 @@
       },
       "functions": [
         {
-          "name": "func_8007D998",
+          "name": "frameSubmitFramebuffer",
           "size": "556",
           "fuzzy_match_percent": 9.8522,
           "metadata": {
@@ -2181,7 +2181,7 @@
       },
       "functions": [
         {
-          "name": "func_8007DC5C",
+          "name": "frameBuildFillCommands",
           "size": "1244",
           "fuzzy_match_percent": 8.7129,
           "metadata": {
@@ -2289,7 +2289,7 @@
       },
       "functions": [
         {
-          "name": "func_8007E320",
+          "name": "frameFinishAndSendTask",
           "size": "252",
           "fuzzy_match_percent": 59.2,
           "metadata": {
@@ -2553,7 +2553,7 @@
           }
         },
         {
-          "name": "func_800803A4",
+          "name": "frameDrawSceneLayers",
           "size": "424",
           "fuzzy_match_percent": 66.9811,
           "metadata": {
@@ -2609,7 +2609,7 @@
           }
         },
         {
-          "name": "func_80080728",
+          "name": "drawGroupAddItem",
           "size": "488",
           "fuzzy_match_percent": 53.7815,
           "metadata": {
@@ -2617,7 +2617,7 @@
           }
         },
         {
-          "name": "func_80080910",
+          "name": "billboardGroupAddItem",
           "size": "408",
           "fuzzy_match_percent": 42.2111,
           "metadata": {
@@ -2633,7 +2633,7 @@
           }
         },
         {
-          "name": "func_80080C60",
+          "name": "billboardGroupsRender",
           "size": "652",
           "fuzzy_match_percent": 39.6285,
           "metadata": {
@@ -2641,7 +2641,7 @@
           }
         },
         {
-          "name": "func_80080EEC",
+          "name": "frameBuildViewMatrices",
           "size": "2204",
           "fuzzy_match_percent": 35.604,
           "metadata": {
@@ -2649,7 +2649,7 @@
           }
         },
         {
-          "name": "func_80081788",
+          "name": "frameDrawLayer4",
           "size": "428",
           "fuzzy_match_percent": 1.6807,
           "metadata": {
@@ -2729,7 +2729,7 @@
           }
         },
         {
-          "name": "func_8008228C",
+          "name": "sceneUpdateViewCones",
           "size": "460",
           "fuzzy_match_percent": 57.2687,
           "metadata": {
@@ -2761,7 +2761,7 @@
           }
         },
         {
-          "name": "func_80082AA8",
+          "name": "sceneQueueModelPartsMasked",
           "size": "696",
           "fuzzy_match_percent": 21.4286,
           "metadata": {
@@ -2769,7 +2769,7 @@
           }
         },
         {
-          "name": "func_80082D60",
+          "name": "sceneQueueModelPartsForViews",
           "size": "892",
           "fuzzy_match_percent": 10.6918,
           "metadata": {
@@ -2777,7 +2777,7 @@
           }
         },
         {
-          "name": "func_800830DC",
+          "name": "sceneQueueBillboardParts",
           "size": "592",
           "fuzzy_match_percent": 43.8356,
           "metadata": {
@@ -2839,7 +2839,7 @@
           }
         },
         {
-          "name": "func_8008463C",
+          "name": "sceneQueueQuadForVisibleViews",
           "size": "316",
           "fuzzy_match_percent": 45.283,
           "metadata": {
@@ -2911,7 +2911,7 @@
           }
         },
         {
-          "name": "func_80084F90",
+          "name": "sceneQueueSphereForVisibleViews",
           "size": "768",
           "fuzzy_match_percent": 37.9947,
           "metadata": {
@@ -2975,7 +2975,7 @@
           }
         },
         {
-          "name": "func_80085978",
+          "name": "sceneQueuePointForVisibleViews",
           "size": "468",
           "fuzzy_match_percent": 25.4545,
           "metadata": {
@@ -2983,7 +2983,7 @@
           }
         },
         {
-          "name": "func_80085B4C",
+          "name": "soundSetVolumeByNearestPlayer",
           "size": "284",
           "fuzzy_match_percent": 61.9718,
           "metadata": {
@@ -3015,7 +3015,7 @@
           }
         },
         {
-          "name": "func_80085E18",
+          "name": "sceneMarkPlayerModelRefs",
           "size": "1180",
           "fuzzy_match_percent": 1.2158,
           "metadata": {
@@ -3177,7 +3177,7 @@
           }
         },
         {
-          "name": "func_80086C84",
+          "name": "vertexColorsScale",
           "size": "316",
           "fuzzy_match_percent": 12.3457,
           "metadata": {
@@ -3185,7 +3185,7 @@
           }
         },
         {
-          "name": "func_80086DC0",
+          "name": "displayListScaleVertexColors",
           "size": "380",
           "fuzzy_match_percent": 45.0262,
           "metadata": {
@@ -3209,7 +3209,7 @@
           }
         },
         {
-          "name": "func_8008716C",
+          "name": "modelCacheAddModel",
           "size": "904",
           "fuzzy_match_percent": 5.6738,
           "metadata": {
@@ -3241,7 +3241,7 @@
           }
         },
         {
-          "name": "func_8008785C",
+          "name": "sceneLoadResourceLayout",
           "size": "1236",
           "fuzzy_match_percent": 36.9885,
           "metadata": {
@@ -3273,7 +3273,7 @@
           }
         },
         {
-          "name": "func_800880B4",
+          "name": "modelLoadFromCart",
           "size": "460",
           "fuzzy_match_percent": 53.8117,
           "metadata": {
@@ -3335,7 +3335,7 @@
           }
         },
         {
-          "name": "func_80088670",
+          "name": "sceneSpawnStageEffects",
           "size": "1664",
           "fuzzy_match_percent": 35.0877,
           "metadata": {
@@ -3467,7 +3467,7 @@
           }
         },
         {
-          "name": "func_8008B2C8",
+          "name": "effectUpdateAllLists",
           "size": "452",
           "fuzzy_match_percent": 30.3922,
           "metadata": {
@@ -3507,7 +3507,7 @@
           }
         },
         {
-          "name": "func_8008C09C",
+          "name": "effectSortEntries",
           "size": "576",
           "fuzzy_match_percent": 29.6296,
           "metadata": {
@@ -3651,7 +3651,7 @@
           }
         },
         {
-          "name": "func_8008E29C",
+          "name": "effectSpawnRay",
           "size": "484",
           "fuzzy_match_percent": 61.5385,
           "metadata": {
@@ -3721,7 +3721,7 @@
           }
         },
         {
-          "name": "func_8008EF1C",
+          "name": "effectSpawnKind08",
           "size": "292",
           "fuzzy_match_percent": 58.5034,
           "metadata": {
@@ -3791,7 +3791,7 @@
           }
         },
         {
-          "name": "func_8008F6F4",
+          "name": "effectSpawnKind11",
           "size": "1064",
           "fuzzy_match_percent": 28.0374,
           "metadata": {
@@ -3947,7 +3947,7 @@
       },
       "functions": [
         {
-          "name": "func_80090BE0",
+          "name": "impactMarkerHandleEvent",
           "size": "760",
           "fuzzy_match_percent": 37.1795,
           "metadata": {
@@ -4017,7 +4017,7 @@
           }
         },
         {
-          "name": "func_800911A0",
+          "name": "pickupEffectSpawn",
           "size": "524",
           "fuzzy_match_percent": 36.3636,
           "metadata": {
@@ -4095,7 +4095,7 @@
           }
         },
         {
-          "name": "func_80091814",
+          "name": "displayListCopyVertexTexCoords",
           "size": "136",
           "fuzzy_match_percent": 31.8841,
           "metadata": {
@@ -4119,7 +4119,7 @@
           }
         },
         {
-          "name": "func_80091A60",
+          "name": "modelBlendVertices",
           "size": "580",
           "fuzzy_match_percent": 4.8193,
           "metadata": {
@@ -4207,7 +4207,7 @@
           }
         },
         {
-          "name": "func_80093080",
+          "name": "sequenceDamageHandleEvent",
           "size": "696",
           "fuzzy_match_percent": 45.8904,
           "metadata": {
@@ -4247,7 +4247,7 @@
           }
         },
         {
-          "name": "func_80093590",
+          "name": "sequenceContactHandleEvent",
           "size": "436",
           "fuzzy_match_percent": 49.3274,
           "metadata": {
@@ -4279,7 +4279,7 @@
           }
         },
         {
-          "name": "func_80093A5C",
+          "name": "sequenceContactDispatch",
           "size": "720",
           "fuzzy_match_percent": 13.6986,
           "metadata": {
@@ -4557,7 +4557,7 @@
       },
       "functions": [
         {
-          "name": "func_800949D8",
+          "name": "depthSamplesWriteRect",
           "size": "640",
           "fuzzy_match_percent": 39.7112,
           "metadata": {
@@ -4695,7 +4695,7 @@
           }
         },
         {
-          "name": "func_80095CDC",
+          "name": "depthSamplesTestSpan",
           "size": "464",
           "fuzzy_match_percent": 29.2683,
           "metadata": {
@@ -4895,7 +4895,7 @@
           }
         },
         {
-          "name": "func_80096920",
+          "name": "menuRepeatUpdate",
           "size": "996",
           "fuzzy_match_percent": 23.6967,
           "metadata": {
@@ -5419,7 +5419,7 @@
           }
         },
         {
-          "name": "func_8009FD94",
+          "name": "unitHeadingFromMotionVector",
           "size": "332",
           "fuzzy_match_percent": 81.2121,
           "metadata": {
@@ -5623,7 +5623,7 @@
           }
         },
         {
-          "name": "func_800A1408",
+          "name": "effectSpawnKind1B",
           "size": "696",
           "fuzzy_match_percent": 33.5366,
           "metadata": {
@@ -5655,7 +5655,7 @@
           }
         },
         {
-          "name": "func_800A2A44",
+          "name": "effectKind1BApplyPointDamage",
           "size": "500",
           "fuzzy_match_percent": 24.4444,
           "metadata": {
@@ -5663,7 +5663,7 @@
           }
         },
         {
-          "name": "func_800A2C38",
+          "name": "effectKind1BApplyImpact",
           "size": "392",
           "fuzzy_match_percent": 11.4754,
           "metadata": {
@@ -5959,7 +5959,7 @@
           }
         },
         {
-          "name": "func_800A4B2C",
+          "name": "effectSpawnStationsForPlayers",
           "size": "484",
           "fuzzy_match_percent": 29.4118,
           "metadata": {
@@ -6835,7 +6835,7 @@
           }
         },
         {
-          "name": "func_800A8C88",
+          "name": "controllerPollReadData",
           "size": "532",
           "fuzzy_match_percent": 27.0042,
           "metadata": {
@@ -7363,7 +7363,7 @@
           }
         },
         {
-          "name": "func_800AA3D0",
+          "name": "menuAppendBackgroundList",
           "size": "328",
           "fuzzy_match_percent": 26.8657,
           "metadata": {
@@ -7827,7 +7827,7 @@
           }
         },
         {
-          "name": "func_800AC070",
+          "name": "titleScreenRun",
           "size": "600",
           "fuzzy_match_percent": 38.9706,
           "metadata": {
@@ -7843,7 +7843,7 @@
           }
         },
         {
-          "name": "func_800AC2E0",
+          "name": "introScreenUpdateState",
           "size": "4192",
           "fuzzy_match_percent": 44.4291,
           "metadata": {
@@ -7851,7 +7851,7 @@
           }
         },
         {
-          "name": "func_800AD340",
+          "name": "introScreenDrawState01",
           "size": "608",
           "fuzzy_match_percent": 58.1315,
           "metadata": {
@@ -7859,7 +7859,7 @@
           }
         },
         {
-          "name": "func_800AD5A0",
+          "name": "introScreenDrawState02",
           "size": "648",
           "fuzzy_match_percent": 64.6865,
           "metadata": {
@@ -7867,7 +7867,7 @@
           }
         },
         {
-          "name": "func_800AD828",
+          "name": "introScreenDrawState03",
           "size": "1352",
           "fuzzy_match_percent": 51.6854,
           "metadata": {
@@ -7875,7 +7875,7 @@
           }
         },
         {
-          "name": "func_800ADD70",
+          "name": "introScreenDrawState05",
           "size": "1352",
           "fuzzy_match_percent": 51.6854,
           "metadata": {
@@ -7883,7 +7883,7 @@
           }
         },
         {
-          "name": "func_800AE2B8",
+          "name": "introScreenDrawState06",
           "size": "1352",
           "fuzzy_match_percent": 51.6854,
           "metadata": {
@@ -7891,7 +7891,7 @@
           }
         },
         {
-          "name": "func_800AE800",
+          "name": "introScreenDrawState07",
           "size": "592",
           "fuzzy_match_percent": 60.3636,
           "metadata": {
@@ -7899,7 +7899,7 @@
           }
         },
         {
-          "name": "func_800AEA50",
+          "name": "introScreenDrawState08",
           "size": "1352",
           "fuzzy_match_percent": 48.8746,
           "metadata": {
@@ -7907,7 +7907,7 @@
           }
         },
         {
-          "name": "func_800AEF98",
+          "name": "introScreenDrawState0A",
           "size": "1436",
           "fuzzy_match_percent": 60.4511,
           "metadata": {
@@ -7915,7 +7915,7 @@
           }
         },
         {
-          "name": "func_800AF534",
+          "name": "introScreenDrawState0B",
           "size": "1492",
           "fuzzy_match_percent": 20.1646,
           "metadata": {
@@ -7923,7 +7923,7 @@
           }
         },
         {
-          "name": "func_800AFB08",
+          "name": "introScreenDrawState0C",
           "size": "1800",
           "fuzzy_match_percent": 13.0354,
           "metadata": {
@@ -7931,7 +7931,7 @@
           }
         },
         {
-          "name": "func_800B0210",
+          "name": "introScreenDrawState0D",
           "size": "560",
           "fuzzy_match_percent": 58.498,
           "metadata": {
@@ -7939,7 +7939,7 @@
           }
         },
         {
-          "name": "func_800B0440",
+          "name": "introScreenDrawState0F",
           "size": "1356",
           "fuzzy_match_percent": 50.0797,
           "metadata": {
@@ -7947,7 +7947,7 @@
           }
         },
         {
-          "name": "func_800B098C",
+          "name": "introScreenDrawState10",
           "size": "912",
           "fuzzy_match_percent": 43.8554,
           "metadata": {
@@ -7955,7 +7955,7 @@
           }
         },
         {
-          "name": "func_800B0D1C",
+          "name": "introScreenDrawState11",
           "size": "1352",
           "fuzzy_match_percent": 48.4553,
           "metadata": {
@@ -7963,7 +7963,7 @@
           }
         },
         {
-          "name": "func_800B1264",
+          "name": "introScreenDrawState12",
           "size": "700",
           "fuzzy_match_percent": 62.4625,
           "metadata": {
@@ -8185,7 +8185,7 @@
           }
         },
         {
-          "name": "func_800B9C9C",
+          "name": "legalScreenUpdateState",
           "size": "2760",
           "fuzzy_match_percent": 55.3343,
           "metadata": {
@@ -8193,7 +8193,7 @@
           }
         },
         {
-          "name": "func_800BA764",
+          "name": "legalScreenDrawState1",
           "size": "508",
           "fuzzy_match_percent": 56.3492,
           "metadata": {
@@ -8201,7 +8201,7 @@
           }
         },
         {
-          "name": "func_800BA960",
+          "name": "legalScreenDrawState2",
           "size": "508",
           "fuzzy_match_percent": 56.3492,
           "metadata": {
@@ -8209,7 +8209,7 @@
           }
         },
         {
-          "name": "func_800BAB5C",
+          "name": "legalScreenDrawState3",
           "size": "508",
           "fuzzy_match_percent": 56.3492,
           "metadata": {
@@ -8217,7 +8217,7 @@
           }
         },
         {
-          "name": "func_800BAD58",
+          "name": "legalScreenDrawState5",
           "size": "1276",
           "fuzzy_match_percent": 27.9863,
           "metadata": {
@@ -8225,7 +8225,7 @@
           }
         },
         {
-          "name": "func_800BB254",
+          "name": "legalScreenDrawState7",
           "size": "508",
           "fuzzy_match_percent": 56.3492,
           "metadata": {
@@ -8233,7 +8233,7 @@
           }
         },
         {
-          "name": "func_800BB450",
+          "name": "legalScreenDrawState9",
           "size": "588",
           "fuzzy_match_percent": 38.4058,
           "metadata": {
@@ -8241,7 +8241,7 @@
           }
         },
         {
-          "name": "func_800BB69C",
+          "name": "legalScreenDrawFrame",
           "size": "2936",
           "fuzzy_match_percent": 23.9558,
           "metadata": {
@@ -8379,7 +8379,7 @@
           }
         },
         {
-          "name": "func_800BD20C",
+          "name": "warningScreenUpdateState",
           "size": "1928",
           "fuzzy_match_percent": 65.7172,
           "metadata": {
@@ -8387,7 +8387,7 @@
           }
         },
         {
-          "name": "func_800BD994",
+          "name": "warningScreenDrawState2",
           "size": "1380",
           "fuzzy_match_percent": 33.8028,
           "metadata": {
@@ -8395,7 +8395,7 @@
           }
         },
         {
-          "name": "func_800BDEF8",
+          "name": "warningScreenDrawState3",
           "size": "1380",
           "fuzzy_match_percent": 31.9249,
           "metadata": {
@@ -8403,7 +8403,7 @@
           }
         },
         {
-          "name": "func_800BE45C",
+          "name": "warningScreenDrawState4",
           "size": "1344",
           "fuzzy_match_percent": 23.9482,
           "metadata": {
@@ -8411,7 +8411,7 @@
           }
         },
         {
-          "name": "func_800BE99C",
+          "name": "warningScreenDrawFrame",
           "size": "5144",
           "fuzzy_match_percent": 12.7052,
           "metadata": {
@@ -8519,7 +8519,7 @@
           }
         },
         {
-          "name": "func_800C0898",
+          "name": "creditsScreenUpdateState",
           "size": "1604",
           "fuzzy_match_percent": 68.6275,
           "metadata": {
@@ -8527,7 +8527,7 @@
           }
         },
         {
-          "name": "func_800C0EDC",
+          "name": "creditsScreenDrawState1",
           "size": "508",
           "fuzzy_match_percent": 56.3492,
           "metadata": {
@@ -8535,7 +8535,7 @@
           }
         },
         {
-          "name": "func_800C10D8",
+          "name": "creditsScreenDrawState2",
           "size": "508",
           "fuzzy_match_percent": 56.3492,
           "metadata": {
@@ -8543,7 +8543,7 @@
           }
         },
         {
-          "name": "func_800C12D4",
+          "name": "creditsScreenDrawState3",
           "size": "1276",
           "fuzzy_match_percent": 27.9863,
           "metadata": {
@@ -8551,7 +8551,7 @@
           }
         },
         {
-          "name": "func_800C17D0",
+          "name": "creditsScreenDrawState4",
           "size": "900",
           "fuzzy_match_percent": 45.6576,
           "metadata": {
@@ -8559,7 +8559,7 @@
           }
         },
         {
-          "name": "func_800C1B54",
+          "name": "creditsScreenDrawState6",
           "size": "1276",
           "fuzzy_match_percent": 27.9863,
           "metadata": {
@@ -8567,7 +8567,7 @@
           }
         },
         {
-          "name": "func_800C2050",
+          "name": "creditsScreenDrawState7",
           "size": "508",
           "fuzzy_match_percent": 56.3492,
           "metadata": {
@@ -8575,7 +8575,7 @@
           }
         },
         {
-          "name": "func_800C224C",
+          "name": "creditsScreenDrawFrame",
           "size": "4840",
           "fuzzy_match_percent": 12.7545,
           "metadata": {
@@ -8669,7 +8669,7 @@
           }
         },
         {
-          "name": "func_800C4254",
+          "name": "creditsImageScreenDraw",
           "size": "2188",
           "fuzzy_match_percent": 17.2414,
           "metadata": {
@@ -8677,7 +8677,7 @@
           }
         },
         {
-          "name": "func_800C4AE0",
+          "name": "creditsImageScreenRun",
           "size": "796",
           "fuzzy_match_percent": 25.8675,
           "metadata": {
@@ -8739,7 +8739,7 @@
           }
         },
         {
-          "name": "func_800C5580",
+          "name": "imageScreen1Draw",
           "size": "712",
           "fuzzy_match_percent": 54.2056,
           "metadata": {
@@ -8747,7 +8747,7 @@
           }
         },
         {
-          "name": "func_800C5848",
+          "name": "imageScreen1Run",
           "size": "796",
           "fuzzy_match_percent": 26.9129,
           "metadata": {
@@ -8801,7 +8801,7 @@
           }
         },
         {
-          "name": "func_800C5C60",
+          "name": "digitScreenDraw",
           "size": "8468",
           "fuzzy_match_percent": 44.8894,
           "metadata": {
@@ -8809,7 +8809,7 @@
           }
         },
         {
-          "name": "func_800C7D74",
+          "name": "digitScreenRun",
           "size": "588",
           "fuzzy_match_percent": 66.2252,
           "metadata": {
@@ -8857,7 +8857,7 @@
           }
         },
         {
-          "name": "func_800CA5BC",
+          "name": "menuSelectionHandleInput",
           "size": "772",
           "fuzzy_match_percent": 76.8817,
           "metadata": {
@@ -8881,7 +8881,7 @@
           }
         },
         {
-          "name": "func_800CAA04",
+          "name": "optionsScreenDraw",
           "size": "5048",
           "fuzzy_match_percent": 53.9872,
           "metadata": {
@@ -8889,7 +8889,7 @@
           }
         },
         {
-          "name": "func_800CBDBC",
+          "name": "optionsScreenRun",
           "size": "1004",
           "fuzzy_match_percent": 56.4706,
           "metadata": {
@@ -8913,7 +8913,7 @@
           }
         },
         {
-          "name": "func_800CC4E4",
+          "name": "settingsScreenDraw",
           "size": "6936",
           "fuzzy_match_percent": 54.09,
           "metadata": {
@@ -8921,7 +8921,7 @@
           }
         },
         {
-          "name": "func_800CDFFC",
+          "name": "settingsScreenRun",
           "size": "536",
           "fuzzy_match_percent": 79.7101,
           "metadata": {
@@ -8975,7 +8975,7 @@
           }
         },
         {
-          "name": "func_800CE554",
+          "name": "saveScreenDraw",
           "size": "2264",
           "fuzzy_match_percent": 21.0748,
           "metadata": {
@@ -8983,7 +8983,7 @@
           }
         },
         {
-          "name": "func_800CEE2C",
+          "name": "saveScreenRun",
           "size": "1352",
           "fuzzy_match_percent": 15.971,
           "metadata": {
@@ -9007,7 +9007,7 @@
           }
         },
         {
-          "name": "func_800CF4C0",
+          "name": "saveScreenHandleInput",
           "size": "2544",
           "fuzzy_match_percent": 21.2014,
           "metadata": {
@@ -9015,7 +9015,7 @@
           }
         },
         {
-          "name": "func_800CFEB0",
+          "name": "saveScreenDrawEntries",
           "size": "1836",
           "fuzzy_match_percent": 9.3704,
           "metadata": {
@@ -9125,7 +9125,7 @@
           }
         },
         {
-          "name": "func_800D0DAC",
+          "name": "imageScreen4Draw",
           "size": "1028",
           "fuzzy_match_percent": 48.954,
           "metadata": {
@@ -9133,7 +9133,7 @@
           }
         },
         {
-          "name": "func_800D11B0",
+          "name": "imageScreen4Run",
           "size": "596",
           "fuzzy_match_percent": 42.4908,
           "metadata": {
@@ -9471,7 +9471,7 @@
           }
         },
         {
-          "name": "func_800D455C",
+          "name": "controllerSetupScreenDraw",
           "size": "6916",
           "fuzzy_match_percent": 21.33,
           "metadata": {
@@ -9479,7 +9479,7 @@
           }
         },
         {
-          "name": "func_800D6060",
+          "name": "controllerSetupScreenRun",
           "size": "532",
           "fuzzy_match_percent": 32.6087,
           "metadata": {
@@ -9495,7 +9495,7 @@
           }
         },
         {
-          "name": "func_800D64CC",
+          "name": "controllerSetupHandleInput",
           "size": "1020",
           "fuzzy_match_percent": 23.7037,
           "metadata": {
@@ -9543,7 +9543,7 @@
           }
         },
         {
-          "name": "func_800D8C20",
+          "name": "playerSelectHandleInput",
           "size": "1028",
           "fuzzy_match_percent": 53.831,
           "metadata": {
@@ -9597,7 +9597,7 @@
           }
         },
         {
-          "name": "func_800D9134",
+          "name": "indexScreenDraw",
           "size": "6272",
           "fuzzy_match_percent": 50.5731,
           "metadata": {
@@ -9605,7 +9605,7 @@
           }
         },
         {
-          "name": "func_800DA9B4",
+          "name": "indexScreenRun",
           "size": "664",
           "fuzzy_match_percent": 63.1268,
           "metadata": {
@@ -9653,7 +9653,7 @@
           }
         },
         {
-          "name": "func_800DCA7C",
+          "name": "passwordApplyProgress",
           "size": "580",
           "fuzzy_match_percent": 42.1818,
           "metadata": {
@@ -9709,7 +9709,7 @@
           }
         },
         {
-          "name": "func_800DD310",
+          "name": "passwordFormatForLevel",
           "size": "564",
           "fuzzy_match_percent": 27.6923,
           "metadata": {
@@ -9779,7 +9779,7 @@
           }
         },
         {
-          "name": "func_800DDA08",
+          "name": "meshLoadForLevel",
           "size": "396",
           "fuzzy_match_percent": 29.5918,
           "metadata": {
@@ -9919,7 +9919,7 @@
       },
       "functions": [
         {
-          "name": "func_800DDE88",
+          "name": "historyQueueDropOldest",
           "size": "528",
           "fuzzy_match_percent": 19.3182,
           "metadata": {
@@ -10117,7 +10117,7 @@
           }
         },
         {
-          "name": "func_800DF7D0",
+          "name": "meshPathBuildFromParents",
           "size": "664",
           "fuzzy_match_percent": 11.8143,
           "metadata": {
@@ -10125,7 +10125,7 @@
           }
         },
         {
-          "name": "func_800DFA68",
+          "name": "meshPathSearchRun",
           "size": "1508",
           "fuzzy_match_percent": 48.4615,
           "metadata": {
@@ -10157,7 +10157,7 @@
           }
         },
         {
-          "name": "func_800E05A4",
+          "name": "meshFindNearestCell",
           "size": "492",
           "fuzzy_match_percent": 56.2771,
           "metadata": {
@@ -10165,7 +10165,7 @@
           }
         },
         {
-          "name": "func_800E0790",
+          "name": "meshCellFirstBlockedEdge",
           "size": "224",
           "fuzzy_match_percent": 40.367,
           "metadata": {
@@ -10833,7 +10833,7 @@
           }
         },
         {
-          "name": "func_800E3554",
+          "name": "selectionSetNearestShot",
           "size": "120",
           "fuzzy_match_percent": 96.6667,
           "metadata": {
@@ -10857,7 +10857,7 @@
           }
         },
         {
-          "name": "func_800E360C",
+          "name": "followSelectionUpdate",
           "size": "240",
           "fuzzy_match_percent": 47.9339,
           "metadata": {
@@ -10865,7 +10865,7 @@
           }
         },
         {
-          "name": "func_800E36FC",
+          "name": "followSelectionInit",
           "size": "128",
           "fuzzy_match_percent": 87.5,
           "metadata": {
@@ -11265,7 +11265,7 @@
           }
         },
         {
-          "name": "func_800E5328",
+          "name": "aiBuildUnitPairings",
           "size": "836",
           "fuzzy_match_percent": 20.1893,
           "metadata": {
@@ -11369,7 +11369,7 @@
           }
         },
         {
-          "name": "func_800E6754",
+          "name": "aiUpdateFrame",
           "size": "540",
           "fuzzy_match_percent": 55.0186,
           "metadata": {
@@ -14485,7 +14485,7 @@
           }
         },
         {
-          "name": "func_800ECE4C",
+          "name": "effectKind10HandleContact",
           "size": "1292",
           "fuzzy_match_percent": 60.7553,
           "metadata": {
@@ -14913,7 +14913,7 @@
           }
         },
         {
-          "name": "func_800EF984",
+          "name": "effectSpawnKind06",
           "size": "340",
           "fuzzy_match_percent": 71.5152,
           "metadata": {
@@ -15371,7 +15371,7 @@
           }
         },
         {
-          "name": "func_800F3344",
+          "name": "effectSpawnKind0F",
           "size": "332",
           "fuzzy_match_percent": 59.0361,
           "metadata": {
@@ -15579,7 +15579,7 @@
           }
         },
         {
-          "name": "func_800F3BE4",
+          "name": "angleFromRadiansLookup",
           "size": "296",
           "fuzzy_match_percent": 51.7986,
           "metadata": {
@@ -15595,7 +15595,7 @@
           }
         },
         {
-          "name": "func_800F3D40",
+          "name": "gfxDrawTextureTileScaled",
           "size": "1152",
           "fuzzy_match_percent": 32.7402,
           "metadata": {
@@ -15603,7 +15603,7 @@
           }
         },
         {
-          "name": "func_800F41C0",
+          "name": "gfxDrawTextureTileScaledAlt",
           "size": "1032",
           "fuzzy_match_percent": 36.0465,
           "metadata": {
@@ -15665,7 +15665,7 @@
           }
         },
         {
-          "name": "func_800F4DFC",
+          "name": "gfxAppendFilledRect",
           "size": "356",
           "fuzzy_match_percent": 25.5034,
           "metadata": {
@@ -15673,7 +15673,7 @@
           }
         },
         {
-          "name": "func_800F4F60",
+          "name": "arithDecompressBlock",
           "size": "456",
           "fuzzy_match_percent": 33.8983,
           "metadata": {
@@ -15783,7 +15783,7 @@
           }
         },
         {
-          "name": "func_800F5B6C",
+          "name": "hudDrawAll",
           "size": "2948",
           "fuzzy_match_percent": 64.6421,
           "metadata": {
@@ -15791,7 +15791,7 @@
           }
         },
         {
-          "name": "func_800F66F0",
+          "name": "hudDrawSplitScreenDividers",
           "size": "580",
           "fuzzy_match_percent": 44.5415,
           "metadata": {
@@ -15799,7 +15799,7 @@
           }
         },
         {
-          "name": "func_800F6934",
+          "name": "hudDrawForPlayers1",
           "size": "6124",
           "fuzzy_match_percent": 48.2957,
           "metadata": {
@@ -15807,7 +15807,7 @@
           }
         },
         {
-          "name": "func_800F8120",
+          "name": "hudDrawForPlayers2",
           "size": "7700",
           "fuzzy_match_percent": 40.7895,
           "metadata": {
@@ -15815,7 +15815,7 @@
           }
         },
         {
-          "name": "func_800F9F34",
+          "name": "hudDrawForPlayers3",
           "size": "10048",
           "fuzzy_match_percent": 41.5681,
           "metadata": {
@@ -15823,7 +15823,7 @@
           }
         },
         {
-          "name": "func_800FC674",
+          "name": "hudDrawForPlayers4",
           "size": "12488",
           "fuzzy_match_percent": 41.8457,
           "metadata": {
@@ -15911,7 +15911,7 @@
           }
         },
         {
-          "name": "func_80103E50",
+          "name": "hudDrawStatusTwoPlayers",
           "size": "1292",
           "fuzzy_match_percent": 57.0957,
           "metadata": {
@@ -15919,7 +15919,7 @@
           }
         },
         {
-          "name": "func_8010435C",
+          "name": "hudDrawStatusThreePlayers",
           "size": "2428",
           "fuzzy_match_percent": 66.4898,
           "metadata": {
@@ -15927,7 +15927,7 @@
           }
         },
         {
-          "name": "func_80104CD8",
+          "name": "hudDrawStatusFourPlayers",
           "size": "1444",
           "fuzzy_match_percent": 54.6529,
           "metadata": {
@@ -16189,7 +16189,7 @@
           }
         },
         {
-          "name": "func_801057DC",
+          "name": "textDrawNumber",
           "size": "384",
           "fuzzy_match_percent": 77.2487,
           "metadata": {
@@ -16205,7 +16205,7 @@
           }
         },
         {
-          "name": "func_80105A50",
+          "name": "textDrawStringCentered",
           "size": "248",
           "fuzzy_match_percent": 49.2063,
           "metadata": {
@@ -16213,7 +16213,7 @@
           }
         },
         {
-          "name": "func_80105B48",
+          "name": "textDrawLineCentered",
           "size": "288",
           "fuzzy_match_percent": 36.3636,
           "metadata": {
@@ -16297,7 +16297,7 @@
           }
         },
         {
-          "name": "func_80105F24",
+          "name": "textDrawStringRightAligned",
           "size": "236",
           "fuzzy_match_percent": 48.3333,
           "metadata": {
@@ -16305,7 +16305,7 @@
           }
         },
         {
-          "name": "func_80106010",
+          "name": "textDrawGlyph",
           "size": "1132",
           "fuzzy_match_percent": 8.046,
           "metadata": {
@@ -16313,7 +16313,7 @@
           }
         },
         {
-          "name": "func_8010647C",
+          "name": "textDrawGlyphDigit",
           "size": "1296",
           "fuzzy_match_percent": 7.177,
           "metadata": {
@@ -16445,7 +16445,7 @@
           }
         },
         {
-          "name": "func_80106D18",
+          "name": "spatialRecordInsert",
           "size": "636",
           "fuzzy_match_percent": 20.3704,
           "metadata": {
@@ -16469,7 +16469,7 @@
           }
         },
         {
-          "name": "func_80107170",
+          "name": "spatialRecordRemove",
           "size": "828",
           "fuzzy_match_percent": 7.0845,
           "metadata": {
@@ -16509,7 +16509,7 @@
           }
         },
         {
-          "name": "func_80107A14",
+          "name": "spatialQueryBox",
           "size": "304",
           "fuzzy_match_percent": 36.6197,
           "metadata": {
@@ -16533,7 +16533,7 @@
           }
         },
         {
-          "name": "func_8010823C",
+          "name": "spatialCollectInRadius",
           "size": "764",
           "fuzzy_match_percent": 22.6629,
           "metadata": {
@@ -16541,7 +16541,7 @@
           }
         },
         {
-          "name": "func_80108538",
+          "name": "spatialRayCastInt",
           "size": "532",
           "fuzzy_match_percent": 54.902,
           "metadata": {
@@ -16549,7 +16549,7 @@
           }
         },
         {
-          "name": "func_8010874C",
+          "name": "spatialRayCast",
           "size": "1052",
           "fuzzy_match_percent": 36.1493,
           "metadata": {
@@ -18734,7 +18734,7 @@
       },
       "functions": [
         {
-          "name": "func_80113460",
+          "name": "matrixBuildLookAt",
           "size": "696",
           "fuzzy_match_percent": 9.0426,
           "metadata": {
@@ -19170,7 +19170,7 @@
       },
       "functions": [
         {
-          "name": "func_80114970",
+          "name": "perspectiveBuildMatrix",
           "size": "560",
           "fuzzy_match_percent": 7.6336,
           "metadata": {
@@ -19246,7 +19246,7 @@
       },
       "functions": [
         {
-          "name": "func_80114C00",
+          "name": "pakCreateFile",
           "size": "1156",
           "fuzzy_match_percent": 2.3121,
           "metadata": {
@@ -19810,7 +19810,7 @@
       },
       "functions": [
         {
-          "name": "func_80116EE0",
+          "name": "pakRepairDirectory",
           "size": "1732",
           "fuzzy_match_percent": 7.0822,
           "metadata": {
@@ -20076,7 +20076,7 @@
       },
       "functions": [
         {
-          "name": "func_80117DAC",
+          "name": "pakTransferFileRange",
           "size": "1028",
           "fuzzy_match_percent": 11.2613,
           "metadata": {
@@ -21450,7 +21450,7 @@
       },
       "functions": [
         {
-          "name": "func_8011A260",
+          "name": "sequenceFindSound",
           "size": "252",
           "fuzzy_match_percent": 54.2636,
           "metadata": {
@@ -21488,7 +21488,7 @@
       },
       "functions": [
         {
-          "name": "func_8011A35C",
+          "name": "sequenceNoteOn",
           "size": "2072",
           "fuzzy_match_percent": 4.4019,
           "metadata": {
@@ -21504,7 +21504,7 @@
           }
         },
         {
-          "name": "func_8011AB7C",
+          "name": "sequencePlayerUpdate",
           "size": "1572",
           "fuzzy_match_percent": 5.0667,
           "metadata": {
@@ -22860,7 +22860,7 @@
           }
         },
         {
-          "name": "func_8011C3AC",
+          "name": "audioProcessSoundEvents",
           "size": "1352",
           "fuzzy_match_percent": 7.3171,
           "metadata": {
@@ -24316,7 +24316,7 @@
           }
         },
         {
-          "name": "func_8011DD48",
+          "name": "synthDriverBuildFrame",
           "size": "664",
           "fuzzy_match_percent": 3.4602,
           "metadata": {
@@ -24324,7 +24324,7 @@
           }
         },
         {
-          "name": "func_8011DFE0",
+          "name": "synthDriverInitClient",
           "size": "768",
           "fuzzy_match_percent": 9.9217,
           "metadata": {
@@ -24644,7 +24644,7 @@
       },
       "functions": [
         {
-          "name": "func_8011E750",
+          "name": "filterDelayLineInit",
           "size": "1088",
           "fuzzy_match_percent": 24.5968,
           "metadata": {
@@ -24896,7 +24896,7 @@
       },
       "functions": [
         {
-          "name": "func_8011F810",
+          "name": "adpcmDecoderSetParameter",
           "size": "468",
           "fuzzy_match_percent": 6.0302,
           "metadata": {
@@ -24942,7 +24942,7 @@
       },
       "functions": [
         {
-          "name": "func_8011FD90",
+          "name": "adpcmDecodeBlock",
           "size": "300",
           "fuzzy_match_percent": 9.6386,
           "metadata": {
@@ -24950,7 +24950,7 @@
           }
         },
         {
-          "name": "func_8011FEBC",
+          "name": "adpcmDecoderPull",
           "size": "1188",
           "fuzzy_match_percent": 1.0811,
           "metadata": {
@@ -25102,7 +25102,7 @@
       },
       "functions": [
         {
-          "name": "func_8012059C",
+          "name": "resamplerPull",
           "size": "532",
           "fuzzy_match_percent": 5.6452,
           "metadata": {
@@ -25240,7 +25240,7 @@
           }
         },
         {
-          "name": "func_80120E48",
+          "name": "delayLineSetParameter",
           "size": "604",
           "fuzzy_match_percent": 5.8577,
           "metadata": {
@@ -25316,7 +25316,7 @@
       },
       "functions": [
         {
-          "name": "func_801210BC",
+          "name": "delayLinePull",
           "size": "836",
           "fuzzy_match_percent": 5.598,
           "metadata": {
@@ -26274,7 +26274,7 @@
           }
         },
         {
-          "name": "func_80122DC0",
+          "name": "formatRun",
           "size": "1616",
           "fuzzy_match_percent": 3.4375,
           "metadata": {
@@ -26412,7 +26412,7 @@
       },
       "functions": [
         {
-          "name": "func_80124060",
+          "name": "formatIntegerDigits",
           "size": "672",
           "fuzzy_match_percent": 2.6403,
           "metadata": {

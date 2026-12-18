@@ -176,7 +176,7 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
     D_auto_80142CD5 = temp_v0;
     D_80142CD4 = temp_v0;
     frameOverlaySetPrimColor(&D_80142CD4);
-    func_800AA3D0(4);
+    menuAppendBackgroundList(4);
     textureLoadBlockFromTable(1, 0);
     gfxAppendSlotMatrixList1(2);
     var_s7 = 0;
@@ -243,7 +243,7 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
         }
         var_s3 += 1;
     } while (var_s3 < 2);
-    func_800AA3D0(3);
+    menuAppendBackgroundList(3);
     temp_f24_2 = D_auto_8007559C;
     var_s3_2 = 0;
     textureLoadTileFromTable(0U, (u16) (*(u8 *)((u8 *)(line) + 0x30)), 1);
@@ -381,7 +381,7 @@ s32 effectSpawnKind1C(void *owner, s32 packed, f32 x, f32 z, u16 angle, u8 value
 
 #ifdef NON_MATCHING
 #include "game/vehicle_data.h"
-s32 func_80107A14(AreaBox *, s32, u32 *, s32 *);
+s32 spatialQueryBox(AreaBox *, s32, u32 *, s32 *);
 
 void func_8010D59C(void *arg0, s32 *arg1) {
     u32 hits[16];
@@ -429,7 +429,7 @@ block_5:
         }
         areaBoxInitForShape((*(f32 *)((u8 *)(arg0) + 0x1C)), (*(f32 *)((u8 *)(arg0) + 0x20)), ((*(u16 *)((u8 *)(arg0) + 0x24)) + 0x200) & 0xFFFF, var_s3, &sp60, D_800755B0);
         var_s1 = 0;
-        if ((func_80107A14(&sp60, 0x10, hits, &sp78) & 0xFF) && (var_s0 = hits, (sp78 > 0))) {
+        if ((spatialQueryBox(&sp60, 0x10, hits, &sp78) & 0xFF) && (var_s0 = hits, (sp78 > 0))) {
 loop_24:
             temp_v1_2 = *var_s0;
             if (temp_v1_2 >= 4U) {

@@ -9,7 +9,7 @@
 #include "shared/bt_span_1000_code_80119b60.h"
 
 #include "sdk/audio_heap_allocate.h"
-ALMicroTime func_8011AB7C(void *);
+ALMicroTime sequencePlayerUpdate(void *);
 
 void seqPlayerInit(ALSeqPlayer *player, AlSeqpConfig *config) {
     AlEvent event;
@@ -52,7 +52,7 @@ void seqPlayerInit(ALSeqPlayer *player, AlSeqpConfig *config) {
     events = (AlEventListItem *)audioHeapAllocate(0, 0, heap, config->maxEvents, sizeof(AlEventListItem));
     eventPoolInit(&player->evtq, events, config->maxEvents);
     player->node.next = NULL;
-    player->node.handler = func_8011AB7C;
+    player->node.handler = sequencePlayerUpdate;
     player->node.clientData = player;
     listPushFrontMasked((AlSynth *)audioSynthDriver, player);
 }

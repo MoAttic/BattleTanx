@@ -26,7 +26,7 @@ extern s32 D_801502E0;
 
 extern void audioCreateThread(s32 priority);
 
-extern void func_80079C20(s32);
+extern void musicStartTrack(s32);
 extern void gameAudioInit(s32 input);
 
 extern void sequenceSetVolume(void *seqp, s16 volume);
@@ -150,11 +150,11 @@ extern s32 aiOpCopyFlag(struct ResetState *context);
 extern s32 D_80137908;
 
 extern s32 soundPlaySlotWithVolume(s32, s32);
-extern s32 func_800796F0(s32, s32);
+extern s32 soundPlayEffectSlot(s32, s32);
 
 extern void cartWaitReady(void);
 extern u8 D_80134E75;
-extern s32 func_800CEE2C(void);
+extern s32 saveScreenRun(void);
 
 extern s32 D_8033AAC8[];
 
@@ -541,13 +541,13 @@ void aiFlagPlayer(s32 arg0);
 void aiSetParameter(void *store, u32 key, f32 value);
 
 struct TargetSelection;
-void func_800E3554(struct TargetSelection *selection, s16 id);
+void selectionSetNearestShot(struct TargetSelection *selection, s16 id);
 
 void frameCallList0(Gfx *displayList);
 
 s32 unitSelectionInit(void *, s16, u16, s32);
 
-void func_80107170(s32);
+void spatialRecordRemove(s32);
 
 f32 rangeFraction(s32 *r, s32 value);
 
@@ -663,7 +663,7 @@ extern s32 D_80327EF0;
 extern void soundPlaySlot26(void);
 extern void soundSlot26Volume4AAA(void);
 extern void soundSlot26Volume6200(void);
-extern void func_800DCA7C(void);
+extern void passwordApplyProgress(void);
 extern u8 D_80135680[];
 extern u8 D_8013568C[];
 extern s32 D_80327614;
@@ -688,13 +688,13 @@ s32 menuHandleSettingsInput(void);
 
 const char *levelGetName(u32 level);
 
-extern void func_80106010(void *context, u8 ch);
+extern void textDrawGlyph(void *context, u8 ch);
 extern u8 *D_803AAD98;
 extern s32 D_803B75A0;
 void textDrawLinesCentered(void *context, u8 *text, s32 lineCount, s32 lineHeight, s32 left, s32 right);
 
 void fontInitTable(u8 font);
-extern s32 func_800F4F60(u32 sourceSize, u8 *source, u32 destinationSize, u8 *destination);
+extern s32 arithDecompressBlock(u32 sourceSize, u8 *source, u32 destinationSize, u8 *destination);
 extern s8 D_80132EF0;
 extern u8 *D_803275F4;
 extern u64 D_80327E58;
@@ -761,7 +761,7 @@ void menuDrawTimeLineA(s32 ticks);
 
 void menuDrawTimeLineB(s32 ticks);
 
-extern void func_80077110(void);
+extern void cartInstallExceptionVector(void);
 extern void cartWriteWord(u32 addr, s32 value);
 extern u32 D_80000318;
 extern u32 D_80125558;
@@ -779,13 +779,13 @@ extern s32 D_802DF580[];
 extern s32 D_802DF590[];
 extern s32 D_802DF5A0[];
 
-extern void func_800949D8(s32 value0, s32 value1, s32 value2, s32 value3, s32 arg4, s32 arg5, s32 key);
+extern void depthSamplesWriteRect(s32 value0, s32 value1, s32 value2, s32 value3, s32 arg4, s32 arg5, s32 key);
 void keyLookupThenStore(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 key);
 
 extern void soundPostType01(void *sound);
 extern s16 D_801B4A58[];
 
-extern s32 func_80095CDC(s32 value0, s32 value1, s32 value2, s32 value3, s32 arg4, s32 key);
+extern s32 depthSamplesTestSpan(s32 value0, s32 value1, s32 value2, s32 value3, s32 arg4, s32 key);
 s32 lookupAndResolveEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 key);
 
 void cartWriteByte(u32 address, u8 value);
@@ -823,7 +823,7 @@ extern s32 D_80150398;
 extern u8 D_80152F80;
 extern AudioDmaLists D_80152F84;
 extern u8 *D_80152F88;
-extern u32 func_8007A7E0(u32 address, u32 length);
+extern u32 audioDmaGetBuffer(u32 address, u32 length);
 void *audioDriverStateInit(u8 **state);
 
 s32 angleSignedDelta(s32 from, s32 to);
@@ -885,13 +885,13 @@ void schedulerMessageLoop(struct Scheduler *scheduler);
 
 s32 controllerSystemRescan(void);
 void audioSlotsEnableAll(void);
-u16 *func_8007D998(void);
+u16 *frameSubmitFramebuffer(void);
 void flag802E17D0WaitClear(void);
 void cartDelay(s32 count);
 extern void recordResetState1E8(Unknown8007902C *record);
 void cartWriteByte(u32 address, u8 value);
 void soundStopAllSlots(void);
-s32 func_8007C344(s32 mode);
+s32 gameRunScreenStateMachine(s32 mode);
 struct AiUnitContext;
 int aiOpCopyValue20ToPlayer(struct AiUnitContext *context);
 
@@ -1082,7 +1082,7 @@ Gfx *gfxCopyListWithBranch(Gfx *src, s32 count, Gfx *next);
 
 void gfxRelocateTextureCommands(Gfx *commands, s32 count, s32 offset);
 
-extern void func_8010647C(void **displayList, u8 ch);
+extern void textDrawGlyphDigit(void **displayList, u8 ch);
 
 extern s32 D_8032843C;
 void textEntryReset(void);
@@ -1127,7 +1127,7 @@ extern s16 D_8035BC76;
 extern s16 D_8035BC78;
 extern s32 D_8035BC80[4][4];
 extern u16 D_8035BCC4;
-extern void func_80114970(void *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 near, f32 far,
+extern void perspectiveBuildMatrix(void *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 near, f32 far,
                           f32 scale);
 void demoCameraInit(void);
 
@@ -1160,7 +1160,7 @@ extern f32 D_8007558C;
 extern u16 D_80142CC0;
 void frameEmitQuad(s32 unused, f32 (*v)[3]);
 
-extern void func_80082D60(void *table, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
+extern void sceneQueueModelPartsForViews(void *table, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
                                  s32 a7, s32 mask);
 void tableInsertDefaultLimit(void *table, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
                               s32 a7);
@@ -1190,7 +1190,7 @@ extern void *D_802E17A0;
 extern s32 D_8000030C;
 extern s32 pakInitRumble(void *queue, OSPfs *pfs, s32 channel);
 extern s32 pakInitSystem(void *queue, OSPfs *pfs, s32 channel);
-extern void func_800A8C88(void *arg);
+extern void controllerPollReadData(void *arg);
 s32 controllerSystemInit(void);
 
 
@@ -1214,7 +1214,7 @@ extern void effectSpawnKind26(Unknown800ED8C0 *position, s32 variant);
 extern void effectSpawnSpinBurst(f32 *position, s32 arg1);
 extern void effectBroadcastRadius(void *sender, PointZX *center, f32 radius, f32 damage, u8 owner);
 void func_80085C68(s32, f32, f32, f32);
-s32 func_800911A0(struct PolygonPoint *, s32, s32, s32);
+s32 pickupEffectSpawn(struct PolygonPoint *, s32, s32, s32);
 s32 effectSpawnShot(u32, f32 *, u16, s8, s32, u8);
 struct PlayerRecord;
 void playerSetTwoLineMessage(struct PlayerRecord *, char *, char *, f32);
@@ -1224,7 +1224,7 @@ s32 playerSumValues22And208(void);
 void func_800A6FC0(EffectKind15 *, f32, f32, s32);
 struct CombatUnit;
 void unitStopAndIdle(struct CombatUnit *);
-extern s32 func_80085B4C(s32 soundId, f32 x, f32 z);
+extern s32 soundSetVolumeByNearestPlayer(s32 soundId, f32 x, f32 z);
 void effectUpdateGrenade(GrenadeEffect *e, s32 *status);
 
 s32 aiOpSetMode8(struct ResetState *context);
@@ -1341,8 +1341,8 @@ s32 aiOpSelectRuleStatusTicks(struct ResetState *context);
 
 extern void frameInitTarget(void);
 extern void flag802E17D0Set(void);
-extern void func_800B9C9C(void);
-extern void func_800BB69C(f32);
+extern void legalScreenUpdateState(void);
+extern void legalScreenDrawFrame(f32);
 extern u8 inputReadHoldFlagsA(void);
 extern void gameModeSet80137904(s32);
 extern f32 D_80073440;
@@ -1353,15 +1353,15 @@ s32 legalScreenRun(void);
 
 extern void func_800C8210(void);
 extern void func_800C83D4(f32);
-extern u8 func_800CA5BC(void);
+extern u8 menuSelectionHandleInput(void);
 extern f32 D_80073700;
 extern f32 D_80073704;
 extern s32 D_80134020[4];
 extern s32 D_80134A80[];
 s32 menuRunSelectionScreen(void);
 
-extern void func_800C0898(void);
-extern void func_800C224C(f32);
+extern void creditsScreenUpdateState(void);
+extern void creditsScreenDrawFrame(f32);
 extern f32 D_80073570;
 extern s32 D_80327E40;
 s32 creditsScreenRun(void);
@@ -1401,7 +1401,7 @@ extern u8 D_B03B9630[];
 extern u8 D_B03C1550[];
 s32 modeDataLoadFromRom(void);
 
-extern void func_8008F6F4(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angleY, s32 angleZ,
+extern void effectSpawnKind11(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angleY, s32 angleZ,
                               s32 arg7, s32 arg8, s32 arg9, f32 arg10, void *part, s32 arg12,
                               s32 arg13);
 extern f32 D_80071CE8;
@@ -1439,7 +1439,7 @@ void drawLayerRenderGroups(s32 layer, ViewMatrix *views, u16 *perspNorms);
 
 void effectSpawnDebrisBurst(Vec3f *position, s32 count, f32 scale, s32 arg3);
 
-extern u64 *func_8011DD48(u64 *commandList, s32 *commandCount, u32 outputBuffer, s16 samples);
+extern u64 *synthDriverBuildFrame(u64 *commandList, s32 *commandCount, u32 outputBuffer, s16 samples);
 extern u64 D_8010E160[];
 extern u64 D_8010E230[];
 extern u8 D_8010F660[];
@@ -1533,13 +1533,13 @@ extern s32 pakReadReplyStatusA(OSPfs *pfs);
 
 extern u32 D_801B4AA0;
 
-extern void func_80080C60(s32 bucket, void *matrices, u16 *indices);
+extern void billboardGroupsRender(s32 bucket, void *matrices, u16 *indices);
 extern void *memcpy(void *dest, const void *source, unsigned int size);
 extern ViewMatrix D_auto_801C8F40[];
 extern ViewMatrix D_801C9058[];
 extern u16 D_801C9050[];
 
-extern s32 func_800A1408(s32 arg0, s32 arg1, s32 arg2, u16 arg3, PointZX *from, PointZX *to, s32 arg6,
+extern s32 effectSpawnKind1B(s32 arg0, s32 arg1, s32 arg2, u16 arg3, PointZX *from, PointZX *to, s32 arg6,
                           s32 arg7, s32 arg8);
 extern s32 effectSpawnKind1DMarker(Unknown80090A0CPart1 *pos, s32 tag);
 

@@ -8,7 +8,7 @@
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
 #include "shared/bt_span_1000_code_80114520.h"
-void func_80113460(f32 arg0[4][4], f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9) {
+void matrixBuildLookAt(f32 arg0[4][4], f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9) {
     f32 temp_f0;
     f32 temp_f12;
     f32 temp_f14;
@@ -75,5 +75,5 @@ void func_80113460(f32 arg0[4][4], f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 a
     (*(f32 *)((u8 *)(arg0) + 0x38)) = (f32) -((arg1 * temp_f20) + (arg2 * temp_f22_2) + (arg3 * temp_f24_2));
 }
 #else
-INCLUDE_ASM("span_1000", func_80113460);
+INCLUDE_ASM("span_1000", matrixBuildLookAt);
 #endif

@@ -26,7 +26,7 @@ struct CombatUnit *squadFindActiveUnit(struct Unknown800A4500 *squad);
 s32 countdownIsActive(struct Unknown800A4D1C *arg0);
 void countdownTick(struct Unknown800A4D1C *self);
 s32 controllerPakFileOpA(s32 channel, struct Unknown800A979C *state);
-void func_800DDA08(u32 size, struct NavigationMesh *mesh, s32 index);
+void meshLoadForLevel(u32 size, struct NavigationMesh *mesh, s32 index);
 s32 func_800E031C(struct U16HistoryQueue *queue, f32 *start, f32 *target);
 void unitSetGoalPoint(struct Unknown800E2058Part1 *unit, f32 *point);
 s32 unitCanReachTargetEffect(struct CombatUnit *unit, void *object, u32 serial);

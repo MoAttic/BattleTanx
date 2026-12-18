@@ -54,7 +54,7 @@ void matrixAppendCachedList1Alt(void *, u8);
 void frameLoadProjectionOverlay(void *, u16);
 s32 gfxAppendSlotMatrixList1(s32);
 void frameCallList1(void *);
-void func_800AA3D0(u16);
+void menuAppendBackgroundList(u16);
 void textureLoadBlockFromTable(u32, u16);
 
 #endif

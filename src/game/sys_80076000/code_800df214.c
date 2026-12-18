@@ -255,7 +255,7 @@ u16 pathTreePopMin(Unknown800DF6F4Part1 *tree) {
     return index;
 }
 #ifdef NON_MATCHING
-void func_800DF7D0(PathWork *work) {
+void meshPathBuildFromParents(PathWork *work) {
     U16HistoryQueue *queue = work->queue;
     u16 id = work->goal;
     u16 parent;
@@ -282,7 +282,7 @@ void func_800DF7D0(PathWork *work) {
 
 #include "game/world_data.h"
 
-u16 func_800DFA68(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
+u16 meshPathSearchRun(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
     s32 sp1C;
     s32 sp24;
     CombatUnit *temp_v0_9;
@@ -479,7 +479,7 @@ block_29:
     if (sp1C == 0) {
         return 0U;
     }
-    func_800DF7D0((PathWork *) D_80135830);
+    meshPathBuildFromParents((PathWork *) D_80135830);
     return (*(u16 *)((u8 *)(D_80135830) + 0x11954));
 }
 
@@ -558,8 +558,8 @@ s32 func_800E031C(U16HistoryQueue *queue, f32 *start, f32 *target) {
     return cell;
 }
 #else
-INCLUDE_ASM("span_1000", func_800DF7D0);
-INCLUDE_ASM("span_1000", func_800DFA68);
+INCLUDE_ASM("span_1000", meshPathBuildFromParents);
+INCLUDE_ASM("span_1000", meshPathSearchRun);
 INCLUDE_ASM("span_1000", func_800E004C);
 INCLUDE_ASM("span_1000", func_800E031C);
 #endif
@@ -576,7 +576,7 @@ void meshSelectCell(s16 arg0) {
 }
 
 #ifdef NON_MATCHING
-s32 func_800E05A4(f32 *point) {
+s32 meshFindNearestCell(f32 *point) {
     u16 best = 16000;
     u16 result = 0;
     u16 id, i;
@@ -613,7 +613,7 @@ typedef struct Record800E0790A {
     u16 value02;
 } Record800E0790A;
 
-s32 func_800E0790(s32 arg0) {
+s32 meshCellFirstBlockedEdge(s32 arg0) {
     s32 temp_s0;
     s32 temp_s3;
     s32 var_s1;
@@ -660,7 +660,7 @@ s32 func_800E0870(void *point) {
     s32 var_v0_2;
     Record800E0870A *temp_v0_2;
 
-    temp_v0 = func_800E05A4(point);
+    temp_v0 = meshFindNearestCell(point);
     temp_s0 = temp_v0 & 0xFFFF;
     temp_s3 = meshTrianglesForCell(temp_s0);
     var_s2 = 0;
@@ -684,8 +684,8 @@ loop_1:
     return var_v0;
 }
 #else
-INCLUDE_ASM("span_1000", func_800E05A4);
-INCLUDE_ASM("span_1000", func_800E0790);
+INCLUDE_ASM("span_1000", meshFindNearestCell);
+INCLUDE_ASM("span_1000", meshCellFirstBlockedEdge);
 INCLUDE_ASM("span_1000", func_800E0870);
 #endif
 

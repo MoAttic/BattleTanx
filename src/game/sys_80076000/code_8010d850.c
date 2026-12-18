@@ -120,7 +120,7 @@ s32 effectSpawnKind1DMarker(Unknown80090A0CPart1 *pos, s32 tag) {
     box.value0E = 14;
     box.value10 = 0;
     if (tag != -1) {
-        if (func_80107A14(&box, 16, results, &count)) {
+        if (spatialQueryBox(&box, 16, results, &count)) {
             for (i = 0; i < count; i++) {
                 if ((u32)results[i] < 3) {
                     return -1;
@@ -140,7 +140,7 @@ s32 effectSpawnKind1DMarker(Unknown80090A0CPart1 *pos, s32 tag) {
     effect->value1C = 0;
     effect->value24 = tag;
     effect->value18 = D_801B4AA8;
-    effect->value14 = func_80106D18(effect, effect->value10, effect->value0C, -10, 10, -10, 10, 0x242, 0);
+    effect->value14 = spatialRecordInsert(effect, effect->value10, effect->value0C, -10, 10, -10, 10, 0x242, 0);
     return 0;
 }
 #include "game/sys_80076000.h"
@@ -154,9 +154,9 @@ void effectKind1DTick(EffectKind1D *effect, s32 *state)
         point[2] = effect->center.z;
         effectSpawnKind26(point, 13);
         if (effect->motion != 0) {
-            func_80107170(effect->motion);
+            spatialRecordRemove(effect->motion);
         }
-        func_80085B4C(5, effect->center.x, effect->center.z);
+        soundSetVolumeByNearestPlayer(5, effect->center.x, effect->center.z);
         effect->startTick = D_801B4AA8;
     } else if (effect->startTick + 8 < D_801B4AA8) {
         effectBroadcastRadius(effect, &effect->center, 108.0f, 20.0f, (u8)effect->owner);

@@ -4,10 +4,10 @@
 #include "sdk/decoder.h"
 
 void audioCopyBytes(void *, void *, s32);
-Acmd *func_8011FEBC(AudioSource *, s32, s32, s32, Acmd *);
+Acmd *adpcmDecoderPull(AudioSource *, s32, s32, s32, Acmd *);
 Acmd *func_8011F9E4(AudioSource *, s32, s32, s32, Acmd *);
 
-void func_8011F810(Decoder *decoder, s32 parameter, ALWaveTable *wave) {
+void adpcmDecoderSetParameter(Decoder *decoder, s32 parameter, ALWaveTable *wave) {
     ALADPCMBook *book;
     ALADPCMloop *loop;
 
@@ -16,7 +16,7 @@ void func_8011F810(Decoder *decoder, s32 parameter, ALWaveTable *wave) {
         decoder->position = 0;
         decoder->cursor = wave->base;
         if (wave->type == 0) {
-            decoder->source.pull = func_8011FEBC;
+            decoder->source.pull = adpcmDecoderPull;
             wave->len = wave->len / 9 * 9;
             book = wave->waveInfo.adpcmWave.book;
             decoder->bookSize = book->order * 16 * book->npredictors;
@@ -205,6 +205,6 @@ Acmd *func_8011F9E4(AudioSource *source, s32 offset, s32 arg2, s32 arg3, Acmd *c
     return var_t1;
 }
 #else
-INCLUDE_ASM("span_1000", func_8011F810);
+INCLUDE_ASM("span_1000", adpcmDecoderSetParameter);
 INCLUDE_ASM("span_1000", func_8011F9E4);
 #endif

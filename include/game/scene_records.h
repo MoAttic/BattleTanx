@@ -10,7 +10,7 @@ struct Unknown8008488CPart1;
 struct Unknown8009F100;
 
 void matrixAppendCachedList1(struct Unknown8007E694Part1 *matrix, u8 params);
-void func_80082AA8(struct Scene *scene, s32 model, void *view, s32 layer, s32 frame,
+void sceneQueueModelPartsMasked(struct Scene *scene, s32 model, void *view, s32 layer, s32 frame,
                    u8 mask, Gfx *source, s32 count, Gfx *override);
 s32 sceneQuadVisibleMask(struct Scene *scene, f32 (*quad)[2]);
 u8 sceneSphereVisibleMask(struct Unknown8008488CPart1 *table, f32 x, f32 y, f32 radius);

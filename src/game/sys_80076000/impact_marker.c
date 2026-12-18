@@ -16,7 +16,7 @@ typedef struct ImpactMarker {
     s16 angle;
 } ImpactMarker;
 
-void func_80090BE0(ImpactMarker *marker, s32 *sender, u32 event, f32 *point, s32 *reply) {
+void impactMarkerHandleEvent(ImpactMarker *marker, s32 *sender, u32 event, f32 *point, s32 *reply) {
     f32 dx, dz, length;
     s16 angle;
 
@@ -54,7 +54,7 @@ void func_80090BE0(ImpactMarker *marker, s32 *sender, u32 event, f32 *point, s32
         if (dx != 0.0f || dz != 0.0f) {
             marker->active = 1;
             length = sqrtf(dx * dx + dz * dz);
-            angle = func_800F3BE4(-dz / length);
+            angle = angleFromRadiansLookup(-dz / length);
             marker->angle = dx > 0.0f ? -angle : angle;
         }
         if (event == 3) {
@@ -67,5 +67,5 @@ void func_80090BE0(ImpactMarker *marker, s32 *sender, u32 event, f32 *point, s32
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80090BE0);
+INCLUDE_ASM("span_1000", impactMarkerHandleEvent);
 #endif

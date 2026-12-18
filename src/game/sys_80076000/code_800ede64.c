@@ -33,6 +33,6 @@ void effectDrawProfileSprite(OffsetEffect *effect) {
 
     scene = sceneGet();
     scale = item->size * 0.8f;
-    func_80084F90(scene, D_auto_802D5A7C, &item->position, 0,
+    sceneQueueSphereForVisibleViews(scene, D_auto_802D5A7C, &item->position, 0,
                   scale, scale, item->angle, (Gfx *)commands, 2, scale);
 }

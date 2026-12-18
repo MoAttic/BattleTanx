@@ -7,7 +7,7 @@
 
 #include "sdk/format_data.h"
 
-void func_80124060(void *state, s32 conversion)
+void formatIntegerDigits(void *state, s32 conversion)
 {
     u8 digits[24];
     u8 code = conversion;
@@ -42,5 +42,5 @@ void func_80124060(void *state, s32 conversion)
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80124060);
+INCLUDE_ASM("span_1000", formatIntegerDigits);
 #endif

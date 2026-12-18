@@ -56,7 +56,7 @@ void slotHandlerEmptyB(void) {
 #include "sdk/audio_calls.h"
 #include "sdk/audio_data.h"
 
-void func_8011C3AC(void *arg0) {
+void audioProcessSoundEvents(void *arg0) {
     struct {
         u8 reserved48[4];
         void *sp4C;
@@ -272,7 +272,7 @@ void soundPlayerInit(void *arg0, void *arg1) {
     local.sp28 = temp_a0;
     eventPoolInit(temp_a0, temp_a1, (*(s32 *)((u8 *)(arg1) + 4)));
     (*(s32 *)((u8 *)(arg0) + 0)) = 0;
-    (*(s32 **)((u8 *)(arg0) + 8)) = &func_8011C3AC;
+    (*(s32 **)((u8 *)(arg0) + 8)) = &audioProcessSoundEvents;
     (*(void **)((u8 *)(arg0) + 4)) = arg0;
     ((ALSndPlayer *)arg0)->drvr = (s32) audioSynthDriver;
     listPushFrontMasked(audioSynthDriver, arg0);
@@ -281,6 +281,6 @@ void soundPlayerInit(void *arg0, void *arg1) {
     (*(s32 *)((u8 *)(arg0) + 0x4C)) = eventListNext(local.sp28, arg0 + 0x28);
 }
 #else
-INCLUDE_ASM("span_1000", func_8011C3AC);
+INCLUDE_ASM("span_1000", audioProcessSoundEvents);
 INCLUDE_ASM("span_1000", soundPlayerInit);
 #endif

@@ -321,7 +321,7 @@ s32 cartCommand404(s32);
 void cameraResetForPlayer0();
 s32 func_8007F2A0();
 s32 sceneRenderFrame();
-s32 func_800803A4();
+s32 frameDrawSceneLayers();
 s32 frameResetScratchBuffers();
 s32 scratchPoolReset(void);
 s32 func_80081AD0(s32, void *);
@@ -467,8 +467,8 @@ loop_23:
             flag802E17D0Set();
             frameInitTarget();
             sceneRenderFrame();
-            func_800803A4();
-            temp_s0 = func_8007D998();
+            frameDrawSceneLayers();
+            temp_s0 = frameSubmitFramebuffer();
             if (D_80125780 != 0) {
                 do {
 
@@ -546,7 +546,7 @@ void gameSetupHudSizeForMode(void *arg0) {
     case 3:
     case 4:
     case 6:
-        func_800A4B2C();
+        effectSpawnStationsForPlayers();
         teamPointsTally();
         break;
     }
@@ -570,7 +570,7 @@ int returnEleven(void) {
 }
 
 #ifdef NON_MATCHING
-s32 func_8007C344(s32 mode) {
+s32 gameRunScreenStateMachine(s32 mode) {
     u8 previous;
 
     D_auto_801B4BF9 = 0;
@@ -580,24 +580,24 @@ s32 func_8007C344(s32 mode) {
     while (D_801B4AE0 != 11 && D_801B4AE0 != 13 && D_801B4AE0 != 20) {
         previous = D_801B4AE0;
         switch (previous) {
-        case 0: D_801B4AE0 = func_800D11B0(); break;
-        case 1: D_801B4AE0 = func_800C5848(); break;
-        case 2: D_801B4AE0 = func_800CBDBC(); break;
-        case 3: D_801B4AE0 = func_800C7D74(); break;
+        case 0: D_801B4AE0 = imageScreen4Run(); break;
+        case 1: D_801B4AE0 = imageScreen1Run(); break;
+        case 2: D_801B4AE0 = optionsScreenRun(); break;
+        case 3: D_801B4AE0 = digitScreenRun(); break;
         case 4: D_801B4AE0 = menuRunSelectionScreen(); break;
-        case 5: D_801B4AE0 = func_800CDFFC(); break;
-        case 6: D_801B4AE0 = func_800D6060(); break;
+        case 5: D_801B4AE0 = settingsScreenRun(); break;
+        case 6: D_801B4AE0 = controllerSetupScreenRun(); break;
         case 7: D_801B4AE0 = menuRunPlayerSelect(); break;
-        case 8: D_801B4AE0 = func_800DA9B4(); break;
+        case 8: D_801B4AE0 = indexScreenRun(); break;
         case 9: D_801B4AE0 = screenRunLoop(); break;
-        case 10: D_801B4AE0 = func_800CEE2C(); break;
+        case 10: D_801B4AE0 = saveScreenRun(); break;
         case 12: D_801B4AE0 = 11; break;
-        case 14: D_801B4AE0 = func_800AC070(); break;
+        case 14: D_801B4AE0 = titleScreenRun(); break;
         case 15: D_801B4AE0 = introScreenRun(); break;
         case 16: D_801B4AE0 = legalScreenRun(); break;
         case 17: D_801B4AE0 = warningScreenRun(); break;
         case 18: D_801B4AE0 = creditsScreenRun(); break;
-        case 19: D_801B4AE0 = func_800C4AE0(); break;
+        case 19: D_801B4AE0 = creditsImageScreenRun(); break;
         }
         screenTransitionSetup(previous, (u8)D_801B4AE0);
     }
@@ -607,5 +607,5 @@ s32 func_8007C344(s32 mode) {
     return D_801B4AE0 == 11 ? 1 : (D_801B4AE0 != 20) * 2;
 }
 #else
-INCLUDE_ASM("span_1000", func_8007C344);
+INCLUDE_ASM("span_1000", gameRunScreenStateMachine);
 #endif

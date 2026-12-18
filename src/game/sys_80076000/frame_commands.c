@@ -11,7 +11,7 @@
 #ifdef NON_MATCHING
 s32 value80125854Get(void);
 
-void *func_8007DC5C(s32 frame, u32 *cmd) {
+void *frameBuildFillCommands(s32 frame, u32 *cmd) {
     u32 color;
 
     *cmd++ = 0xBC000006;
@@ -67,6 +67,6 @@ void *func_8007DC5C(s32 frame, u32 *cmd) {
     return cmd;
 }
 #else
-INCLUDE_ASM("span_1000", func_8007DC5C);
+INCLUDE_ASM("span_1000", frameBuildFillCommands);
 #endif
 INCLUDE_DATA("span_1000", D_8007E138);

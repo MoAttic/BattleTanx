@@ -26,7 +26,7 @@ void textDrawString(int *context, void *text)
     u8 *cursor = text;
     u8 ch;
     while ((ch = *cursor++) != 0) {
-        func_80106010(context, ch);
+        textDrawGlyph(context, ch);
     }
 }
 
@@ -39,7 +39,7 @@ void textDrawNumberReversed(void *context, s64 value) {
     D_803B75A0 = -1;
     do {
         digit = value % 10 + '0';
-        func_80106010(context, digit);
+        textDrawGlyph(context, digit);
         value /= 10;
     } while (value != 0);
     D_803B75A0 = 1;
@@ -52,7 +52,7 @@ void textDrawNumberDigits(void **displayList, s64 value) {
     D_803B75A9 = 1;
     do {
         u8 ch = value % 10 + '0';
-        func_8010647C(displayList, ch);
+        textDrawGlyphDigit(displayList, ch);
         value /= 10;
     } while (value != 0);
     D_803B75A0 = 1;

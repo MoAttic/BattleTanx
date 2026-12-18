@@ -26,7 +26,7 @@ void creditsDrawScroll(void **gfxp)
                                    D_80142904[i].value04[2], D_80142904[i].value04[3]);
             textSetPosition(50, D_801416F0 + i * 14);
             tableSelectIndex(D_80142904[i].value00);
-            func_80105A50(&gfx, D_80142904[i].value08, 0, 320);
+            textDrawStringCentered(&gfx, D_80142904[i].value08, 0, 320);
         }
     }
     D_801416F0--;

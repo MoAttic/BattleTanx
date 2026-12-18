@@ -47,8 +47,8 @@ s32 viewObjectIsSelectable(void *arg0, s32 arg1) {
 #include "game/vehicle_data.h"
 s32 sceneGet();
 s32 func_800E4104(s16, s32, u8);
-s32 func_800F3BE4(f32);
-s32 func_80106D18(void *, s32, s32, s32, s32, s32, s32, u16, u16);
+s32 angleFromRadiansLookup(f32);
+s32 spatialRecordInsert(void *, s32, s32, s32, s32, s32, s32, u16, u16);
 
 s32 func_80097038(s32 arg0, void *arg1) {
     s32 var_a3;
@@ -156,9 +156,9 @@ s32 func_80097038(s32 arg0, void *arg1) {
                             (*(f32 *)((u8 *)(temp_s1) + 0x24)) = (f32) ((*(f32 *)((u8 *)(temp_s1) + 0x4D4)) + ((*(f32 *)((u8 *)(temp_s1) + 0x4E4)) * (*(f32 *)((u8 *)(temp_s1) + 0x4DC))));
                             (*(f32 *)((u8 *)(temp_s1) + 0x2C)) = (f32) ((*(f32 *)((u8 *)(temp_s1) + 0x4D0)) + ((*(f32 *)((u8 *)(temp_s1) + 0x4E4)) * (*(f32 *)((u8 *)(temp_s1) + 0x4D8))));
                             if ((*(f32 *)((u8 *)(temp_s1) + 0x4DC)) < 0.0f) {
-                                var_v0 = -func_800F3BE4((*(f32 *)((u8 *)(temp_s1) + 0x4D8)));
+                                var_v0 = -angleFromRadiansLookup((*(f32 *)((u8 *)(temp_s1) + 0x4D8)));
                             } else {
-                                var_v0 = func_800F3BE4((*(f32 *)((u8 *)(temp_s1) + 0x4D8)));
+                                var_v0 = angleFromRadiansLookup((*(f32 *)((u8 *)(temp_s1) + 0x4D8)));
                             }
                             temp_f0_3 = (f32) ((f64) ((var_v0 & 0xFFFF) + 0xC000) * D_auto_80072160);
                             (*(f32 *)((u8 *)(temp_s1) + 0x34)) = temp_f0_3;
@@ -299,7 +299,7 @@ block_23:
             (*(s16 *)((u8 *)(temp_s1) + 0x484)) = 0x96;
             var_a3 = -0x1A;
 block_60:
-            ((CombatUnit *)temp_s1)->value4A4 = func_80106D18(
+            ((CombatUnit *)temp_s1)->value4A4 = spatialRecordInsert(
                 ((CombatUnit *)temp_s1)->effect,
                 (s32)((CombatUnit *)temp_s1)->position[0], (s32)((CombatUnit *)temp_s1)->position[2],
                 var_a3, -var_a3, temp_a0 == 1 ? -38 : (temp_a0 == 0 ? -73 : -75),

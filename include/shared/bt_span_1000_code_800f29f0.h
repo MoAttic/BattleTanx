@@ -7,7 +7,7 @@ extern void effectSpawnKind20(signed char arg0, signed char arg1, signed char ar
 extern f32 angleSin(u32 angle);
 
 
-extern s32 func_800F3BE4(f32 radians);
+extern s32 angleFromRadiansLookup(f32 radians);
 
 
 extern f32 angleCos(u32 angle);

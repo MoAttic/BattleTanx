@@ -32,7 +32,7 @@ s32 gameRunStateUntilResolved(s32 state) {
     }
     D_801B4AE0 = state;
     do {
-        result = func_8007C344(0);
+        result = gameRunScreenStateMachine(0);
         if (result == 2) {
             func_8007B590(2);
             D_801B4AE0 = D_80327B4C;
@@ -59,7 +59,7 @@ INCLUDE_RODATA("span_1000", D_80071350);
 
 void cameraResetForPlayer0(void) {
     D_8012578C = 8;
-    func_80085E18();
+    sceneMarkPlayerModelRefs();
     if (gameModeIsRaceKind() != 0) {
         cameraResetMotion(&playerGetRecord(0)->camera);
     }
@@ -407,7 +407,7 @@ loop_74:
     musicSelectForScreen((u32) D_801B4ABC->unk4);
 }
 
-s32 func_8007D1F8(S *settings, s32 index) {
+s32 settingsGetSelectionValue(S *settings, s32 index) {
     s32 selection;
     const u8 *record;
 
@@ -441,5 +441,5 @@ s32 func_8007D1F8(S *settings, s32 index) {
 #else
 INCLUDE_ASM("span_1000", debugDumpTeamSettings);
 INCLUDE_ASM("span_1000", func_8007CCD0);
-INCLUDE_ASM("span_1000", func_8007D1F8);
+INCLUDE_ASM("span_1000", settingsGetSelectionValue);
 #endif
