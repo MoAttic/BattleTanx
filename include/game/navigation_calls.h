@@ -20,7 +20,7 @@ void func_800E4104(s16 arg0, s32 arg1, s8 arg2);
 
 /* code_800e4820 */
 void func_800E4DF8(void);
-s32 func_800E51A0(s32 index);
+s32 levelHasAlternateStart(s32 index);
 
 /* code_800e9da4 */
 struct AiUnitContext;

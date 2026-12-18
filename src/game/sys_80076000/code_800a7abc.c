@@ -32,14 +32,14 @@ void func_800A7ABC(f32 m[4][4], f32 x, f32 y, f32 z, f32 degrees) {
     m[0][1] = xy + z * s;
 }
 
-void func_800A7BE8(EffectMatrix16 *matrix, Vec3f *v, Vec3f *out)
+void matrixRotateVector(EffectMatrix16 *matrix, Vec3f *v, Vec3f *out)
 {
     out->x = v->x * matrix->m[0][0] + v->y * matrix->m[1][0] + v->z * matrix->m[2][0];
     out->y = v->x * matrix->m[0][1] + v->y * matrix->m[1][1] + v->z * matrix->m[2][1];
     out->z = v->x * matrix->m[0][2] + v->y * matrix->m[1][2] + v->z * matrix->m[2][2];
 }
 
-void func_800A7C7C(f32 matrix[4][4], f32 v[3], f32 out[3])
+void matrixRotateVectorArray(f32 matrix[4][4], f32 v[3], f32 out[3])
 {
     out[0] = v[0] * matrix[0][0] + v[1] * matrix[1][0] + v[2] * matrix[2][0];
     out[1] = v[0] * matrix[0][1] + v[1] * matrix[1][1] + v[2] * matrix[2][1];
@@ -71,7 +71,7 @@ void func_800A7C7C(f32 matrix[4][4], f32 v[3], f32 out[3])
 
 
 /* Transforms a vector by the supplied matrix and translation. */
-void func_800A7D10(f32 m[4][4], Vec3f *in, Vec3f *out) {
+void matrixTransformPoint(f32 m[4][4], Vec3f *in, Vec3f *out) {
     out->x = (f32) ((in->x * m[0][0]) + (in->y * m[1][0]) + (in->z * m[2][0]) + m[3][0]);
     out->y = (f32) ((in->x * m[0][1]) + (in->y * m[1][1]) + (in->z * m[2][1]) + m[3][1]);
     out->z = (f32) ((in->x * m[0][2]) + (in->y * m[1][2]) + (in->z * m[2][2]) + m[3][2]);

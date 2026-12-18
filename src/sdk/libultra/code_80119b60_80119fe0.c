@@ -8,7 +8,7 @@
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_80119530.h"
-#include "game/sys_8011C210.h"
+#include "game/sys_8011c210.h"
 #include <ultra64.h>
 
 typedef struct Record8011A0BCA {

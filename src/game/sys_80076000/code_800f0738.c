@@ -348,17 +348,17 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
                 var_s7 = func_800F3BE4(hit.normalX);
             }
             temp_s4 = arg2 & 0xFF;
-            temp_s0_2 = ((var_s7 + (func_800F38F4() & 0x1FFF)) - 0x1000) & 0xFFFF;
+            temp_s0_2 = ((var_s7 + (randomNext() & 0x1FFF)) - 0x1000) & 0xFFFF;
             temp_a0 = temp_s0_2;
             local.sp4C = (*(f32 *)((u8 *)(spawnArgs) + 4));
             local.sp48 = hit.x + angleSin(temp_a0);
             local.sp50 = hit.z + angleCos(temp_s0_2);
             temp_s2 = arg5 - 1;
-            func_800F15A0(&local.sp48, (s16) temp_s0_2, temp_s4, arg3, arg4, temp_s2, arg6, func_800F38F4() % 3);
-            temp_s0_3 = ((var_s7 + (func_800F38F4() & 0xFFF)) - 0x800) & 0xFFFF;
+            func_800F15A0(&local.sp48, (s16) temp_s0_2, temp_s4, arg3, arg4, temp_s2, arg6, randomNext() % 3);
+            temp_s0_3 = ((var_s7 + (randomNext() & 0xFFF)) - 0x800) & 0xFFFF;
             local.sp48 = hit.x + angleSin(temp_s0_3);
             local.sp50 = hit.z + angleCos(temp_s0_3);
-            func_800F15A0(&local.sp48, (s16) temp_s0_3, temp_s4, arg3, arg4, temp_s2, arg6, func_800F38F4() % 3);
+            func_800F15A0(&local.sp48, (s16) temp_s0_3, temp_s4, arg3, arg4, temp_s2, arg6, randomNext() % 3);
         }
     }
     temp_f2_3 = local.sp2C - (*(f32 *)((u8 *)(spawnArgs) + 0));
@@ -419,7 +419,7 @@ void func_800F1670(Unknown800F1670 *spawn, s32 *state)
     spawn->value2C--;
 }
 #include "game/sys_80076000.h"
-void func_800F16E4(EffectKind23 *effect, s32 *state)
+void effectKind23Update(EffectKind23 *effect, s32 *state)
 {
     effect->age--;
     if (effect->age == 0) {
@@ -592,8 +592,8 @@ void func_800F1E74(Unknown800F1DC4 *origin) {
 
     scale = D_80074DF8;
     for (i = 1; i < 7; i++) {
-        yaw = func_800F38F4() % 65535;
-        pitch = func_800F38F4() & 0x1FFF;
+        yaw = randomNext() % 65535;
+        pitch = randomNext() & 0x1FFF;
         sinPitch = angleSin(pitch);
         velocity.value00 = sinPitch * scale * angleSin(yaw);
         velocity.value04 = angleCos(pitch) * scale;

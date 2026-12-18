@@ -3,7 +3,7 @@
 #include "shared/bt_gfx.h"
 #include "shared/bt_span_1000_code_8007eba0.h"
 #include "game/sys_80076000.h"
-void func_800A9F80(s32 s, s32 t) {
+void frameSetTextureShift(s32 s, s32 t) {
     FrameState *frame = frameGetState();
     frame->s = s << 6;
     frame->t = t << 6;

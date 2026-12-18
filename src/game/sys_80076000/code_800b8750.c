@@ -63,17 +63,17 @@ void func_800B8804(Gfx **list) {
     func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         if (D_80327B22) {
             D_803277A0 = (osGetTime() * 1000000 / D_80145DA0);
-            D_803277D0 = func_800B9C0C(D_801324CC);
-            D_803277D4 = func_800B9C0C(D_8013250C);
-            D_803277D8 = func_800B9C0C(D_8013259C);
+            D_803277D0 = stringLength(D_801324CC);
+            D_803277D4 = stringLength(D_8013250C);
+            D_803277D8 = stringLength(D_8013259C);
             D_80327B22 = 0;
             D_80327B34 = func_800B9C34(36, 0x7000);
         }
         D_80327B28 = (osGetTime() * 1000000 / D_80145DA0) - D_803277A0;
         D_80327B30 = (f32)D_80327B28 / 66666.0f;
         func_8010698C(&gfx);
-        func_8010555C(200, 200, 200, 255);
-        func_8010552C(34, 150);
+        textSetColor(200, 200, 200, 255);
+        textSetPosition(34, 150);
         switch (D_803277DC) {
         case 0:
             n = D_803277D0;
@@ -130,17 +130,17 @@ void func_800B8804(Gfx **list) {
     func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         if (D_80327B23) {
             D_803278C0 = (osGetTime() * 1000000 / D_80145DA0);
-            D_803278C8 = func_800B9C0C(D_80132AC8);
-            D_803278CC = func_800B9C0C(D_80132B04);
-            D_803278D0 = func_800B9C0C(D_80132BB0);
-            D_803278D4 = func_800B9C0C(D_80132C30);
+            D_803278C8 = stringLength(D_80132AC8);
+            D_803278CC = stringLength(D_80132B04);
+            D_803278D0 = stringLength(D_80132BB0);
+            D_803278D4 = stringLength(D_80132C30);
             D_80327B23 = 0;
             D_80327B34 = func_800B9C34(36, 0x7000);
         }
         D_80327B28 = (osGetTime() * 1000000 / D_80145DA0) - D_803278C0;
         D_80327B30 = (f32)D_80327B28 / 66666.0f;
         func_8010698C(&gfx);
-        func_8010552C(34, 150);
+        textSetPosition(34, 150);
         switch (D_803278D8) {
         case 0:
             n = D_803278C8;
@@ -221,7 +221,7 @@ void func_800B8804(Gfx **list) {
         }
         now = (osGetTime() * 1000000 / D_80145DA0);
         func_8010698C(&gfx);
-        func_8010552C(34, 150);
+        textSetPosition(34, 150);
         if (now < D_80327A30) {
             if (now <= D_80327A40) {
                 D_80327B28 = D_80327A40 - now;
@@ -236,7 +236,7 @@ void func_800B8804(Gfx **list) {
                 D_80327A54 = f * 255.0f;
             }
         }
-        func_8010555C(200, 200, 200, D_80327A54);
+        textSetColor(200, 200, 200, D_80327A54);
         switch (D_80327A50) {
         case 0:
             if (now > D_80327A30) {

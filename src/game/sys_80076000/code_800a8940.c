@@ -9,7 +9,7 @@
 
 #include "shared/bt_span_1000_code_800a8940.h"
 #include "game/sys_80076000.h"
-#include "game/sys_801121E0.h"
+#include "game/sys_801121e0.h"
 #include "shared/bt_menu_render.h"
 #include "span_1000/code_80077930.h"
 #include "span_1000/code_80094704.h"
@@ -136,7 +136,7 @@ INCLUDE_ASM("span_1000", func_800A8C88);
 #endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "game/sys_801121E0.h"
+#include "game/sys_801121e0.h"
 void func_800A8E9C(void)
 {
     s32 message = 0;
@@ -171,7 +171,7 @@ void func_800A8EF8(s32 slot, s32 value, s32 param, s32 period)
 
 #include "game/sys_80076000.h"
 #include "span_1000/code_80077930.h"
-#include "game/sys_801121E0.h"
+#include "game/sys_801121e0.h"
 
 
 void func_800A8FB8(s32 arg0) {
@@ -199,7 +199,7 @@ void func_800A9010(void) {
 
 #include "shared/bt_span_1000_code_800a8940.h"
 #include "game/sys_80076000.h"
-#include "game/sys_801121E0.h"
+#include "game/sys_801121e0.h"
 #include "span_1000/code_80077930.h"
 #include "span_1000/code_80094704.h"
 
@@ -291,7 +291,7 @@ s32 func_800A942C(void)
     return found;
 }
 #include "game/sys_80076000.h"
-#include "game/sys_801121E0.h"
+#include "game/sys_801121e0.h"
 #include "span_1000/code_80077930.h"
 
 s32 func_800A9484(s32 channel)
@@ -415,7 +415,7 @@ s32 func_800A9920(s32 arg0, s32 arg1, s32 *arg2) {
     return status;
 }
 #include "game/sys_80076000.h"
-#include "game/sys_801121E0.h"
+#include "game/sys_801121e0.h"
 #include "span_1000/code_80077930.h"
 
 s32 func_800A9AB0(s32 channel)

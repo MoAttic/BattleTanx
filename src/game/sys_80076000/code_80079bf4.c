@@ -6,7 +6,7 @@
 
 
 void musicSetVolume(s16 arg0) {
-    func_8011B9A0(D_80150350, (s32) arg0);
+    sequenceSetVolume(D_80150350, (s32) arg0);
 }
 
 #ifdef NON_MATCHING

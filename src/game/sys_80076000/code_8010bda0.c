@@ -35,11 +35,11 @@ EffectKind2B *func_8010BDA0(EffectKind2BParams *params)
     effect->value36 = params->value28;
     effect->drift = D_80075518 / effect->value32;
     effect->mode = 0;
-    index = func_800F38F4() & 7;
+    index = randomNext() & 7;
     effect->currentIndex = index;
     effect->nextIndex = D_80142B70[index];
-    effect->value3E = func_800F38F4();
-    effect->value3F = func_800F38F4();
+    effect->value3E = randomNext();
+    effect->value3F = randomNext();
     effect->blend = 0;
     effect->blendStep = 0x40;
     return effect;

@@ -1422,3 +1422,593 @@ to = "playerRecordAddScore"
 op = "name"
 from = "func_800A5AA4"
 to = "playerAddScoreById"
+
+[[step]]
+op = "name"
+from = "func_8009FBE4"
+to = "unitGetTeam"
+
+[[step]]
+op = "name"
+from = "func_800A6864"
+to = "refCountIncrement"
+
+[[step]]
+op = "name"
+from = "func_800A6888"
+to = "refCountDecrement"
+
+[[step]]
+op = "name"
+from = "func_800A68AC"
+to = "refCountGet"
+
+[[step]]
+op = "name"
+from = "func_800A7BE8"
+to = "matrixRotateVector"
+
+[[step]]
+op = "name"
+from = "func_800A7C7C"
+to = "matrixRotateVectorArray"
+
+[[step]]
+op = "name"
+from = "func_800A7D10"
+to = "matrixTransformPoint"
+
+[[step]]
+op = "name"
+from = "func_800A9C20"
+to = "frameBeginVertexBatch"
+
+[[step]]
+op = "name"
+from = "func_800A9D40"
+to = "frameSetPrimColor"
+
+[[step]]
+op = "name"
+from = "func_800A9DA8"
+to = "frameOverlaySetPrimColor"
+
+[[step]]
+op = "name"
+from = "func_800A9E10"
+to = "frameSetEnvColor"
+
+[[step]]
+op = "name"
+from = "func_800A9E78"
+to = "frameOverlaySetBlendColor"
+
+[[step]]
+op = "name"
+from = "func_800A9F80"
+to = "frameSetTextureShift"
+
+[[step]]
+op = "name"
+from = "func_800AB128"
+to = "frameAppendPipeSync"
+
+[[step]]
+op = "name"
+from = "func_800AB65C"
+to = "listNodeUnlink"
+
+[[step]]
+op = "name"
+from = "func_800AB91C"
+to = "videoSetFeaturesGammaOn"
+
+[[step]]
+op = "name"
+from = "func_800AB93C"
+to = "videoSetFeaturesGammaOff"
+
+[[step]]
+op = "name"
+from = "func_800B9C0C"
+to = "stringLength"
+
+[[step]]
+op = "name"
+from = "func_8011D3DC"
+to = "audioStringLength"
+
+[[step]]
+op = "name"
+from = "func_800E0954"
+to = "meshArenaAllocate"
+
+[[step]]
+op = "name"
+from = "func_800E098C"
+to = "meshCornerClear"
+
+[[step]]
+op = "name"
+from = "func_800E0C44"
+to = "vec2Length"
+
+[[step]]
+op = "name"
+from = "func_800E0E1C"
+to = "meshPreviousCorner"
+
+[[step]]
+op = "name"
+from = "func_800E0EA8"
+to = "polygonCrossIsNegative"
+
+[[step]]
+op = "name"
+from = "func_800E21B4"
+to = "gameGetTickSeconds"
+
+[[step]]
+op = "name"
+from = "func_800E3460"
+to = "unitIsState2"
+
+[[step]]
+op = "name"
+from = "func_800E3470"
+to = "unitIsState1"
+
+[[step]]
+op = "name"
+from = "func_800E3480"
+to = "selectionClear"
+
+[[step]]
+op = "name"
+from = "func_800E35F0"
+to = "selectionSetPoint"
+
+[[step]]
+op = "name"
+from = "func_800E3A38"
+to = "selectionSetSegment"
+
+[[step]]
+op = "name"
+from = "func_800E4A18"
+to = "aiFlagPlayer"
+
+[[step]]
+op = "name"
+from = "func_800E4A38"
+to = "aiFlagAllPlayers"
+
+[[step]]
+op = "name"
+from = "func_800E51A0"
+to = "levelHasAlternateStart"
+
+[[step]]
+op = "name"
+from = "func_800E6C5C"
+to = "aiOpFlagPlayer"
+
+[[step]]
+op = "name"
+from = "func_800E6BF0"
+to = "aiOpClearSelection"
+
+[[step]]
+op = "name"
+from = "func_800E6AAC"
+to = "aiOpResetSelectionPath"
+
+[[step]]
+op = "name"
+from = "func_800E76D0"
+to = "aiOpSetUnitStatus"
+
+[[step]]
+op = "name"
+from = "func_800E867C"
+to = "aiScoreObjectiveIs0"
+
+[[step]]
+op = "name"
+from = "func_800E86A0"
+to = "aiScoreObjectiveIs1"
+
+[[step]]
+op = "name"
+from = "func_800E86C8"
+to = "aiScoreObjectiveIs2"
+
+[[step]]
+op = "name"
+from = "func_800E86F0"
+to = "aiScoreObjectiveIs3"
+
+[[step]]
+op = "name"
+from = "func_800E8E5C"
+to = "aiScoreHasLinkedPlayer"
+
+[[step]]
+op = "name"
+from = "func_800E92F0"
+to = "aiScoreUnitKindIs1"
+
+[[step]]
+op = "name"
+from = "func_800E95A8"
+to = "aiScoreElapsedSince"
+
+[[step]]
+op = "name"
+from = "func_800E9600"
+to = "aiScoreUnitElapsed"
+
+[[step]]
+op = "name"
+from = "func_800E97F0"
+to = "aiSetUnitParameter"
+
+[[step]]
+op = "name"
+from = "func_800E9820"
+to = "aiUnitParameterAddress"
+
+[[step]]
+op = "name"
+from = "func_800F38F4"
+to = "randomNext"
+
+[[step]]
+op = "name"
+from = "func_800F3A14"
+to = "randomSetSeed"
+
+[[step]]
+op = "name"
+from = "func_800F16E4"
+to = "effectKind23Update"
+
+[[step]]
+op = "name"
+from = "func_800F2614"
+to = "effectKind18Update"
+
+[[step]]
+op = "name"
+from = "func_800F2ED4"
+to = "effectKind19Update"
+
+[[step]]
+op = "name"
+from = "func_800F2010"
+to = "effectKind20Update"
+
+[[step]]
+op = "name"
+from = "func_8010552C"
+to = "textSetPosition"
+
+[[step]]
+op = "name"
+from = "func_80105544"
+to = "textSetScale"
+
+[[step]]
+op = "name"
+from = "func_8010555C"
+to = "textSetColor"
+
+[[step]]
+op = "name"
+from = "func_801131A0"
+to = "u64ShiftRight"
+
+[[step]]
+op = "name"
+from = "func_80113244"
+to = "u64ShiftLeft"
+
+[[step]]
+op = "name"
+from = "func_80113270"
+to = "u64Modulo"
+
+[[step]]
+op = "name"
+from = "func_80113434"
+to = "s64ShiftRight"
+
+[[step]]
+op = "name"
+from = "func_80113338"
+to = "u64DivideByU16"
+
+[[step]]
+op = "name"
+from = "func_8011B9A0"
+to = "sequenceSetVolume"
+
+[[step]]
+op = "name"
+from = "func_8011C1A4"
+to = "audioSynthDriverDetach"
+
+[[step]]
+op = "name"
+from = "func_8011C1DC"
+to = "audioSynthDriverAttach"
+
+[[step]]
+op = "name"
+from = "func_8011CB60"
+to = "slotTableSetValue"
+
+[[step]]
+op = "name"
+from = "func_8011EB90"
+to = "scaleByPowerOfTwo"
+
+[[step]]
+op = "name"
+from = "func_801210A4"
+to = "filterSetInput"
+
+[[step]]
+op = "name"
+from = "func_8011994C"
+to = "sequenceTicksToTime"
+
+[[step]]
+op = "name"
+from = "func_8011DC60"
+to = "audioVoiceMoveToLameList"
+
+[[step]]
+op = "name"
+from = "func_8011DCF8"
+to = "updatePoolFree"
+
+[[step]]
+op = "name"
+from = "func_801214C0"
+to = "audioBusInitFilter"
+
+[[step]]
+op = "name"
+from = "func_80079BD4"
+to = "gameMusicStop"
+
+[[step]]
+op = "name"
+from = "func_8007AAF4"
+to = "gameGetCurrentState"
+
+[[step]]
+op = "name"
+from = "func_8009BB5C"
+to = "unitStopSoundShowMessage"
+
+[[step]]
+op = "name"
+from = "func_800A0380"
+to = "markerSlotsClear"
+
+[[step]]
+op = "name"
+from = "func_800A42A4"
+to = "playerGetValue0F4"
+
+[[step]]
+op = "name"
+from = "func_800EAD4C"
+to = "aiSelectRule80135E64"
+
+[[step]]
+op = "name"
+from = "func_800EAD74"
+to = "aiSelectRule80135F84"
+
+[[step]]
+op = "name"
+from = "func_800EAFE4"
+to = "aiSelectRule80136078"
+
+[[step]]
+op = "name"
+from = "func_800EB02C"
+to = "aiSelectRule801360E8"
+
+[[step]]
+op = "name"
+from = "func_800EB054"
+to = "aiSelectRule80136164"
+
+[[step]]
+op = "name"
+from = "func_800EB0E8"
+to = "aiSelectRule801361CC"
+
+[[step]]
+op = "name"
+from = "func_800EB130"
+to = "aiSelectRule8013624C"
+
+[[step]]
+op = "name"
+from = "func_800EB178"
+to = "aiSelectRule80136280"
+
+[[step]]
+op = "name"
+from = "func_800EB1C0"
+to = "aiSelectRule801362A8"
+
+[[step]]
+op = "name"
+from = "func_800EB2A4"
+to = "aiSelectRule801363E0"
+
+[[step]]
+op = "name"
+from = "func_800EB310"
+to = "aiSelectRule80136424"
+
+[[step]]
+op = "name"
+from = "func_800EB338"
+to = "aiSelectRule80136458"
+
+[[step]]
+op = "name"
+from = "func_800EB394"
+to = "aiSelectRule80136480"
+
+[[step]]
+op = "name"
+from = "func_800EB3F0"
+to = "aiSelectRule801364E8"
+
+[[step]]
+op = "name"
+from = "func_800EB418"
+to = "aiSelectRule8013652C"
+
+[[step]]
+op = "name"
+from = "func_800EB47C"
+to = "aiSelectRule80136560"
+
+[[step]]
+op = "name"
+from = "func_800EB5C0"
+to = "aiSelectRule801366A8"
+
+[[step]]
+op = "name"
+from = "func_800EB640"
+to = "aiSelectRule801366DC"
+
+[[step]]
+op = "name"
+from = "func_800EB818"
+to = "aiSelectRule80136930"
+
+[[step]]
+op = "name"
+from = "func_800EB888"
+to = "aiSelectRule80136A90"
+
+[[step]]
+op = "name"
+from = "func_800EB8F8"
+to = "aiSelectRule80136B00"
+
+[[step]]
+op = "name"
+from = "func_800EB968"
+to = "aiSelectRule80136C18"
+
+[[step]]
+op = "name"
+from = "func_800EB9D8"
+to = "aiSelectRule80136D78"
+
+[[step]]
+op = "name"
+from = "func_800EBA48"
+to = "aiSelectRule80136ED8"
+
+[[step]]
+op = "name"
+from = "func_800EBAB8"
+to = "aiSelectRule80137038"
+
+[[step]]
+op = "name"
+from = "func_800EBB58"
+to = "aiSelectRule801370E8"
+
+[[step]]
+op = "name"
+from = "func_800EBC1C"
+to = "aiSelectRule801371D0"
+
+[[step]]
+op = "name"
+from = "func_800EBC44"
+to = "aiSelectRule80137210"
+
+[[step]]
+op = "name"
+from = "func_800EBC6C"
+to = "aiSelectRule80137248"
+
+[[step]]
+op = "name"
+from = "func_800EBC94"
+to = "aiSelectRule8013728C"
+
+[[step]]
+op = "name"
+from = "func_800EBCBC"
+to = "aiSelectRule80137310"
+
+[[step]]
+op = "name"
+from = "func_800EBD04"
+to = "aiSelectRule80137354"
+
+[[step]]
+op = "name"
+from = "func_800EBD4C"
+to = "aiSelectRule80137398"
+
+[[step]]
+op = "name"
+from = "func_800EBDB4"
+to = "aiSelectRule8013741C"
+
+[[step]]
+op = "name"
+from = "func_800EBDFC"
+to = "aiSelectRule80137460"
+
+[[step]]
+op = "name"
+from = "func_800EBE44"
+to = "aiSelectRule801374A4"
+
+[[step]]
+op = "name"
+from = "func_800EBEAC"
+to = "aiSelectRule80137518"
+
+[[step]]
+op = "name"
+from = "func_800EBF28"
+to = "aiSelectRule8013755C"
+
+[[step]]
+op = "name"
+from = "func_800EBFA4"
+to = "aiSelectRule801375A0"
+
+[[step]]
+op = "name"
+from = "func_800EBFCC"
+to = "aiSelectRule80137614"
+
+[[step]]
+op = "name"
+from = "func_800EC014"
+to = "aiSelectRule80137648"
+
+[[step]]
+op = "name"
+from = "func_800EC05C"
+to = "aiSelectRule80137670"

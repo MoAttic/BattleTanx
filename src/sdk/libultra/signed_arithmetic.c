@@ -9,6 +9,6 @@ s64 signedModulo64(s64 dividend, s64 divisor) {
     return remainder;
 }
 
-s64 func_80113434(s64 value, u64 shift) {
+s64 s64ShiftRight(s64 value, u64 shift) {
     return value >> shift;
 }

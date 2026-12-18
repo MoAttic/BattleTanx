@@ -129,8 +129,8 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
                 break;
             case 0:
                 count = 1;
-                if (func_8007AAF4()->unk0 == 7) {
-                    count += (func_8007AAF4()->value208 - 5) / 3;
+                if (gameGetCurrentState()->unk0 == 7) {
+                    count += (gameGetCurrentState()->value208 - 5) / 3;
                 }
                 playerAddScoreById(attacker, count * 1000);
                 break;
@@ -154,7 +154,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
         }
     }
     player->count--;
-    if ((func_8007AAF4()->unk0 == 5 || func_8007AAF4()->unk0 == 7) && unit->player) {
+    if ((gameGetCurrentState()->unk0 == 5 || gameGetCurrentState()->unk0 == 7) && unit->player) {
         count = func_800A5D5C();
         if (count > 0) {
             formatString(text, count == 1 ? D_800721E0 : D_800721F8, count);
@@ -205,7 +205,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
     }
     point.x = unit->position[0];
     point.y = unit->position[2];
-    return func_800911A0(&point, 11, 210, func_8009FBE4(unit));
+    return func_800911A0(&point, 11, 210, unitGetTeam(unit));
 }
 
 #include "span_1000/code_8008f4ec.h"
@@ -230,7 +230,7 @@ s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
     s32 damage;
     u8 defender;
 
-    if (D_80135762 || (D_80135763 && !func_800E3460(unit)) || !unit->visible ||
+    if (D_80135762 || (D_80135763 && !unitIsState2(unit)) || !unit->visible ||
         (unit->flags & 0x8001)) {
         return 0;
     }
@@ -251,7 +251,7 @@ s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
     if (damage == 0) {
         damage = 1;
     }
-    if (!func_800E3460(unit)) {
+    if (!unitIsState2(unit)) {
         func_800A8EF8(unit->player, unitImpactStrength(damage), 6, 4);
     }
     shield = (DamageShield *)unit->value4FC;
@@ -278,14 +278,14 @@ s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
     }
     unit->value4B8 = D_801B4AA8;
     if (unit->health <= 0) {
-        if (!func_800E3460(unit)) {
+        if (!unitIsState2(unit)) {
             func_800A8EF8(unit->player, (u32)(unitImpactStrength(damage) * D_auto_80072230), 2, 1);
         }
         unit->health = 0;
         func_80097DD0(unit, entityId, 1);
         return 1;
     }
-    if (!func_800E3460(unit)) {
+    if (!unitIsState2(unit)) {
         func_800A8EF8(unit->player, unitImpactStrength(damage), 6, 4);
     }
     return 0;
@@ -511,7 +511,7 @@ block_139:
                         var_v1 = temp_v1_2 * 2;
                         goto block_148;
                     }
-                } else if (func_800E3460(arg0) == 0) {
+                } else if (unitIsState2(arg0) == 0) {
                     temp_v1_3 = (*(u32 *)((u8 *)(arg1) + 0));
                     if ((temp_v1_3 >= 4U) || ((var_v0 = temp_v1_3 * 2, (D_80135760 == 0)) && (var_v0 = temp_v1_3 * 2, (D_80134E69 == 0)) && (var_v0 = temp_v1_3 * 2, (((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x40) == 0)))) {
                         var_v1 = temp_v1_3 * 2;
@@ -560,7 +560,7 @@ block_163:
                 local.sp48 = 0;
                 local.sp50 = D_auto_8007228C;
                 local.sp4C = D_auto_80072290;
-                func_800A7D10(arg0 + 0x40C, &local.sp48, &local.sp58);
+                matrixTransformPoint(arg0 + 0x40C, &local.sp48, &local.sp58);
                 temp_f20 = D_auto_800722A0;
                 (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + D_80072298);
                 local.sp30 = local.sp58;
@@ -573,14 +573,14 @@ block_163:
                 } else {
                     var_s0 = func_800F3BE4((*(f32 *)((u8 *)(arg0) + 0x434)));
                 }
-                temp_t0 = func_800E3460(arg0) == 0;
+                temp_t0 = unitIsState2(arg0) == 0;
                 if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 2) {
                     var_v0_2 = 0x28;
                 } else {
                     var_v0_2 = 0x11;
                 }
                 if (func_8008E29C(&local.sp30, &local.sp40, temp_f20, var_s0 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), var_v0_2, 0, 0xF, (*(s32 *)((u8 *)(arg0) + 0x504)), temp_t0) >= 0) {
-                    if (func_800E3460(arg0) == 0) {
+                    if (unitIsState2(arg0) == 0) {
                         var_a0_2 = 0x16;
                         if ((*(u32 *)((u8 *)(arg1) + 0)) == 1) {
                             var_a0_2 = 1;
@@ -598,7 +598,7 @@ block_163:
                         (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
                     }
                     (*(s32 *)((u8 *)(arg0) + 0x4B4)) = (s32) D_801B4AA8;
-                    if (func_800E3460(arg0) == 0) {
+                    if (unitIsState2(arg0) == 0) {
                         func_800A8EF8((*(u8 *)((u8 *)(arg0) + 4)), 5, 5, 0);
                     }
                 }
@@ -615,7 +615,7 @@ block_163:
                 }
                 local.sp88 = var_f0;
                 local.sp84 = var_f2;
-                func_800A7D10(arg0 + 0x40C, &local.sp80, &local.sp90);
+                matrixTransformPoint(arg0 + 0x40C, &local.sp80, &local.sp90);
                 (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + D_800722B8);
                 var_f20 = D_auto_800722C0;
                 if (temp_s0->value30C == 0) {
@@ -632,7 +632,7 @@ block_163:
                     var_s1 = func_800F3BE4((*(f32 *)((u8 *)(arg0) + 0x434)));
                 }
                 var_a2 = var_s1 & 0xFFFF;
-                if (func_800E3460(arg0) != 0) {
+                if (unitIsState2(arg0) != 0) {
                     temp_v0_2 = func_8008DF2C((Vec3f *)&local.sp68, var_f20, var_a2,
                         (*(u8 *)((u8 *)(arg0) + 4)), 40, 16, 0, NULL, NULL,
                         (*(s32 *)((u8 *)(arg0) + 0x504)), 0);
@@ -652,7 +652,7 @@ block_163:
                     if ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) {
                         (*(s16 *)((u8 *)(arg0) + 0x496)) = 1;
                     }
-                    if (func_800E3460(arg0) == 0) {
+                    if (unitIsState2(arg0) == 0) {
                         func_800A4D34(temp_s0, temp_v0_2);
                         temp_s0_2 = &temp_s0->camera;
                         cameraSetEyeOffsetBlended(temp_s0_2, &D_auto_801256F0);
@@ -669,7 +669,7 @@ block_163:
                 }
                 local.spB0 = var_f0_2;
                 (*(u8 *)((u8 *)(arg1) + 8)) = (u8) ((*(u8 *)((u8 *)(arg1) + 8)) ^ 1);
-                func_800A7D10(arg0 + 0x54, &local.spB0, &local.spC0);
+                matrixTransformPoint(arg0 + 0x54, &local.spB0, &local.spC0);
                 temp_f20_2 = D_auto_800722E0;
                 (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + D_auto_800722D8);
                 local.spA0 = local.spC0;
@@ -682,7 +682,7 @@ block_163:
                 } else {
                     var_s0_2 = func_800F3BE4((*(f32 *)((u8 *)(arg0) + 0x7C)));
                 }
-                if (func_8008E29C(&local.spA0, &local.sp78, temp_f20_2, var_s0_2 & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 2, 1, 0, (*(s32 *)((u8 *)(arg0) + 0x504)), func_800E3460(arg0) == 0) >= 0) {
+                if (func_8008E29C(&local.spA0, &local.sp78, temp_f20_2, var_s0_2 & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 2, 1, 0, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) {
                     func_80085B4C(0x22, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                     if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
                         (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
@@ -701,7 +701,7 @@ block_163:
                 }
                 local.sp100 = var_f0_3;
                 local.spFC = var_f2_2;
-                func_800A7D10(arg0 + 0x40C, &local.spF8, &local.sp108);
+                matrixTransformPoint(arg0 + 0x40C, &local.spF8, &local.sp108);
                 (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + D_800722F8);
                 local.spD8 = local.sp110;
                 local.spD0 = local.sp108;
@@ -727,7 +727,7 @@ loop_73:
                     local.spF0 = (-local.spE8 * temp_f0_2) / temp_f20_3;
                     local.sp11C = local.spE4 + ((local.spEC * temp_f0_2) / temp_f22);
                     local.sp118 = local.spE0 + ((local.spE8 * temp_f0_2) / temp_f22);
-                    if ((func_8008D660(&local.spD0, &local.sp118, &local.spF0, var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), func_800E3460(arg0) == 0) >= 0) && (var_s0_3 == 0)) {
+                    if ((func_8008D660(&local.spD0, &local.sp118, &local.spF0, var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) && (var_s0_3 == 0)) {
                         func_80085B4C(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                         (*(s32 *)((u8 *)(arg1) + 4)) = (s32) D_801B4AA8;
                         if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
@@ -743,12 +743,12 @@ loop_73:
                     local.spF4 = 0.0f;
                     local.spF0 = 0.0f;
                     temp_s1 = var_fp & 0xFFFF;
-                    func_8008D660(&local.spD0, &local.spE0, &local.spF0, temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), func_800E3460(arg0) == 0);
+                    func_8008D660(&local.spD0, &local.spE0, &local.spF0, temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0);
                     local.spF4 = -local.spEC / D_auto_80072318;
                     local.spF0 = -local.spE8 / D_auto_80072318;
                     local.spE4 += local.spEC / D_auto_80072314;
                     local.spE0 += local.spE8 / D_auto_80072314;
-                    if (func_8008D660(&local.spD0, &local.spE0, &local.spF0, temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), func_800E3460(arg0) == 0) >= 0) {
+                    if (func_8008D660(&local.spD0, &local.spE0, &local.spF0, temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) {
                         func_80085B4C(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                         (*(s32 *)((u8 *)(arg1) + 4)) = (s32) D_801B4AA8;
                         if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
@@ -760,7 +760,7 @@ loop_73:
                     local.spF0 = local.spE8 / D_auto_80072320;
                     local.spE4 -= local.spEC / D_auto_8007231C;
                     local.spE0 -= local.spE8 / D_auto_8007231C;
-                    func_8008D660(&local.spD0, &local.spE0, &local.spF0, var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), func_800E3460(arg0) == 0);
+                    func_8008D660(&local.spD0, &local.spE0, &local.spF0, var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0);
                 }
                 goto block_139;
             case 5:
@@ -775,7 +775,7 @@ loop_73:
                 }
                 local.sp138 = var_f0_4;
                 local.sp134 = var_f2_3;
-                func_800A7D10(arg0 + 0x40C, &local.sp130, &local.sp140);
+                matrixTransformPoint(arg0 + 0x40C, &local.sp130, &local.sp140);
                 local.sp120 = local.sp140;
                 local.sp124 = local.sp144;
                 local.sp128 = local.sp148;
@@ -786,7 +786,7 @@ loop_73:
                     var_s0_4 = (s32) temp_f2_2;
                 }
                 var_a3 = 8;
-                temp_t0_2 = func_800E3460(arg0) == 0;
+                temp_t0_2 = unitIsState2(arg0) == 0;
                 if ((*(u32 *)((u8 *)(arg1) + 0)) == 5) {
                     var_a3 = 0x12;
                 }
@@ -810,7 +810,7 @@ loop_73:
                 local.sp160 = 0;
                 local.sp168 = D_auto_8007233C;
                 local.sp164 = D_auto_80072340;
-                func_800A7D10(arg0 + 0x40C, &local.sp160, &local.sp170);
+                matrixTransformPoint(arg0 + 0x40C, &local.sp160, &local.sp170);
                 local.sp150 = local.sp170;
                 local.sp154 = local.sp174;
                 local.sp158 = local.sp178;
@@ -888,7 +888,7 @@ loop_73:
 block_127:
                     var_a0_4 = arg0 + 0x54;
                 }
-                func_800A7D10(var_a0_4, &local.sp190, &local.sp1A0);
+                matrixTransformPoint(var_a0_4, &local.sp190, &local.sp1A0);
                 local.spEC = local.sp1A0;
                 local.spE8 = local.sp1A8;
                 local.sp184 = (*(f32 *)((u8 *)(arg0) + 0x24));
@@ -929,7 +929,7 @@ block_127:
                 (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
                 goto block_139;
             }
-        } else if ((((*(s16 *)((u8 *)((((*(u32 *)((u8 *)(arg1) + 0)) * 2) + arg0)) + 0x480)) == 0) & (arg2 & 0xFF)) && (func_800E3460(arg0) == 0)) {
+        } else if ((((*(s16 *)((u8 *)((((*(u32 *)((u8 *)(arg1) + 0)) * 2) + arg0)) + 0x480)) == 0) & (arg2 & 0xFF)) && (unitIsState2(arg0) == 0)) {
             func_80085B4C(0x20, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
         }
     }
@@ -1018,7 +1018,7 @@ INCLUDE_ASM("span_1000", func_80099A08);
 void func_80099CD8(CombatUnit *unit, s32 sound) {
     s32 handle;
 
-    if (!unit->value464 && unit->value3B4 > D_800723B0 && func_800E3470(unit)) {
+    if (!unit->value464 && unit->value3B4 > D_800723B0 && unitIsState1(unit)) {
         handle = func_800796F0(sound, 0);
         if (unit->value3B4 < D_auto_800723B8) {
             soundSetVolume(handle, (s16)((unit->value3B4 + unit->value3B4) * D_auto_800723BC));
@@ -1267,7 +1267,7 @@ void func_8009A22C(ButtonBinding *arg0, u32 arg1) {
     case 23:                                        /* switch 1 */
         return;
     case 22:                                        /* switch 1 */
-        temp_v1 = func_800F38F4() & 0x1F;
+        temp_v1 = randomNext() & 0x1F;
         switch (temp_v1) {                          /* switch 2 */
         case 0:                                     /* switch 2 */
             var_a1 = 1;
@@ -1338,14 +1338,16 @@ block_21:
 INCLUDE_ASM("span_1000", func_80099D90);
 INCLUDE_ASM("span_1000", func_8009A22C);
 #endif
+#ifndef NON_MATCHING
 INCLUDE_ASM("span_1000", func_8009A354);
+#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
 #include "shared/bt_menu_render.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_8009BB5C(Unknown8009BB5C *unit)
+void unitStopSoundShowMessage(Unknown8009BB5C *unit)
 {
     if (unit->value45C != -1) {
         soundStopSlot(unit->value45C);
@@ -1353,7 +1355,881 @@ void func_8009BB5C(Unknown8009BB5C *unit)
     }
     playerShowTimedMessage(playerGetRecord(unit->value04), 0x24, 3.0f);
 }
+#ifdef NON_MATCHING
+#include "game/vehicle_data.h"
+#include "shared/bt_span_1000_code_800e3bc0.h"
+
+typedef struct ContactHit {
+    struct QueryResult *object;
+    f32 x;
+    s32 value08;
+    f32 z;
+    u8 reserved10[8];
+} ContactHit;
+
+typedef struct ContactProbe {
+    f32 x;
+    f32 y;
+    f32 z;
+    s16 angle;
+    s32 kind;
+    s32 player;
+    u8 friendly;
+} ContactProbe;
+
+typedef struct DriveInput {
+    f32 value00;
+    f32 value04;
+    f32 value08;
+    u8 flagC;
+    u8 valueD;
+    u8 flagE;
+    u8 valueF;
+    u8 active;
+    u8 value11;
+} DriveInput;
+
+#define ANGLE_UNITS(degrees) ((u16)(u32)((degrees) * 182.04445f))
+
+s32 func_8009BBC0(void *self, f32 *rawInput) {
+    CombatUnit *unit = self;
+    DriveInput *input = (DriveInput *)rawInput;
+    ContactHit hits[35];
+    ContactProbe probe;
+    s32 hitCount;
+    s32 reply[4];
+    f32 m1[4][4];
+    f32 m2[4][4];
+    f32 m3[4][4];
+    f32 maxSpeed;
+    f32 stepLimit;
+    f32 speedCap;
+    f32 delta;
+    f32 whine;
+    f32 prevPos;
+    f32 savedX;
+    f32 savedZ;
+    f32 volume;
+    s32 collided;
+    s32 event;
+    s32 i;
+    s32 hitAngle;
+    ContactHit *hit;
+    QueryCallback callback;
+    s32 *defaults;
+    s32 pending;
+
+    collided = 0;
+    event = 0;
+    if (unit->value464 != 0) {
+        unit->value464--;
+    }
+    if (unit->visible == 0) {
+        return 0;
+    }
+    if (unit->value08 > 0) {
+        unit->value08 -= 0x20;
+        if (unit->value08 < 0) {
+            unit->value08 = 0;
+        }
+    }
+    if (unit->value0C < D_801B4AA8) {
+        unit->value0C = 0;
+        unit->value10 = 0;
+    } else if (unit->value0C - 7 < D_801B4AA8) {
+        unit->value08 = (D_801B4AA8 - unit->value0C) << 5;
+    }
+
+    if (input->active != 0 && !unitIsState2(unit) && *(s32 *)gameGetCurrentState() != 7) {
+        if (unit->value4EC == 0) {
+            unit->value4EC = D_801B4AA8;
+        } else if (unit->value4EC + 0x3C < D_801B4AA8) {
+            if (*((u8 *)playerGetRecord(unit->player) + 0x204) == 0) {
+                unit->value400 = unit->value3FC;
+            }
+            unit->flags &= 0xFFFB;
+            unit->value384 = unit->position[0];
+            unit->value388 = unit->position[2];
+        } else if (unit->value4EC + 5 < D_801B4AA8) {
+            if (unit->value4F0 == -1) {
+                unit->value4F0 = func_800796F0(0x15, 0);
+            }
+        }
+    } else {
+        if (unit->value4F0 != -1) {
+            soundSetVolume(unit->value4F0, 0);
+            unit->value4F0 = -1;
+        }
+        unit->value4EC = 0;
+    }
+
+    unit->reserved408[0] = 0;
+    if (unit->value46C + ((u8 *)&D_80125EC0)[unit->value468] < D_801B4AA8) {
+        unit->reserved408[0] = 1;
+    }
+    unit->reserved408[1] = 0;
+    if (unit->value478 + ((u8 *)&D_80125EC0)[unit->value474] < D_801B4AA8) {
+        unit->reserved408[1] = 1;
+    }
+
+    maxSpeed = (f32)(D_801257B0 * 0.15);
+    if (1.0f < maxSpeed) {
+        maxSpeed = 1.0f;
+    }
+    if (maxSpeed < 0.1f) {
+        maxSpeed = 0.1f;
+    }
+    unit->value3FC -= (-input->value08 * 100.0f) * unit->value3C0 * maxSpeed * 1.98f;
+    unit->value3F0 = 0;
+
+    speedCap = 1.0f;
+    if (*(s32 *)gameGetCurrentState() == 7) {
+        speedCap = 1.4f;
+    }
+    stepLimit = speedCap * 26.5f;
+    delta = ((-stepLimit * input->value04) / 100.0f - *(f32 *)&unit->value4E8) / (4.0f / speedCap);
+    whine = speedCap * 8.06f;
+    if (whine < delta) {
+        delta = whine;
+    } else if (delta < -whine) {
+        delta = -whine;
+    }
+    *(f32 *)&unit->value4E8 += delta;
+    if (stepLimit < *(f32 *)&unit->value4E8) {
+        *(f32 *)&unit->value4E8 = stepLimit;
+    }
+    if (*(f32 *)&unit->value4E8 < -stepLimit) {
+        *(f32 *)&unit->value4E8 = -stepLimit;
+    }
+
+    prevPos = unit->railPos;
+    unit->railPos = prevPos + *(f32 *)&unit->value4E8;
+    if (unit->railPos < 0.0f) {
+        if (*(f32 *)&unit->value4E8 < -15.9) {
+            func_80085B4C(0x17, unit->position[0], unit->position[2]);
+        }
+        *(f32 *)&unit->value4E8 = -*(f32 *)&unit->value4E8 / 0.82f;
+        unit->railPos = 0.0f;
+    }
+    if (unit->railLength < unit->railPos) {
+        if (15.9 < *(f32 *)&unit->value4E8) {
+            func_80085B4C(0x17, unit->position[0], unit->position[2]);
+        }
+        *(f32 *)&unit->value4E8 = -*(f32 *)&unit->value4E8 / 0.82f;
+        unit->railPos = unit->railLength;
+    }
+
+    savedX = unit->position[0];
+    savedZ = unit->position[2];
+    unit->position[0] = unit->railZ + unit->railDirZ * unit->railPos;
+    unit->position[1] = 0.0f;
+    unit->position[2] = unit->railX + unit->railDirX * unit->railPos;
+    func_801074AC(unit->value4A4, (s32)unit->position[0], (s32)unit->position[2], ANGLE_UNITS(unit->value400));
+
+    if (func_80107B44(unit->value4A4, (struct ContactResult *)hits, &hitCount) != 0) {
+        defaults = &D_80072498;
+        reply[0] = defaults[0];
+        reply[1] = defaults[1];
+        reply[2] = defaults[2];
+        reply[3] = defaults[3];
+        if (hitCount > 0) {
+            hit = hits;
+            for (i = 0; i < hitCount; i++, hit++) {
+                if ((u32)hit->object < 4) {
+                    collided = 1;
+                    event = 2;
+                    if (unit->value464 == 0 && unit->value3B4 > 0.3) {
+                        if (unitIsState1(unit)) {
+                            pending = func_800796F0(0x11, 0);
+                            if (unit->value3B4 < 0.5f) {
+                                soundSetVolume(pending, (s16)(s32)((unit->value3B4 + unit->value3B4) * 28672.0f));
+                            }
+                            unit->value464 = 0x20;
+                        }
+                    }
+                } else {
+                    hitAngle = func_800F3BE4(unit->railDirX);
+                    if (unit->railDirZ < 0.0f) {
+                        hitAngle = -hitAngle;
+                    }
+                    if (!(0.0f <= *(f32 *)&unit->value4E8)) {
+                        hitAngle += 0x8000;
+                    }
+                    probe.angle = hitAngle;
+                    probe.x = hit->x;
+                    probe.z = hit->z;
+                    callback = D_802C3804[((s32 *)hit->object)[2]].callback;
+                    if (callback != 0) {
+                        callback(hit->object, unit->effect, 0, &probe, reply);
+                    }
+                    switch (reply[0]) {
+                    case 0:
+                        collided = 1;
+                        event = 1;
+                        break;
+                    case 3:
+                        func_80099D90(unit, reply[1], 1);
+                        break;
+                    case 4: {
+                        f32 a = *(f32 *)&unit->reserved38C[0];
+                        f32 b = *(f32 *)&unit->reserved38C[4];
+                        if (a < 0.0f) {
+                            a = -a;
+                        }
+                        if (0.1f < a) {
+                            unit->value3D0 -= 1.2f;
+                        } else {
+                            if (b < 0.0f) {
+                                b = -b;
+                            }
+                            if (0.1f < b) {
+                                unit->value3D0 -= 1.2f;
+                            }
+                        }
+                        break;
+                    }
+                    case 5:
+                        unit->value3D0 = (f32)(unit->value3D0 - 6.0);
+                        break;
+                    }
+                }
+                *(f32 *)&unit->value4E8 = 0.0f;
+            }
+        }
+    }
+
+    if (collided) {
+        unit->position[0] = savedX;
+        unit->railPos = prevPos;
+        unit->position[2] = savedZ;
+        func_801074AC(unit->value4A4, (s32)unit->position[0], (s32)unit->position[2], ANGLE_UNITS(unit->value400));
+        ((void (*)(CombatUnit *, s32))func_800E480C)(unit, event);
+        *(f32 *)&unit->value4E8 = 0.0f;
+    }
+
+    func_80099A08(unit);
+    func_800A7650(m1);
+    func_800A7650(m2);
+    func_800A82B8((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1]));
+    func_800A8580(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0]));
+    func_800A841C(m2, m1, ANGLE_UNITS(unit->value400));
+    func_800A7650(m3);
+    func_800A76A0(m3, unit->position);
+    matrixMultiply4x4(m1, m3, (f32 (*)[4])&unit->matrix);
+
+    func_800A7650(m1);
+    func_800A7650(m2);
+    func_800A82B8((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1]));
+    func_800A8580(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0]));
+    func_800A841C(m2, m1, ANGLE_UNITS(unit->value3FC));
+    func_800A7650(m3);
+    func_800A76A0(m3, unit->position);
+    matrixMultiply4x4(m1, m3, (f32 (*)[4])&unit->savedMatrix);
+
+    if (input->flagC) {
+        func_800987D8(unit, &unit->value468, input->valueD, 0);
+    }
+    if (input->flagE) {
+        func_800987D8(unit, &unit->value474, input->valueF, 0);
+    }
+
+    if (unit->primary != 0 && (D_80135834 == 0 || unitIsState1(unit))) {
+        f32 speed = *(f32 *)&unit->value4E8;
+
+        if (speed < 0.0f) {
+            volume = -speed / 21.2f;
+        } else {
+            volume = speed / 21.2f;
+        }
+        if (volume > 1.0) {
+            volume = 1.0f;
+        }
+        if (volume > 0.1) {
+            if (unit->value45C == -1) {
+                unit->value45C = func_800796F0(0x18, 1);
+            }
+            soundSetPitch(unit->value45C, volume + 0.8f);
+            soundSetVolume(unit->value45C, (s16)(s32)(volume * 28672.0f));
+        } else if (unit->value45C != -1) {
+            soundStopSlot(unit->value45C);
+            unit->value45C = -1;
+        }
+    } else if (unit->value45C != -1) {
+        soundStopSlot(unit->value45C);
+        unit->value45C = -1;
+    }
+
+    if (unit->value4FC != 0) {
+        if (((s32 *)unit->value4FC)[1] != unit->shieldSerial) {
+            unit->value4FC = 0;
+        } else {
+            s32 probeMotion = unit->value4A4;
+
+            callback = D_802C3804[((s32 *)unit->value4FC)[2]].callback;
+            if (callback != 0) {
+                callback((struct QueryResult *)unit->value4FC, unit->effect, 5, &probeMotion, 0);
+            }
+        }
+    }
+
+    if (!(unit->flags & 4)) {
+        if (unit->value45C != -1) {
+            soundStopSlot(unit->value45C);
+            unit->value45C = -1;
+        }
+        playerShowTimedMessage(playerGetRecord(unit->player), 0x24, 3.0f);
+    }
+    return 0;
+}
+typedef struct Kinematics {
+    u8 reserved00[0xC];
+    f32 posX;
+    f32 posZ;
+    f32 velX;
+    f32 velZ;
+    f32 heading;
+    f32 value20;
+    u8 reserved24[0x18];
+} Kinematics;
+
+
+#define UNIT_F32(unit, offset) (*(f32 *)((u8 *)(unit) + (offset)))
+#define UNIT_S32(unit, offset) (*(s32 *)((u8 *)(unit) + (offset)))
+
+s32 func_8009A354(void *self, f32 *rawInput, u8 mode) {
+    CombatUnit *unit = self;
+    DriveInput *input = (DriveInput *)rawInput;
+    ContactHit hits[32];
+    ContactProbe probe;
+    ContactProbe contactProbe;
+    Kinematics k;
+    s32 hitCount;
+    s32 reply[4];
+    s32 contactReply[4];
+    f32 m1[4][4];
+    f32 m2[4][4];
+    f32 m3[4][4];
+    f32 impact[2];
+    f32 pos[2];
+    f32 target[2];
+    f32 sweep[2];
+    f32 point[2];
+    f32 scratch;
+    f32 maxSpeed;
+    f32 savedHeading;
+    f32 savedAim;
+    f32 correction;
+    f32 base;
+    f32 spin;
+    f32 turn;
+    f32 sx;
+    f32 sz;
+    f32 sa;
+    f32 sb;
+    u8 motion[0x12];
+    s32 objectOut;
+    s32 attempt;
+    s32 found;
+    s32 blocked;
+    s32 i;
+    s32 pending;
+    s32 probeMotion;
+    ContactHit *hit;
+    QueryCallback callback;
+    s32 *defaults;
+    u8 *snapshot;
+    ButtonState *buttons;
+    PlayerRecord *record;
+
+    if (input->value00 > 200.0f) {
+        input->value00 = 200.0f;
+    }
+    if (input->value00 < -200.0f) {
+        input->value00 = -200.0f;
+    }
+
+    if (unit->value4F4 != 0) {
+        if (unit->value4F4 == D_801B4AA0 - 0x1E) {
+            unit->value4F4 = 0;
+        } else if (unit->value4F4 == D_801B4AA0 - 0xF) {
+            found = 0;
+            for (i = 0; i < 5 && !found; i++) {
+                s32 *entry = (s32 *)(UNIT_S32(unit, 0x4F8) + i * 12);
+
+                if (func_8009FEE0(unit, entry[0], entry[1], ((u16 *)entry)[4]) >= 0) {
+                    found = 1;
+                    if (!unitIsState2(unit)) {
+                        func_800F2E50(0xFF, 0xFF, 0xFF, 0xC, unit->player);
+                    }
+                }
+            }
+            if (!found) {
+                unit->value4F4 = 0;
+            }
+        }
+    }
+
+    if (unit->value464 != 0) {
+        unit->value464--;
+    }
+    if (unit->value08 > 0) {
+        unit->value08 -= 0x20;
+        if (unit->value08 < 0) {
+            unit->value08 = 0;
+        }
+    }
+    if (unit->value0C < D_801B4AA8) {
+        unit->value0C = 0;
+        unit->value10 = 0;
+    } else if (unit->value0C - 7 < D_801B4AA8) {
+        unit->value08 = (D_801B4AA8 - unit->value0C) << 5;
+    }
+    if (unit->visible == 0) {
+        return 0;
+    }
+
+    unit->reserved408[0] = 0;
+    unit->reserved408[1] = 0;
+    if (unit->value46C + ((u8 *)&D_80125EC0)[unit->value468] < D_801B4AA8) {
+        unit->reserved408[0] = 1;
+    }
+    if (unit->value478 + ((u8 *)&D_80125EC0)[unit->value474] < D_801B4AA8) {
+        unit->reserved408[1] = 1;
+    }
+
+    maxSpeed = (f32)(D_801257B0 * 0.15);
+    if (0.9f < maxSpeed) {
+        maxSpeed = 0.9f;
+    }
+    if (maxSpeed < 0.1f) {
+        maxSpeed = 0.1f;
+    }
+
+    unit->value3F0 = 0;
+    unit->value406 += unit->value404;
+    unit->value407 += unit->value405;
+    UNIT_F32(unit, 0x3A4) = UNIT_F32(unit, 0x3A8);
+    UNIT_S32(unit, 0x39C) = UNIT_S32(unit, 0x3AC);
+    UNIT_S32(unit, 0x3A0) = UNIT_S32(unit, 0x3B0);
+    UNIT_S32(unit, 0x3A8) = 0;
+    UNIT_S32(unit, 0x3AC) = 0;
+    UNIT_S32(unit, 0x3B0) = 0;
+    if (UNIT_F32(unit, 0x38C) < 5.0f && UNIT_F32(unit, 0x390) < 5.0f) {
+        input->value04 = (f32)(input->value04 * 1.5);
+    }
+
+    savedHeading = unit->value3FC;
+    savedAim = unit->value400;
+
+    if (mode == 1) {
+        unit->value3FC = savedHeading - input->value04 * unit->value3C0 * maxSpeed;
+        while (360.0f < unit->value3FC) {
+            unit->value3FC -= 360.0f;
+        }
+        while (unit->value3FC < 0.0f) {
+            unit->value3FC += 360.0f;
+        }
+        if (unit->kind == 1) {
+            unit->value400 = unit->value3FC;
+        }
+        if (input->value11 == 0) {
+            f32 diff = unit->value3FC - unit->value400;
+            f32 fraction;
+
+            if (180.0f < diff) {
+                diff -= 360.0f;
+            }
+            if (diff < -180.0f) {
+                diff += 360.0f;
+            }
+            if (input->value00 < 0.0f) {
+                fraction = diff * diff / 200.0f * -input->value00 / 80.0f;
+            } else {
+                fraction = diff * diff / 200.0f * input->value00 / 80.0f;
+            }
+            if (4.0f < fraction) {
+                fraction = 4.0f;
+            }
+            if (diff < 0.0f) {
+                unit->value400 -= fraction;
+            } else {
+                unit->value400 += fraction;
+            }
+        }
+    } else {
+        if (mode == 2) {
+            input->value04 /= 2.0f;
+        } else if (mode == 3) {
+            input->value08 /= 2.0f;
+        }
+        turn = input->value04 * unit->value3C0 * maxSpeed;
+        unit->value400 -= turn;
+        unit->value3FC -= turn;
+        if (unit->kind != 1) {
+            unit->value3FC += input->value08 * unit->value3C0 * maxSpeed;
+        }
+    }
+
+    unit->value404 = (s32)(-input->value00 / 2.0f + input->value04 / 800.0f);
+    unit->value405 = (s32)(-input->value00 / 2.0f - input->value04 / 800.0f);
+    UNIT_F32(unit, 0x39C) += unit->value3B8 * input->value00 * UNIT_F32(unit, 0x74);
+    sx = UNIT_F32(unit, 0x38C) * UNIT_F32(unit, 0x74) + UNIT_F32(unit, 0x390) * UNIT_F32(unit, 0x7C);
+    sz = UNIT_F32(unit, 0x38C) * UNIT_F32(unit, 0x7C) + UNIT_F32(unit, 0x390) * -UNIT_F32(unit, 0x74);
+    UNIT_F32(unit, 0x3A0) += unit->value3B8 * input->value00 * UNIT_F32(unit, 0x7C);
+    D_802D8150 = sx;
+    D_802D8154 = sz;
+    UNIT_F32(unit, 0x39C) -= UNIT_F32(unit, 0x38C) * unit->value3C4;
+    UNIT_F32(unit, 0x3A0) -= UNIT_F32(unit, 0x390) * unit->value3C4;
+
+    k = *(Kinematics *)&unit->value378;
+    correction = unit->value400;
+    k.heading = correction;
+    func_80097C64(&k, maxSpeed);
+    base = k.value20;
+    if (512.0f < k.velX) {
+        k.velX = 512.0f;
+    }
+    if (k.velX < -512.0f) {
+        k.velX = -512.0f;
+    }
+    if (512.0f < k.velZ) {
+        k.velZ = 512.0f;
+    }
+    if (k.velZ < -512.0f) {
+        k.velZ = -512.0f;
+    }
+
+    attempt = 0;
+    if (UNIT_F32(unit, 0x3C) != k.posX || UNIT_F32(unit, 0x44) != k.posZ || UNIT_F32(unit, 0x4C) != k.heading) {
+        UNIT_S32(target, 0) = UNIT_S32(unit, 0x384);
+        UNIT_S32(target, 4) = UNIT_S32(unit, 0x388);
+        sweep[1] = k.velX;
+        sweep[0] = k.velZ;
+        snapshot = (u8 *)&D_803B8254 + unit->value4A4 * 40;
+        for (i = 0; i < 0x12; i++) {
+            motion[i] = snapshot[i];
+        }
+        for (;;) {
+            blocked = 0;
+            objectOut = 0;
+            func_80109354(motion, (s32)target[0], (s32)target[1], (u16)(u32)(k.heading * 182.04444444));
+            if (func_80107F14(unit->value4A4, (void *)motion, unit->value40A, (s32 *)impact, &objectOut) & 0xFF) {
+                blocked = 1;
+                if (attempt == 1) {
+                    base = 0.0f;
+                    unit->value400 = savedAim;
+                    correction = base;
+                    if (mode != attempt) {
+                        unit->value3FC = savedHeading;
+                    }
+                    pos[1] = UNIT_F32(unit, 0x384);
+                    pos[0] = UNIT_F32(unit, 0x388);
+                }
+                if (attempt == 0) {
+                    target[0] += impact[1] * 5.0f;
+                    target[1] += impact[0] * 5.0f;
+                    attempt = 1;
+                    sweep[1] = 0.0f;
+                    sweep[0] = 0.0f;
+                    k.posX = target[0];
+                    k.posZ = target[1];
+                    continue;
+                }
+            }
+            if (!blocked) {
+                if (sweep[1] == 0.0f && sweep[0] == 0.0f) {
+                    break;
+                }
+                blocked = func_80108B68((void *)motion, unit->value4A4, unit->value40A, sweep, &scratch, (s32)pos,
+                                        (s32)impact, &objectOut) & 0xFF;
+                if (!blocked) {
+                    break;
+                }
+                UNIT_F32(unit, 0x38C) = (f32)(UNIT_F32(unit, 0x38C) * -0.3);
+                UNIT_F32(unit, 0x390) = (f32)(UNIT_F32(unit, 0x390) * -0.3);
+                UNIT_F32(unit, 0x38C) += impact[1] * 5.0f;
+                UNIT_F32(unit, 0x390) += impact[0] * 5.0f;
+                correction -= k.heading;
+            }
+
+            while (360.0f < k.heading) {
+                k.heading -= 360.0f;
+            }
+            while (k.heading < 0.0f) {
+                k.heading += 360.0f;
+            }
+            if ((u32)objectOut >= 4) {
+                defaults = &D_80072498;
+                reply[0] = defaults[0];
+                reply[1] = defaults[1];
+                reply[2] = defaults[2];
+                reply[3] = defaults[3];
+                probe.angle = func_8009FD94(unit, &k);
+                probe.x = pos[1];
+                probe.y = 0.0f;
+                probe.z = pos[0];
+                if (unit->kind == 1) {
+                    probe.kind = 0xA;
+                } else if (unit->kind == 0) {
+                    probe.kind = 0x11;
+                } else if (unit->kind == 2) {
+                    probe.kind = 0x11;
+                }
+                probe.player = unit->player;
+                probe.friendly = !unitIsState2(unit);
+                callback = D_802C3804[((s32 *)objectOut)[2]].callback;
+                if (callback != 0) {
+                    callback((struct QueryResult *)objectOut, unit->effect, 0, &probe, reply);
+                }
+                if (unitIsState2(unit)) {
+                    if (((s32 *)objectOut)[2] == 0x1B) {
+                        func_800E4660(unit, (struct QueryResult *)objectOut, 8, pos);
+                    }
+                    if (((s32 *)objectOut)[2] == 0) {
+                        func_800E4660(unit, (struct QueryResult *)objectOut, 8, pos);
+                    }
+                }
+            }
+            if (unit->value3B4 > 0.2) {
+                if ((u32)objectOut < 4) {
+                    if (unit->value464 == 0 && unit->value3B4 > 0.3 && unitIsState1(unit)) {
+                        pending = func_800796F0(0x11, 0);
+                        if (unit->value3B4 < 0.5f) {
+                            soundSetVolume(pending, (s16)(s32)((unit->value3B4 + unit->value3B4) * 28672.0f));
+                        }
+                        unit->value464 = 0x20;
+                    }
+                } else if (((s32 *)objectOut)[2] != 6) {
+                    if (unit->value464 == 0 && unit->value3B4 > 0.3 && unitIsState1(unit)) {
+                        s32 sound = 0x11;
+
+                        if (((s32 *)objectOut)[2] == 0) {
+                            sound = 0xF;
+                        } else if (((s32 *)objectOut)[2] == 0x10) {
+                            sound = 0x23;
+                        }
+                        pending = func_800796F0(sound, 0);
+                        if (unit->value3B4 < 0.5f) {
+                            soundSetVolume(pending, (s16)(s32)((unit->value3B4 + unit->value3B4) * 28672.0f));
+                        }
+                        unit->value464 = 0x20;
+                    }
+                }
+                if ((u32)objectOut < 4 || ((s32 *)objectOut)[2] == 5) {
+                    func_800A8EF8(unit->player, 0x10, 2, 2);
+                }
+            }
+            goto settle;
+        }
+
+        UNIT_F32(unit, 0x3C) = unit->position[0];
+        UNIT_F32(unit, 0x44) = unit->position[2];
+        UNIT_F32(unit, 0x4C) = unit->heading;
+        *(Kinematics *)&unit->value378 = k;
+        unit->value400 = k.heading;
+        unit->position[0] = UNIT_F32(unit, 0x384);
+        unit->position[2] = UNIT_F32(unit, 0x388);
+        unit->heading = unit->value394;
+        func_801074AC(unit->value4A4, (s32)unit->position[0], (s32)unit->position[2], ANGLE_UNITS(unit->value400));
+        correction -= k.heading;
+
+settle:
+        unit->value3FC = unit->value3FC - correction + base;
+        if (unit->kind == 1) {
+            unit->value3FC = unit->value400;
+        }
+        if (func_80107B44(unit->value4A4, (struct ContactResult *)hits, &hitCount) & 0xFF) {
+            defaults = &D_80072498;
+            contactReply[0] = defaults[0];
+            contactReply[1] = defaults[1];
+            contactReply[2] = defaults[2];
+            contactReply[3] = defaults[3];
+            for (i = 0, hit = hits; i < hitCount; i++, hit++) {
+                if ((u32)hit->object < 4) {
+                    continue;
+                }
+                contactProbe.angle = func_8009FD94(unit, &k);
+                contactProbe.x = hit->x;
+                contactProbe.z = hit->z;
+                callback = D_802C3804[((s32 *)hit->object)[2]].callback;
+                if (callback != 0) {
+                    callback(hit->object, unit->effect, 0, &contactProbe, contactReply);
+                }
+                point[1] = contactProbe.x;
+                point[0] = contactProbe.z;
+                func_800E4660(unit, hit->object, 0, point);
+                switch (contactReply[0]) {
+                case 3:
+                    if (!unitIsState2(unit)) {
+                        func_80099D90(unit, contactReply[1], 1);
+                    }
+                    break;
+                case 4: {
+                    f32 a = UNIT_F32(unit, 0x38C);
+                    f32 b = UNIT_F32(unit, 0x390);
+
+                    if (a < 0.0f) {
+                        a = -a;
+                    }
+                    if (0.1f < a) {
+                        unit->value3D0 -= 1.2f;
+                    } else {
+                        if (b < 0.0f) {
+                            b = -b;
+                        }
+                        if (0.1f < b) {
+                            unit->value3D0 -= 1.2f;
+                        }
+                    }
+                    break;
+                }
+                case 5:
+                    unit->value3D0 -= 6.0f;
+                    break;
+                case 8:
+                    func_800983E0(unit, contactReply[1], contactReply[2], 0);
+                    unit->value3D0 -= (f32)contactReply[1] * 0.2f;
+                    break;
+                case 9:
+                    *(s32 *)((u8 *)playerGetRecord(unit->player) + 0x10) = 2;
+                    break;
+                case 10:
+                    if (unit->value4F4 == 0) {
+                        unit->value4F4 = D_801B4AA0;
+                        UNIT_S32(unit, 0x4F8) = contactReply[1];
+                    }
+                    break;
+                }
+            }
+        }
+        sa = UNIT_F32(unit, 0x38C);
+        sb = UNIT_F32(unit, 0x390);
+        if (sa < 0.0f) {
+            sa = -sa;
+        }
+        if (sb < 0.0f) {
+            sb = -sb;
+        }
+        if (sa < sb) {
+            spin = sa * 0.75f + sb;
+        } else {
+            spin = sb * 0.75f + sa;
+        }
+        unit->value3B4 = spin;
+        if (100.0 < unit->value3B4) {
+            unit->value3B4 = 1.0f;
+        } else {
+            unit->value3B4 = (f32)(unit->value3B4 / 100.0);
+        }
+        if (unit->value3B4 - UNIT_F32(unit, 0x4C0) > 0.1) {
+            unit->flags |= 0x200;
+        } else {
+            unit->flags &= 0xFDFF;
+        }
+        UNIT_F32(unit, 0x4C0) = unit->value3B4;
+    }
+
+    func_80099A08(unit);
+    func_800A7650(m1);
+    func_800A7650(m2);
+    func_800A82B8((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1] + UNIT_F32(unit, 0x3DC)));
+    func_800A8580(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0] + UNIT_F32(unit, 0x3D8)));
+    func_800A841C(m2, m1, ANGLE_UNITS(unit->value400));
+    func_800A7650(m3);
+    unit->position[1] += UNIT_F32(unit, 0x3EC);
+    func_800A76A0(m3, unit->position);
+    unit->position[1] -= UNIT_F32(unit, 0x3EC);
+    matrixMultiply4x4(m1, m3, (f32 (*)[4])&unit->matrix);
+
+    func_800A7650(m1);
+    func_800A7650(m2);
+    func_800A82B8((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1] + UNIT_F32(unit, 0x3DC)));
+    func_800A8580(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0] + UNIT_F32(unit, 0x3D8)));
+    func_800A841C(m2, m1, ANGLE_UNITS(unit->value3FC));
+    func_800A7650(m3);
+    unit->position[1] += UNIT_F32(unit, 0x3EC);
+    func_800A76A0(m3, unit->position);
+    unit->position[1] -= UNIT_F32(unit, 0x3EC);
+    matrixMultiply4x4(m1, m3, (f32 (*)[4])&unit->savedMatrix);
+
+    UNIT_S32(unit, 0x39C) = 0;
+    UNIT_S32(unit, 0x3A0) = 0;
+    UNIT_S32(unit, 0x3A4) = 0;
+    if (D_80134E68 != 0) {
+        if (input->flagC != 0) {
+            if (unit->value474 != 0) {
+                func_800987D8(unit, &unit->value474, input->valueD, 0);
+            } else {
+                func_800987D8(unit, &unit->value468, input->valueD, 0);
+            }
+        }
+    } else {
+        if (input->flagC != 0) {
+            func_800987D8(unit, &unit->value468, input->valueD, 0);
+        }
+        if ((unit->flags & 0x2000) && (D_801B4AA0 & 3) == 0) {
+            func_800987D8(unit, &unit->value474, 1, 1);
+        }
+        if (input->flagE != 0 && !(unit->flags & 0x2000)) {
+            if (input->valueF != 0) {
+                buttons = controllerReadMirrored(unit->player);
+                record = playerGetRecord(unit->player);
+                if ((buttons->pressed & record->controlFlags[2]) != 0) {
+                    switch (unit->value474) {
+                    case 4:
+                    case 5:
+                    case 11:
+                    case 12:
+                        if (unit->ammo[unit->value474] >= 15) {
+                            unit->flags |= 0x2000;
+                        }
+                        break;
+                    case 13:
+                        if (unit->ammo[unit->value474] >= 6) {
+                            unit->flags |= 0x2000;
+                        }
+                        break;
+                    }
+                }
+            }
+            func_800987D8(unit, &unit->value474, input->valueF, 0);
+        }
+    }
+
+    if (unit->primary != 0 && (D_80135834 == 0 || unitIsState1(unit))) {
+        if (unit->value458 == -1) {
+            unit->value458 = func_800796F0(0x10, 1);
+        }
+        soundSetPitch(unit->value458, (unit->value3B4 + 0.8f) * D_80125F94[unit->kind]);
+        soundSetVolume(unit->value458, 0x3800);
+        if (unit->value3B4 > 0.5) {
+            if (unit->value45C == -1) {
+                unit->value45C = func_800796F0(0x12, 1);
+            }
+            soundSetVolume(unit->value45C, (s16)(s32)((unit->value3B4 - 0.5f) * 2.0f * 28672.0f));
+            soundSetPitch(unit->value45C, D_80125F94[unit->kind]);
+        } else if (unit->value45C != -1) {
+            soundStopSlot(unit->value45C);
+            unit->value45C = -1;
+        }
+    }
+
+    if (unit->value4FC != 0) {
+        if (((s32 *)unit->value4FC)[1] != unit->shieldSerial) {
+            unit->value4FC = 0;
+        } else {
+            probeMotion = unit->value4A4;
+            callback = D_802C3804[((s32 *)unit->value4FC)[2]].callback;
+            if (callback != 0) {
+                callback((struct QueryResult *)unit->value4FC, unit->effect, 5, &probeMotion, 0);
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("span_1000", func_8009BBC0);
+#endif
 
 #ifdef NON_MATCHING
 typedef struct Record8009C8C8A {
@@ -1573,7 +2449,7 @@ block_43:
                             }
                             break;
                         }
-                    } else if ((arg0->value464 == 0) && (D_auto_80072788 < (f64) arg0->value3B4) && (func_800E3470(arg0) != 0)) {
+                    } else if ((arg0->value464 == 0) && (D_auto_80072788 < (f64) arg0->value3B4) && (unitIsState1(arg0) != 0)) {
                         temp_f2_5 = arg0->value3B4;
                         temp_a0 = func_800796F0(0x11, 0);
                         if (temp_f2_5 < D_auto_80072790) {

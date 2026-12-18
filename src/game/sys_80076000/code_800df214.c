@@ -468,7 +468,7 @@ block_29:
             var_s2 = temp_s3;
             do {
                 temp_v0_9 = unitGetRecord((*(s16 *)((u8 *)(var_s2) + 8)));
-                if ((temp_v0_9->visible != 0) && (temp_v0_9 != temp_s4) && !(temp_v0_9->flags & 4) && (func_800E3470(temp_v0_9) == 0)) {
+                if ((temp_v0_9->visible != 0) && (temp_v0_9 != temp_s4) && !(temp_v0_9->flags & 4) && (unitIsState1(temp_v0_9) == 0)) {
                     *(u8 *)(temp_s5_2 + temp_v0_9->slot) = 0;
                 }
                 var_s1 += 1;
@@ -691,7 +691,7 @@ INCLUDE_ASM("span_1000", func_800E0870);
 
 #include "game/ai_commands.h"
 
-u8 *func_800E0954(u32 size) {
+u8 *meshArenaAllocate(u32 size) {
     u8 *cursor = D_80135834->section04;
 
     cursor += (u32)cursor & 7;
@@ -704,7 +704,7 @@ void func_800E097C(s32 arg0) {
     D_80135834->unk20 = arg0;
 }
 
-void func_800E098C(u16 index) {
+void meshCornerClear(u16 index) {
     MeshCorner *corner = &D_80135834->corners[index];
     corner->vertex = 0;
     corner->neighbor = 0;

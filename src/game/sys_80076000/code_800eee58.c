@@ -62,7 +62,7 @@ s32 func_800EF020(Vec3f *position, Vec3f *velocity) {
     effect->position.x = position->x;
     effect->position.y = position->y;
     effect->position.z = position->z;
-    effect->angle = func_800F38F4();
+    effect->angle = randomNext();
     if (effect->angle & 1) {
         effect->spin = -100;
     } else {
@@ -93,12 +93,12 @@ s32 func_800EF16C(s32 position, s32 index, s32 stage) {
     speed = D_80074BF4;
     effect->index = index;
     effect->velocity.x = func_800F3880(speed);
-    if (func_800F38F4() & 1) {
+    if (randomNext() & 1) {
         effect->velocity.x = -effect->velocity.x;
     }
     effect->velocity.y = func_800F3880(D_auto_80074BF8) + D_auto_80074BFC;
     effect->velocity.z = func_800F3880(speed);
-    if (func_800F38F4() & 1) {
+    if (randomNext() & 1) {
         effect->velocity.z = -effect->velocity.z;
     }
     effect->gravity = D_auto_80074C00;
@@ -110,7 +110,7 @@ s32 func_800EF16C(s32 position, s32 index, s32 stage) {
     effect->position.x = ((Vec3f *)position)->x;
     effect->position.y = ((Vec3f *)position)->y;
     effect->position.z = ((Vec3f *)position)->z;
-    effect->angle = func_800F38F4();
+    effect->angle = randomNext();
     if (effect->angle & 1) {
         effect->spin = -2000;
     } else {

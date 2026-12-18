@@ -128,18 +128,18 @@ void func_800D20E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     s32 var_s2;
 
     temp_fp = func_800D1F20(arg0, arg6, arg7, arg5, arg8, &local.sp20, &local.sp24);
-    func_8010555C(0xFA, 0x1E, 0x1E, 0xFF);
+    textSetColor(0xFA, 0x1E, 0x1E, 0xFF);
     func_80102050(0x1C, 0x17, 1, 1);
     func_8010316C();
     func_801054C0(8);
-    func_8010555C(0xFF, 0, 0, 0xFF);
+    textSetColor(0xFF, 0, 0, 0xFF);
     func_8010698C((Unknown800AB128 **) &D_8037A174);
-    func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
+    textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
     func_801054E0(4);
     if (arg9 != 0) {
         func_800DD310(arg10, (arg6 + arg7) - 1, arg1 + arg5, arg11, (s32) D_80134E64, &local.sp28);
         formatString(&local.sp38, D_80073C80, &local.sp28);
-        func_8010552C(0, 0xBE);
+        textSetPosition(0, 0xBE);
         func_80105A50(&D_8037A174, &local.sp38, 0, 0x140);
     }
     switch (temp_fp) {
@@ -147,12 +147,12 @@ void func_800D20E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
         if (local.sp20 != 0) {
             func_800796F0(0x26, 0);
         }
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x3A);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x3A);
         textDrawString((s32 *) &D_8037A174, &D_80073C8C);
         if (local.sp24 >= 0x10) {
-            func_8010555C(0xFF, 0xFF, 0, 0xFF);
-            func_8010552C(0x10C, 0x3A);
+            textSetColor(0xFF, 0xFF, 0, 0xFF);
+            textSetPosition(0x10C, 0x3A);
             var_a3 = arg1;
             var_a2 = arg1 >> 0x1F;
 block_12:
@@ -165,18 +165,18 @@ block_12:
         if (local.sp20 != 0) {
             func_800796F0(0x26, 0);
         }
-        func_8010555C(0xFF, 0xFF, 0, 0xFF);
-        func_8010552C(0x10C, 0x3A);
+        textSetColor(0xFF, 0xFF, 0, 0xFF);
+        textSetPosition(0x10C, 0x3A);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg1 >> 0x1F)) << 32) | (u32)(arg1)));
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x3A);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x3A);
         textDrawString((s32 *) &D_8037A174, &D_80073C8C);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x46);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x46);
         textDrawString((s32 *) &D_8037A174, &D_80073C94);
         if (local.sp24 >= 0x10) {
-            func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-            func_8010552C(0x10C, 0x46);
+            textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+            textSetPosition(0x10C, 0x46);
             var_a3 = arg2;
             var_a2 = arg2 >> 0x1F;
             goto block_12;
@@ -186,28 +186,28 @@ block_12:
         if (local.sp20 != 0) {
             func_800796F0(0x26, 0);
         }
-        func_8010555C(0xFF, 0xFF, 0, 0xFF);
-        func_8010552C(0x10C, 0x3A);
+        textSetColor(0xFF, 0xFF, 0, 0xFF);
+        textSetPosition(0x10C, 0x3A);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg1 >> 0x1F)) << 32) | (u32)(arg1)));
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x3A);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x3A);
         textDrawString((s32 *) &D_8037A174, &D_80073C8C);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x10C, 0x46);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x10C, 0x46);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg2 >> 0x1F)) << 32) | (u32)(arg2)));
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x46);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x46);
         textDrawString((s32 *) &D_8037A174, &D_80073C94);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x52);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x52);
         textDrawString((s32 *) &D_8037A174, &D_80073C9C);
         if (local.sp24 >= 0x10) {
             formatString(&local.sp28, D_80073D14, ((arg4 / 30) % 60) + 0x64);
             formatString(&local.sp30, D_80073D18, (arg4 / 30) / 60, &local.sp29);
-            func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
+            textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
             var_a1 = 0x52;
 block_21:
-            func_8010552C(0xEC, var_a1);
+            textSetPosition(0xEC, var_a1);
             func_80105750((void **) &D_8037A174, &local.sp30);
             return;
         }
@@ -216,33 +216,33 @@ block_21:
         if (local.sp20 != 0) {
             func_800796F0(0x26, 0);
         }
-        func_8010555C(0xFF, 0xFF, 0, 0xFF);
-        func_8010552C(0x10C, 0x3A);
+        textSetColor(0xFF, 0xFF, 0, 0xFF);
+        textSetPosition(0x10C, 0x3A);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg1 >> 0x1F)) << 32) | (u32)(arg1)));
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x3A);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x3A);
         textDrawString((s32 *) &D_8037A174, &D_80073C8C);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x10C, 0x46);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x10C, 0x46);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg2 >> 0x1F)) << 32) | (u32)(arg2)));
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x46);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x46);
         textDrawString((s32 *) &D_8037A174, &D_80073C94);
         formatString(&local.sp28, D_80073D14, ((arg4 / 30) % 60) + 0x64);
         formatString(&local.sp30, D_80073D18, (arg4 / 30) / 60, &local.sp29);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0xEC, 0x52);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0xEC, 0x52);
         func_80105750((void **) &D_8037A174, &local.sp30);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x52);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x52);
         textDrawString((s32 *) &D_8037A174, &D_80073C9C);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x5E);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x5E);
         textDrawString((s32 *) &D_8037A174, &D_80073D08);
         if (local.sp24 >= 0x10) {
             formatString(&local.sp28, D_80073D14, ((arg3 / 30) % 60) + 0x64);
             formatString(&local.sp30, D_80073D18, (arg3 / 30) / 60, &local.sp29);
-            func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
+            textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
             var_a1 = 0x5E;
             goto block_21;
         }
@@ -257,74 +257,74 @@ block_21:
                 func_800796F0(0x1C, 0);
             }
         }
-        func_8010555C(0xFF, 0xFF, 0, 0xFF);
-        func_8010552C(0x10C, 0x3A);
+        textSetColor(0xFF, 0xFF, 0, 0xFF);
+        textSetPosition(0x10C, 0x3A);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((var_s2 >> 0x1F)) << 32) | (u32)(var_s2)));
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x3A);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x3A);
         textDrawString((s32 *) &D_8037A174, &D_80073C8C);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x10C, 0x46);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x10C, 0x46);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg2 >> 0x1F)) << 32) | (u32)(arg2)));
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x46);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x46);
         textDrawString((s32 *) &D_8037A174, &D_80073C94);
         formatString(&local.sp58, D_80073D14, ((arg4 / 30) % 60) + 0x64);
         formatString(&local.sp60, D_80073D18, (arg4 / 30) / 60, &local.sp59);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0xEC, 0x52);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0xEC, 0x52);
         func_80105750((void **) &D_8037A174, &local.sp60);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x52);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x52);
         textDrawString((s32 *) &D_8037A174, &D_80073C9C);
         formatString(&local.sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg3 / 30) / 60, &local.sp49);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0xEC, 0x5E);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0xEC, 0x5E);
         func_80105750((void **) &D_8037A174, &local.sp50);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x5E);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x5E);
         textDrawString((s32 *) &D_8037A174, &D_80073D08);
         formatString(&local.sp28, &D_80073D34, arg5 - (var_s2 - arg1));
-        func_8010555C(0, 0xFF, 0, 0xFF);
-        func_8010552C(0x2E, 0x76);
+        textSetColor(0, 0xFF, 0, 0xFF);
+        textSetPosition(0x2E, 0x76);
         textDrawString((s32 *) &D_8037A174, &local.sp28);
         return;
     case 6:
         temp_s0 = arg1 + arg5;
-        func_8010555C(0xFF, 0xFF, 0, 0xFF);
-        func_8010552C(0x10C, 0x3A);
+        textSetColor(0xFF, 0xFF, 0, 0xFF);
+        textSetPosition(0x10C, 0x3A);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((temp_s0 >> 0x1F)) << 32) | (u32)(temp_s0)));
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x3A);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x3A);
         textDrawString((s32 *) &D_8037A174, &D_80073C8C);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x10C, 0x46);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x10C, 0x46);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg2 >> 0x1F)) << 32) | (u32)(arg2)));
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x46);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x46);
         textDrawString((s32 *) &D_8037A174, &D_80073C94);
         formatString(&local.sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg4 / 30) / 60, &local.sp49);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0xEC, 0x52);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0xEC, 0x52);
         func_80105750((void **) &D_8037A174, &local.sp50);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x52);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x52);
         textDrawString((s32 *) &D_8037A174, &D_80073C9C);
         formatString(&local.sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg3 / 30) / 60, &local.sp49);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0xEC, 0x5E);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0xEC, 0x5E);
         func_80105750((void **) &D_8037A174, &local.sp50);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x5E);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x5E);
         textDrawString((s32 *) &D_8037A174, &D_80073D08);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x6A);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x6A);
         textDrawString((s32 *) &D_8037A174, &D_80073CA8);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x10C, 0x6A);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x10C, 0x6A);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg6 >> 0x1F)) << 32) | (u32)(arg6)));
         var_s0 = local.sp24 / 6;
         if (arg6 < var_s0) {
@@ -344,44 +344,44 @@ block_54:
         break;
     case 7:
         temp_s0_2 = arg1 + arg5;
-        func_8010555C(0xFF, 0xFF, 0, 0xFF);
-        func_8010552C(0x10C, 0x3A);
+        textSetColor(0xFF, 0xFF, 0, 0xFF);
+        textSetPosition(0x10C, 0x3A);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((temp_s0_2 >> 0x1F)) << 32) | (u32)(temp_s0_2)));
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x3A);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x3A);
         textDrawString((s32 *) &D_8037A174, &D_80073C8C);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x10C, 0x46);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x10C, 0x46);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg2 >> 0x1F)) << 32) | (u32)(arg2)));
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x46);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x46);
         textDrawString((s32 *) &D_8037A174, &D_80073C94);
         formatString(&local.sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg4 / 30) / 60, &local.sp49);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0xEC, 0x52);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0xEC, 0x52);
         func_80105750((void **) &D_8037A174, &local.sp50);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x52);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x52);
         textDrawString((s32 *) &D_8037A174, &D_80073C9C);
         formatString(&local.sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg3 / 30) / 60, &local.sp49);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0xEC, 0x5E);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0xEC, 0x5E);
         func_80105750((void **) &D_8037A174, &local.sp50);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x5E);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x5E);
         textDrawString((s32 *) &D_8037A174, &D_80073D08);
         if (arg7 != 0) {
-            func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-            func_8010552C(0x2E, 0x6A);
+            textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+            textSetPosition(0x2E, 0x6A);
             textDrawString((s32 *) &D_8037A174, &D_80073CC8);
-            func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-            func_8010552C(0x10C, 0x6A);
+            textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+            textSetPosition(0x10C, 0x6A);
             func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg7 >> 0x1F)) << 32) | (u32)(arg7)));
         } else {
-            func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-            func_8010552C(0x2E, 0x6A);
+            textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+            textSetPosition(0x2E, 0x6A);
             textDrawString((s32 *) &D_8037A174, &D_80073CDC);
         }
         var_s0_2 = local.sp24 / 40;
@@ -394,44 +394,44 @@ block_54:
         goto block_54;
     case 8:
         temp_s0_3 = arg1 + arg5;
-        func_8010555C(0xFF, 0xFF, 0, 0xFF);
-        func_8010552C(0x10C, 0x3A);
+        textSetColor(0xFF, 0xFF, 0, 0xFF);
+        textSetPosition(0x10C, 0x3A);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((temp_s0_3 >> 0x1F)) << 32) | (u32)(temp_s0_3)));
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x3A);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x3A);
         textDrawString((s32 *) &D_8037A174, &D_80073C8C);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x10C, 0x46);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x10C, 0x46);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg2 >> 0x1F)) << 32) | (u32)(arg2)));
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x46);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x46);
         textDrawString((s32 *) &D_8037A174, &D_80073C94);
         formatString(&local.sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg4 / 30) / 60, &local.sp49);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0xEC, 0x52);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0xEC, 0x52);
         func_80105750((void **) &D_8037A174, &local.sp50);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x52);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x52);
         textDrawString((s32 *) &D_8037A174, &D_80073C9C);
         formatString(&local.sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg3 / 30) / 60, &local.sp49);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0xEC, 0x5E);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0xEC, 0x5E);
         func_80105750((void **) &D_8037A174, &local.sp50);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x5E);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x5E);
         textDrawString((s32 *) &D_8037A174, &D_80073D08);
         if (arg8 != 0) {
-            func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-            func_8010552C(0x2E, 0x6A);
+            textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+            textSetPosition(0x2E, 0x6A);
             textDrawString((s32 *) &D_8037A174, &D_80073CEC);
-            func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-            func_8010552C(0x10C, 0x6A);
+            textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+            textSetPosition(0x10C, 0x6A);
             func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg8 >> 0x1F)) << 32) | (u32)(arg8)));
         } else {
-            func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-            func_8010552C(0x2E, 0x6A);
+            textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+            textSetPosition(0x2E, 0x6A);
             textDrawString((s32 *) &D_8037A174, &D_80073CF8);
         }
         var_s0_3 = local.sp24 / 40;
@@ -444,40 +444,40 @@ block_54:
         goto block_54;
     case 9:
         temp_s0_4 = arg1 + arg5;
-        func_8010555C(0xFF, 0xFF, 0, 0xFF);
-        func_8010552C(0x10C, 0x3A);
+        textSetColor(0xFF, 0xFF, 0, 0xFF);
+        textSetPosition(0x10C, 0x3A);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((temp_s0_4 >> 0x1F)) << 32) | (u32)(temp_s0_4)));
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x3A);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x3A);
         textDrawString((s32 *) &D_8037A174, &D_80073C8C);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x10C, 0x46);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x10C, 0x46);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((arg2 >> 0x1F)) << 32) | (u32)(arg2)));
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x46);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x46);
         textDrawString((s32 *) &D_8037A174, &D_80073C94);
         formatString(&local.sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg4 / 30) / 60, &local.sp49);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0xEC, 0x52);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0xEC, 0x52);
         func_80105750((void **) &D_8037A174, &local.sp50);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x52);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x52);
         textDrawString((s32 *) &D_8037A174, &D_80073C9C);
         formatString(&local.sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
         formatString(&local.sp50, D_80073D18, (arg3 / 30) / 60, &local.sp49);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0xEC, 0x5E);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0xEC, 0x5E);
         func_80105750((void **) &D_8037A174, &local.sp50);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x5E);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x5E);
         textDrawString((s32 *) &D_8037A174, &D_80073D08);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x2E, 0x6A);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x2E, 0x6A);
         textDrawString((s32 *) &D_8037A174, &D_80073CBC);
         var_s0 = (arg6 + arg7) - arg8;
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8010552C(0x10C, 0x6A);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetPosition(0x10C, 0x6A);
         func_80105688((void **) &D_8037A174, (s64)(((u64)(u32)((var_s0 >> 0x1F)) << 32) | (u32)(var_s0)));
         goto block_53;
     }
@@ -493,15 +493,15 @@ void func_800D39A4(s32 level, s32 value)
 {
     char buffer[64];
 
-    func_8010555C(0xFA, 0x1E, 0x1E, 0xFF);
+    textSetColor(0xFA, 0x1E, 0x1E, 0xFF);
     func_8010698C(&D_8037A174);
     func_801054E0(2);
     formatString(buffer, D_80073D70, value);
-    func_8010552C(0x49, 0x50);
+    textSetPosition(0x49, 0x50);
     func_80105A50(&D_8037A174, buffer, 0, 0x140);
-    func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
+    textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
     if (level >= 0x2E) {
-        func_8010552C(0x2E, 0x6E);
+        textSetPosition(0x2E, 0x6E);
         func_80105A50(&D_8037A174, D_80073D84, 0, 0x140);
     }
 }
@@ -534,20 +534,20 @@ void func_800D3B2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     char value[16];
     char line[32];
 
-    func_8010555C(0xFA, 0x1E, 0x1E, 0xFF);
+    textSetColor(0xFA, 0x1E, 0x1E, 0xFF);
     func_80102050(0x1C, 0x17, 0, 1);
     func_8010316C();
-    func_8010555C(0xFF, 0, 0, 0xFF);
+    textSetColor(0xFF, 0, 0, 0xFF);
     func_8010698C(&D_8037A174);
     func_801054E0(2);
     formatString(title, D_80073D90);
-    func_8010552C(0x49, 0x1E);
+    textSetPosition(0x49, 0x1E);
     func_80105A50(&D_8037A174, title, 0, 0x140);
-    func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
+    textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
     func_801054E0(4);
     func_800DD310(arg0, arg1, arg2, arg3, D_80134E64, value);
     formatString(line, D_80073C80, value);
-    func_8010552C(0, 0xBE);
+    textSetPosition(0, 0xBE);
     func_80105A50(&D_8037A174, line, 0, 0x140);
 }
 #include "game/sys_80076000.h"
@@ -556,7 +556,7 @@ void func_800D3C84(s32 value)
 {
     char text[32];
     formatString(text, D_80073D9C, value);
-    func_8010552C(0, 0x3E);
+    textSetPosition(0, 0x3E);
     func_80105A50(&D_8037A174, text, 0, 0x140);
 }
 
@@ -564,6 +564,6 @@ void func_800D3C84(s32 value)
 #include "game/sys_80076000.h"
 
 void func_800D3CD4(void) {
-    func_8010552C(0x2E, 0x56);
+    textSetPosition(0x2E, 0x56);
     textDrawString(&D_8037A174, &D_80073DB0);
 }

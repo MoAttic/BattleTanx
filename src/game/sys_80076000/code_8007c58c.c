@@ -136,7 +136,7 @@ s32 cartCommandString202(s32);
 s32 cartCommandString303(s32, s32);
 s32 cartCommand404(s32);
 s32 cartCommand707(s32, s32, s32);
-u32 func_8011D3DC(s8 *);
+u32 audioStringLength(s8 *);
 #include "game/team_settings.h"
 
 s32 debugDumpTeamSettings(s32 arg1) {
@@ -162,7 +162,7 @@ s32 debugDumpTeamSettings(s32 arg1) {
     var_v0 = 0;
     if (var_s1 > 0) {
         formatString(sp10, &D_800711DC, func_800863F4((u32) temp_s4->unk4));
-        cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+        cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
         if ((D_80134E58 == 1) && (D_80134E5C == 0)) {
             var_a1 = &D_800711E8;
         } else {
@@ -170,38 +170,38 @@ s32 debugDumpTeamSettings(s32 arg1) {
         }
         var_s3 = 0;
         formatString(sp10, var_a1);
-        cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+        cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
         if ((*(s32 *)((u8 *)(temp_s4) + 0x1D0)) > 0) {
             do {
                 temp_s2 = playerGetRecord(var_s3 & 0xFFFF);
                 formatString(sp10, &D_80071204, var_s3 + 1);
-                cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+                cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
                 formatString(sp10, &D_auto_80071210, (f64) temp_s2->aggressivenessTuning);
-                cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+                cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
                 formatString(sp10, &D_80071228, (f64) temp_s2->intelligenceTuning);
-                cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+                cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
                 formatString(sp10, &D_auto_8007123C, (f64) temp_s2->offense);
-                cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+                cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
                 formatString(sp10, &D_8007124C, (f64) temp_s2->defense);
-                cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+                cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
                 formatString(sp10, &D_8007125C, (f64) temp_s2->aiSpeed);
-                cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+                cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
                 formatString(sp10, &D_80071274, (f64) temp_s2->aiFireRate);
-                cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+                cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
                 formatString(sp10, &D_auto_80071288, (f64) temp_s2->railFireRate);
-                cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+                cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
                 formatString(sp10, &D_800712AC, (f64) temp_s2->offRailFireRate);
-                cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+                cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
                 formatString(sp10, &D_800712D0, (f64) temp_s2->railSpeedTuning);
-                cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+                cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
                 formatString(sp10, &D_800712F8, (f64) temp_s2->resurrection);
-                cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+                cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
                 var_s0 = 0;
 loop_10:
                 temp_a3 = (*(s16 *)((u8 *)(&temp_s2->unitIds[var_s0]) + 0x340));
                 var_s0 += 1;
                 formatString(sp10, &D_auto_80071310, var_s0, temp_a3);
-                cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+                cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
                 if (var_s0 < 4) {
                     goto loop_10;
                 }
@@ -210,7 +210,7 @@ loop_12:
                 temp_a3_2 = (*(s16 *)((u8 *)(&temp_s2->unitIds[var_s0_2]) + 0x338));
                 var_s0_2 += 1;
                 formatString(sp10, &D_auto_80071328, var_s0_2, temp_a3_2);
-                cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+                cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
                 if (var_s0_2 < 4) {
                     goto loop_12;
                 }
@@ -218,7 +218,7 @@ loop_12:
             } while (var_s3 < (*(s32 *)((u8 *)(temp_s4) + 0x1D0)));
         }
         formatString(sp10, &D_80071340);
-        cartWriteViaCommand(var_s1, (u32) sp10, func_8011D3DC(sp10));
+        cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
         cartCommand404(var_s1);
         var_v0 = 1;
     }

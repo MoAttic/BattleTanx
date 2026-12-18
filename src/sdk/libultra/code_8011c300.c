@@ -2,7 +2,7 @@
 
 #include "shared/bt_span_1000_code_8011c2b0.h"
 #include <ultra64.h>
-#include "game/sys_8011C210.h"
+#include "game/sys_8011c210.h"
 
 int func_8011C300(SlotTable *owner) {
     Slot *slots;

@@ -82,16 +82,16 @@ s32 func_800E7168(struct ResetState *context, s32 action) {
                     if (action != 2) {
 
                     } else {
-                        var_v0_2 = (*(u8 *)((u8 *)(func_8007AAF4()) + 0x216));
+                        var_v0_2 = (*(u8 *)((u8 *)(gameGetCurrentState()) + 0x216));
                     }
                 } else {
                     var_v0_2 = 0;
                     if (action == 8) {
-                        var_v0_2 = (*(u8 *)((u8 *)(func_8007AAF4()) + 0x214));
+                        var_v0_2 = (*(u8 *)((u8 *)(gameGetCurrentState()) + 0x214));
                     }
                 }
             } else {
-                var_v0_2 = (*(u8 *)((u8 *)(func_8007AAF4()) + 0x215));
+                var_v0_2 = (*(u8 *)((u8 *)(gameGetCurrentState()) + 0x215));
             }
             var_f20 = (f32) var_v0_2 / D_800746E0;
             break;

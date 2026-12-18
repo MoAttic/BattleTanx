@@ -282,7 +282,7 @@ void func_800E30F8(void *arg0, void *arg1) {
         point[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
         func_800E1D40(arg0, arg0 + 0x9C, point);
         if ((*(u16 *)((u8 *)(arg0) + 0x14)) & 4) {
-            func_800E95A8((*(s32 *)((u8 *)(arg0) + 0x368)));
+            aiScoreElapsedSince((*(s32 *)((u8 *)(arg0) + 0x368)));
             temp_v0 = (*(u32 *)((u8 *)(arg0) + 0xB4));
             if (temp_v0 != 0) {
                 if (temp_v0 < 5U) {
@@ -368,7 +368,7 @@ block_36:
                 var_s2 = 1;
             }
             if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 2) {
-                func_800E95A8((*(s32 *)((u8 *)(arg0) + 0x368)));
+                aiScoreElapsedSince((*(s32 *)((u8 *)(arg0) + 0x368)));
                 temp_v0_4 = (*(u32 *)((u8 *)(arg0) + 0xB4));
                 if (temp_v0_4 != 0) {
                     if (temp_v0_4 < 5U) {
@@ -379,7 +379,7 @@ block_36:
                     goto block_51;
                 }
             } else {
-                func_800E95A8((*(s32 *)((u8 *)(arg0) + 0x368)));
+                aiScoreElapsedSince((*(s32 *)((u8 *)(arg0) + 0x368)));
                 temp_v0_5 = (*(u32 *)((u8 *)(arg0) + 0xB4));
                 if (temp_v0_5 != 0) {
                     if (temp_v0_5 < 5U) {
@@ -411,11 +411,11 @@ INCLUDE_ASM("span_1000", func_800E30F8);
 
               /* size 0x0 */
 
-s32 func_800E3460(const CombatUnit *unit) {
+s32 unitIsState2(const CombatUnit *unit) {
     return unit->value350 == 2;
 }
 
-int func_800E3470(CombatUnit *unit) {
+int unitIsState1(CombatUnit *unit) {
     return unit->value350 == 1;
 }
 
@@ -424,14 +424,14 @@ struct Unknown800E349C;
 
 
 /* Two neighbouring resets that share one interval.
- * func_800E3480 clears the two words at the start of the record; func_800E348C clears
+ * selectionClear clears the two words at the start of the record; func_800E348C clears
  * the halfword at 0x344 and the bytes at 0x348 and 0x34A of a much larger one.
  * sw fixes the first pair as words, sh fixes 0x344 as a halfword and sb fixes 0x348
  * and 0x34A as single bytes. */
 
 
 
-void func_800E3480(int *p) {
+void selectionClear(int *p) {
     p[0] = 0;
     p[1] = 0;
 }
@@ -523,7 +523,7 @@ void func_800E35CC(TargetSelection *selection) {
     selection->target = NULL;
     selection->mode = 11;
 }
-void func_800E35F0(TargetSelection *selection, s32 unused, f32 x, f32 z) {
+void selectionSetPoint(TargetSelection *selection, s32 unused, f32 x, f32 z) {
     selection->target = &selection->point.z;
     selection->point.x = x;
     selection->point.z = z;
@@ -741,7 +741,7 @@ s32 func_800E3980(void *arg0, s16 arg1, u16 arg2, s32 arg3) {
     return (s32) var_v0;
 }
 
-void func_800E3A38(Unknown800E3A38 *command, f32 *first, f32 *second)
+void selectionSetSegment(Unknown800E3A38 *command, f32 *first, f32 *second)
 {
     command->value0C = first[1];
     command->value08 = first[0];

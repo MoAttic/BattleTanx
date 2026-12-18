@@ -7,7 +7,7 @@
 #include "game/sys_80076000.h"
 
 
-void func_800F3A14(s32 arg0) {
+void randomSetSeed(s32 arg0) {
     D_80139610 = arg0;
 }
 

@@ -1,7 +1,7 @@
 #include "sdk/sequence_next_event.h"
 #include "sdk/sequence_events.h"
 #include "game/mapped_calls.h"
-#include "game/sys_8011C210.h"
+#include "game/sys_8011c210.h"
 #include "shared/bt_span_1000_code_80119530.h"
 
 void sequencePostNextEvent(ALSeqPlayer *player) {

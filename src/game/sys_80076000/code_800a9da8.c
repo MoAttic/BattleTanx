@@ -4,7 +4,7 @@
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007eba0.h"
 #include "shared/bt_gfx.h"
-void func_800A9DA8(u8 color[4])
+void frameOverlaySetPrimColor(u8 color[4])
 {
     FrameState *frame = frameGetState();
     Gfx *command = frame->overlay;
@@ -12,7 +12,7 @@ void func_800A9DA8(u8 color[4])
     gDPSetPrimColor(command, 0, 0, color[0], color[1], color[2], color[3]);
 }
 
-void func_800A9E10(u8 color[4])
+void frameSetEnvColor(u8 color[4])
 {
     Gfx **list = frameGetState();
     Gfx *command = *list;
@@ -20,7 +20,7 @@ void func_800A9E10(u8 color[4])
     gDPSetEnvColor(command, color[0], color[1], color[2], color[3]);
 }
 
-void func_800A9E78(u8 *color)
+void frameOverlaySetBlendColor(u8 *color)
 {
     FrameState *frame = frameGetState();
     Gfx *command = frame->overlay;

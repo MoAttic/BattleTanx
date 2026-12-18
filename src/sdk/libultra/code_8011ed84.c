@@ -262,7 +262,7 @@ loop_1:
                 break;
             case 0:
                 (*(s32 *)((u8 *)((*(s32 *)((u8 *)(temp_v1) + 0xC))) + 0xD8)) = 0;
-                func_8011DC60(audioSynthDriver, *(struct ListNode **)((u8 *)temp_v1 + 0xC));
+                audioVoiceMoveToLameList(audioSynthDriver, *(struct ListNode **)((u8 *)temp_v1 + 0xC));
                 break;
             default:
                 spA4 = func_8011EF54(arg0, &sp8E, &sp9E, sp60, arg3, spA4);
@@ -278,7 +278,7 @@ loop_1:
             if (temp_t9_4 == NULL) {
                 (*(s32 *)((u8 *)(arg0) + 0x40)) = 0;
             }
-            func_8011DCF8(temp_a0_3);
+            updatePoolFree(temp_a0_3);
             if ((*(s32 *)((u8 *)(spA0) + 0x3C)) != 0) {
                 goto loop_1;
             }

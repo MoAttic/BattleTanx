@@ -296,9 +296,9 @@ loop_2:
         }
     }
     func_8010698C((Unknown800AB128 **) &D_803276D4);
-    func_8010555C(0xFF, 0xAA, 0, 0xFF);
+    textSetColor(0xFF, 0xAA, 0, 0xFF);
     func_801054E0(3);
-    func_8010552C(0xDF, 0x87);
+    textSetPosition(0xDF, 0x87);
     temp_v1_3 = *(s32 *)((u8 *)&D_auto_801355F4 + (D_8013566C * 4));
     switch (temp_v1_3) {
     case 0:
@@ -314,7 +314,7 @@ block_26:
         goto block_26;
     }
     func_801054E0(3);
-    func_8010552C(0x22, 0x42);
+    textSetPosition(0x22, 0x42);
     var_s2_3 = 0;
     textDrawString((s32 *) &D_803276D4, *(s32 *)((u8 *)&D_801354EC + (D_8013566C * 4)));
     temp_v0_10 = D_803276D4;
@@ -362,9 +362,9 @@ block_26:
         } while (var_s2_3 < D_80328410);
     }
     func_8010698C((Unknown800AB128 **) &D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     func_801054E0(3);
-    func_8010552C(0x31, 0xCE);
+    textSetPosition(0x31, 0xCE);
     textDrawString((s32 *) &D_803276D4, &D_80074148);
     sp44 = func_800AB95C(0U);
     if (D_80327614 != 0) {
@@ -456,15 +456,15 @@ block_26:
         D_803276D4 = temp_v0_15 + 6;
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x54, 0x92, 9, 9, 0, 0, temp_f20_4, temp_f20_4);
         func_8010698C((Unknown800AB128 **) &D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0x14, 0xA0);
+        textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         func_801054E0(3);
-        func_8010552C(0x67, 0x56);
+        textSetPosition(0x67, 0x56);
         textDrawString((s32 *) &D_803276D4, &D_80074150);
-        func_8010552C(0x67, 0x65);
+        textSetPosition(0x67, 0x65);
         textDrawString((s32 *) &D_803276D4, &D_auto_80074164);
-        func_8010552C(0x67, 0x74);
+        textSetPosition(0x67, 0x74);
         textDrawString((s32 *) &D_803276D4, &D_auto_80074174);
-        func_8010552C(0x67, 0x92);
+        textSetPosition(0x67, 0x92);
         textDrawString((s32 *) &D_803276D4, &D_8007417C);
     }
     temp_v0_16 = D_803276D4;
@@ -919,8 +919,8 @@ void func_800DAE30(s32 index) {
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x1C))] + 0x200, 2, 1, 0xF6, 5, 0x20, 0x20, D_auto_803275F8 + 0x25, 0x8A, 0xF6, 5, 0, 0, temp_f20, temp_f20);
     func_8010698C((Unknown800AB128 **) &D_803276D4);
     func_801054E0(2);
-    func_80105544(temp_f20, temp_f20);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetScale(temp_f20, temp_f20);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     var_v1 = D_80135680;
     do {
         var_s1 = 0;
@@ -942,7 +942,7 @@ block_7:
         }
         var_s0 += 0x15;
         var_s1 += 1;
-        func_8010552C(var_v0 + D_auto_803275F8, var_s7);
+        textSetPosition(var_v0 + D_auto_803275F8, var_s7);
         temp_a1 = *var_s2;
         var_s2 += 1;
         func_80106010(&D_803276D4, temp_a1);
@@ -961,7 +961,7 @@ block_7:
     if (D_80328428 > 0) {
         var_s0_2 = 0x28;
         do {
-            func_8010552C(temp_s1 + var_s0_2 + D_auto_803275F8, 0x92);
+            textSetPosition(temp_s1 + var_s0_2 + D_auto_803275F8, 0x92);
             var_s0_2 += 0x15;
             func_80106010(&D_803276D4, D_80328430[var_fp_2]);
             var_fp_2 += 1;
@@ -969,9 +969,9 @@ block_7:
     }
     func_801054E0(3);
     if ((D_80328424 == 2) && (D_80328420 == 0)) {
-        func_8010555C(0xFF, 0x96, 0, 0xFF);
+        textSetColor(0xFF, 0x96, 0, 0xFF);
     }
-    func_8010552C(D_auto_803275F8 + 0xA9, 0x7D);
+    textSetPosition(D_auto_803275F8 + 0xA9, 0x7D);
     textDrawString((s32 *) &D_803276D4, &D_80074268);
     var_a0 = 0xC8;
     if (D_80328424 == 2) {
@@ -988,17 +988,17 @@ block_7:
 block_20:
         var_a2 = 0xC8;
     }
-    func_8010555C(var_a0, var_a1, var_a2, 0xFF);
-    func_8010552C(D_auto_803275F8 + 0xE6, 0x7D);
+    textSetColor(var_a0, var_a1, var_a2, 0xFF);
+    textSetPosition(D_auto_803275F8 + 0xE6, 0x7D);
     textDrawString((s32 *) &D_803276D4, &D_80074270);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     if (D_80328440 != -1) {
-        func_8010552C(D_auto_803275F8 + 0x96, 0xA9);
+        textSetPosition(D_auto_803275F8 + 0x96, 0xA9);
         textDrawString((s32 *) &D_803276D4, *(s32 *)((u8 *)&D_auto_80135724 + (D_80328440 * 4)));
     }
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     func_801054E0(3);
-    func_8010552C(D_auto_803275F8 + 0xFB, 0xD1);
+    textSetPosition(D_auto_803275F8 + 0xFB, 0xD1);
     textDrawString((s32 *) &D_803276D4, &D_80074278);
     sp44 = func_800AB95C(0U);
     if (D_80327614 != 0) {
@@ -1130,17 +1130,17 @@ block_20:
         D_803276D4 = temp_v0_18 + 6;
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x54, 0xA1, 9, 9, 0, 0, temp_f20_2, temp_f20_2);
         func_8010698C((Unknown800AB128 **) &D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0x14, 0xA0);
+        textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         func_801054E0(3);
-        func_8010552C(0x67, 0x56);
+        textSetPosition(0x67, 0x56);
         textDrawString((s32 *) &D_803276D4, &D_80074280);
-        func_8010552C(0x67, 0x65);
+        textSetPosition(0x67, 0x65);
         textDrawString((s32 *) &D_803276D4, &D_80074294);
-        func_8010552C(0x67, 0x74);
+        textSetPosition(0x67, 0x74);
         textDrawString((s32 *) &D_803276D4, &D_800742AC);
-        func_8010552C(0x67, 0x83);
+        textSetPosition(0x67, 0x83);
         textDrawString((s32 *) &D_803276D4, &D_auto_800742BC);
-        func_8010552C(0x67, 0xA1);
+        textSetPosition(0x67, 0xA1);
         textDrawString((s32 *) &D_803276D4, &D_800742C4);
     }
     temp_v0_19 = D_803276D4;
@@ -1402,7 +1402,7 @@ s32 func_800DD0DC(u8 *password, s32 *outValue) {
     if (!password) {
         return -1;
     }
-    found = func_8011D3DC(password);
+    found = audioStringLength(password);
     if ((u32)found >= 10U) {
         for (i = 0; i < 10; i++) {
             found = 0;
@@ -1524,7 +1524,7 @@ static inline s32 decodePassword(unsigned char *password, u32 *outValue)
     if (password == 0) {
         return -1;
     }
-    if ((u32)func_8011D3DC(password) < 10) {
+    if ((u32)audioStringLength(password) < 10) {
         return -1;
     }
     for (i = 0; i < 10; i++) {

@@ -18,7 +18,7 @@ f32 func_800F3880(f32 arg0) {
     return ((f32) var_ft0 / D_80074F18) * arg0;
 }
 
-unsigned int func_800F38F4(void) {
+unsigned int randomNext(void) {
     s32 temp_v0;
 
     temp_v0 = (D_80139610 * 0x10DCD) + 1;

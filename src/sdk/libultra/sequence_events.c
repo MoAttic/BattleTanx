@@ -26,7 +26,7 @@ s32 sequencePeekDelta(SequenceCursor *sequence, u32 *delta) {
     return 1;
 }
 
-f32 func_8011994C(SequenceCursor *sequence, s32 ticks, u32 tempo) {
+f32 sequenceTicksToTime(SequenceCursor *sequence, s32 ticks, u32 tempo) {
     return (f32)(((f32)ticks * tempo) / ((f32)sequence->ticksPerQuarter * D_80075A38));
 }
 

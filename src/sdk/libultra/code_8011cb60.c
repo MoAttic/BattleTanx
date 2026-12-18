@@ -1,6 +1,6 @@
-#include "game/sys_8011C210.h"
+#include "game/sys_8011c210.h"
 
-void func_8011CB60(SlotTable *bank, s16 index, u8 value) {
+void slotTableSetValue(SlotTable *bank, s16 index, u8 value) {
     Slot *slots = bank->slots;
 
     slots[index].value = value;

@@ -38,7 +38,7 @@ s32 func_800BC214(void) {
         soundStopSlot(D_80327C20);
         D_80327C20 = -1;
     }
-    func_80079BD4();
+    gameMusicStop();
     cartWaitReady();
     D_80132EF0 = 0;
     if (result == 0 && ((D_80327B50 == 0 | D_80327B50 == 4) || (D_80327B50 == 6 | D_80327B50 == 8))) {

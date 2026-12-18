@@ -32,7 +32,7 @@ void func_8007AD2C(void) {
         }
     } else {
         D_801257B4 += 1;
-        func_800F38F4();
+        randomNext();
     }
     if (D_8012578C != 2) {
         delta = now - D_801257A8;
@@ -327,12 +327,12 @@ s32 scratchPoolReset(void);
 s32 func_80081AD0(s32, void *);
 s32 effectNotifyAllLists();
 s32 func_8008B9E8();
-s32 func_800A0380();
+s32 markerSlotsClear();
 s32 func_800A3070();
 s32 func_800A42B0(void *);
 s32 func_800A5FF0(void *);
 s32 func_800B87F4();
-s32 func_800E51A0(s32, s32, s32, s32);
+s32 levelHasAlternateStart(s32, s32, s32, s32);
 s32 func_800EC3F0(u32);
 s32 func_800EC654();
 s32 func_800F5960();
@@ -396,7 +396,7 @@ loop_3:
     } else {
         func_800A3070();
     }
-    func_800E51A0((*(s32 *)((u8 *)(arg0) + 4)), -1, (*(s32 *)((u8 *)(arg0) + 0x1D0)), (*(s32 *)((u8 *)(arg0) + 0x1CC)));
+    levelHasAlternateStart((*(s32 *)((u8 *)(arg0) + 4)), -1, (*(s32 *)((u8 *)(arg0) + 0x1D0)), (*(s32 *)((u8 *)(arg0) + 0x1CC)));
     if ((*(u32 *)((u8 *)(arg0) + 0)) == 8) {
         if (func_800EC410() >= 0) {
             temp_v0 = func_800EC654();
@@ -426,7 +426,7 @@ block_12:
             var_a0 = (*(s32 *)((u8 *)(arg0) + 4));
         }
         func_80081AD0(var_a0, arg0 + 0xC);
-        func_800A0380();
+        markerSlotsClear();
         func_800A5FF0(arg0);
         if (func_800EC644() != 0) {
             func_8007C678();
@@ -435,7 +435,7 @@ block_12:
         }
         func_800F5960();
         if ((*(u32 *)((u8 *)(arg0) + 0)) != 8) {
-            func_80079BD4();
+            gameMusicStop();
         }
         D_auto_80125798 = 0;
         func_800A8ECC();

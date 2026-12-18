@@ -13,6 +13,6 @@ extern f32 D_auto_800710B0;
 extern s32 D_8007108C;
 
 s32 func_800ECB98();
-void func_800A7C7C(f32 [4][4], f32 *, f32 *);
+void matrixRotateVectorArray(f32 [4][4], f32 *, f32 *);
 
 #endif

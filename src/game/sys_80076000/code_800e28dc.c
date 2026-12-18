@@ -30,7 +30,7 @@ void func_800E28DC(CombatUnit *unit, f32 *point, s32 *bodyDelta, s32 *headDelta,
     offset.z = point[0] - unit->position[2];
     head = (u32)(unit->value400 * (65536.0f / 360.0f));
     body = (u32)(unit->value3FC * (65536.0f / 360.0f));
-    length = func_800E0C44(&offset.z);
+    length = vec2Length(&offset.z);
     heading = head;
     if (!(length < 0.01f)) {
         x = offset.x / length;

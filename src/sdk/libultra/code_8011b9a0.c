@@ -3,10 +3,10 @@
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
-#include "game/sys_8011C210.h"
+#include "game/sys_8011c210.h"
 #include "include_asm.h"
 
-void func_8011B9A0(void *seqp, s16 volume) {
+void sequenceSetVolume(void *seqp, s16 volume) {
     AudioQueueEvent event;
 
     event.type = 0xA;

@@ -7,11 +7,11 @@
 
 struct M;
 
-void func_800AB91C(void) {
+void videoSetFeaturesGammaOn(void) {
     osViSetSpecialFeatures(0x41);
 }
 
-void func_800AB93C(void) {
+void videoSetFeaturesGammaOff(void) {
     osViSetSpecialFeatures(0x42);
 }
 

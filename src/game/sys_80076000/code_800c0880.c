@@ -103,8 +103,8 @@ void func_800C0EDC(void) {
     gDPLoadTLUT_pal256(D_803276D4++, palette);
     func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073510, D_80073510);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8U, 0xC8U, 0xC8U, 0xFFU);
-    func_8010552C(0, 0x96);
+    textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
+    textSetPosition(0, 0x96);
     func_80105D90(&D_803276D4, &D_80133A00, 3, 0xC, 0, 0x140);
 }
 
@@ -118,8 +118,8 @@ void func_800C10D8(void) {
     gDPLoadTLUT_pal256(D_803276D4++, palette);
     func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073514, D_80073514);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8U, 0xC8U, 0xC8U, 0xFFU);
-    func_8010552C(0, 0x96);
+    textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
+    textSetPosition(0, 0x96);
     func_80105D90(&D_803276D4, &D_80133A50, 5, 0xC, 0, 0x140);
 }
 
@@ -193,8 +193,8 @@ void func_800C12D4(void) {
     D_803276D4 = temp_v0_3 + 7;
     func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x14)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-    func_8010552C(0, 0x96);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetPosition(0, 0x96);
     switch (D_auto_80327DC8) {
     case 0:
         var_a1 = &D_80133AF4;
@@ -275,8 +275,8 @@ void func_800C17D0(void) {
     D_803276D4 = temp_v0_2 + 0x38;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x1C))] + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-    func_8010552C(0x28, 0x96);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetPosition(0x28, 0x96);
     func_80105D90(&D_803276D4, &D_80133BCC, 3, 0xC, 0, 0x140);
 }
 
@@ -350,8 +350,8 @@ void func_800C1B54(void) {
     D_803276D4 = temp_v0_3 + 7;
     func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x10)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-    func_8010552C(0, 0x96);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetPosition(0, 0x96);
     switch (D_auto_80327E10) {
     case 0:
         var_a1 = &D_80133D2C;
@@ -380,8 +380,8 @@ void func_800C2050(void) {
     gDPLoadTLUT_pal256(D_803276D4++, palette);
     func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073524, D_80073524);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8U, 0xC8U, 0xC8U, 0xFFU);
-    func_8010552C(0, 0x96);
+    textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
+    textSetPosition(0, 0x96);
     func_80105D90(&D_803276D4, &D_80133E14, 3, 0xC, 0, 0x140);
 }
 
@@ -477,8 +477,8 @@ void func_800C224C(f32 arg0) {
                     goto block_26;
                 }
                 func_8010698C((Unknown800AB128 **) &D_803276D4);
-                func_8010555C(0xC8, 0xC8, 0xC8, (s32) D_auto_80327D68);
-                func_8010552C(0, 0x46);
+                textSetColor(0xC8, 0xC8, 0xC8, (s32) D_auto_80327D68);
+                textSetPosition(0, 0x46);
                 func_80105A50(&D_803276D4, &D_80073500, 0, 0x140);
                 func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_auto_80327D90);
                 return;
@@ -492,7 +492,7 @@ block_27:
         temp_ret_4 += 0x6ACFC0;
         D_auto_80327D98 = (u32)(temp_ret_4 >> 32);
         D_auto_80327D9C = (u32)temp_ret_4;
-        func_80079BD4();
+        gameMusicStop();
         func_80079BB4(7);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
@@ -609,7 +609,7 @@ block_61:
         D_80327D42 = 1;
         D_80327D41 = 0;
         D_80327D64 = var_a0;
-        func_80079BD4();
+        gameMusicStop();
         func_80079BB4(8);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         if (D_80327E40 != -1) {
@@ -717,7 +717,7 @@ s32 func_800C3534(void)
         soundStopSlot(D_80327E40);
         D_80327E40 = -1;
     }
-    func_80079BD4();
+    gameMusicStop();
     cartWaitReady();
     D_80132EF0 = 0;
     if (D_80327D40 == 5) {

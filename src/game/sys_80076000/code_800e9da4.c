@@ -17,7 +17,7 @@ f32 func_800E9DA4(AiScoreContext *context) {
     f32 r;
     s32 k;
 
-    if (func_800E3470(context->unit) != 0) {
+    if (unitIsState1(context->unit) != 0) {
         return 0.0f;
     }
     k = context->unit->state;
@@ -182,7 +182,7 @@ void func_800EA1FC(AiUnitContext *arg0, u32 arg1) {
 
 #ifdef NON_MATCHING
 s32 aiChooseAction(AiUnitContext *context) {
-    S *settings = func_8007AAF4();
+    S *settings = gameGetCurrentState();
 
     switch (context->mode) {
     case 1:
@@ -218,7 +218,7 @@ s32 aiChooseAction(AiUnitContext *context) {
         if (context->unit->flags & 4) {
             return 1;
         }
-        return func_800E3470(context->unit) ? 11 : 5;
+        return unitIsState1(context->unit) ? 11 : 5;
     default:
         return 12;
     }

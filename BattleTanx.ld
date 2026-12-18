@@ -2587,6 +2587,7 @@ SECTIONS
         . = MAX(., 0xA917C);
         src/sdk/libultra/sequence_find_voice.c.o(.text);
         src/sdk/libultra/sequence_allocate_voice.c.o(.text);
+        src/sdk/libultra/sequence_find_sound.c.o(.text);
         src/sdk/libultra/code_80119b60_8011a17c.c.o(.text);
         src/sdk/libultra/sequence_stop_oscillator.c.o(.text);
         src/sdk/libultra/sequence_find_voice.c.o(.rodata .rdata);
@@ -4094,6 +4095,7 @@ SECTIONS
         src/sdk/libultra/code_80119b60_8011a134.c.o(.bss .sbss COMMON);
         src/sdk/libultra/sequence_find_voice.c.o(.bss .sbss COMMON);
         src/sdk/libultra/sequence_allocate_voice.c.o(.bss .sbss COMMON);
+        src/sdk/libultra/sequence_find_sound.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80119b60_8011a17c.c.o(.bss .sbss COMMON);
         src/sdk/libultra/sequence_stop_oscillator.c.o(.bss .sbss COMMON);
         src/sdk/libultra/channel_reset.c.o(.bss .sbss COMMON);

@@ -47,12 +47,12 @@ s32 func_800EE4D4(void *source, u32 indexX, u32 yz) {
     } else {
         D_8033B630 = 1;
     }
-    effect->angles[0] = func_800F38F4();
-    effect->angles[1] = func_800F38F4();
-    effect->angles[2] = func_800F38F4();
-    effect->steps[0] = (u16)func_800F38F4() * 5500 / 65535 + 14450;
-    effect->steps[1] = (u16)func_800F38F4() * 1300 / 65535 + 5250;
-    effect->steps[2] = (u16)func_800F38F4() * 350 / 65535 + 1375;
+    effect->angles[0] = randomNext();
+    effect->angles[1] = randomNext();
+    effect->angles[2] = randomNext();
+    effect->steps[0] = (u16)randomNext() * 5500 / 65535 + 14450;
+    effect->steps[1] = (u16)randomNext() * 1300 / 65535 + 5250;
+    effect->steps[2] = (u16)randomNext() * 350 / 65535 + 1375;
     effect->direction = 1;
     effect->base = effect->size;
     effect->countdown = 30;
@@ -119,7 +119,7 @@ INCLUDE_ASM("span_1000", func_800EE8B4);
 #endif
 void func_800EEBEC(void *arg0, void *arg1, s32 unused2, void *arg3) {
     if ((*(s32 *)((u8 *)(arg1) + 8)) == 0) {
-        if (func_800E3470((*(CombatUnit **)((u8 *)(arg1) + 0xC))) != 0) {
+        if (unitIsState1((*(CombatUnit **)((u8 *)(arg1) + 0xC))) != 0) {
             if ((*(f32 *)((u8 *)(arg0) + 0x24)) < 0.0f) {
                 if (D_8033B630 != 0) {
                     (*(s32 *)((u8 *)(arg3) + 0)) = 0xA;
@@ -150,7 +150,7 @@ void func_800EECA0(void *arg0, void *arg1, s32 arg2, s32 unused3, void *arg4) {
     EffectContact *contact = arg1;
 
     if (arg2 == 0 && contact->header.kind == 0) {
-        if (func_800E3470(contact->unit) != 0) {
+        if (unitIsState1(contact->unit) != 0) {
             if ((*(f32 *)((u8 *)(arg0) + 0x24)) < 0.0f) {
                 if (D_8033B630 != 0) {
                     record->type = 0xA;
@@ -179,7 +179,7 @@ void func_800EED5C(void *data, s32 unused) {
     offset.x = 0.0f;
     offset.z = D_80074BE0;
     offset.y = D_auto_80074BE4;
-    func_800A7D10((f32 (*)[4])(owner + 0x40C), &offset, &position);
+    matrixTransformPoint((f32 (*)[4])(owner + 0x40C), &offset, &position);
     effect = func_8008AD10(1, 42, 64);
     if (!effect) {
         return;
@@ -198,7 +198,7 @@ void func_800EED5C(void *data, s32 unused) {
     effect->position.x = position.x;
     effect->position.y = position.y;
     effect->position.z = position.z;
-    effect->angle = func_800F38F4();
+    effect->angle = randomNext();
     if (effect->angle & 1) {
         effect->spin = -100;
     } else {

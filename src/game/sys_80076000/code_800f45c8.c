@@ -7,12 +7,12 @@
 void func_800F45C8(void)
 {
     u8 first;
-    first = func_800F38F4() % (u32)D_80141050;
+    first = randomNext() % (u32)D_80141050;
     D_8035BC72 = 0;
     D_8035BC70 = first;
     D_8035BC71 = (u32)(first + 1) % (u32)D_80141050;
-    D_8035BC74 = func_800F38F4();
-    D_8035BC75 = func_800F38F4();
+    D_8035BC74 = randomNext();
+    D_8035BC75 = randomNext();
     D_8035BC76 = 0;
     D_8035BC78 = 0x80;
     D_8035BC68 = D_80074F78;
@@ -140,7 +140,7 @@ void func_800F4794(s32 arg0) {
     D_auto_80141122 = (*(u8 *)((u8 *)(&D_8035BC72) + 1));
     D_auto_80141121 = (*(u8 *)((u8 *)(&D_8035BC72) + 1));
     D_80141120 = (*(u8 *)((u8 *)(&D_8035BC72) + 1));
-    func_800A9DA8(&D_80141120);
+    frameOverlaySetPrimColor(&D_80141120);
     var_s0 = 0;
     frameCallList1(&D_auto_801410B8);
     func_800AA518(3, arg0 & 0xFFFF);
@@ -179,7 +179,7 @@ void func_800F4794(s32 arg0) {
         var_s0 += 1;
         func_8007E9C8(D_8035BC80, D_8035BCC4);
         matrixAppendCachedList1Alt(&local.sp78[0], 1);
-        func_800A9C20();
+        frameBeginVertexBatch();
         func_800AB0A4(0.0f, temp_f22);
         func_800A9FC4(local.sp28, local.sp2C, local.sp30);
         func_800AB0A4(temp_f22, temp_f22);
@@ -226,7 +226,7 @@ void func_800F4794(s32 arg0) {
         var_s0_2 += 1;
         func_8007E9C8(D_8035BC80, D_8035BCC4);
         matrixAppendCachedList1Alt(&local.sp78[0], 1);
-        func_800A9C20();
+        frameBeginVertexBatch();
         func_800AB0A4(0.0f, temp_f22);
         func_800A9FC4(local.sp28, local.sp2C, local.sp30);
         func_800AB0A4(temp_f22, temp_f22);

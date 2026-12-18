@@ -1,4 +1,4 @@
-#include "game/sys_8011C210.h"
+#include "game/sys_8011c210.h"
 
 void func_8011C2B0(SlotTable *bank, s16 index) {
     Slot *channels = bank->slots;

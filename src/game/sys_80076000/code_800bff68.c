@@ -52,8 +52,8 @@ void func_800BFFC8(Gfx **list) {
         func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         func_8010698C(&gfx);
-        func_8010552C(0, 150);
-        func_8010555C(200, 200, 200, D_80327C50);
+        textSetPosition(0, 150);
+        textSetColor(200, 200, 200, D_80327C50);
         switch (D_80327C34) {
         case 0:
             if (now > D_80327C38) {

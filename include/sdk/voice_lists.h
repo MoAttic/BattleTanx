@@ -10,9 +10,9 @@ typedef struct UpdatePool {
     s32 *free;
 } UpdatePool;
 
-void func_8011DC60(s32 base, struct ListNode *entry);
+void audioVoiceMoveToLameList(s32 base, struct ListNode *entry);
 void func_8011DC98(void *driver);
-void func_8011DCF8(s32 *entry);
+void updatePoolFree(s32 *entry);
 s32 *audioAllocateUpdate(void);
 
 #endif

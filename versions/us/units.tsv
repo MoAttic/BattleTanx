@@ -294,7 +294,8 @@ sdk/libultra/code_80119b60_80119fe0.c	main	0x8011a0bc	0x8011a134	code
 sdk/libultra/code_80119b60_8011a134.c	main	0x8011a134	0x8011a17c	code
 sdk/libultra/sequence_find_voice.c	main	0x8011a17c	0x8011a1f0	code
 sdk/libultra/sequence_allocate_voice.c	main	0x8011a1f0	0x8011a260	code
-sdk/libultra/code_80119b60_8011a17c.c	main	0x8011a260	0x8011b1a0	code
+sdk/libultra/sequence_find_sound.c	main	0x8011a260	0x8011a35c	code
+sdk/libultra/code_80119b60_8011a17c.c	main	0x8011a35c	0x8011b1a0	code
 sdk/libultra/sequence_stop_oscillator.c	main	0x8011b1a0	0x8011b2a4	code
 sdk/libultra/channel_reset.c	main	0x8011b2a4	0x8011b314	code
 sdk/libultra/sequence_player_init.c	main	0x8011b314	0x8011b4a0	code

@@ -106,7 +106,7 @@ s32 func_800DE2FC(struct PolygonPoint *point, u16 id) {
         next = (i + 1) % 3;
         vertices = D_80135834->vertices;
         second = cell->corners[next].vertex;
-        if (!func_800E0EA8(&vertices[first], &vertices[second], point)) {
+        if (!polygonCrossIsNegative(&vertices[first], &vertices[second], point)) {
             outside = 1;
         }
     }
@@ -193,7 +193,7 @@ s32 func_800DE664(void *arg0, struct PolygonPoint *arg1, struct PolygonPoint *ar
             var_a0 = 0 & 0xFFFF;
             do {
                 temp_v0_3 = D_80135834->vertices;
-                if (func_800E0EA8(&temp_v0_3[((MeshCorner *)temp_v0_2)[var_a0].vertex], &temp_v0_3[((MeshCorner *)temp_v0_2)[(var_a0 + 1) % 3].vertex], arg1) == 0) {
+                if (polygonCrossIsNegative(&temp_v0_3[((MeshCorner *)temp_v0_2)[var_a0].vertex], &temp_v0_3[((MeshCorner *)temp_v0_2)[(var_a0 + 1) % 3].vertex], arg1) == 0) {
                     var_s3 = 1;
                 }
                 var_s0 += 1;
@@ -229,7 +229,7 @@ s32 func_800DE664(void *arg0, struct PolygonPoint *arg1, struct PolygonPoint *ar
     var_s0_3 = 0 & 0xFFFF;
     do {
         var_s1_2 += 1;
-        (&sp10[0])[var_s0_3] = func_800E0EA8(arg1, func_800E0A48((u32) ((MeshCorner *)temp_s4)[var_s0_3].vertex), arg2);
+        (&sp10[0])[var_s0_3] = polygonCrossIsNegative(arg1, func_800E0A48((u32) ((MeshCorner *)temp_s4)[var_s0_3].vertex), arg2);
         var_s0_3 = var_s1_2 & 0xFFFF;
     } while ((u32) (var_s1_2 & 0xFFFF) < 3U);
     var_s0_4 = 0;
@@ -260,7 +260,7 @@ loop_34:
         }
         temp_s0 = var_s0_4 & 0xFFFF;
         func_800E18B0(temp_s0, &local.sp20, &local.sp24);
-        if (func_800E0EA8(local.sp20, local.sp24, arg2) == 0) {
+        if (polygonCrossIsNegative(local.sp20, local.sp24, arg2) == 0) {
             temp_v0_5 = meshCornerNeighbor(temp_s0);
             temp_v1_3 = temp_v0_5 & 0xFFFF;
             if (temp_v1_3 != 0) {
@@ -276,7 +276,7 @@ loop_34:
                     temp_s0_3 = temp_s0_2 & 0xFFFF;
                     temp_s1 = temp_s3 & 0xFFFF;
                     temp_s0_4 = temp_s0_3 * 3;
-                    if (func_800E0EA8(arg1, func_800E0A48((u32) ((MeshCorner *)func_800E09B0(temp_s0_3))[temp_s1].vertex), arg2) != 0) {
+                    if (polygonCrossIsNegative(arg1, func_800E0A48((u32) ((MeshCorner *)func_800E09B0(temp_s0_3))[temp_s1].vertex), arg2) != 0) {
                         var_s0_4 = temp_s3 + temp_s0_4;
                     } else {
                         var_s0_4 = temp_s0_4 + ((temp_s1 + 2) % 3);
@@ -337,7 +337,7 @@ void func_800DEC5C(u8 *slots, CombatUnit *skip, AiGroup *group) {
         if (unit->visible) {
             if (unit != skip) {
                 if (!(unit->flags & 4)) {
-                    if (func_800E3470(unit) == 0) {
+                    if (unitIsState1(unit) == 0) {
                         slots[unit->slot] = 0;
                     }
                 }
@@ -364,7 +364,7 @@ void func_800DED28(s32 arg0, s32 arg1, void *arg2) {
         var_s2 = arg2;
         do {
             temp_v0 = unitGetRecord((*(s16 *)((u8 *)(var_s2) + 8)));
-            if ((temp_v0->visible != 0) && (temp_v0 != arg1) && !(temp_v0->flags & 4) && (func_800E3470(temp_v0) == 0)) {
+            if ((temp_v0->visible != 0) && (temp_v0 != arg1) && !(temp_v0->flags & 4) && (unitIsState1(temp_v0) == 0)) {
                 temp_f0 = func_800E0D54(arg1 + 0x24, temp_v0->position);
                 if (!(D_auto_800743A0 < temp_f0)) {
                     temp_f2 = temp_f0 / D_auto_800743A4;
@@ -439,7 +439,7 @@ void func_800DEE8C(void *arg0, s32 unused1, void *arg2, s32 unused3, void *arg4,
             temp_f20 = D_800743A8;
             do {
                 temp_v0_2 = unitGetRecord(temp_v0->own.unitIds[var_s2]);
-                if ((temp_v0_2->visible != 0) && (temp_v0_2 != arg4) && !(temp_v0_2->flags & 4) && (func_800E3470(temp_v0_2) == 0)) {
+                if ((temp_v0_2->visible != 0) && (temp_v0_2 != arg4) && !(temp_v0_2->flags & 4) && (unitIsState1(temp_v0_2) == 0)) {
                     temp_f0 = func_800E0D54(arg4 + 0x24, temp_v0_2->position);
                     if (!(D_auto_800743AC < temp_f0)) {
                         temp_f2 = temp_f0 / D_auto_800743B0;

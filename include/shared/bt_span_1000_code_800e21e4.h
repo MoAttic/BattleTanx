@@ -8,7 +8,7 @@ extern s32 func_800E2620(CombatUnit *unit);
 extern s32 func_800E2614(CombatUnit *unit);
 
 
-extern void func_800E3480(int *p);
+extern void selectionClear(int *p);
 
 
 

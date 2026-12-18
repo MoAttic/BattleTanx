@@ -1,6 +1,6 @@
 #include "include_asm.h"
 
-#include "game/sys_801121E0.h"
+#include "game/sys_801121e0.h"
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 

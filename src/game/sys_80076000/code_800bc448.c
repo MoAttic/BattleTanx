@@ -53,8 +53,8 @@ void func_800BC4A8(Gfx **list) {
         func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         func_8010698C(&gfx);
-        func_8010552C(0, 150);
-        func_8010555C(200, 200, 200, D_80327BE0);
+        textSetPosition(0, 150);
+        textSetColor(200, 200, 200, D_80327BE0);
         switch (D_80327C11) {
         case 0:
             if (now > D_80327BC8) {
@@ -86,8 +86,8 @@ void func_800BC4A8(Gfx **list) {
         func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         func_8010698C(&gfx);
-        func_8010552C(0, 150);
-        func_8010555C(200, 200, 200, D_80327BE0);
+        textSetPosition(0, 150);
+        textSetColor(200, 200, 200, D_80327BE0);
         switch (D_80327C11) {
         case 0:
             if (now > D_80327BC8) {
@@ -119,8 +119,8 @@ void func_800BC4A8(Gfx **list) {
         func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         func_8010698C(&gfx);
-        func_8010552C(0, 150);
-        func_8010555C(200, 200, 200, D_80327BE0);
+        textSetPosition(0, 150);
+        textSetColor(200, 200, 200, D_80327BE0);
         func_80105D90(&gfx, D_80133220, 4, 12, 0, 320);
         break;
     case 8:
@@ -130,8 +130,8 @@ void func_800BC4A8(Gfx **list) {
         func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         func_8010698C(&gfx);
         func_8010698C(&gfx);
-        func_8010552C(0, 150);
-        func_8010555C(200, 200, 200, D_80327BE0);
+        textSetPosition(0, 150);
+        textSetColor(200, 200, 200, D_80327BE0);
         switch (D_80327C11) {
         case 0:
             if (now > D_80327BC8) {

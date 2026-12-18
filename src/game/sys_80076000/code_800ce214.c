@@ -150,10 +150,10 @@ void func_800CE554(void) {
     func_800AB95C(mode);
     pakDrawPanel(3, left + 53, 22, 213, 29, D_auto_80073B80);
     func_8010698C((Unknown800AB128 **)&D_803276D4);
-    func_8010555C(255, 80, 0, 255);
+    textSetColor(255, 80, 0, 255);
     func_801054E0(3);
-    func_80105544(D_auto_80073B80, D_auto_80073B80);
-    func_8010552C(0, 85);
+    textSetScale(D_auto_80073B80, D_auto_80073B80);
+    textSetPosition(0, 85);
     switch (D_auto_80328170) {
     case 8:
         func_80105A50(&D_803276D4, D_800738F0, left, right);
@@ -161,14 +161,14 @@ void func_800CE554(void) {
         break;
     case 9:
         func_80105A50(&D_803276D4, D_80073934, left, right);
-        func_8010552C(0, 125);
+        textSetPosition(0, 125);
         func_80105A50(&D_803276D4, D_auto_80073954, left, right);
         y = 140;
         prompt = D_8007397C;
         break;
     case 10:
         func_80105A50(&D_803276D4, D_80073998, left, right);
-        func_8010552C(0, 105);
+        textSetPosition(0, 105);
         func_80105A50(&D_803276D4, D_auto_800739B8, left, right);
         prompt = D_800739D4;
         break;
@@ -187,7 +187,7 @@ void func_800CE554(void) {
     case 2:
     case 3:
         func_80105A50(&D_803276D4, D_auto_80073A64, left, right);
-        func_8010552C(0, 100);
+        textSetPosition(0, 100);
         func_80105A50(&D_803276D4, D_auto_80328170 == 2 ? D_auto_80073A7C : D_80073AC4, left, right);
         prompt = D_80073A98;
         break;
@@ -199,7 +199,7 @@ void func_800CE554(void) {
         right -= 24;
         if (D_auto_80328170 >= 4) {
             func_80105A50(&D_803276D4, D_80073AE4, left, right);
-            func_8010552C(left, 100);
+            textSetPosition(left, 100);
             func_800A9564(name, D_80327F5E + 32 * D_80328150);
             func_80105A50(&D_803276D4, (char *)name, left, right);
             prompt = D_auto_80073B04;
@@ -207,14 +207,14 @@ void func_800CE554(void) {
             func_80105A50(&D_803276D4, D_auto_80328170 ? D_80073B58 : D_auto_80073B1C, left, right);
             prompt = D_80073B40;
         }
-        func_8010552C(left, D_auto_80328170 == 1 ? 100 : 120);
+        textSetPosition(left, D_auto_80328170 == 1 ? 100 : 120);
         func_80105A50(&D_803276D4, prompt, left, right);
         func_800CFEB0(1);
         return;
     default:
         return;
     }
-    func_8010552C(100, y);
+    textSetPosition(100, y);
     func_80105A50(&D_803276D4, prompt, 0, 320);
     if (D_auto_80328170 == 6 || D_auto_80328170 == 7 || D_auto_80328170 == 10) {
         func_800CFEB0(0);
@@ -845,11 +845,11 @@ void func_800CFEB0(u8 highlight) {
     }
     func_8010698C((Unknown800AB128 **)&D_803276D4);
     func_801054E0(1);
-    func_8010552C(x + 259, 141);
+    textSetPosition(x + 259, 141);
     textDrawString((s32 *)&D_803276D4, D_80073C48);
-    func_8010552C(x + 240, 210);
+    textSetPosition(x + 240, 210);
     textDrawString((s32 *)&D_803276D4, D_80073C50);
-    func_8010552C(x + 281, 210);
+    textSetPosition(x + 281, 210);
     func_801055D4(&D_803276D4, D_80328164 / 256);
     for (i = 0; i < 5; i++) {
         index = i + D_80328150;
@@ -857,11 +857,11 @@ void func_800CFEB0(u8 highlight) {
             continue;
         }
         y = 155 + i * 10;
-        func_8010552C(x + 43, y);
+        textSetPosition(x + 43, y);
         if (highlight && i == 0) {
-            func_8010555C(200, 200, 200, 255);
+            textSetColor(200, 200, 200, 255);
         } else {
-            func_8010555C(255, 80, 0, 255);
+            textSetColor(255, 80, 0, 255);
         }
         entry = D_80327F5E + index * 32;
         if (*entry) {
@@ -873,7 +873,7 @@ void func_800CFEB0(u8 highlight) {
         } else {
             textDrawString((s32 *)&D_803276D4, D_80073C58);
         }
-        func_8010552C(x + 276, y);
+        textSetPosition(x + 276, y);
         bytes = *(u32 *)((u8 *)&D_80327F50 + index * 32);
         func_801055D4(&D_803276D4, bytes >> 8);
     }

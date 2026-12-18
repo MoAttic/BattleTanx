@@ -15,7 +15,7 @@
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 
-void func_800F2010(EffectKind20 *arg0, s32 *arg1) {
+void effectKind20Update(EffectKind20 *arg0, s32 *arg1) {
     if (arg0->value18 <= 0) {
         *arg1 = 2;
         func_80107170(arg0->value1C);
@@ -159,7 +159,7 @@ void func_800F2478(EffectKind17 *effect, void *sender, u32 event, s32 *index, vo
 #include "span_1000/code_800a6864.h"
 #include "game/sys_80076000.h"
 #include "span_1000/code_8008f4ec.h"
-int func_800F2614(EffectKind18 *arg0, s32 *arg1) {
+int effectKind18Update(EffectKind18 *arg0, s32 *arg1) {
     if (arg0->frame >= 0x10) {
         *arg1 = 2;
     }
@@ -446,7 +446,7 @@ void func_800F2E50(u8 red, u8 green, u8 blue, s32 value10, s32 value18)
     }
 }
 #include "game/sys_80076000.h"
-void func_800F2ED4(EffectKind19 *effect, s32 *state)
+void effectKind19Update(EffectKind19 *effect, s32 *state)
 {
     effect->frame++;
     if (effect->frame >= effect->frameLimit) {
@@ -547,9 +547,9 @@ void func_800F30C8(Unknown800F30C8 *effect, s32 *state) {
         break;
     }
     case 2: {
-        u8 r = func_800F38F4();
-        u8 g = func_800F38F4();
-        u8 b = func_800F38F4();
+        u8 r = randomNext();
+        u8 g = randomNext();
+        u8 b = randomNext();
         u8 a = effect->value0C[3];
         u8 c = effect->value0C[4];
         u8 d = effect->value0C[5];

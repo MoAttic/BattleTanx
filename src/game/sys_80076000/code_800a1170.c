@@ -354,13 +354,13 @@ void func_800A16C0(void *arg0, s32 *arg1) {
             temp_v1_2 = (*(u8 *)((u8 *)(arg0) + 0xC));
             if (temp_v1_2 & 0x14) {
                 (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((temp_v1_2 | 8) & 0xEF);
-                var_v0_2 = D_801B4AA8 + (s32) ((temp_s7->resurrection / D_auto_80072C9C) * D_auto_80072CA0 * *(f32 *)((u8 *)&D_80126080 + (func_800A68AC((*(u8 *)((u8 *)(arg0) + 0xD))) * 4)));
+                var_v0_2 = D_801B4AA8 + (s32) ((temp_s7->resurrection / D_auto_80072C9C) * D_auto_80072CA0 * *(f32 *)((u8 *)&D_80126080 + (refCountGet((*(u8 *)((u8 *)(arg0) + 0xD))) * 4)));
                 goto block_172;
             }
             *arg1 = 2;
             return;
         }
-        if (!(func_800F38F4() & 0xF)) {
+        if (!(randomNext() & 0xF)) {
             func_800A1170(arg0);
         }
         temp_v0_2 = (*(u8 *)((u8 *)(arg0) + 0x31));
@@ -444,7 +444,7 @@ void func_800A16C0(void *arg0, s32 *arg1) {
                 }
                 if ((u32) (temp_s2 & 0xFFFF) < 0x1000U) {
                     temp_f20_2 = (f32) var_v1_4;
-                    if (func_800E3460(temp_v0_3) == 0) {
+                    if (unitIsState2(temp_v0_3) == 0) {
                         var_f0_2 = temp_f20_2;
                     } else {
                         var_f0_2 = temp_f20_2 * D_auto_80072CB8;
@@ -454,7 +454,7 @@ void func_800A16C0(void *arg0, s32 *arg1) {
                     temp_f22 = (f64) var_f0_2;
                     if ((*(u8 *)((u8 *)(arg0) + 0xC)) & 4) {
                         var_a3 = &local.sp28;
-                        if (!((temp_f20_3 + (temp_f22 * (f64) *(f32 *)((u8 *)&D_80126080 + (func_800A68AC((*(u8 *)((u8 *)(arg0) + 0xD))) * 4)))) < temp_f24)) {
+                        if (!((temp_f20_3 + (temp_f22 * (f64) *(f32 *)((u8 *)&D_80126080 + (refCountGet((*(u8 *)((u8 *)(arg0) + 0xD))) * 4)))) < temp_f24)) {
                             return;
                         }
                         goto block_61;
@@ -486,7 +486,7 @@ block_61:
                                 local.sp88 = -temp_f4;
                             }
                             (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) ^ 2);
-                            func_800A7D10((f32 (*)[4]) &local.sp28, (Vec3f *) &local.sp88, (Vec3f *) &local.sp68);
+                            matrixTransformPoint((f32 (*)[4]) &local.sp28, (Vec3f *) &local.sp88, (Vec3f *) &local.sp68);
                             local.sp9C = *(f32 *)&local.sp68;
                             local.sp98 = (f32) local.sp68.values[4];
                             local.spA4 = (*(f32 *)((u8 *)(temp_v0_3) + 0x24));
@@ -526,7 +526,7 @@ block_80:
                                 local.sp88 = -temp_f4_2;
                             }
                             (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) ^ 2);
-                            func_800A7D10((f32 (*)[4]) &local.sp28, (Vec3f *) &local.sp88, (Vec3f *) &local.sp68);
+                            matrixTransformPoint((f32 (*)[4]) &local.sp28, (Vec3f *) &local.sp88, (Vec3f *) &local.sp68);
                             local.sp9C = *(f32 *)&local.sp68;
                             local.sp98 = (f32) local.sp68.values[4];
                             local.spA4 = (*(f32 *)((u8 *)(temp_v0_3) + 0x24));
@@ -596,7 +596,7 @@ block_111:
                                 (*(s32 *)((u8 *)(arg0) + 0x28)) = (s32) D_801B4AA8;
                                 if (*(s32 *)((u8 *)&D_auto_80126058 + (temp_s4 * 4)) != 0) {
                                     temp_s1_2 = (*(u8 *)((u8 *)(arg0) + 0xE));
-                                    if (!(func_800F38F4() & 7)) {
+                                    if (!(randomNext() & 7)) {
                                         var_a0_4 = temp_s1_2 + 2;
                                     } else {
                                         var_a0_4 = temp_s1_2 + 1;
@@ -678,7 +678,7 @@ block_111:
                         }
                     } else {
                         var_a3_2 = &local.sp68.values[8];
-                        if (!((temp_f20_5 + (temp_f22_2 * (f64) *(f32 *)((u8 *)&D_80126080 + (func_800A68AC((*(u8 *)((u8 *)(arg0) + 0xD))) * 4)))) < temp_f24_2)) {
+                        if (!((temp_f20_5 + (temp_f22_2 * (f64) *(f32 *)((u8 *)&D_80126080 + (refCountGet((*(u8 *)((u8 *)(arg0) + 0xD))) * 4)))) < temp_f24_2)) {
                             return;
                         }
 block_151:
@@ -704,7 +704,7 @@ block_151:
                             local.spD8 = -temp_f4_3;
                         }
                         (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) ^ 2);
-                        func_800A7D10((f32 (*)[4]) &local.sp68.values[8], (Vec3f *) &local.spD8, &local.spC0);
+                        matrixTransformPoint((f32 (*)[4]) &local.sp68.values[8], (Vec3f *) &local.spD8, &local.spC0);
                         local.spEC = local.spC0.x;
                         local.spE8 = local.spC0.z;
                         temp_s2_2 = (*(u16 *)((u8 *)(arg0) + 0x18));
@@ -717,7 +717,7 @@ block_151:
                         case 3:
                             func_800F0FD8(&local.spC0, temp_s2_2, (*(u8 *)((u8 *)(arg0) + 0x13)), 0x12, (s32) (*(s16 *)((u8 *)(&temp_s7->unitIds[temp_s4]) + 0x338)), 5, (s32) arg0, 0);
                             func_80085B4C(9, (*(f32 *)&local.spC0), local.spC0.z);
-                            var_v0_12 = func_800F38F4();
+                            var_v0_12 = randomNext();
                             var_v1_9 = *(s32 *)((u8 *)&D_auto_80126048 + temp_s6);
                             break;
                         case 0:
@@ -741,7 +741,7 @@ block_151:
 block_167:
                                 func_80085B4C(var_a0_8, (*(f32 *)&local.spC0), local.spC0.z);
                             }
-                            var_v0_12 = func_800F38F4();
+                            var_v0_12 = randomNext();
                             var_v1_9 = *(s32 *)((u8 *)&D_auto_80126048 + (temp_s4 * 4));
                             break;
                         }

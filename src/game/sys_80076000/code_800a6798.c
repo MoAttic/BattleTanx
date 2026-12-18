@@ -38,15 +38,15 @@ s32 func_800A6798(void) {
 #include "game/sys_80076000.h"
 
 
-void func_800A6864(s32 arg0) {
+void refCountIncrement(s32 arg0) {
     D_802DF344[arg0] = D_802DF344[arg0] + 1;
 }
 
-void func_800A6888(s32 arg0) {
+void refCountDecrement(s32 arg0) {
     D_802DF344[arg0] = D_802DF344[arg0] - 1;
 }
 
-u8 func_800A68AC(s32 arg0) {
+u8 refCountGet(s32 arg0) {
     return D_802DF344[arg0];
 }
 
@@ -150,7 +150,7 @@ s32 func_800A6AB4(u8 player, PointZX *point, void *unused, u8 *source) {
     station->effect.player = player;
     index = func_80106D18((s32)station, point->x, point->z, -195, 195, -195, 195, 2,
                           *(u16 *)(source + 0x50));
-    if (func_8007AAF4()->unk0 == 6 && !player) {
+    if (gameGetCurrentState()->unk0 == 6 && !player) {
         station->head = NULL;
     } else {
         station->head = func_800A6958(player, point);
@@ -189,7 +189,7 @@ void func_800A6BE0(EffectKind15 *node) {
         position.coords[2] = node->point.z;
         scene = sceneGet();
         sprite = 95 - playerGetRecord(node->value0D)->team;
-        if (func_8007AAF4()->unk4 == 16 && node->value0D != 0) {
+        if (gameGetCurrentState()->unk4 == 16 && node->value0D != 0) {
             sprite = 179;
         }
         if (D_auto_80135776) {
@@ -266,7 +266,7 @@ void func_800A6E30(EffectKind15 *node, u8 player) {
     effectPlaceNode(node, record->points[0].x, record->points[0].z, effectListCount(station));
     node->next = station->head;
     station->head = node;
-    func_800A6864(record->team);
+    refCountIncrement(record->team);
     if (playerGetRecord(node->player)->team != record->team) {
         playerRecordAddScore(record, 5000);
     }
@@ -312,14 +312,14 @@ void func_800A70E0(void *arg0, void *arg1) {
     void *var_v0;
     void *var_v1;
 
-    if (!((*(u16 *)((u8 *)(arg0) + 0x14)) & 4) && ((playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 4)))->isAi != 0) || (func_800E3460(arg0) == 0))) {
+    if (!((*(u16 *)((u8 *)(arg0) + 0x14)) & 4) && ((playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 4)))->isAi != 0) || (unitIsState2(arg0) == 0))) {
         temp_v1 = (*(s32 *)((u8 *)(arg1) + 0x10));
         if (temp_v1 != 1) {
             if (temp_v1 == 0) {
                 temp_s1 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg1) + 0x14)));
                 temp_a0 = temp_s1->team;
                 if (playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 4)))->team != temp_a0) {
-                    func_800A6888(temp_a0);
+                    refCountDecrement(temp_a0);
                     temp_v1_2 = temp_s1->pointId;
                     temp_v0 = (*(void **)((u8 *)(temp_v1_2) + 0x10));
                     if (temp_v0 != arg1) {
@@ -418,7 +418,7 @@ void func_800A72C8(CombatUnit *unit, EffectKind14 *owner) {
 void func_800A7328(s32 arg0, void *arg1, s32 unused2, s32 *arg3) {
     if ((*(s32 *)((u8 *)(arg1) + 8)) == 0) {
         func_800A70E0((*(void **)((u8 *)(arg1) + 0xC)), arg0);
-        if ((func_8007AAF4()->unk0 == 4U) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg1) + 0xC))) + 4)) == 0)) {
+        if ((gameGetCurrentState()->unk0 == 4U) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg1) + 0xC))) + 4)) == 0)) {
             *arg3 = 9;
         }
     }
@@ -426,7 +426,7 @@ void func_800A7328(s32 arg0, void *arg1, s32 unused2, s32 *arg3) {
 void func_800A739C(s32 arg0, void *arg1, s32 arg2, s32 unused3, s32 *arg4) {
     if ((arg2 == 0) && ((*(s32 *)((u8 *)(arg1) + 8)) == 0)) {
         func_800A70E0((*(void **)((u8 *)(arg1) + 0xC)), arg0);
-        if ((func_8007AAF4()->unk0 == 4U) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg1) + 0xC))) + 4)) == 0)) {
+        if ((gameGetCurrentState()->unk0 == 4U) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg1) + 0xC))) + 4)) == 0)) {
             *arg4 = 9;
         }
     }

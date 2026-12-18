@@ -23,7 +23,7 @@ void func_800E4820(u16 slot)
         if (unit->value01 == 0) {
             continue;
         }
-        if (func_800E3470(unit)) {
+        if (unitIsState1(unit)) {
             continue;
         }
         if (unit->value98 == 0) {
@@ -61,11 +61,11 @@ void func_800E493C(s32 index) {
 #include "shared/bt_span_1000_code_8007a470.h"
 
 
-void func_800E4A18(s32 arg0) {
+void aiFlagPlayer(s32 arg0) {
     D_8033AAC8[arg0 & 0xFFFF] = 1;
 }
 
-void func_800E4A38(void) {
+void aiFlagAllPlayers(void) {
     u16 i;
     for (i = 0; i < playerGetCount(); i++) {
         D_8033AAC8[i] = 1;
@@ -99,7 +99,7 @@ void func_800E4AA4(void) {
         for (j = 0; j < 5; j++) {
             id = player->unitIds[j];
             unit = unitGetRecord(id);
-            if (!unit->visible || func_800E3470(unit)) {
+            if (!unit->visible || unitIsState1(unit)) {
                 continue;
             }
             if (!unit->value98) {
@@ -233,7 +233,7 @@ INCLUDE_ASM("span_1000", func_800E4DF8);
 void func_800E5198(void) {
 }
 
-s32 func_800E51A0(s32 index)
+s32 levelHasAlternateStart(s32 index)
 {
     return D_80125A68[index].alternateStart != 0;
 }

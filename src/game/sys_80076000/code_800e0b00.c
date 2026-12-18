@@ -100,7 +100,7 @@ f32 func_800E0BC4(f32 *offset)
     return x + z * D_8007442C / D_80074430;
 }
 
-f32 func_800E0C44(f32 *offset) {
+f32 vec2Length(f32 *offset) {
     return sqrtf(offset[1] * offset[1] + offset[0] * offset[0]);
 }
 #include "game/sys_80076000.h"
@@ -143,7 +143,7 @@ f32 func_800E0D54(void *from, void *to) {
 }
 
 #include "game/sys_80076000.h"
-u16 func_800E0E1C(u16 index) {
+u16 meshPreviousCorner(u16 index) {
     u16 group = index / 3;
     u16 slot = index % 3;
     return (slot + 2) % 3 + group * 3;
@@ -157,7 +157,7 @@ u16 meshCornerNeighbor(u16 index) {
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
 
-s32 func_800E0EA8(struct PolygonPoint *a, struct PolygonPoint *origin, struct PolygonPoint *c)
+s32 polygonCrossIsNegative(struct PolygonPoint *a, struct PolygonPoint *origin, struct PolygonPoint *c)
 {
     f32 ay = a->x - origin->x;
     f32 ax = a->y - origin->y;

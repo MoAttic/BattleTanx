@@ -16,7 +16,7 @@ int func_80096834(s32 arg0);
 void func_80098780(void *arg0);
 
 /* code_8009fb8c */
-void func_800A0380(void);
+void markerSlotsClear(void);
 
 /* code_800a42c4 */
 void *func_800A4374(s16 *arg0, s32 arg1);

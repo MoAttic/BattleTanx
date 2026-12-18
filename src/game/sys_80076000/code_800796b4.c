@@ -2,7 +2,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "game/sys_8011C210.h"
+#include "game/sys_8011c210.h"
 #include "span_1000/code_8007963c.h"
 s32 func_800796B4(s16 value)
 {
@@ -52,7 +52,7 @@ block_9:
 block_11:
         D_801B4A58[var_s3] = 0;
         soundPlayerSelectSlot(D_80150380, var_s3);
-        func_8011CB60(D_80150380, var_s3, (arg1 + 5) & 0xFF);
+        slotTableSetValue(D_80150380, var_s3, (arg1 + 5) & 0xFF);
         var_a1 = D_80125774;
         if ((u32) arg0 >= 0x2BU) {
             var_a1 = (var_a1 * 6) / 5;

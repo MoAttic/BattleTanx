@@ -114,7 +114,7 @@ void func_8011DFE0(void *arg0, void *arg1) {
     (*(s32 **)((u8 *)(arg0) + 0x30)) = audioHeapAllocate(0, 0, temp_s7, 1, 0x20);
     func_8011E434((*(s32 **)((u8 *)(arg0) + 0x30)), audioHeapAllocate(0, 0, temp_s7, (*(s32 *)((u8 *)(arg1) + 4)), 4), (*(s32 *)((u8 *)(arg1) + 4)));
     if ((*(u8 *)((u8 *)(arg1) + 0x1C)) != 0) {
-        func_801214C0(arg0, 0, arg1, temp_s7);
+        audioBusInitFilter(arg0, 0, arg1, temp_s7);
     } else {
         func_80120360((*(s32 **)((u8 *)(arg0) + 0x30)), 2, (*(s32 **)((u8 *)(arg0) + 0x34)));
     }

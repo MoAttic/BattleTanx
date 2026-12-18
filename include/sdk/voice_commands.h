@@ -4,7 +4,7 @@
 #include <ultra64.h>
 
 #include "sdk/audio_bus.h"
-FilterState *func_801214C0(AudioBusOwner *owner, s16 index, void *config, void *heap);
+FilterState *audioBusInitFilter(AudioBusOwner *owner, s16 index, void *config, void *heap);
 
 struct AudioClock;
 struct AudioParameter;

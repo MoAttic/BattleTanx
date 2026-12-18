@@ -8,7 +8,7 @@
  * `subu $v0, $v1, $a0` is the pointer difference that gives the count.
  */
 
-int func_8011D3DC(unsigned char *s) {
+int audioStringLength(unsigned char *s) {
     unsigned char *p;
 
     for (p = s; *p != 0; p++) {

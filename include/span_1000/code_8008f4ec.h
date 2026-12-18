@@ -11,8 +11,8 @@ extern unsigned char D_802D5BA0[];
 extern unsigned char D_802D5BB7;
 
 void func_8008B89C(void *slot);
-u8 func_8009FBE4(struct CombatUnit *unit);
-extern s32 func_800E3460(const struct CombatUnit *unit);
+u8 unitGetTeam(struct CombatUnit *unit);
+extern s32 unitIsState2(const struct CombatUnit *unit);
 
 typedef struct Unknown800917C4 Unknown800917C4;
 struct Unknown800917C4 {

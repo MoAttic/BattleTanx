@@ -1,7 +1,7 @@
 {
   "version": 2,
   "measures": {
-    "fuzzy_match_percent": 59.5536,
+    "fuzzy_match_percent": 60.0748,
     "total_code": "705412",
     "matched_code": "262640",
     "matched_code_percent": 37.2321,
@@ -15,7 +15,7 @@
     "complete_code_percent": 21.1547,
     "complete_data": "0",
     "complete_data_percent": 0.0,
-    "total_units": 424,
+    "total_units": 425,
     "complete_units": 314
   },
   "units": [
@@ -290,7 +290,7 @@
     {
       "name": "game/sys_80076000/cart_boot.c",
       "measures": {
-        "fuzzy_match_percent": 23.3108,
+        "fuzzy_match_percent": 99.6308,
         "total_code": "2368",
         "matched_code": "552",
         "matched_code_percent": 23.3108,
@@ -343,7 +343,7 @@
         {
           "name": "func_8007720C",
           "size": "1044",
-          "fuzzy_match_percent": 0.0,
+          "fuzzy_match_percent": 99.2366,
           "metadata": {
             "virtual_address": "2147971596"
           }
@@ -351,7 +351,7 @@
         {
           "name": "func_80077620",
           "size": "772",
-          "fuzzy_match_percent": 0.0,
+          "fuzzy_match_percent": 99.9,
           "metadata": {
             "virtual_address": "2147972640"
           }
@@ -1049,7 +1049,7 @@
           }
         },
         {
-          "name": "func_80079BD4",
+          "name": "gameMusicStop",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -1571,7 +1571,7 @@
           }
         },
         {
-          "name": "func_8007AAF4",
+          "name": "gameGetCurrentState",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5030,7 +5030,7 @@
     {
       "name": "game/sys_80076000/code_80097c64.c",
       "measures": {
-        "fuzzy_match_percent": 27.0597,
+        "fuzzy_match_percent": 33.6665,
         "total_code": "26424",
         "matched_code": "412",
         "matched_code_percent": 1.5592,
@@ -5123,13 +5123,13 @@
         {
           "name": "func_8009A354",
           "size": "6152",
-          "fuzzy_match_percent": 0.0,
+          "fuzzy_match_percent": 28.3145,
           "metadata": {
             "virtual_address": "2148115284"
           }
         },
         {
-          "name": "func_8009BB5C",
+          "name": "unitStopSoundShowMessage",
           "size": "100",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5139,7 +5139,7 @@
         {
           "name": "func_8009BBC0",
           "size": "3336",
-          "fuzzy_match_percent": 0.0,
+          "fuzzy_match_percent": 24.1546,
           "metadata": {
             "virtual_address": "2148121536"
           }
@@ -5171,7 +5171,7 @@
         {
           "name": "func_8009D4DC",
           "size": "3776",
-          "fuzzy_match_percent": 38.5567,
+          "fuzzy_match_percent": 17.3196,
           "metadata": {
             "virtual_address": "2148127964"
           }
@@ -5395,7 +5395,7 @@
           }
         },
         {
-          "name": "func_8009FBE4",
+          "name": "unitGetTeam",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5451,7 +5451,7 @@
           }
         },
         {
-          "name": "func_800A0380",
+          "name": "markerSlotsClear",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5803,7 +5803,7 @@
           }
         },
         {
-          "name": "func_800A42A4",
+          "name": "playerGetValue0F4",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6279,7 +6279,7 @@
           }
         },
         {
-          "name": "func_800A6864",
+          "name": "refCountIncrement",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6287,7 +6287,7 @@
           }
         },
         {
-          "name": "func_800A6888",
+          "name": "refCountDecrement",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6295,7 +6295,7 @@
           }
         },
         {
-          "name": "func_800A68AC",
+          "name": "refCountGet",
           "size": "20",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6655,7 +6655,7 @@
           }
         },
         {
-          "name": "func_800A7BE8",
+          "name": "matrixRotateVector",
           "size": "148",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6663,7 +6663,7 @@
           }
         },
         {
-          "name": "func_800A7C7C",
+          "name": "matrixRotateVectorArray",
           "size": "148",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6671,7 +6671,7 @@
           }
         },
         {
-          "name": "func_800A7D10",
+          "name": "matrixTransformPoint",
           "size": "172",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7033,7 +7033,7 @@
       },
       "functions": [
         {
-          "name": "func_800A9C20",
+          "name": "frameBeginVertexBatch",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7117,7 +7117,7 @@
       },
       "functions": [
         {
-          "name": "func_800A9D40",
+          "name": "frameSetPrimColor",
           "size": "104",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7155,7 +7155,7 @@
       },
       "functions": [
         {
-          "name": "func_800A9DA8",
+          "name": "frameOverlaySetPrimColor",
           "size": "104",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7163,7 +7163,7 @@
           }
         },
         {
-          "name": "func_800A9E10",
+          "name": "frameSetEnvColor",
           "size": "104",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7171,7 +7171,7 @@
           }
         },
         {
-          "name": "func_800A9E78",
+          "name": "frameOverlaySetBlendColor",
           "size": "104",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7255,7 +7255,7 @@
       },
       "functions": [
         {
-          "name": "func_800A9F80",
+          "name": "frameSetTextureShift",
           "size": "68",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7425,7 +7425,7 @@
           }
         },
         {
-          "name": "func_800AB128",
+          "name": "frameAppendPipeSync",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7633,7 +7633,7 @@
       },
       "functions": [
         {
-          "name": "func_800AB65C",
+          "name": "listNodeUnlink",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7679,7 +7679,7 @@
       },
       "functions": [
         {
-          "name": "func_800AB91C",
+          "name": "videoSetFeaturesGammaOn",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7687,7 +7687,7 @@
           }
         },
         {
-          "name": "func_800AB93C",
+          "name": "videoSetFeaturesGammaOff",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -8131,7 +8131,7 @@
       },
       "functions": [
         {
-          "name": "func_800B9C0C",
+          "name": "stringLength",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -10181,7 +10181,7 @@
           }
         },
         {
-          "name": "func_800E0954",
+          "name": "meshArenaAllocate",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -10197,7 +10197,7 @@
           }
         },
         {
-          "name": "func_800E098C",
+          "name": "meshCornerClear",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -10283,7 +10283,7 @@
           }
         },
         {
-          "name": "func_800E0C44",
+          "name": "vec2Length",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -10307,7 +10307,7 @@
           }
         },
         {
-          "name": "func_800E0E1C",
+          "name": "meshPreviousCorner",
           "size": "104",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -10323,7 +10323,7 @@
           }
         },
         {
-          "name": "func_800E0EA8",
+          "name": "polygonCrossIsNegative",
           "size": "84",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -10589,7 +10589,7 @@
           }
         },
         {
-          "name": "func_800E21B4",
+          "name": "gameGetTickSeconds",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -10785,7 +10785,7 @@
           }
         },
         {
-          "name": "func_800E3460",
+          "name": "unitIsState2",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -10793,7 +10793,7 @@
           }
         },
         {
-          "name": "func_800E3470",
+          "name": "unitIsState1",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -10801,7 +10801,7 @@
           }
         },
         {
-          "name": "func_800E3480",
+          "name": "selectionClear",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -10849,7 +10849,7 @@
           }
         },
         {
-          "name": "func_800E35F0",
+          "name": "selectionSetPoint",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -10889,7 +10889,7 @@
           }
         },
         {
-          "name": "func_800E3A38",
+          "name": "selectionSetSegment",
           "size": "44",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11147,7 +11147,7 @@
           }
         },
         {
-          "name": "func_800E4A18",
+          "name": "aiFlagPlayer",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11155,7 +11155,7 @@
           }
         },
         {
-          "name": "func_800E4A38",
+          "name": "aiFlagAllPlayers",
           "size": "108",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11203,7 +11203,7 @@
           }
         },
         {
-          "name": "func_800E51A0",
+          "name": "levelHasAlternateStart",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11425,7 +11425,7 @@
           }
         },
         {
-          "name": "func_800E6AAC",
+          "name": "aiOpResetSelectionPath",
           "size": "104",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11457,7 +11457,7 @@
           }
         },
         {
-          "name": "func_800E6BF0",
+          "name": "aiOpClearSelection",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11533,7 +11533,7 @@
       },
       "functions": [
         {
-          "name": "func_800E6C5C",
+          "name": "aiOpFlagPlayer",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11983,7 +11983,7 @@
       },
       "functions": [
         {
-          "name": "func_800E76D0",
+          "name": "aiOpSetUnitStatus",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12333,7 +12333,7 @@
       },
       "functions": [
         {
-          "name": "func_800E867C",
+          "name": "aiScoreObjectiveIs0",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12341,7 +12341,7 @@
           }
         },
         {
-          "name": "func_800E86A0",
+          "name": "aiScoreObjectiveIs1",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12379,7 +12379,7 @@
       },
       "functions": [
         {
-          "name": "func_800E86C8",
+          "name": "aiScoreObjectiveIs2",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12387,7 +12387,7 @@
           }
         },
         {
-          "name": "func_800E86F0",
+          "name": "aiScoreObjectiveIs3",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12591,7 +12591,7 @@
           }
         },
         {
-          "name": "func_800E8E5C",
+          "name": "aiScoreHasLinkedPlayer",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12741,7 +12741,7 @@
       },
       "functions": [
         {
-          "name": "func_800E92F0",
+          "name": "aiScoreUnitKindIs1",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12857,7 +12857,7 @@
       },
       "functions": [
         {
-          "name": "func_800E95A8",
+          "name": "aiScoreElapsedSince",
           "size": "88",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12865,7 +12865,7 @@
           }
         },
         {
-          "name": "func_800E9600",
+          "name": "aiScoreUnitElapsed",
           "size": "96",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12927,7 +12927,7 @@
       },
       "functions": [
         {
-          "name": "func_800E97F0",
+          "name": "aiSetUnitParameter",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12935,7 +12935,7 @@
           }
         },
         {
-          "name": "func_800E9820",
+          "name": "aiUnitParameterAddress",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13449,7 +13449,7 @@
           }
         },
         {
-          "name": "func_800EAD4C",
+          "name": "aiSelectRule80135E64",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13457,7 +13457,7 @@
           }
         },
         {
-          "name": "func_800EAD74",
+          "name": "aiSelectRule80135F84",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13513,7 +13513,7 @@
           }
         },
         {
-          "name": "func_800EAFE4",
+          "name": "aiSelectRule80136078",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13529,7 +13529,7 @@
           }
         },
         {
-          "name": "func_800EB02C",
+          "name": "aiSelectRule801360E8",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13537,7 +13537,7 @@
           }
         },
         {
-          "name": "func_800EB054",
+          "name": "aiSelectRule80136164",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13553,7 +13553,7 @@
           }
         },
         {
-          "name": "func_800EB0E8",
+          "name": "aiSelectRule801361CC",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13569,7 +13569,7 @@
           }
         },
         {
-          "name": "func_800EB130",
+          "name": "aiSelectRule8013624C",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13585,7 +13585,7 @@
           }
         },
         {
-          "name": "func_800EB178",
+          "name": "aiSelectRule80136280",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13601,7 +13601,7 @@
           }
         },
         {
-          "name": "func_800EB1C0",
+          "name": "aiSelectRule801362A8",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13633,7 +13633,7 @@
           }
         },
         {
-          "name": "func_800EB2A4",
+          "name": "aiSelectRule801363E0",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13649,7 +13649,7 @@
           }
         },
         {
-          "name": "func_800EB310",
+          "name": "aiSelectRule80136424",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13657,7 +13657,7 @@
           }
         },
         {
-          "name": "func_800EB338",
+          "name": "aiSelectRule80136458",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13673,7 +13673,7 @@
           }
         },
         {
-          "name": "func_800EB394",
+          "name": "aiSelectRule80136480",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13689,7 +13689,7 @@
           }
         },
         {
-          "name": "func_800EB3F0",
+          "name": "aiSelectRule801364E8",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13697,7 +13697,7 @@
           }
         },
         {
-          "name": "func_800EB418",
+          "name": "aiSelectRule8013652C",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13713,7 +13713,7 @@
           }
         },
         {
-          "name": "func_800EB47C",
+          "name": "aiSelectRule80136560",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13761,7 +13761,7 @@
           }
         },
         {
-          "name": "func_800EB5C0",
+          "name": "aiSelectRule801366A8",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13777,7 +13777,7 @@
           }
         },
         {
-          "name": "func_800EB640",
+          "name": "aiSelectRule801366DC",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13833,7 +13833,7 @@
           }
         },
         {
-          "name": "func_800EB818",
+          "name": "aiSelectRule80136930",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13849,7 +13849,7 @@
           }
         },
         {
-          "name": "func_800EB888",
+          "name": "aiSelectRule80136A90",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13865,7 +13865,7 @@
           }
         },
         {
-          "name": "func_800EB8F8",
+          "name": "aiSelectRule80136B00",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13881,7 +13881,7 @@
           }
         },
         {
-          "name": "func_800EB968",
+          "name": "aiSelectRule80136C18",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13897,7 +13897,7 @@
           }
         },
         {
-          "name": "func_800EB9D8",
+          "name": "aiSelectRule80136D78",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13913,7 +13913,7 @@
           }
         },
         {
-          "name": "func_800EBA48",
+          "name": "aiSelectRule80136ED8",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13929,7 +13929,7 @@
           }
         },
         {
-          "name": "func_800EBAB8",
+          "name": "aiSelectRule80137038",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13945,7 +13945,7 @@
           }
         },
         {
-          "name": "func_800EBB58",
+          "name": "aiSelectRule801370E8",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13985,7 +13985,7 @@
           }
         },
         {
-          "name": "func_800EBC1C",
+          "name": "aiSelectRule801371D0",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13993,7 +13993,7 @@
           }
         },
         {
-          "name": "func_800EBC44",
+          "name": "aiSelectRule80137210",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14001,7 +14001,7 @@
           }
         },
         {
-          "name": "func_800EBC6C",
+          "name": "aiSelectRule80137248",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14009,7 +14009,7 @@
           }
         },
         {
-          "name": "func_800EBC94",
+          "name": "aiSelectRule8013728C",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14017,7 +14017,7 @@
           }
         },
         {
-          "name": "func_800EBCBC",
+          "name": "aiSelectRule80137310",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14033,7 +14033,7 @@
           }
         },
         {
-          "name": "func_800EBD04",
+          "name": "aiSelectRule80137354",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14049,7 +14049,7 @@
           }
         },
         {
-          "name": "func_800EBD4C",
+          "name": "aiSelectRule80137398",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14065,7 +14065,7 @@
           }
         },
         {
-          "name": "func_800EBDB4",
+          "name": "aiSelectRule8013741C",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14081,7 +14081,7 @@
           }
         },
         {
-          "name": "func_800EBDFC",
+          "name": "aiSelectRule80137460",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14097,7 +14097,7 @@
           }
         },
         {
-          "name": "func_800EBE44",
+          "name": "aiSelectRule801374A4",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14113,7 +14113,7 @@
           }
         },
         {
-          "name": "func_800EBEAC",
+          "name": "aiSelectRule80137518",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14129,7 +14129,7 @@
           }
         },
         {
-          "name": "func_800EBF28",
+          "name": "aiSelectRule8013755C",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14145,7 +14145,7 @@
           }
         },
         {
-          "name": "func_800EBFA4",
+          "name": "aiSelectRule801375A0",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14153,7 +14153,7 @@
           }
         },
         {
-          "name": "func_800EBFCC",
+          "name": "aiSelectRule80137614",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14169,7 +14169,7 @@
           }
         },
         {
-          "name": "func_800EC014",
+          "name": "aiSelectRule80137648",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -14185,7 +14185,7 @@
           }
         },
         {
-          "name": "func_800EC05C",
+          "name": "aiSelectRule80137670",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -15141,7 +15141,7 @@
           }
         },
         {
-          "name": "func_800F16E4",
+          "name": "effectKind23Update",
           "size": "36",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -15227,7 +15227,7 @@
       },
       "functions": [
         {
-          "name": "func_800F2010",
+          "name": "effectKind20Update",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -15275,7 +15275,7 @@
           }
         },
         {
-          "name": "func_800F2614",
+          "name": "effectKind18Update",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -15331,7 +15331,7 @@
           }
         },
         {
-          "name": "func_800F2ED4",
+          "name": "effectKind19Update",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -15463,7 +15463,7 @@
           }
         },
         {
-          "name": "func_800F38F4",
+          "name": "randomNext",
           "size": "76",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -15509,7 +15509,7 @@
       },
       "functions": [
         {
-          "name": "func_800F3A14",
+          "name": "randomSetSeed",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16103,7 +16103,7 @@
       },
       "functions": [
         {
-          "name": "func_8010552C",
+          "name": "textSetPosition",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16111,7 +16111,7 @@
           }
         },
         {
-          "name": "func_80105544",
+          "name": "textSetScale",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -16119,7 +16119,7 @@
           }
         },
         {
-          "name": "func_8010555C",
+          "name": "textSetColor",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -18564,7 +18564,7 @@
       },
       "functions": [
         {
-          "name": "func_801131A0",
+          "name": "u64ShiftRight",
           "size": "44",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -18588,7 +18588,7 @@
           }
         },
         {
-          "name": "func_80113244",
+          "name": "u64ShiftLeft",
           "size": "44",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -18596,7 +18596,7 @@
           }
         },
         {
-          "name": "func_80113270",
+          "name": "u64Modulo",
           "size": "60",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -18650,7 +18650,7 @@
       },
       "functions": [
         {
-          "name": "func_80113338",
+          "name": "u64DivideByU16",
           "size": "96",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -18696,7 +18696,7 @@
           }
         },
         {
-          "name": "func_80113434",
+          "name": "s64ShiftRight",
           "size": "44",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -20840,7 +20840,7 @@
           }
         },
         {
-          "name": "func_8011994C",
+          "name": "sequenceTicksToTime",
           "size": "84",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -21429,18 +21429,18 @@
       }
     },
     {
-      "name": "sdk/libultra/code_80119b60_8011a17c.c",
+      "name": "sdk/libultra/sequence_find_sound.c",
       "measures": {
-        "fuzzy_match_percent": 4.9152,
-        "total_code": "3904",
-        "matched_code": "8",
-        "matched_code_percent": 0.2049,
+        "fuzzy_match_percent": 54.2636,
+        "total_code": "252",
+        "matched_code": "0",
+        "matched_code_percent": 0.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
-        "total_functions": 4,
-        "matched_functions": 1,
-        "matched_functions_percent": 25.0,
+        "total_functions": 1,
+        "matched_functions": 0,
+        "matched_functions_percent": 0.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -21452,11 +21452,41 @@
         {
           "name": "func_8011A260",
           "size": "252",
-          "fuzzy_match_percent": 5.1724,
+          "fuzzy_match_percent": 54.2636,
           "metadata": {
             "virtual_address": "2148639328"
           }
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/sdk/libultra/sequence_find_sound.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
+      "name": "sdk/libultra/code_80119b60_8011a17c.c",
+      "measures": {
+        "fuzzy_match_percent": 4.8975,
+        "total_code": "3652",
+        "matched_code": "8",
+        "matched_code_percent": 0.2191,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 3,
+        "matched_functions": 1,
+        "matched_functions_percent": 33.3333,
+        "complete_code": "0",
+        "complete_code_percent": 0.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 0
+      },
+      "functions": [
         {
           "name": "func_8011A35C",
           "size": "2072",
@@ -22014,7 +22044,7 @@
       },
       "functions": [
         {
-          "name": "func_8011B9A0",
+          "name": "sequenceSetVolume",
           "size": "64",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -22646,7 +22676,7 @@
       },
       "functions": [
         {
-          "name": "func_8011C1A4",
+          "name": "audioSynthDriverDetach",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -22654,7 +22684,7 @@
           }
         },
         {
-          "name": "func_8011C1DC",
+          "name": "audioSynthDriverAttach",
           "size": "52",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -22990,7 +23020,7 @@
       },
       "functions": [
         {
-          "name": "func_8011CB60",
+          "name": "slotTableSetValue",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -23630,7 +23660,7 @@
       },
       "functions": [
         {
-          "name": "func_8011D3DC",
+          "name": "audioStringLength",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -24216,7 +24246,7 @@
       },
       "functions": [
         {
-          "name": "func_8011DC60",
+          "name": "audioVoiceMoveToLameList",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -24232,7 +24262,7 @@
           }
         },
         {
-          "name": "func_8011DCF8",
+          "name": "updatePoolFree",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -24652,7 +24682,7 @@
       },
       "functions": [
         {
-          "name": "func_8011EB90",
+          "name": "scaleByPowerOfTwo",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -25248,7 +25278,7 @@
       },
       "functions": [
         {
-          "name": "func_801210A4",
+          "name": "filterSetInput",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -25400,7 +25430,7 @@
       },
       "functions": [
         {
-          "name": "func_801214C0",
+          "name": "audioBusInitFilter",
           "size": "160",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -26632,7 +26662,7 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 59.3241,
+        "fuzzy_match_percent": 59.8973,
         "total_code": "619876",
         "matched_code": "212892",
         "matched_code_percent": 34.3443,
@@ -26654,7 +26684,7 @@
       "id": "sdk",
       "name": "SDK",
       "measures": {
-        "fuzzy_match_percent": 61.2167,
+        "fuzzy_match_percent": 61.3613,
         "total_code": "85536",
         "matched_code": "49748",
         "matched_code_percent": 58.1603,
@@ -26668,7 +26698,7 @@
         "complete_code_percent": 58.1135,
         "complete_data": "0",
         "complete_data_percent": 100.0,
-        "total_units": 234,
+        "total_units": 235,
         "complete_units": 206
       }
     }

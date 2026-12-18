@@ -4,8 +4,8 @@
 #include "game/sys_80076000.h"
 
 void func_800D153C(void) {
-    func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-    func_8010552C(0x2E, 0x3A);
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x3A);
     textDrawString(&D_8037A174, &D_80073C8C);
 }
 
@@ -13,8 +13,8 @@ void func_800D153C(void) {
 #include "game/sys_80076000.h"
 
 void func_800D158C(void) {
-    func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-    func_8010552C(0x2E, 0x46);
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x46);
     textDrawString(&D_8037A174, &D_80073C94);
 }
 
@@ -22,8 +22,8 @@ void func_800D158C(void) {
 #include "game/sys_80076000.h"
 
 void func_800D15DC(void) {
-    func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-    func_8010552C(0x2E, 0x52);
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x52);
     textDrawString(&D_8037A174, &D_80073C9C);
 }
 
@@ -31,8 +31,8 @@ void func_800D15DC(void) {
 #include "game/sys_80076000.h"
 
 void func_800D162C(void) {
-    func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-    func_8010552C(0x2E, 0x6A);
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x6A);
     textDrawString(&D_8037A174, &D_80073CA8);
 }
 
@@ -40,8 +40,8 @@ void func_800D162C(void) {
 #include "game/sys_80076000.h"
 
 void func_800D167C(void) {
-    func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-    func_8010552C(0x2E, 0x6A);
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x6A);
     textDrawString(&D_8037A174, &D_80073CBC);
 }
 
@@ -49,8 +49,8 @@ void func_800D167C(void) {
 #include "game/sys_80076000.h"
 
 void func_800D16CC(void) {
-    func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-    func_8010552C(0x2E, 0x6A);
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x6A);
     textDrawString(&D_8037A174, &D_80073CC8);
 }
 
@@ -58,22 +58,22 @@ void func_800D16CC(void) {
 #include "game/sys_80076000.h"
 
 void func_800D171C(void) {
-    func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-    func_8010552C(0x2E, 0x6A);
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x6A);
     textDrawString(&D_8037A174, &D_80073CDC);
 }
 
 void func_800D176C(s32 value) {
-    func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_8010552C(0x10C, 0x6A);
+    textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+    textSetPosition(0x10C, 0x6A);
     func_80105688(&D_8037A174, value);
 }
 #include "shared/bt_menu_render.h"
 #include "game/sys_80076000.h"
 
 void func_800D17D4(void) {
-    func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-    func_8010552C(0x2E, 0x6A);
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x6A);
     textDrawString(&D_8037A174, &D_80073CEC);
 }
 
@@ -81,8 +81,8 @@ void func_800D17D4(void) {
 #include "game/sys_80076000.h"
 
 void func_800D1824(void) {
-    func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-    func_8010552C(0x2E, 0x6A);
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x6A);
     textDrawString(&D_8037A174, &D_80073CF8);
 }
 
@@ -92,20 +92,20 @@ void func_800D1824(void) {
 #include "shared/bt_gfx.h"
 
 void func_800D1874(void) {
-    func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFFU);
-    func_8010552C(0x2E, 0x5E);
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x5E);
     textDrawString(&D_8037A174, &D_80073D08);
 }
 
 void func_800D18C4(s32 arg0, void *arg1) {
-    func_8010555C(0, 0xFF, 0, 0xFF);
-    func_8010552C(0x2E, (arg0 * 0xC) + 0x3A);
+    textSetColor(0, 0xFF, 0, 0xFF);
+    textSetPosition(0x2E, (arg0 * 0xC) + 0x3A);
     textDrawString(&D_8037A174, arg1);
 }
 
 void func_800D1930(s32 value) {
-    func_8010555C(0xFF, 0xFF, 0, 0xFF);
-    func_8010552C(0x10C, 0x3A);
+    textSetColor(0xFF, 0xFF, 0, 0xFF);
+    textSetPosition(0x10C, 0x3A);
     func_80105688(&D_8037A174, value);
 }
 
@@ -114,8 +114,8 @@ void func_800D1930(s32 value) {
 
 
 void func_800D1998(s32 value) {
-    func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_8010552C(0x10C, 0x46);
+    textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+    textSetPosition(0x10C, 0x46);
     func_80105688(&D_8037A174, value);
 }
 
@@ -130,8 +130,8 @@ void func_800D1A00(s32 ticks) {
     minutes = seconds / 60;
     formatString(secondsText, D_80073D14, seconds % 60 + 100);
     formatString(text, D_80073D18, minutes, secondsText + 1);
-    func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_8010552C(0xEC, 0x52);
+    textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+    textSetPosition(0xEC, 0x52);
     func_80105750(&D_8037A174, text);
 }
 
@@ -144,8 +144,8 @@ void func_800D1AD0(s32 ticks) {
     minutes = seconds / 60;
     formatString(secondsText, D_80073D14, seconds % 60 + 100);
     formatString(text, D_80073D18, minutes, secondsText + 1);
-    func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_8010552C(0xEC, 0x5E);
+    textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+    textSetPosition(0xEC, 0x5E);
     func_80105750(&D_8037A174, text);
 }
 

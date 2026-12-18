@@ -39,15 +39,15 @@ void func_8008F040(Vec3f *position, s32 count, f32 scale, s32 arg3) {
     s32 i;
 
     for (i = 0; i < count; i++) {
-        yaw = func_800F38F4() % 0xFFFF;
-        pitch = func_800F38F4() & 0x1FFF;
+        yaw = randomNext() % 0xFFFF;
+        pitch = randomNext() & 0x1FFF;
         horizontal = angleSin(pitch);
         dir.x = horizontal * 9.0f * angleCos(yaw);
         dir.y = angleCos(pitch) * 9.0f;
         dir.z = horizontal * 9.0f * angleSin(yaw);
-        rx = func_800F38F4() % 0xFFFF;
-        ry = func_800F38F4() % 0xFFFF;
-        rz = func_800F38F4() % 0xFFFF;
+        rx = randomNext() % 0xFFFF;
+        ry = randomNext() % 0xFFFF;
+        rz = randomNext() % 0xFFFF;
         spawnEffectKind08(position, &dir, rx, ry, rz, scale, arg3, 0, 1.0f, 0);
     }
 }
@@ -103,10 +103,10 @@ void func_8008F248(void *arg0, s32 arg1, u16 arg2, f32 arg3, f32 arg4, f32 arg5,
             temp_f0 = func_800F3880(temp_f30);
             sp10 = temp_f28 + (sp3C * temp_f20) + (sp4C * temp_f0);
             sp18 = temp_f26 + (sp44 * temp_f20) + (temp_fp * temp_f0);
-            temp_ret = func_800F38F4();
-            temp_ret_2 = func_800F38F4();
-            temp_ret_3 = func_800F38F4();
-            temp_s0 = ((sp36 + (func_800F38F4() & 0xFFF)) - 0x800) & 0xFFFF;
+            temp_ret = randomNext();
+            temp_ret_2 = randomNext();
+            temp_ret_3 = randomNext();
+            temp_s0 = ((sp36 + (randomNext() & 0xFFF)) - 0x800) & 0xFFFF;
             sp20 = angleSin(temp_s0) * 9.0f;
             sp28 = angleCos(temp_s0) * 9.0f;
             sp24 = func_800F3880(D_auto_80071C5C) + D_auto_80071C60;
@@ -298,8 +298,8 @@ void func_8008F6F4(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angl
             (*(f32 *)((u8 *)(temp_v0) + 0x1C)) = 0.0f;
             (*(f32 *)((u8 *)(temp_v0) + 0x20)) = 0.0f;
         }
-        temp_s0 = (local.sp9E + (func_800F38F4() & 0x1FFF)) - 0x1000;
-        temp_s2_2 = ((u16) arg9 + (func_800F38F4() % (u32) (local.spA6 - (u16) arg9))) & 0xFFFF;
+        temp_s0 = (local.sp9E + (randomNext() & 0x1FFF)) - 0x1000;
+        temp_s2_2 = ((u16) arg9 + (randomNext() % (u32) (local.spA6 - (u16) arg9))) & 0xFFFF;
         temp_f20 = angleSin(temp_s2_2);
         if ((u8) arg13 & 8) {
             temp_f22 = D_auto_80071CC4;
@@ -321,7 +321,7 @@ void func_8008F6F4(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angl
         }
         (*(f32 *)((u8 *)(temp_v0) + 0x2C)) = var_f20;
         func_800A7800((f32 (*)[4]) &local.sp20[0], local.sp96, local.sp8E, local.sp86);
-        func_800A7D10((f32 (*)[4]) &local.sp20[0], temp_v0 + 0x18, &local.sp10);
+        matrixTransformPoint((f32 (*)[4]) &local.sp20[0], temp_v0 + 0x18, &local.sp10);
         (*(f32 *)((u8 *)(temp_v0) + 0xC)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0xC)) + (*(f32 *)&local.sp10));
         (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x10)) + local.sp10.y);
         (*(f32 *)((u8 *)(temp_v0) + 0x1C)) = (f32) -(*(f32 *)((u8 *)(temp_v0) + 0x1C));
@@ -348,7 +348,7 @@ void func_8008FB1C(Unknown8008FB1C *d, s32 *state) {
     u8 flags;
 
     if (d->value40 & 8) {
-        if (!(func_800F38F4() & 0xF)) {
+        if (!(randomNext() & 0xF)) {
             d->value24[0] = -d->value24[0];
             d->value24[2] = -d->value24[2];
         }
@@ -365,7 +365,7 @@ void func_8008FB1C(Unknown8008FB1C *d, s32 *state) {
             func_800ED8C0(d->value0C, (flags & 0x10) ? 0x19 : 0x15);
         }
     }
-    if ((!(d->value24[1] < 0.0f) || (!(d->value40 & 1) && ((d->value40 & 0xA) || (func_800F38F4() & 7)))) && (d->value0C[1] > 0.0f)) {
+    if ((!(d->value24[1] < 0.0f) || (!(d->value40 & 1) && ((d->value40 & 0xA) || (randomNext() & 7)))) && (d->value0C[1] > 0.0f)) {
         d->value30[0] += d->value36[0];
         d->value30[1] += d->value36[1];
         d->value30[2] += d->value36[2];
@@ -443,17 +443,17 @@ void func_8008FD6C(QueryObject *object, s32 *state) {
         if (flags >= 14) {
             flags = 0;
         }
-        a = func_800F38F4() % 1280;
-        b = func_800F38F4() % 1280;
-        c = func_800F38F4() % 1280;
+        a = randomNext() % 1280;
+        b = randomNext() % 1280;
+        c = randomNext() % 1280;
         if ((u8)((u32 *)object)[7]) {
             func_8008F6F4(pos, 0, item->heading, 0, a, b, c, *heading, 0x4000, 0x2000,
                           D_80071CE0, &scene->modelParts[first + i], flags, *options & 1);
         } else {
-            angle = func_800F38F4() % 65535;
+            angle = randomNext() % 65535;
             mode = 1;
             if (!(*options & 1)) {
-                random = func_800F38F4();
+                random = randomNext();
                 mode = random % (u32)(func_8007AAA0() * 8) == 0 ? 2 : 0;
             }
             func_8008F6F4(pos, 0, item->heading, 0, a, b, c, angle, 0x2000, 0,
@@ -478,10 +478,10 @@ void func_800902BC(f32 *arg0, s32 count) {
     s32 spin;
 
     for (i = 0; i < count; i++) {
-        angleX = (func_800F38F4() % 1280) & 0xFFFF;
-        angleY = (func_800F38F4() % 1280) & 0xFFFF;
-        angleZ = (func_800F38F4() % 1280) & 0xFFFF;
-        spin = (func_800F38F4() % 65535) & 0xFFFF;
+        angleX = (randomNext() % 1280) & 0xFFFF;
+        angleY = (randomNext() % 1280) & 0xFFFF;
+        angleZ = (randomNext() % 1280) & 0xFFFF;
+        spin = (randomNext() % 65535) & 0xFFFF;
         func_8008F6F4(arg0, 0, 0, 0, angleX, angleY, angleZ, spin, 0x2000, 0,
                           D_80071CE8, 0, 0, 0x12);
     }
@@ -504,9 +504,9 @@ void func_80090428(s32 arg0, f32 *arg1, u16 arg2, s32 arg3, u16 arg4, u16 arg5, 
     var_s2 = 0;
     if ((s32) (*(u8 *)((u8 *)(temp_s3) + 0)) > 0) {
         do {
-            temp_s1 = (func_800F38F4() % 1280) & 0xFFFF;
-            temp_s0 = (func_800F38F4() % 1280) & 0xFFFF;
-            func_8008F6F4(sp3C, (s32) sp46, arg3 & 0xFFFF, arg4 & 0xFFFF, temp_s1, temp_s0, (func_800F38F4() % 1280) & 0xFFFF, (s32) arg5, 0x4000, 0x2000, D_80071CEC, (*(s32 *)((u8 *)(temp_v0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s3) + 2)) + var_s2) * 0xC), arg6, 0);
+            temp_s1 = (randomNext() % 1280) & 0xFFFF;
+            temp_s0 = (randomNext() % 1280) & 0xFFFF;
+            func_8008F6F4(sp3C, (s32) sp46, arg3 & 0xFFFF, arg4 & 0xFFFF, temp_s1, temp_s0, (randomNext() % 1280) & 0xFFFF, (s32) arg5, 0x4000, 0x2000, D_80071CEC, (*(s32 *)((u8 *)(temp_v0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s3) + 2)) + var_s2) * 0xC), arg6, 0);
             var_s2 += 1;
         } while (var_s2 < (s32) (*(u8 *)((u8 *)(temp_s3) + 0)));
     }
@@ -538,13 +538,13 @@ void func_800905D8(s32 sound, f32 *position, s32 arg2, s32 arg3, s32 arg4, s32 a
     if ((s32) (*(u8 *)((u8 *)(temp_s5) + 0)) > 0) {
         temp_s6 = (u8) arg6 & 0xFF;
         do {
-            temp_ret = func_800F38F4();
-            temp_ret_2 = func_800F38F4();
-            temp_ret_3 = func_800F38F4();
-            temp_ret_4 = func_800F38F4();
+            temp_ret = randomNext();
+            temp_ret_2 = randomNext();
+            temp_ret_3 = randomNext();
+            temp_ret_4 = randomNext();
             temp_a0 = temp_ret_4 / 65535;
             if (temp_s6 == 0) {
-                var_a1 = ((func_800F38F4() & 7) == 0) * 2;
+                var_a1 = ((randomNext() & 7) == 0) * 2;
             } else {
                 var_a1 = temp_s6;
             }

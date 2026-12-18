@@ -839,7 +839,7 @@ void func_80085470(void *arg0, void *arg1, s32 arg2) {
     corners[11] = (f32) (*(s16 *)((u8 *)(temp_v1) + 0xA));
     matrixUnpackFixed((f32 (*)[4]) matrix, arg1 + 8, var_a2, var_a3);
     do {
-        func_800A7D10((f32 (*)[4]) matrix, (Vec3f *) var_s2, var_s0);
+        matrixTransformPoint((f32 (*)[4]) matrix, (Vec3f *) var_s2, var_s0);
         var_s2 += 3;
         var_s3 += 1;
         (*(f32 *)((u8 *)(var_s1) + 4)) = (f32) var_s0->x;

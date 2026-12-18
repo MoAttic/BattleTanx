@@ -33,7 +33,7 @@ s32 func_800EDB20(void *source, u32 indexX, u32 yz) {
     effect->position.x += (s16)indexX;
     effect->position.y += y;
     effect->position.z += (s16)yz;
-    effect->angle = func_800F38F4();
+    effect->angle = randomNext();
     if (effect->angle & 1) {
         effect->spin = -100;
     } else {
@@ -65,12 +65,12 @@ void func_800EDC64(OffsetEffect *effect, s32 *result) {
             offset.x = 0.0f;
             offset.z = 95.0f;
             offset.y = 40.0f;
-            func_800A7D10((f32 (*)[4])(owner + 0x40C), &offset, &effect->position);
+            matrixTransformPoint((f32 (*)[4])(owner + 0x40C), &offset, &effect->position);
         }
         if ((profile->flags & 1) && effect->position.y <= effect->size) {
             effect->position.y = effect->size;
             effect->velocity.y = -effect->velocity.y / 2.0f;
-            if (func_800F38F4() & 1) {
+            if (randomNext() & 1) {
                 effect->spin = -effect->spin;
             }
         }

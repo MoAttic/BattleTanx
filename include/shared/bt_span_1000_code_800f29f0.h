@@ -13,7 +13,7 @@ extern s32 func_800F3BE4(f32 radians);
 extern f32 angleCos(u32 angle);
 
 
-extern unsigned int func_800F38F4(void);
+extern unsigned int randomNext(void);
 
 
 

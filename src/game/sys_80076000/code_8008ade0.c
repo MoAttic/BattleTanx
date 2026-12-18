@@ -297,17 +297,17 @@ void func_8008B9E8(void) {
     D_802C3800[34].draw = (EffectDraw)func_8008EBA0;
     D_802C3800[12].update = (EffectUpdate)func_800F0DE0;
     D_802C3800[12].draw = (EffectDraw)func_800F0E4C;
-    D_802C3800[35].update = (EffectUpdate)func_800F16E4;
+    D_802C3800[35].update = (EffectUpdate)effectKind23Update;
     D_802C3800[35].draw = (EffectDraw)func_800F1708;
     D_802C3800[36].update = (EffectUpdate)func_800F1CA0;
     D_802C3800[13].update = (EffectUpdate)func_800F1670;
-    D_802C3800[24].update = (EffectUpdate)func_800F2614;
+    D_802C3800[24].update = (EffectUpdate)effectKind18Update;
     D_802C3800[24].draw = (EffectDraw)func_800F26B4;
     D_802C3800[14].update = (EffectUpdate)func_800F2AE4;
     D_802C3800[14].draw = (EffectDraw)func_800F2D58;
     D_802C3800[15].update = (EffectUpdate)func_800F3490;
     D_802C3800[15].draw = (EffectDraw)func_800F3770;
-    D_802C3800[25].update = (EffectUpdate)func_800F2ED4;
+    D_802C3800[25].update = (EffectUpdate)effectKind19Update;
     D_802C3800[25].draw = (EffectDraw)func_800F2EFC;
     D_802C3800[32].update = (EffectUpdate)func_800F30C8;
     D_802C3800[32].draw = (EffectDraw)videoInterpolateFadeColor;
@@ -328,7 +328,7 @@ void func_8008B9E8(void) {
     D_802C3800[17].draw = (EffectDraw)func_8008FC9C;
     D_802C3800[5].update = (EffectUpdate)func_80092734;
     D_802C3800[5].event = (EffectEvent)func_8009345C;
-    D_802C3800[23].update = (EffectUpdate)func_800F2010;
+    D_802C3800[23].update = (EffectUpdate)effectKind20Update;
     D_802C3800[23].event = (EffectEvent)func_800F2478;
     D_802C3800[18].update = (EffectUpdate)func_8008FD6C;
     D_802C3800[18].event = (EffectEvent)func_80090BE0;
@@ -342,7 +342,7 @@ void func_8008B9E8(void) {
     D_802C3800[27].draw = (EffectDraw)D_auto_800A0CE0;
     D_802C3800[27].event = (EffectEvent)func_800A2EA4;
     D_802C3800[3].update = (EffectUpdate)func_800913AC;
-    if (func_8007AAF4()->unk0 != 8) {
+    if (gameGetCurrentState()->unk0 != 8) {
         D_802C3800[3].draw = (EffectDraw)func_80090F94;
     }
     D_802C3800[3].event = (EffectEvent)func_800916B8;
@@ -506,7 +506,7 @@ void func_8008C2EC(void *position, s32 radius) {
     if (radius > 2000) {
         func_800F2E50(-1, -1, -1, 12, -1);
         if (!func_800EC644()) {
-            color = D_auto_801259DC[func_8007AAF4()->unk4];
+            color = D_auto_801259DC[gameGetCurrentState()->unk4];
             func_800F3014(-30, -38, 0, color[0], color[1], color[2], 240, 0);
         }
     }
@@ -891,7 +891,7 @@ void func_8008CF40(QueryObject *arg0, s32 *arg1) {
             *arg1 = 2;
             if (var_s2 != 0) {
                 if ((*(s16 *)((u8 *)(arg0) + 0x2E)) == 1) {
-                    var_a0 = *(&D_auto_80125CD0 + (func_800F38F4() & 3));
+                    var_a0 = *(&D_auto_80125CD0 + (randomNext() & 3));
                 } else if ((local.sp18 >= 4U) && (var_a0 = 0xE, ((*(s32 *)((u8 *)(local.sp18) + 8)) == 0))) {
 
                 } else {
@@ -1246,8 +1246,8 @@ EffectKind16 *func_8008DF2C(Vec3f *pos, f32 speed, u16 angle, s8 arg3, u8 arg4, 
         endOffset.x = end->x - e->pos.x;
         endOffset.y = end->y - e->pos.y;
         endOffset.z = end->z - e->pos.z;
-        func_800A7BE8(&inverse, &startOffset, &e->localStart);
-        func_800A7BE8(&inverse, &endOffset, &e->localEnd);
+        matrixRotateVector(&inverse, &startOffset, &e->localStart);
+        matrixRotateVector(&inverse, &endOffset, &e->localEnd);
     }
     return e;
 }
@@ -1501,7 +1501,7 @@ block_35:
                 *arg1 = 2;
                 if (var_s2 != 0) {
                     if ((*(u8 *)((u8 *)(arg0) + 0x34)) == 1) {
-                        var_a0 = *(&D_auto_80125CD0 + ((func_800F38F4() & 3) * 4));
+                        var_a0 = *(&D_auto_80125CD0 + ((randomNext() & 3) * 4));
                     } else if ((hit.object >= 4U) && (var_a0 = 0xE, ((*(s32 *)((u8 *)(hit.object) + 8)) == 0))) {
 
                     } else {

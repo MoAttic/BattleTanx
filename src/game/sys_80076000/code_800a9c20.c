@@ -4,7 +4,7 @@
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007eba0.h"
 
-void func_800A9C20(void)
+void frameBeginVertexBatch(void)
 {
     FrameState *record = frameGetState();
     record->firstVertex = record->vertexCount;

@@ -151,7 +151,7 @@ void func_800E56B0(void *pairing) {
     }
 
     if (!first->target || !second->target) {
-        if (distance > D_80074650 || !func_800E3460(first) || !func_800E3460(second)) return;
+        if (distance > D_80074650 || !unitIsState2(first) || !unitIsState2(second)) return;
         if ((first->flags | second->flags) & 4) return;
         if (!first->target && !second->target) return;
         reverse = first->target != NULL;
@@ -159,7 +159,7 @@ void func_800E56B0(void *pairing) {
         targets = func_800E0C8C(first->target, second->target);
         toSecond = func_800E0C8C(a, second->target);
         toFirst = func_800E0C8C(b, first->target);
-        if (!func_800E3460(first) || !func_800E3460(second)) return;
+        if (!unitIsState2(first) || !unitIsState2(second)) return;
         if ((first->flags | second->flags) & 4) return;
         if (targets > D_auto_80074654 && toSecond > D_auto_80074654 &&
             toFirst > D_auto_80074654 && (!previous || distance > D_auto_80074654)) return;
@@ -315,7 +315,7 @@ void func_800E5BA0(s32 arg0, s32 arg1) {
                 if (a->visible == 0) {
                     clearUnitPairing(p);
                 } else if (((a->flags & 4) && (b->flags & 4)) ||
-                           (func_800E3470(a) != 0 && func_800E3470(b) != 0)) {
+                           (unitIsState1(a) != 0 && unitIsState1(b) != 0)) {
                     clearUnitPairing(p);
                     p->flags[0] = 1;
                     p->flags[3] = 1;
@@ -412,7 +412,7 @@ block_11:
             var_f20 = func_800E0C8C(point, var_a1);
         } else {
 block_31:
-            func_800E3480((s32 *) command);
+            selectionClear((s32 *) command);
         }
         break;
     case 1:
@@ -442,7 +442,7 @@ block_40:
         break;
     case 3:
         if (func_800E3C34(unit, (*(void **)((u8 *)(command) + 0x10)), (*(void **)((u8 *)(command) + 0x14))) == 0) {
-            func_800E3480((s32 *) command);
+            selectionClear((s32 *) command);
             unit->tracked = NULL;
         }
         break;
@@ -545,7 +545,7 @@ void func_800E63F4(s32 unused0, s32 unused1, s32 *flags) {
     for (i = 0; i < 20; i++) {
         id = i;
         unit = unitGetRecord(id);
-        if ((unit->visible == 0) || (func_800E3470(unit) != 0)) {
+        if ((unit->visible == 0) || (unitIsState1(unit) != 0)) {
             if (id == D_801358B0) {
                 D_801358B0 = (id + 1) % 20;
             }
@@ -760,12 +760,12 @@ s32 func_800E6A78(struct ResetState *context) {
 
     point[1] = 0.0f;
     point[0] = 0.0f;
-    func_800E3A38(context->selection, &((PlayerRecord *)context->owner)->value144, point);
+    selectionSetSegment(context->selection, &((PlayerRecord *)context->owner)->value144, point);
     return -1;
 }
 
-s32 func_800E6AAC(struct ResetState *context) {
-    func_800E3480(context->selection);
+s32 aiOpResetSelectionPath(struct ResetState *context) {
+    selectionClear(context->selection);
     if (context->field40 == 1 && context->params[0] > 0.0f) {
         historyTruncate(&((SelectionPath *)context->selection)->history, 0);
     }
@@ -810,9 +810,9 @@ s32 func_800E6BBC(struct ResetState *context) {
 }
 #include "shared/bt_span_1000_code_800e21e4.h"
 
-s32 func_800E6BF0(struct ResetState *context) {
+s32 aiOpClearSelection(struct ResetState *context) {
     SelectionState *selection = context->selection;
 
-    func_800E3480(selection->command);
+    selectionClear(selection->command);
     return -1;
 }

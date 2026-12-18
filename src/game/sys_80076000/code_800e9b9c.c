@@ -69,7 +69,7 @@ f32 func_800E9C24(AiScoreContext *context) {
 #include "game/ai_commands.h"
 
 f32 func_800E9D30(AiScoreContext *context) {
-    if (context->memberPlay == context->slotPlay && func_800E3460(context->unit)) {
+    if (context->memberPlay == context->slotPlay && unitIsState2(context->unit)) {
         return D_80074948;
     }
     return 0.0f;

@@ -2,7 +2,7 @@
 
 #include "shared/bt_span_1000_code_8011f7f0.h"
 #include <ultra64.h>
-#include "game/sys_8011C210.h"
+#include "game/sys_8011c210.h"
 
 struct CallbackRecord;
 

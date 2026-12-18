@@ -84,8 +84,8 @@ void func_800C5580(void) {
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 4))] + 0x200, 2, 1, 0x140, 0xF0, 0x20, 0x18, 0, 0, 0x140, 0xF0, 0, 0, temp_f20, temp_f20);
     func_8010698C(&D_803276D4);
     func_801054E0(3);
-    func_80105544(temp_f20, temp_f20);
-    func_8010552C(0, 0xB9);
+    textSetScale(temp_f20, temp_f20);
+    textSetPosition(0, 0xB9);
     func_80105A50(&D_803276D4, &D_800735D0, 0, 0x140);
 }
 

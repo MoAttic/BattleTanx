@@ -6,33 +6,9 @@
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 #include "include_asm.h"
+#include "sdk/sequence_find_sound.h"
 
 #ifdef NON_MATCHING
-ALSound *func_8011A260(ALSeqPlayer *player, u8 key, u8 velocity, u8 channel) {
-    ALInstrument *instrument = player->chanState[channel].instrument;
-    s32 low = 1;
-    s32 high = instrument->soundCount;
-    s32 mid;
-    ALSound *sound;
-    ALKeyMap *range;
-
-    while (low <= high) {
-        mid = (low + high) / 2;
-        sound = instrument->soundArray[mid - 1];
-        range = sound->keyMap;
-        if (key >= range->keyMin && key <= range->keyMax &&
-            velocity >= range->velocityMin && velocity <= range->velocityMax) {
-            return sound;
-        }
-        if (key < range->keyMin || (velocity < range->velocityMin && key <= range->keyMax)) {
-            high = mid - 1;
-        } else {
-            low = mid + 1;
-        }
-    }
-    return NULL;
-}
-
 #include "sdk/sequence_events.h"
 
 f32 func_8011B4A0(s16);
@@ -339,7 +315,6 @@ void func_8011A35C(void *arg0, void *player) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8011A260);
 INCLUDE_ASM("span_1000", func_8011A35C);
 #endif
 #include "shared/bt_span_1000_code_80119b60.h"

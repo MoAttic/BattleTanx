@@ -1,4 +1,4 @@
-#include "game/sys_8011C210.h"
+#include "game/sys_8011c210.h"
 
 void func_8011CAA0(SlotTable *player, u8 arg1) {
     AudioQueueEvent event;

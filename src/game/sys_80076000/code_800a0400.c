@@ -136,7 +136,7 @@ void func_800A06F8(ShotEffect *shot, s32 source, s32 unused, PositionReport *rep
             *result = 4;
             return;
         }
-        if (!func_800E3470(sender->unit) || sender->unit->kind != 1) {
+        if (!unitIsState1(sender->unit) || sender->unit->kind != 1) {
             shotRelease(shot);
             *result = 5;
         }

@@ -2,7 +2,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "game/sys_8011C210.h"
+#include "game/sys_8011c210.h"
 #include "shared/bt_menu_render.h"
 #include "span_1000/code_8007963c.h"
 s32 soundStopSlot(s32 id)

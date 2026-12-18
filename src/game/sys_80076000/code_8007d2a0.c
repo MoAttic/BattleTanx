@@ -31,7 +31,7 @@ void func_8007D2A0(u32 id) {
         func_80079BB4(transition);
         musicSetVolume((D_80125794 << 28) >> 16);
     } else {
-        func_80079BD4();
+        gameMusicStop();
     }
 }
 

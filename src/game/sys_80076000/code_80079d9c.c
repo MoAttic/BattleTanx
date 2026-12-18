@@ -34,7 +34,7 @@ void func_80079DC8(s32 input) {
     config.mode = (s8)input;
     config.outputRate = osAiSetFrequency(22050);
     config.heap = &D_80150340;
-    func_8011C1DC((s32)D_801502F0, (s32)&config);
+    audioSynthDriverAttach((s32)D_801502F0, (s32)&config);
     samples = (2.0f * (f32) config.outputRate) / D_800710E0;
     whole = (s32) samples;
     rounded = (f64) whole;

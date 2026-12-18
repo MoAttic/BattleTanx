@@ -15,7 +15,7 @@ s32 func_80088590(s32 kind) {
             case 13:
             case 14:
             case 16:
-                switch (func_800F38F4() % 11) {
+                switch (randomNext() % 11) {
                     case 0:
                     case 1:
                     case 2:
@@ -188,7 +188,7 @@ block_17:
                             if ((s32) temp_s1 < playerGetCount()) {
                                 local.sp4EC = (*(s32 *)((u8 *)(temp_s0) + 0xC));
                                 local.sp4E8 = (*(s32 *)((u8 *)(temp_s0) + 0x10));
-                                temp_s2 = (*(s32 *)((u8 *)(((temp_s1 * 4) + func_8007AAF4())) + 0x1D4));
+                                temp_s2 = (*(s32 *)((u8 *)(((temp_s1 * 4) + gameGetCurrentState())) + 0x1D4));
                                 temp_s3 = ((u16) (*(u16 *)((u8 *)(temp_s0) + 4)) >> 3) & 3;
                                 var_v1 = 0;
                                 if (func_8007C6D8() == 0) {
@@ -229,7 +229,7 @@ block_17:
                     if ((*(s32 *)((u8 *)(var_s2) + 0x284)) > 0) {
                         do {
 loop_55:
-                            temp_v1_4 = &local.sp30 + ((func_800F38F4() % (u32) var_s5) * 0xC);
+                            temp_v1_4 = &local.sp30 + ((randomNext() % (u32) var_s5) * 0xC);
                             if ((*(s32 *)((u8 *)(temp_v1_4) + 8)) != 0x17) {
                                 goto loop_55;
                             }
@@ -423,7 +423,7 @@ s32 func_80088CF0(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, u32 arg4, void *arg5, 
     void *var_v1_5;
 
     local.spF4 = arg0;
-    local.sp11C = func_8007AAF4();
+    local.sp11C = gameGetCurrentState();
     osGetTime();
     D_80135820 = 0;
     temp_v0 = local.spF4 * 3;
@@ -661,7 +661,7 @@ loop_47:
                                 var_s3 = &local.sp68;
                                 local.sp94 = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA));
 loop_49:
-                                func_800A7D10(&sp28[0], var_s3, var_s0);
+                                matrixTransformPoint(&sp28[0], var_s3, var_s0);
                                 var_s3 += 0xC;
                                 var_s4 += 1;
                                 (*(f32 *)((u8 *)(var_s2) + 4)) = (f32) (*(f32 *)((u8 *)(var_s0) + 0));

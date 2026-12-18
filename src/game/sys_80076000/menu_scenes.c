@@ -14,9 +14,9 @@ void func_800ABFB0(void) {
 void func_800ABFD0(void) {
     func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     func_801054E0(1);
-    func_8010552C(0, 0x55);
+    textSetPosition(0, 0x55);
     func_80105A50(&D_803276D4, &D_800731B0, 0, 0x140);
 }
 
@@ -95,7 +95,7 @@ void func_800AC2E0(void) {
     D_80327B21 = D_80327B20 = 0;
     switch (D_803276E0) {
     case 0:
-        func_80079BD4();
+        gameMusicStop();
         D_80327708 = 0;
         D_803276E1 = 0xFF;
         D_803276F0 = 0;
@@ -112,9 +112,9 @@ void func_800AC2E0(void) {
         D_803277F8 = menuTimeUsec() + 8000000;
         D_80327800 = menuTimeUsec() + 9000000;
         D_8032780B = D_8032780A = D_80327809 = D_80327808 = 0;
-        D_80327810 = func_800B9C0C((u8 *)&D_80132634);
-        D_80327814 = func_800B9C0C((u8 *)&D_80132660);
-        D_80327818 = func_800B9C0C((u8 *)&D_8013269C);
+        D_80327810 = stringLength((u8 *)&D_80132634);
+        D_80327814 = stringLength((u8 *)&D_80132660);
+        D_80327818 = stringLength((u8 *)&D_8013269C);
         D_80327B30 = 0;
         if (D_80327B34 != -1) {
             soundStopSlot(D_80327B34);
@@ -140,7 +140,7 @@ void func_800AC2E0(void) {
         break;
     case 14:
         D_803276E0 = 15;
-        D_80327A6C = func_800B9C0C((u8 *)&D_80132C9C);
+        D_80327A6C = stringLength((u8 *)&D_80132C9C);
         D_80327A60 = menuTimeUsec();
         D_80327A58 = menuTimeUsec() + 9000000;
         D_80327A78 = menuTimeUsec();
@@ -153,7 +153,7 @@ void func_800AC2E0(void) {
     default:
         return;
     }
-    func_80079BD4();
+    gameMusicStop();
     func_80079BB4(music);
     musicSetVolume((s16)((u32)D_80125794 << 12));
 }
@@ -194,8 +194,8 @@ void func_800AD340(void) {
     (*(s32 *)((u8 *)(temp_v0) + 0x4C)) = 0;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 4))] + 0x200, 2, 1, 0x140, 0xF0, 0x20, 0x20, 0, 0, 0x140, 0xF0, 0, 0, D_800731D8, D_800731D8);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, D_8032770C);
-    func_8010552C(0, 0x3A);
+    textSetColor(0xC8, 0xC8, 0xC8, D_8032770C);
+    textSetPosition(0, 0x3A);
     func_80105D90(&D_803276D4, &D_80132310, 0xC, 0xC, 0, 0x140);
     func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327730);
 }
@@ -236,8 +236,8 @@ void func_800AD5A0(void) {
     D_803276D4 = temp_v0 + 0x50;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 8))] + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_800731DC, D_800731DC);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-    func_8010552C(0, 0x96);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetPosition(0, 0x96);
     func_80105D90(&D_803276D4, &D_8013246C, 1, 0xC, 0, 0x140);
     func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327764);
     func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327760);
@@ -312,8 +312,8 @@ void func_800AD828(void) {
     D_803276D4 = temp_v0_3 + 7;
     func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x14)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-    func_8010552C(0, 0x96);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetPosition(0, 0x96);
     switch (D_80327790) {
     case 0:
         var_a1 = &D_80132490;
@@ -399,8 +399,8 @@ void func_800ADD70(void) {
     D_803276D4 = temp_v0_3 + 7;
     func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-    func_8010552C(0x28, 0x96);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetPosition(0x28, 0x96);
     switch (D_8032780C) {
     case 0:
         var_a1 = &D_80132634;
@@ -486,8 +486,8 @@ void func_800AE2B8(void) {
     D_803276D4 = temp_v0_3 + 7;
     func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x18)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-    func_8010552C(0x28, 0x96);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetPosition(0x28, 0x96);
     switch (D_8032784C) {
     case 0:
         var_a1 = &D_801326C4;
@@ -540,8 +540,8 @@ void func_800AE800(void) {
     D_803276D4 = temp_v0 + 0x50;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x1C))] + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_800731EC, D_800731EC);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-    func_8010552C(0x28, 0x96);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetPosition(0x28, 0x96);
     func_80105D90(&D_803276D4, (u8 *) D_80132754, 1, 0xC, 0, 0x140);
     func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327880);
 }
@@ -616,8 +616,8 @@ void func_800AEA50(void) {
     D_803276D4 = temp_v0_3 + 7;
     func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x28)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-    func_8010552C(0x28, 0x96);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetPosition(0x28, 0x96);
     switch (D_803278BC) {
     case 0:
         var_a1 = &D_80132778;
@@ -707,22 +707,22 @@ void func_800AEF98(void) {
     switch (D_803278F0) {
     case 0:
         func_8010698C(&D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-        func_8010552C(0x28, 0x96);
+        textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+        textSetPosition(0x28, 0x96);
         var_a1 = &D_80132994;
 block_10:
         func_80105D90(&D_803276D4, var_a1, 2, 0xC, 0, 0x140);
         return;
     case 1:
         func_8010698C(&D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-        func_8010552C(0x28, 0x96);
+        textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+        textSetPosition(0x28, 0x96);
         var_a1 = &D_801329C8;
         goto block_10;
     case 2:
         func_8010698C(&D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-        func_8010552C(0x28, 0x96);
+        textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+        textSetPosition(0x28, 0x96);
         func_80105D90(&D_803276D4, &D_80132A04, 2, 0xC, 0, 0x140);
         func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, (s32) D_80327923);
         return;
@@ -753,8 +753,8 @@ void func_800AF534(void) {
     menuDrawPanel(6, D_80327972, 202, 84, D_800731F8);
     if ((u32)D_80327948 <= 2) {
         func_8010698C((Unknown800AB128 **)&D_803276D4);
-        func_8010555C(200, 200, 200, 255);
-        func_8010552C(40, 150);
+        textSetColor(200, 200, 200, 255);
+        textSetPosition(40, 150);
         text = D_80327948 == 0 ? D_80132A34 : (D_80327948 == 1 ? D_80132A78 : D_80132AA8);
         func_80105D90(&D_803276D4, (u8 *)text, D_80327948 == 2 ? 1 : 2, 12, 0, 320);
         if (D_80327948 == 2) {
@@ -888,22 +888,22 @@ void func_800B0440(void) {
     switch (D_80327A68) {
     case 0:
         func_8010698C(&D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-        func_8010552C(0x28, 0x96);
+        textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+        textSetPosition(0x28, 0x96);
         var_a1 = &D_80132C9C;
 block_11:
         func_80105D90(&D_803276D4, var_a1, 1, 0xC, 0, 0x140);
         return;
     case 1:
         func_8010698C(&D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-        func_8010552C(0x28, 0x96);
+        textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+        textSetPosition(0x28, 0x96);
         var_a1 = &D_80132CBC;
         goto block_11;
     case 2:
         func_8010698C(&D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-        func_8010552C(0x28, 0x96);
+        textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+        textSetPosition(0x28, 0x96);
         var_a1 = &D_auto_80132CD8;
         goto block_11;
     }
@@ -971,8 +971,8 @@ void func_800B098C(void) {
     D_803276D4 = temp_v0_2 + 0x38;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x14))] + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-    func_8010552C(0x28, 0x96);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetPosition(0x28, 0x96);
     func_80105D90(&D_803276D4, &D_80132CE8, 3, 0xC, 0, 0x140);
 }
 
@@ -1045,8 +1045,8 @@ void func_800B0D1C(void) {
     switch (D_80327AB0) {
     case 0:
         func_8010698C(&D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-        func_8010552C(0x28, 0x96);
+        textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+        textSetPosition(0x28, 0x96);
         var_a1 = &D_80132D40;
         var_a2 = 2;
 block_12:
@@ -1054,16 +1054,16 @@ block_12:
         return;
     case 1:
         func_8010698C(&D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-        func_8010552C(0x28, 0x96);
+        textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+        textSetPosition(0x28, 0x96);
         var_a1 = &D_80132D6C;
 block_11:
         var_a2 = 1;
         goto block_12;
     case 2:
         func_8010698C(&D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-        func_8010552C(0x28, 0x96);
+        textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+        textSetPosition(0x28, 0x96);
         var_a1 = &D_80132D88;
         goto block_11;
     }
@@ -1106,8 +1106,8 @@ void func_800B1264(void) {
     D_803276D4 = temp_v0 + 0x50;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x24))] + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_auto_80073210, D_auto_80073210);
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-    func_8010552C(0x28, 0x96);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetPosition(0x28, 0x96);
     switch (D_80327AF8) {
     case 0:
         var_a1 = &D_80132DA0;

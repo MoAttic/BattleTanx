@@ -39,7 +39,7 @@ s32 func_8007AAE4(void) {
     return D_80134E5C;
 }
 
-S *func_8007AAF4(void) {
+S *gameGetCurrentState(void) {
     return D_801B4ABC;
 }
 
@@ -63,7 +63,7 @@ void func_8007AB04(void) {
     func_800865E0();
     controllerInitBindings();
     func_800D05DC();
-    func_800F3A14((s32) (u32) osGetTime());
+    randomSetSeed((s32) (u32) osGetTime());
     func_800A8ECC();
     func_800A8EE0();
     input = controllerReadMirrored(0);

@@ -36,7 +36,7 @@ s32 func_8009FB8C(CombatUnit *unit) {
     return var_v0;
 }
 
-u8 func_8009FBE4(CombatUnit *unit) {
+u8 unitGetTeam(CombatUnit *unit) {
     PlayerRecord *player = playerGetRecord(unit->player);
     return player->team;
 }
@@ -254,7 +254,7 @@ INCLUDE_ASM("span_1000", func_800A0218);
 INCLUDE_ASM("span_1000", func_800A037C);
 #include "game/sys_80076000.h"
 #include "shared/bt_unit.h"
-void func_800A0380(void) {
+void markerSlotsClear(void) {
     s32 i;
     for (i = 0; i < 20; i++) {
         D_802D8180[i].active = 0;

@@ -29,7 +29,7 @@ extern void audioCreateThread(s32 priority);
 extern void func_80079C20(s32);
 extern void gameAudioInit(s32 input);
 
-extern void func_8011B9A0(void *seqp, s16 volume);
+extern void sequenceSetVolume(void *seqp, s16 volume);
 
 extern s32 sequenceGetDivision(s32);
 
@@ -136,14 +136,14 @@ extern s32 aiSetRailSpeed(struct ResetState *);
 extern s32 aiOpCopyFlagInverted(struct ResetState *context);
 
 s32 aiSetStatusTicks(struct ResetState *context);
-s32 func_800E6AAC(struct ResetState *context);
+s32 aiOpResetSelectionPath(struct ResetState *context);
 extern s32 aiOpClearSelectionFlag(struct ResetState *context);
 
 extern s8 D_8032900F;
 
 s32 func_800E7168(struct ResetState *context, s32 action);
 
-extern s32 func_800E6BF0(struct ResetState *);
+extern s32 aiOpClearSelection(struct ResetState *);
 
 extern s32 aiOpCopyFlag(struct ResetState *context);
 
@@ -163,7 +163,7 @@ extern s32 func_800E6B14(struct ResetState *);
 
 extern s32 func_800E6970(struct ResetState *context);
 
-extern s32 func_800E6C5C(struct ResetState *);
+extern s32 aiOpFlagPlayer(struct ResetState *);
 
 extern s32 aiSetObjective(struct ResetState *context);
 
@@ -206,7 +206,7 @@ extern s32 func_800E72FC(struct ResetState *);
 
 extern u8 D_80135778[];
 
-extern f32 func_800E95A8(s32 startTime);
+extern f32 aiScoreElapsedSince(s32 startTime);
 
 extern s32 D_8033B628;
 extern s32 D_8033B62C;
@@ -440,7 +440,7 @@ extern s32 D_803C4D70;
 extern f64 D_80074F10;
 extern f32 D_80074F18;
 
-int func_800E3470(struct CombatUnit *unit);
+int unitIsState1(struct CombatUnit *unit);
 
 s32 musicStop();
 
@@ -536,7 +536,7 @@ void func_80099D90();
 
 void func_800E5F30(struct CombatUnit *unit);
 
-void func_800E4A18(s32 arg0);
+void aiFlagPlayer(s32 arg0);
 
 void aiSetParameter(void *store, u32 key, f32 value);
 
@@ -797,7 +797,7 @@ s32 func_8008CED0(void);
 
 void func_800A7ECC(f32 src[4][4], f32 dst[4][4], f32 scale);
 
-void func_800E4A38(void);
+void aiFlagAllPlayers(void);
 
 extern f32 D_800710F0;
 void gameTimersInit(void);
@@ -805,7 +805,7 @@ void gameTimersInit(void);
 extern s32 D_80134FC0[];
 s32 func_800D3AC4(s32 value, s32 arg1, s32 arg2, s32 *exact, s32 *offset);
 
-u16 func_800E0E1C(u16 index);
+u16 meshPreviousCorner(u16 index);
 
 void func_800D1EBC(u32 kind);
 
@@ -1012,7 +1012,7 @@ extern f32 D_80074444;
 extern f32 D_80074448;
 f32 func_800E0C8C(f32 *a, f32 *b);
 
-void func_800A7BE8(EffectMatrix16 *matrix, Vec3f *v, Vec3f *out);
+void matrixRotateVector(EffectMatrix16 *matrix, Vec3f *v, Vec3f *out);
 
 extern s32 D_802DF560[];
 s32 func_800A933C(void);
@@ -1025,7 +1025,7 @@ void func_800DDBCC(void);
 extern f64 D_80074D20;
 void func_800F0DE0(EffectKind0C *effect, s32 *state);
 
-void func_800A9DA8(u8 color[4]);
+void frameOverlaySetPrimColor(u8 color[4]);
 
 void frameSetOverlayEnvColor(u8 color[4]);
 
@@ -1041,7 +1041,7 @@ void func_800A7650(f32 matrix[4][4]);
 extern s8 D_80327E31;
 s32 func_800C36E8(void);
 
-void func_800A9F80(s32 arg0, s32 arg1);
+void frameSetTextureShift(s32 arg0, s32 arg1);
 
 extern f32 D_800730CC;
 void func_800A841C(f32 src[4][4], f32 dst[4][4], u16 angle);
@@ -1065,7 +1065,7 @@ extern f64 D_80072020;
 extern f64 D_80072028;
 s32 sceneViewSphereIsCulled(f32 x, f32 y, f32 r, SceneView *c);
 
-void func_800AB65C(ListNode *node);
+void listNodeUnlink(ListNode *node);
 
 s32 func_800EB990(struct ResetState *context);
 
@@ -1097,7 +1097,7 @@ extern s32 func_80095F30(s32 x0, s32 z0, s32 x1, s32 z1, s32 mode, s32 view);
 
 extern s32 D_80125710;
 
-extern S *func_8007AAF4(void);
+extern S *gameGetCurrentState(void);
 extern s16 D_80125A30[];
 
 extern u32 D_803282A8[][17];
@@ -1133,7 +1133,7 @@ void func_800F45C8(void);
 
 s32 func_8010AA6C(struct PolygonPoint a, struct PolygonPoint b, struct PolygonPoint c, struct PolygonPoint d, struct PolygonPoint *delta, struct PolygonPoint *hit);
 
-void func_800A9C20(void);
+void frameBeginVertexBatch(void);
 
 typedef struct FrameVertexSource {
     u16 s;
@@ -1151,7 +1151,7 @@ s32 polygonPointDistanceClass(struct PolygonPoint *a, struct PolygonPoint *b, s3
 
 s32 func_8010BC10(struct PolygonPoint a, struct PolygonPoint b, struct PolygonPoint c, struct PolygonPoint d, struct PolygonPoint *hit);
 
-s32 func_800E0EA8(struct PolygonPoint *a, struct PolygonPoint *origin, struct PolygonPoint *c);
+s32 polygonCrossIsNegative(struct PolygonPoint *a, struct PolygonPoint *origin, struct PolygonPoint *c);
 
 extern void func_800A9CC4(void);
 extern void func_800A9FC4(f32 x, f32 y, f32 z);
@@ -1278,7 +1278,7 @@ s32 aiSetThresholdBelowHealth(struct ResetState *);
 s32 aiSetHealthThreshold(struct ResetState *);
 s32 aiSetMaxHealthThreshold(struct ResetState *);
 s32 aiSetStatusTicksByScore(struct ResetState *);
-s32 func_800E76D0(struct ResetState *);
+s32 aiOpSetUnitStatus(struct ResetState *);
 extern s32 func_800EB71C(Unknown800E26DCPart2 *context);
 extern s32 func_800EB764(Unknown800E26DCPart2 *context);
 extern s32 func_800EB7AC(Unknown800E26DCPart2 *context);

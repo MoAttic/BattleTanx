@@ -67,23 +67,23 @@ void func_800D0DAC(void) {
         return;
     }
     func_8010698C(&D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     func_801054E0(1);
-    func_8010552C(0x1E, 0x73);
+    textSetPosition(0x1E, 0x73);
     func_80105A50(&D_803276D4, &D_80134E80, 0, 0x140);
-    func_8010552C(0x1E, 0x7F);
+    textSetPosition(0x1E, 0x7F);
     func_80105A50(&D_803276D4, &D_auto_80134E8C, 0, 0x140);
-    func_8010552C(0x1E, 0x8B);
+    textSetPosition(0x1E, 0x8B);
     func_80105A50(&D_803276D4, &D_auto_80134EB8, 0, 0x140);
-    func_8010552C(0x1E, 0x97);
+    textSetPosition(0x1E, 0x97);
     func_80105A50(&D_803276D4, &D_auto_80134EE4, 0, 0x140);
-    func_8010552C(0x1E, 0xA3);
+    textSetPosition(0x1E, 0xA3);
     func_80105A50(&D_803276D4, &D_80134F10, 0, 0x140);
-    func_8010552C(0x1E, 0xAF);
+    textSetPosition(0x1E, 0xAF);
     func_80105A50(&D_803276D4, &D_auto_80134F3C, 0, 0x140);
-    func_8010552C(0x1E, 0xBB);
+    textSetPosition(0x1E, 0xBB);
     func_80105A50(&D_803276D4, &D_80134F6C, 0, 0x140);
-    func_8010552C(0x1E, 0xC7);
+    textSetPosition(0x1E, 0xC7);
     func_80105A50(&D_803276D4, &D_80134F9C, 0, 0x140);
 }
 

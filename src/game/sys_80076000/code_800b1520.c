@@ -104,14 +104,14 @@ block_51:
         D_80327720 = (osGetTime() * 1000000ULL / D_80145DA0) + 0xE4E1C0ULL;
         D_80327710 = (osGetTime() * 1000000ULL / D_80145DA0) + 0x2DC6C0ULL;
         D_80327728 = (osGetTime() * 1000000ULL / D_80145DA0) + 0xB71B00ULL;
-        func_80079BD4();
+        gameMusicStop();
         func_80079BB4(0xE);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
         } else {
             func_8010698C(&D_803276D4);
-            func_8010555C(0xC8, 0xC8, 0xC8, D_803276E1);
-            func_8010552C(0, 0x46);
+            textSetColor(0xC8, 0xC8, 0xC8, D_803276E1);
+            textSetPosition(0, 0x46);
             func_80105A50(&D_803276D4, D_800731C0, 0, 0x140);
             func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327708);
             return;
@@ -147,7 +147,7 @@ block_78:
         D_80327750 = temp_ret_14 + 0x1E8480ULL;
         D_80327764 = 0xFF;
         D_80327758 = (osGetTime() * 1000000ULL / D_80145DA0);
-        func_80079BD4();
+        gameMusicStop();
         func_80079BB4(0xD);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
@@ -222,7 +222,7 @@ block_111:
         D_803277C0 = temp_ret_38 + 0x5B8D80ULL;
         D_80327B20 = 1;
         D_80327B22 = 1;
-        func_80079BD4();
+        gameMusicStop();
         func_80079BB4(8);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
@@ -263,9 +263,9 @@ block_111:
             temp_ret_48 = temp_ret_48 * 1000000ULL / D_80145DA0;
             D_80327840 = temp_ret_48 + 0x895440ULL;
             D_80327848 = 0xFF;
-            D_80327850 = func_800B9C0C(D_801326C4);
-            D_80327854 = func_800B9C0C(D_80132704);
-            D_80327858 = func_800B9C0C(D_8013273C);
+            D_80327850 = stringLength(D_801326C4);
+            D_80327854 = stringLength(D_80132704);
+            D_80327858 = stringLength(D_8013273C);
             D_803276E0 = 6;
             D_8032784C = 0;
             D_80327B30 = 0;
@@ -371,7 +371,7 @@ block_111:
             D_80327868 = (osGetTime() * 1000000ULL / D_80145DA0);
             D_80327860 = (osGetTime() * 1000000ULL / D_80145DA0) + 0x4C4B40ULL;
             D_80327870 = (osGetTime() * 1000000ULL / D_80145DA0) + 0x2DC6C0ULL;
-            D_80327878 = func_800B9C0C(D_80132754);
+            D_80327878 = stringLength(D_80132754);
             D_803276E0 = 7;
             if (D_80327B34 != -1) {
                 soundStopSlot(D_80327B34);
@@ -381,7 +381,7 @@ block_111:
                 soundStopSlot(D_80327B38);
                 D_80327B38 = -1;
             }
-            func_80079BD4();
+            gameMusicStop();
             func_80079BB4(0xD);
             musicSetVolume((s32) (s16) (D_80125794 << 0xC));
             return;
@@ -526,7 +526,7 @@ block_298:
         D_80327B23 = 1;
         D_80327B20 = 1;
         D_803278D8 = 0;
-        func_80079BD4();
+        gameMusicStop();
         func_80079BB4(8);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
@@ -558,7 +558,7 @@ block_298:
     case 0xA:
         if (D_803278E0 < now || (D_80327B21 != 0)) {
             D_803276E0 = 0xB;
-            D_8032794C = func_800B9C0C(D_80132A34);
+            D_8032794C = stringLength(D_80132A34);
             D_80327930 = (osGetTime() * 1000000ULL / D_80145DA0);
             D_80327928 = (osGetTime() * 1000000ULL / D_80145DA0) + 0x895440ULL;
             D_80327958 = (osGetTime() * 1000000ULL / D_80145DA0);
@@ -587,7 +587,7 @@ block_298:
         }
         if (D_80327908 < now) {
             if (D_803278F0 == 0) {
-                D_803278F4 = func_800B9C0C(D_801329C8);
+                D_803278F4 = stringLength(D_801329C8);
                 D_803278E8 = now;
                 D_803278F0 = 1;
             }
@@ -595,7 +595,7 @@ block_298:
         }
         if (D_80327910 < now) {
             if (D_803278F0 == 1) {
-                D_803278F4 = func_800B9C0C(D_80132A04);
+                D_803278F4 = stringLength(D_80132A04);
                 D_803278E8 = now;
                 D_803278F0 = 2;
             }
@@ -643,7 +643,7 @@ block_370:
         temp_ret_102 = temp_ret_102 * 1000000ULL / D_80145DA0;
         D_80327990 = temp_ret_102 + 0x1E8480ULL;
         D_803279E9 = 1;
-        func_80079BD4();
+        gameMusicStop();
         func_80079BB4(0xF);
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
@@ -669,7 +669,7 @@ block_370:
             }
             if (D_80327960 < now) {
                 if (D_80327948 == 0) {
-                    D_8032794C = func_800B9C0C(D_80132A78);
+                    D_8032794C = stringLength(D_80132A78);
                     D_80327930 = now;
                     D_80327948 = 1;
                 }
@@ -677,7 +677,7 @@ block_370:
             }
             if (D_80327968 < now) {
                 if (D_80327948 == 1) {
-                    D_8032794C = func_800B9C0C(D_80132AA8);
+                    D_8032794C = stringLength(D_80132AA8);
                     D_80327930 = now;
                     D_80327948 = 2;
                 }
@@ -822,8 +822,8 @@ block_531:
         return;
         } else {
             func_8010698C(&D_803276D4);
-            func_8010555C(0xC8, 0xC8, 0xC8, D_803276E1);
-            func_8010552C(0, 0x46);
+            textSetColor(0xC8, 0xC8, 0xC8, D_803276E1);
+            textSetPosition(0, 0x46);
             func_80105A50(&D_803276D4, D_800731CC, 0, 0x140);
 
             func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327708);

@@ -28,7 +28,7 @@ s32 func_8008B080();
 s32 func_800907CC(s32, s32, s32, u16);
 s32 func_80091D6C(s32, s32, s32, s16, s32, s32, s32, s32, s32);
 s32 func_800A76BC(f32 *, f32, f32, u16);
-s32 func_800A7D10(f32 *, f32 *, s32 *);
+s32 matrixTransformPoint(f32 *, f32 *, s32 *);
 s32 func_800ECC1C(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800EF984(f32, f32, s32, u16, s32, s32);
 s32 func_800F05F4(f32, f32, u8 *, s32, u16, s32, s32, s32, s32);

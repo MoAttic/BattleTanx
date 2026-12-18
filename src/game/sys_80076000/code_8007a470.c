@@ -27,7 +27,7 @@ void func_8007A470(void *arg)
             break;
         case 10:
             previous = 0;
-            func_8011C1A4(D_801502F0);
+            audioSynthDriverDetach(D_801502F0);
             D_80125764 = 0;
             osStopThread(0);
             break;

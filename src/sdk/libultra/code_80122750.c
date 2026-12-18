@@ -7,7 +7,7 @@
 
 void func_80123980(void *, u8);
 void func_80124060(void *, s32);
-int func_8011D3DC(u8 *);
+int audioStringLength(u8 *);
 
 static u32 nextWord(u8 **args) {
     u32 *word = (u32 *)(((u32)*args + 3) & ~3U);
@@ -100,7 +100,7 @@ void func_80122750(FormatState *state, u8 code, u8 **args, u8 *text) {
         return;
     case 's':
         state->buffer = (u8 *)nextWord(args);
-        state->length = func_8011D3DC(state->buffer);
+        state->length = audioStringLength(state->buffer);
         if (state->precision >= 0 && state->precision < state->length) {
             state->length = state->precision;
         }

@@ -215,7 +215,7 @@ void func_800E4104(s16 arg0, s32 arg1, s8 arg2) {
     (*(s32 *)((u8 *)(temp_s1) + 0x2CC)) = temp_v0_2;
     (*(s32 *)((u8 *)(temp_s1) + 0x2D0)) = 0;
     func_800E4344(temp_v0, arg1);
-    func_800E4A38();
+    aiFlagAllPlayers();
 }
 #else
 INCLUDE_ASM("span_1000", func_800E4104);

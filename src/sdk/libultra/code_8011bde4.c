@@ -2,7 +2,7 @@
 
 #include "shared/bt_span_1000_code_8011bd50.h"
 #include "sdk/device_state.h"
-#include "game/sys_801121E0.h"
+#include "game/sys_801121e0.h"
 /* __osSiRelAccess -- a wrapper that takes no arguments and calls osSendMesg with
  * the address of D_803C75C8 and two zeros. The lui/addiu pair builds the address of
  * the global rather than loading from it, so the first argument is a pointer to that

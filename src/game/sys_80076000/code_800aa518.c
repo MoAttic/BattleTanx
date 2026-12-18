@@ -106,7 +106,7 @@ void func_800AB0A4(f32 scaleX, f32 scaleY) {
         frame->value1C = (s32)height << 6;
     }
 }
-void func_800AB128(void)
+void frameAppendPipeSync(void)
 {
     Unknown80078CF8 *record = frameGetState();
     Unknown800AB128 *command = record->value04++;

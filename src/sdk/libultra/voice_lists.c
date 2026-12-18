@@ -2,7 +2,7 @@
 #include "sdk/libultra.h"
 #include "sdk/voice_lists.h"
 
-void func_8011DC60(s32 base, struct ListNode *entry) {
+void audioVoiceMoveToLameList(s32 base, struct ListNode *entry) {
     AlSynth *synth = (AlSynth *)base;
 
     audioUnlinkNode(entry);
@@ -19,7 +19,7 @@ void func_8011DC98(void *driver) {
     }
 }
 
-void func_8011DCF8(s32 *entry) {
+void updatePoolFree(s32 *entry) {
     UpdatePool *pool = (UpdatePool *)audioSynthDriver;
 
     *entry = (s32)pool->free;

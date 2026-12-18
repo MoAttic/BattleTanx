@@ -32,12 +32,12 @@ s32 func_8010CB60(EffectKind2DParams *params)
     effect->value24 = params->value18;
     effect->value28 = params->value1C;
     effect->value2C = params->value20;
-    phase = func_800F38F4() & 7;
+    phase = randomNext() & 7;
     effect->value30 = phase;
     effect->value32 = 0x80;
     effect->value31 = (phase + 1) % D_80142CD0;
-    effect->value34 = func_800F38F4();
-    effect->value35 = func_800F38F4();
+    effect->value34 = randomNext();
+    effect->value35 = randomNext();
     effect->value36 = 0;
     effect->value38 = 0x80;
     return 0;
@@ -58,7 +58,7 @@ void func_8010CC44(EffectKind2D *effect) {
         }
     }
     if (effect->value32 > 0) {
-        effect->value32 -= func_800F38F4() & 1;
+        effect->value32 -= randomNext() & 1;
         if (effect->value32 < 0) {
             effect->value32 = 0;
         }
@@ -175,7 +175,7 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
     D_auto_80142CD6 = temp_v0;
     D_auto_80142CD5 = temp_v0;
     D_80142CD4 = temp_v0;
-    func_800A9DA8(&D_80142CD4);
+    frameOverlaySetPrimColor(&D_80142CD4);
     func_800AA3D0(4);
     func_800AA518(1, 0);
     gfxAppendSlotMatrixList1(2);
@@ -223,11 +223,11 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
                 temp_s1 = playerGetCamera(temp_v0_2);
                 var_fp = &temp_v0_2->matrix;
                 var_s7 = (*(u16 *)((u8 *)(temp_v0_2) + 0xFC));
-                frameCallList1(func_800A42A4(temp_v0_2));
+                frameCallList1(playerGetValue0F4(temp_v0_2));
                 func_8007E9C8(var_fp, var_s7);
                 matrixAppendCachedList1Alt(&temp_s1->view, 1);
                 var_s2 += 1;
-                func_800A9C20();
+                frameBeginVertexBatch();
                 func_800AB0A4(0.0f, temp_f24);
                 func_800A9FC4(sp10, sp14, sp18);
                 func_800AB0A4(temp_f24, temp_f24);
@@ -281,11 +281,11 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
             do {
                 temp_v0_3 = playerGetRecord(var_s2_2 & 0xFFFF);
                 temp_s1_2 = playerGetCamera(temp_v0_3);
-                frameCallList1(func_800A42A4(temp_v0_3));
+                frameCallList1(playerGetValue0F4(temp_v0_3));
                 func_8007E9C8(var_fp, var_s7 & 0xFFFF);
                 matrixAppendCachedList1Alt(&temp_s1_2->view, 1);
                 var_s2_2 += 1;
-                func_800A9C20();
+                frameBeginVertexBatch();
                 func_800AB0A4(0.0f, temp_f24_2);
                 func_800A9FC4(sp10, sp14, sp18);
                 func_800AB0A4(temp_f24_2, temp_f24_2);
@@ -412,7 +412,7 @@ block_4:
         return;
     }
 block_5:
-    if (((((*(u8 *)((u8 *)(arg0) + 0x30)) != 0x45) && ((*(u8 *)((u8 *)(arg0) + 0x31)) != 1)) || (temp_s4->value023 & 1)) && (((*(s32 *)((u8 *)(arg0) + 0x18)) + (*(s16 *)((u8 *)(arg0) + 0x14))) < D_801B4AA8) && (var_s3 = 0, ((func_800F38F4() & 0xF) == 0)) && (countdownIsActive(temp_s4) & 0xFF)) {
+    if (((((*(u8 *)((u8 *)(arg0) + 0x30)) != 0x45) && ((*(u8 *)((u8 *)(arg0) + 0x31)) != 1)) || (temp_s4->value023 & 1)) && (((*(s32 *)((u8 *)(arg0) + 0x18)) + (*(s16 *)((u8 *)(arg0) + 0x14))) < D_801B4AA8) && (var_s3 = 0, ((randomNext() & 0xF) == 0)) && (countdownIsActive(temp_s4) & 0xFF)) {
         temp_v1 = (*(s32 *)((u8 *)(arg0) + 0x10));
         switch (temp_v1) {
         case 0:
@@ -421,7 +421,7 @@ block_5:
             var_s3 = 1;
             break;
         case 3:
-            func_800F38F4();
+            randomNext();
 
         case 2:
             var_s3 = 2;

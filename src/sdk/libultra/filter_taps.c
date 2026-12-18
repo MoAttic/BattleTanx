@@ -19,7 +19,7 @@ void func_8011E750(FilterState *filter, void *config, void *heap) {
     AlSynConfig *settings = config;
     s32 sampleRate = settings->outputRate;
 
-    func_8011F7F0((struct CallbackRecord *)filter, NULL, func_801210A4, 5);
+    func_8011F7F0((struct CallbackRecord *)filter, NULL, filterSetInput, 5);
     line->pull = func_801210BC;
     line->setParameter = func_80120E48;
     switch (settings->fxType) {

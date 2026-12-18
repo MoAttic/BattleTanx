@@ -147,7 +147,7 @@ block_25:
             var_s3_2 = 0;
             local.sp23 = (s8) (*(u16 *)((u8 *)(obj) + 0x40));
             frameSetOverlayEnvColor(&local.sp18);
-            func_800A9DA8(&local.sp20);
+            frameOverlaySetPrimColor(&local.sp20);
             var_s5_2 = 0x584;
             if (temp_s7 > 0) {
                 do {
@@ -159,7 +159,7 @@ block_25:
                         temp_v0_2 = playerGetRecord(var_s3_2 & 0xFFFF);
                         temp_s1 = (*(u16 *)((u8 *)(temp_v0_2) + 0xFC));
                         temp_s2 = playerGetCamera(temp_v0_2);
-                        frameCallList1(func_800A42A4(temp_v0_2));
+                        frameCallList1(playerGetValue0F4(temp_v0_2));
                         func_8007E9C8(&temp_v0_2->matrix, temp_s1);
                         matrixAppendCachedList1Alt(&temp_s2->view, 1);
                         var_s3_2 += 1;
@@ -264,7 +264,7 @@ void func_8010C450(void *obj) {
     func_800AB24C(&local.sp50, &D_auto_80142CB8, &D_auto_80142CBC, (f32) ((temp_a0_2 ^ ((s32) (temp_a0_2 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
     local.sp53 = (s8) (*(u16 *)((u8 *)(obj) + 0x40));
     frameSetOverlayEnvColor(&local.sp48);
-    func_800A9DA8(&local.sp50);
+    frameOverlaySetPrimColor(&local.sp50);
     temp_f24 = (f32) (*(u16 *)((u8 *)(obj) + 0x20));
     temp_f26 = (f32) (*(u16 *)((u8 *)(obj) + 0x22));
     temp_s2 = obj + 0x10;
@@ -273,7 +273,7 @@ void func_8010C450(void *obj) {
             temp_v0 = playerGetRecord(var_s5 & 0xFFFF);
             temp_s1 = (*(u16 *)((u8 *)(temp_v0) + 0xFC));
             temp_s3 = playerGetCamera(temp_v0);
-            frameCallList1(func_800A42A4(temp_v0));
+            frameCallList1(playerGetValue0F4(temp_v0));
             func_8007E9C8(&temp_v0->matrix, temp_s1);
             matrixAppendCachedList1Alt(&temp_s3->view, 1);
             temp_v1 = (*(u32 *)((u8 *)(obj) + 0xC));
@@ -359,7 +359,7 @@ INCLUDE_ASM("span_1000", func_8010C450);
 void func_8010C9E8(s32 unused, f32 (*v)[3]) {
     f32 one = D_8007558C;
     D_80142CC0 += 0x64;
-    func_800A9C20();
+    frameBeginVertexBatch();
     func_800AB0A4(one, one);
     func_800A9FC4((*v)[0], (*v)[1], (*v)[2]);
     v++;

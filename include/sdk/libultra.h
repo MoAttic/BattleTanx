@@ -1,6 +1,6 @@
 #ifndef SDK_LIBULTRA_H
 #define SDK_LIBULTRA_H
-void func_8011C1A4(int arg0);
+void audioSynthDriverDetach(int arg0);
 
 #include "shared/audio_callbacks.h"
 #include "sdk/pak_select_bank.h"

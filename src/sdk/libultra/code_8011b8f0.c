@@ -2,7 +2,7 @@
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_8011b8f0.h"
-#include "game/sys_8011C210.h"
+#include "game/sys_8011c210.h"
 /*
  * Sets up one 16-byte request block on the stack with 0xF in its leading halfword
  * and hands it, together with the sub-object 0x48 bytes into arg0, to

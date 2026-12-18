@@ -10,7 +10,7 @@
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "shared/bt_unit.h"
-f32 func_800E95A8(s32 startTime)
+f32 aiScoreElapsedSince(s32 startTime)
 {
     s32 elapsed = gameGetTick() - startTime;
     if (elapsed >= 9000) {
@@ -19,7 +19,7 @@ f32 func_800E95A8(s32 startTime)
     return (f32)elapsed / D_8007488C;
 }
 
-f32 func_800E9600(struct ResetState *context) {
+f32 aiScoreUnitElapsed(struct ResetState *context) {
     CombatUnit *unit = context->unit;
     s32 start = unit->startTick;
     s32 elapsed = gameGetTick() - start;

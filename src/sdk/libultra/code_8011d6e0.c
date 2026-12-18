@@ -23,7 +23,7 @@ void func_8011D6E0(void *arg0, void *arg1) {
                 goto block_5;
             }
         } else {
-            func_8011DC60(arg0, temp_a2);
+            audioVoiceMoveToLameList(arg0, temp_a2);
 block_5:
             (*(void **)((u8 *)(arg1) + 8)) = NULL;
         }

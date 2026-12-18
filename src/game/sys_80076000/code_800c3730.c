@@ -41,8 +41,8 @@ void func_800C3730(Gfx **list) {
         func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
         func_8010698C(&gfx);
-        func_8010552C(0, 150);
-        func_8010555C(200, 200, 200, D_80327D60);
+        textSetPosition(0, 150);
+        textSetColor(200, 200, 200, D_80327D60);
         switch (D_80327D41) {
         case 0:
             if (now > D_80327D48) {
@@ -191,8 +191,8 @@ void func_800C4254(f32 elapsed) {
                 }
                 D_80327E60 = (s32) ((var_f2 / D_800735A4) * D_auto_800735A8);
                 func_8010698C((Unknown800AB128 **) &D_803276D4);
-                func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
-                func_8010552C(0, D_80327E60);
+                textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+                textSetPosition(0, D_80327E60);
                 func_80105D90(&D_803276D4, &D_80133E80, 0xB, 0xC, 0, 0x140);
                 return;
             }
@@ -280,7 +280,7 @@ s32 func_800C4AE0(void) {
         func_8007968C();
         func_8007D998();
     }
-    func_80079BD4();
+    gameMusicStop();
     cartWaitReady();
     D_80132EF0 = 0;
     if (D_80327E50 == 4) {
@@ -371,7 +371,7 @@ void func_800C4E44(Gfx **arg0) {
         D_auto_80327EAC = temp_v1_8;
     }
     func_8010698C((Unknown800AB128 **) &sp28);
-    func_8010552C(0x22, 0x96);
+    textSetPosition(0x22, 0x96);
     if ((temp_s2 < (u32) D_auto_80327E90) || ((D_auto_80327E90 == temp_s2) && (temp_s3 < (u32) D_auto_80327E94))) {
         if (((u32) D_auto_80327EA0 >= temp_s2) && ((temp_s2 != D_auto_80327EA0) || ((u32) D_auto_80327EA4 >= temp_s3))) {
             temp_s1 = D_auto_80327EA4 - temp_s3;
@@ -408,7 +408,7 @@ void func_800C4E44(Gfx **arg0) {
             D_auto_80327EB0 = (u8) var_v1_2;
         }
     }
-    func_8010555C(0xC8, 0xC8, 0xC8, (s32) D_auto_80327EB0);
+    textSetColor(0xC8, 0xC8, 0xC8, (s32) D_auto_80327EB0);
     func_80105D90(&sp28, &D_80133FAC, 1, 0xC, 0, 0x140);
     *arg0 = sp28;
 }

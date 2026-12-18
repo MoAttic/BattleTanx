@@ -35,7 +35,7 @@ void func_800D3D10(s32 kind) {
         formatString(buffer, D_80073ED4);
         break;
     }
-    func_8010552C(0x2E, 0x56);
+    textSetPosition(0x2E, 0x56);
     textDrawString((s32 *)&D_8037A174, buffer);
 }
 
@@ -63,8 +63,8 @@ void func_800D3E28(s32 tick, s32 kind, s32 points, s32 bonus, s32 level, s32 tim
         return;
     }
     if (phase == 5 || phase == 6) {
-        func_8010555C(255, 255, 255, 255);
-        func_8010552C(46, 106);
+        textSetColor(255, 255, 255, 255);
+        textSetPosition(46, 106);
         textDrawString((s32 *)&D_8037A174, &D_80073CA8);
     }
     func_800D3C84(kind);
@@ -79,8 +79,8 @@ void func_800D3E28(s32 tick, s32 kind, s32 points, s32 bonus, s32 level, s32 tim
         func_800D1BA0(count);
     } else if (phase >= 7) {
         message = phase == 8 ? &D_80073CBC : (bonus ? &D_80073CC8 : &D_80073CDC);
-        func_8010555C(255, 255, 255, 255);
-        func_8010552C(46, 106);
+        textSetColor(255, 255, 255, 255);
+        textSetPosition(46, 106);
         textDrawString((s32 *)&D_8037A174, message);
         count = bonus;
         if (phase == 7) {
@@ -480,13 +480,13 @@ loop_15:
             var_s1_2 = 0x58;
             func_8010698C((Unknown800AB128 **) &D_803276D4);
             func_801054E0(1);
-            func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
+            textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
             temp_s3_2 = sp4C + var_fp + 0x23;
             var_s2_2 = 0;
             if (D_80135034[*var_s5] > 0) {
                 var_s0 = &D_80135058;
                 do {
-                    func_8010552C(temp_s3_2 + D_auto_803275F8, var_s1_2);
+                    textSetPosition(temp_s3_2 + D_auto_803275F8, var_s1_2);
                     textDrawString((s32 *) &D_803276D4, (*var_s5 * 0x63) + var_s0);
                     var_s1_2 += 0xC;
                     var_s2_2 += 1;
@@ -494,10 +494,10 @@ loop_15:
                 } while (var_s2_2 < D_80135034[*var_s5]);
             }
             temp_s1 = var_s1_2 + ((9 - var_s2_2) * 0xC);
-            func_8010552C(temp_s3_2 + D_auto_803275F8, temp_s1);
+            textSetPosition(temp_s3_2 + D_auto_803275F8, temp_s1);
             spB4 += 0x44;
             textDrawString((s32 *) &D_803276D4, (D_803282A0[sp44] * 9) + &D_801351E4);
-            func_8010552C(temp_s3_2 + D_auto_803275F8, temp_s1 + 0xC);
+            textSetPosition(temp_s3_2 + D_auto_803275F8, temp_s1 + 0xC);
             var_s5 += 1;
             textDrawString((s32 *) &D_803276D4, &D_80073F50);
             var_fp += 0x40;
@@ -595,31 +595,31 @@ loop_15:
         D_803276D4 = temp_v0_12 + 6;
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x51, 0xCD, 9, 9, 0, 0, temp_f20_2, temp_f20_2);
         func_8010698C((Unknown800AB128 **) &D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0x14, 0xA0);
+        textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         func_801054E0(3);
-        func_8010552C(0x6B, 0x3C);
+        textSetPosition(0x6B, 0x3C);
         textDrawString((s32 *) &D_803276D4, &D_80073F58);
-        func_8010552C(0x6B, 0x78);
+        textSetPosition(0x6B, 0x78);
         textDrawString((s32 *) &D_803276D4, &D_80073F70);
-        func_8010555C(0xFF, 0x50, 0, 0xA0);
-        func_8010552C(0x3B, 0x4B);
+        textSetColor(0xFF, 0x50, 0, 0xA0);
+        textSetPosition(0x3B, 0x4B);
         textDrawString((s32 *) &D_803276D4, &D_80073F88);
-        func_8010552C(0x48, 0x5A);
+        textSetPosition(0x48, 0x5A);
         textDrawString((s32 *) &D_803276D4, &D_80073FA4);
         func_80105F24(&D_803276D4, &D_80073FBC, 0x64, 0x87);
-        func_8010552C(0x6B, 0x87);
+        textSetPosition(0x6B, 0x87);
         textDrawString((s32 *) &D_803276D4, &D_80073FC4);
         func_80105F24(&D_803276D4, &D_80073FDC, 0x64, 0x96);
-        func_8010552C(0x6B, 0x96);
+        textSetPosition(0x6B, 0x96);
         textDrawString((s32 *) &D_803276D4, &D_80073FE8);
         func_80105F24(&D_803276D4, &D_80073FFC, 0x64, 0xA5);
-        func_8010552C(0x6B, 0xA5);
+        textSetPosition(0x6B, 0xA5);
         textDrawString((s32 *) &D_803276D4, &D_80074008);
         func_80105F24(&D_803276D4, &D_auto_80074018, 0x64, 0xB4);
-        func_8010552C(0x6B, 0xB4);
+        textSetPosition(0x6B, 0xB4);
         textDrawString((s32 *) &D_803276D4, &D_80074024);
-        func_8010555C(0xC8, 0xC8, 0x14, 0xA0);
-        func_8010552C(0x6B, 0xCD);
+        textSetColor(0xC8, 0xC8, 0x14, 0xA0);
+        textSetPosition(0x6B, 0xCD);
         textDrawString((s32 *) &D_803276D4, &D_80074038);
         var_v0 = func_800AB95C((u32) sp54);
     }
@@ -1233,8 +1233,8 @@ block_14:
             var_s0_2 = 0x64;
             local.sp57 = 0x64;
         }
-        func_8010552C(0, *local.spFC);
-        func_8010555C(var_s2, var_s1, var_s0_2, 0xFF);
+        textSetPosition(0, *local.spFC);
+        textSetColor(var_s2, var_s1, var_s0_2, 0xFF);
         if (var_fp_2 < D_80134E58) {
             var_a2 = *(var_s7 + &D_auto_80135274);
             var_a3 = *(var_s7 + &D_auto_80135284);
@@ -1245,7 +1245,7 @@ block_14:
             var_a1 = &D_800740B4;
         }
         func_80105A50(&D_803276D4, var_a1, var_a2, var_a3);
-        func_8010552C(0, *local.spFC + 0x11);
+        textSetPosition(0, *local.spFC + 0x11);
         var_a0 = var_s5;
         if (*local.spF4 == 0) {
             var_a0 = local.sp4F;
@@ -1255,9 +1255,9 @@ block_14:
             var_a1_2 = var_s4;
             var_a2_2 = var_s3;
         }
-        func_8010555C((s32) var_a0, (s32) var_a1_2, var_a2_2, 0xFF);
+        textSetColor((s32) var_a0, (s32) var_a1_2, var_a2_2, 0xFF);
         func_80105A50(&D_803276D4, *(s32 *)((u8 *)&D_auto_80135210 + (*(D_801262C0 + var_s7) * 4)), *local.spEC, *local.spE4);
-        func_8010552C(0, *local.spFC + 0x1E);
+        textSetPosition(0, *local.spFC + 0x1E);
         var_a0_2 = var_s5;
         if (*local.spF4 == 1) {
             var_a0_2 = local.sp4F;
@@ -1268,7 +1268,7 @@ block_14:
             var_a2_3 = var_s3;
         }
         var_fp_2 += 1;
-        func_8010555C((s32) var_a0_2, (s32) var_a1_3, var_a2_3, 0xFF);
+        textSetColor((s32) var_a0_2, (s32) var_a1_3, var_a2_3, 0xFF);
         temp_a2 = *local.spEC;
         temp_a3 = *local.spE4;
         local.spE4 += 4;
@@ -1307,9 +1307,9 @@ block_14:
     D_803276D4 = temp_v0_9 + 9;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x24))] + 0x200, 2, 1, 0xD4, 0x1B, 0x20, 0x20, 0x36, 0x18, 0xD4, 0x1B, 0, 0, temp_f20_3, temp_f20_3);
     func_8010698C((Unknown800AB128 **) &D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     func_801054E0(3);
-    func_8010552C(0x31, 0xCE);
+    textSetPosition(0x31, 0xCE);
     textDrawString((s32 *) &D_803276D4, &D_800740C0);
     local.sp44 = func_800AB95C(0U);
     if (D_80327614 != 0) {
@@ -1456,19 +1456,19 @@ block_14:
         D_803276D4 = temp_v0_18 + 6;
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x60, 0xA5, 9, 9, 0, 0, temp_f20_3, temp_f20_3);
         func_8010698C((Unknown800AB128 **) &D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0x14, 0xA0);
+        textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         func_801054E0(3);
-        func_8010552C(0x73, 0x52);
+        textSetPosition(0x73, 0x52);
         textDrawString((s32 *) &D_803276D4, &D_800740C8);
-        func_8010552C(0x73, 0x61);
+        textSetPosition(0x73, 0x61);
         textDrawString((s32 *) &D_803276D4, &D_auto_800740D4);
-        func_8010552C(0x73, 0x70);
+        textSetPosition(0x73, 0x70);
         textDrawString((s32 *) &D_803276D4, &D_800740E8);
-        func_8010552C(0x73, 0x7F);
+        textSetPosition(0x73, 0x7F);
         textDrawString((s32 *) &D_803276D4, &D_800740F8);
-        func_8010552C(0x73, 0x8E);
+        textSetPosition(0x73, 0x8E);
         textDrawString((s32 *) &D_803276D4, &D_auto_80074108);
-        func_8010552C(0x73, 0xA5);
+        textSetPosition(0x73, 0xA5);
         textDrawString((s32 *) &D_803276D4, &D_80074110);
     }
     temp_v0_19 = D_803276D4;

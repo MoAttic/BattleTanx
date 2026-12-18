@@ -36,7 +36,7 @@ s32 func_800EE000(void *source, u32 indexX, u32 yz) {
     effect->position.x += (s16)indexX;
     effect->position.y += y;
     effect->position.z += (s16)yz;
-    effect->angle = func_800F38F4();
+    effect->angle = randomNext();
     effect->spin = 0;
     if (D_auto_80137940[effect->index]->flags & 0x10) {
         func_8008C2EC(&effect->position, D_auto_80137940[effect->index]->finalSize);

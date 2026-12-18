@@ -541,8 +541,8 @@ loop_2:
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x20))] + 0x200, 2, 1, 0xBB, 7, 0x20, 0x20, 0x17, 0x93, 0xBB, 7, 0, 0, temp_f20_3, temp_f20_3);
     func_8010698C((Unknown800AB128 **) &D_803276D4);
     func_801054E0(1);
-    func_8010555C(0xFF, 0xBF, 0x17, 0xFF);
-    func_8010552C(0x23, 0xA0);
+    textSetColor(0xFF, 0xBF, 0x17, 0xFF);
+    textSetPosition(0x23, 0xA0);
     func_80105C68(&D_803276D4, *(s32 *)((u8 *)&D_auto_80134960 + (sp5C[D_80327EE8] * 4)), 5, 0xA, 0);
     temp_v0_23 = D_803276D4;
     temp_v0_23->words.w0 = 0xFCFFFFFF;
@@ -746,7 +746,7 @@ void func_800C8210(void) {
     if (var_s0 < 4) {
         var_s1 = &D_80134010[var_s0];
         do {
-            temp_hi = func_800F38F4() % (u32) D_80134AA8;
+            temp_hi = randomNext() % (u32) D_80134AA8;
             *var_s1 = (s32) temp_hi;
             if ((D_80135773 == 0) && ((s32) temp_hi > 0)) {
                 *var_s1 = temp_hi + 1;
@@ -1163,14 +1163,14 @@ block_27:
                 var_a1 = 0x64;
                 var_a2 = 0x64;
             }
-            func_8010555C(var_a0, var_a1, var_a2, 0xFF);
+            textSetColor(var_a0, var_a1, var_a2, 0xFF);
             temp_s2_2 = var_s3 + &D_auto_80134B78;
-            func_8010552C(0, *temp_s2_2);
+            textSetPosition(0, *temp_s2_2);
             temp_s1_2 = var_s3 + &D_auto_80134B58;
             temp_s0_2 = var_s3 + &D_auto_80134B68;
             func_80105A50(&D_803276D4, *(s32 *)((u8 *)&D_80134AAC + (*(D_80134010 + var_s3) * 4)), *temp_s1_2, *temp_s0_2);
             if ((D_80327F20[var_fp_2] != 0) || ((var_fp_2 >= D_80134E58) && (*D_80327F20 != 0))) {
-                func_8010552C(0, *temp_s2_2 - 0xF);
+                textSetPosition(0, *temp_s2_2 - 0xF);
                 func_80105A50(&D_803276D4, &D_80073698, *temp_s1_2, *temp_s0_2);
             }
         }
@@ -1205,9 +1205,9 @@ block_27:
     D_803276D4 = temp_v0_14 + 9;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x24))] + 0x200, 2, 1, 0x8F, 0x18, 0x20, 0x20, 0x59, 0x12, 0x8F, 0x18, 0, 0, temp_f20_3, temp_f20_3);
     func_8010698C((Unknown800AB128 **) &D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     func_801054E0(3);
-    func_8010552C(0x24, 0xD1);
+    textSetPosition(0x24, 0xD1);
     textDrawString((s32 *) &D_803276D4, &D_800736A0);
     sp44 = func_800AB95C(0U);
     if (D_80327614 != 0) {
@@ -1354,19 +1354,19 @@ block_27:
         D_803276D4 = temp_v0_23 + 6;
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x5E, 0xA5, 9, 9, 0, 0, temp_f20_3, temp_f20_3);
         func_8010698C((Unknown800AB128 **) &D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0x14, 0xA0);
+        textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         func_801054E0(3);
-        func_8010552C(0x73, 0x52);
+        textSetPosition(0x73, 0x52);
         textDrawString((s32 *) &D_803276D4, &D_800736A8);
-        func_8010552C(0x73, 0x61);
+        textSetPosition(0x73, 0x61);
         textDrawString((s32 *) &D_803276D4, &D_auto_800736B4);
-        func_8010552C(0x73, 0x70);
+        textSetPosition(0x73, 0x70);
         textDrawString((s32 *) &D_803276D4, &D_auto_800736C4);
-        func_8010552C(0x73, 0x7F);
+        textSetPosition(0x73, 0x7F);
         textDrawString((s32 *) &D_803276D4, &D_auto_800736D0);
-        func_8010552C(0x73, 0x8E);
+        textSetPosition(0x73, 0x8E);
         textDrawString((s32 *) &D_803276D4, &D_auto_800736E0);
-        func_8010552C(0x73, 0xA5);
+        textSetPosition(0x73, 0xA5);
         textDrawString((s32 *) &D_803276D4, &D_800736E8);
     }
     temp_v0_24 = D_803276D4;
@@ -1689,8 +1689,8 @@ void func_800CAA04(s32 unused) {
         var_a0 = 0xFF;
         var_a1 = 0x50;
     }
-    func_8010555C(var_a0, var_a1, 0, 0xFF);
-    func_8010552C(D_auto_803275F8 + 0x34, 0x4F);
+    textSetColor(var_a0, var_a1, 0, 0xFF);
+    textSetPosition(D_auto_803275F8 + 0x34, 0x4F);
     textDrawString((s32 *) &D_803276D4, &D_80073710);
     if (D_80134E54 != 1) {
         var_a0_2 = 0x96;
@@ -1699,8 +1699,8 @@ void func_800CAA04(s32 unused) {
         var_a0_2 = 0xFF;
         var_a1_2 = 0x50;
     }
-    func_8010555C(var_a0_2, var_a1_2, 0, 0xFF);
-    func_8010552C(D_auto_803275F8 + 0x34, 0x60);
+    textSetColor(var_a0_2, var_a1_2, 0, 0xFF);
+    textSetPosition(D_auto_803275F8 + 0x34, 0x60);
     textDrawString((s32 *) &D_803276D4, &D_auto_80073718);
     if (D_80134E54 != 2) {
         var_a0_3 = 0x96;
@@ -1709,8 +1709,8 @@ void func_800CAA04(s32 unused) {
         var_a0_3 = 0xFF;
         var_a1_3 = 0x50;
     }
-    func_8010555C(var_a0_3, var_a1_3, 0, 0xFF);
-    func_8010552C(D_auto_803275F8 + 0x34, 0x71);
+    textSetColor(var_a0_3, var_a1_3, 0, 0xFF);
+    textSetPosition(D_auto_803275F8 + 0x34, 0x71);
     textDrawString((s32 *) &D_803276D4, &D_80073724);
     if (D_80134E54 != 4) {
         var_a0_4 = 0x96;
@@ -1719,8 +1719,8 @@ void func_800CAA04(s32 unused) {
         var_a0_4 = 0xFF;
         var_a1_4 = 0x50;
     }
-    func_8010555C(var_a0_4, var_a1_4, 0, 0xFF);
-    func_8010552C(D_auto_803275F8 + 0x34, 0x93);
+    textSetColor(var_a0_4, var_a1_4, 0, 0xFF);
+    textSetPosition(D_auto_803275F8 + 0x34, 0x93);
     textDrawString((s32 *) &D_803276D4, &D_auto_8007372C);
     var_a0_5 = 0x40;
     if ((D_80134E74 == 0) || (D_80134E5C != 0)) {
@@ -1736,8 +1736,8 @@ void func_800CAA04(s32 unused) {
         }
         var_a2 = 0;
     }
-    func_8010555C(var_a0_5, var_a1_5, var_a2, 0xFF);
-    func_8010552C(D_auto_803275F8 + 0x34, 0xA4);
+    textSetColor(var_a0_5, var_a1_5, var_a2, 0xFF);
+    textSetPosition(D_auto_803275F8 + 0x34, 0xA4);
     textDrawString((s32 *) &D_803276D4, &D_80073738);
     if (D_80134E54 != 6) {
         var_a0_6 = 0x96;
@@ -1746,8 +1746,8 @@ void func_800CAA04(s32 unused) {
         var_a0_6 = 0xFF;
         var_a1_6 = 0x50;
     }
-    func_8010555C(var_a0_6, var_a1_6, 0, 0xFF);
-    func_8010552C(D_auto_803275F8 + 0x34, 0xB5);
+    textSetColor(var_a0_6, var_a1_6, 0, 0xFF);
+    textSetPosition(D_auto_803275F8 + 0x34, 0xB5);
     textDrawString((s32 *) &D_803276D4, &D_80073744);
     if (D_80134E54 != 3) {
         var_a0_7 = 0x96;
@@ -1756,17 +1756,17 @@ void func_800CAA04(s32 unused) {
         var_a0_7 = 0xFF;
         var_a1_7 = 0x50;
     }
-    func_8010555C(var_a0_7, var_a1_7, 0, 0xFF);
-    func_8010552C(D_auto_803275F8 + 0x34, 0x82);
+    textSetColor(var_a0_7, var_a1_7, 0, 0xFF);
+    textSetPosition(D_auto_803275F8 + 0x34, 0x82);
     textDrawString((s32 *) &D_803276D4, &D_80073750);
-    func_8010555C(0xFF, 0xAA, 0, 0xFF);
-    func_8010552C(D_auto_803275F8 + 0xB8, 0x4F);
+    textSetColor(0xFF, 0xAA, 0, 0xFF);
+    textSetPosition(D_auto_803275F8 + 0xB8, 0x4F);
     func_801055D4(&D_803276D4, D_80134E58);
-    func_8010552C(D_auto_803275F8 + 0xB8, 0x60);
+    textSetPosition(D_auto_803275F8 + 0xB8, 0x60);
     textDrawString((s32 *) &D_803276D4, *(s32 *)((u8 *)&D_auto_80134E40 + (D_80134E5C * 4)));
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     func_801054E0(3);
-    func_8010552C(D_auto_803275F8 + 0x31, 0xCE);
+    textSetPosition(D_auto_803275F8 + 0x31, 0xCE);
     textDrawString((s32 *) &D_803276D4, &D_auto_80073758);
     if (D_auto_80135766 != 0) {
         temp_v1_2 = D_803276D4;
@@ -1817,7 +1817,7 @@ void func_800CAA04(s32 unused) {
     }
     sp44 = func_800AB95C(0U);
     func_8010698C((Unknown800AB128 **) &D_803276D4);
-    func_8010555C(0xC8, 0xC8, 0x14, 0xA0);
+    textSetColor(0xC8, 0xC8, 0x14, 0xA0);
     func_801054E0(3);
     if (D_80327614 != 0) {
         func_800F4DFC(&D_803276D4, 0x3E, 0x4C, 0xC3, 0x55, 0, 0, 0, 0xC8);
@@ -1919,15 +1919,15 @@ void func_800CAA04(s32 unused) {
         D_803276D4 = temp_v0_10 + 6;
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x63, 0x92, 9, 9, 0, 0, temp_f20_2, temp_f20_2);
         func_8010698C((Unknown800AB128 **) &D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0x14, 0xA0);
+        textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         func_801054E0(3);
-        func_8010552C(0x76, 0x56);
+        textSetPosition(0x76, 0x56);
         textDrawString((s32 *) &D_803276D4, &D_80073760);
-        func_8010552C(0x76, 0x65);
+        textSetPosition(0x76, 0x65);
         textDrawString((s32 *) &D_803276D4, &D_80073774);
-        func_8010552C(0x76, 0x74);
+        textSetPosition(0x76, 0x74);
         textDrawString((s32 *) &D_803276D4, &D_80073784);
-        func_8010552C(0x76, 0x92);
+        textSetPosition(0x76, 0x92);
         textDrawString((s32 *) &D_803276D4, &D_8007378C);
     }
     temp_v0_11 = D_803276D4;
@@ -2314,7 +2314,7 @@ s32 func_800CC4E4(s32 unused) {
     } else {
         var_a1 = 0xA;
     }
-    func_8010555C(var_a0, var_a1, 0, 0xFF);
+    textSetColor(var_a0, var_a1, 0, 0xFF);
     func_80105F24(&D_803276D4, &D_800737C0, D_auto_803275F8 + 0x122, 0x56);
     var_a0_2 = 0x96;
     if (D_80134E60 == 1) {
@@ -2323,7 +2323,7 @@ s32 func_800CC4E4(s32 unused) {
     } else {
         var_a1_2 = 0xA;
     }
-    func_8010555C(var_a0_2, var_a1_2, 0, 0xFF);
+    textSetColor(var_a0_2, var_a1_2, 0, 0xFF);
     func_80105F24(&D_803276D4, &D_800737CC, D_auto_803275F8 + 0x122, 0x67);
     var_a0_3 = 0x96;
     if (D_80134E60 == 2) {
@@ -2332,7 +2332,7 @@ s32 func_800CC4E4(s32 unused) {
     } else {
         var_a1_3 = 0xA;
     }
-    func_8010555C(var_a0_3, var_a1_3, 0, 0xFF);
+    textSetColor(var_a0_3, var_a1_3, 0, 0xFF);
     func_80105F24(&D_803276D4, &D_800737DC, D_auto_803275F8 + 0x122, 0x78);
     var_a0_4 = 0x96;
     if (D_80134E60 == 3) {
@@ -2341,7 +2341,7 @@ s32 func_800CC4E4(s32 unused) {
     } else {
         var_a1_4 = 0xA;
     }
-    func_8010555C(var_a0_4, var_a1_4, 0, 0xFF);
+    textSetColor(var_a0_4, var_a1_4, 0, 0xFF);
     func_80105F24(&D_803276D4, &D_800737E8, D_auto_803275F8 + 0x122, 0x89);
     var_a0_5 = 0x96;
     if (D_80134E60 == 4) {
@@ -2350,7 +2350,7 @@ s32 func_800CC4E4(s32 unused) {
     } else {
         var_a1_5 = 0xA;
     }
-    func_8010555C(var_a0_5, var_a1_5, 0, 0xFF);
+    textSetColor(var_a0_5, var_a1_5, 0, 0xFF);
     func_80105F24(&D_803276D4, &D_800737F4, D_auto_803275F8 + 0x122, 0x9A);
     var_a0_6 = 0x96;
     if (D_80134E60 == 5) {
@@ -2359,7 +2359,7 @@ s32 func_800CC4E4(s32 unused) {
     } else {
         var_a1_6 = 0xA;
     }
-    func_8010555C(var_a0_6, var_a1_6, 0, 0xFF);
+    textSetColor(var_a0_6, var_a1_6, 0, 0xFF);
     func_80105F24(&D_803276D4, &D_80073804, D_auto_803275F8 + 0x122, 0xAB);
     var_a0_7 = 0x96;
     if (D_80134E60 == 6) {
@@ -2368,7 +2368,7 @@ s32 func_800CC4E4(s32 unused) {
     } else {
         var_a1_7 = 0xA;
     }
-    func_8010555C(var_a0_7, var_a1_7, 0, 0xFF);
+    textSetColor(var_a0_7, var_a1_7, 0, 0xFF);
     func_80105F24(&D_803276D4, &D_80073814, D_auto_803275F8 + 0x122, 0xBC);
     var_a0_8 = 0x96;
     if (D_80134E60 == 7) {
@@ -2377,7 +2377,7 @@ s32 func_800CC4E4(s32 unused) {
     } else {
         var_a1_8 = 0xA;
     }
-    func_8010555C(var_a0_8, var_a1_8, 0, 0xFF);
+    textSetColor(var_a0_8, var_a1_8, 0, 0xFF);
     func_80105F24(&D_803276D4, &D_80073824, D_auto_803275F8 + 0x122, 0xCD);
     temp_t0 = D_803276D4;
     D_803276D4 = temp_t0 + 2;
@@ -2459,7 +2459,7 @@ s32 func_800CC4E4(s32 unused) {
     D_803276D4 = var_v0 + 6;
     func_800F3D40(&D_803276D4, var_a1_10 + D_803275F4 + 0x200, 2, 1, 8, 0xD, 0x20, 0x20, (D_80125794 * 0xD) + (D_auto_803275F8 + 0x36), 0x66, 8, 0xD, 0, 0, var_f0_2, var_f0_2);
     func_8010698C((Unknown800AB128 **) &D_803276D4);
-    func_8010555C(0xFF, 0xAA, 0, 0xFF);
+    textSetColor(0xFF, 0xAA, 0, 0xFF);
     switch (D_80134E64) {
     case 0:
         var_a1_11 = &D_80073838;
@@ -2497,9 +2497,9 @@ block_43:
         var_a1_15 = &D_80073854;
     }
     func_80105F24(&D_803276D4, var_a1_15, D_auto_803275F8 + 0x82, 0xBC);
-    func_8010555C(0xC8, 0xC8, 0xC8, 0xFF);
+    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     func_801054E0(3);
-    func_8010552C(D_auto_803275F8 + 0x31, 0xCE);
+    textSetPosition(D_auto_803275F8 + 0x31, 0xCE);
     textDrawString((s32 *) &D_803276D4, &D_auto_80073858);
     sp44 = func_800AB95C(0U);
     if (D_80327614 != 0) {
@@ -2617,17 +2617,17 @@ block_43:
         D_803276D4 = temp_v0_12 + 6;
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x54, 0xA1, 9, 9, 0, 0, temp_f20_2, temp_f20_2);
         func_8010698C((Unknown800AB128 **) &D_803276D4);
-        func_8010555C(0xC8, 0xC8, 0x14, 0xA0);
+        textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         func_801054E0(3);
-        func_8010552C(0x76, 0x56);
+        textSetPosition(0x76, 0x56);
         textDrawString((s32 *) &D_803276D4, &D_80073860);
-        func_8010552C(0x76, 0x65);
+        textSetPosition(0x76, 0x65);
         textDrawString((s32 *) &D_803276D4, &D_80073874);
-        func_8010552C(0x76, 0x74);
+        textSetPosition(0x76, 0x74);
         textDrawString((s32 *) &D_803276D4, &D_80073884);
-        func_8010552C(0x76, 0x83);
+        textSetPosition(0x76, 0x83);
         textDrawString((s32 *) &D_803276D4, &D_auto_80073894);
-        func_8010552C(0x76, 0xA1);
+        textSetPosition(0x76, 0xA1);
         textDrawString((s32 *) &D_803276D4, &D_8007389C);
     }
     temp_v0_13 = D_803276D4;

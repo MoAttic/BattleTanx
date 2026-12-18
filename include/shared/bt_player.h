@@ -61,6 +61,6 @@ typedef struct PlayerRecord {
 } PlayerRecord;
 extern PlayerRecord *playerGetRecord(u16 index);
 extern AttachedCamera *playerGetCamera(PlayerRecord *player);
-extern s32 func_800A42A4(PlayerRecord *player);
+extern s32 playerGetValue0F4(PlayerRecord *player);
 
 #endif

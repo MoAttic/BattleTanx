@@ -3,7 +3,7 @@
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
-#include "game/sys_8011C210.h"
+#include "game/sys_8011c210.h"
 
 void func_8011CBB0(void *sound, s16 volume) {
     AudioQueueEvent event;

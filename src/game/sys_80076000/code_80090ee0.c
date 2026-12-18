@@ -26,7 +26,7 @@ void func_80090EE0(void) {
 int func_80090F10(void) {
     int r;
     int i = 0;
-    r = func_800F38F4() % D_802D5BB7;
+    r = randomNext() % D_802D5BB7;
     while (r >= D_802D5BA0[i]) {
         r -= D_802D5BA0[i++];
     }
@@ -146,13 +146,13 @@ void func_800913AC(void *arg0, s32 *arg1) {
             if ((*(u8 *)((u8 *)(arg0) + 0x20)) != 0) {
                 (*(u8 *)((u8 *)(arg0) + 0x20)) = 0U;
                 func_80107170((*(s32 *)((u8 *)(arg0) + 0x1C)));
-                (*(s32 *)((u8 *)(arg0) + 0x24)) = (s32) (D_801B4AA8 + ((func_800F38F4() % 3600) + 0x708));
+                (*(s32 *)((u8 *)(arg0) + 0x24)) = (s32) (D_801B4AA8 + ((randomNext() % 3600) + 0x708));
                 return;
             }
             temp_v1_2 = (*(s32 *)((u8 *)(arg0) + 0x24));
             if ((temp_v1_2 != 0) && (temp_v1_2 < D_801B4AA8)) {
                 (*(s32 *)((u8 *)(arg0) + 0x24)) = 0;
-                var_a0 = func_800F38F4() % (u8) D_802D5BB7;
+                var_a0 = randomNext() % (u8) D_802D5BB7;
                 var_s0 = 0;
                 if ((s32) var_a0 >= (s32) D_802D5BA0) {
                     var_a1 = &D_802D5BA0;
@@ -228,7 +228,7 @@ INCLUDE_ASM("span_1000", func_800913AC);
 
 void func_80091608(HandlerEffect *arg0, HandlerSender *arg1, void *arg2, HandlerReply *arg3) {
     if (arg0->unk20 == 0) {
-        if ((arg1->unk8 == 0) && ((func_8009FBE4(arg1->unit) & 0xFF) != arg0->unk2C) && (func_800E3460(arg1->unit) == 0)) {
+        if ((arg1->unk8 == 0) && ((unitGetTeam(arg1->unit) & 0xFF) != arg0->unk2C) && (unitIsState2(arg1->unit) == 0)) {
             arg3->code = 3;
             arg3->value = (s32) arg0->unk18;
             arg0->unk20 = 1U;
@@ -265,7 +265,7 @@ void func_800916B8(HandlerEffect *arg0, HandlerSender *arg1, s32 arg2, void *arg
 
     local_arr[0] = (s32) arg1;
     if (arg2 == 0) {
-        if ((arg0->unk20 == 0) && (arg1->unk8 == 0) && ((func_8009FBE4(arg1->unit) & 0xFF) != arg0->unk2C) && (func_800E3460(arg1->unit) == 0)) {
+        if ((arg0->unk20 == 0) && (arg1->unk8 == 0) && ((unitGetTeam(arg1->unit) & 0xFF) != arg0->unk2C) && (unitIsState2(arg1->unit) == 0)) {
             arg4->code = 3;
             temp_v0 = (s32) arg0->unk18;
             arg4->value = temp_v0;

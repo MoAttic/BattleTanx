@@ -8,7 +8,7 @@
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 #include "span_1000/code_8007963c.h"
-#include "game/sys_8011C210.h"
+#include "game/sys_8011c210.h"
 typedef struct SoundEvent {
     ListNode link;
     s32 delta;

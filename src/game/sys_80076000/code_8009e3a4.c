@@ -12,10 +12,8 @@
 #include "game/vehicle_data.h"
 s32 *controllerReadMirrored(u8);
 s32 func_80096834(u8);
-s32 func_8009A354(void *, f32 *, u8);
-s32 func_8009BBC0(void *, f32 *);
 s32 func_800E30F8(void *, f32 *);
-s32 func_800E3460(void *);
+s32 unitIsState2(void *);
 
 void func_8009E3A4(void *arg0, s32 *arg1) {
     struct {
@@ -82,7 +80,7 @@ void func_8009E3A4(void *arg0, s32 *arg1) {
     if ((*(u8 *)((u8 *)(temp_a0) + 1)) != 0) {
         if ((*(u8 *)((u8 *)(arg0) + 0x11)) != 0) {
             func_8009CA6C((*(void **)((u8 *)(arg0) + 0xC)), func_800EC700((s32) (*(u16 *)((u8 *)(arg0) + 0x12))));
-        } else if (func_800E3460(temp_a0) != 0) {
+        } else if (unitIsState2(temp_a0) != 0) {
             func_800E30F8((*(void **)((u8 *)(arg0) + 0xC)), &local.sp20);
             temp_a0_2 = (*(void **)((u8 *)(arg0) + 0xC));
             if ((*(s32 *)((u8 *)(temp_a0_2) + 0x18)) == 1) {
@@ -111,7 +109,7 @@ void func_8009E3A4(void *arg0, s32 *arg1) {
                     func_80097DD0((*(void **)((u8 *)(arg0) + 0xC)), -1, 0);
                     temp_v0_2 = playerGetRecord((u16) (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)));
                     temp_v0_2->value023 |= 4;
-                    if (func_8007AAF4()->unk0 == 9U) {
+                    if (gameGetCurrentState()->unk0 == 9U) {
                         func_800A5B6C((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)), -1);
                     }
                 }
@@ -946,7 +944,7 @@ void func_8009FA70(s16 arg0, u16 arg1, void *arg2, s32 arg3, u8 arg4, u8 arg5, u
     local.sp20 = (*(u16 *)((u8 *)(arg2) + 8));
     temp_s0 = (arg5 != 0) << 8;
     var_v0 = temp_s0 | 0x1000;
-    if ((func_8007AAF4()->unk0 != 9U) && (arg6 == 0)) {
+    if ((gameGetCurrentState()->unk0 != 9U) && (arg6 == 0)) {
         var_v0 = temp_s0;
     }
     local.sp2C = var_v0;

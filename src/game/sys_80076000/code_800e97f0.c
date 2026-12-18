@@ -3,14 +3,14 @@
 #include "game/sys_80076000.h"
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_unit.h"
-void func_800E97F0(struct ResetState *context, u32 key, f32 value)
+void aiSetUnitParameter(struct ResetState *context, u32 key, f32 value)
 {
     if (key & 0x1000) {
         aiSetParameter(context->unit, key, value);
     }
 }
 
-f32 *func_800E9820(struct ResetState *context, s32 parameter)
+f32 *aiUnitParameterAddress(struct ResetState *context, s32 parameter)
 {
     if (parameter & 0x1000) {
         return aiParameterAddress(context->unit, parameter);

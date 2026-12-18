@@ -56,7 +56,7 @@ void func_800DDA00(void) {
 #include "shared/bt_navigation_mesh.h"
 #include "shared/bt_rom_assets.h"
 
-s32 func_800E51A0(s32);
+s32 levelHasAlternateStart(s32);
 s32 func_8007AAA0(void);
 void func_800E097C(s32);
 void func_800E5198(void);
@@ -73,7 +73,7 @@ void func_800DDA08(u32 size, NavigationMesh *mesh, s32 index) {
 
     playerGetCount();
     func_8007AAA0();
-    if (!func_800E51A0(index)) {
+    if (!levelHasAlternateStart(index)) {
         D_80135834 = NULL;
         return;
     }

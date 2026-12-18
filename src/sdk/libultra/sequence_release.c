@@ -3,7 +3,7 @@
 #include "sdk/libultra.h"
 #include "sdk/sequence_events.h"
 #include "game/mapped_calls.h"
-#include "game/sys_8011C210.h"
+#include "game/sys_8011c210.h"
 
 void sequenceReleaseVoice(ALSeqPlayer *player, AlVoice *voice, s32 delta) {
     AlEvent event;

@@ -247,7 +247,7 @@ INCLUDE_ASM("span_1000", func_800F5954);
 
 
 void func_800F5960(void) {
-    S *settings = func_8007AAF4();
+    S *settings = gameGetCurrentState();
     u8 *start, *end;
     u32 size;
     s32 index;
@@ -378,12 +378,12 @@ s32 func_800F5B6C(void) {
         if (D_auto_801B4AD4 == 0) {
             func_8010698C((Unknown800AB128 **) &D_8037A174);
             func_801054E0(2);
-            func_8010555C(0xFA, 0x1E, 0x1E, 0xFF);
-            func_8010552C(0, 0x64);
+            textSetColor(0xFA, 0x1E, 0x1E, 0xFF);
+            textSetPosition(0, 0x64);
             func_80105A50(&D_8037A174, &D_80075000, 0, 0x140);
             func_801054E0(4);
-            func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-            func_8010552C(0x64, 0x8C);
+            textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+            textSetPosition(0x64, 0x8C);
             textDrawString((s32 *) &D_8037A174, &D_80075018);
             temp_v0_2 = D_8037A174;
             temp_v0_2->words.w0 = 0xFCFFFFFF;
@@ -443,13 +443,13 @@ s32 func_800F5B6C(void) {
         goto block_63;
     }
     if ((D_8012578C == 3) && ((u32) D_auto_801B4AD0 < 0x11U)) {
-        if (func_8007AAF4()->unk0 == 7U) {
+        if (gameGetCurrentState()->unk0 == 7U) {
             D_8012578C = 4;
         } else {
             func_8010698C((Unknown800AB128 **) &D_8037A174);
             func_801054E0(4);
-            func_8010555C(0xFF, 0xFF, 0xFF, ~D_auto_801B4AD4 & 0xFF);
-            func_8010552C(0x23, 0x20);
+            textSetColor(0xFF, 0xFF, 0xFF, ~D_auto_801B4AD4 & 0xFF);
+            textSetPosition(0x23, 0x20);
             temp_v0_3 = D_auto_801B4AD0 * 8;
             func_80105C68(&D_8037A174, *(&D_auto_80142690 + temp_v0_3), *(&D_auto_8014268C + temp_v0_3), 0xE, 0);
         }
@@ -534,8 +534,8 @@ s32 func_800F5B6C(void) {
             if (func_8007C6D8() != 0) {
                 func_8010698C((Unknown800AB128 **) &D_8037A174);
                 func_801054E0(4);
-                func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-                func_8010552C(0, 0x78);
+                textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+                textSetPosition(0, 0x78);
                 func_80105A50(&D_8037A174, D_auto_8037A168, 0, 0x140);
             }
         }
@@ -698,9 +698,9 @@ void func_800F6934(s32 unused) {
         var_a0 = D_auto_8037A130->state == 1;
     }
     D_auto_8037A150[0] = var_a0;
-    if ((D_8012578C == 6) && (func_8007AAF4()->unk0 == 7U) && (temp_v0->state == 2)) {
+    if ((D_8012578C == 6) && (gameGetCurrentState()->unk0 == 7U) && (temp_v0->state == 2)) {
         temp_s0 = 0x5A - D_auto_801B4AD4;
-        func_800D39A4(temp_s0, (((*(s32 *)((u8 *)(func_8007AAF4()) + 0x208)) - 5) / 3) + 1);
+        func_800D39A4(temp_s0, (((*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)) - 5) / 3) + 1);
         goto block_15;
     }
     temp_s0_2 = D_8012578C;
@@ -717,20 +717,20 @@ void func_800F6934(s32 unused) {
             temp_s6 = (s16) temp_s3->value03C + 1;
             temp_s2 = temp_s3->state == 2;
             var_t0 = -1;
-            if (func_8007AAF4()->unk4 != 0x10) {
-                var_t0 = *(s32 *)((u8 *)&D_auto_80142DEC + ((func_8007AAF4()->unk8 + 1) * 0x220));
+            if (gameGetCurrentState()->unk4 != 0x10) {
+                var_t0 = *(s32 *)((u8 *)&D_auto_80142DEC + ((gameGetCurrentState()->unk8 + 1) * 0x220));
             }
             func_800D20E4(temp_s7, temp_s1, temp_fp, local.sp5C, local.sp40, temp_s0_3, temp_s6, temp_s4, temp_s5, temp_s2, var_t0, temp_s3->id);
             return;
         }
-        if (func_8007AAF4()->unk0 == temp_s0_2) {
+        if (gameGetCurrentState()->unk0 == temp_s0_2) {
             if (playerGetRecord(0U)->state != 2) {
                 temp_s2_2 = 0x7D0 - D_auto_801B4AD4;
                 temp_s5_2 = D_auto_801B4AE4;
                 temp_s1_2 = D_auto_801B4AD8 + 1;
-                temp_s0_4 = (((*(s32 *)((u8 *)(func_8007AAF4()) + 0x208)) - 5) / 3) + 1;
-                temp_s4_2 = *(s32 *)((u8 *)&D_auto_80142DEC + ((func_8007AAF4()->unk8 + 1) * 0x220));
-                temp_s3_2 = *(s32 *)((u8 *)&D_auto_80142DF4 + ((func_8007AAF4()->unk8 + 1) * 0x220));
+                temp_s0_4 = (((*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)) - 5) / 3) + 1;
+                temp_s4_2 = *(s32 *)((u8 *)&D_auto_80142DEC + ((gameGetCurrentState()->unk8 + 1) * 0x220));
+                temp_s3_2 = *(s32 *)((u8 *)&D_auto_80142DF4 + ((gameGetCurrentState()->unk8 + 1) * 0x220));
                 func_800D3E28(temp_s2_2, temp_s0_4, temp_s1_2, temp_s5_2, temp_s4_2, playerGetRecord(0U)->value210, temp_s3_2);
             }
         } else {
@@ -740,7 +740,7 @@ void func_800F6934(s32 unused) {
 block_15:
         temp_v0_3 = temp_v0->state;
         if (((temp_v0_3 == 0) | (temp_v0_3 == 2)) != 0) {
-            if (func_8007AAF4()->unk0 != 7U) {
+            if (gameGetCurrentState()->unk0 != 7U) {
                 temp_t4 = D_8037A174;
                 (*(s32 *)((u8 *)(temp_t4) + 0x20)) = 0xBA001301;
                 (*(void **)((u8 *)(temp_t4) + 0x3C)) = (void *)0xC00;
@@ -795,8 +795,8 @@ block_15:
                 if (func_8007C6D8() != 0) {
                     func_8010698C((Unknown800AB128 **) &D_8037A174);
                     func_801054E0(4);
-                    func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
-                    func_8010552C(0, 0x96);
+                    textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+                    textSetPosition(0, 0x96);
                     func_80105A50(&D_8037A174, D_auto_8037A16C, 0, 0x140);
                 }
             }
@@ -809,7 +809,7 @@ block_15:
                 }
             }
             func_80100550(1);
-            if ((func_8007AAF4()->unk0 != 0U) && (func_8007AAF4()->unk0 != 9U) && (func_8007AAF4()->unk0 != 7U)) {
+            if ((gameGetCurrentState()->unk0 != 0U) && (gameGetCurrentState()->unk0 != 9U) && (gameGetCurrentState()->unk0 != 7U)) {
                 temp_v0_4 = D_8037A174;
                 (*(s32 *)((u8 *)(temp_v0_4) + 8)) = 0xBA000E02;
                 (*(s32 *)((u8 *)(temp_v0_4) + 0xC)) = 0x8000;
@@ -862,8 +862,8 @@ block_15:
                 (*(void **)((u8 *)(temp_v0_4) + 0x5C)) = (void *) (D_8037ADCC + (&D_8037ADCC - 0x54));
                 func_801054E0(0);
                 func_8010698C((Unknown800AB128 **) &D_8037A174);
-                func_8010555C(0xAA, 0xAA, 0xAA, 0xFF);
-                func_8010552C(0x30, 0x15);
+                textSetColor(0xAA, 0xAA, 0xAA, 0xFF);
+                textSetPosition(0x30, 0x15);
                 temp_s0_5 = (s16) temp_v0->roundKills;
                 if (func_8007C6D8() != 0) {
                     var_v0 = temp_s0_5;
@@ -874,9 +874,9 @@ block_15:
             } else {
                 func_801054E0(0);
                 func_8010698C((Unknown800AB128 **) &D_8037A174);
-                func_8010555C(0xAA, 0xAA, 0xAA, 0xFF);
+                textSetColor(0xAA, 0xAA, 0xAA, 0xFF);
             }
-            func_8010552C(0x9C, 0x1A);
+            textSetPosition(0x9C, 0x1A);
             func_801057DC(&D_8037A174);
             var_s1 = 0;
             if (local.sp54 != NULL) {
@@ -926,7 +926,7 @@ block_15:
                             (*(s32 *)((u8 *)(var_v1) + 0x54)) = 0;
                             (*(s32 *)((u8 *)(var_v1) + 0x5C)) = 0x0703C000;
                         } else {
-                            if (func_8007AAF4()->unk4 == 0x10) {
+                            if (gameGetCurrentState()->unk4 == 0x10) {
                                 if (temp_s3_3->type != 0) {
                                     var_v1 = D_8037A174;
                                     var_v1->words.w0 = 0xFD500000;
@@ -1105,7 +1105,7 @@ block_42:
                     (*(s32 *)((u8 *)(temp_t1) + 0x120)) = 0xB3000000;
                     (*(s32 *)((u8 *)(temp_t1) + 0x124)) = 0x04000400;
                     func_8010698C((Unknown800AB128 **) &D_8037A174);
-                    func_8010552C(0x117, 0x28);
+                    textSetPosition(0x117, 0x28);
                     func_801055D4(&D_8037A174, local.sp4C);
                 }
                 temp_v1_5 = D_8037A174;
@@ -1159,7 +1159,7 @@ block_42:
                 (*(s32 *)((u8 *)(temp_v1_5) + 0x9C)) = 0x04000400;
                 (*(void **)((u8 *)(temp_v1_5) + 0x5C)) = (void *) (D_auto_8037ADC0 + temp_s0_6);
                 func_8010698C((Unknown800AB128 **) &D_8037A174);
-                func_8010552C(0x11A, 0x14);
+                textSetPosition(0x11A, 0x14);
                 temp_v0_6 = (*(u16 *)((u8 *)((((*(s32 *)((u8 *)(local.sp54) + 0x468)) * 2) + local.sp54)) + 0x480));
                 func_801055D4(&D_8037A174, (s16) temp_v0_6);
                 func_800FF73C(0x7B, 0x10, (*(s32 *)((u8 *)(local.sp54) + 0x1C)), (*(s32 *)((u8 *)(local.sp54) + 0x20)));
@@ -1461,7 +1461,7 @@ void func_800F8120(s32 unused) {
             }
         }
         func_80100550(2, var_a1_2, var_a2, var_a3);
-        if ((func_8007AAF4()->unk0 != 0U) && (func_8007AAF4()->unk0 != 9U) && (func_8007AAF4()->unk0 != 7U)) {
+        if ((gameGetCurrentState()->unk0 != 0U) && (gameGetCurrentState()->unk0 != 9U) && (gameGetCurrentState()->unk0 != 7U)) {
             if (sp77 != 0) {
                 temp_t5 = D_8037A174;
                 (*(s32 *)((u8 *)(temp_t5) + 8)) = 0xBA000E02;
@@ -1535,9 +1535,9 @@ void func_800F8120(s32 unused) {
             }
             func_8010698C((Unknown800AB128 **) &D_8037A174);
             func_801054E0(0);
-            func_8010555C(0xAA, 0xAA, 0xAA, 0xFF);
+            textSetColor(0xAA, 0xAA, 0xAA, 0xFF);
             if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
-                func_8010552C(0x10B, 0x16);
+                textSetPosition(0x10B, 0x16);
                 temp_s0 = (s16) D_auto_8037A130->roundKills;
                 if (func_8007C6D8() != 0) {
                     var_v0 = temp_s0;
@@ -1547,7 +1547,7 @@ void func_800F8120(s32 unused) {
                 func_801055D4(&D_8037A174, var_v0);
             }
             if (D_auto_8037A154 != 0) {
-                func_8010552C(0x10B, 0x84);
+                textSetPosition(0x10B, 0x84);
                 temp_s0_2 = (s16) D_auto_8037A134->roundKills;
                 if (func_8007C6D8() != 0) {
                     var_v0_2 = temp_s0_2;
@@ -1689,7 +1689,7 @@ void func_800F8120(s32 unused) {
             (*(s32 *)((u8 *)(temp_v1_7) + 0x80)) = 0xB3000000;
             (*(s32 *)((u8 *)(temp_v1_7) + 0x84)) = 0x04000400;
             func_8010698C((Unknown800AB128 **) &D_8037A174);
-            func_8010552C(0x11C, 0x63);
+            textSetPosition(0x11C, 0x63);
             func_801055D4(&D_8037A174, sp56);
         }
         if (((*(s32 *)((u8 *)(&D_auto_8037A150) + 4)) != 0) & (sp4E != 0)) {
@@ -1736,7 +1736,7 @@ void func_800F8120(s32 unused) {
             (*(s32 *)((u8 *)(temp_v1_8) + 0x8C)) = 0x04000400;
             (*(void **)((u8 *)(temp_v1_8) + 0x4C)) = (void *) (*((*temp_a1_2 * 4) + D_auto_8037AD78) + D_auto_8037AD78);
             func_8010698C((Unknown800AB128 **) &D_8037A174);
-            func_8010552C(0x11C, 0xCF);
+            textSetPosition(0x11C, 0xCF);
             func_801055D4(&D_8037A174, sp5E);
         }
         temp_t5_2 = D_8037A174;
@@ -1809,12 +1809,12 @@ void func_800F8120(s32 unused) {
         }
         func_8010698C((Unknown800AB128 **) &D_8037A174);
         if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
-            func_8010552C(0x11E, 0x78 - sp66);
+            textSetPosition(0x11E, 0x78 - sp66);
             temp_v0_9 = (*(u16 *)((u8 *)((((*(s32 *)((u8 *)(D_auto_8037A120) + 0x468)) * 2) + D_auto_8037A120)) + 0x480));
             func_801055D4(&D_8037A174, (s16) temp_v0_9);
         }
         if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 4)) != 0) {
-            func_8010552C(0x11E, 0xE4 - sp6E);
+            textSetPosition(0x11E, 0xE4 - sp6E);
             temp_v0_10 = (*(u16 *)((u8 *)((((*(s32 *)((u8 *)(D_auto_8037A124) + 0x468)) * 2) + D_auto_8037A124)) + 0x480));
             func_801055D4(&D_8037A174, (s16) temp_v0_10);
         }
@@ -2183,8 +2183,8 @@ void func_800F9F34(s32 unused) {
             } while (var_s0_3 != NULL);
         }
     }
-    if ((func_8007AAF4()->unk0 != 0U) && (func_8007AAF4()->unk0 != 9U)) {
-        if (func_8007AAF4()->unk0 != 7U) {
+    if ((gameGetCurrentState()->unk0 != 0U) && (gameGetCurrentState()->unk0 != 9U)) {
+        if (gameGetCurrentState()->unk0 != 7U) {
             temp_t5 = D_8037A174;
             (*(s32 *)((u8 *)(temp_t5) + 8)) = 0xBA000E02;
             (*(void **)((u8 *)(temp_t5) + 0xC)) = (void *)0x8000;
@@ -2270,9 +2270,9 @@ void func_800F9F34(s32 unused) {
             }
             func_8010698C((Unknown800AB128 **) &D_8037A174);
             func_801054E0(1);
-            func_8010555C(0xAA, 0xAA, 0xAA, 0xFF);
+            textSetColor(0xAA, 0xAA, 0xAA, 0xFF);
             if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
-                func_8010552C(0x118, 0x10);
+                textSetPosition(0x118, 0x10);
                 temp_s0 = (s16) D_auto_8037A130->roundKills;
                 if (func_8007C6D8() != 0) {
                     var_v0 = temp_s0;
@@ -2282,7 +2282,7 @@ void func_800F9F34(s32 unused) {
                 func_801055D4(&D_8037A174, var_v0);
             }
             if (D_auto_8037A154 != 0) {
-                func_8010552C(0x20, 0x7E);
+                textSetPosition(0x20, 0x7E);
                 temp_s0_2 = (s16) D_auto_8037A134->roundKills;
                 if (func_8007C6D8() != 0) {
                     var_v0_2 = temp_s0_2;
@@ -2292,7 +2292,7 @@ void func_800F9F34(s32 unused) {
                 func_801055D4(&D_8037A174, var_v0_2);
             }
             if (D_auto_8037A158 != 0) {
-                func_8010552C(0x118, 0x7E);
+                textSetPosition(0x118, 0x7E);
                 temp_s0_3 = (s16) D_auto_8037A138->roundKills;
                 if (func_8007C6D8() != 0) {
                     var_v0_3 = temp_s0_3;
@@ -2463,7 +2463,7 @@ void func_800F9F34(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_9) + 0x80)) = 0xB3000000;
         (*(s32 *)((u8 *)(temp_v1_9) + 0x84)) = 0x04000400;
         func_8010698C((Unknown800AB128 **) &D_8037A174);
-        func_8010552C(0x120, 0x64);
+        textSetPosition(0x120, 0x64);
         func_801055D4(&D_8037A174, sp76);
     }
     if (((*(s32 *)((u8 *)(&D_auto_8037A150) + 4)) != 0) & (sp4E != 0)) {
@@ -2510,7 +2510,7 @@ void func_800F9F34(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_10) + 0x8C)) = 0x04000400;
         (*(void **)((u8 *)(temp_v1_10) + 0x4C)) = (void *) (*((*temp_a1_2 * 4) + D_auto_8037AD78) + D_auto_8037AD78);
         func_8010698C((Unknown800AB128 **) &D_8037A174);
-        func_8010552C(0x30, 0xD0);
+        textSetPosition(0x30, 0xD0);
         func_801055D4(&D_8037A174, sp7E);
     }
     if (((*(s32 *)((u8 *)(&D_auto_8037A150) + 8)) != 0) & (sp56 != 0)) {
@@ -2557,7 +2557,7 @@ void func_800F9F34(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_11) + 0x8C)) = 0x04000400;
         (*(void **)((u8 *)(temp_v1_11) + 0x4C)) = (void *) (*((*temp_a1_3 * 4) + D_auto_8037AD78) + D_auto_8037AD78);
         func_8010698C((Unknown800AB128 **) &D_8037A174);
-        func_8010552C(0x120, 0xD0);
+        textSetPosition(0x120, 0xD0);
         func_801055D4(&D_8037A174, sp86);
     }
     temp_t5_2 = D_8037A174;
@@ -2646,17 +2646,17 @@ void func_800F9F34(s32 unused) {
     func_8010698C((Unknown800AB128 **) &D_8037A174);
     func_801054E0(1);
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
-        func_8010552C(0x121, 0x77 - sp5E);
+        textSetPosition(0x121, 0x77 - sp5E);
         temp_v0_12 = (*(u16 *)((u8 *)((((*(s32 *)((u8 *)(D_auto_8037A120) + 0x468)) * 2) + D_auto_8037A120)) + 0x480));
         func_801055D4(&D_8037A174, (s16) temp_v0_12);
     }
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 4)) != 0) {
-        func_8010552C(0x31, 0xE3 - sp66);
+        textSetPosition(0x31, 0xE3 - sp66);
         temp_v0_13 = (*(u16 *)((u8 *)((((*(s32 *)((u8 *)(D_auto_8037A124) + 0x468)) * 2) + D_auto_8037A124)) + 0x480));
         func_801055D4(&D_8037A174, (s16) temp_v0_13);
     }
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 8)) != 0) {
-        func_8010552C(0x121, 0xE3 - sp6E);
+        textSetPosition(0x121, 0xE3 - sp6E);
         temp_v0_14 = (*(u16 *)((u8 *)((((*(s32 *)((u8 *)(D_auto_8037A128) + 0x468)) * 2) + D_auto_8037A128)) + 0x480));
         func_801055D4(&D_8037A174, (s16) temp_v0_14);
     }
@@ -3110,8 +3110,8 @@ void func_800FC674(s32 unused) {
             } while (var_s0_4 != NULL);
         }
     }
-    if ((func_8007AAF4()->unk0 != 0U) && (func_8007AAF4()->unk0 != 9U)) {
-        if (func_8007AAF4()->unk0 != 7U) {
+    if ((gameGetCurrentState()->unk0 != 0U) && (gameGetCurrentState()->unk0 != 9U)) {
+        if (gameGetCurrentState()->unk0 != 7U) {
             temp_t5 = D_8037A174;
             (*(s32 *)((u8 *)(temp_t5) + 8)) = 0xBA000E02;
             (*(void **)((u8 *)(temp_t5) + 0xC)) = (void *)0x8000;
@@ -3211,9 +3211,9 @@ void func_800FC674(s32 unused) {
             }
             func_8010698C((Unknown800AB128 **) &D_8037A174);
             func_801054E0(1);
-            func_8010555C(0xAA, 0xAA, 0xAA, 0xFF);
+            textSetColor(0xAA, 0xAA, 0xAA, 0xFF);
             if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
-                func_8010552C(0x20, 0x10);
+                textSetPosition(0x20, 0x10);
                 temp_s0 = (s16) D_auto_8037A130->roundKills;
                 if (func_8007C6D8() != 0) {
                     var_v0 = temp_s0;
@@ -3223,7 +3223,7 @@ void func_800FC674(s32 unused) {
                 func_801055D4(&D_8037A174, var_v0);
             }
             if (D_auto_8037A154 != 0) {
-                func_8010552C(0x118, 0x10);
+                textSetPosition(0x118, 0x10);
                 temp_s0_2 = (s16) D_auto_8037A134->roundKills;
                 if (func_8007C6D8() != 0) {
                     var_v0_2 = temp_s0_2;
@@ -3233,7 +3233,7 @@ void func_800FC674(s32 unused) {
                 func_801055D4(&D_8037A174, var_v0_2);
             }
             if (D_auto_8037A158 != 0) {
-                func_8010552C(0x20, 0x7E);
+                textSetPosition(0x20, 0x7E);
                 temp_s0_3 = (s16) D_auto_8037A138->roundKills;
                 if (func_8007C6D8() != 0) {
                     var_v0_3 = temp_s0_3;
@@ -3243,7 +3243,7 @@ void func_800FC674(s32 unused) {
                 func_801055D4(&D_8037A174, var_v0_3);
             }
             if (D_auto_8037A15C != 0) {
-                func_8010552C(0x118, 0x7E);
+                textSetPosition(0x118, 0x7E);
                 temp_s0_4 = (s16) D_auto_8037A13C->roundKills;
                 if (func_8007C6D8() != 0) {
                     var_v0_4 = temp_s0_4;
@@ -3442,7 +3442,7 @@ void func_800FC674(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_11) + 0x80)) = 0xB3000000;
         (*(s32 *)((u8 *)(temp_v1_11) + 0x84)) = 0x04000400;
         func_8010698C((Unknown800AB128 **) &D_8037A174);
-        func_8010552C(0x30, 0x64);
+        textSetPosition(0x30, 0x64);
         func_801055D4(&D_8037A174, sp86);
     }
     if (((*(s32 *)((u8 *)(&D_auto_8037A150) + 4)) != 0) & (sp4E != 0)) {
@@ -3489,7 +3489,7 @@ void func_800FC674(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_12) + 0x8C)) = 0x04000400;
         (*(void **)((u8 *)(temp_v1_12) + 0x4C)) = (void *) (*((*temp_a1_2 * 4) + D_auto_8037AD78) + D_auto_8037AD78);
         func_8010698C((Unknown800AB128 **) &D_8037A174);
-        func_8010552C(0x120, 0x64);
+        textSetPosition(0x120, 0x64);
         func_801055D4(&D_8037A174, sp8E);
     }
     if (((*(s32 *)((u8 *)(&D_auto_8037A150) + 8)) != 0) & (sp56 != 0)) {
@@ -3536,7 +3536,7 @@ void func_800FC674(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_13) + 0x8C)) = 0x04000400;
         (*(void **)((u8 *)(temp_v1_13) + 0x4C)) = (void *) (*((*temp_a1_3 * 4) + D_auto_8037AD78) + D_auto_8037AD78);
         func_8010698C((Unknown800AB128 **) &D_8037A174);
-        func_8010552C(0x30, 0xD0);
+        textSetPosition(0x30, 0xD0);
         func_801055D4(&D_8037A174, sp96);
     }
     if (((*(s32 *)((u8 *)(&D_auto_8037A150) + 0xC)) != 0) & (sp5E != 0)) {
@@ -3585,7 +3585,7 @@ void func_800FC674(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_14) + 0x94)) = (s32) (D_auto_8037A170 | ~0xFF);
         (*(void **)((u8 *)(temp_v1_14) + 0x4C)) = (void *) (*((*temp_a1_4 * 4) + D_auto_8037AD78) + D_auto_8037AD78);
         func_8010698C((Unknown800AB128 **) &D_8037A174);
-        func_8010552C(0x120, 0xD0);
+        textSetPosition(0x120, 0xD0);
         func_801055D4(&D_8037A174, sp9E);
     }
     temp_t5_2 = D_8037A174;
@@ -3689,22 +3689,22 @@ void func_800FC674(s32 unused) {
     func_8010698C((Unknown800AB128 **) &D_8037A174);
     func_801054E0(1);
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
-        func_8010552C(0x30, 0x77 - sp66);
+        textSetPosition(0x30, 0x77 - sp66);
         temp_v0_15 = (*(u16 *)((u8 *)((((*(s32 *)((u8 *)(D_auto_8037A120) + 0x468)) * 2) + D_auto_8037A120)) + 0x480));
         func_801055D4(&D_8037A174, (s16) temp_v0_15);
     }
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 4)) != 0) {
-        func_8010552C(0x120, 0x77 - sp6E);
+        textSetPosition(0x120, 0x77 - sp6E);
         temp_v0_16 = (*(u16 *)((u8 *)((((*(s32 *)((u8 *)(D_auto_8037A124) + 0x468)) * 2) + D_auto_8037A124)) + 0x480));
         func_801055D4(&D_8037A174, (s16) temp_v0_16);
     }
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 8)) != 0) {
-        func_8010552C(0x30, 0xE3 - sp76);
+        textSetPosition(0x30, 0xE3 - sp76);
         temp_v0_17 = (*(u16 *)((u8 *)((((*(s32 *)((u8 *)(D_auto_8037A128) + 0x468)) * 2) + D_auto_8037A128)) + 0x480));
         func_801055D4(&D_8037A174, (s16) temp_v0_17);
     }
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0xC)) != 0) {
-        func_8010552C(0x120, 0xE3 - sp7E);
+        textSetPosition(0x120, 0xE3 - sp7E);
         temp_v0_18 = (*(u16 *)((u8 *)((((*(s32 *)((u8 *)(D_auto_8037A12C) + 0x468)) * 2) + D_auto_8037A12C)) + 0x480));
         func_801055D4(&D_8037A174, (s16) temp_v0_18);
     }
@@ -4003,8 +4003,8 @@ void func_800FFF78(void) {
     } else {
         var_a1 = 0;
     }
-    func_8010555C(var_a0, var_a1, 0, 0xFF);
-    func_8010552C(0x63, 0x72);
+    textSetColor(var_a0, var_a1, 0, 0xFF);
+    textSetPosition(0x63, 0x72);
     func_80105A50(&D_8037A174, &D_80075054, 0x5D, 0xE3);
     var_a0_2 = 0x50;
     if (D_801416EC == 2) {
@@ -4013,8 +4013,8 @@ void func_800FFF78(void) {
     } else {
         var_a1_2 = 0;
     }
-    func_8010555C(var_a0_2, var_a1_2, 0, 0xFF);
-    func_8010552C(0x63, 0x8A);
+    textSetColor(var_a0_2, var_a1_2, 0, 0xFF);
+    textSetPosition(0x63, 0x8A);
     func_80105A50(&D_8037A174, &D_auto_8007505C, 0x5D, 0xE3);
     var_a0_3 = 0x50;
     if (D_801416EC == 0) {
@@ -4023,8 +4023,8 @@ void func_800FFF78(void) {
     } else {
         var_a1_3 = 0;
     }
-    func_8010555C(var_a0_3, var_a1_3, 0, 0xFF);
-    func_8010552C(0x63, 0x5A);
+    textSetColor(var_a0_3, var_a1_3, 0, 0xFF);
+    textSetPosition(0x63, 0x5A);
     func_80105A50(&D_8037A174, &D_80075068, 0x5D, 0xE3);
     temp_v0_3 = func_80096920(0, 0);
     if (temp_v0_3 & 0x10) {
@@ -4281,7 +4281,7 @@ block_6:
         func_800F4DFC(&D_8037A174, local.sp6C, var_fp, D_auto_80141310, D_auto_80141314, 0x20, 0x20, 0x20, 0x80);
     }
     local.sp64 = playerGetCount();
-    if ((temp_s2 != 0) && ((temp_v1_2 = D_8037A174, D_8037A174 = temp_v1_2 + 1, temp_v1_2->words.w0 = 0xB900031D, temp_v1_2->words.w1 = 0x0F0A4000, D_8037A174 = temp_v1_2 + 2, (*(s32 *)((u8 *)(temp_v1_2) + 8)) = 0xFCFFFFFF, (*(s32 *)((u8 *)(temp_v1_2) + 0xC)) = 0xFFFCF279, temp_a0_2 = func_8007AAF4()->unk0, (((temp_a0_2 == 0) | (temp_a0_2 == 3)) != 0)) || (((temp_a0_2 == 6) | (temp_a0_2 == 4)) != 0))) {
+    if ((temp_s2 != 0) && ((temp_v1_2 = D_8037A174, D_8037A174 = temp_v1_2 + 1, temp_v1_2->words.w0 = 0xB900031D, temp_v1_2->words.w1 = 0x0F0A4000, D_8037A174 = temp_v1_2 + 2, (*(s32 *)((u8 *)(temp_v1_2) + 8)) = 0xFCFFFFFF, (*(s32 *)((u8 *)(temp_v1_2) + 0xC)) = 0xFFFCF279, temp_a0_2 = gameGetCurrentState()->unk0, (((temp_a0_2 == 0) | (temp_a0_2 == 3)) != 0)) || (((temp_a0_2 == 6) | (temp_a0_2 == 4)) != 0))) {
         var_s7 = 0;
         if (local.sp64 > 0) {
             do {
@@ -4572,16 +4572,16 @@ block_22:
     }
     func_8010698C(&D_8037A174);
     func_801054E0(4);
-    func_8010552C(0, var_s1);
-    func_8010555C(0xFF, 0xFF, 0xFF, 0xB4);
+    textSetPosition(0, var_s1);
+    textSetColor(0xFF, 0xFF, 0xFF, 0xB4);
     if (arg0 == 0x27) {
         func_80105A50(&D_8037A174, arg3 + 0x220, var_s3, var_s4);
-        func_8010552C(0, var_s1 + 0xA);
+        textSetPosition(0, var_s1 + 0xA);
         var_a1 = arg3 + 0x240;
     } else {
         temp_s0 = arg0 * 4;
         func_80105A50(&D_8037A174, *(&D_auto_80126154 + temp_s0), var_s3, var_s4);
-        func_8010552C(0, var_s1 + 0xA);
+        textSetPosition(0, var_s1 + 0xA);
         var_a1 = *(&D_auto_801261EC + temp_s0);
     }
     func_80105A50(&D_8037A174, var_a1, var_s3, var_s4);
@@ -4610,7 +4610,7 @@ void func_80102050(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_800F4DFC(&D_8037A174, arg0, arg1, 0x108, var_v0, 0, 0, 0, 0x80);
     func_8010698C(&D_8037A174);
     func_801054E0(2);
-    func_8010552C(0, arg1 + 5);
+    textSetPosition(0, arg1 + 5);
     if (arg2 != 0) {
         func_80105A50(&D_8037A174, &D_800750BC, 0, 0x140);
     }
@@ -4761,7 +4761,7 @@ void func_80102A30(s32 arg0, s32 arg1) {
     func_800F4DFC(&D_8037A174, arg0, arg1, 0x86, 0x64, 0, 0, 0, 0x80);
     func_8010698C(&D_8037A174);
     func_801054E0(4);
-    func_8010552C(0, arg1 + 5);
+    textSetPosition(0, arg1 + 5);
     func_80105A50(&D_8037A174, &D_800750BC, arg0, arg0 + 0x86);
     temp_v0 = D_8037A174;
     temp_f20 = D_800750D4;
@@ -4850,31 +4850,31 @@ INCLUDE_ASM("span_1000", func_80102A30);
 void func_80102F8C(void) {
     PlayerRecord *player;
 
-    func_8010555C(0xFF, 0, 0, 0xFF);
+    textSetColor(0xFF, 0, 0, 0xFF);
     func_80102050(0x1C, 0x2D, 1, 0);
     player = playerGetRecord(0);
     func_8010698C((Unknown800AB128 **)&D_8037A174);
-    func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
+    textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
     func_801054E0(4);
-    func_8010552C(0x28, 0x43);
+    textSetPosition(0x28, 0x43);
     textDrawString((s32 *)&D_8037A174, &D_800750D8);
-    func_8010552C(0xB4, 0x43);
+    textSetPosition(0xB4, 0x43);
     func_801055D4(&D_8037A174, player->counter);
-    func_8010552C(0x28, 0x4F);
+    textSetPosition(0x28, 0x4F);
     textDrawString((s32 *)&D_8037A174, &D_800750E0);
-    func_8010552C(0xB4, 0x4F);
+    textSetPosition(0xB4, 0x4F);
     func_801055D4(&D_8037A174, player->value030);
-    func_8010552C(0x28, 0x5B);
+    textSetPosition(0x28, 0x5B);
     textDrawString((s32 *)&D_8037A174, &D_800750EC);
-    func_8010552C(0xB4, 0x5B);
+    textSetPosition(0xB4, 0x5B);
     func_801055D4(&D_8037A174, player->value02C);
-    func_8010552C(0x28, 0x67);
+    textSetPosition(0x28, 0x67);
     textDrawString((s32 *)&D_8037A174, &D_800750FC);
-    func_8010552C(0xBE, 0x67);
+    textSetPosition(0xBE, 0x67);
     func_8010595C((s32)&D_8037A174, D_auto_801B4AAC / 30);
-    func_8010552C(0x28, 0x73);
+    textSetPosition(0x28, 0x73);
     textDrawString((s32 *)&D_8037A174, &D_80075104);
-    func_8010552C(0xB4, 0x73);
+    textSetPosition(0xB4, 0x73);
     func_801055D4(&D_8037A174, player->value210);
     func_8010316C();
 }
@@ -4909,15 +4909,15 @@ void func_8010316C(void) {
     void *var_a1;
 
     temp_s1 = playerGetRecord(0);
-    temp_v1 = func_8007AAF4()->unk0;
+    temp_v1 = gameGetCurrentState()->unk0;
     switch (temp_v1) {
     case 0:
     case 1:
     case 2:
     case 9:
-        func_8010552C(0x72, 0x7E);
+        textSetPosition(0x72, 0x7E);
         textDrawString(&D_8037A174, &D_8007510C);
-        func_8010552C(0xBC, 0x7E);
+        textSetPosition(0xBC, 0x7E);
         textDrawString(&D_8037A174, &D_80075114);
         temp_v0 = D_8037A174;
         temp_s5 = (u8 *)&D_auto_8037FD88 - 8;
@@ -4964,23 +4964,23 @@ void func_8010316C(void) {
     case 6:
         func_8010698C(&D_8037A174);
         func_801054E0(4);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         if (func_800A42B0(temp_s1) == 2) {
-            if ((*(s32 *)((u8 *)(func_8007AAF4()) + 4)) != 0x10) {
-                func_8010552C(0x8D, 0x9C);
+            if ((*(s32 *)((u8 *)(gameGetCurrentState()) + 4)) != 0x10) {
+                textSetPosition(0x8D, 0x9C);
                 textDrawString(&D_8037A174, &D_8007511C);
-                func_8010552C(0x3A, 0x9C);
+                textSetPosition(0x3A, 0x9C);
                 var_a1_2 = &D_80075068;
             } else {
-                func_8010552C(0x3A, 0x9C);
+                textSetPosition(0x3A, 0x9C);
                 var_a1_2 = &D_80075068;
             }
             goto block_11;
         }
         if (func_800A42B0(temp_s1) == 0) {
-            func_8010552C(0x72, 0x9C);
+            textSetPosition(0x72, 0x9C);
             textDrawString(&D_8037A174, &D_8007510C);
-            func_8010552C(0xBC, 0x9C);
+            textSetPosition(0xBC, 0x9C);
             var_a1_2 = &D_80075114;
 block_11:
             textDrawString(&D_8037A174, var_a1_2);
@@ -5009,7 +5009,7 @@ block_11:
         temp_a1 = (*(s32 *)((u8 *)(&D_auto_8037FD88) + 0)) + &D_auto_8037FD80;
         (*(void **)((u8 *)(temp_v0_3) + 0x14)) = temp_a1;
         if (func_800A42B0(temp_s1) == 2) {
-            if ((*(s32 *)((u8 *)(func_8007AAF4()) + 4)) == 0x10) {
+            if ((*(s32 *)((u8 *)(gameGetCurrentState()) + 4)) == 0x10) {
                 x = 46;
                 scale = D_auto_8007515C;
                 var_a1 = (*(s32 *)((u8 *)(&D_auto_8037FD88) + 0)) + (u8 *)&D_auto_8037FF80;
@@ -5061,9 +5061,9 @@ block_11:
     case 7:
         func_8010698C(&D_8037A174);
         func_801054E0(4);
-        func_8010555C(0xFF, 0xFF, 0xFF, 0xFF);
+        textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         if (func_800A42B0(temp_s1) == 0) {
-            func_8010552C(0x8D, 0x9C);
+            textSetPosition(0x8D, 0x9C);
             textDrawString(&D_8037A174, &D_8007511C);
             var_a0 = 0x3A;
             goto block_22;
@@ -5071,7 +5071,7 @@ block_11:
         if (func_800A42B0(temp_s1) == 2) {
             var_a0 = 0xBC;
 block_22:
-            func_8010552C(var_a0, 0x9C);
+            textSetPosition(var_a0, 0x9C);
             textDrawString(&D_8037A174, &D_80075068);
         }
         temp_v1_2 = D_8037A174;
@@ -5166,43 +5166,43 @@ void func_80103E50(void) {
     temp_a2 = (*(u8 *)((u8 *)(temp_v0) + 0x1BE));
     var_s5 = 0;
     sp44 = 0xF5000100;
-    func_8010555C(temp_a0, temp_a1, temp_a2, 0xFF);
+    textSetColor(temp_a0, temp_a1, temp_a2, 0xFF);
     func_80102050(0x1C, 0x14, 1, 0);
     temp_v0_2 = playerGetRecord(1);
     temp_f20 = D_80075170;
-    func_8010555C((*(u8 *)((u8 *)(temp_v0_2) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BE)), 0xFF);
+    textSetColor((*(u8 *)((u8 *)(temp_v0_2) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BE)), 0xFF);
     func_80102050(0x1C, 0x80, 1, 0);
     var_s0 = 0 & 0xFFFF;
     do {
         temp_s2 = playerGetRecord(var_s0);
         func_8010698C(&D_8037A174);
-        func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFF);
+        textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFF);
         func_801054E0(4);
         temp_s1 = var_s0 * 0x6C;
         temp_s0 = temp_s1 + 0x32;
-        func_8010552C(0x28, temp_s0);
+        textSetPosition(0x28, temp_s0);
         textDrawString(&D_8037A174, &D_800750D8);
-        func_8010552C(0xC8, temp_s0);
+        textSetPosition(0xC8, temp_s0);
         func_801055D4(&D_8037A174, temp_s2->counter);
         temp_s0_2 = temp_s1 + 0x3C;
-        func_8010552C(0x28, temp_s0_2);
+        textSetPosition(0x28, temp_s0_2);
         textDrawString(&D_8037A174, &D_800750E0);
-        func_8010552C(0xC8, temp_s0_2);
+        textSetPosition(0xC8, temp_s0_2);
         func_801055D4(&D_8037A174, temp_s2->value030);
         temp_s0_3 = temp_s1 + 0x46;
-        func_8010552C(0x28, temp_s0_3);
+        textSetPosition(0x28, temp_s0_3);
         textDrawString(&D_8037A174, &D_800750EC);
-        func_8010552C(0xC8, temp_s0_3);
+        textSetPosition(0xC8, temp_s0_3);
         func_801055D4(&D_8037A174, temp_s2->value02C);
         temp_s0_4 = temp_s1 + 0x50;
-        func_8010552C(0x28, temp_s0_4);
+        textSetPosition(0x28, temp_s0_4);
         textDrawString(&D_8037A174, &D_800750FC);
-        func_8010552C(0xD2, temp_s0_4);
+        textSetPosition(0xD2, temp_s0_4);
         func_8010595C((s32)&D_8037A174, D_auto_801B4AAC / 30);
         temp_s0_5 = temp_s1 + 0x60;
-        func_8010552C(0x72, temp_s0_5);
+        textSetPosition(0x72, temp_s0_5);
         textDrawString(&D_8037A174, &D_8007510C);
-        func_8010552C(0xBC, temp_s0_5);
+        textSetPosition(0xBC, temp_s0_5);
         textDrawString(&D_8037A174, &D_80075114);
         temp_v1 = D_8037A174;
         temp_v1[1].words.w0 = 0xBA000E02;
@@ -5269,41 +5269,41 @@ void func_8010435C(void) {
     Gfx *temp_v1_2;
 
     temp_v0 = playerGetRecord(0);
-    func_8010555C((*(u8 *)((u8 *)(temp_v0) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0) + 0x1BE)), 0xFF);
+    textSetColor((*(u8 *)((u8 *)(temp_v0) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0) + 0x1BE)), 0xFF);
     func_80102050(0x1C, 0x14, 1, 0);
     temp_v0_2 = playerGetRecord(1);
-    func_8010555C((*(u8 *)((u8 *)(temp_v0_2) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BE)), 0xFF);
+    textSetColor((*(u8 *)((u8 *)(temp_v0_2) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BE)), 0xFF);
     func_80102A30(0x17, 0x7B);
     temp_v0_3 = playerGetRecord(2);
-    func_8010555C((*(u8 *)((u8 *)(temp_v0_3) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_3) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_3) + 0x1BE)), 0xFF);
+    textSetColor((*(u8 *)((u8 *)(temp_v0_3) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_3) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_3) + 0x1BE)), 0xFF);
     func_80102A30(0xA3, 0x7B);
-    func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFF);
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFF);
     func_801054E0(4);
     temp_s2 = playerGetRecord(0);
     func_8010698C(&D_8037A174);
-    func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFF);
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFF);
     func_801054E0(4);
-    func_8010552C(0x28, 0x32);
+    textSetPosition(0x28, 0x32);
     textDrawString(&D_8037A174, &D_800750D8);
-    func_8010552C(0xC8, 0x32);
+    textSetPosition(0xC8, 0x32);
     func_801055D4(&D_8037A174, temp_s2->counter);
-    func_8010552C(0x28, 0x3C);
+    textSetPosition(0x28, 0x3C);
     textDrawString(&D_8037A174, &D_800750E0);
-    func_8010552C(0xC8, 0x3C);
+    textSetPosition(0xC8, 0x3C);
     func_801055D4(&D_8037A174, temp_s2->value030);
-    func_8010552C(0x28, 0x46);
+    textSetPosition(0x28, 0x46);
     textDrawString(&D_8037A174, &D_800750EC);
-    func_8010552C(0xC8, 0x46);
+    textSetPosition(0xC8, 0x46);
     func_801055D4(&D_8037A174, temp_s2->value02C);
-    func_8010552C(0x28, 0x50);
+    textSetPosition(0x28, 0x50);
     textDrawString(&D_8037A174, &D_800750FC);
-    func_8010552C(0xD2, 0x50);
+    textSetPosition(0xD2, 0x50);
     sp44 = 0xF5000100;
     sp4C = 0x073FC000;
     func_8010595C((s32)&D_8037A174, D_auto_801B4AAC / 30);
-    func_8010552C(0x72, 0x60);
+    textSetPosition(0x72, 0x60);
     textDrawString(&D_8037A174, &D_8007510C);
-    func_8010552C(0xBC, 0x60);
+    textSetPosition(0xBC, 0x60);
     textDrawString(&D_8037A174, &D_80075114);
     temp_v0_4 = D_8037A174;
     temp_f20 = D_80075174;
@@ -5355,25 +5355,25 @@ void func_8010435C(void) {
             temp_s0_2 = temp_s0 + (u8 *)&D_auto_801428F4;
             temp_a1 = *temp_s0_2;
             var_s5 += 1;
-            func_8010552C(temp_a0, temp_a1);
+            textSetPosition(temp_a0, temp_a1);
             textDrawString(&D_8037A174, &D_800750D8);
-            func_8010552C(*temp_s1 + 0x64, *temp_s0_2);
+            textSetPosition(*temp_s1 + 0x64, *temp_s0_2);
             func_801055D4(&D_8037A174, temp_s2_2->counter);
-            func_8010552C(*temp_s1, *temp_s0_2 + 0xA);
+            textSetPosition(*temp_s1, *temp_s0_2 + 0xA);
             textDrawString(&D_8037A174, &D_800750E0);
-            func_8010552C(*temp_s1 + 0x64, *temp_s0_2 + 0xA);
+            textSetPosition(*temp_s1 + 0x64, *temp_s0_2 + 0xA);
             func_801055D4(&D_8037A174, temp_s2_2->value030);
-            func_8010552C(*temp_s1, *temp_s0_2 + 0x14);
+            textSetPosition(*temp_s1, *temp_s0_2 + 0x14);
             textDrawString(&D_8037A174, &D_800750EC);
-            func_8010552C(*temp_s1 + 0x64, *temp_s0_2 + 0x14);
+            textSetPosition(*temp_s1 + 0x64, *temp_s0_2 + 0x14);
             func_801055D4(&D_8037A174, temp_s2_2->value02C);
-            func_8010552C(*temp_s1, *temp_s0_2 + 0x1E);
+            textSetPosition(*temp_s1, *temp_s0_2 + 0x1E);
             textDrawString(&D_8037A174, &D_800750FC);
-            func_8010552C(*temp_s1 + 0x6E, *temp_s0_2 + 0x1E);
+            textSetPosition(*temp_s1 + 0x6E, *temp_s0_2 + 0x1E);
             func_8010595C((s32)&D_8037A174, D_auto_801B4AAC / 30);
-            func_8010552C(*temp_s1 + 0xF, *temp_s0_2 + 0x32);
+            textSetPosition(*temp_s1 + 0xF, *temp_s0_2 + 0x32);
             textDrawString(&D_8037A174, &D_8007510C);
-            func_8010552C(*temp_s1 + 0x55, *temp_s0_2 + 0x32);
+            textSetPosition(*temp_s1 + 0x55, *temp_s0_2 + 0x32);
             textDrawString(&D_8037A174, &D_80075114);
             temp_v1 = D_8037A174;
             temp_v1[1].words.w0 = 0xBA000E02;
@@ -5431,18 +5431,18 @@ void func_80104CD8(void) {
     Gfx *temp_v1_2;
 
     temp_v0 = playerGetRecord(0);
-    func_8010555C((*(u8 *)((u8 *)(temp_v0) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0) + 0x1BE)), 0xFF);
+    textSetColor((*(u8 *)((u8 *)(temp_v0) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0) + 0x1BE)), 0xFF);
     func_80102A30(0x17, 0xF);
     temp_v0_2 = playerGetRecord(1);
-    func_8010555C((*(u8 *)((u8 *)(temp_v0_2) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BE)), 0xFF);
+    textSetColor((*(u8 *)((u8 *)(temp_v0_2) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BE)), 0xFF);
     func_80102A30(0xA3, 0xF);
     temp_v0_3 = playerGetRecord(2);
-    func_8010555C((*(u8 *)((u8 *)(temp_v0_3) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_3) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_3) + 0x1BE)), 0xFF);
+    textSetColor((*(u8 *)((u8 *)(temp_v0_3) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_3) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_3) + 0x1BE)), 0xFF);
     func_80102A30(0x17, 0x7B);
     temp_v0_4 = playerGetRecord(3);
-    func_8010555C((*(u8 *)((u8 *)(temp_v0_4) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_4) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_4) + 0x1BE)), 0xFF);
+    textSetColor((*(u8 *)((u8 *)(temp_v0_4) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_4) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_4) + 0x1BE)), 0xFF);
     func_80102A30(0xA3, 0x7B);
-    func_8010555C(0xFFU, 0xFFU, 0xFFU, 0xFF);
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFF);
     func_801054E0(4);
     var_s5 = 0;
     if (D_auto_8037A140 > 0) {
@@ -5456,25 +5456,25 @@ void func_80104CD8(void) {
             temp_s1 = temp_s0 + (u8 *)&D_801428E4;
             temp_s0_2 = temp_s0 + (u8 *)&D_auto_801428F4;
             var_s5 += 1;
-            func_8010552C(*temp_s1, *temp_s0_2);
+            textSetPosition(*temp_s1, *temp_s0_2);
             textDrawString(&D_8037A174, &D_800750D8);
-            func_8010552C(*temp_s1 + 0x64, *temp_s0_2);
+            textSetPosition(*temp_s1 + 0x64, *temp_s0_2);
             func_801055D4(&D_8037A174, temp_s2->counter);
-            func_8010552C(*temp_s1, *temp_s0_2 + 0xA);
+            textSetPosition(*temp_s1, *temp_s0_2 + 0xA);
             textDrawString(&D_8037A174, &D_800750E0);
-            func_8010552C(*temp_s1 + 0x64, *temp_s0_2 + 0xA);
+            textSetPosition(*temp_s1 + 0x64, *temp_s0_2 + 0xA);
             func_801055D4(&D_8037A174, temp_s2->value030);
-            func_8010552C(*temp_s1, *temp_s0_2 + 0x14);
+            textSetPosition(*temp_s1, *temp_s0_2 + 0x14);
             textDrawString(&D_8037A174, &D_800750EC);
-            func_8010552C(*temp_s1 + 0x64, *temp_s0_2 + 0x14);
+            textSetPosition(*temp_s1 + 0x64, *temp_s0_2 + 0x14);
             func_801055D4(&D_8037A174, temp_s2->value02C);
-            func_8010552C(*temp_s1, *temp_s0_2 + 0x1E);
+            textSetPosition(*temp_s1, *temp_s0_2 + 0x1E);
             textDrawString(&D_8037A174, &D_800750FC);
-            func_8010552C(*temp_s1 + 0x6E, *temp_s0_2 + 0x1E);
+            textSetPosition(*temp_s1 + 0x6E, *temp_s0_2 + 0x1E);
             func_8010595C((s32)&D_8037A174, D_auto_801B4AAC / 30);
-            func_8010552C(*temp_s1 + 0xD, *temp_s0_2 + 0x32);
+            textSetPosition(*temp_s1 + 0xD, *temp_s0_2 + 0x32);
             textDrawString(&D_8037A174, &D_8007510C);
-            func_8010552C(*temp_s1 + 0x53, *temp_s0_2 + 0x32);
+            textSetPosition(*temp_s1 + 0x53, *temp_s0_2 + 0x32);
             textDrawString(&D_8037A174, &D_80075114);
             temp_v1 = D_8037A174;
             temp_v1[1].words.w0 = 0xBA000E02;

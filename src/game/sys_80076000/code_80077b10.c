@@ -34,8 +34,8 @@ void func_80077B10(QueryObject *arg0, s32 arg1, QueryResult *arg2, s32 arg3) {
     if (D_802C3804[temp_v1].callback != NULL) {
         D_802C3804[temp_v1].callback(arg2, arg0, 1, &local.sp28, &sp30[0]);
     }
-    func_800A7D10((f32 (*)[4]) &sp30[0], arg1, arg0 + 0x30);
-    func_800A7D10((f32 (*)[4]) &sp30[0], arg1 + 0xC, arg0 + 0x24);
+    matrixTransformPoint((f32 (*)[4]) &sp30[0], arg1, arg0 + 0x30);
+    matrixTransformPoint((f32 (*)[4]) &sp30[0], arg1 + 0xC, arg0 + 0x24);
     (*(s32 *)((u8 *)(arg0) + 0x3C)) = 0;
     (*(f32 *)((u8 *)(arg0) + 0x40)) = temp_f20;
     (*(s32 *)((u8 *)(arg0) + 0x44)) = 0;
@@ -201,8 +201,8 @@ s32 func_80077E94(void *camera) {
         func_800A8034((f32 (*)[4]) &sp30[0], camera + 0x48, temp_s2, temp_s4);
     } else {
         if ((*(u8 *)((u8 *)(camera) + 0x14)) == 0x40) {
-            func_800A7D10((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp70, &local.spD0);
-            func_800A7D10((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp80, (Vec3f *) temp_s4);
+            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp70, &local.spD0);
+            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp80, (Vec3f *) temp_s4);
         } else {
             local.spF8 = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0x10))) + 0)) * (*(f32 *)((u8 *)(camera) + 0x20));
             local.spFC = (((*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0x10))) + 4)) - temp_f20) * (*(f32 *)((u8 *)(camera) + 0x20))) + temp_f20;
@@ -211,10 +211,10 @@ s32 func_80077E94(void *camera) {
             local.sp108 = (*(s32 *)((u8 *)(temp_v0_2) + 0xC));
             local.sp10C = (*(s32 *)((u8 *)(temp_v0_2) + 0x10));
             local.sp110 = (*(s32 *)((u8 *)(temp_v0_2) + 0x14));
-            func_800A7D10((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp70, &local.sp90);
-            func_800A7D10((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp80, &local.spB0);
-            func_800A7D10((f32 (*)[4]) &sp30[0], (Vec3f *) &local.spF8, &local.spA0);
-            func_800A7D10((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp108, &local.spC0);
+            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp70, &local.sp90);
+            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp80, &local.spB0);
+            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &local.spF8, &local.spA0);
+            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp108, &local.spC0);
             local.spD0.x = (*(f32 *)&local.spA0) + ((((*(f32 *)&local.sp90) - (*(f32 *)&local.spA0)) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4);
             local.spD0.y = local.spA0.y + (((local.sp90.y - local.spA0.y) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4);
             local.spD0.z = local.spA0.z + (((local.sp90.z - local.spA0.z) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4);
@@ -272,7 +272,7 @@ s32 func_80077E94(void *camera) {
                 }
             } else {
 block_22:
-                func_800A7C7C((f32 (*)[4])sp30, (f32 *)&local.spE8, temp_s3);
+                matrixRotateVectorArray((f32 (*)[4])sp30, (f32 *)&local.spE8, temp_s3);
             }
         }
         func_80113460(camera + 0x48, (*(f32 *)((u8 *)(camera) + 0x30)), temp_s2[1], temp_s2[2], (*(f32 *)((u8 *)(camera) + 0x24)), temp_s4[1], temp_s4[2], (*(f32 *)((u8 *)(camera) + 0x3C)), (*(f32 *)((u8 *)(temp_s3) + 4)), (*(f32 *)((u8 *)(temp_s3) + 8)));
@@ -469,7 +469,7 @@ void func_800788EC(QueryObject *arg0, s32 *arg1) {
         temp_s0 = controllerReadMirrored((*(u8 *)((u8 *)(arg0) + 0x18)));
         temp_v0 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18)));
         if ((*(s32 *)((u8 *)(temp_s0) + 8)) & temp_v0->controlFlags[4]) {
-            if (func_8007AAF4()->unk0 == 2U) {
+            if (gameGetCurrentState()->unk0 == 2U) {
                 var_s0 = func_800A4500(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))));
             } else {
                 var_s0 = func_800A4374(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))), 2);
@@ -481,7 +481,7 @@ void func_800788EC(QueryObject *arg0, s32 *arg1) {
         }
 block_15:
         if (((*(s32 *)((u8 *)(arg0) + 0x1C)) + 0x1E) < D_801B4AA8) {
-            if (func_8007AAF4()->unk0 == 2U) {
+            if (gameGetCurrentState()->unk0 == 2U) {
                 var_s0 = func_800A4500(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))));
             } else {
                 var_s0 = func_800A4374(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))), 0);

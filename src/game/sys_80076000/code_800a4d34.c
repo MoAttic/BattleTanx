@@ -271,7 +271,7 @@ void playerSetTwoLineMessage(PlayerRecord *owner, char *text0, char *text1, f32 
 }
 #ifdef NON_MATCHING
 #include "game/world_data.h"
-u32 func_800F38F4(void);
+u32 randomNext(void);
 
 typedef struct SpawnPoint {
     f32 x, z;
@@ -297,10 +297,10 @@ s32 func_800A5348(s16 *units) {
         player[0x309] = (slot + 1) % choices[0];
         shape = ((u32 *)choices)[slot + 1];
     } while (shape == 2 && !player[0x309]);
-    mode = func_8007AAF4()->unk0;
+    mode = gameGetCurrentState()->unk0;
     special = mode >= 3 && mode < 7;
     limit = special ? ((s32 *)(scene + 0x370))[id] : 5;
-    start = special ? 0 : func_800F38F4() % 5;
+    start = special ? 0 : randomNext() % 5;
     for (i = 0; i < limit; i++) {
         if (special) {
             u8 *entry = scene + 0x380 + id * 120 + i * 24;
@@ -526,7 +526,7 @@ void func_800A5B6C(u16 index, s32 delta) {
     if (entity->counter < 0) {
         entity->counter = 0;
     }
-    if (func_8007AAF4()->unk0 != 9) {
+    if (gameGetCurrentState()->unk0 != 9) {
         return;
     }
     for (i = 0; i < playerGetCount(); i++) {
@@ -605,7 +605,7 @@ void func_800A5DD8(PlayerRecord *entity, s32 threshold) {
         return;
     }
     entity->kills++;
-    if (func_8007AAF4()->unk0 != 7) {
+    if (gameGetCurrentState()->unk0 != 7) {
         entity->roundKills++;
     }
     if (threshold == 0) {
@@ -641,7 +641,7 @@ s32 func_800A5EB0(s32 arg0) {
     Record800A5EB0B *temp_s1;
     void *temp_v0_2;
 
-    temp_s1 = func_8007AAF4();
+    temp_s1 = gameGetCurrentState();
     var_s0 = 0;
     temp_f22 = D_80072E20;
     temp_f20 = 1.0f;

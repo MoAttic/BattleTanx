@@ -299,7 +299,7 @@ s32 func_800E2110(CombatUnit *unit, f32 *target) {
         query.start[1] = unit->position[0];
         if (!func_8010874C(query.start, target, 4, &query.object, unit->effect)
             || (u32)query.object < 4 || query.object->kind != 0
-            || func_8009FBE4(query.object->unit) != func_8009FBE4(unit)) {
+            || unitGetTeam(query.object->unit) != unitGetTeam(unit)) {
             return 1;
         }
     }
@@ -309,7 +309,7 @@ s32 func_800E2110(CombatUnit *unit, f32 *target) {
 #include "game/sys_80076000.h"
 
 
-f32 func_800E21B4(void) {
+f32 gameGetTickSeconds(void) {
     return (f32) gameGetTick() * D_80074500;
 }
 
@@ -346,7 +346,7 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
 
     secondary = 0;
     temp_s0 = playerGetRecord((u16) unit->player);
-    temp_f4 = func_800E95A8(unit->reserved368);
+    temp_f4 = aiScoreElapsedSince(unit->reserved368);
     if (unit->kind == 2) {
         if (unit->flags & 4) {
             var_f2 = temp_s0->railFireRate;
@@ -366,7 +366,7 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
             query.start[1] = unit->position[0];
             if (!func_8010874C(&query.start[0], target, 4, &query.object, unit->effect)
                 || query.object < 4U || *(s32 *)(query.object + 8) != 0
-                || func_8009FBE4(*(CombatUnit **)(query.object + 12)) != func_8009FBE4(unit)) {
+                || unitGetTeam(*(CombatUnit **)(query.object + 12)) != unitGetTeam(unit)) {
                 var_v0 = 1;
             } else {
                 var_v0 = 0;
@@ -428,7 +428,7 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
                     goto block_50;
                 }
             } else {
-                temp_f20 = (*(f32 *)((u8 *)(func_8007AAF4()) + 0x21C)) * D_auto_80074580 * D_auto_80074584;
+                temp_f20 = (*(f32 *)((u8 *)(gameGetCurrentState()) + 0x21C)) * D_auto_80074580 * D_auto_80074584;
                 var_f22 = (f32) gameGetTick() / temp_f20;
                 temp_f24 = D_auto_80074588;
                 if (temp_f24 < var_f22) {
@@ -438,7 +438,7 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
                     temp_a0 = unit->secondaryTarget;
                     temp_s2 = (*(u8 *)((u8 *)(unit) + 0x15)) & 4;
                     var_s0 = (*(u8 *)((u8 *)(temp_a0) + 0x15)) & 4;
-                    temp_v0_2 = func_800E3470(temp_a0) & 0xFF;
+                    temp_v0_2 = unitIsState1(temp_a0) & 0xFF;
                     if (var_s0 != 0) {
                         if (temp_v0_2 == 0) {
                             temp_f20_2 = (var_f22 * D_auto_8007458C) + D_auto_80074590;

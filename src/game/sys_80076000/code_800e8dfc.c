@@ -27,7 +27,7 @@ s32 func_800E8DFC(void *entity, s16 unitId)
     return (u32)result >> 31;
 }
 
-f32 func_800E8E5C(struct ResetState *context) {
+f32 aiScoreHasLinkedPlayer(struct ResetState *context) {
     PlayerRecord *owner = context->owner;
     return owner->linkedId != 0xFF ? 1.0f : 0.0f;
 }
@@ -256,7 +256,7 @@ f32 func_800E91AC(void *arg0) {
     Record800E91ACB *temp_a0;
 
     temp_a0 = arg0Record->value08;
-    if ((temp_a0->valueB4 == 1) && (func_800E3470(temp_a0->valueC4) != 0)) {
+    if ((temp_a0->valueB4 == 1) && (unitIsState1(temp_a0->valueC4) != 0)) {
         return D_80074844;
     }
     return 0.0f;
@@ -269,7 +269,7 @@ f32 func_800E9200(struct ResetState *context)
 {
     f32 weight;
     CombatUnit *unit = context->unit;
-    if (unit->secondaryState == 1 && func_800E3470(unit->secondaryTarget)) {
+    if (unit->secondaryState == 1 && unitIsState1(unit->secondaryTarget)) {
         weight = D_80074848;
     } else {
         weight = 0.0f;
