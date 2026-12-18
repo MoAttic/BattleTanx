@@ -14,7 +14,7 @@ typedef struct TextureTable {
 } TextureTable;
 typedef FrameState RenderFrame;
 void *func_800AB520(u32 table, u16 index);
-TextureInfo *func_800AB61C(s32 table);
+TextureInfo *textureTableGetInfo(s32 table);
 void *func_800AB614(u32 table, u16 index);
 
 

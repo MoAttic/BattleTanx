@@ -10,7 +10,7 @@ void func_800E99E0(Unknown800E99E0 *params, s32 value)
     params->value30[params->value44] = value;
     params->value44++;
 }
-void func_800E9A00(Unknown800E9A00 *context, f32 value)
+void aiPushParam(Unknown800E9A00 *context, f32 value)
 {
     context->value20[context->value40] = value;
     context->value40++;

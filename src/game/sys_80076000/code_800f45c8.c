@@ -175,7 +175,7 @@ void func_800F4794(s32 arg0) {
         local.sp3C = temp_f10;
         local.sp40 = temp_f4_2;
         local.sp34 = temp_f4_2;
-        func_800A424C(playerGetRecord(0U));
+        playerGetCamera(playerGetRecord(0U));
         var_s0 += 1;
         func_8007E9C8(D_8035BC80, D_8035BCC4);
         func_8007E824(&local.sp78[0], 1);
@@ -222,7 +222,7 @@ void func_800F4794(s32 arg0) {
         local.sp3C = temp_f10_2;
         local.sp40 = temp_f4_4;
         local.sp34 = temp_f4_4;
-        func_800A424C(playerGetRecord(0U));
+        playerGetCamera(playerGetRecord(0U));
         var_s0_2 += 1;
         func_8007E9C8(D_8035BC80, D_8035BCC4);
         func_8007E824(&local.sp78[0], 1);

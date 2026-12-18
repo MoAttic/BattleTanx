@@ -2,7 +2,7 @@
 #include <PR/libaudio.h>
 
 /* Relocate the sound and wave only once, even when instruments share them. */
-static void func_801109B8(ALSound *sound, s32 base, u8 *table) {
+static void bankPatchSound(ALSound *sound, s32 base, u8 *table) {
     ALWaveTable *wave;
 
     if (sound->flags) {
@@ -30,7 +30,7 @@ static void func_801109B8(ALSound *sound, s32 base, u8 *table) {
     }
 }
 
-static void func_801109C0(ALInstrument *instrument, s32 base, u8 *table) {
+static void bankPatchInstrument(ALInstrument *instrument, s32 base, u8 *table) {
     s32 i;
     if (instrument->flags) {
         return;
@@ -38,12 +38,12 @@ static void func_801109C0(ALInstrument *instrument, s32 base, u8 *table) {
     instrument->flags = 1;
     for (i = 0; i < instrument->soundCount; i++) {
         instrument->soundArray[i] = (ALSound *)((s32)instrument->soundArray[i] + base);
-        func_801109B8(instrument->soundArray[i], base, table);
+        bankPatchSound(instrument->soundArray[i], base, table);
     }
 }
 
 /* Patch the percussion instrument before the bank programs. */
-static void func_80110AAC(ALBank *bank, s32 base, u8 *table) {
+static void bankPatchBank(ALBank *bank, s32 base, u8 *table) {
     s32 i;
     if (bank->flags) {
         return;
@@ -51,17 +51,17 @@ static void func_80110AAC(ALBank *bank, s32 base, u8 *table) {
     bank->flags = 1;
     if (bank->percussion) {
         bank->percussion = (ALInstrument *)((s32)bank->percussion + base);
-        func_801109C0(bank->percussion, base, table);
+        bankPatchInstrument(bank->percussion, base, table);
     }
     for (i = 0; i < bank->instCount; i++) {
         bank->instArray[i] = (ALInstrument *)((s32)bank->instArray[i] + base);
         if (bank->instArray[i]) {
-            func_801109C0(bank->instArray[i], base, table);
+            bankPatchInstrument(bank->instArray[i], base, table);
         }
     }
 }
 
-void func_80110AB4(ALBankFile *file, u8 *table) {
+void bankFilePatch(ALBankFile *file, u8 *table) {
     s32 i;
 
     if (file->revision != 0x4231) {
@@ -70,7 +70,7 @@ void func_80110AB4(ALBankFile *file, u8 *table) {
     for (i = 0; i < file->bankCount; i++) {
         file->bankArray[i] = (ALBank *)((s32)file->bankArray[i] + (s32)file);
         if (file->bankArray[i]) {
-            func_80110AAC(file->bankArray[i], (s32)file, table);
+            bankPatchBank(file->bankArray[i], (s32)file, table);
         }
     }
 }

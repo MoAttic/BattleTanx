@@ -185,7 +185,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
     unit->visible = 0;
     func_800E445C(unit);
     if (!func_800EC644()) {
-        func_800A424C(player);
+        playerGetCamera(player);
         if (unit->primary) {
             func_800A4368((s32)player);
             if (!player->isAi) {

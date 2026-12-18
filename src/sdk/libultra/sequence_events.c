@@ -35,7 +35,7 @@ u32 sequenceSecondsToTicks(SequenceCursor *sequence, f32 seconds, u32 tempo) {
 }
 
 /* IDO inlines this reader and leaves an empty entry in the text section. */
-static u8 func_80119570(SequenceCursor *sequence) {
+static u8 sequenceReadByte(SequenceCursor *sequence) {
     return *sequence->cursor++;
 }
 
@@ -45,24 +45,24 @@ void sequenceReadEvent(SequenceCursor *sequence, SequenceEvent *event) {
     u8 kind;
 
     sequence->ticks += delta;
-    status = func_80119570(sequence);
+    status = sequenceReadByte(sequence);
     if (status == 0xFF) {
-        kind = func_80119570(sequence);
+        kind = sequenceReadByte(sequence);
         if (kind == 0x51) {
             event->type = 3;
             event->delta = delta;
             event->data[0] = status;
             event->data[1] = kind;
-            event->data[2] = func_80119570(sequence);
-            event->data[3] = func_80119570(sequence);
-            event->data[4] = func_80119570(sequence);
-            event->data[5] = func_80119570(sequence);
+            event->data[2] = sequenceReadByte(sequence);
+            event->data[3] = sequenceReadByte(sequence);
+            event->data[4] = sequenceReadByte(sequence);
+            event->data[5] = sequenceReadByte(sequence);
         } else if (kind == 0x2F) {
             event->type = 4;
             event->delta = delta;
             event->data[0] = status;
             event->data[1] = kind;
-            event->data[2] = func_80119570(sequence);
+            event->data[2] = sequenceReadByte(sequence);
         }
         sequence->status = 0;
     } else {
@@ -70,7 +70,7 @@ void sequenceReadEvent(SequenceCursor *sequence, SequenceEvent *event) {
         event->delta = delta;
         if (status & 0x80) {
             event->data[0] = status;
-            event->data[1] = func_80119570(sequence);
+            event->data[1] = sequenceReadByte(sequence);
             sequence->status = status;
         } else {
             event->data[0] = sequence->status;
@@ -78,7 +78,7 @@ void sequenceReadEvent(SequenceCursor *sequence, SequenceEvent *event) {
         }
 
         if ((event->data[0] & 0xF0) != 0xC0 && (event->data[0] & 0xF0) != 0xD0) {
-            event->data[2] = func_80119570(sequence);
+            event->data[2] = sequenceReadByte(sequence);
         } else {
             event->data[2] = 0;
         }

@@ -188,7 +188,7 @@ typedef struct Record800E5A70A {
 void func_800E5A70(void *arg0, s32 arg1) {
     Record800E5A70A *arg0Record = arg0;
     if (arg1 != 0) {
-        func_800E986C(arg0, 0x1002U, 1.0f);
+        aiSetParameter(arg0, 0x1002U, 1.0f);
         arg0Record->value364 = func_8007B1DC();
     }
 }
@@ -243,7 +243,7 @@ void func_800E5AB0(void) {
             }
             if (var_v1 != temp_v0_2->value358) {
                 if (var_v1 != 0) {
-                    func_800E986C(temp_v0_2, 0x1002U, 1.0f);
+                    aiSetParameter(temp_v0_2, 0x1002U, 1.0f);
                     temp_v0_2->value364 = func_8007B1DC();
                     temp_v0_2->value358 = 1U;
                 } else {
@@ -277,7 +277,7 @@ static inline void clearUnitPairing(UnitPairing *p) {
     p->state = 0;
 }
 static inline void restartPairedUnit(CombatUnit *unit) {
-    func_800E986C(unit, 0x1002, 1.0f);
+    aiSetParameter(unit, 0x1002, 1.0f);
     unit->startTick = func_8007B1DC();
 }
 void func_800E5BA0(s32 arg0, s32 arg1) {
@@ -297,7 +297,7 @@ void func_800E5BA0(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         i = 0;
         do {
-            func_800E986C(unitGetRecord(i), 0x1002, 0);
+            aiSetParameter(unitGetRecord(i), 0x1002, 0);
             i++;
         } while (i < 20);
     }
@@ -367,7 +367,7 @@ void func_800E5F30(CombatUnit *unit)
     flag = 1;
     point[0] = unit->position[2];
     func_800E5FA8(unit, &unit->state, point, &flag,
-        func_800E9880(unit, 0x1004), func_800E9880(unit, 0x1005));
+        aiParameterAddress(unit, 0x1004), aiParameterAddress(unit, 0x1005));
 }
 
 #ifdef NON_MATCHING
@@ -521,9 +521,9 @@ void func_800E6340(CombatUnit *unit, s32 *flags)
     point[1] = unit->position[0];
     point[0] = unit->position[2];
     func_800E5FA8(unit, &unit->state, point, flags,
-        func_800E9880(unit, 0x1004), func_800E9880(unit, 0x1005));
+        aiParameterAddress(unit, 0x1004), aiParameterAddress(unit, 0x1005));
     func_800E5FA8(unit, &unit->secondaryState, point, 0,
-        func_800E9880(unit, 0x1006), func_800E9880(unit, 0x1007));
+        aiParameterAddress(unit, 0x1006), aiParameterAddress(unit, 0x1007));
 }
 
 void func_800E63F4(s32 unused0, s32 unused1, s32 *flags) {
@@ -553,10 +553,10 @@ void func_800E63F4(s32 unused0, s32 unused1, s32 *flags) {
             if ((id == D_801358B0) && (*flags != 0)) {
                 local.x = unit->position[0];
                 local.z = unit->position[2];
-                primary = func_800E9880(unit, 0x1004);
-                func_800E5FA8(unit, &unit->state, &local.z, flags, primary, func_800E9880(unit, 0x1005));
-                secondary = func_800E9880(unit, 0x1006);
-                func_800E5FA8(unit, &unit->secondaryState, &local.z, NULL, secondary, func_800E9880(unit, 0x1007));
+                primary = aiParameterAddress(unit, 0x1004);
+                func_800E5FA8(unit, &unit->state, &local.z, flags, primary, aiParameterAddress(unit, 0x1005));
+                secondary = aiParameterAddress(unit, 0x1006);
+                func_800E5FA8(unit, &unit->secondaryState, &local.z, NULL, secondary, aiParameterAddress(unit, 0x1007));
                 next = (D_801358B0 + 1) % 20;
                 D_801358B0 = next;
                 state = unit->state;
@@ -588,10 +588,10 @@ update:
             } else {
                 local.x = unit->position[0];
                 local.z = unit->position[2];
-                otherPrimary = func_800E9880(unit, 0x1004);
-                func_800E5FA8(unit, &unit->state, &local.z, NULL, otherPrimary, func_800E9880(unit, 0x1005));
-                otherSecondary = func_800E9880(unit, 0x1006);
-                func_800E5FA8(unit, &unit->secondaryState, &local.z, NULL, otherSecondary, func_800E9880(unit, 0x1007));
+                otherPrimary = aiParameterAddress(unit, 0x1004);
+                func_800E5FA8(unit, &unit->state, &local.z, NULL, otherPrimary, aiParameterAddress(unit, 0x1005));
+                otherSecondary = aiParameterAddress(unit, 0x1006);
+                func_800E5FA8(unit, &unit->secondaryState, &local.z, NULL, otherSecondary, aiParameterAddress(unit, 0x1007));
             }
 finish:
             func_800E5DE4(i);
@@ -674,7 +674,7 @@ block_29:
                 }
                 if (var_v1 != (*(u8 *)((u8 *)(temp_v0_2) + 0x358))) {
                     if (var_v1 != 0) {
-                        func_800E986C(temp_v0_2, 0x1002U, 1.0f);
+                        aiSetParameter(temp_v0_2, 0x1002U, 1.0f);
                         (*(s32 *)((u8 *)(temp_v0_2) + 0x364)) = func_8007B1DC();
                         (*(u8 *)((u8 *)(temp_v0_2) + 0x358)) = 1U;
                     } else {

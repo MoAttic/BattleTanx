@@ -7,7 +7,7 @@
 
 
 s16 func_80079D9C(void) {
-    return func_80119B50(D_80150350);
+    return sequenceGetDivision(D_80150350);
 }
 
 void func_80079DC8(s32 input) {

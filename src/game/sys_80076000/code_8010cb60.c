@@ -220,7 +220,7 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
         if (temp_s5 > 0) {
             do {
                 temp_v0_2 = playerGetRecord(var_s2 & 0xFFFF);
-                temp_s1 = func_800A424C(temp_v0_2);
+                temp_s1 = playerGetCamera(temp_v0_2);
                 var_fp = &temp_v0_2->matrix;
                 var_s7 = (*(u16 *)((u8 *)(temp_v0_2) + 0xFC));
                 func_8007EF1C(func_800A42A4(temp_v0_2));
@@ -280,7 +280,7 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
         if (temp_s5 > 0) {
             do {
                 temp_v0_3 = playerGetRecord(var_s2_2 & 0xFFFF);
-                temp_s1_2 = func_800A424C(temp_v0_3);
+                temp_s1_2 = playerGetCamera(temp_v0_3);
                 func_8007EF1C(func_800A42A4(temp_v0_3));
                 func_8007E9C8(var_fp, var_s7 & 0xFFFF);
                 func_8007E824(&temp_s1_2->view, 1);
@@ -412,7 +412,7 @@ block_4:
         return;
     }
 block_5:
-    if (((((*(u8 *)((u8 *)(arg0) + 0x30)) != 0x45) && ((*(u8 *)((u8 *)(arg0) + 0x31)) != 1)) || (temp_s4->value023 & 1)) && (((*(s32 *)((u8 *)(arg0) + 0x18)) + (*(s16 *)((u8 *)(arg0) + 0x14))) < D_801B4AA8) && (var_s3 = 0, ((func_800F38F4() & 0xF) == 0)) && (func_800A4D10(temp_s4) & 0xFF)) {
+    if (((((*(u8 *)((u8 *)(arg0) + 0x30)) != 0x45) && ((*(u8 *)((u8 *)(arg0) + 0x31)) != 1)) || (temp_s4->value023 & 1)) && (((*(s32 *)((u8 *)(arg0) + 0x18)) + (*(s16 *)((u8 *)(arg0) + 0x14))) < D_801B4AA8) && (var_s3 = 0, ((func_800F38F4() & 0xF) == 0)) && (countdownIsActive(temp_s4) & 0xFF)) {
         temp_v1 = (*(s32 *)((u8 *)(arg0) + 0x10));
         switch (temp_v1) {
         case 0:
@@ -471,7 +471,7 @@ loop_33:
             } else {
                 func_8009FA70(*unitId, (u16) (*(u8 *)((u8 *)(arg0) + 0xD)), arg0 + 0x1C, (s32) var_s3, (u8) (s32) (*(u8 *)((u8 *)(arg0) + 0x30)), 0U, 1U);
                 (*(s32 *)((u8 *)(arg0) + 0x18)) = (s32) D_801B4AA8;
-                func_800A4D1C(temp_s4);
+                countdownTick(temp_s4);
             }
         }
     }

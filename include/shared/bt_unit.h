@@ -132,5 +132,5 @@ typedef struct CombatUnit {
     void *effect;
 } CombatUnit;
 extern CombatUnit D_802D8180[20];
-extern f32 *func_800E9880(CombatUnit *unit, s32 parameter);
+extern f32 *aiParameterAddress(CombatUnit *unit, s32 parameter);
 #endif

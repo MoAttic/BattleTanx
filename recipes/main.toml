@@ -732,3 +732,108 @@ to = "historyDefaultDistance"
 op = "name"
 from = "D_80074398"
 to = "historyDistanceScale"
+
+[[step]]
+op = "name"
+from = "func_800A424C"
+to = "playerGetCamera"
+
+[[step]]
+op = "name"
+from = "func_800A4D10"
+to = "countdownIsActive"
+
+[[step]]
+op = "name"
+from = "func_800A4D1C"
+to = "countdownTick"
+
+[[step]]
+op = "name"
+from = "func_800AB61C"
+to = "textureTableGetInfo"
+
+[[step]]
+op = "name"
+from = "func_800AB640"
+to = "textureLinkInsertAfter"
+
+[[step]]
+op = "name"
+from = "func_800E986C"
+to = "aiSetParameter"
+
+[[step]]
+op = "name"
+from = "func_800E9880"
+to = "aiParameterAddress"
+
+[[step]]
+op = "name"
+from = "func_800E99D4"
+to = "aiResetParamStack"
+
+[[step]]
+op = "name"
+from = "func_800E9A00"
+to = "aiPushParam"
+
+[[step]]
+op = "name"
+from = "func_800EA93C"
+to = "aiSelectRuleAction"
+
+[[step]]
+op = "name"
+from = "func_800E75D4"
+to = "aiSetStatusTicks"
+
+[[step]]
+op = "name"
+from = "func_800E7628"
+to = "aiSetStatusTicksByScore"
+
+[[step]]
+op = "name"
+from = "func_800E7458"
+to = "aiSetThresholdBelowHealth"
+
+[[step]]
+op = "name"
+from = "func_800E7064"
+to = "aiSetRailSpeed"
+
+[[step]]
+op = "name"
+from = "func_800E7448"
+to = "aiClearDeadline"
+
+[[step]]
+op = "name"
+from = "func_80119570"
+to = "sequenceReadByte"
+
+[[step]]
+op = "name"
+from = "func_80119B50"
+to = "sequenceGetDivision"
+
+[[step]]
+op = "name"
+from = "func_801109B8"
+to = "bankPatchSound"
+
+[[step]]
+op = "name"
+from = "func_801109C0"
+to = "bankPatchInstrument"
+
+[[step]]
+op = "name"
+from = "func_80110AAC"
+to = "bankPatchBank"
+
+[[step]]
+op = "name"
+from = "func_80110AB4"
+to = "bankFilePatch"

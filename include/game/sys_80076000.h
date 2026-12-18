@@ -31,7 +31,7 @@ extern void func_80079B08(s32 input);
 
 extern void func_8011B9A0(void *seqp, s16 volume);
 
-extern s32 func_80119B50(s32);
+extern s32 sequenceGetDivision(s32);
 
 extern void func_8007AB04(void);
 extern void func_8007AC20(u16 state);
@@ -130,12 +130,12 @@ extern s32 func_800E6C80(struct ResetState *);
 
 extern s32 func_800E6FD8(struct ResetState *);
 
-extern void func_800E9A00(Unknown800E9A00 *context, f32 value);
-extern s32 func_800E7064(struct ResetState *);
+extern void aiPushParam(Unknown800E9A00 *context, f32 value);
+extern s32 aiSetRailSpeed(struct ResetState *);
 
 extern s32 func_800E70C4(struct ResetState *context);
 
-s32 func_800E75D4(struct ResetState *context);
+s32 aiSetStatusTicks(struct ResetState *context);
 s32 func_800E6AAC(struct ResetState *context);
 extern s32 func_800E7394(struct ResetState *context);
 
@@ -167,7 +167,7 @@ extern s32 func_800E6C5C(struct ResetState *);
 
 extern s32 aiSetObjective(struct ResetState *context);
 
-extern s32 func_800E7448(struct ResetState *context);
+extern s32 aiClearDeadline(struct ResetState *context);
 extern s32 func_800E73BC(struct ResetState *);
 
 extern s32 D_80137900;
@@ -408,7 +408,7 @@ extern u64 D_80327A78;
 extern u64 D_80327A80;
 extern u64 D_80327A88;
 
-void func_800E99D4(struct ResetState *arg0);
+void aiResetParamStack(struct ResetState *arg0);
 
 extern s32 func_800EF16C(s32, s32, s32);
 
@@ -477,7 +477,7 @@ extern u8 *D_801C918C;
 extern u8 D_801C9190[0xF8240];
 
 struct Rule;
-s32 func_800EA93C(void *, struct Rule *);
+s32 aiSelectRuleAction(void *, struct Rule *);
 extern s32 D_80136774;
 
 s32 func_800E6D58();
@@ -538,7 +538,7 @@ void func_800E5F30(struct CombatUnit *unit);
 
 void func_800E4A18(s32 arg0);
 
-void func_800E986C(void *store, u32 key, f32 value);
+void aiSetParameter(void *store, u32 key, f32 value);
 
 struct TargetSelection;
 void func_800E3554(struct TargetSelection *selection, s16 id);
@@ -1274,10 +1274,10 @@ s32 func_800E6BBC(struct ResetState *);
 s32 func_800E70DC(struct ResetState *);
 s32 func_800E73A4(struct ResetState *);
 s32 func_800E73E0(struct ResetState *);
-s32 func_800E7458(struct ResetState *);
+s32 aiSetThresholdBelowHealth(struct ResetState *);
 s32 aiSetHealthThreshold(struct ResetState *);
 s32 aiSetMaxHealthThreshold(struct ResetState *);
-s32 func_800E7628(struct ResetState *);
+s32 aiSetStatusTicksByScore(struct ResetState *);
 s32 func_800E76D0(struct ResetState *);
 extern s32 func_800EB71C(Unknown800E26DCPart2 *context);
 extern s32 func_800EB764(Unknown800E26DCPart2 *context);

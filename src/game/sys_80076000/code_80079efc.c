@@ -60,14 +60,14 @@ s32 func_8007A004(void) {
     soundBank = (ALBankFile *)audioHeapAllocate(0, 0, &D_80150340, 1, soundSize);
     D_auto_80150388 = soundBank;
     cartDmaRead((s32)&D_auto_B0215620, (s32)soundBank, soundSize);
-    func_80110AB4(D_auto_80150388, &D_auto_B0100000);
+    bankFilePatch(D_auto_80150388, &D_auto_B0100000);
     D_auto_80150390 = (s32)((ALBankFile *)D_auto_80150388)->bankArray[0]->instArray[0];
 
     musicSize = (u32)&D_auto_B029A710 - (u32)&D_auto_B0298D60;
     musicBank = (ALBankFile *)audioHeapAllocate(0, 0, &D_80150340, 1, musicSize);
     D_auto_8015038C = musicBank;
     cartDmaRead((s32)&D_auto_B0298D60, (s32)musicBank, musicSize);
-    func_80110AB4(D_auto_8015038C, &D_auto_B0217EC0);
+    bankFilePatch(D_auto_8015038C, &D_auto_B0217EC0);
 
     /* Each track ends at the next entry in the sequence table. */
     maxSize = 0;

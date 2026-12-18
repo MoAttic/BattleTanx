@@ -169,7 +169,7 @@ s32 func_800E6FA8(void) {
 }
 
 s32 func_800E6FB0(struct ResetState *arg0) {
-    func_800E986C(arg0->unit, 0x1003, 0);
+    aiSetParameter(arg0->unit, 0x1003, 0);
     return -1;
 }
 

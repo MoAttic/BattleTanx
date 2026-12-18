@@ -163,7 +163,7 @@ struct QueryBox;
 s32 func_801095D0(f32 *, f32 *, struct QueryBox *, f32 *, f32 *);
 void func_80108E74();
 void func_80109354();
-void func_80110AB4(ALBankFile *, u8 *);
+void bankFilePatch(ALBankFile *, u8 *);
 void func_801121A0();
 s32 func_80114C00(OSPfs *, u16, u32, u8 *, u8 *, s32, s32 *);
 s32 func_80117DAC();

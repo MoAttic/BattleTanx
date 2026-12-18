@@ -1,7 +1,7 @@
 #include "include_asm.h"
 
 #include <ultra64.h>
-s32 func_800E9880(s32 arg0, s32 arg1)
+s32 aiParameterAddress(s32 arg0, s32 arg1)
 {
   int new_var2;
   int new_var;

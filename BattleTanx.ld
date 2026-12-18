@@ -2306,9 +2306,9 @@ SECTIONS
         src/sdk/libultra/bcopy.s.o(.rodata .rdata);
         . = MAX(., 0x9F9B8);
         /* IDO omits symbols for the local sound, instrument and bank routines. */
-        func_801109B8 = .;
-        func_801109C0 = . + 8;
-        func_80110AAC = . + 0xF4;
+        bankPatchSound = .;
+        bankPatchInstrument = . + 8;
+        bankPatchBank = . + 0xF4;
         src/sdk/libultra/bank_file.c.o(.text);
         src/sdk/libultra/bank_file.c.o(.rodata .rdata);
         src/sdk/libultra/relocate_entries.c.o(.text);
@@ -2546,7 +2546,7 @@ SECTIONS
         src/sdk/libultra/code_80119530_8011954c.c.o(.rodata .rdata);
         . = MAX(., 0xA8570);
         /* The two local readers precede the exported event routines. */
-        func_80119570 = .;
+        sequenceReadByte = .;
         sequenceReadVarLen = . + 8;
         src/sdk/libultra/sequence_events.c.o(.text);
         src/sdk/libultra/sequence_events.c.o(.rodata .rdata);

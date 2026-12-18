@@ -11,14 +11,14 @@
               /* size 0x0 */
 
 struct Unknown800A4D1C;
-s32 func_800A4D10(struct Unknown800A4D1C *arg0) {
+s32 countdownIsActive(struct Unknown800A4D1C *arg0) {
     return arg0->countdown != 0;
 }
 
 
 
 
-/* func_800A4D1C -- the first function in this cartridge matched byte for byte.
+/* countdownTick -- the first function in this cartridge matched byte for byte.
  *
  * A saturating countdown on one field: decrement it, but never below zero. The field sits at
  * 0x208 in whatever the caller passes, and it is signed -- the cartridge tests it with `blez`,
@@ -29,12 +29,12 @@ s32 func_800A4D10(struct Unknown800A4D1C *arg0) {
  * rule: it is the address, because nothing yet says what this counter counts.
  *
  * Written to compile under the IDO described in docs/toolchain.md at -O2; see that file for the
- * byte check, and `tools/ido/verify-function.sh func_800A4D1C` to rerun it.
+ * byte check, and `tools/ido/verify-function.sh countdownTick` to rerun it.
  */
 
 
 
-void func_800A4D1C(struct Unknown800A4D1C *self) {
+void countdownTick(struct Unknown800A4D1C *self) {
     int remaining = self->countdown;
 
     if (remaining > 0) {

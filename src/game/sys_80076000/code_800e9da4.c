@@ -397,7 +397,7 @@ struct Rule {
     RuleTerm *weights;
 };
 
-s32 func_800EA93C(void *context, struct Rule *rules) {
+s32 aiSelectRuleAction(void *context, struct Rule *rules) {
     s32 eligible[5];
     s32 i, j, last = 0, count = 0, best = -1;
     RuleTerm *terms;
@@ -438,5 +438,5 @@ s32 func_800EA93C(void *context, struct Rule *rules) {
     return best < 0 ? -1 : rules[best].action;
 }
 #else
-INCLUDE_ASM("span_1000", func_800EA93C);
+INCLUDE_ASM("span_1000", aiSelectRuleAction);
 #endif

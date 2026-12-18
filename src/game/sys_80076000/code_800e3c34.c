@@ -81,7 +81,7 @@ s16 func_800E3CF0(AiUnitContext *context, f32 *weights, s32 *tracking) {
         }
     }
     if (selected == 0xFF && tracking && !*tracking) {
-        func_800E986C(unit, 0x1002, 0.0f);
+        aiSetParameter(unit, 0x1002, 0.0f);
     }
     return selected;
 }

@@ -1075,7 +1075,7 @@ void func_8007FF68(void) {
     if (temp_v0 > 0) {
         do {
             player = playerGetRecord(var_s1 & 0xFFFF);
-            camera = func_800A424C(player);
+            camera = playerGetCamera(player);
             var_s1 += 1;
             camera->view.fixed = 0;
             player->matrix.fixed = 0;
@@ -1454,7 +1454,7 @@ void func_80080C60(s32 bucket, void *matrices, u16 *indices) {
                 for (item = group->perPlayer[player]; item; item = item->next) {
                     if (player != last) {
                         record = playerGetRecord(player);
-                        camera = func_800A424C(record);
+                        camera = playerGetCamera(record);
                         func_8007EEF8((Gfx *)func_800A42A4(record));
                         last = player;
                         func_8007E8EC(&views[player], indices[player]);
@@ -1596,7 +1596,7 @@ s32 func_80080EEC(void) {
         var_s2 = 0;
         do {
             temp_v0_3 = playerGetRecord(var_s1 & 0xFFFF);
-            matrixMultiply4x4(func_800A424C(temp_v0_3) + 0x48, (f32 (*)[4]) &temp_v0_3->matrix, (f32 (*)[4]) var_s3);
+            matrixMultiply4x4(playerGetCamera(temp_v0_3) + 0x48, (f32 (*)[4]) &temp_v0_3->matrix, (f32 (*)[4]) var_s3);
             var_s3 += 0x44;
             *(&D_auto_801C8F80 + var_s2) = 0;
             var_s2 += 0x44;
@@ -1951,7 +1951,7 @@ void func_80081934(void)
     u16 i;
     for (i = 0; i < count; i++) {
         PlayerRecord *player = playerGetRecord(i);
-        func_800A424C(player);
+        playerGetCamera(player);
         memcpy(D_801C9058[i].matrix, player->matrix.matrix, sizeof(player->matrix.matrix));
         D_801C9058[i].fixed = 0;
     }
@@ -2264,7 +2264,7 @@ void func_8008228C(Scene *scene) {
     f32 dx, dy, dz, distance, scale;
 
     for (i = 0; i < count; i++) {
-        camera = func_800A424C(playerGetRecord(i));
+        camera = playerGetCamera(playerGetRecord(i));
         view = &scene->views[i];
         view->x = camera->eye.x;
         view->z = camera->eye.z;

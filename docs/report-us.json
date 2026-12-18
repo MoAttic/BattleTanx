@@ -5787,7 +5787,7 @@
           }
         },
         {
-          "name": "func_800A424C",
+          "name": "playerGetCamera",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -5997,7 +5997,7 @@
       },
       "functions": [
         {
-          "name": "func_800A4D10",
+          "name": "countdownIsActive",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -6005,7 +6005,7 @@
           }
         },
         {
-          "name": "func_800A4D1C",
+          "name": "countdownTick",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7587,7 +7587,7 @@
           }
         },
         {
-          "name": "func_800AB61C",
+          "name": "textureTableGetInfo",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -7595,7 +7595,7 @@
           }
         },
         {
-          "name": "func_800AB640",
+          "name": "textureLinkInsertAfter",
           "size": "28",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11695,7 +11695,7 @@
           }
         },
         {
-          "name": "func_800E7064",
+          "name": "aiSetRailSpeed",
           "size": "76",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11807,7 +11807,7 @@
           }
         },
         {
-          "name": "func_800E7448",
+          "name": "aiClearDeadline",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11815,7 +11815,7 @@
           }
         },
         {
-          "name": "func_800E7458",
+          "name": "aiSetThresholdBelowHealth",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11937,7 +11937,7 @@
       },
       "functions": [
         {
-          "name": "func_800E75D4",
+          "name": "aiSetStatusTicks",
           "size": "84",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -11945,7 +11945,7 @@
           }
         },
         {
-          "name": "func_800E7628",
+          "name": "aiSetStatusTicksByScore",
           "size": "168",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12951,7 +12951,7 @@
           }
         },
         {
-          "name": "func_800E986C",
+          "name": "aiSetParameter",
           "size": "20",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -12989,7 +12989,7 @@
       },
       "functions": [
         {
-          "name": "func_800E9880",
+          "name": "aiParameterAddress",
           "size": "20",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13073,7 +13073,7 @@
       },
       "functions": [
         {
-          "name": "func_800E99D4",
+          "name": "aiResetParamStack",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13119,7 +13119,7 @@
           }
         },
         {
-          "name": "func_800E9A00",
+          "name": "aiPushParam",
           "size": "32",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -13355,7 +13355,7 @@
           }
         },
         {
-          "name": "func_800EA93C",
+          "name": "aiSelectRuleAction",
           "size": "620",
           "fuzzy_match_percent": 8.9655,
           "metadata": {
@@ -17301,7 +17301,7 @@
       },
       "functions": [
         {
-          "name": "func_801109B8",
+          "name": "bankPatchSound",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -17309,7 +17309,7 @@
           }
         },
         {
-          "name": "func_801109C0",
+          "name": "bankPatchInstrument",
           "size": "236",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -17317,7 +17317,7 @@
           }
         },
         {
-          "name": "func_80110AAC",
+          "name": "bankPatchBank",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -17325,7 +17325,7 @@
           }
         },
         {
-          "name": "func_80110AB4",
+          "name": "bankFilePatch",
           "size": "260",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -20800,7 +20800,7 @@
       },
       "functions": [
         {
-          "name": "func_80119570",
+          "name": "sequenceReadByte",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {
@@ -20940,7 +20940,7 @@
       },
       "functions": [
         {
-          "name": "func_80119B50",
+          "name": "sequenceGetDivision",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {

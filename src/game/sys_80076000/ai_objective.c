@@ -25,7 +25,7 @@ s32 aiSetObjective(struct ResetState *context) {
 }
 #include "shared/bt_player.h"
 
-s32 func_800E7064(struct ResetState *context) {
+s32 aiSetRailSpeed(struct ResetState *context) {
     switch (context->field40) {
     case 0:
         ((PlayerRecord *)context->owner)->railSpeed = ((PlayerRecord *)context->owner)->railSpeedTuning;
@@ -201,7 +201,7 @@ s32 func_800E73E0(struct ResetState *context) {
     return -1;
 }
 
-s32 func_800E7448(struct ResetState *context) {
+s32 aiClearDeadline(struct ResetState *context) {
     CombatUnit *unit = context->unit;
     unit->deadline = 0;
     return -1;
@@ -209,7 +209,7 @@ s32 func_800E7448(struct ResetState *context) {
 
 #include "game/sys_80076000.h"
 #include "shared/bt_unit.h"
-s32 func_800E7458(struct ResetState *context) {
+s32 aiSetThresholdBelowHealth(struct ResetState *context) {
     CombatUnit *unit = context->unit;
     unit->threshold = unit->health - 1;
     return -1;

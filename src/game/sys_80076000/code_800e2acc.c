@@ -242,8 +242,8 @@ block_9:
         }
         (*(f32 *)((u8 *)(arg1) + 4)) = var_f20;
         (*(f32 *)((u8 *)(arg1) + 0)) = (f32) ((var_f22 * D_auto_800745EC * temp_f26) / D_auto_800745F0);
-        func_800E986C(arg0, 0x1008, var_f22);
-        func_800E986C(arg0, 0x1009, 0.0f);
+        aiSetParameter(arg0, 0x1008, var_f22);
+        aiSetParameter(arg0, 0x1009, 0.0f);
     }
 }
 

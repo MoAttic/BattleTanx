@@ -635,8 +635,8 @@ INCLUDE_ASM("span_1000", func_800A3DE0);
 #include "shared/bt_callback_word.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 
-/* func_800A424C -- the camera a player record carries (no load: the argument plus 0x48). */
-AttachedCamera *func_800A424C(PlayerRecord *player) {
+/* playerGetCamera -- the camera a player record carries (no load: the argument plus 0x48). */
+AttachedCamera *playerGetCamera(PlayerRecord *player) {
     return &player->camera;
 }
 struct A;

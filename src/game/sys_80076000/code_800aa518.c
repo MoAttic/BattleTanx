@@ -13,7 +13,7 @@ void func_800AA518(u32 table, u16 index)
     void *texture = func_800AB520(table, index);
     TextureInfo *info;
     if (texture != 0) {
-    info = func_800AB61C(table);
+    info = textureTableGetInfo(table);
     frame->texture = info;
     switch (info->siz) {
     case G_IM_SIZ_4b:
@@ -77,7 +77,7 @@ void func_800AACCC(u32 table, u16 index, s32 tile)
     TextureInfo *info;
 
     if (texture != 0) {
-        info = func_800AB61C(table);
+        info = textureTableGetInfo(table);
         frame->texture = info;
         if ((u16)tile < 2) {
             if (info->siz == 0) {
