@@ -10,7 +10,7 @@
 void func_800AA518(u32 table, u16 index)
 {
     RenderFrame *frame = frameGetState();
-    void *texture = func_800AB520(table, index);
+    void *texture = tableLookupClamped(table, index);
     TextureInfo *info;
     if (texture != 0) {
     info = textureTableGetInfo(table);
@@ -18,7 +18,7 @@ void func_800AA518(u32 table, u16 index)
     switch (info->siz) {
     case G_IM_SIZ_4b:
         if (info->fmt == G_IM_FMT_CI) {
-            void *palette = func_800AB614(table, index);
+            void *palette = textureTableLookupStub(table, index);
             gSPSetOtherMode(frame->overlay++, G_SETOTHERMODE_H, G_MDSFT_TEXTLUT, 2, G_TT_RGBA16);
             gDPLoadTLUT_pal16(frame->overlay++, 0, palette);
         }
@@ -73,7 +73,7 @@ static inline void loadTile8b(RenderFrame *frame, TextureInfo *info, void *textu
 void func_800AACCC(u32 table, u16 index, s32 tile)
 {
     RenderFrame *frame = frameGetState();
-    void *texture = func_800AB520(table, index);
+    void *texture = tableLookupClamped(table, index);
     TextureInfo *info;
 
     if (texture != 0) {
@@ -94,7 +94,7 @@ void func_800AACCC(u32 table, u16 index, s32 tile)
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800AB0A4(f32 scaleX, f32 scaleY) {
+void frameSetViewportScale(f32 scaleX, f32 scaleY) {
     Unknown800AB0A4Part1 *frame = frameGetState();
     Unknown800AB0A4 *source = frame->value28;
 
@@ -141,7 +141,7 @@ typedef struct Record800AB1A0C {
     void *value04;
 } Record800AB1A0C;
 
-void func_800AB1A0(void) {
+void frameTerminateDisplayList(void) {
     Record800AB1A0A *temp_v0;
     void *temp_v1;
     Record800AB1A0C *temp_v1_2;

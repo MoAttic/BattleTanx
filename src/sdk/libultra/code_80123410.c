@@ -74,10 +74,10 @@ void func_80123410(FormatState *state, u8 *digits, s16 exponent, s16 count, u8 f
                 var_s3 = (s16) temp_t8_2;
             }
             state->suffix = (s32) var_s3;
-            func_8011D3B0(state->buffer + state->length, var_s1, (s32) var_s3);
+            byteCopyForward(state->buffer + state->length, var_s1, (s32) var_s3);
             state->trailingZeros = (s32) (state->precision - var_s3);
         } else if (var_s3 < var_s2_2) {
-            func_8011D3B0(state->buffer + state->length, var_s1, (s32) var_s3);
+            byteCopyForward(state->buffer + state->length, var_s1, (s32) var_s3);
             state->length = (s32) (state->length + var_s3);
             state->zeros = (s32) (var_s2_2 - var_s3);
             if ((state->precision > 0) || (state->flags & 8)) {
@@ -86,7 +86,7 @@ void func_80123410(FormatState *state, u8 *digits, s16 exponent, s16 count, u8 f
             }
             state->trailingZeros = state->precision;
         } else {
-            func_8011D3B0(state->buffer + state->length, var_s1, (s32) var_s2_2);
+            byteCopyForward(state->buffer + state->length, var_s1, (s32) var_s2_2);
             state->length = (s32) (state->length + var_s2_2);
             var_s3_2 = var_s3 - var_s2_2;
             if ((state->precision > 0) || (state->flags & 8)) {
@@ -96,7 +96,7 @@ void func_80123410(FormatState *state, u8 *digits, s16 exponent, s16 count, u8 f
             if ((s16) state->precision < var_s3_2) {
                 var_s3_2 = (s16) state->precision;
             }
-            func_8011D3B0(state->buffer + state->length, &var_s1[var_s2_2], (s32) var_s3_2);
+            byteCopyForward(state->buffer + state->length, &var_s1[var_s2_2], (s32) var_s3_2);
             state->length = (s32) (state->length + var_s3_2);
             state->zeros = (s32) (state->precision - var_s3_2);
         }
@@ -128,7 +128,7 @@ void func_80123410(FormatState *state, u8 *digits, s16 exponent, s16 count, u8 f
             if ((s16) state->precision < var_s3_3) {
                 var_s3_3 = (s16) state->precision;
             }
-            func_8011D3B0(state->buffer + state->length, var_s1 + 1, (s32) var_s3_3);
+            byteCopyForward(state->buffer + state->length, var_s1 + 1, (s32) var_s3_3);
             state->length = (s32) (state->length + var_s3_3);
             state->zeros = (s32) (state->precision - var_s3_3);
         }
@@ -260,7 +260,7 @@ void func_80123980(void *arg0, u8 arg1) {
             var_a1 = &D_auto_80075FEC;
         }
         (*(s32 *)((u8 *)(arg0) + 0x14)) = 3;
-        func_8011D3B0(((FormatState *)arg0)->buffer, (u8 *)var_a1, 3);
+        byteCopyForward(((FormatState *)arg0)->buffer, (u8 *)var_a1, 3);
         return;
     }
     if (var_v0 == 0) {

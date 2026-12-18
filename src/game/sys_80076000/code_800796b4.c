@@ -7,7 +7,7 @@
 s32 soundPlayerSelectAndCheck(s16 value)
 {
     soundPlayerSelectSlot(D_80150380, value);
-    return func_8011C300(D_80150380) != 0;
+    return slotTableCurrentValue28(D_80150380) != 0;
 }
 
 #ifdef NON_MATCHING
@@ -33,7 +33,7 @@ loop_2:
             goto block_9;
         }
         soundPlayerSelectSlot(D_80150380, var_s0);
-        if (func_8011C300(D_80150380) != 0) {
+        if (slotTableCurrentValue28(D_80150380) != 0) {
             var_s0 += 1;
 block_9:
             var_s2 += 1;
@@ -41,7 +41,7 @@ block_9:
                 goto loop_2;
             }
         } else {
-            func_8011C2B0(D_80150380, var_s0);
+            slotReleaseIfIdle(D_80150380, var_s0);
             var_s3 = soundAllocateSlot(D_80150380, (*(s32 *)((u8 *)((temp_s1 + D_auto_80150390)) + 0x10)));
         }
         var_v0 = var_s3 << 0x10;
@@ -57,8 +57,8 @@ block_11:
         if ((u32) arg0 >= 0x2BU) {
             var_a1 = (var_a1 * 6) / 5;
         }
-        func_8011CBB0(D_80150380, (s16) var_a1);
-        func_8011CA30(D_80150380);
+        soundPostVolume(D_80150380, (s16) var_a1);
+        soundPostType00IfIdle(D_80150380);
         var_v0 = var_s3 << 0x10;
     }
     return var_v0 >> 0x10;

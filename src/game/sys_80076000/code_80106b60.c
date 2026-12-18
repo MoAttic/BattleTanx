@@ -122,7 +122,7 @@ s32 func_80106D18(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
                     D_803B8240 = temp_s1;
                     *(&D_803B824A + temp_a3) = (s16) temp_v0;
                     temp_s0 = &D_803B8248[temp_s1];
-                    func_80109268(&temp_s0->body, arg1, arg2, arg3, arg4, arg5, arg6, (u16) (s32) arg8);
+                    areaBoxInit(&temp_s0->body, arg1, arg2, arg3, arg4, arg5, arg6, (u16) (s32) arg8);
                     temp_s0->mode = arg7;
                     temp_s0->owner = arg0;
                     if ((arg3 + arg4) < 0x400) {
@@ -955,7 +955,7 @@ s32 func_80109094(u32 arg0) {
     return root + (rest >= trial);
 }
 
-void func_80109268(AreaBox *box, s32 x, s32 y, s32 minA, s32 maxA, s32 minB, s32 maxB, u16 flags) {
+void areaBoxInit(AreaBox *box, s32 x, s32 y, s32 minA, s32 maxA, s32 minB, s32 maxB, u16 flags) {
     s32 a, b;
 
     box->values[1] = (s16) x;

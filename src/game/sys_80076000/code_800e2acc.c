@@ -14,7 +14,7 @@
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "shared/bt_unit.h"
-void func_800E2ACC(s32 unused, DriveCommand *command)
+void driveCommandClear(s32 unused, DriveCommand *command)
 {
     command->mode = 0;
     command->turn = 0.0f;
@@ -96,7 +96,7 @@ INCLUDE_DATA("span_1000", D_80074644);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800E2CFC(Unknown800E2CFC *obj, s32 arg1)
+void unitApplyModeValue(Unknown800E2CFC *obj, s32 arg1)
 {
     s32 value;
 
@@ -115,7 +115,7 @@ void func_800E2CFC(Unknown800E2CFC *obj, s32 arg1)
 
 
 
-s32 func_800E2D40(void *arg)
+s32 unitIsWithinStatusRange(void *arg)
 {
     CombatUnit *member = arg;
     f32 distance;
@@ -128,7 +128,7 @@ s32 func_800E2D40(void *arg)
         distance = unitDistanceToPoint(member, member->targetPoint);
         break;
     case 5:
-        distance = func_800E0D54(member->position, member->leader->position);
+        distance = positionDistanceApprox(member->position, member->leader->position);
         break;
     default:
         distance = D_800745D0;
@@ -206,7 +206,7 @@ block_9:
                     var_f2 = unitDistanceToPoint(arg0, arg0 + 0xA4);
                     break;
                 case 5:
-                    var_f2 = func_800E0D54(arg0 + 0x24, (*(s32 *)((u8 *)(arg0) + 0xAC)) + 0x24);
+                    var_f2 = positionDistanceApprox(arg0 + 0x24, (*(s32 *)((u8 *)(arg0) + 0xAC)) + 0x24);
                     break;
                 default:
                     var_f2 = D_800745D4;
@@ -227,7 +227,7 @@ block_9:
                     } else {
                         var_f22 = var_f20_2;
                     }
-                    temp_f0_3 = func_800E0C8C(point, temp_s2);
+                    temp_f0_3 = pointDistanceApprox(point, temp_s2);
                     (*(f32 *)((u8 *)(temp_s1) + 0xC)) = (f32) (temp_f0_3 - (*(f32 *)((u8 *)(temp_s1) + 8)));
                     (*(f32 *)((u8 *)(temp_s1) + 8)) = temp_f0_3;
                     if ((*(f32 *)((u8 *)(temp_s1) + 0xC)) < 0.0f) {
@@ -317,7 +317,7 @@ block_6:
                         var_f2 = unitDistanceToPoint(arg0, arg0 + 0xA4);
                         break;
                     case 5:
-                        var_f2 = func_800E0D54(arg0 + 0x24, (*(s32 *)((u8 *)(arg0) + 0xAC)) + 0x24);
+                        var_f2 = positionDistanceApprox(arg0 + 0x24, (*(s32 *)((u8 *)(arg0) + 0xAC)) + 0x24);
                         break;
                     default:
                         var_f2 = D_auto_800745F8;
@@ -329,7 +329,7 @@ block_6:
                     }
                     if (var_v0 == 0) {
                         if (var_s3 != 0) {
-                            if (func_800E3BC0(arg0) == 0) {
+                            if (unitSecondaryMatchesMode(arg0) == 0) {
                                 goto block_36;
                             }
                             goto block_32;
@@ -393,7 +393,7 @@ block_52:
                     func_800E2AF0(arg0, arg1, var_a2_2);
                 }
             }
-            if (((*(u8 *)((u8 *)(arg0) + 0x34A)) != 0) && ((var_s2 == 0) || (func_800E3BC0(arg0) == 0))) {
+            if (((*(u8 *)((u8 *)(arg0) + 0x34A)) != 0) && ((var_s2 == 0) || (unitSecondaryMatchesMode(arg0) == 0))) {
                 func_800E2DE8(arg0, arg1);
             }
         }
@@ -424,7 +424,7 @@ struct Unknown800E349C;
 
 
 /* Two neighbouring resets that share one interval.
- * selectionClear clears the two words at the start of the record; func_800E348C clears
+ * selectionClear clears the two words at the start of the record; unitClearTurnState clears
  * the halfword at 0x344 and the bytes at 0x348 and 0x34A of a much larger one.
  * sw fixes the first pair as words, sh fixes 0x344 as a halfword and sb fixes 0x348
  * and 0x34A as single bytes. */
@@ -436,7 +436,7 @@ void selectionClear(int *p) {
     p[1] = 0;
 }
 
-void func_800E348C(struct Unknown800E349C *s) {
+void unitClearTurnState(struct Unknown800E349C *s) {
     s->half_344 = 0;
     s->byte_34A = 0;
     s->byte_348 = 0;
@@ -445,7 +445,7 @@ void func_800E348C(struct Unknown800E349C *s) {
 
 
 
-/* func_800E349C -- clears five fields of the object it is handed and returns nothing.
+/* unitClearTurnStateFull -- clears five fields of the object it is handed and returns nothing.
  *
  * Every store is of `$zero`, so this writes zeros and reads nothing back; the widths the
  * cartridge uses are what fix the types. Two words go out at 0x09C and 0x0A0, one halfword at
@@ -458,7 +458,7 @@ void func_800E348C(struct Unknown800E349C *s) {
 
 
 
-void func_800E349C(struct Unknown800E349C *self) {
+void unitClearTurnStateFull(struct Unknown800E349C *self) {
     self->word_09C = 0;
     self->word_0A0 = 0;
     self->half_344 = 0;
@@ -475,7 +475,7 @@ void func_800E349C(struct Unknown800E349C *self) {
 
 /* extern */
 
-void func_800E34B4(TargetSelection *arg0, s16 arg1, s16 arg2) {
+void targetSelectUnitWithPoint(TargetSelection *arg0, s16 arg1, s16 arg2) {
     CombatUnit *temp_v0;
     f32 *ordered_value;
     if (arg2 != 0xFF) {
@@ -515,7 +515,7 @@ void func_800E3554(TargetSelection *selection, s16 id) {
 INCLUDE_ASM("span_1000", func_800E3554);
 #endif
 
-void func_800E35CC(TargetSelection *selection) {
+void targetSelectionReset(TargetSelection *selection) {
     selection->value14 = -1;
     selection->unit = NULL;
     selection->point.x = 0.0f;
@@ -588,7 +588,7 @@ void func_800E36FC(void *data, s16 index, s16 sourceId) {
     selection->target = NULL;
     selection->mode = 8;
     func_800E360C(selection);
-    func_800E5F30(unit);
+    aiUnitRunPathStep(unit);
 }
 
 void *func_800E377C(s32 arg0, void *arg1, s32 arg2) {
@@ -671,7 +671,7 @@ block_7:
             local.sp24 = temp_f0 - temp_f10;
             local.sp18 = temp_f4;
             local.sp20 = temp_f4 - temp_f6;
-            temp_f2 = D_auto_8007462C / func_800E0BC4(&local.sp20);
+            temp_f2 = D_auto_8007462C / vectorLengthApprox(&local.sp20);
             temp_f4_2 = local.sp24 * temp_f2;
             local.sp24 = temp_f4_2;
             local.sp20 *= temp_f2;
@@ -710,7 +710,7 @@ typedef struct Record800E3980C {
     void *value04;
 } Record800E3980C;
 
-s32 func_800E3980(void *arg0, s16 arg1, u16 arg2, s32 arg3) {
+s32 unitSelectionInit(void *arg0, s16 arg1, u16 arg2, s32 arg3) {
     Record800E3980A *arg0Record = arg0;
     void *temp_s1;
     Record800E3980B *temp_v0;
@@ -749,7 +749,7 @@ void selectionSetSegment(Unknown800E3A38 *command, f32 *first, f32 *second)
     command->value10 = second[0];
     command->value00 = 7;
 }
-void func_800E3A64(Unknown800E3A64Part2 *out, Unknown800E3A64Part1 *owner)
+void targetFillFromObject(Unknown800E3A64Part2 *out, Unknown800E3A64Part1 *owner)
 {
     Unknown800E3A64 *object = owner->value34C;
 
@@ -766,7 +766,7 @@ void func_800E3A64(Unknown800E3A64Part2 *out, Unknown800E3A64Part1 *owner)
 #include "span_1000/code_80097038.h"
 #include "span_1000/code_800e21e4.h"
 
-void func_800E3AB0(TargetSelection *selection, s16 sourceId, s16 targetId) {
+void targetSelectUnitMode5(TargetSelection *selection, s16 sourceId, s16 targetId) {
     if (targetId != 0xFF) {
         unitGetRecord(sourceId);
         selection->unit = unitGetRecord(targetId);
@@ -779,7 +779,7 @@ void func_800E3AB0(TargetSelection *selection, s16 sourceId, s16 targetId) {
     }
 }
 
-void func_800E3B38(void *arg0, s16 sourceId, s16 targetId) {
+void targetSelectUnitMode10(void *arg0, s16 sourceId, s16 targetId) {
     TargetSelection *selection = arg0;
 
     if (targetId != 0xFF) {
@@ -801,7 +801,7 @@ typedef struct Record800E3BC0A {
     u32 valueB4;
 } Record800E3BC0A;
 
-s32 func_800E3BC0(void *arg0) {
+s32 unitSecondaryMatchesMode(void *arg0) {
     Record800E3BC0A *arg0Record = arg0;
     u32 temp_v1;
 

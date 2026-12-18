@@ -32,13 +32,13 @@ s32 func_800A5784(s16 *arg0);
 void func_800A5FF0(void *arg0);
 
 /* code_800a6798 */
-s32 func_800A6798(void);
+s32 teamFindWinner(void);
 
 /* code_800a76bc */
 void matrixSetYRotationTranslation(f32 matrix[4][4], f32 x, f32 y, f32 z, f32 sine, f32 cosine);
 
 /* code_800a8940 */
-s32 func_800A96CC(s32 channel, s32 *fileNumber);
-s32 func_800A9AB0(s32 channel);
+s32 controllerPakFindFile(s32 channel, s32 *fileNumber);
+s32 controllerStatusLocked(s32 channel);
 
 #endif

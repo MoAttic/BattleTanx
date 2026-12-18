@@ -59,7 +59,7 @@ typedef struct Record800A7744A {
     s32 value38;
 } Record800A7744A;
 
-void func_800A7744(void *target, s32 value14, f32 height, s32 value10, u16 flags) {
+void targetSetRotationBasis(void *target, s32 value14, f32 height, s32 value10, u16 flags) {
     Record800A7744A *targetRecord = target;
     f32 temp_f0;
     f32 temp_f20;

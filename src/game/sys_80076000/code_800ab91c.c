@@ -15,10 +15,10 @@ void videoSetFeaturesGammaOff(void) {
     osViSetSpecialFeatures(0x42);
 }
 
-/* func_800AB95C -- selects one of five modes, taking the mode's value from a five-entry table as the current value, and returns the mode that was set before. */
+/* tableSelectMode -- selects one of five modes, taking the mode's value from a five-entry table as the current value, and returns the mode that was set before. */
 
 
-s32 func_800AB95C(u32 a) {
+s32 tableSelectMode(u32 a) {
     int old = D_803275F0.mode;
     switch (a) {
     case 0: D_803275F0.mode = 0; D_803275F0.cur = D_803275F0.tbl[0]; break;

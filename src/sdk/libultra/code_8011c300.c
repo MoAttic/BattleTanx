@@ -4,7 +4,7 @@
 #include <ultra64.h>
 #include "game/sys_8011c210.h"
 
-int func_8011C300(SlotTable *owner) {
+int slotTableCurrentValue28(SlotTable *owner) {
     Slot *slots;
 
     slots = owner->slots;

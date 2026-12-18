@@ -1,7 +1,7 @@
 #include "sdk/audio_calls.h"
 #include "game/sys_8011c210.h"
 
-void func_8011B920(u8 *arg0, s32 arg1) {
+void audioPostEventType0E(u8 *arg0, s32 arg1) {
     AudioQueueEvent event;
 
     event.type = 0xE;

@@ -6,7 +6,7 @@
 
 
 
-void *func_8008AD10(u8 group, s32 kind, s32 size) {
+void *effectAllocate(u8 group, s32 kind, s32 size) {
     s32 index;
 
     if (D_802C13E0 == -1) {

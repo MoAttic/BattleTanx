@@ -31,7 +31,7 @@ void func_8008EC80(void *object, s32 *status) {
     effect->z = (f32) (effect->z + effect->velocityZ);
     effect->y = (f32) (effect->y + effect->velocityY);
     if ((effect->flags & 1) && ((f64) effect->velocityY < D_80071BE8)) {
-        func_800ED8C0((Unknown800ED8C0 *)&effect->x, 5);
+        effectSpawnKind26((Unknown800ED8C0 *)&effect->x, 5);
         goto finish;
     }
     height = effect->y - 1.0f;
@@ -49,7 +49,7 @@ finish:
 #include "shared/bt_externs.h"
 #include "game/mapped_calls.h"
 
-void func_8008EE04(void *arg0) {
+void effectDrawScaledModel(void *arg0) {
     f32 point[2];
     Unknown8008FC9C matrix;
     f32 scale;
@@ -65,7 +65,7 @@ void func_8008EE04(void *arg0) {
     }
     point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
     point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
-    func_80084A74(scene, D_auto_802D5A30[(*(s32 *)((u8 *)(arg0) + 0x30))], (s32)&matrix, 3, (*(s32 *)((u8 *)(arg0) + 0x38)), point);
+    sceneDrawModelIfVisible(scene, D_auto_802D5A30[(*(s32 *)((u8 *)(arg0) + 0x30))], (s32)&matrix, 3, (*(s32 *)((u8 *)(arg0) + 0x38)), point);
 }
 
 
@@ -108,7 +108,7 @@ s32 func_8008EF1C(void *arg0, void *arg1, s16 arg2, u16 arg3, u16 arg4, f32 arg5
     s32 var_v0;
     Record8008EF1CA *temp_v0;
 
-    temp_v0 = func_8008AD10(1U, 8, 0x40);
+    temp_v0 = effectAllocate(1U, 8, 0x40);
     var_v0 = -1;
     if (temp_v0 != NULL) {
         temp_v0->value0C = (s32) arg0Record->value00;

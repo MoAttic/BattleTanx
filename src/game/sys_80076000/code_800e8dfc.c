@@ -15,7 +15,7 @@
 
 
 
-s32 func_800E8DFC(void *entity, s16 unitId)
+s32 entityProbeUnitPointSign(void *entity, s16 unitId)
 {
     CombatUnit *unit = unitGetRecord(unitId);
     f32 point[2];
@@ -113,7 +113,7 @@ f32 aiScoreLinkedHeading(struct ResetState *context) {
     }
     return 0.0f;
 }
-f32 func_800E9008(struct ResetState *context) {
+f32 aiScoreLinkedUnitAhead(struct ResetState *context) {
     PlayerRecord *player = context->owner;
     CombatUnit *linked;
     f32 point[2];
@@ -165,7 +165,7 @@ typedef struct Record800E90E8C {
     u16 value35C;
 } Record800E90E8C;
 
-f32 func_800E90E8(void *arg0) {
+f32 aiScoreProgress(void *arg0) {
     Record800E90E8A *context = arg0;
     f32 score;
     s32 start;
@@ -212,7 +212,7 @@ typedef struct Record800E9148C {
     u16 value35C;
 } Record800E9148C;
 
-f32 func_800E9148(void *arg0) {
+f32 aiScoreProgressInverse(void *arg0) {
     Record800E9148A *arg0Record = arg0;
     f32 var_f2;
     s32 start;
@@ -251,7 +251,7 @@ typedef struct Record800E91ACB {
     s32 valueC4;
 } Record800E91ACB;
 
-f32 func_800E91AC(void *arg0) {
+f32 aiScoreSecondaryIsState1(void *arg0) {
     Record800E91ACA *arg0Record = arg0;
     Record800E91ACB *temp_a0;
 
@@ -265,7 +265,7 @@ f32 func_800E91AC(void *arg0) {
 #include "game/sys_80076000.h"
 #include "shared/bt_unit.h"
 #include "span_1000/code_800e9538.h"
-f32 func_800E9200(struct ResetState *context)
+f32 aiScoreSecondaryIsState1Inverse(struct ResetState *context)
 {
     f32 weight;
     CombatUnit *unit = context->unit;

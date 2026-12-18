@@ -7,7 +7,7 @@
 #include "game/cart_boot.h"
 #include "include_asm.h"
 
-void func_800D9080(void) {
+void screenLoadImage9(void) {
     s32 var_v1;
     u32 temp_s0;
 
@@ -366,7 +366,7 @@ block_26:
     tableSelectIndex(3);
     textSetPosition(0x31, 0xCE);
     textDrawString((s32 *) &D_803276D4, &D_80074148);
-    sp44 = func_800AB95C(0U);
+    sp44 = tableSelectMode(0U);
     if (D_80327614 != 0) {
         func_800F4DFC(&D_803276D4, 0x3E, 0x4C, 0xC3, 0x55, 0, 0, 0, 0xC8);
         sp54 = 0xF5000100;
@@ -490,7 +490,7 @@ block_26:
     (*(u8 **)((u8 *)(temp_v0_16) + 0x1C)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
     D_803276D4 = temp_v0_16 + 9;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x24, 0xCE, 9, 9, 0, 0, D_auto_80074198, D_auto_80074198);
-    return func_800AB95C((u32) sp44);
+    return tableSelectMode((u32) sp44);
 }
 
 s32 func_800DA9B4(void) {
@@ -530,8 +530,8 @@ s32 func_800DA9B4(void) {
         do {
             flag802E17D0Set();
             flag802E17D0WaitClear();
-            temp_s0_2 = func_800DAC4C();
-            func_8007D850();
+            temp_s0_2 = menuHandleIndexInput();
+            frameInitTarget();
             D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
             func_800D9134(D_8007419C);
             temp_v1 = D_803276D4;
@@ -589,7 +589,7 @@ INCLUDE_ASM("span_1000", func_800DA9B4);
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "span_1000/code_800abfd0.h"
-s32 func_800DAC4C(void)
+s32 menuHandleIndexInput(void)
 {
     s32 buttons;
     s32 result;
@@ -631,7 +631,7 @@ s32 func_800DAC4C(void)
 
 INCLUDE_ASM("span_1000", func_800DAD5C);
 #include "game/sys_80076000.h"
-void func_800DAD60(void) {
+void textEntryReset(void) {
     s32 i;
     s32 fill = ' ';
     u8 *cursor;
@@ -651,7 +651,7 @@ void func_800DAD60(void) {
 
 
 
-void func_800DADBC(void)
+void screenLoadImage6(void)
 {
     u32 size = D_B04AD7E0 - D_B04AC150;
 
@@ -740,7 +740,7 @@ void func_800DAE30(s32 index) {
     D_803276D4 = temp_v1 + 2;
     (*(s32 *)((u8 *)(temp_v1) + 8)) = 0xBA000E02;
     (*(s32 *)((u8 *)(temp_v1) + 0xC)) = 0x8000;
-    sp44 = func_800AB95C(0U);
+    sp44 = tableSelectMode(0U);
     if (D_auto_80327674 != 0) {
         temp_v0_2 = D_803276D4;
         temp_v0_2->words.w0 = 0xFD100000;
@@ -782,7 +782,7 @@ void func_800DAE30(s32 index) {
     (*(s32 *)((u8 *)(temp_v0_3) + 0x30)) = 0xE7000000;
     D_803276D4 = temp_v0_3 + 7;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x40))] + 0x200, 2, 1, 0x140, 0xB7, 0x20, 0x20, D_auto_803275F8, 0x39, 0x140, 0xB7, 0, 0, temp_f20, temp_f20);
-    func_800AB95C((u32) sp44);
+    tableSelectMode((u32) sp44);
     temp_v0_4 = D_803276D4;
     temp_v0_4->words.w0 = 0xFD100000;
     (*(s32 *)((u8 *)(temp_v0_4) + 8)) = 0xE8000000;
@@ -1000,7 +1000,7 @@ block_20:
     tableSelectIndex(3);
     textSetPosition(D_auto_803275F8 + 0xFB, 0xD1);
     textDrawString((s32 *) &D_803276D4, &D_80074278);
-    sp44 = func_800AB95C(0U);
+    sp44 = tableSelectMode(0U);
     if (D_80327614 != 0) {
         func_800F4DFC(&D_803276D4, 0x3E, 0x4C, 0xC3, 0x67, 0, 0, 0, 0xC8);
         sp64 = 0xF5000100;
@@ -1166,7 +1166,7 @@ block_20:
     (*(u8 **)((u8 *)(temp_v0_19) + 0x1C)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
     D_803276D4 = temp_v0_19 + 9;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, D_auto_803275F8 + 0xEE, 0xD1, 9, 9, 0, 0, D_auto_800742DC, D_auto_800742DC);
-    func_800AB95C((u32) sp44);
+    tableSelectMode((u32) sp44);
 }
 #else
 INCLUDE_ASM("span_1000", func_800DAE30);
@@ -1179,7 +1179,7 @@ static inline s32 loadRomSpan(u8 *start, u8 *end, u8 *dst) {
     cartDmaRead(start, dst, size);
     return size;
 }
-s32 func_800DC93C(void) {
+s32 screenRunLoop(void) {
     s32 size;
     u8 done;
 
@@ -1192,7 +1192,7 @@ s32 func_800DC93C(void) {
         flag802E17D0Set();
         flag802E17D0WaitClear();
         done = func_800DCCC0();
-        func_8007D850();
+        frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
         func_800DAE30(D_803276D8);
         cmd = D_803276D4++;
@@ -1449,7 +1449,7 @@ u32 bitsToggleStride(u32 arg0, s32 arg1, s32 arg2) {
     return var_a0;
 }
 
-u32 func_800DD244(u32 value)
+u32 bitsXorStrideTable(u32 value)
 {
     u32 bit;
     s32 i;
@@ -1467,7 +1467,7 @@ u32 func_800DD244(u32 value)
     return value;
 }
 
-u32 func_800DD2A8(u32 value)
+u32 bitsXorStrideTableInverse(u32 value)
 {
     u32 one = 1;
     s32 offset;
@@ -1504,7 +1504,7 @@ void func_800DD310(s32 level, s32 score, s32 time, s32 mode, s32 flags, char *ou
     }
     packed = ((u32)mode << 28) + ((u32)flags << 26) + ((u32)(time / 1000) << 11)
            + ((u32)score << 5) + level;
-    func_800DCFCC(func_800DD244(packed), (u8 *)out);
+    func_800DCFCC(bitsXorStrideTable(packed), (u8 *)out);
 }
 #else
 INCLUDE_ASM("span_1000", func_800DD310);

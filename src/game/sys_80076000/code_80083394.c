@@ -401,7 +401,7 @@ static inline s32 withinRadius(f32 px, f32 py, f32 x, f32 y) {
     if (dy * dy + dx * dx < (f32)D_801C9174) inside = 1;
     return inside;
 }
-s32 func_80084778(Scene *scene, f32 (*quad)[2])
+s32 sceneQuadVisibleMask(Scene *scene, f32 (*quad)[2])
 {
     s32 i = 0;
     u8 mask = 0;
@@ -425,7 +425,7 @@ s32 func_80084778(Scene *scene, f32 (*quad)[2])
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-u8 func_8008488C(Unknown8008488CPart1 *table, f32 x, f32 y, f32 radius) {
+u8 sceneSphereVisibleMask(Unknown8008488CPart1 *table, f32 x, f32 y, f32 radius) {
     u8 mask = 0;
     s32 count = gameModeGet();
     s32 i;
@@ -456,7 +456,7 @@ u8 func_8008488C(Unknown8008488CPart1 *table, f32 x, f32 y, f32 radius) {
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007a470.h"
-void func_800849B0(Scene *level, s32 arg1, void *arg2, s32 arg3, s32 arg4, u8 mask) {
+void sceneSpawnForMaskedPlayers(Scene *level, s32 arg1, void *arg2, s32 arg3, s32 arg4, u8 mask) {
     s32 i = 0;
     s32 count = gameModeGet();
     for (; i < count; i++) {
@@ -473,7 +473,7 @@ static inline s32 levelPointInRadius(f32 y, f32 x, SceneView *view) {
     return 0;
 }
 
-void func_80084A74(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void *point) {
+void sceneDrawModelIfVisible(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void *point) {
     s32 count = gameModeGet();
     s32 i;
     SceneView *view;
@@ -489,7 +489,7 @@ void func_80084A74(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void 
     }
 }
 
-void func_80084B90(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void *point, u8 enabled) {
+void sceneDrawModelIfVisibleMasked(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void *point, u8 enabled) {
     s32 count = gameModeGet();
     s32 i;
     SceneView *view;
@@ -509,7 +509,7 @@ void func_80084B90(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void 
 }
 
 #include "game/sys_80076000.h"
-void func_80084CC4(Scene *scene, s32 model, void *matrix, void *anchor, s32 layer, s32 phase, f32 *pos, f32 radius)
+void sceneDrawModelIfSphereVisible(Scene *scene, s32 model, void *matrix, void *anchor, s32 layer, s32 phase, f32 *pos, f32 radius)
 {
     f32 y;
     s32 count = gameModeGet();
@@ -546,7 +546,7 @@ void func_80084DF4(s32 scene, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
 
 #include "game/sys_80076000.h"
 
-void func_80084F4C(void *table, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
+void tableInsertDefaultLimit(void *table, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
                               s32 a7) {
     func_80082D60(table, a1, a2, a3, a4, a5, a6, a7, 0xF);
 }
@@ -687,7 +687,7 @@ void gfxRelocateTextureCommands(Gfx *commands, s32 count, s32 offset) {
 /* unable to generate initializer: unknown type */
 
 /* Rewrites matching display-list entries using the paired lookup tables. */
-void func_80085330(void *list, s32 count) {
+void gfxListPatchApply(void *list, s32 count) {
     const Gfx *pattern;
     const Gfx *replacement;
     s32 end;
@@ -727,7 +727,7 @@ nextCommand:
     }
 }
 
-void func_800853C8(void *list, s32 count) {
+void gfxListPatchRevert(void *list, s32 count) {
     const Gfx *pattern;
     const Gfx *replacement;
     s32 end;

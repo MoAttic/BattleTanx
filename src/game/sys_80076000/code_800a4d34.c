@@ -310,7 +310,7 @@ s32 func_800A5348(s16 *units) {
         } else {
             point = (SpawnPoint *)(scene + 0x280) + D_801260A0[id] * 5 + (i + start) % 5;
         }
-        func_80096E80(point->x, point->z, point->heading, shape, &box,
+        areaBoxInitForShape(point->x, point->z, point->heading, shape, &box,
                       special ? D_80072DF0 : D_auto_80072DF4);
         available = 1;
         if (func_80107A14(&box, 16, hits, &count)) {
@@ -391,7 +391,7 @@ loop_2:
             temp_a2 = (*(u16 *)((u8 *)(temp_s2) + 8));
             local.sp80 = temp_a2;
             local.spA7 = (*(u8 *)((u8 *)(temp_s2) + 0x10));
-            func_80096E80(local.sp78, local.sp7C, temp_a2, local.sp94, &local.sp20, D_80072DF8);
+            areaBoxInitForShape(local.sp78, local.sp7C, temp_a2, local.sp94, &local.sp20, D_80072DF8);
             if (func_80107A14(&local.sp20, 0x10, &local.sp38, &local.sp88) & 0xFF) {
                 var_s1 = 0;
                 if (local.sp88 > 0) {
@@ -458,7 +458,7 @@ INCLUDE_ASM("span_1000", func_800A5784);
 
 
 #include "span_1000/code_800a51e8.h"
-/* Adds to the counter at offset 0x210 and, when its 50000-unit quotient increases and the mode check succeeds, calls func_800A5DD8 with the new quotient scaled by 50000. */
+/* Adds to the counter at offset 0x210 and, when its 50000-unit quotient increases and the mode check succeeds, calls playerAddKill with the new quotient scaled by 50000. */
 
 
 
@@ -479,7 +479,7 @@ void playerRecordAddScore(FuncA59E8State_Shared800A59E8 *arg0, s32 arg1) {
         return;
     }
     if (gameStateModeIs3To7() != 0) {
-        func_800A5DD8(arg0, temp_s0 * 0xC350);
+        playerAddKill(arg0, temp_s0 * 0xC350);
     }
     arg0->unk210 = temp_s1;
 }
@@ -496,7 +496,7 @@ void playerAddScoreById(u16 id, s32 amount)
     newThreshold = progress / 50000;
     previousThreshold = entity->value210 / 50000;
     if (previousThreshold < newThreshold && gameStateModeIs3To7() != 0) {
-        func_800A5DD8(entity, newThreshold * 50000);
+        playerAddKill(entity, newThreshold * 50000);
     }
     entity->value210 = progress;
 }
@@ -597,7 +597,7 @@ static inline void setNoticeLines(PlayerRecord *entity, char *text0, char *text1
         formatString(entity->messageLine1, D_80072DE8, text1);
     }
 }
-void func_800A5DD8(PlayerRecord *entity, s32 threshold) {
+void playerAddKill(PlayerRecord *entity, s32 threshold) {
     char killText[0x20];
     char pointsText[0x20];
 

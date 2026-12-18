@@ -6,11 +6,11 @@
 
               /* size 0x0 */
 
-void func_80119CE8(void) {
+void effectHandlerEmptyA(void) {
 
 }
 
-s32 func_80119CF0(EffectKind15 *arg0, s32 arg1) {
+s32 effectTimeRemaining(EffectKind15 *arg0, s32 arg1) {
     s32 temp_v1;
     temp_v1 = arg0->deadline - arg1;
     if (temp_v1 >= 0) {

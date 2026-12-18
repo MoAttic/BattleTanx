@@ -22,7 +22,7 @@ struct ObjectOwner;
 
 
 
-/* func_8011ECA4 -- dispatches a command code on one object: code 3 appends the argument to the
+/* callbackSourceCommand -- dispatches a command code on one object: code 3 appends the argument to the
  * object's node list (tail at 0x40, head at 0x3C), code 4 and code 9 set status fields and forward
  * the literal code to the parent's handler at parent+0x8, code 1 replaces the parent pointer, and
  * anything else just forwards the code unchanged. The sh at 0x1A fixes that field as a halfword and
@@ -34,7 +34,7 @@ struct ObjectOwner;
 
 
 
-int func_8011ECA4(ObjectNode *self, int cmd, void *arg) {
+int callbackSourceCommand(ObjectNode *self, int cmd, void *arg) {
     switch (cmd) {
     case 3:
         if (self->tail != 0) {

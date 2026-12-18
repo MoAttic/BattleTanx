@@ -8,7 +8,7 @@
 
 
 
-void func_800C54F0(void)
+void screenLoadImage1(void)
 {
     u32 size = D_B04AC150 - D_B049DCD0;
 
@@ -94,14 +94,14 @@ s32 menuReadAnyButton(void);
 s32 func_800C5848(void) {
     u64 deadline;
 
-    func_800C54F0();
+    screenLoadImage1();
     deadline = osGetTime() * 1000000 / D_80145DA0 + 7000000;
     D_auto_80327EC0 = 0;
     while (osGetTime() * 1000000 / D_80145DA0 < deadline) {
         flag802E17D0Set();
         flag802E17D0WaitClear();
         D_auto_80327EC0 = menuReadAnyButton();
-        func_8007D850();
+        frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
         func_800C5580();
         gSPEndDisplayList(D_803276D4++);

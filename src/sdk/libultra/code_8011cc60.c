@@ -1,7 +1,7 @@
 #include "sdk/device_state.h"
 
 u8 *formatAppendBytes(u8 *destination, const u8 *source, u32 size) {
-    return func_8011D3B0(destination, source, size) + size;
+    return byteCopyForward(destination, source, size) + size;
 }
 
 s32 func_80122DC0(u8 *(*append)(u8 *, const u8 *, u32), u8 *out, const char *format, void *args);

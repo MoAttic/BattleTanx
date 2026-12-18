@@ -11,7 +11,7 @@
 #include "shared/bt_unit.h"
 #include "shared/bt_player.h"
 
-s32 func_800A6798(void) {
+s32 teamFindWinner(void) {
     s32 slot;
     u16 i;
     s32 count;
@@ -106,7 +106,7 @@ EffectKind15 *func_800A6958(u8 player, PointZX *point) {
     if (D_801266F4 == 0) {
         D_801266F4 = 1;
     }
-    node = func_8008AD10(0, 0x15, sizeof(EffectKind15));
+    node = effectAllocate(0, 0x15, sizeof(EffectKind15));
     if (node == NULL) {
         return NULL;
     }
@@ -139,8 +139,8 @@ typedef struct PlayerStation {
     Unknown80108E74Part1 corners[2];
 } PlayerStation;
 
-s32 func_800A6AB4(u8 player, PointZX *point, void *unused, u8 *source) {
-    PlayerStation *station = func_8008AD10(0, 0x14, sizeof(PlayerStation));
+s32 effectSpawnKind14Station(u8 player, PointZX *point, void *unused, u8 *source) {
+    PlayerStation *station = effectAllocate(0, 0x14, sizeof(PlayerStation));
     Unknown80108E74Part1 corners[4];
     s32 index;
 
@@ -196,9 +196,9 @@ void func_800A6BE0(EffectKind15 *node) {
             for (i = 0; i < 17; i++) {
                 transform[i] = D_80073054[i];
             }
-            func_800A7744(transform, position.words[0], 0, position.words[2], (D_801B4AA0 % 30) * 0x888);
+            targetSetRotationBasis(transform, position.words[0], 0, position.words[2], (D_801B4AA0 % 30) * 0x888);
             matrixScaleRows((f32 (*)[4])transform, D_80073098, D_80073098, D_80073098);
-            func_80084CC4(scene, D_auto_802D5A60, transform, NULL, 2, 0, &node->point.z, D_auto_8007309C);
+            sceneDrawModelIfSphereVisible(scene, D_auto_802D5A60, transform, NULL, 2, 0, &node->point.z, D_auto_8007309C);
         } else {
             func_80084F90(scene, D_auto_802D5A30[sprite], position.coords, 0,
                           D_auto_800730A0, D_auto_800730A0, 0, NULL, 0, D_auto_800730A4);
@@ -431,7 +431,7 @@ void effectCheckStateAndReportB(s32 arg0, void *arg1, s32 arg2, s32 unused3, s32
         }
     }
 }
-void func_800A7418(void *arg0, void *arg1) {
+void unitReleaseEffectsForAllyA(void *arg0, void *arg1) {
     EffectKind15 *temp_s0_2;
     EffectKind15 *var_a0;
     PlayerRecord *temp_s0;
@@ -477,7 +477,7 @@ void func_800A7418(void *arg0, void *arg1) {
 /* extern */
 
 /* Releases linked resources when the selected object matches the active one. */
-void func_800A74AC(EffectKind14 *arg0, HandlerSender *arg1, s32 arg2) {
+void unitReleaseEffectsForAllyB(EffectKind14 *arg0, HandlerSender *arg1, s32 arg2) {
     PlayerRecord *player;
     void *temp_s0_2;
     CombatUnit *unit;
@@ -515,11 +515,11 @@ void noopStub800A7548(void) {
 
 /* extern */
 
-void func_800A7550(f32 arg0, f32 arg1, s32 arg2) {
+void effectSpawnKind1F(f32 arg0, f32 arg1, s32 arg2) {
     s32 temp_a3;
     EffectKind1F *effect;
 
-    effect = func_8008AD10(0, 0x1F, 0x18);
+    effect = effectAllocate(0, 0x1F, 0x18);
     if (effect != ((void *)0)) {
         temp_a3 = -arg2;
         effect->value0C = func_80106D18(effect, (s32) arg0, (s32) arg1, temp_a3, arg2, temp_a3, arg2, 2, 0);

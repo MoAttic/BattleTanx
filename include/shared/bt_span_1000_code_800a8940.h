@@ -5,7 +5,7 @@
 
 
 
-extern void func_800A8EF8(s32, s32, s32, s32);
+extern void rumbleStart(s32, s32, s32, s32);
 
 s32 pagePayloadChecksum(const u8 *page);
 

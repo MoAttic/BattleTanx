@@ -8,7 +8,7 @@
 extern int weightedRandomIndex(void);
 
 
-extern s32 func_800907CC(s32 arg0, s32 arg1, s32 arg2, unsigned short arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, signed char arg8);
+extern s32 effectSpawnKind12(s32 arg0, s32 arg1, s32 arg2, unsigned short arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, signed char arg8);
 
 
 
@@ -54,5 +54,5 @@ struct HandlerSender {
     s32 unk8;
     CombatUnit *unit;
 };
-extern void func_800916B8(HandlerEffect *arg0, HandlerSender *arg1, s32 arg2, void *arg3, HandlerReply *arg4);
+extern void effectPickupHandlerB(HandlerEffect *arg0, HandlerSender *arg1, s32 arg2, void *arg3, HandlerReply *arg4);
 #endif

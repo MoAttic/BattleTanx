@@ -6,8 +6,8 @@
 /* code_800ec3f0 */
 s32 gameModeTableGet(void);
 s32 value80137900Doubled(void);
-s32 func_800EC668(s32 arg0);
-u8 func_800EC738(s32 kind);
+s32 scoreSplitGet(s32 arg0);
+u8 demoEventValueForKind(s32 kind);
 void timerReset8033B628(void);
 
 /* code_800f3ae0 */

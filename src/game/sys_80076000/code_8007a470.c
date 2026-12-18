@@ -8,7 +8,7 @@ static inline AudioFrameInfo *audioMessageFrame(void *received)
     AudioDoneMessage *message = received;
     return message->frame;
 }
-void func_8007A470(void *arg)
+void audioThreadMain(void *arg)
 {
     s32 done = 0;
     AudioFrameInfo *previous = 0;

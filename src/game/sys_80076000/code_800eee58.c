@@ -44,7 +44,7 @@ void func_800EEE58(OffsetEffect *effect) {
 }
 
 s32 func_800EF020(Vec3f *position, Vec3f *velocity) {
-    OffsetEffect *effect = func_8008AD10(1, 39, 64);
+    OffsetEffect *effect = effectAllocate(1, 39, 64);
 
     if (!effect) {
         return 1;
@@ -84,7 +84,7 @@ s32 effectStartKind20Return1(s32 arg0) {
 }
 
 s32 func_800EF16C(s32 position, s32 index, s32 stage) {
-    OffsetEffect *effect = func_8008AD10(1, 39, 64);
+    OffsetEffect *effect = effectAllocate(1, 39, 64);
     f32 speed;
 
     if (!effect) {
@@ -92,12 +92,12 @@ s32 func_800EF16C(s32 position, s32 index, s32 stage) {
     }
     speed = D_80074BF4;
     effect->index = index;
-    effect->velocity.x = func_800F3880(speed);
+    effect->velocity.x = randomFloatScaled(speed);
     if (randomNext() & 1) {
         effect->velocity.x = -effect->velocity.x;
     }
-    effect->velocity.y = func_800F3880(D_auto_80074BF8) + D_auto_80074BFC;
-    effect->velocity.z = func_800F3880(speed);
+    effect->velocity.y = randomFloatScaled(D_auto_80074BF8) + D_auto_80074BFC;
+    effect->velocity.z = randomFloatScaled(speed);
     if (randomNext() & 1) {
         effect->velocity.z = -effect->velocity.z;
     }

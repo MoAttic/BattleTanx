@@ -6,7 +6,7 @@
 #include "game/cart_boot.h"
 #include "include_asm.h"
 
-void func_800D0D30(void) {
+void screenLoadImage4(void) {
     u32 temp_s0;
 
     func_801053B0(1U);
@@ -92,10 +92,10 @@ s32 func_800D11B0(void) {
     u64 elapsed;
     Gfx *list;
 
-    func_800D0D30();
+    screenLoadImage4();
     func_800796F0(0x30, 0);
     do {
-        func_8007D850();
+        frameInitTarget();
         list = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
         D_803276D4 = list;
         func_800D0DAC();

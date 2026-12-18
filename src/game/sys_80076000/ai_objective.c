@@ -50,11 +50,11 @@ s32 aiOpCopyFlagInverted(struct ResetState *context) {
     owner[0x1A4] = !owner[0x1A5];
     return -1;
 }
-s32 func_800E70DC(struct ResetState *context) {
+s32 aiOpSetTimerRange(struct ResetState *context) {
     s32 start = (s32)context->params[0];
     s32 range = (s32)context->params[1] - start;
     s32 first = start + gameGetTick();
-    f32 offset = (f32)range * func_800F3880(D_800746DC);
+    f32 offset = (f32)range * randomFloatScaled(D_800746DC);
 
     ((PlayerRecord *)context->owner)->timerRange[0] = first;
     ((PlayerRecord *)context->owner)->timerRange[1] = first + gameSecondsToTicks(offset);
@@ -103,7 +103,7 @@ s32 func_800E7168(struct ResetState *context, s32 action) {
             break;
         }
         var_v0 = 8;
-        if (func_800F3880(D_auto_800746E4) < var_f20) {
+        if (randomFloatScaled(D_auto_800746E4) < var_f20) {
             if (action != 8) {
                 temp_v1_2 = (action * 2) + context->unit;
                 (*(u16 *)((u8 *)(temp_v1_2) + 0x480)) = (u16) ((*(u16 *)((u8 *)(temp_v1_2) + 0x480)) + 4);
@@ -114,7 +114,7 @@ s32 func_800E7168(struct ResetState *context, s32 action) {
             temp_v1_3 = context->unit;
             var_v0 = (*(s32 *)((u8 *)(temp_v1_3) + 0x4FC));
             if (var_v0 == 0) {
-                (*(s32 *)((u8 *)(context->unit) + 0x4FC)) = func_800F2044((s32) (*(f32 *)((u8 *)(temp_v1_3) + 0x24)), (s32) (*(f32 *)((u8 *)(temp_v1_3) + 0x2C)), (*(u8 *)((u8 *)(temp_v1_3) + 4)), 0x64, (*(s32 *)((u8 *)(temp_v1_3) + 0x504)));
+                (*(s32 *)((u8 *)(context->unit) + 0x4FC)) = effectSpawnKind17((s32) (*(f32 *)((u8 *)(temp_v1_3) + 0x24)), (s32) (*(f32 *)((u8 *)(temp_v1_3) + 0x2C)), (*(u8 *)((u8 *)(temp_v1_3) + 4)), 0x64, (*(s32 *)((u8 *)(temp_v1_3) + 0x504)));
                 temp_a0 = context->unit;
                 var_v0 = (*(s32 *)((u8 *)(temp_a0) + 0x4FC));
                 if (var_v0 != 0) {
@@ -188,7 +188,7 @@ s32 aiOpClearUnitChildValue18(struct ResetState *arg0) {
 #include "shared/bt_span_1000_code_8007a470.h"
 
 s32 aiOpRunUnitRoutine4494(struct ResetState *arg0) {
-    func_800E4494(arg0->unit);
+    unitAwardKill(arg0->unit);
     return -1;
 }
 

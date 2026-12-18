@@ -5,7 +5,7 @@
 #include "span_1000/code_800e9538.h"
 #include "game/sys_8011c210.h"
 
-void func_8011CA30(void *arg0) {
+void soundPostType00IfIdle(void *arg0) {
     AudioQueueEvent event;
     s32 temp_v0;
 

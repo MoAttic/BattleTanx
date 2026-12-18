@@ -2,7 +2,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-void *func_800AB520(u32 table, u16 index)
+void *tableLookupClamped(u32 table, u16 index)
 {
     switch (table) {
     case 0:

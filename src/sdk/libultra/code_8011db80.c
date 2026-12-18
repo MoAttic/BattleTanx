@@ -2,7 +2,7 @@
 #include "sdk/audio_filters.h"
 #include "sdk/voice_lists.h"
 
-void func_8011DB80(AudioClock *clock, AudioParameter *parameter) {
+void audioVoicePostType15(AudioClock *clock, AudioParameter *parameter) {
     AudioUpdate *update;
     AudioSource *filter;
 

@@ -3,7 +3,7 @@
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
-void func_8007D2A0(u32 id) {
+void musicSelectForScreen(u32 id) {
     s32 transition = -1;
     switch (id) {
         case 1: transition = 7; break;

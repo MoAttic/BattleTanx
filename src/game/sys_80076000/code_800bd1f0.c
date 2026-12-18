@@ -360,7 +360,7 @@ block_11:
     }
 }
 
-s32 func_800C082C(s32, s32);
+s32 soundPlayAtVolumeB(s32, s32);
 #include "game/menu_transitions.h"
 
 void func_800BE99C(f32 unused) {
@@ -565,7 +565,7 @@ block_41:
                 }
                 if (((u32) D_auto_80327CD8 < temp_s2) || ((temp_s2 == D_auto_80327CD8) && ((u32) D_auto_80327CDC < temp_s3))) {
                     if ((*(u8 *)((u8 *)(&D_80327C30) + 2)) == 0) {
-                        D_auto_80327D38 = func_800C082C(0x2A, 0x7000);
+                        D_auto_80327D38 = soundPlayAtVolumeB(0x2A, 0x7000);
                     }
                     D_auto_80327CE8 = 1;
                     (*(u8 *)((u8 *)(&D_80327C30) + 2)) = 0xFFU;
@@ -679,8 +679,8 @@ s32 func_800BFDB4(void)
     while (D_80327D2C == 0) {
         flag802E17D0Set();
         flag802E17D0WaitClear();
-        D_80327D2C = func_800BFF68();
-        func_8007D850();
+        D_80327D2C = inputReadHoldFlagsB();
+        frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
         if (D_80327D2C == 0) {
             func_800BE99C(D_800734D0);

@@ -139,7 +139,7 @@ void func_800E56B0(void *pairing) {
     a[1] = first->position[0];
     b[0] = second->position[2];
     b[1] = second->position[0];
-    distance = func_800E0C8C(a, b);
+    distance = pointDistanceApprox(a, b);
     pair->value = distance;
     pair->flags[0] = 1;
     pair->flags[2] = distance < historyDistanceLimit();
@@ -156,9 +156,9 @@ void func_800E56B0(void *pairing) {
         if (!first->target && !second->target) return;
         reverse = first->target != NULL;
     } else {
-        targets = func_800E0C8C(first->target, second->target);
-        toSecond = func_800E0C8C(a, second->target);
-        toFirst = func_800E0C8C(b, first->target);
+        targets = pointDistanceApprox(first->target, second->target);
+        toSecond = pointDistanceApprox(a, second->target);
+        toFirst = pointDistanceApprox(b, first->target);
         if (!unitIsState2(first) || !unitIsState2(second)) return;
         if ((first->flags | second->flags) & 4) return;
         if (targets > D_auto_80074654 && toSecond > D_auto_80074654 &&
@@ -359,7 +359,7 @@ INCLUDE_ASM("span_1000", func_800E5DE4);
 #endif
 #include "shared/bt_unit.h"
 #include "game/sys_80076000.h"
-void func_800E5F30(CombatUnit *unit)
+void aiUnitRunPathStep(CombatUnit *unit)
 {
     f32 point[2];
     s32 flag;
@@ -372,7 +372,7 @@ void func_800E5F30(CombatUnit *unit)
 
 #ifdef NON_MATCHING
 s8 func_800DFA68(u8 *, f32 *, f32 *, CombatUnit *);
-f32 func_800E1ED0();
+f32 floatGetConstant4E4();
 #include "game/navigation_data.h"
 
 void func_800E5FA8(CombatUnit *unit, void *command, f32 *point, s32 *flags, f32 *a, f32 *b) {
@@ -398,7 +398,7 @@ void func_800E5FA8(CombatUnit *unit, void *command, f32 *point, s32 *flags, f32 
 
     var_f20 = D_auto_80074660;
     var_s3 = 0;
-    temp_f22 = func_800E1ED0() * D_8007465C;
+    temp_f22 = floatGetConstant4E4() * D_8007465C;
     if (flags != NULL) {
         var_s3 = *flags;
     }
@@ -409,7 +409,7 @@ void func_800E5FA8(CombatUnit *unit, void *command, f32 *point, s32 *flags, f32 
         if ((temp_v0 != NULL) && (var_a1 = command + 8, ((*(void **)((u8 *)(command) + 0x14)) == (*(s32 *)((u8 *)(temp_v0) + 4))))) {
             (*(f32 **)((u8 *)(command) + 4)) = var_a1;
 block_11:
-            var_f20 = func_800E0C8C(point, var_a1);
+            var_f20 = pointDistanceApprox(point, var_a1);
         } else {
 block_31:
             selectionClear((s32 *) command);
@@ -441,16 +441,16 @@ block_40:
         }
         break;
     case 3:
-        if (func_800E3C34(unit, (*(void **)((u8 *)(command) + 0x10)), (*(void **)((u8 *)(command) + 0x14))) == 0) {
+        if (unitCanReachTargetEffect(unit, (*(void **)((u8 *)(command) + 0x10)), (*(void **)((u8 *)(command) + 0x14))) == 0) {
             selectionClear((s32 *) command);
             unit->tracked = NULL;
         }
         break;
     case 9:
         if ((*(f32 *)((u8 *)(unit) + 0x33C)) < D_auto_8007469C) {
-            func_800E349C(unit);
+            unitClearTurnStateFull(unit);
         } else {
-            func_800E2058(unit, command + 8);
+            unitSetGoalPoint(unit, command + 8);
             goto block_40;
         }
         break;
@@ -466,9 +466,9 @@ block_40:
         local.sp14 = unit->position[0];
         temp_s2 = command + 8;
         local.sp10 = unit->position[2];
-        temp_f0 = func_800E0C8C(&local.sp10, temp_s2);
+        temp_f0 = pointDistanceApprox(&local.sp10, temp_s2);
         if ((temp_f0 < D_auto_800746A0) && ((temp_f0 < D_auto_800746A4) || ((*(u16 *)((u8 *)(unit) + 0x13C)) == 1))) {
-            func_800E2058(unit, NULL);
+            unitSetGoalPoint(unit, NULL);
         } else if (var_s3 != 0) {
             (*(s8 *)((u8 *)(unit) + 0x35B)) = func_800DFA68(unit->reserved134, point, temp_s2, unit);
             goto block_39;
@@ -515,7 +515,7 @@ INCLUDE_ASM("span_1000", func_800E5FA8);
 #endif
 #include "shared/bt_unit.h"
 #include "game/sys_80076000.h"
-void func_800E6340(CombatUnit *unit, s32 *flags)
+void aiUnitRunDualPathStep(CombatUnit *unit, s32 *flags)
 {
     f32 point[2];
     point[1] = unit->position[0];
@@ -581,7 +581,7 @@ update:
                     goto finish;
                 }
                 if (unit->value36C < gameGetTick()) {
-                    func_800E4494(unit);
+                    unitAwardKill(unit);
                 } else {
                     goto finish;
                 }
@@ -602,14 +602,14 @@ finish:
 #include "shared/bt_ai_team.h"
 #include "span_1000/code_8008f4ec.h"
 
-EffectKind11 *func_800E66BC(u16 id, AiTeam *arg)
+EffectKind11 *aiSpawnEffectKind0B(u16 id, AiTeam *arg)
 {
     EffectKind11 *effect;
 
     if (value80137900Get() != 0) {
         return 0;
     }
-    effect = func_8008AD10(1, 0xB, 0x10);
+    effect = effectAllocate(1, 0xB, 0x10);
     if (effect == 0) {
         return 0;
     }
@@ -714,7 +714,7 @@ INCLUDE_ASM("span_1000", func_800E6754);
 s32 aiOpSelectObjectiveForOwner(struct ResetState *context)
 {
     PlayerRecord *player = context->owner;
-    func_800E3980(context->selection, context->unk18, player->objectiveId, 1);
+    unitSelectionInit(context->selection, context->unk18, player->objectiveId, 1);
     return -1;
 }
 
@@ -722,16 +722,16 @@ s32 aiOpSelectObjectiveForOwner(struct ResetState *context)
 #include "span_1000/code_800e9538.h"
 
 s32 aiOpSelectObjectiveFromContext(struct ResetState *arg0) {
-    func_800E3980(arg0->selection, arg0->unk18, arg0->unk1A, 1);
+    unitSelectionInit(arg0->selection, arg0->unk18, arg0->unk1A, 1);
     return -1;
 }
 
-s32 func_800E69D4(s32 arg0) {
+s32 aiOpApplyLookup(s32 arg0) {
     s16 temp_v0;
 
     temp_v0 = func_800E3CF0(arg0, &D_auto_80135860, 0);
     if (temp_v0 != 0xFF) {
-        func_800E3AB0((*(s32 *)((u8 *)(arg0) + 0xC)), (*(s16 *)((u8 *)(arg0) + 0x18)), temp_v0);
+        targetSelectUnitMode5((*(s32 *)((u8 *)(arg0) + 0xC)), (*(s16 *)((u8 *)(arg0) + 0x18)), temp_v0);
     }
     return -1;
 }
@@ -745,7 +745,7 @@ typedef struct Record800E6A30A {
 
 s32 aiOpSelectTargetFromUnit(void *arg0) {
     Record800E6A30A *arg0Record = arg0;
-    func_800E3B38(arg0Record->value0C, arg0Record->value18, func_800E3F90(arg0));
+    targetSelectUnitMode10(arg0Record->value0C, arg0Record->value18, func_800E3F90(arg0));
     return -1;
 }
 
@@ -780,7 +780,7 @@ s32 aiOpUpdateSelectionOffset18(struct ResetState *arg0) {
     return -1;
 }
 
-s32 func_800E6B3C(s32 arg0) {
+s32 aiOpApplyLookupAlt(s32 arg0) {
     struct {
         s32 sp10;
         u8 reserved14[0x4];
@@ -790,13 +790,13 @@ s32 func_800E6B3C(s32 arg0) {
     temp_v0 = func_800E3CF0(arg0, &D_80135878, &local.sp10);
     if (temp_v0 == 0xFF) {
         if (local.sp10 != 0) {
-            func_800E3A64((*(s32 *)((u8 *)(arg0) + 0xC)) + 0x18, (*(s32 *)((u8 *)(arg0) + 8)));
+            targetFillFromObject((*(s32 *)((u8 *)(arg0) + 0xC)) + 0x18, (*(s32 *)((u8 *)(arg0) + 8)));
             return -1;
         }
 
         return -1;
     }
-    func_800E34B4((*(s32 *)((u8 *)(arg0) + 0xC)) + 0x18, (*(s16 *)((u8 *)(arg0) + 0x18)), temp_v0);
+    targetSelectUnitWithPoint((*(s32 *)((u8 *)(arg0) + 0xC)) + 0x18, (*(s16 *)((u8 *)(arg0) + 0x18)), temp_v0);
     return -1;
 }
 #include "game/ai_commands.h"
@@ -805,7 +805,7 @@ s32 aiOpSelectObjectiveFromCommand(struct ResetState *context) {
     PlayerRecord *player = context->owner;
     SelectionState *selection = context->selection;
 
-    func_800E3980(selection->command, context->unk18, player->objectiveId, 0);
+    unitSelectionInit(selection->command, context->unk18, player->objectiveId, 0);
     return -1;
 }
 #include "shared/bt_span_1000_code_800e21e4.h"

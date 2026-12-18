@@ -8,7 +8,7 @@
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
-void func_80090B1C(u8 *effect, EffectContact *sender, u8 *hit, s32 *result) {
+void effectContactHandler(u8 *effect, EffectContact *sender, u8 *hit, s32 *result) {
     switch (sender->header.kind) {
     case 34:
         if ((effect[0x1D] & 4) && !hit[0x18]) {
@@ -22,7 +22,7 @@ void func_80090B1C(u8 *effect, EffectContact *sender, u8 *hit, s32 *result) {
         *result = 0;
         break;
     case 0:
-        func_80099CD8(sender->unit, 0x23);
+        unitPlayHitSound(sender->unit, 0x23);
         effect[0x1C] = 1;
         *(u16 *)(effect + 0x1E) = *(u16 *)(hit + 0xC);
         func_8008B89C(effect);

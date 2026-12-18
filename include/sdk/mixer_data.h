@@ -7,6 +7,6 @@ extern f64 D_80075DD0;
 extern f64 D_auto_80075DD8;
 extern f64 D_auto_801460B0[8];
 
-f64 func_8011EBB8(f64, s32 *);
+f64 floatSplitMantissa(f64, s32 *);
 
 #endif

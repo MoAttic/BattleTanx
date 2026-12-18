@@ -300,7 +300,7 @@ block_22:
         temp_f22_5 = temp_f10 - (*(f32 *)((u8 *)(camera) + 0x9C));
         temp_f20_6 = temp_f6 - (*(f32 *)((u8 *)(camera) + 0xA0));
         if ((D_auto_800710B0 < ((temp_f24_2 * temp_f24_2) + (temp_f22_5 * temp_f22_5) + (temp_f20_6 * temp_f20_6))) || (((*(s32 *)((u8 *)(camera) + 0x94)) - (*(s32 *)((u8 *)(camera) + 0x90))) >= 0x1E)) {
-            func_800ED8C0((Unknown800ED8C0 *) &local.spF8, value80137908Get());
+            effectSpawnKind26((Unknown800ED8C0 *) &local.spF8, value80137908Get());
             (*(s32 *)((u8 *)(camera) + 0x90)) = (s32) (*(s32 *)((u8 *)(camera) + 0x94));
             (*(f32 *)((u8 *)(camera) + 0x98)) = local.spF8;
             (*(f32 *)((u8 *)(camera) + 0x9C)) = local.spFC;
@@ -470,7 +470,7 @@ void func_800788EC(QueryObject *arg0, s32 *arg1) {
         temp_v0 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18)));
         if ((*(s32 *)((u8 *)(temp_s0) + 8)) & temp_v0->controlFlags[4]) {
             if (gameGetCurrentState()->unk0 == 2U) {
-                var_s0 = func_800A4500(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))));
+                var_s0 = squadFindActiveUnit(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))));
             } else {
                 var_s0 = func_800A4374(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))), 2);
             }
@@ -482,7 +482,7 @@ void func_800788EC(QueryObject *arg0, s32 *arg1) {
 block_15:
         if (((*(s32 *)((u8 *)(arg0) + 0x1C)) + 0x1E) < D_801B4AA8) {
             if (gameGetCurrentState()->unk0 == 2U) {
-                var_s0 = func_800A4500(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))));
+                var_s0 = squadFindActiveUnit(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))));
             } else {
                 var_s0 = func_800A4374(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))), 0);
             }
@@ -568,7 +568,7 @@ void cameraApplyAnchorTarget(Unknown80078CF8 *record, s32 unused, Unknown80078CF
     case 2:
     case 3:
         matrixIdentity(target);
-        func_800A7744(target, record->value14, 0, record->value10, record->value0E);
+        targetSetRotationBasis(target, record->value14, 0, record->value10, record->value0E);
         break;
     case 1:
         func_800EC7A8(target, source->value04);
@@ -584,7 +584,7 @@ void cameraApplyAnchorTargetIfEnabled(Unknown80078CF8 *record, s32 unused, s32 e
         case 2:
         case 3:
             matrixIdentity(target);
-            func_800A7744(target, record->value14, 0, record->value10, record->value0E);
+            targetSetRotationBasis(target, record->value14, 0, record->value10, record->value0E);
             break;
         case 1:
             func_800EC7A8(target, source->value04);
@@ -597,7 +597,7 @@ INCLUDE_ASM("span_1000", func_80078E2C);
 #include "game/mapped_data.h"
 #include "span_1000/code_80078e30.h"
 
-void func_80078E30(s32 threadId, s32 priority, u8 mode, u8 retraceCount, s32 bufferCount) {
+void videoSchedulerStart(s32 threadId, s32 priority, u8 mode, u8 retraceCount, s32 bufferCount) {
     OSThread *thread;
 
     osCreateMesgQueue((OSMesgQueue *)D_8014E0D0, (void **) (D_8014E0D0 + 0x18), 8);

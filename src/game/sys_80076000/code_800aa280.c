@@ -28,7 +28,7 @@
 /* extern */
 
 /* Emits two display-list commands when the display-list state is ready. */
-void func_800AA280(s32 arg0, s32 arg1, s32 arg2) {
+void frameEmitTriangleMain(s32 arg0, s32 arg1, s32 arg2) {
     Gfx *temp_a0;
     FrameState *temp_v0;
     Gfx *temp_v1;
@@ -60,7 +60,7 @@ void func_800AA280(s32 arg0, s32 arg1, s32 arg2) {
 /* extern */
 
 /* Emits two display-list commands through the secondary display-list pointer when ready. */
-void func_800AA328(s32 arg0, s32 arg1, s32 arg2) {
+void frameEmitTriangleOverlay(s32 arg0, s32 arg1, s32 arg2) {
     Gfx *temp_a0;
     FrameState *temp_v0;
     Gfx *temp_v1;

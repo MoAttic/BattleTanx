@@ -6,7 +6,7 @@
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
-void func_800A30A8(void)
+void playerOrderShuffle(void)
 {
     D_801260A0[0] = randomNext() & 3;
     do {
@@ -123,7 +123,7 @@ void func_800A31C0(void *arg0, void *arg1) {
     temp_a0 = (*(s32 *)((u8 *)(arg1) + 0x14));
     (*(s32 *)((u8 *)(arg0) + 0xC)) = temp_a0;
     temp_v0_2 = tableEntry72Get(temp_a0);
-    func_8007C770(temp_v0_2 + 0x18, temp_s0);
+    gameSettingsMerge(temp_v0_2 + 0x18, temp_s0);
     (*(s32 *)((u8 *)(arg0) + 0x10)) = 1;
     if (value80137900Get() != 0) {
         (*(s32 *)((u8 *)(arg0) + 0x148)) = 0;

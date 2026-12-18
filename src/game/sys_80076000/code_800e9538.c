@@ -4,7 +4,7 @@
 #include "span_1000/code_800e9538.h"
 f32 aiScoreUnitCheck2D40(struct ResetState *context)
 {
-    if (func_800E2D40(context->unit)) {
+    if (unitIsWithinStatusRange(context->unit)) {
         return 1.0f;
     }
     return 0.0f;
@@ -21,5 +21,5 @@ INCLUDE_DATA("span_1000", D_800748AC);
 #include "game/ai_commands.h"
 
 f32 aiScoreUnitCheck2D40Inverted(struct ResetState *context) {
-    return func_800E2D40(context->unit) ? 0.0f : D_80074888;
+    return unitIsWithinStatusRange(context->unit) ? 0.0f : D_80074888;
 }

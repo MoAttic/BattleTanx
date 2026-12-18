@@ -12,7 +12,7 @@
 #include "game/offset_effect.h"
 
 s32 func_800EDB20(void *source, u32 indexX, u32 yz) {
-    OffsetEffect *effect = func_8008AD10(1, 39, 64);
+    OffsetEffect *effect = effectAllocate(1, 39, 64);
     Vec3f *position = source;
     s16 y = yz >> 16;
 

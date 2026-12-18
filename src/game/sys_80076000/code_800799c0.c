@@ -19,7 +19,7 @@ void soundSetVolume(s32 id, s16 volume) {
     s16 scaled = (volume * D_80125774) / 32767;
     if (id != -1) {
         soundPlayerSelectSlot(D_80150380, id);
-        func_8011CBB0(D_80150380, scaled);
+        soundPostVolume(D_80150380, scaled);
     }
 }
 

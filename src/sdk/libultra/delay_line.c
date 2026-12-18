@@ -157,7 +157,7 @@ void *func_80120C24(void *delay, DelayTap *tap, s32 destination, s32 count, void
         return func_80120A98(delay, base - tap->output * 2, destination, count, commands);
     }
     length = tap->output - tap->input;
-    ratio = 1.0 - (s32)(func_801207B0(tap, count) / length * 32768.0f) / 32768.0f;
+    ratio = 1.0 - (s32)(audioLfoStep(tap, count) / length * 32768.0f) / 32768.0f;
     samples = tap->resampler->fraction + ratio * count;
     consumed = (s32)samples;
     tap->resampler->fraction = samples - consumed;

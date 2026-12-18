@@ -8,7 +8,7 @@ typedef struct Record8011B59CA {
     ListNode *value08;
 } Record8011B59CA;
 
-void func_8011B59C(void *arg0) {
+void eventListFlush(void *arg0) {
     Record8011B59CA *arg0Record = arg0;
     ListNode *previous;
     s32 mask;

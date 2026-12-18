@@ -56,7 +56,7 @@ INCLUDE_ASM("span_1000", historyTruncate);
 
 #include "shared/bt_span_1000_code_800d1ad0.h"
 
-s32 func_800DE1B4(U16HistoryQueue *queue, u16 value) {
+s32 historyQueuePush(U16HistoryQueue *queue, u16 value) {
     u16 index;
     if (queue->count < queue->capacity) {
         if (queue->count + queue->historyCount == queue->capacity) {
@@ -73,7 +73,7 @@ s32 func_800DE1B4(U16HistoryQueue *queue, u16 value) {
     return 0;
 }
 
-u16 func_800DE280(U16HistoryQueue *queue) {
+u16 historyQueuePop(U16HistoryQueue *queue) {
     u16 value;
     u16 index;
     u16 next;
@@ -91,8 +91,8 @@ u16 func_800DE280(U16HistoryQueue *queue) {
 
 #include "shared/bt_navigation_mesh.h"
 
-s32 func_800DE2FC(struct PolygonPoint *point, u16 id) {
-    struct Triangle { MeshCorner corners[3]; } *cell = (struct Triangle *)func_800E09B0(id);
+s32 meshPointInCell(struct PolygonPoint *point, u16 id) {
+    struct Triangle { MeshCorner corners[3]; } *cell = (struct Triangle *)meshTrianglesForCell(id);
     struct PolygonPoint *vertices;
     s32 outside = 0;
     u16 i;
@@ -116,7 +116,7 @@ s32 func_800DE2FC(struct PolygonPoint *point, u16 id) {
 #ifdef NON_MATCHING
 s16 func_800DE3EC(U16HistoryQueue *queue, struct PolygonPoint *point) {
     historyTruncate(queue, 0);
-    func_800DE1B4(queue, (u16)D_80135838 * 3);
+    historyQueuePush(queue, (u16)D_80135838 * 3);
     func_800DE664(queue, &D_80328450, point, 0, 1);
     return historyPeekLast(queue) / 3;
 }
@@ -184,7 +184,7 @@ s32 func_800DE664(void *arg0, struct PolygonPoint *arg1, struct PolygonPoint *ar
     }
     var_s5 = var_v1 / 3;
     if (arg4 == 0) {
-        temp_v0_2 = func_800E09B0(var_s5 & 0xFFFF);
+        temp_v0_2 = meshTrianglesForCell(var_s5 & 0xFFFF);
         var_s3 = 0;
         if (temp_v0_2 == 0) {
             var_s1 = 0;
@@ -224,12 +224,12 @@ s32 func_800DE664(void *arg0, struct PolygonPoint *arg1, struct PolygonPoint *ar
             }
         }
     }
-    temp_s4 = func_800E09B0(var_s5 & 0xFFFF);
+    temp_s4 = meshTrianglesForCell(var_s5 & 0xFFFF);
     var_s1_2 = 0;
     var_s0_3 = 0 & 0xFFFF;
     do {
         var_s1_2 += 1;
-        (&sp10[0])[var_s0_3] = polygonCrossIsNegative(arg1, func_800E0A48((u32) ((MeshCorner *)temp_s4)[var_s0_3].vertex), arg2);
+        (&sp10[0])[var_s0_3] = polygonCrossIsNegative(arg1, meshVertexById((u32) ((MeshCorner *)temp_s4)[var_s0_3].vertex), arg2);
         var_s0_3 = var_s1_2 & 0xFFFF;
     } while ((u32) (var_s1_2 & 0xFFFF) < 3U);
     var_s0_4 = 0;
@@ -276,7 +276,7 @@ loop_34:
                     temp_s0_3 = temp_s0_2 & 0xFFFF;
                     temp_s1 = temp_s3 & 0xFFFF;
                     temp_s0_4 = temp_s0_3 * 3;
-                    if (polygonCrossIsNegative(arg1, func_800E0A48((u32) ((MeshCorner *)func_800E09B0(temp_s0_3))[temp_s1].vertex), arg2) != 0) {
+                    if (polygonCrossIsNegative(arg1, meshVertexById((u32) ((MeshCorner *)meshTrianglesForCell(temp_s0_3))[temp_s1].vertex), arg2) != 0) {
                         var_s0_4 = temp_s3 + temp_s0_4;
                     } else {
                         var_s0_4 = temp_s0_4 + ((temp_s1 + 2) % 3);
@@ -316,7 +316,7 @@ void bufferClearBB8(void) {
     } while (var_v1 >= 0);
 }
 
-void func_800DEC28(u8 *workspace, u16 index, s32 arg2, u16 increment)
+void counterSlotUpdate(u8 *workspace, u16 index, s32 arg2, u16 increment)
 {
     if (increment == 0) {
         workspace[index] = 0;
@@ -325,7 +325,7 @@ void func_800DEC28(u8 *workspace, u16 index, s32 arg2, u16 increment)
     }
 }
 
-void func_800DEC5C(u8 *slots, CombatUnit *skip, AiGroup *group) {
+void aiClearVisibleSlots(u8 *slots, CombatUnit *skip, AiGroup *group) {
     s32 i;
     CombatUnit *unit;
 
@@ -365,7 +365,7 @@ void func_800DED28(s32 arg0, s32 arg1, void *arg2) {
         do {
             temp_v0 = unitGetRecord((*(s16 *)((u8 *)(var_s2) + 8)));
             if ((temp_v0->visible != 0) && (temp_v0 != arg1) && !(temp_v0->flags & 4) && (unitIsState1(temp_v0) == 0)) {
-                temp_f0 = func_800E0D54(arg1 + 0x24, temp_v0->position);
+                temp_f0 = positionDistanceApprox(arg1 + 0x24, temp_v0->position);
                 if (!(D_auto_800743A0 < temp_f0)) {
                     temp_f2 = temp_f0 / D_auto_800743A4;
                     if (temp_f20 <= temp_f2) {
@@ -440,7 +440,7 @@ void func_800DEE8C(void *arg0, s32 unused1, void *arg2, s32 unused3, void *arg4,
             do {
                 temp_v0_2 = unitGetRecord(temp_v0->own.unitIds[var_s2]);
                 if ((temp_v0_2->visible != 0) && (temp_v0_2 != arg4) && !(temp_v0_2->flags & 4) && (unitIsState1(temp_v0_2) == 0)) {
-                    temp_f0 = func_800E0D54(arg4 + 0x24, temp_v0_2->position);
+                    temp_f0 = positionDistanceApprox(arg4 + 0x24, temp_v0_2->position);
                     if (!(D_auto_800743AC < temp_f0)) {
                         temp_f2 = temp_f0 / D_auto_800743B0;
                         if (temp_f20 <= temp_f2) {

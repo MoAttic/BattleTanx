@@ -1,6 +1,6 @@
 #include "game/sys_8011c210.h"
 
-void func_8011CAA0(SlotTable *player, u8 arg1) {
+void soundPostPan(SlotTable *player, u8 arg1) {
     AudioQueueEvent event;
     Slot *slots = player->slots;
 

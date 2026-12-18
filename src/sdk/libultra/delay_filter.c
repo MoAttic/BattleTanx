@@ -10,7 +10,7 @@ typedef struct {
     s32 first;
 } LowPassFilter;
 
-void *func_80120858(void *filter, s32 destination, s32 count, void *commands) {
+void *audioLowPassBuildCommands(void *filter, s32 destination, s32 count, void *commands) {
     Acmd *cmd = commands;
 
     aSetBuffer(cmd++, 0, destination, destination, count * 2);

@@ -32,9 +32,9 @@ void func_800F3490(GrenadeEffect *e, s32 *status)
     start.x = e->x;
     start.z = e->z;
     if (--e->timer == 0) {
-        func_800ED8C0(&e->x, 0x1A);
+        effectSpawnKind26(&e->x, 0x1A);
         func_800902BC(&e->x, 4);
-        func_8009F958(e, &start, 100.0f, 22.0f, e->owner);
+        effectBroadcastRadius(e, &start, 100.0f, 22.0f, e->owner);
         func_80085B4C(5, e->x, e->z);
         *status = 2;
     }
@@ -58,8 +58,8 @@ void func_800F3490(GrenadeEffect *e, s32 *status)
     end.z = next[2];
     if (func_8010874C(&start, &end, 0x10, &hit, e->ignore)) {
         dot = hit.normalX * -e->vx + hit.normalZ * -e->vz;
-        e->vx = ((dot * hit.normalX + e->vx) * 2.0f - e->vx) * (func_800F3880(0.6f) + 0.7f);
-        e->vz = ((dot * hit.normalZ + e->vz) * 2.0f - e->vz) * (func_800F3880(0.6f) + 0.7f);
+        e->vx = ((dot * hit.normalX + e->vx) * 2.0f - e->vx) * (randomFloatScaled(0.6f) + 0.7f);
+        e->vz = ((dot * hit.normalZ + e->vz) * 2.0f - e->vz) * (randomFloatScaled(0.6f) + 0.7f);
         e->vx -= e->vx * 0.6f;
         e->vz -= e->vz * 0.6f;
         e->ignore = 0;
@@ -98,5 +98,5 @@ void func_800F3770(void *arg0) {
     scene = (s32)sceneGet();
     point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
     point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
-    func_80084A74(scene, D_auto_802D5A7A, (s32)&matrix, 3, 0, point);
+    sceneDrawModelIfVisible(scene, D_auto_802D5A7A, (s32)&matrix, 3, 0, point);
 }

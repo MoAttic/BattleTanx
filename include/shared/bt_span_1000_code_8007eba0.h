@@ -5,7 +5,7 @@
 extern void *frameListsOffsetD8Get(void);
 
 
-extern s32 func_8008001C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, unsigned char arg4);
+extern s32 frameFillScreen(s32 arg0, s32 arg1, s32 arg2, s32 arg3, unsigned char arg4);
 
 
 extern u8 D_801B4C00[];

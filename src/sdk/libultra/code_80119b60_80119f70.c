@@ -12,7 +12,7 @@ struct ChainNode;
 
 
 
-/* func_80119F70 -- unlinks one allocation from a heap's in-use list and pushes it onto the free
+/* heapBlockFree -- unlinks one allocation from a heap's in-use list and pushes it onto the free
  * list. The caller hands over the payload address, so the block header is the four bytes ahead of
  * it, which is what the cartridge's `addiu $a2, $a1, -0x4` says. Every field touched is a word, so
  * the three list pointers at 0x064, 0x068 and 0x06C are pointers; the tail pointer at 0x068 is
@@ -22,7 +22,7 @@ struct ChainNode;
 
 
 
-void func_80119F70(struct Heap *heap, void *payload) {
+void heapBlockFree(struct Heap *heap, void *payload) {
     struct ChainNode *previous;
     struct ChainNode *block;
     struct ChainNode *target;

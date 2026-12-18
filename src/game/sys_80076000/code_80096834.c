@@ -30,10 +30,10 @@ INCLUDE_ASM("span_1000", controllerReadRaw);
 #endif
 #include "shared/bt_span_1000_code_80094704.h"
 #include "shared/bt_span_1000_code_800a8940.h"
-/* audioPlayerCallForwardA8EF8 -- forwards its two arguments to func_800A8EF8 with the second repeated and a zero fourth. */
+/* audioPlayerCallForwardA8EF8 -- forwards its two arguments to rumbleStart with the second repeated and a zero fourth. */
 
 void audioPlayerCallForwardA8EF8(int a, int b) {
-    func_800A8EF8(a, b, b, 0);
+    rumbleStart(a, b, b, 0);
 }
 
 #ifdef NON_MATCHING

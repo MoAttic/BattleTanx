@@ -45,7 +45,7 @@ void *func_801210BC(DelayLine *line, s32 buffer, s32 count, s32 offset, Acmd *co
             cmd = delayMix(cmd, tap->feedback, destination, source);
             cmd = func_80120910(line, input, source, count, cmd);
         }
-        if (tap->filter) cmd = func_80120858(tap->filter, destination, count, cmd);
+        if (tap->filter) cmd = audioLowPassBuildCommands(tap->filter, destination, count, cmd);
         if (!tap->resampler) cmd = func_80120910(line, output, destination, count, cmd);
         if (tap->gain) cmd = delayMix(cmd, tap->gain, destination, 0x800);
         previous = line->cursor + tap->output * 2;

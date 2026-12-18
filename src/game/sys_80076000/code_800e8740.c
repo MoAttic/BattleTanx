@@ -60,11 +60,11 @@ static inline f32 visibleScore(AiUnitContext *context, const f32 *weight) {
     return score;
 }
 
-f32 func_800E87A0(AiUnitContext *context) {
+f32 aiScoreVisibleA(AiUnitContext *context) {
     return visibleScore(context, &D_800747C4);
 }
 
-f32 func_800E885C(AiUnitContext *context) {
+f32 aiScoreVisibleBInverse(AiUnitContext *context) {
     f32 score = visibleScore(context, &D_800747C8);
     f32 result = 0.0f;
 
@@ -74,7 +74,7 @@ f32 func_800E885C(AiUnitContext *context) {
     return result;
 }
 
-f32 func_800E8934(void *arg0) {
+f32 aiScoreEnemyUnitsNearby(void *arg0) {
     f32 var_f20;
     void *temp_v1;
     void *var_a0;
@@ -92,7 +92,7 @@ f32 func_800E8934(void *arg0) {
     }
     return var_f20;
 }
-f32 func_800E89B8(void *arg0) {
+f32 aiScorePointNodeCount(void *arg0) {
     PlayerRecord *temp_v0;
     f32 var_f20;
     s32 temp_v0_2;
@@ -118,7 +118,7 @@ f32 func_800E89B8(void *arg0) {
     }
     return var_f20;
 }
-f32 func_800E8A48(void *arg0) {
+f32 aiScorePointNodeCountInverse(void *arg0) {
     PlayerRecord *player;
     f32 score;
     f32 total;
@@ -148,7 +148,7 @@ f32 func_800E8A48(void *arg0) {
     }
     return D_auto_800747DC - total;
 }
-f32 func_800E8AE4(void *arg0) {
+f32 aiScorePointKindA(void *arg0) {
     PlayerRecord *temp_v0;
     s32 temp_v1;
     u16 temp_a0;
@@ -165,7 +165,7 @@ f32 func_800E8AE4(void *arg0) {
     }
     return 0.0f;
 }
-f32 func_800E8B6C(void *arg0) {
+f32 aiScorePointKindAInverse(void *arg0) {
     PlayerRecord *temp_v0;
     f32 var_f2;
     s32 temp_v1;
@@ -190,7 +190,7 @@ f32 func_800E8B6C(void *arg0) {
     }
     return D_auto_800747F0 - var_f2;
 }
-f32 func_800E8BFC(void *arg0) {
+f32 aiScorePointKindB(void *arg0) {
     PlayerRecord *temp_v0;
     s32 temp_v1;
     u16 temp_a0;
@@ -207,7 +207,7 @@ f32 func_800E8BFC(void *arg0) {
     }
     return 0.0f;
 }
-f32 func_800E8C84(void *arg0) {
+f32 aiScorePointKindBInverse(void *arg0) {
     PlayerRecord *temp_v0;
     f32 var_f2;
     s32 temp_v1;

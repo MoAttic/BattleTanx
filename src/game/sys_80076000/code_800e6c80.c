@@ -5,7 +5,7 @@
 #include "span_1000/code_800e9538.h"
 
 s32 aiOpRunUnitRoutine(struct ResetState *arg0) {
-    func_800E5F30(arg0->unit);
+    aiUnitRunPathStep(arg0->unit);
     return -1;
 }
 

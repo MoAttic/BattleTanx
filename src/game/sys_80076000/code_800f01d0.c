@@ -9,7 +9,7 @@
 
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
-void func_800F01D0(EffectKind21 *effect)
+void effectSwapObjectModel(EffectKind21 *effect)
 {
     SceneObject *object = &sceneGet()->objects[effect->slot];
     if (object->alternateModel != -1) {
@@ -21,7 +21,7 @@ void func_800F01D0(EffectKind21 *effect)
 
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
-void func_800F0234(EffectKind21 *effect)
+void effectClearObjectFlags(EffectKind21 *effect)
 {
     SceneObject *object;
     u8 flags;
@@ -44,14 +44,14 @@ void func_800F0294(EffectKind21 *effect) {
 
     if (effect->flags & 4) {
         matrix.value00[16] = 0;
-        func_800A7744(matrix.value00, *(s32 *)&effect->x, 0, *(s32 *)&effect->z, effect->angle);
+        targetSetRotationBasis(matrix.value00, *(s32 *)&effect->x, 0, *(s32 *)&effect->z, effect->angle);
         matrixScaleRows((f32 (*)[4])matrix.value00, D_auto_80074C78,
                       (17 - effect->count) / D_80074C74, D_auto_80074C78);
         scene = sceneGet();
         slot = effect->slot;
         object = &scene->objects[slot];
         flags = object->flags & 15;
-        func_80084A74((s32)scene, effect->model, (s32)matrix.value00, 3,
+        sceneDrawModelIfVisible((s32)scene, effect->model, (s32)matrix.value00, 3,
                       flags, &effect->z);
     }
 }
@@ -98,7 +98,7 @@ void func_800F03B4(void *arg0, s32 *arg1) {
         local.sp34 = 0;
         local.sp30 = (*(f32 *)((u8 *)(arg0) + 0x14));
         local.sp38 = (*(f32 *)((u8 *)(arg0) + 0x10));
-        func_800ED8C0((Unknown800ED8C0 *) &local.sp30, 7);
+        effectSpawnKind26((Unknown800ED8C0 *) &local.sp30, 7);
     }
     temp_v0 = (u16) (*(s16 *)((u8 *)(arg0) + 0x32)) + 1;
     (*(s16 *)((u8 *)(arg0) + 0x32)) = temp_v0;
@@ -136,7 +136,7 @@ s32 func_800F05F4(f32 x, f32 y, s32 slot, u16 id, s32 minX, s32 maxX, s32 minY, 
     Unknown800F05F4Part2 *effect;
     Unknown800F05F4Part1 *session;
 
-    effect = func_8008AD10(0, 0x21, 0x38);
+    effect = effectAllocate(0, 0x21, 0x38);
     if (effect == 0) {
         return -1;
     }

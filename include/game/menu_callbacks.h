@@ -12,12 +12,12 @@ extern u8 *D_auto_801B4AA4, *D_auto_80327618, *D_auto_8032761C;
 extern s32 D_auto_80327610, D_auto_80327674, D_auto_803276CC;
 extern u8 D_auto_B02E2CD0;
 
-void func_800C5B90(void);
+void screenLoadImage7(void);
 void func_800CAA04(s32);
-void func_800CC470(void);
-void func_800CE4B0(void);
+void screenLoadImage3(void);
+void screenLoadImage8(void);
 void func_800CE554(void);
-void func_800D44CC(void);
-void func_800D9080(void);
+void screenLoadImage5(void);
+void screenLoadImage9(void);
 
 #endif

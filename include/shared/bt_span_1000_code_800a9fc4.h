@@ -13,9 +13,9 @@ typedef struct TextureTable {
     void *images;
 } TextureTable;
 typedef FrameState RenderFrame;
-void *func_800AB520(u32 table, u16 index);
+void *tableLookupClamped(u32 table, u16 index);
 TextureInfo *textureTableGetInfo(s32 table);
-void *func_800AB614(u32 table, u16 index);
+void *textureTableLookupStub(u32 table, u16 index);
 
 
 
@@ -31,10 +31,10 @@ extern void noopStub800ABFA0(void);
 
 
 
-extern void func_800AA328(s32 arg0, s32 arg1, s32 arg2);
+extern void frameEmitTriangleOverlay(s32 arg0, s32 arg1, s32 arg2);
 
 
-extern void func_800AA280(s32 arg0, s32 arg1, s32 arg2);
+extern void frameEmitTriangleMain(s32 arg0, s32 arg1, s32 arg2);
 
 
 extern void noopStub800AB200(void);

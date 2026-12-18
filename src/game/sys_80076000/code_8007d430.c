@@ -50,7 +50,7 @@ loop_1:
         (*(void **)((u8 *)(slot) + 8)) = (void *) ((u8 *)&D_auto_8031B1F0 + (index * 0x6000));
         (*(void **)((u8 *)(slot) + 0xC)) = (void *) ((u8 *)&D_auto_8030A7F0 + ((u32) index << 0xA));
         (*(void **)((u8 *)(slot) + 0x14)) = (void *) ((u8 *)&D_auto_802F27F0 + (index * 0xC000));
-        func_80114828((*(void **)((u8 *)(slot) + 0x14)));
+        matrixBuildPacked((*(void **)((u8 *)(slot) + 0x14)));
         index += 1;
         goto loop_1;
     }

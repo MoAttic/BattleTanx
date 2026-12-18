@@ -3,7 +3,7 @@
 
 #include "sdk/filter_taps.h"
 
-f32 func_801207B0(void *tap, s32 count);
+f32 audioLfoStep(void *tap, s32 count);
 
 typedef struct DelayResampler {
     u8 reserved00[0x14];
@@ -35,7 +35,7 @@ typedef struct DelayLine {
     s32 (*setParameter)(struct DelayLine *, s32, s32 *);
 } DelayLine;
 
-void *func_80120858(void *filter, s32 destination, s32 count, void *commands);
+void *audioLowPassBuildCommands(void *filter, s32 destination, s32 count, void *commands);
 void *func_80120910(void *line, u32 address, s32 source, s32 count, void *commands);
 void *func_80120A98(void *line, u32 address, s32 destination, s32 count, void *commands);
 void *func_80120C24(void *line, DelayTap *tap, s32 destination, s32 count, void *commands);

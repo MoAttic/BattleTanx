@@ -12,7 +12,7 @@
  * is unrolled by the compiler, which is why i is compared against the literals
  * 0, 1, 2 and 3 held in registers.
  */
-void func_801147A0(float (*m)[4]) {
+void matrixSetIdentityFloat(float (*m)[4]) {
     int i;
     int j;
     for (i = 0; i < 4; i++) {
@@ -33,10 +33,10 @@ void func_801147A0(float (*m)[4]) {
 
 
 
-void func_80114828(void *arg) {
+void matrixBuildPacked(void *arg) {
     float m[4][4];
 
-    func_801147A0(m);
+    matrixSetIdentityFloat(m);
     matrixPackFixed(m, arg);
 }
 

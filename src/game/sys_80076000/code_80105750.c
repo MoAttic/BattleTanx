@@ -2,7 +2,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-void func_80105750(void **displayList, char *text) {
+void textDrawDigitAware(void **displayList, char *text) {
     u8 ch;
     while ((ch = *text++) != 0) {
         if ((u32)(ch - '0') < 10) {
@@ -48,7 +48,7 @@ INCLUDE_ASM("span_1000", func_801057DC);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_8010595C(s32 ctx, s64 total) {
+void textDrawTimeReversed(s32 ctx, s64 total) {
     char secondsText[8];
     u8 text[0x10];
     s32 seconds;

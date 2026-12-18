@@ -42,13 +42,13 @@ INCLUDE_ASM("span_1000", func_8011C320);
 
               /* size 0x0 */
 
-void func_8011C39C(void) {
+void slotHandlerEmptyA(void) {
 
 }
 
               /* size 0x0 */
 
-void func_8011C3A4(void) {
+void slotHandlerEmptyB(void) {
 
 }
 
@@ -131,12 +131,12 @@ void func_8011C3AC(void *arg0) {
                     local.spD0 = (*(f32 *)((u8 *)(temp_s5) + 0x24));
                     temp_s0 = attack->attackTime;
                     local.spD7 = var_t0;
-                    func_8011DA00(((ALSndPlayer *)arg0)->drvr, temp_s5, (s32)sound->wavetable);
+                    audioVoicePostType14(((ALSndPlayer *)arg0)->drvr, temp_s5, (s32)sound->wavetable);
                     (*(s32 *)((u8 *)(temp_s5) + 0x28)) = 1;
-                    func_8011D830(((ALSndPlayer *)arg0)->drvr, temp_s5, local.spD7);
+                    audioVoicePostType12(((ALSndPlayer *)arg0)->drvr, temp_s5, local.spD7);
                     audioScheduleVolume(((ALSndPlayer *)arg0)->drvr, temp_s5, local.spBA, temp_s0);
-                    func_8011D8C0(((ALSndPlayer *)arg0)->drvr, temp_s5, local.spD0);
-                    func_8011D790(((ALSndPlayer *)arg0)->drvr, temp_s5, (*(u8 *)((u8 *)(temp_s5) + 0x2F)));
+                    audioVoicePostPitch(((ALSndPlayer *)arg0)->drvr, temp_s5, local.spD0);
+                    audioVoicePostType16(((ALSndPlayer *)arg0)->drvr, temp_s5, (*(u8 *)((u8 *)(temp_s5) + 0x2F)));
                     local.spC0 = 6;
                     local.spC4 = temp_s5;
                     temp_f0 = (f64) ((f32) sound->envelope->attackTime / (*(f32 *)((u8 *)(temp_s5) + 0x24)));
@@ -163,8 +163,8 @@ void func_8011C3AC(void *arg0) {
                         audioPostEvent(temp_s7, &local.spC0, var_a3);
                         (*(s32 *)((u8 *)(temp_s5) + 0x28)) = 2;
                     } else {
-                        func_8011DB80(((ALSndPlayer *)arg0)->drvr, temp_s5);
-                        func_8011D6E0(((ALSndPlayer *)arg0)->drvr, temp_s5);
+                        audioVoicePostType15(((ALSndPlayer *)arg0)->drvr, temp_s5);
+                        audioVoiceRelease(((ALSndPlayer *)arg0)->drvr, temp_s5);
                         local.sp4C = var_s4;
                         func_8011C320((ListNode *)temp_s7, temp_s5);
 block_45:
@@ -184,7 +184,7 @@ block_45:
                     if (var_v1_2 < 0x7F) {
                         var_t0_2 = var_v1_2 & 0xFF;
                     }
-                    func_8011D830(((ALSndPlayer *)arg0)->drvr, temp_s5, var_t0_2 & 0xFF);
+                    audioVoicePostType12(((ALSndPlayer *)arg0)->drvr, temp_s5, var_t0_2 & 0xFF);
                 }
                 break;
             case 4:
@@ -194,14 +194,14 @@ block_45:
                     (*(f32 *)((u8 *)(temp_s5) + 0x24)) = (f32) D_auto_80075D98;
                 }
                 if ((*(s32 *)((u8 *)(temp_s5) + 0x28)) == 1) {
-                    func_8011D8C0(((ALSndPlayer *)arg0)->drvr, temp_s5, (*(f32 *)((u8 *)(temp_s5) + 0x24)));
+                    audioVoicePostPitch(((ALSndPlayer *)arg0)->drvr, temp_s5, (*(f32 *)((u8 *)(temp_s5) + 0x24)));
                 }
                 break;
             case 8:
                 temp_t9 = (*(u8 *)((u8 *)(var_s4) + 8));
                 (*(u8 *)((u8 *)(temp_s5) + 0x2F)) = temp_t9;
                 if ((*(s32 *)((u8 *)(temp_s5) + 0x28)) == 1) {
-                    func_8011D790(((ALSndPlayer *)arg0)->drvr, temp_s5, temp_t9 & 0xFF);
+                    audioVoicePostType16(((ALSndPlayer *)arg0)->drvr, temp_s5, temp_t9 & 0xFF);
                 }
                 break;
             case 3:
@@ -227,14 +227,14 @@ block_45:
                 }
                 break;
             case 7:
-                func_8011DB80(((ALSndPlayer *)arg0)->drvr, temp_s5);
-                func_8011D6E0(((ALSndPlayer *)arg0)->drvr, temp_s5);
+                audioVoicePostType15(((ALSndPlayer *)arg0)->drvr, temp_s5);
+                audioVoiceRelease(((ALSndPlayer *)arg0)->drvr, temp_s5);
                 local.sp4C = var_s4;
                 func_8011C320((ListNode *)temp_s7, temp_s5);
                 goto block_45;
             }
         }
-        temp_v0 = func_8011B730(temp_s7, var_s4);
+        temp_v0 = eventListNext(temp_s7, var_s4);
         (*(s32 *)((u8 *)(arg0) + 0x4C)) = temp_v0;
     } while (temp_v0 == 0);
     (*(s32 *)((u8 *)(arg0) + 0x50)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x50)) + temp_v0);
@@ -270,15 +270,15 @@ void soundPlayerInit(void *arg0, void *arg1) {
     temp_a0 = arg0 + 0x14;
     temp_a1 = audioHeapAllocate(0, 0, (*(s32 *)((u8 *)(arg1) + 8)), 1, (*(s32 *)((u8 *)(arg1) + 4)) * 0x1C);
     local.sp28 = temp_a0;
-    func_8011B7BC(temp_a0, temp_a1, (*(s32 *)((u8 *)(arg1) + 4)));
+    eventPoolInit(temp_a0, temp_a1, (*(s32 *)((u8 *)(arg1) + 4)));
     (*(s32 *)((u8 *)(arg0) + 0)) = 0;
     (*(s32 **)((u8 *)(arg0) + 8)) = &func_8011C3AC;
     (*(void **)((u8 *)(arg0) + 4)) = arg0;
     ((ALSndPlayer *)arg0)->drvr = (s32) audioSynthDriver;
-    func_8011D450(audioSynthDriver, arg0);
+    listPushFrontMasked(audioSynthDriver, arg0);
     local.sp34 = 5;
     audioPostEvent(temp_a0, &local.sp34, (*(s32 *)((u8 *)(arg0) + 0x48)));
-    (*(s32 *)((u8 *)(arg0) + 0x4C)) = func_8011B730(local.sp28, arg0 + 0x28);
+    (*(s32 *)((u8 *)(arg0) + 0x4C)) = eventListNext(local.sp28, arg0 + 0x28);
 }
 #else
 INCLUDE_ASM("span_1000", func_8011C3AC);

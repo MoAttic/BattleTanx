@@ -28,12 +28,12 @@ void func_800E4820(u16 slot)
         }
         if (unit->value98 == 0) {
             if (unit->valueCC != 0 && unit->valueD4 == 16) {
-                func_800E9894(&query, id);
-                func_800EA1FC(&query, 0);
+                aiScoreContextInit(&query, id);
+                aiQueueRunUntil(&query, 0);
             }
         } else if (unit->valueCC != 0 && unit->valueD4 != 16) {
-            func_800E9894(&query, id);
-            func_800EA1FC(&query, 0);
+            aiScoreContextInit(&query, id);
+            aiQueueRunUntil(&query, 0);
             callbackStackPush(query.value10, 16);
         }
     }
@@ -41,7 +41,7 @@ void func_800E4820(u16 slot)
 #include "game/mapped_calls.h"
 #include "shared/bt_ai_team.h"
 
-void func_800E493C(s32 index) {
+void aiDispatchUnitsForTeam(s32 index) {
     AiTeam *team = &D_8033A980[(u16)index];
     CombatUnit *unit;
     s16 id;
@@ -52,7 +52,7 @@ void func_800E493C(s32 index) {
             id = team->own.unitIds[i];
             unit = unitGetRecord(id);
             if (unit->visible && unit->value350 == 2) {
-                func_800EA828((s32)team, unit, index, id);
+                aiRunOpWithTargetMode2((s32)team, unit, index, id);
             }
         }
     }
@@ -104,18 +104,18 @@ void func_800E4AA4(void) {
             }
             if (!unit->value98) {
                 if (unit->callbackQueue && unit->firstAction == 16) {
-                    func_800E9894(&context, id);
-                    func_800EA1FC(&context, 0);
+                    aiScoreContextInit(&context, id);
+                    aiQueueRunUntil(&context, 0);
                 }
             } else if (unit->callbackQueue && unit->firstAction != 16) {
-                func_800E9894(&context, id);
-                func_800EA1FC(&context, 0);
+                aiScoreContextInit(&context, id);
+                aiQueueRunUntil(&context, 0);
                 callbackStackPush(context.value10, 16);
             }
         }
         if (D_8033AAC8[i]) {
             D_8033AAC8[i] = 0;
-            func_800EA89C(i);
+            aiRunOpForPlayer(i);
         }
     }
     for (i = 0; i < D_auto_80135894; i++) {
@@ -128,7 +128,7 @@ void func_800E4AA4(void) {
                 memberId = team->own.unitIds[slot];
                 member = unitGetRecord(memberId);
                 if (member->visible && member->value350 == 2) {
-                    func_800EA828((s32)team, member, i, memberId);
+                    aiRunOpWithTargetMode2((s32)team, member, i, memberId);
                 }
             }
         }
@@ -143,7 +143,7 @@ void fieldsClearFive(Unknown800E4D2C *fields)
     fields->value50 = 0;
 }
 
-void func_800E4D44(Unknown800E4D44 *lists, s16 id)
+void aiListsAppendPlayerUnits(Unknown800E4D44 *lists, s16 id)
 {
     s16 linkedId;
     s16 *linkedIds;
@@ -221,7 +221,7 @@ void func_800E4DF8(void) {
     for (i = 0; i < playerGetCount(); i++) {
         D_8033AAC8[i] = 1;
     }
-    D_80135890 = func_800E66BC(D_auto_80135894, D_8033A980);
+    D_80135890 = aiSpawnEffectKind0B(D_auto_80135894, D_8033A980);
 }
 #else
 INCLUDE_ASM("span_1000", func_800E4DF8);
@@ -247,7 +247,7 @@ s32 levelHasAlternateStart(s32 index)
 void noopStub800E51B8(void) {
 }
 
-void func_800E51C0(void)
+void cameraAnchorFollowSelected(void)
 {
     PlayerRecord *player = playerGetRecord(0);
     void *own;

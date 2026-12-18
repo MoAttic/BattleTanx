@@ -181,7 +181,7 @@ s32 func_8009FEE0(Unknown800A75EC *entity, s32 a, s32 b, u16 angle) {
         return -1;
     }
 
-    func_80109268(&box, (s32)x.value, (s32)z.value, -radius, radius, -back, front, angle);
+    areaBoxInit(&box, (s32)x.value, (s32)z.value, -radius, radius, -back, front, angle);
     func_80107A14(&box, 16, hits, &count);
     if (count && (count != 1 || hits[0] != unit->effect)) {
         return -1;
@@ -201,7 +201,7 @@ INCLUDE_ASM("span_1000", func_8009FEE0);
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 
-s32 func_800A0134(Unknown800A75EC *entity)
+s32 entityFindReachablePoint(Unknown800A75EC *entity)
 {
     void *session = sceneGet();
     s32 i;
@@ -236,13 +236,13 @@ s32 func_800A0218(CombatUnit *unit) {
     z = unit->position[2];
     switch (unit->kind) {
         case 0:
-            func_80109268(&box, x, z, -35, 35, -73, 81, heading);
+            areaBoxInit(&box, x, z, -35, 35, -73, 81, heading);
             break;
         case 1:
-            func_80109268(&box, x, z, -26, 26, -38, 26, heading);
+            areaBoxInit(&box, x, z, -26, 26, -38, 26, heading);
             break;
         case 2:
-            func_80109268(&box, x, z, -60, 60, -75, 81, heading);
+            areaBoxInit(&box, x, z, -60, 60, -75, 81, heading);
             break;
     }
     func_80107A14(&box, 0x10, hits, &count);

@@ -60,7 +60,7 @@ f32 aiScoreConstant7724(void) {
 }
 
 void aiScoreCallF3880(void) {
-    func_800F3880(D_80074720);
+    randomFloatScaled(D_80074720);
 }
 
 #include "game/sys_80076000.h"
@@ -348,7 +348,7 @@ f32 func_800E7CA8(void) {
     return total + bonus;
 }
 
-f32 func_800E7DD4(void) {
+f32 scorePlayer0Points(void) {
     PlayerRecord *player;
     PlayerLinks *links;
     ScoreLink *node;
@@ -368,7 +368,7 @@ f32 func_800E7DD4(void) {
     return score;
 }
 
-f32 func_800E7E50(void) {
+f32 scorePlayer1Points(void) {
     PlayerRecord *player;
     PlayerLinks *links;
     ScoreLink *node;
@@ -389,7 +389,7 @@ f32 func_800E7E50(void) {
     return score;
 }
 
-f32 func_800E7ED4(void) {
+f32 scorePlayer2Points(void) {
     PlayerRecord *player;
     PlayerLinks *links;
     ScoreLink *node;
@@ -410,7 +410,7 @@ f32 func_800E7ED4(void) {
     return score;
 }
 
-f32 func_800E7F58(void) {
+f32 scorePlayer3Points(void) {
     PlayerRecord *player;
     PlayerLinks *links;
     ScoreLink *node;
@@ -431,7 +431,7 @@ f32 func_800E7F58(void) {
     return score;
 }
 
-f32 func_800E7FDC(void) {
+f32 scoreTeam0HasVisibleHit(void) {
     PlayerRecord *player;
     CombatUnit *unit;
     u16 i;
@@ -453,7 +453,7 @@ f32 func_800E7FDC(void) {
     return score;
 }
 
-f32 func_800E808C(void) {
+f32 scoreTeam1HasVisibleHit(void) {
     PlayerRecord *player;
     CombatUnit *unit;
     u16 i;
@@ -475,7 +475,7 @@ f32 func_800E808C(void) {
     return score;
 }
 
-f32 func_800E8148(void) {
+f32 scoreTeam2HasVisibleHit(void) {
     PlayerRecord *player;
     CombatUnit *unit;
     u16 i;
@@ -497,7 +497,7 @@ f32 func_800E8148(void) {
     return score;
 }
 
-f32 func_800E8204(void) {
+f32 scoreTeam3HasVisibleHit(void) {
     PlayerRecord *player;
     CombatUnit *unit;
     u16 i;
@@ -560,7 +560,7 @@ f32 aiScoreObjectiveMatchesId(AiUnitContext *context, u16 id) {
     return score;
 }
 
-f32 func_800E83A4(AiUnitContext *context) {
+f32 aiScoreEntity0(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
 
@@ -575,7 +575,7 @@ f32 func_800E83A4(AiUnitContext *context) {
     return 0.0f;
 }
 
-f32 func_800E83F8(AiUnitContext *context) {
+f32 aiScoreEntity1(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
 
@@ -590,7 +590,7 @@ f32 func_800E83F8(AiUnitContext *context) {
     return 0.0f;
 }
 
-f32 func_800E8450(AiUnitContext *context) {
+f32 aiScoreEntity2(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
 
@@ -605,7 +605,7 @@ f32 func_800E8450(AiUnitContext *context) {
     return 0.0f;
 }
 
-f32 func_800E84A8(AiUnitContext *context) {
+f32 aiScoreEntity3(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
 
@@ -620,7 +620,7 @@ f32 func_800E84A8(AiUnitContext *context) {
     return 0.0f;
 }
 
-f32 func_800E8500(AiUnitContext *context) {
+f32 aiScoreNotEntity0(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
     f32 score;
@@ -638,7 +638,7 @@ done:
     return D_auto_80074790 - score;
 }
 
-f32 func_800E855C(AiUnitContext *context) {
+f32 aiScoreNotEntity1(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
     f32 score;
@@ -656,7 +656,7 @@ done:
     return D_auto_80074798 - score;
 }
 
-f32 func_800E85BC(AiUnitContext *context) {
+f32 aiScoreNotEntity2(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
     f32 score;
@@ -674,7 +674,7 @@ done:
     return D_auto_800747A0 - score;
 }
 
-f32 func_800E861C(AiUnitContext *context) {
+f32 aiScoreNotEntity3(AiUnitContext *context) {
     AiGroup *group = &context->team->own;
     u16 i;
     f32 score;

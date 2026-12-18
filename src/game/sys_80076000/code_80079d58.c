@@ -7,7 +7,7 @@
 s32 musicStop(void)
 {
     sequenceSetVolume(D_80150350, 0);
-    func_8011B9E0(D_80150350);
+    audioPostEventType11(D_80150350);
     D_80125710 = -1;
     return -1;
 }

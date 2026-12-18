@@ -42,7 +42,7 @@
            /* extern */
 const f32 D_80074428 = 2.0f;
 
-void func_800E0B00(s32 arg0, struct PolygonPoint *arg1) {
+void meshEdgeMidpointPoint(s32 arg0, struct PolygonPoint *arg1) {
     u16 sp10;
     u16 sp12;
     struct PolygonPoint *var_a1;
@@ -82,7 +82,7 @@ INCLUDE_RODATA("span_1000", D_800744B8);
 INCLUDE_DATA("span_1000", D_800744C8);
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800e0b00.h"
-f32 func_800E0BC4(f32 *offset)
+f32 vectorLengthApprox(f32 *offset)
 {
     f32 z;
     f32 x;
@@ -104,7 +104,7 @@ f32 vec2Length(f32 *offset) {
     return sqrtf(offset[1] * offset[1] + offset[0] * offset[0]);
 }
 #include "game/sys_80076000.h"
-f32 func_800E0C8C(f32 *a, f32 *b) {
+f32 pointDistanceApprox(f32 *a, f32 *b) {
     f32 offset[2];
     f32 dz;
     f32 dx;
@@ -123,7 +123,7 @@ f32 func_800E0C8C(f32 *a, f32 *b) {
 
 #include "game/mapped_data.h"
 
-f32 func_800E0D54(void *from, void *to) {
+f32 positionDistanceApprox(void *from, void *to) {
     f32 *a = from;
     f32 *b = to;
     f32 offset[2];
@@ -248,7 +248,7 @@ INCLUDE_ASM("span_1000", func_800E0EFC);
 
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
-s32 func_800E1098(struct PolygonPoint *arg0, struct PolygonPoint *arg1) {
+s32 pointsEqual(struct PolygonPoint *arg0, struct PolygonPoint *arg1) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -258,7 +258,7 @@ s32 func_800E1098(struct PolygonPoint *arg0, struct PolygonPoint *arg1) {
     return var_v0;
 }
 
-void func_800E10D0(f32 *source, f32 *target)
+void rangeSeparate(f32 *source, f32 *target)
 {
     f32 value = *source;
     if (*target < value + D_80074478) {

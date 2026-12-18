@@ -9,7 +9,7 @@ void audioVoiceMoveToLameList(s32 base, struct ListNode *entry) {
     audioLinkNode(entry, (ListNode *)&synth->pLameList);
 }
 
-void func_8011DC98(void *driver) {
+void audioReclaimLameList(void *driver) {
     AlSynth *synth = driver;
     struct ListNode *entry;
 

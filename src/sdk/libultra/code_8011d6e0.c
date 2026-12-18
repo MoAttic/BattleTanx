@@ -5,7 +5,7 @@
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 
-void func_8011D6E0(void *arg0, void *arg1) {
+void audioVoiceRelease(void *arg0, void *arg1) {
     void *temp_a0;
     void *temp_a2;
     void *temp_v0;

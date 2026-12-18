@@ -30,7 +30,7 @@ void func_80113460(f32 arg0[4][4], f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 a
     f32 temp_f30;
     f32 temp_f30_2;
 
-    func_801147A0(arg0);
+    matrixSetIdentityFloat(arg0);
     temp_f0 = arg4 - arg1;
     temp_f22 = arg5 - arg2;
     temp_f24 = arg6 - arg3;

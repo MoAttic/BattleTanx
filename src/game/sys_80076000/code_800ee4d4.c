@@ -25,7 +25,7 @@ typedef struct PulseEffect {
 } PulseEffect;
 
 s32 func_800EE4D4(void *source, u32 indexX, u32 yz) {
-    PulseEffect *effect = func_8008AD10(1, 41, 64);
+    PulseEffect *effect = effectAllocate(1, 41, 64);
     Vec3f *position = source;
     s16 y = yz >> 16;
 
@@ -117,7 +117,7 @@ void func_800EE8B4(PulseEffect *effect) {
 #else
 INCLUDE_ASM("span_1000", func_800EE8B4);
 #endif
-void func_800EEBEC(void *arg0, void *arg1, s32 unused2, void *arg3) {
+void effectCollisionHandlerA(void *arg0, void *arg1, s32 unused2, void *arg3) {
     if ((*(s32 *)((u8 *)(arg1) + 8)) == 0) {
         if (unitIsState1((*(CombatUnit **)((u8 *)(arg1) + 0xC))) != 0) {
             if ((*(f32 *)((u8 *)(arg0) + 0x24)) < 0.0f) {
@@ -145,7 +145,7 @@ typedef struct EffectResponse {
     u8 *data;
 } EffectResponse;
 
-void func_800EECA0(void *arg0, void *arg1, s32 arg2, s32 unused3, void *arg4) {
+void effectCollisionHandlerB(void *arg0, void *arg1, s32 arg2, s32 unused3, void *arg4) {
     EffectResponse *record = arg4;
     EffectContact *contact = arg1;
 
@@ -180,7 +180,7 @@ void func_800EED5C(void *data, s32 unused) {
     offset.z = D_80074BE0;
     offset.y = D_auto_80074BE4;
     matrixTransformPoint((f32 (*)[4])(owner + 0x40C), &offset, &position);
-    effect = func_8008AD10(1, 42, 64);
+    effect = effectAllocate(1, 42, 64);
     if (!effect) {
         return;
     }

@@ -8,7 +8,7 @@ typedef struct Record801207B0A {
     f32 value1C;
 } Record801207B0A;
 
-f32 func_801207B0(void *arg0, s32 arg1) {
+f32 audioLfoStep(void *arg0, s32 arg1) {
     Record801207B0A *arg0Record = arg0;
     f32 var_f2;
     f64 temp_f0;

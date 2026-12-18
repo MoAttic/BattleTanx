@@ -24,7 +24,7 @@ void audioCallbackRecordInit(Shape_func_8011E3F0 *obj) {
     obj->unk18 = 1;
 }
 
-/* func_8011E434 -- initialises one object by registering a pair of callbacks for it and then
+/* callbackSetupMixSources -- initialises one object by registering a pair of callbacks for it and then
  * clearing and filling three of its own words. The call takes the two function addresses and a
  * count of seven; afterwards the word at 0x14 is zeroed and the second and third arguments are
  * stored at 0x18 and 0x1C, in that order. Every access is a full word (lw/sw), so the object's
@@ -32,14 +32,14 @@ void audioCallbackRecordInit(Shape_func_8011E3F0 *obj) {
  */
 
 
-void func_8011E434(int *arg0, int arg1, int arg2) {
+void callbackSetupMixSources(int *arg0, int arg1, int arg2) {
     callbackRecordSetup(arg0, audioMixSources, audioBufferListAppend, 7);
     arg0[5] = 0;
     arg0[6] = arg2;
     arg0[7] = arg1;
 }
 
-/* func_8011E488 -- initialises one object by handing callbackRecordSetup the object, its two handler
+/* callbackSetupAuxPull -- initialises one object by handing callbackRecordSetup the object, its two handler
  * entry points and the count 6, then clearing the field at 0x14 and storing the two incoming
  * arguments at 0x18 and 0x1C. All three stores are sw, so the fields are words; the two handler
  * addresses are taken with %hi/%lo, so they are function pointers.
@@ -47,7 +47,7 @@ void func_8011E434(int *arg0, int arg1, int arg2) {
 
 
 
-void func_8011E488(int *arg0, int arg1, int arg2) {
+void callbackSetupAuxPull(int *arg0, int arg1, int arg2) {
     callbackRecordSetup(arg0, audioAuxPull, audioAuxAddSource, 6);
     arg0[5] = 0;
     arg0[6] = arg2;

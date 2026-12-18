@@ -23,7 +23,7 @@ void func_800F45C8(void)
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800F46C8(Unknown800F46C8 *extents, Vec3f *center, Vec3f *corners) {
+void quadCornersFromExtents(Unknown800F46C8 *extents, Vec3f *center, Vec3f *corners) {
     f32 cosine = angleCos(0);
     f32 offsetZ = extents->value28 * -angleSin(0);
     f32 halfHeight = extents->value2C;
@@ -177,20 +177,20 @@ void func_800F4794(s32 arg0) {
         local.sp34 = temp_f4_2;
         playerGetCamera(playerGetRecord(0U));
         var_s0 += 1;
-        func_8007E9C8(D_8035BC80, D_8035BCC4);
+        frameLoadProjectionOverlay(D_8035BC80, D_8035BCC4);
         matrixAppendCachedList1Alt(&local.sp78[0], 1);
         frameBeginVertexBatch();
-        func_800AB0A4(0.0f, temp_f22);
-        func_800A9FC4(local.sp28, local.sp2C, local.sp30);
-        func_800AB0A4(temp_f22, temp_f22);
-        func_800A9FC4(local.sp34, local.sp38, local.sp3C);
-        func_800AB0A4(temp_f22, 0.0f);
-        func_800A9FC4(local.sp40, local.sp44, local.sp48);
-        func_800AB0A4(0.0f, 0.0f);
-        func_800A9FC4(local.sp4C, local.sp50, local.sp54);
-        func_800A9CC4();
-        func_800AA328(0, 1, 2);
-        func_800AA328(0, 2, 3);
+        frameSetViewportScale(0.0f, temp_f22);
+        frameAddVertexXYZ(local.sp28, local.sp2C, local.sp30);
+        frameSetViewportScale(temp_f22, temp_f22);
+        frameAddVertexXYZ(local.sp34, local.sp38, local.sp3C);
+        frameSetViewportScale(temp_f22, 0.0f);
+        frameAddVertexXYZ(local.sp40, local.sp44, local.sp48);
+        frameSetViewportScale(0.0f, 0.0f);
+        frameAddVertexXYZ(local.sp4C, local.sp50, local.sp54);
+        frameEmitVertexLoadOverlay();
+        frameEmitTriangleOverlay(0, 1, 2);
+        frameEmitTriangleOverlay(0, 2, 3);
     } while (var_s0 < 2);
     var_s0_2 = 0;
     frameCallList1(&D_auto_80141058);
@@ -224,20 +224,20 @@ void func_800F4794(s32 arg0) {
         local.sp34 = temp_f4_4;
         playerGetCamera(playerGetRecord(0U));
         var_s0_2 += 1;
-        func_8007E9C8(D_8035BC80, D_8035BCC4);
+        frameLoadProjectionOverlay(D_8035BC80, D_8035BCC4);
         matrixAppendCachedList1Alt(&local.sp78[0], 1);
         frameBeginVertexBatch();
-        func_800AB0A4(0.0f, temp_f22);
-        func_800A9FC4(local.sp28, local.sp2C, local.sp30);
-        func_800AB0A4(temp_f22, temp_f22);
-        func_800A9FC4(local.sp34, local.sp38, local.sp3C);
-        func_800AB0A4(temp_f22, 0.0f);
-        func_800A9FC4(local.sp40, local.sp44, local.sp48);
-        func_800AB0A4(0.0f, 0.0f);
-        func_800A9FC4(local.sp4C, local.sp50, local.sp54);
-        func_800A9CC4();
-        func_800AA328(0, 1, 2);
-        func_800AA328(0, 2, 3);
+        frameSetViewportScale(0.0f, temp_f22);
+        frameAddVertexXYZ(local.sp28, local.sp2C, local.sp30);
+        frameSetViewportScale(temp_f22, temp_f22);
+        frameAddVertexXYZ(local.sp34, local.sp38, local.sp3C);
+        frameSetViewportScale(temp_f22, 0.0f);
+        frameAddVertexXYZ(local.sp40, local.sp44, local.sp48);
+        frameSetViewportScale(0.0f, 0.0f);
+        frameAddVertexXYZ(local.sp4C, local.sp50, local.sp54);
+        frameEmitVertexLoadOverlay();
+        frameEmitTriangleOverlay(0, 1, 2);
+        frameEmitTriangleOverlay(0, 2, 3);
     } while (var_s0_2 < 2);
 }
 
@@ -318,7 +318,7 @@ s32 func_800F4F60(u32 sourceSize, u8 *source, u32 destinationSize, u8 *destinati
         return -1;
     }
     randomFillState();
-    func_800F5178();
+    compressInitModel();
     for (i = 4096 - 60 - 1; i >= 0; i--) {
         D_auto_8035BCE0[i] = ' ';
     }

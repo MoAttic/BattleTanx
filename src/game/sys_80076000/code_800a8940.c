@@ -157,7 +157,7 @@ void flag802E17D0WaitClear(void) {
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800a8940.h"
-void func_800A8EF8(s32 slot, s32 value, s32 param, s32 period)
+void rumbleStart(s32 slot, s32 value, s32 param, s32 period)
 {
     s32 mappedSlot;
     mappedSlot = D_802DF540[slot];
@@ -183,7 +183,7 @@ void controllerMarkSlotConnected(s32 arg0) {
     }
 }
 
-void func_800A9010(void) {
+void controllerPakRefreshAll(void) {
     s32 i;
 
     osRecvMesg(D_802DF5B0, &D_802E17A0, 1);
@@ -294,7 +294,7 @@ s32 controllerFirstConnectedIndex(void)
 #include "game/sys_801121e0.h"
 #include "span_1000/code_80077930.h"
 
-s32 func_800A9484(s32 channel)
+s32 controllerPakProbe(s32 channel)
 {
     s32 status;
 
@@ -311,7 +311,7 @@ s32 func_800A9484(s32 channel)
     return status;
 }
 
-void func_800A9564(u8 *name, u8 *entry) {
+void entryNameDecode(u8 *name, u8 *entry) {
     u8 ch;
     u8 out;
 
@@ -360,7 +360,7 @@ block_5:
 #else
 INCLUDE_ASM("span_1000", func_800A95C0);
 #endif
-s32 func_800A96CC(s32 channel, s32 *fileNumber) {
+s32 controllerPakFindFile(s32 channel, s32 *fileNumber) {
     s32 status;
 
     osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
@@ -368,7 +368,7 @@ s32 func_800A96CC(s32 channel, s32 *fileNumber) {
     osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
     return status;
 }
-s32 func_800A979C(s32 channel, Unknown800A979C *state)
+s32 controllerPakFileOpA(s32 channel, Unknown800A979C *state)
 {
     s32 status;
 
@@ -379,7 +379,7 @@ s32 func_800A979C(s32 channel, Unknown800A979C *state)
     osSendMesg(D_802DF5B0, &D_802E17A0, 0);
     return status;
 }
-s32 func_800A9850(s32 channel, s32 fileNumber, s32 *page) {
+s32 controllerPakReadPageChecked(s32 channel, s32 fileNumber, s32 *page) {
     s32 status;
 
     osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
@@ -418,7 +418,7 @@ s32 func_800A9920(s32 arg0, s32 arg1, s32 *arg2) {
 #include "game/sys_801121e0.h"
 #include "span_1000/code_80077930.h"
 
-s32 func_800A9AB0(s32 channel)
+s32 controllerStatusLocked(s32 channel)
 {
     s32 status;
 
@@ -440,7 +440,7 @@ s32 pagePayloadChecksum(const u8 *page) {
     }
     return sum;
 }
-s32 func_800A9B70(s32 channel, s32 *freeBytes)
+s32 controllerPakFreeBytes(s32 channel, s32 *freeBytes)
 {
     s32 status;
 

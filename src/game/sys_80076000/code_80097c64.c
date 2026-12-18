@@ -145,7 +145,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
     } else {
         func_80085C68(13, unit->position[0], unit->position[2], 0.75f);
     }
-    func_800ED8C0((Unknown800ED8C0 *)unit->position, unit->kind == 1 ? 5 : 14);
+    effectSpawnKind26((Unknown800ED8C0 *)unit->position, unit->kind == 1 ? 5 : 14);
     if (!(unit->flags & 0x100) && !player->isAi) {
         if (unit->flags & 0x800) {
             player->value025 = 0;
@@ -183,7 +183,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
         unit->value98 = next;
     }
     unit->visible = 0;
-    func_800E445C(unit);
+    unitStopAndIdle(unit);
     if (!value80137900Get()) {
         playerGetCamera(player);
         if (unit->primary) {
@@ -199,7 +199,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
             }
         }
     }
-    if (!spawn || func_800A0400(unit->kind, unit->position, (u16)(u32)(unit->heading * D_auto_80072224),
+    if (!spawn || effectSpawnShot(unit->kind, unit->position, (u16)(u32)(unit->heading * D_auto_80072224),
                                 unit->player, unit->value4A4, unit->flags & 0x10) < 0) {
         func_80107170(unit->value4A4);
     }
@@ -252,7 +252,7 @@ s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
         damage = 1;
     }
     if (!unitIsState2(unit)) {
-        func_800A8EF8(unit->player, unitImpactStrength(damage), 6, 4);
+        rumbleStart(unit->player, unitImpactStrength(damage), 6, 4);
     }
     shield = (DamageShield *)unit->value4FC;
     if (shield && unit->shieldSerial == shield->header.serial) {
@@ -279,14 +279,14 @@ s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
     unit->value4B8 = D_801B4AA8;
     if (unit->health <= 0) {
         if (!unitIsState2(unit)) {
-            func_800A8EF8(unit->player, (u32)(unitImpactStrength(damage) * D_auto_80072230), 2, 1);
+            rumbleStart(unit->player, (u32)(unitImpactStrength(damage) * D_auto_80072230), 2, 1);
         }
         unit->health = 0;
         func_80097DD0(unit, entityId, 1);
         return 1;
     }
     if (!unitIsState2(unit)) {
-        func_800A8EF8(unit->player, unitImpactStrength(damage), 6, 4);
+        rumbleStart(unit->player, unitImpactStrength(damage), 6, 4);
     }
     return 0;
 }
@@ -599,7 +599,7 @@ block_163:
                     }
                     (*(s32 *)((u8 *)(arg0) + 0x4B4)) = (s32) D_801B4AA8;
                     if (unitIsState2(arg0) == 0) {
-                        func_800A8EF8((*(u8 *)((u8 *)(arg0) + 4)), 5, 5, 0);
+                        rumbleStart((*(u8 *)((u8 *)(arg0) + 4)), 5, 5, 0);
                     }
                 }
                 goto block_139;
@@ -722,12 +722,12 @@ block_163:
                     temp_f22 = D_auto_80072304;
                     temp_f20_3 = D_auto_80072308;
 loop_73:
-                    temp_f0_2 = func_800F3880(D_auto_8007230C) - D_auto_80072310;
+                    temp_f0_2 = randomFloatScaled(D_auto_8007230C) - D_auto_80072310;
                     local.spF4 = (-local.spEC * temp_f0_2) / temp_f20_3;
                     local.spF0 = (-local.spE8 * temp_f0_2) / temp_f20_3;
                     local.sp11C = local.spE4 + ((local.spEC * temp_f0_2) / temp_f22);
                     local.sp118 = local.spE0 + ((local.spE8 * temp_f0_2) / temp_f22);
-                    if ((func_8008D660(&local.spD0, &local.sp118, &local.spF0, var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) && (var_s0_3 == 0)) {
+                    if ((effectSpawnKind02(&local.spD0, &local.sp118, &local.spF0, var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) && (var_s0_3 == 0)) {
                         func_80085B4C(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                         (*(s32 *)((u8 *)(arg1) + 4)) = (s32) D_801B4AA8;
                         if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
@@ -743,12 +743,12 @@ loop_73:
                     local.spF4 = 0.0f;
                     local.spF0 = 0.0f;
                     temp_s1 = var_fp & 0xFFFF;
-                    func_8008D660(&local.spD0, &local.spE0, &local.spF0, temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0);
+                    effectSpawnKind02(&local.spD0, &local.spE0, &local.spF0, temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0);
                     local.spF4 = -local.spEC / D_auto_80072318;
                     local.spF0 = -local.spE8 / D_auto_80072318;
                     local.spE4 += local.spEC / D_auto_80072314;
                     local.spE0 += local.spE8 / D_auto_80072314;
-                    if (func_8008D660(&local.spD0, &local.spE0, &local.spF0, temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) {
+                    if (effectSpawnKind02(&local.spD0, &local.spE0, &local.spF0, temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) {
                         func_80085B4C(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                         (*(s32 *)((u8 *)(arg1) + 4)) = (s32) D_801B4AA8;
                         if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
@@ -760,7 +760,7 @@ loop_73:
                     local.spF0 = local.spE8 / D_auto_80072320;
                     local.spE4 -= local.spEC / D_auto_8007231C;
                     local.spE0 -= local.spE8 / D_auto_8007231C;
-                    func_8008D660(&local.spD0, &local.spE0, &local.spF0, var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0);
+                    effectSpawnKind02(&local.spD0, &local.spE0, &local.spF0, var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0);
                 }
                 goto block_139;
             case 5:
@@ -822,7 +822,7 @@ loop_73:
                 temp_v1_5 = (*(u32 *)((u8 *)(arg1) + 0));
                 switch (temp_v1_5) {
                 case 6:
-                    if (func_800F29F0(&local.sp150, var_a1 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), (*(s32 *)((u8 *)(arg0) + 0x504))) >= 0) {
+                    if (effectSpawnKind0E(&local.sp150, var_a1 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), (*(s32 *)((u8 *)(arg0) + 0x504))) >= 0) {
                         func_800796F0(0x2D, 0);
                     }
                     break;
@@ -841,7 +841,7 @@ loop_73:
                     local.sp18C = temp_f2_3;
                     local.spEC = (*(f32 *)((u8 *)(arg0) + 0x24));
                     local.spE8 = (*(f32 *)((u8 *)(arg0) + 0x2C));
-                    func_8010DED4(&local.spE8, &local.sp180, &local.sp188, (*(u8 *)((u8 *)(arg0) + 4)), 0, 0);
+                    effectSpawnKind1E(&local.spE8, &local.sp180, &local.sp188, (*(u8 *)((u8 *)(arg0) + 4)), 0, 0);
                     (*(s16 *)((u8 *)(arg0) + 0x498)) = 1;
                     goto block_139;
                 }
@@ -871,7 +871,7 @@ loop_73:
                     } else {
                         var_v0_4 = ((s32) (temp_f2_5 - D_auto_80072354) | 0x80000000) & 0xFFFF;
                     }
-                    func_8010DED4(&local.sp188, &local.sp1B0, &local.sp1B8, (*(u8 *)((u8 *)(arg0) + 4)), var_v0_4, 1);
+                    effectSpawnKind1E(&local.sp188, &local.sp1B0, &local.sp1B8, (*(u8 *)((u8 *)(arg0) + 4)), var_v0_4, 1);
                     (*(s16 *)((u8 *)(arg0) + 0x49A)) = 1;
                     goto block_139;
                 }
@@ -909,14 +909,14 @@ block_127:
                 local.sp1B4 = D_auto_8007236C;
                 local.sp1B0 = (*(f32 *)((u8 *)(arg0) + 0x24)) + temp_f20_4;
                 local.sp1B8 = (*(f32 *)((u8 *)(arg0) + 0x2C));
-                func_800ED8C0(&local.sp1B0, 0x11);
+                effectSpawnKind26(&local.sp1B0, 0x11);
                 local.sp1B0 = (*(f32 *)((u8 *)(arg0) + 0x24)) - temp_f20_4;
-                func_800ED8C0(&local.sp1B0, 0x11);
+                effectSpawnKind26(&local.sp1B0, 0x11);
                 local.sp1B8 = (*(f32 *)((u8 *)(arg0) + 0x2C)) + temp_f20_4;
                 local.sp1B0 = (*(f32 *)((u8 *)(arg0) + 0x24));
-                func_800ED8C0(&local.sp1B0, 0x11);
+                effectSpawnKind26(&local.sp1B0, 0x11);
                 local.sp1B8 = (*(f32 *)((u8 *)(arg0) + 0x2C)) - temp_f20_4;
-                func_800ED8C0(&local.sp1B0, 0x11);
+                effectSpawnKind26(&local.sp1B0, 0x11);
                 (*(s32 *)((u8 *)(arg0) + 0x4B0)) = (s32) D_801B4AA8;
                 goto block_139;
             case 15:
@@ -971,8 +971,8 @@ void func_80099A08(void *arg0) {
     if ((*(f32 *)((u8 *)(arg0) + 0x3B4)) != 0.0f) {
         temp_f20 = D_auto_80072390;
         temp_f22 = D_auto_80072394;
-        (*(f32 *)((u8 *)(arg0) + 0x3C8)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3C8)) + (func_800F3880(temp_f20) - temp_f22));
-        (*(f32 *)((u8 *)(arg0) + 0x3CC)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3CC)) + (func_800F3880(temp_f20) - temp_f22));
+        (*(f32 *)((u8 *)(arg0) + 0x3C8)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3C8)) + (randomFloatScaled(temp_f20) - temp_f22));
+        (*(f32 *)((u8 *)(arg0) + 0x3CC)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3CC)) + (randomFloatScaled(temp_f20) - temp_f22));
     }
     (*(f32 *)((u8 *)(arg0) + 0x3C8)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3C8)) + (*(f32 *)((u8 *)(arg0) + 0x3D0)));
     (*(f32 *)((u8 *)(arg0) + 0x3CC)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3CC)) + (*(f32 *)((u8 *)(arg0) + 0x3D4)));
@@ -1002,10 +1002,10 @@ void func_80099A08(void *arg0) {
     }
     (*(f32 *)((u8 *)(arg0) + 0x3CC)) = var_f0;
     temp_f20_2 = D_auto_800723A8;
-    (*(f32 *)((u8 *)(arg0) + 0x3D8)) = (f32) (func_800F3880((*(f32 *)((u8 *)(arg0) + 0x3E0))) - ((*(f32 *)((u8 *)(arg0) + 0x3E0)) / temp_f20_2));
+    (*(f32 *)((u8 *)(arg0) + 0x3D8)) = (f32) (randomFloatScaled((*(f32 *)((u8 *)(arg0) + 0x3E0))) - ((*(f32 *)((u8 *)(arg0) + 0x3E0)) / temp_f20_2));
     temp_f6_2 = (*(f32 *)((u8 *)(arg0) + 0x3E0));
     temp_f2 = (*(f32 *)((u8 *)(arg0) + 0x3E4));
-    (*(f32 *)((u8 *)(arg0) + 0x3DC)) = (f32) (func_800F3880((*(f32 *)((u8 *)(arg0) + 0x3E4))) - ((*(f32 *)((u8 *)(arg0) + 0x3E4)) / temp_f20_2));
+    (*(f32 *)((u8 *)(arg0) + 0x3DC)) = (f32) (randomFloatScaled((*(f32 *)((u8 *)(arg0) + 0x3E4))) - ((*(f32 *)((u8 *)(arg0) + 0x3E4)) / temp_f20_2));
     (*(f32 *)((u8 *)(arg0) + 0x3E0)) = (f32) (temp_f6_2 - (temp_f6_2 / temp_f22_2));
     (*(f32 *)((u8 *)(arg0) + 0x3E4)) = (f32) (temp_f2 - (temp_f2 / temp_f22_2));
 }
@@ -1015,7 +1015,7 @@ INCLUDE_ASM("span_1000", func_80099A08);
 #endif
 
 
-void func_80099CD8(CombatUnit *unit, s32 sound) {
+void unitPlayHitSound(CombatUnit *unit, s32 sound) {
     s32 handle;
 
     if (!unit->value464 && unit->value3B4 > D_800723B0 && unitIsState1(unit)) {
@@ -1027,7 +1027,7 @@ void func_80099CD8(CombatUnit *unit, s32 sound) {
     }
 }
 #ifdef NON_MATCHING
-s32 func_800A5DD8(s32, s32);
+s32 playerAddKill(s32, s32);
 
 void func_80099D90(void *arg0, s32 arg1, s32 arg2) {
     s32 var_a3;
@@ -1203,7 +1203,7 @@ block_45:
             var_a0 = (s32) (*(f32 *)((u8 *)(arg0) + 0x24));
             var_a3 = 0x64;
 block_56:
-            temp_v0_4 = func_800F2044(var_a0, (s32) (*(f32 *)((u8 *)(arg0) + 0x2C)), (*(u8 *)((u8 *)(arg0) + 4)), var_a3, (*(s32 *)((u8 *)(arg0) + 0x504)));
+            temp_v0_4 = effectSpawnKind17(var_a0, (s32) (*(f32 *)((u8 *)(arg0) + 0x2C)), (*(u8 *)((u8 *)(arg0) + 4)), var_a3, (*(s32 *)((u8 *)(arg0) + 0x504)));
             (*(void **)((u8 *)(arg0) + 0x4FC)) = temp_v0_4;
             if (temp_v0_4 != NULL) {
                 (*(s32 *)((u8 *)(arg0) + 0x500)) = (s32) (*(s32 *)((u8 *)(temp_v0_4) + 4));
@@ -1237,7 +1237,7 @@ block_56:
             }
             break;
         case 13:
-            func_800A5DD8(temp_s2, 0);
+            playerAddKill(temp_s2, 0);
             return;
         case 16:
             (*(u16 *)((u8 *)(arg0) + 0x49C)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x49C)) + 3);
@@ -1603,7 +1603,7 @@ s32 func_8009BBC0(void *self, f32 *rawInput) {
         unit->railPos = prevPos;
         unit->position[2] = savedZ;
         func_801074AC(unit->value4A4, (s32)unit->position[0], (s32)unit->position[2], ANGLE_UNITS(unit->value400));
-        ((void (*)(CombatUnit *, s32))func_800E480C)(unit, event);
+        ((void (*)(CombatUnit *, s32))unitHandlerEmptyA)(unit, event);
         *(f32 *)&unit->value4E8 = 0.0f;
     }
 
@@ -1759,7 +1759,7 @@ s32 func_8009A354(void *self, f32 *rawInput, u8 mode) {
                 if (func_8009FEE0(unit, entry[0], entry[1], ((u16 *)entry)[4]) >= 0) {
                     found = 1;
                     if (!unitIsState2(unit)) {
-                        func_800F2E50(0xFF, 0xFF, 0xFF, 0xC, unit->player);
+                        effectSpawnKind19(0xFF, 0xFF, 0xFF, 0xC, unit->player);
                     }
                 }
             }
@@ -2016,7 +2016,7 @@ s32 func_8009A354(void *self, f32 *rawInput, u8 mode) {
                     }
                 }
                 if ((u32)objectOut < 4 || ((s32 *)objectOut)[2] == 5) {
-                    func_800A8EF8(unit->player, 0x10, 2, 2);
+                    rumbleStart(unit->player, 0x10, 2, 2);
                 }
             }
             goto settle;
@@ -2284,7 +2284,7 @@ void func_8009C8C8(void *arg0, f32 arg1, f32 arg2, s32 arg3) {
 }
 
 s32 soundSetPitch(s32, f32);
-s32 func_800EC738(u16);
+s32 demoEventValueForKind(u16);
 
 void func_8009CA6C(CombatUnit *arg0, void *arg1) {
     f32 sp18[16], sp58[16], sp98[16];
@@ -2515,7 +2515,7 @@ block_43:
         matrixIdentity((f32 (*)[4]) &sp98[0]);
         vec3CopyToUnk30(&sp98[0], arg0->position);
         matrixMultiply4x4((f32 (*)[4]) &sp18[0], (f32 (*)[4]) &sp98[0], (f32 (*)[4]) &arg0->savedMatrix);
-        temp_v0 = func_800EC738((*(u16 *)((u8 *)(arg0->effect) + 0x12)));
+        temp_v0 = demoEventValueForKind((*(u16 *)((u8 *)(arg0->effect) + 0x12)));
         if (temp_v0 & 0x80) {
             func_80099D90(arg0, temp_v0 & ~0x80, 0);
             if (arg0->ammo[6] != 0) {
@@ -2717,7 +2717,7 @@ void func_8009D4DC(void *member) {
     local.sp44 = (*(f32 *)((u8 *)(member) + 0x24)) + D_80072884;
     local.sp40 = (*(f32 *)((u8 *)(member) + 0x2C)) - D_80072884;
     temp_v0 = sceneGet(D_801B4AA0);
-    var_fp = func_80084778(temp_v0, &local.sp28);
+    var_fp = sceneQuadVisibleMask(temp_v0, &local.sp28);
     (*(s8 *)((u8 *)(member) + 0x370)) = var_fp;
     if (((*(s32 *)((u8 *)(member) + 0xC)) != 0) && (((*(void **)((u8 *)(member) + 0x98)) == NULL) || ((*(s32 *)((u8 *)(member) + 0x10)) != 0))) {
         local.sp104 = 1;
@@ -2761,8 +2761,8 @@ block_14:
                         var_a3 += 4;
                     } while (var_a2 != &D_80072800 + 16);
                     *var_a3 = *var_a2;
-                    func_800A7744(local.sp10C, local.sp50, local.sp54, (*(s32 *)&local.sp58), (u16) (((D_801B4AA0 % 30) * 0x888) & 0xFFFF));
-                    func_800849B0(temp_v0, (s32) D_auto_802D5A60, local.sp10C, 0, 0, (u8) local.sp114);
+                    targetSetRotationBasis(local.sp10C, local.sp50, local.sp54, (*(s32 *)&local.sp58), (u16) (((D_801B4AA0 % 30) * 0x888) & 0xFFFF));
+                    sceneSpawnForMaskedPlayers(temp_v0, (s32) D_auto_802D5A60, local.sp10C, 0, 0, (u8) local.sp114);
                 } else {
                     func_800830DC(temp_v0, D_auto_802D5AAC, &local.sp50, temp_f20, temp_f20, 0, 0, 0, 0, local.sp114);
                 }
@@ -2795,13 +2795,13 @@ block_29:
         switch (temp_v1_2) {
         case 1:
             if (local.sp104 == 0) {
-                func_800849B0(temp_v0, (s32) D_auto_802D5AD6, member + 0x54, 5, 0, (u8) (var_fp & 0xFF));
+                sceneSpawnForMaskedPlayers(temp_v0, (s32) D_auto_802D5AD6, member + 0x54, 5, 0, (u8) (var_fp & 0xFF));
             }
             temp_a0_3 = (*(s32 *)((u8 *)(member) + 0x1C));
             if (((s32) (*(s32 *)((u8 *)(member) + 0x20)) / 2) < temp_a0_3) {
                 temp_a1 = (*(u8 *)((u8 *)(local.spF4) + 0x3D));
                 if ((temp_a1 != 0xFF) & (local.sp104 == 0)) {
-                    func_800849B0(temp_v0, (s32) *(&D_auto_802D5B0A + temp_a1), member + 0x54, 2, 0, (u8) (var_fp & 0xFF));
+                    sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5B0A + temp_a1), member + 0x54, 2, 0, (u8) (var_fp & 0xFF));
                 }
                 var_s1 = member + 0x54;
                 var_s0_2 = var_fp & 0xFF;
@@ -2844,7 +2844,7 @@ block_29:
             if (temp_a0_3 > 0) {
                 temp_a1_2 = (*(u8 *)((u8 *)(local.spF4) + 0x3D));
                 if ((temp_a1_2 != 0xFF) & (local.sp104 == 0)) {
-                    func_800849B0(temp_v0, (s32) *(&D_auto_802D5B5A + temp_a1_2), member + 0x54, 2, 0, (u8) (var_fp & 0xFF));
+                    sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5B5A + temp_a1_2), member + 0x54, 2, 0, (u8) (var_fp & 0xFF));
                 }
                 var_s1 = member + 0x54;
                 var_s0_2 = var_fp & 0xFF;
@@ -2862,7 +2862,7 @@ block_69:
             if (local.sp104 == 0) {
                 temp_t3 = var_fp & 0xFF;
                 local.sp11C = temp_t3;
-                func_800849B0(temp_v0, (s32) D_auto_802D5AD8, member + 0x54, 5, 0, (u8) temp_t3);
+                sceneSpawnForMaskedPlayers(temp_v0, (s32) D_auto_802D5AD8, member + 0x54, 5, 0, (u8) temp_t3);
                 transform[0] = (*(f32 *)((u8 *)(member) + 0x24)) + 0.0f;
                 transform[1] = (*(f32 *)((u8 *)(member) + 0x28)) + D_auto_800728A4;
                 transform[2] = (*(f32 *)((u8 *)(member) + 0x2C)) + 0.0f;
@@ -2876,7 +2876,7 @@ block_69:
             if (((s32) (*(s32 *)((u8 *)(member) + 0x20)) / 2) < temp_a0_4) {
                 temp_a1_3 = (*(u8 *)((u8 *)(local.spF4) + 0x3D));
                 if ((temp_a1_3 != 0xFF) & (local.sp104 == 0)) {
-                    func_800849B0(temp_v0, (s32) *(&D_auto_802D5B1E + temp_a1_3), member + 0x40C, 2, 0, (u8) (var_fp & 0xFF));
+                    sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5B1E + temp_a1_3), member + 0x40C, 2, 0, (u8) (var_fp & 0xFF));
                 }
                 func_80082AA8(temp_v0, D_auto_802D5A82, member + 0x40C, var_s4, local.spFC, var_fp & 0xFF, var_s5, var_s6, var_s7);
                 var_s0_3 = var_fp;
@@ -2910,15 +2910,15 @@ block_69:
             break;
         default:
             if (local.sp104 == 0) {
-                func_800849B0(temp_v0, (s32) D_auto_802D5AD4, member + 0x54, 5, 0, (u8) (var_fp & 0xFF));
+                sceneSpawnForMaskedPlayers(temp_v0, (s32) D_auto_802D5AD4, member + 0x54, 5, 0, (u8) (var_fp & 0xFF));
             }
             temp_a0_5 = (*(s32 *)((u8 *)(member) + 0x1C));
             if (((s32) (*(s32 *)((u8 *)(member) + 0x20)) / 2) < temp_a0_5) {
                 temp_a1_4 = (*(u8 *)((u8 *)(local.spF4) + 0x3D));
                 if ((temp_a1_4 != 0xFF) & (local.sp104 == 0)) {
                     temp_s0_3 = var_fp & 0xFF;
-                    func_800849B0(temp_v0, (s32) *(&D_auto_802D5B32 + temp_a1_4), member + 0x40C, 2, 0, (u8) temp_s0_3);
-                    func_800849B0(temp_v0, (s32) *(&D_auto_802D5AF6 + ((*(u8 *)((u8 *)(local.spF4) + 0x3D)) * 2)), member + 0x54, 2, 0, (u8) temp_s0_3);
+                    sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5B32 + temp_a1_4), member + 0x40C, 2, 0, (u8) temp_s0_3);
+                    sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5AF6 + ((*(u8 *)((u8 *)(local.spF4) + 0x3D)) * 2)), member + 0x54, 2, 0, (u8) temp_s0_3);
                 }
                 var_s1_2 = member + 0x54;
                 var_s0_5 = var_fp & 0xFF;
@@ -2932,8 +2932,8 @@ block_69:
                 temp_a1_5 = (*(u8 *)((u8 *)(local.spF4) + 0x3D));
                 if ((temp_a1_5 != 0xFF) & (local.sp104 == 0)) {
                     temp_s0_4 = var_fp & 0xFF;
-                    func_800849B0(temp_v0, (s32) *(&D_auto_802D5B82 + temp_a1_5), member + 0x40C, 2, 0, (u8) temp_s0_4);
-                    func_800849B0(temp_v0, (s32) *(&D_auto_802D5B46 + ((*(u8 *)((u8 *)(local.spF4) + 0x3D)) * 2)), member + 0x54, 2, 0, (u8) temp_s0_4);
+                    sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5B82 + temp_a1_5), member + 0x40C, 2, 0, (u8) temp_s0_4);
+                    sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5B46 + ((*(u8 *)((u8 *)(local.spF4) + 0x3D)) * 2)), member + 0x54, 2, 0, (u8) temp_s0_4);
                 }
                 var_s1_2 = member + 0x54;
                 var_s0_5 = var_fp & 0xFF;
@@ -2946,8 +2946,8 @@ block_80:
             }
             if (value80137900Get() != 0) {
                 temp_s0_5 = var_fp & 0xFF;
-                func_800849B0(temp_v0, (s32) D_auto_802D5B9A, member + 0x40C, 1, 0, (u8) temp_s0_5);
-                func_800849B0(temp_v0, (s32) D_auto_802D5B98, member + 0x54, 1, 0, (u8) temp_s0_5);
+                sceneSpawnForMaskedPlayers(temp_v0, (s32) D_auto_802D5B9A, member + 0x40C, 1, 0, (u8) temp_s0_5);
+                sceneSpawnForMaskedPlayers(temp_v0, (s32) D_auto_802D5B98, member + 0x54, 1, 0, (u8) temp_s0_5);
             }
             break;
         }

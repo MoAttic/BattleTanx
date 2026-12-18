@@ -5,7 +5,7 @@
 #include "game/sys_80076000.h"
 #include "sdk/libultra.h"
 
-f32 func_8011B4A0(s32 arg0) {
+f32 floatPowInt(s32 arg0) {
     f32 factor;
     f32 result;
 
@@ -43,7 +43,7 @@ typedef struct Record8011B4F0C {
     s32 value08;
 } Record8011B4F0C;
 
-void func_8011B4F0(void *arg0, s16 arg1) {
+void eventListRemoveMatching(void *arg0, s16 arg1) {
     Record8011B4F0A *arg0Record = arg0;
     u8 reserved[12];
     s32 mask;

@@ -19,8 +19,8 @@ s32 func_800B850C(void)
     while (D_80327B20 == 0) {
         flag802E17D0Set();
         flag802E17D0WaitClear();
-        D_80327B20 = func_800B8750();
-        func_8007D850();
+        D_80327B20 = inputReadHoldFlagsC();
+        frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
         if (D_80327B20 == 0) {
             func_800B1520(D_800733B4);

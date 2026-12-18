@@ -35,10 +35,10 @@ typedef struct Record800F2044A {
     s32 value20;
 } Record800F2044A;
 
-void *func_800F2044(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void *effectSpawnKind17(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Record800F2044A *effect;
 
-    effect = func_8008AD10(1U, 0x17, 0x24);
+    effect = effectAllocate(1U, 0x17, 0x24);
     if (effect == NULL) {
         return NULL;
     } else {
@@ -124,7 +124,7 @@ s32 func_800F2270(EffectKind17 *wall, void *sender, WallHit *hit, void *output) 
         offset.x = hit->position.x - wall->x;
         offset.y = hit->position.y;
         offset.z = hit->position.z - wall->z;
-        func_800F2630((EffectHeader *)wall->value0C, &offset, (halfAngle + 0x4000) & 0xFFFF);
+        effectSpawnKind18((EffectHeader *)wall->value0C, &offset, (halfAngle + 0x4000) & 0xFFFF);
         func_80085B4C(0x21, hit->position.x, hit->position.z);
         remaining = wall->active - hit->damage;
         wall->active = remaining;
@@ -165,9 +165,9 @@ int effectKind18Update(EffectKind18 *arg0, s32 *arg1) {
     }
 }
 
-void func_800F2630(EffectHeader *owner, Vec3f *position, u16 angle)
+void effectSpawnKind18(EffectHeader *owner, Vec3f *position, u16 angle)
 {
-    EffectKind18 *effect = func_8008AD10(1, 0x18, sizeof(EffectKind18));
+    EffectKind18 *effect = effectAllocate(1, 0x18, sizeof(EffectKind18));
     if (effect != 0) {
         effect->position = *position;
         effect->angle = angle;
@@ -312,13 +312,13 @@ typedef struct Record800F29F0A {
     s32 value30;
 } Record800F29F0A;
 
-s32 func_800F29F0(f32 *origin, u16 heading, u8 player, s32 owner) {
+s32 effectSpawnKind0E(f32 *origin, u16 heading, u8 player, s32 owner) {
     f32 velocity;
     f32 speed;
     u32 angle;
     Record800F29F0A *effect;
 
-    effect = func_8008AD10(1U, 0xE, 0x34);
+    effect = effectAllocate(1U, 0xE, 0x34);
     angle = heading & 0xFFFF;
     if (!effect) {
         return -1;
@@ -369,7 +369,7 @@ void func_800F2AE4(BouncingEffect *effect, s32 *state) {
     if (!effect->timer) {
         value802C13F0Set(effect->id);
         soundStopSlot(effect->sound);
-        func_800ED8C0((Unknown800ED8C0 *)pos, 8);
+        effectSpawnKind26((Unknown800ED8C0 *)pos, 8);
         func_800796F0(11, 0);
         *state = 2;
     }
@@ -408,7 +408,7 @@ void func_800F2AE4(BouncingEffect *effect, s32 *state) {
 #else
 INCLUDE_ASM("span_1000", func_800F2AE4);
 #endif
-void func_800F2D58(void *arg0) {
+void effectDrawRotatedModel(void *arg0) {
     f32 point[2];
     EffectTransform matrix;
     f32 cosine;
@@ -426,16 +426,16 @@ void func_800F2D58(void *arg0) {
     scene = (s32)sceneGet();
     point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
     point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
-    func_80084A74(scene, D_auto_802D5A7A, (s32)&matrix, 3, 0, point);
+    sceneDrawModelIfVisible(scene, D_auto_802D5A7A, (s32)&matrix, 3, 0, point);
 }
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800F2E50(u8 red, u8 green, u8 blue, s32 value10, s32 value18)
+void effectSpawnKind19(u8 red, u8 green, u8 blue, s32 value10, s32 value18)
 {
     Unknown800F2E50 *effect;
 
-    effect = func_8008AD10(1, 0x19, sizeof(Unknown800F2E50));
+    effect = effectAllocate(1, 0x19, sizeof(Unknown800F2E50));
     if (effect != 0) {
         effect->value0C = red;
         effect->value0D = green;
@@ -490,10 +490,10 @@ void func_800F2EFC(void *arg0) {
 
      /* extern */
 
-void func_800F3014(s8 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5, s32 arg6, s32 arg7) {
+void effectSpawnKind20(s8 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5, s32 arg6, s32 arg7) {
     EffectKind20 *effect;
 
-    effect = func_8008AD10(1, 0x20, 0x20);
+    effect = effectAllocate(1, 0x20, 0x20);
     if (effect != ((void *)0)) {
         effect->value0C = arg0;
         effect->value0D = arg1;
@@ -531,7 +531,7 @@ void func_800F30C8(Unknown800F30C8 *effect, s32 *state) {
         u8 g = effect->value0C[2];
         s32 duration = effect->value14;
 
-        next = func_8008AD10(1, 0x20, 0x20);
+        next = effectAllocate(1, 0x20, 0x20);
         if (next == 0) {
             return;
         }
@@ -556,7 +556,7 @@ void func_800F30C8(Unknown800F30C8 *effect, s32 *state) {
         s32 duration = effect->value14;
         s32 nextMode = effect->value1C;
 
-        next = func_8008AD10(1, 0x20, 0x20);
+        next = effectAllocate(1, 0x20, 0x20);
         if (next == 0) {
             return;
         }
@@ -614,7 +614,7 @@ s32 func_800F3344(void *arg0, s32 arg1, s8 arg2, s32 arg3) {
     u32 temp_s0;
     Record800F3344A *temp_v0;
 
-    temp_v0 = func_8008AD10(1U, 0xF, 0x30);
+    temp_v0 = effectAllocate(1U, 0xF, 0x30);
     temp_s0 = arg1 & 0xFFFF;
     if (temp_v0 != NULL) {
         temp_f26 = D_80074ED4;
@@ -622,10 +622,10 @@ s32 func_800F3344(void *arg0, s32 arg1, s8 arg2, s32 arg3) {
         temp_f20 = angleSin(temp_s0);
         temp_f24 = 3e+01f;
         temp_f22 = 0.8f;
-        temp_v0->value18 = (f32) (temp_f20 * temp_f24 * (func_800F3880(temp_f26) + temp_f22));
-        temp_v0->value1C = (f32) ((func_800F3880(0.2f) + 0.9f) * 1e+01f);
+        temp_v0->value18 = (f32) (temp_f20 * temp_f24 * (randomFloatScaled(temp_f26) + temp_f22));
+        temp_v0->value1C = (f32) ((randomFloatScaled(0.2f) + 0.9f) * 1e+01f);
         temp_f20_2 = angleCos(temp_s0);
-        temp_v0->value20 = (f32) (temp_f20_2 * temp_f24 * (func_800F3880(temp_f26) + temp_f22));
+        temp_v0->value20 = (f32) (temp_f20_2 * temp_f24 * (randomFloatScaled(temp_f26) + temp_f22));
         temp_v0->value0C = (f32) arg0Record->value00;
         temp_v0->value10 = (f32) arg0Record->value04;
         temp_v0->value26 = 0;

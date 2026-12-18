@@ -2,7 +2,7 @@
 #include <ultra64.h>
 #include "game/mapped_calls.h"
 
-void func_80119C34(ALSeqPlayer *player, ALBank *bank) {
+void seqPlayerInitChannels(ALSeqPlayer *player, ALBank *bank) {
     ALInstrument *instrument;
     s32 index = 0;
 
@@ -10,11 +10,11 @@ void func_80119C34(ALSeqPlayer *player, ALBank *bank) {
         instrument = bank->instArray[index++];
     } while (!instrument);
     for (index = 0; index < player->maxChannels; index++) {
-        func_80119BB4(player, index);
-        func_80119B60(player, instrument, index);
+        voiceEntryReset(player, index);
+        voiceNodeInit(player, instrument, index);
     }
     if (bank->percussion) {
-        func_80119BB4(player, index);
-        func_80119B60(player, bank->percussion, 9);
+        voiceEntryReset(player, index);
+        voiceNodeInit(player, bank->percussion, 9);
     }
 }

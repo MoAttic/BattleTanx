@@ -20,7 +20,7 @@ typedef struct ModelEffect {
     u8 flags;
 } ModelEffect;
 
-void func_800EF2D0(void *arg0) {
+void effectModelPlaceObject(void *arg0) {
     f32 matrix[4][4];
     ModelEffect *effect = arg0;
     Scene *scene = sceneGet();
@@ -44,7 +44,7 @@ void func_800EF2D0(void *arg0) {
     }
 }
 
-void func_800EF380(ModelEffect *effect) {
+void effectModelDrawTilted(ModelEffect *effect) {
     f32 matrix[4][4], rotated[4][4];
     struct {
         f32 transform[4][4];
@@ -60,10 +60,10 @@ void func_800EF380(ModelEffect *effect) {
         if (angle < 0) {
             angle = effect->heading - effect->angle;
         }
-        func_800A7744(matrix, effect->x, height, effect->z, (u16)angle);
+        targetSetRotationBasis(matrix, effect->x, height, effect->z, (u16)angle);
         func_800A8580(matrix, rotated, effect->tilt);
         func_800A841C(rotated, model.transform, effect->heading);
-        func_80084A74((s32)sceneGet(), effect->model, (s32)model.transform, 3, 0, &effect->z);
+        sceneDrawModelIfVisible((s32)sceneGet(), effect->model, (s32)model.transform, 3, 0, &effect->z);
     }
 }
 
@@ -203,7 +203,7 @@ block_23:
         }
     }
     if ((u16) (*(u16 *)((u8 *)(arg0) + 0x18)) >= 0x4000U) {
-        func_80109268(&sp40, (s32) (*(f32 *)((u8 *)(arg0) + 0x10)), (s32) (*(f32 *)((u8 *)(arg0) + 0xC)), -0x14, 0x14, 0, (s32) (*(s16 *)((u8 *)(arg0) + 0x28)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x16)));
+        areaBoxInit(&sp40, (s32) (*(f32 *)((u8 *)(arg0) + 0x10)), (s32) (*(f32 *)((u8 *)(arg0) + 0xC)), -0x14, 0x14, 0, (s32) (*(s16 *)((u8 *)(arg0) + 0x28)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x16)));
         func_80107A14(&sp40, 0x200, &local.sp58, &local.spB8);
         local.spA8 = 1;
         local.spAC = -1;
@@ -257,7 +257,7 @@ s32 func_800EF984(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, s32 arg5) {
     void *temp_a1;
     void *temp_v0;
 
-    temp_v0 = func_8008AD10(0, 6, 0x30);
+    temp_v0 = effectAllocate(0, 6, 0x30);
     if (temp_v0 == NULL) {
         return -1;
     }

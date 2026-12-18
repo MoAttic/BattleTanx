@@ -8,7 +8,7 @@
 
 #include "shared/bt_ai_team.h"
 
-f32 func_800E9B9C(AiScoreContext *context)
+f32 aiScoreMemberKindC(AiScoreContext *context)
 {
     CombatUnit *member;
     f32 score;

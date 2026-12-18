@@ -51,7 +51,7 @@ extern s32 D_auto_80142CE4;
 void frameSetVertexColor(const u8 *);
 void planePointFromBasis(void *, void *, f32, f32, void *);
 void matrixAppendCachedList1Alt(void *, u8);
-void func_8007E9C8(void *, u16);
+void frameLoadProjectionOverlay(void *, u16);
 s32 gfxAppendSlotMatrixList1(s32);
 void frameCallList1(void *);
 void func_800AA3D0(u16);

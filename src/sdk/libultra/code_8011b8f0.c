@@ -13,7 +13,7 @@
  * short; and `addiu $a0, $a0, 0x48` on the incoming pointer fixes arg0 as a byte
  * pointer offset by 0x48.
  */
-void func_8011B8F0(unsigned char *arg0) {
+void audioPostEventType0F(unsigned char *arg0) {
     short v[8];
 
     v[0] = 0xF;

@@ -4,7 +4,7 @@
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
-s32 func_80088590(s32 kind) {
+s32 effectKindRandomize(s32 kind) {
     if (D_80134E68 != 0) {
         switch (kind) {
             case 5:
@@ -45,7 +45,7 @@ INCLUDE_DATA("span_1000", D_80071764);
 #ifdef NON_MATCHING
 s32 gameStateModeIsInGroup();
 s32 stringBuffer802D5BA0Clear();
-s32 func_800A7550(s32, s32, s16);
+s32 effectSpawnKind1F(s32, s32, s16);
 s32 func_8010D480(s32, u16, s32, s32, s32, s32);
 
 void func_80088670(void *arg0, s32 arg1, s32 arg2) {
@@ -169,7 +169,7 @@ block_17:
                                     local.sp2C = (*(s32 *)((u8 *)(temp_s0) + 0xC));
                                     local.sp28 = (*(s32 *)((u8 *)(temp_s0) + 0x10));
                                     temp_s0_2 = (*(u8 *)((u8 *)(temp_s0) + 2));
-                                    var_a1 = func_80088590(temp_s0_2);
+                                    var_a1 = effectKindRandomize(temp_s0_2);
                                 func_800911A0(&local.sp28, var_a1, 0, -1);
                                 }
                             }
@@ -205,7 +205,7 @@ block_17:
                         break;
                     case 24:
                         if (gameModeGet() == 1) {
-                            func_800A7550((*(s32 *)((u8 *)(temp_s0) + 0xC)), (*(s32 *)((u8 *)(temp_s0) + 0x10)), (s16) (*(u16 *)((u8 *)(temp_s0) + 4)));
+                            effectSpawnKind1F((*(s32 *)((u8 *)(temp_s0) + 0xC)), (*(s32 *)((u8 *)(temp_s0) + 0x10)), (s16) (*(u16 *)((u8 *)(temp_s0) + 4)));
                         }
                         break;
                     }
@@ -236,7 +236,7 @@ loop_55:
                             local.sp2C = (*(s32 *)((u8 *)(temp_v1_4) + 4));
                             local.sp28 = (*(s32 *)((u8 *)(temp_v1_4) + 0));
                             (*(s32 *)((u8 *)(temp_v1_4) + 8)) = var_s4_4;
-                            var_a1_2 = func_80088590(var_s4_4);
+                            var_a1_2 = effectKindRandomize(var_s4_4);
                             func_800911A0(&local.sp28, (u8) var_a1_2, 0, -1);
                             var_s1 += 1;
                         } while (var_s1 < (*(s32 *)((u8 *)(var_s2) + 0x284)));
@@ -832,14 +832,14 @@ block_106:
                                             func_800F05F4((*(f32 *)((u8 *)(temp_s1) + 0xC)), (*(f32 *)((u8 *)(temp_s1) + 0x10)), temp_a0_4, local.sp114, (*(u16 *)((u8 *)(temp_s1) + 0x14)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 4)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 8)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + temp_a0_4)) + 0xA)));
                                         } else {
                                             temp_v0_16 = ((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC));
-                                            func_80091D6C(local.sp114, (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC)), (s32) (*(f32 *)((u8 *)(temp_s1) + 0x10)), (*(s16 *)((u8 *)(temp_v0_16) + 4)), (s32) (*(s16 *)((u8 *)(temp_v0_16) + 8)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA)), (s32) (*(u16 *)((u8 *)(temp_s1) + 0x14)), (s32) (*(u8 *)((u8 *)(temp_s1) + 2)));
+                                            effectSpawnKind09(local.sp114, (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC)), (s32) (*(f32 *)((u8 *)(temp_s1) + 0x10)), (*(s16 *)((u8 *)(temp_v0_16) + 4)), (s32) (*(s16 *)((u8 *)(temp_v0_16) + 8)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA)), (s32) (*(u16 *)((u8 *)(temp_s1) + 0x14)), (s32) (*(u8 *)((u8 *)(temp_s1) + 2)));
                                         }
                                         break;
                                     case 15:
                                         var_a1_3 = (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC));
                                         var_a2_9 = (s32) (*(f32 *)((u8 *)(temp_s1) + 0x10));
 block_112:
-                                        func_800907CC(local.sp114, var_a1_3, var_a2_9, (*(u16 *)((u8 *)(temp_s1) + 0x14)));
+                                        effectSpawnKind12(local.sp114, var_a1_3, var_a2_9, (*(u16 *)((u8 *)(temp_s1) + 0x14)));
                                         break;
                                     case 9:
                                         var_a1_3 = (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC));
@@ -978,7 +978,7 @@ block_138:
                             if (var_a1_7 < 0) {
                                 var_a1_7 += 7;
                             }
-                            func_80085330((*(s32 *)((u8 *)(arg1) + 0x57C)) + ((var_v0_7 >> 3) * 8), var_a1_7 >> 3);
+                            gfxListPatchApply((*(s32 *)((u8 *)(arg1) + 0x57C)) + ((var_v0_7 >> 3) * 8), var_a1_7 >> 3);
                         }
                         var_fp_7 += 1;
                         var_s0_2 += 0x10;
@@ -1010,15 +1010,15 @@ block_138:
                     } while (var_fp_8 < (*(s32 *)((u8 *)(local.spFC) + 0xA374)));
                 }
                 if (gameStateModeIs3To6() == 0) {
-                    func_800DDBCC();
+                    meshDisableKinds9To14();
                 }
                 func_80088670(arg5, 0, (s32)arg1);
                 func_8008B080();
                 if (D_auto_8013576B || D_auto_80135771) {
-                    func_800F3014(0, 0, 0, 0, 0, 0, 60, 2);
+                    effectSpawnKind20(0, 0, 0, 0, 0, 0, 60, 2);
                 } else if (local.spF4 == 1 && value80137900Get() == 0) {
                     videoGetFadeColor(&local.spE8, &local.spE9, &local.spEA);
-                    func_800F3014((s8)0x94, 33, 0, (s8)local.spE8, local.spE9, local.spEA, 1200, 0);
+                    effectSpawnKind20((s8)0x94, 33, 0, (s8)local.spE8, local.spE9, local.spEA, 1200, 0);
                 }
                 osGetTime();
                 var_v0 = local.sp104;

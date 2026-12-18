@@ -16,12 +16,12 @@
 
 
 
-s32 func_8010CB60(EffectKind2DParams *params)
+s32 effectSpawnKind2D(EffectKind2DParams *params)
 {
     EffectKind2D *effect;
     u8 phase;
 
-    effect = func_8008AD10(1, 0x2D, 0x3C);
+    effect = effectAllocate(1, 0x2D, 0x3C);
     if (effect == 0) {
         return -1;
     }
@@ -77,7 +77,7 @@ void func_8010CC44(EffectKind2D *effect) {
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
-void func_8010CD4C(EffectKind2D *quad, f32 *center, f32 corners[4][3]) {
+void quadCornersKind2D(EffectKind2D *quad, f32 *center, f32 corners[4][3]) {
     u16 angle = quad->value18;
     f32 cosValue = angleCos(angle);
     f32 dz = quad->value28 * -angleSin(angle);
@@ -224,21 +224,21 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
                 var_fp = &temp_v0_2->matrix;
                 var_s7 = (*(u16 *)((u8 *)(temp_v0_2) + 0xFC));
                 frameCallList1(playerGetValue0F4(temp_v0_2));
-                func_8007E9C8(var_fp, var_s7);
+                frameLoadProjectionOverlay(var_fp, var_s7);
                 matrixAppendCachedList1Alt(&temp_s1->view, 1);
                 var_s2 += 1;
                 frameBeginVertexBatch();
-                func_800AB0A4(0.0f, temp_f24);
-                func_800A9FC4(sp10, sp14, sp18);
-                func_800AB0A4(temp_f24, temp_f24);
-                func_800A9FC4(sp1C, sp20, sp24);
-                func_800AB0A4(temp_f24, 0.0f);
-                func_800A9FC4(sp28, sp2C, sp30);
-                func_800AB0A4(0.0f, 0.0f);
-                func_800A9FC4(sp34, sp38, sp3C);
-                func_800A9CC4();
-                func_800AA328(0, 1, 2);
-                func_800AA328(0, 2, 3);
+                frameSetViewportScale(0.0f, temp_f24);
+                frameAddVertexXYZ(sp10, sp14, sp18);
+                frameSetViewportScale(temp_f24, temp_f24);
+                frameAddVertexXYZ(sp1C, sp20, sp24);
+                frameSetViewportScale(temp_f24, 0.0f);
+                frameAddVertexXYZ(sp28, sp2C, sp30);
+                frameSetViewportScale(0.0f, 0.0f);
+                frameAddVertexXYZ(sp34, sp38, sp3C);
+                frameEmitVertexLoadOverlay();
+                frameEmitTriangleOverlay(0, 1, 2);
+                frameEmitTriangleOverlay(0, 2, 3);
             } while (var_s2 < temp_s5);
         }
         var_s3 += 1;
@@ -282,21 +282,21 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
                 temp_v0_3 = playerGetRecord(var_s2_2 & 0xFFFF);
                 temp_s1_2 = playerGetCamera(temp_v0_3);
                 frameCallList1(playerGetValue0F4(temp_v0_3));
-                func_8007E9C8(var_fp, var_s7 & 0xFFFF);
+                frameLoadProjectionOverlay(var_fp, var_s7 & 0xFFFF);
                 matrixAppendCachedList1Alt(&temp_s1_2->view, 1);
                 var_s2_2 += 1;
                 frameBeginVertexBatch();
-                func_800AB0A4(0.0f, temp_f24_2);
-                func_800A9FC4(sp10, sp14, sp18);
-                func_800AB0A4(temp_f24_2, temp_f24_2);
-                func_800A9FC4(sp1C, sp20, sp24);
-                func_800AB0A4(temp_f24_2, 0.0f);
-                func_800A9FC4(sp28, sp2C, sp30);
-                func_800AB0A4(0.0f, 0.0f);
-                func_800A9FC4(sp34, sp38, sp3C);
-                func_800A9CC4();
-                func_800AA328(0, 1, 2);
-                func_800AA328(0, 2, 3);
+                frameSetViewportScale(0.0f, temp_f24_2);
+                frameAddVertexXYZ(sp10, sp14, sp18);
+                frameSetViewportScale(temp_f24_2, temp_f24_2);
+                frameAddVertexXYZ(sp1C, sp20, sp24);
+                frameSetViewportScale(temp_f24_2, 0.0f);
+                frameAddVertexXYZ(sp28, sp2C, sp30);
+                frameSetViewportScale(0.0f, 0.0f);
+                frameAddVertexXYZ(sp34, sp38, sp3C);
+                frameEmitVertexLoadOverlay();
+                frameEmitTriangleOverlay(0, 1, 2);
+                frameEmitTriangleOverlay(0, 2, 3);
             } while (var_s2_2 < temp_s5);
         }
         var_s3_2 += 1;
@@ -305,7 +305,7 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
 #else
 INCLUDE_ASM("span_1000", func_8010CE24);
 #endif
-void func_8010D388(Unknown8010D388 *line) {
+void effectKind2DDrawLine(Unknown8010D388 *line) {
     f32 pos[3];
     f32 c;
     f32 step;
@@ -352,7 +352,7 @@ s32 func_8010D480(void *owner, s32 packed, f32 x, f32 z, u16 angle, u8 value) {
     EffectKind1C *effect;
 
     scale = 30;
-    effect = func_8008AD10(1, 0x1C, 0x34);
+    effect = effectAllocate(1, 0x1C, 0x34);
     if (!effect) {
         return -1;
     }
@@ -427,7 +427,7 @@ block_5:
             var_s3 = 2;
             break;
         }
-        func_80096E80((*(f32 *)((u8 *)(arg0) + 0x1C)), (*(f32 *)((u8 *)(arg0) + 0x20)), ((*(u16 *)((u8 *)(arg0) + 0x24)) + 0x200) & 0xFFFF, var_s3, &sp60, D_800755B0);
+        areaBoxInitForShape((*(f32 *)((u8 *)(arg0) + 0x1C)), (*(f32 *)((u8 *)(arg0) + 0x20)), ((*(u16 *)((u8 *)(arg0) + 0x24)) + 0x200) & 0xFFFF, var_s3, &sp60, D_800755B0);
         var_s1 = 0;
         if ((func_80107A14(&sp60, 0x10, hits, &sp78) & 0xFF) && (var_s0 = hits, (sp78 > 0))) {
 loop_24:

@@ -7,10 +7,10 @@ s32 func_800F53B8(void);
 s32 func_800F5610(void);
 
 
-extern void func_800F5178(void);
+extern void compressInitModel(void);
 
 
-extern int func_800F58F0(void);
+extern int bitstreamReadBit(void);
 
 
 

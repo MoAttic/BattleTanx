@@ -269,7 +269,7 @@ s32 func_800C4AE0(void) {
         flag802E17D0Set();
         flag802E17D0WaitClear();
         D_80327EB1 = menuReadConfirmButtonsB();
-        func_8007D850();
+        frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
         if (!D_80327EB1) {
             func_800C4254(D_800735AC);

@@ -15,7 +15,7 @@
 #include "game/effect_colors.h"
 
 s32 func_800EE000(void *source, u32 indexX, u32 yz) {
-    OffsetEffect *effect = func_8008AD10(1, 40, 64);
+    OffsetEffect *effect = effectAllocate(1, 40, 64);
     Vec3f *position = source;
     s16 y = yz >> 16;
 
@@ -79,7 +79,7 @@ void func_800EE28C(OffsetEffect *effect) {
     matrix.m[3][2] = effect->position.z;
     scale = effect->size / D_auto_80074BC0;
     matrixScaleRows(matrix.m, scale, 1.0f, scale);
-    func_80084F4C(sceneGet(), D_auto_802D5ABE, (s32)&matrix, 0, 3, 0, (s32)commands, 2);
+    tableInsertDefaultLimit(sceneGet(), D_auto_802D5ABE, (s32)&matrix, 0, 3, 0, (s32)commands, 2);
 }
 #else
 INCLUDE_ASM("span_1000", func_800EE28C);

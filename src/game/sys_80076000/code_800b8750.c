@@ -14,7 +14,7 @@
                 /* extern */
 
 /* Updates controller button state and consumes a pending event. */
-u8 func_800B8750(void) {
+u8 inputReadHoldFlagsC(void) {
     s32 temp_v0;
 
     temp_v0 = func_80096920(0, 0);

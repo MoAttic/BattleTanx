@@ -38,7 +38,7 @@ void func_80093D50(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v1;
     void *temp_v0;
 
-    temp_v0 = func_8008AD10(0, 4, 0x2C);
+    temp_v0 = effectAllocate(0, 4, 0x2C);
     if (temp_v0 != NULL) {
         (*(s32 *)((u8 *)(temp_v0) + 0x14)) = (s32) (*(s32 *)((u8 *)(arg0) + 0));
         (*(s32 *)((u8 *)(temp_v0) + 0x18)) = (s32) (*(s32 *)((u8 *)(arg0) + 4));

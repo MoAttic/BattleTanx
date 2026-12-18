@@ -11,7 +11,7 @@
 #include "shared/bt_span_1000_code_800e0b00.h"
 #include "game/sys_80076000.h"
 
-f32 func_800E9DA4(AiScoreContext *context) {
+f32 aiScoreNearOrigin(AiScoreContext *context) {
     f32 pos[2];
     f32 t;
     f32 r;
@@ -27,7 +27,7 @@ f32 func_800E9DA4(AiScoreContext *context) {
     if ((u32)(k - 8) < 2U) {
         r = 0.5f;
     }
-    t = 0.5f - (func_800E0BC4(pos) / 16000.0f);
+    t = 0.5f - (vectorLengthApprox(pos) / 16000.0f);
     if (t > 0.0f) {
         r += t;
     }
@@ -54,7 +54,7 @@ typedef struct AiCandidate {
     s32 action;
 } AiCandidate;
 
-void func_800EA1FC(AiUnitContext *, u32);
+void aiQueueRunUntil(AiUnitContext *, u32);
 void callbackStackPush(Unknown800E26DCPart1 *, s32);
 
 void func_800E9E5C(struct ResetState *context) {
@@ -117,7 +117,7 @@ void func_800E9E5C(struct ResetState *context) {
                 member.selection = &unit->state;
                 member.queue = &unit->callbackQueue;
                 member.value40 = member.value44 = 0;
-                func_800EA1FC(&member, 0);
+                aiQueueRunUntil(&member, 0);
                 callbackStackPush((Unknown800E26DCPart1 *)member.queue, play->action);
             }
             best->unit = NULL;
@@ -162,7 +162,7 @@ void counterDecrement(s32 *arg0) {
 }
 
 /* Pops pending callbacks from the object's queue at its shared +16 field. */
-void func_800EA1FC(AiUnitContext *arg0, u32 arg1) {
+void aiQueueRunUntil(AiUnitContext *arg0, u32 arg1) {
     s32 (*temp_v0)(void *);
     u32 *arg0_2;
     u32 *temp_v0_2;
@@ -321,7 +321,7 @@ void func_800EA478(void *data) {
 #else
 INCLUDE_ASM("span_1000", func_800EA478);
 #endif
-void func_800EA828(s32 arg0, void *arg1, u16 arg2, s32 arg3) {
+void aiRunOpWithTargetMode2(s32 arg0, void *arg1, u16 arg2, s32 arg3) {
     struct {
         s32 sp10;
         PlayerRecord *sp14;
@@ -352,7 +352,7 @@ void func_800EA828(s32 arg0, void *arg1, u16 arg2, s32 arg3) {
     local.sp54 = 0;
     func_800EA478(&local.sp10);
 }
-void func_800EA89C(u16 arg0) {
+void aiRunOpForPlayer(u16 arg0) {
     struct {
         AiTeam *sp10;
         PlayerRecord *sp14;

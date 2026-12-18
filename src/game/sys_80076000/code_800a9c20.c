@@ -11,7 +11,7 @@ void frameBeginVertexBatch(void)
     record->totalVertices = 0;
 }
 
-void func_800A9C48(void) {
+void frameEmitVertexLoadMain(void) {
     FrameState *frame = frameGetState();
     Gfx *command;
     FrameVertex *vertices;

@@ -10,14 +10,14 @@
 
 
 
-EffectKind0A *func_800DD970(f32 *pos, s32 arg)
+EffectKind0A *effectSpawnKind0A(f32 *pos, s32 arg)
 {
     EffectKind0A *effect;
 
     if (value80137900Get() != 0) {
         return 0;
     }
-    effect = func_8008AD10(1, 0xA, 0x20);
+    effect = effectAllocate(1, 0xA, 0x20);
     if (effect == 0) {
         return 0;
     }
@@ -33,7 +33,7 @@ EffectKind0A *func_800DD970(f32 *pos, s32 arg)
 #include <ultra64.h>
 #include "span_1000/code_800d455c.h"
 
-/* func_800DD970 allocates 32 bytes, clears completion, copies two
+/* effectSpawnKind0A allocates 32 bytes, clears completion, copies two
  * coordinates, supplies the third, and stores its second argument. */
 
 
@@ -58,10 +58,10 @@ void noopStub800DDA00(void) {
 
 s32 levelHasAlternateStart(s32);
 s32 gameModeGet(void);
-void func_800E097C(s32);
+void meshSetField20(s32);
 void noopStub800E5198(void);
-void func_800E4814(void);
-void func_800E055C(s16);
+void unitHandlerEmptyB(void);
+void meshSelectCell(s16);
 s32 func_800E05A4(f32 *);
 void bufferClearBB8(void);
 
@@ -86,7 +86,7 @@ void func_800DDA08(u32 size, NavigationMesh *mesh, s32 index) {
     }
     D_80135834 = mesh;
     length = (D_80125A68[index].alternateEnd - start + 8) & ~15;
-    func_800E097C(2);
+    meshSetField20(2);
     packed = (u8 *)((base + size - length) & ~15);
     cartDmaRead((s32)start, (s32)packed, length);
     func_800F4F60(length, packed, size, (u8 *)mesh);
@@ -99,11 +99,11 @@ void func_800DDA08(u32 size, NavigationMesh *mesh, s32 index) {
     mesh->kinds += base;
     mesh->enabled += base;
     noopStub800E5198();
-    func_800E4814();
+    unitHandlerEmptyB();
     origin[0] = origin[1] = 0;
-    func_800E055C(func_800E05A4(origin));
+    meshSelectCell(func_800E05A4(origin));
     bufferClearBB8();
-    func_800E097C(9);
+    meshSetField20(9);
 }
 #else
 INCLUDE_ASM("span_1000", func_800DDA08);
@@ -124,7 +124,7 @@ u32 counterNextId(void)
     return result;
 }
 
-void func_800DDBCC(void)
+void meshDisableKinds9To14(void)
 {
     if (D_80135834 != 0) {
         D_80135834->enabled[9] = 0;

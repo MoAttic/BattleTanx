@@ -30,7 +30,7 @@ void func_80124060(void *state, s32 conversion)
     }
     *(u64 *)state = value;
     fields[5] = sizeof(digits) - offset;
-    func_8011D3B0((u8 *)fields[2], digits + offset, fields[5]);
+    byteCopyForward((u8 *)fields[2], digits + offset, fields[5]);
     if (fields[5] < precision) {
         fields[4] = precision - fields[5];
     }

@@ -9,7 +9,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-void func_800A7ABC(f32 m[4][4], f32 x, f32 y, f32 z, f32 degrees) {
+void matrixSetAxisAngle(f32 m[4][4], f32 x, f32 y, f32 z, f32 degrees) {
     f32 angle = degrees * D_80126704;
     f32 s = func_8011BE10(angle);
     f32 c = func_801113A0(angle);
@@ -79,7 +79,7 @@ void matrixTransformPoint(f32 m[4][4], Vec3f *in, Vec3f *out) {
 
 #include "game/mapped_data.h"
 
-f32 func_800A7DBC(void *matrix, void *in, void *out) {
+f32 matrixTransformPointProjected(void *matrix, void *in, void *out) {
     f32 (*m)[4] = matrix;
     f32 *src = in;
     volatile f32 *dst = out;

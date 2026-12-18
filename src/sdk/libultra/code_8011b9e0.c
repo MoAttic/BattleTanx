@@ -25,7 +25,7 @@ struct CommandQueueOwner;
 
 
 
-void func_8011B9E0(CommandQueueOwner *owner) {
+void audioPostEventType11(CommandQueueOwner *owner) {
     Command command;
 
     command.type = 0x11;

@@ -12,8 +12,8 @@
 #include "shared/bt_player.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
-s32 func_800A0400(u32 kind, f32 *position, u16 volume, s8 player, s32 motion, u8 alternate) {
-    ShotEffect *shot = func_8008AD10(0, 0x1A, sizeof(ShotEffect));
+s32 effectSpawnShot(u32 kind, f32 *position, u16 volume, s8 player, s32 motion, u8 alternate) {
+    ShotEffect *shot = effectAllocate(0, 0x1A, sizeof(ShotEffect));
 
     if (shot == NULL) {
         return -1;
@@ -105,8 +105,8 @@ void func_800A05A0(void *arg0) {
     } else {
         var_s2 = D_802D5A76;
     }
-    func_800A7744(&local.sp28, (*(s32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0x14)), (*(f32 *)((u8 *)(arg0) + 0x18)), (s32) (*(u16 *)((u8 *)(arg0) + 0x1C)));
-    func_80084CC4(sceneGet(), (s32) var_s2, &local.sp28, NULL, 3, (s32) (*(u8 *)((u8 *)(arg0) + 0x26)), &local.sp20, D_80072B24);
+    targetSetRotationBasis(&local.sp28, (*(s32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0x14)), (*(f32 *)((u8 *)(arg0) + 0x18)), (s32) (*(u16 *)((u8 *)(arg0) + 0x1C)));
+    sceneDrawModelIfSphereVisible(sceneGet(), (s32) var_s2, &local.sp28, NULL, 3, (s32) (*(u8 *)((u8 *)(arg0) + 0x26)), &local.sp20, D_80072B24);
 }
 
 static void shotRelease(ShotEffect *shot) {
@@ -237,7 +237,7 @@ INCLUDE_ASM("span_1000", func_800A0930);
 #endif
 #include "span_1000/code_8008f4ec.h"
 
-void func_800A0AD4(Unknown800A0AD4 *object) {
+void effectDetonateObject(Unknown800A0AD4 *object) {
     s32 value;
 
     switch (object->value0C) {
@@ -263,7 +263,7 @@ void func_800A0AD4(Unknown800A0AD4 *object) {
 }
 #include "game/sys_80076000.h"
 #include "span_1000/code_8008f4ec.h"
-void func_800A0B8C(ShotEffect *effect, s32 arg1, u32 message, s32 arg3, PositionReport *report)
+void effectShotReport(ShotEffect *effect, s32 arg1, u32 message, s32 arg3, PositionReport *report)
 {
     s32 sound;
 

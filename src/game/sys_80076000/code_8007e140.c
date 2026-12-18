@@ -53,7 +53,7 @@ INCLUDE_ASM("span_1000", func_8007E320);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-u32 func_8007E41C(s32 source, u8 flags, u16 perspNorm) {
+u32 frameLoadMatrixMain(s32 source, u8 flags, u16 perspNorm) {
     Unknown8007E41CPart1 *state = activeFrameLists;
     u32 matrix;
 
@@ -76,7 +76,7 @@ u32 func_8007E41C(s32 source, u8 flags, u16 perspNorm) {
     }
     return matrix;
 }
-u32 func_8007E4F4(u32 source, u8 flags, u16 perspNorm)
+u32 frameLoadMatrixOverlay(u32 source, u8 flags, u16 perspNorm)
 {
     Unknown8007E41CPart1 *state = activeFrameLists;
     u32 matrix = 0;
@@ -179,7 +179,7 @@ void matrixAppendCachedList1Alt(Unknown8007E694Part1 *matrix, u8 params) {
     cmd[0] = (params << 16) | 0x01000040;
     cmd[1] = addr - 0x80000000;
 }
-void func_8007E8EC(void *view, u16 perspNorm) {
+void frameLoadProjectionMain(void *view, u16 perspNorm) {
     Unknown8007E75CPart1 *proj = view;
     Unknown8007E75C *state = activeFrameLists;
     Unknown8007E41C *bank = &state->value90[state->valueD0];
@@ -205,7 +205,7 @@ void func_8007E8EC(void *view, u16 perspNorm) {
     cmd2[0] = 0x01030040;
     cmd2[1] = matrix - 0x80000000;
 }
-void func_8007E9C8(Unknown8007E9C8Part1 *proj, u16 perspNorm) {
+void frameLoadProjectionOverlay(Unknown8007E9C8Part1 *proj, u16 perspNorm) {
     Unknown8007E9C8 *state = activeFrameLists;
     Unknown8007E41C *bank = &state->value90[state->valueD0];
     u32 matrix = proj->value40;
@@ -502,7 +502,7 @@ s32 callbackWordValueGet(PlayerRecord *);
 s32 callbackWordFlagGet(PlayerRecord *);
 s32 func_800A5050(PlayerRecord *);
 s32 noopStub800A66C0();
-s32 func_800A6798();
+s32 teamFindWinner();
 s32 forwardCallEC644();
 s32 timerReset8033B628();
 #include "game/scene_resources.h"
@@ -689,7 +689,7 @@ loop_20:
                 playerSetTwoLineMessage(playerGetRecord(0U), &local.sp18, &local.sp38, 0x40400000);
             }
             if (value80137900Get() == 0) {
-                func_8007D2A0(gameGetCurrentState()->unk4);
+                musicSelectForScreen(gameGetCurrentState()->unk4);
             }
             D_8012578C = 1;
             D_auto_801B4ADC = D_801B4AA8;
@@ -749,14 +749,14 @@ block_134:
                 if (callbackWordFlagGet(playerGetRecord(var_s1_9 & 0xFFFF)) != 0) {
                     D_801416EC = 0;
                     D_8012578C = 2;
-                    func_800A9010();
+                    controllerPakRefreshAll();
                 }
             } while ((var_s1_9 & 0xFFFF) < temp_s2);
         }
         temp_v1_2 = gameGetCurrentState()->unk0;
         switch (temp_v1_2) {
         case 0:
-            if (func_800A6798() >= 0) {
+            if (teamFindWinner() >= 0) {
                 var_s1_10 = 0;
                 if (temp_s2 > 0) {
 loop_60:
@@ -770,7 +770,7 @@ loop_60:
                     }
                 }
 block_119:
-                func_800A9010();
+                controllerPakRefreshAll();
                 var_v0_2 = 6;
 block_120:
                 D_8012578C = var_v0_2;
@@ -794,7 +794,7 @@ block_120:
         case 4:
             temp_v0_4 = playerGetRecord(0U);
             if (temp_v0_4->state == 2) {
-                func_800A9010();
+                controllerPakRefreshAll();
                 D_8012578C = 6;
                 D_auto_801B4AD4 = 0x5A;
             }
@@ -816,7 +816,7 @@ block_120:
             goto block_163;
         case 3:
         case 6:
-            if ((func_800A6798() >= 0) || (playerGetRecord(0U)->active == 0)) {
+            if ((teamFindWinner() >= 0) || (playerGetRecord(0U)->active == 0)) {
                 var_s1_12 = 0;
                 if (temp_s2 > 0) {
 loop_80:
@@ -1104,7 +1104,7 @@ void sceneRenderFrame(void) {
 
 
 
-s32 func_8008001C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
+s32 frameFillScreen(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     u32 next;
     D_801B6C00 = (void *)(D_801B4C00 + (D_801257F5 << 10));
     if (arg4) {
@@ -1189,7 +1189,7 @@ void func_800803A4(void) {
 
     func_8008B48C();
     func_80080EEC();
-    func_80081934();
+    frameStoreCameraMatrices();
     func_80081788();
     func_800F5B6C();
     var_s1 = 0;
@@ -1415,7 +1415,7 @@ void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms)
                     if (player != lastPlayer) {
                         frameCallList0(playerGetValue0F4(playerGetRecord((u16)player)));
                         lastPlayer = player;
-                        func_8007E8EC(&views[player], perspNorms[player]);
+                        frameLoadProjectionMain(&views[player], perspNorms[player]);
                     }
                     if (item->matrixAddress != lastMatrix) {
                         gfxAppendMatrixAddressList0(item->matrixAddress, 2);
@@ -1457,7 +1457,7 @@ void func_80080C60(s32 bucket, void *matrices, u16 *indices) {
                         camera = playerGetCamera(record);
                         frameCallList0((Gfx *)playerGetValue0F4(record));
                         last = player;
-                        func_8007E8EC(&views[player], indices[player]);
+                        frameLoadProjectionMain(&views[player], indices[player]);
                     }
                     matrixIdentity(scale.m);
                     scale.m[0][0] = item->scaleX;
@@ -1629,7 +1629,7 @@ s32 func_80080EEC(void) {
                                 if (var_s1_2 != sp14) {
                                     frameCallList0(playerGetValue0F4(playerGetRecord(var_s1_2 & 0xFFFF)));
                                     sp14 = var_s1_2;
-                                    func_8007E8EC(D_auto_801C8F40 + var_s4_2, (s32) *var_s5);
+                                    frameLoadProjectionMain(D_auto_801C8F40 + var_s4_2, (s32) *var_s5);
                                 }
                                 temp_a0 = var_s0->matrixAddress;
                                 if (temp_a0 != sp1C) {
@@ -1683,7 +1683,7 @@ s32 func_80080EEC(void) {
                                 if (var_s1_3 != sp34) {
                                     frameCallList0(playerGetValue0F4(playerGetRecord(var_s1_3 & 0xFFFF)));
                                     sp34 = var_s1_3;
-                                    func_8007E8EC(D_auto_801C8F40 + var_s4_3, (s32) *var_s5_2);
+                                    frameLoadProjectionMain(D_auto_801C8F40 + var_s4_3, (s32) *var_s5_2);
                                 }
                                 temp_a0_2 = (*(u32 *)((u8 *)(var_s0_2) + 4));
                                 if (temp_a0_2 != sp3C) {
@@ -1737,7 +1737,7 @@ s32 func_80080EEC(void) {
                                 if (var_s1_4 != sp54) {
                                     frameCallList0(playerGetValue0F4(playerGetRecord(var_s1_4 & 0xFFFF)));
                                     sp54 = var_s1_4;
-                                    func_8007E8EC(D_auto_801C8F40 + var_s4_4, (s32) *var_s5_3);
+                                    frameLoadProjectionMain(D_auto_801C8F40 + var_s4_4, (s32) *var_s5_3);
                                 }
                                 temp_a0_3 = (*(u32 *)((u8 *)(var_s0_3) + 4));
                                 if (temp_a0_3 != sp5C) {
@@ -1791,7 +1791,7 @@ s32 func_80080EEC(void) {
                                 if (var_s1_5 != sp74) {
                                     frameCallList0(playerGetValue0F4(playerGetRecord(var_s1_5 & 0xFFFF)));
                                     sp74 = var_s1_5;
-                                    func_8007E8EC(D_auto_801C8F40 + var_s4_5, (s32) *var_s5_4);
+                                    frameLoadProjectionMain(D_auto_801C8F40 + var_s4_5, (s32) *var_s5_4);
                                 }
                                 temp_a0_4 = (*(u32 *)((u8 *)(var_s0_4) + 4));
                                 if (temp_a0_4 != sp7C) {
@@ -1845,7 +1845,7 @@ s32 func_80080EEC(void) {
                                 if (var_s1_6 != sp94) {
                                     frameCallList0(playerGetValue0F4(playerGetRecord(var_s1_6 & 0xFFFF)));
                                     sp94 = var_s1_6;
-                                    func_8007E8EC(D_auto_801C8F40 + var_s4_6, (s32) *var_s5_5);
+                                    frameLoadProjectionMain(D_auto_801C8F40 + var_s4_6, (s32) *var_s5_5);
                                 }
                                 temp_a0_5 = (*(u32 *)((u8 *)(var_s0_5) + 4));
                                 if (temp_a0_5 != sp9C) {
@@ -1899,7 +1899,7 @@ s32 func_80080EEC(void) {
                                 if (var_s1_7 != spB4) {
                                     frameCallList0(playerGetValue0F4(playerGetRecord(var_s1_7 & 0xFFFF)));
                                     spB4 = var_s1_7;
-                                    func_8007E8EC(D_auto_801C8F40 + var_s4_7, (s32) *var_s5_6);
+                                    frameLoadProjectionMain(D_auto_801C8F40 + var_s4_7, (s32) *var_s5_6);
                                 }
                                 temp_a0_6 = (*(u32 *)((u8 *)(var_s0_6) + 4));
                                 if (temp_a0_6 != spBC) {
@@ -1945,7 +1945,7 @@ INCLUDE_ASM("span_1000", func_80081788);
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
 #include "span_1000/code_8007eba0.h"
-void func_80081934(void)
+void frameStoreCameraMatrices(void)
 {
     s32 count = gameModeGet();
     u16 i;
@@ -2006,7 +2006,7 @@ s32 value80125850Get(void) {
 #ifdef NON_MATCHING
 s32 func_80088CF0(s32, u8 *, s32, u8 *, s32, u8 *, s32, s32 *);
 s32 func_8008B080();
-s32 func_8008C8D0(s32, s32, u8, s32);
+s32 effectSpawnKind01(s32, s32, u8, s32);
 s32 gameModeIsActive();
 s32 noopStub8010BC08();
 #include "game/scene_resources.h"
@@ -2204,7 +2204,7 @@ loop_24:
             D_801C9178 = (s32) temp_v0_6;
             D_801C9174 = temp_v0_6 * temp_v0_6;
             if (D_auto_80135775 != 0) {
-                func_8008C8D0(0, 0, D_auto_80135775, 0);
+                effectSpawnKind01(0, 0, D_auto_80135775, 0);
             }
             func_8008B080();
         }

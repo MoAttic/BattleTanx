@@ -132,7 +132,7 @@ static inline CombatUnit *makeUnitActive(Unknown800A4500 *squad, CombatUnit *uni
     return unit;
 }
 
-CombatUnit *func_800A4500(Unknown800A4500 *squad) {
+CombatUnit *squadFindActiveUnit(Unknown800A4500 *squad) {
     CombatUnit *unit;
     s32 i;
 
@@ -144,7 +144,7 @@ CombatUnit *func_800A4500(Unknown800A4500 *squad) {
     }
     for (i = 0; i < 5; i++) {
         unit = unitGetRecord(squad->value00[i]);
-        if (unit->visible != 0 && func_800A0134(unit) > 0) {
+        if (unit->visible != 0 && entityFindReachablePoint(unit) > 0) {
             return makeUnitActive(squad, unit, &squad->value00[i]);
         }
     }
@@ -368,7 +368,7 @@ s32 unitResolveTargetRoute(void *arg0) {
 #include "span_1000/code_8007eba0.h"
 #include "span_1000/code_800a27d0.h"
 /* playerAddPoint -- appends the point arg1 to the player's one-entry point list and keeps the
- * first point's id from func_800A6AB4. */
+ * first point's id from effectSpawnKind14Station. */
 
 
 
@@ -381,7 +381,7 @@ void playerAddPoint(s32 arg0, f32 *arg1, s32 arg2, s32 arg3) {
         if (player->pointCount != 1) {
             player->points[player->pointCount].x = arg1[1];
             player->points[player->pointCount].z = arg1[0];
-            id = func_800A6AB4(arg0 & 0xFF, arg1, arg2, arg3);
+            id = effectSpawnKind14Station(arg0 & 0xFF, arg1, arg2, arg3);
             if (player->pointCount == 0) {
                 player->pointId = id;
             }
@@ -426,7 +426,7 @@ block_15:
                                 if (temp_v0_3 != 1) {
                                     temp_v0_2->points[temp_v0_3].x = (*(f32 *)((u8 *)(temp_s2) + 0x4C));
                                     temp_v0_2->points[temp_v0_2->pointCount].z = (*(f32 *)((u8 *)(temp_s2) + 0x48));
-                                    temp_v0_4 = func_800A6AB4((s32) var_s1, temp_s2 + 0x48, temp_v0, temp_s2);
+                                    temp_v0_4 = effectSpawnKind14Station((s32) var_s1, temp_s2 + 0x48, temp_v0, temp_s2);
                                     if (temp_v0_2->pointCount == 0) {
                                         temp_v0_2->pointId = temp_v0_4;
                                     }

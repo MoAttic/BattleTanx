@@ -1,6 +1,6 @@
 #include <ultra64.h>
 
-void func_80110BB8(void *arg0, s32 arg1) {
+void entriesRelocate(void *arg0, s32 arg1) {
     s32 i;
     u8 *entry;
 

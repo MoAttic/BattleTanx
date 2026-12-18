@@ -13,9 +13,9 @@ void func_8010DF90(void *arg, s32 *state) {
 
     barrage = arg;
     pos.x = barrage->origin.x + barrage->step.x * (barrage->row + 1) +
-            barrage->side.x * ((f32)barrage->column - 2.0f) + func_800F3880(60.0f) - 30.0f;
+            barrage->side.x * ((f32)barrage->column - 2.0f) + randomFloatScaled(60.0f) - 30.0f;
     pos.z = barrage->origin.z + barrage->step.z * (barrage->row + 1) +
-            barrage->side.z * ((f32)barrage->column - 2.0f) + func_800F3880(60.0f) - 30.0f;
+            barrage->side.z * ((f32)barrage->column - 2.0f) + randomFloatScaled(60.0f) - 30.0f;
     if (barrage->useEntity) {
         if ((barrage->column + barrage->row) % 3 == 0) {
             func_800A1408(barragePlayer(barrage->target)->team, barrage->target, 1, barrage->value30,

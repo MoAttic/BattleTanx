@@ -11,7 +11,7 @@
 #include "shared/bt_externs.h"
 #include "game/score_display.h"
 
-void func_800D3D10(s32 kind) {
+void menuDrawKindText(s32 kind) {
     char buffer[32];
 
     switch (kind) {
@@ -47,7 +47,7 @@ void func_800D3E28(s32 tick, s32 kind, s32 points, s32 bonus, s32 level, s32 tim
     if (tick == 0) {
         menuSetListBounds(points, bonus);
     }
-    phase = func_800D3AC4(tick, points, bonus, &exact, &offset);
+    phase = rangeTableFind(tick, points, bonus, &exact, &offset);
     func_800D3B2C(level, points + bonus - 1, time, mode);
     if (phase < 2) {
         return;
@@ -68,7 +68,7 @@ void func_800D3E28(s32 tick, s32 kind, s32 points, s32 bonus, s32 level, s32 tim
         textDrawString((s32 *)&D_8037A174, &D_80073CA8);
     }
     menuDrawNumber(kind);
-    func_800D3D10(kind);
+    menuDrawKindText(kind);
     if (phase == 6) {
         count = offset / 6;
         if (count > points) {
@@ -119,7 +119,7 @@ void controllerInitBindings(void) {
         presets++;
     } while (++player < 4);
 }
-void func_800D44CC(void) {
+void screenLoadImage5(void) {
     u32 temp_s0;
 
     temp_s0 = &D_auto_B04B1300 - D_B04AD7E0;
@@ -217,7 +217,7 @@ s32 func_800D455C(s32 unused) {
     D_803276D4 = temp_v0 + 9;
     func_800F4DFC(&D_803276D4, temp_s3, 0x46, D_auto_803275F8 + 0x140, 0xAA, 0, 0, 0, 0xFF);
     temp_t0 = D_803276D4;
-    sp54 = func_800AB95C(0U);
+    sp54 = tableSelectMode(0U);
     D_803276D4 = temp_t0 + 1;
     temp_t0->words.w0 = 0xFCFFFFFF;
     temp_t0->words.w1 = 0xFFFCF279;
@@ -262,7 +262,7 @@ s32 func_800D455C(s32 unused) {
     (*(s32 *)((u8 *)(temp_v0_2) + 0x30)) = 0xE7000000;
     D_803276D4 = temp_v0_2 + 7;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x3C))] + 0x200, 2, 1, 0x140, 0xB7, 0x20, 0x20, D_auto_803275F8, 0x39, 0x140, 0xB7, 0, 0, temp_f20, temp_f20);
-    func_800AB95C((u32) sp54);
+    tableSelectMode((u32) sp54);
     temp_v0_3 = D_803276D4;
     temp_v0_3->words.w0 = 0xFD100000;
     (*(s32 *)((u8 *)(temp_v0_3) + 8)) = 0xE8000000;
@@ -509,7 +509,7 @@ loop_15:
     }
     var_v0 = D_80327614;
     if (var_v0 != 0) {
-        sp54 = func_800AB95C(0U);
+        sp54 = tableSelectMode(0U);
         func_800F4DFC(&D_803276D4, 0x1E, 0x37, 0x104, 0xA5, 0, 0, 0, 0xC8);
         temp_v0_8 = D_803276D4;
         temp_f20_2 = D_auto_8007404C;
@@ -621,7 +621,7 @@ loop_15:
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         textSetPosition(0x6B, 0xCD);
         textDrawString((s32 *) &D_803276D4, &D_80074038);
-        var_v0 = func_800AB95C((u32) sp54);
+        var_v0 = tableSelectMode((u32) sp54);
     }
     return var_v0;
 }
@@ -646,7 +646,7 @@ s32 func_800D6060(void) {
         flag802E17D0Set();
         flag802E17D0WaitClear();
         temp_s0_2 = func_800D64CC();
-        func_8007D850();
+        frameInitTarget();
         D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
         func_800D455C(D_803276D8);
         temp_v1 = D_803276D4;
@@ -662,7 +662,7 @@ s32 func_800D6060(void) {
     } while (!(temp_s0_2 & 0xFF));
     do {
         var_s0 += 1;
-        func_8007D850();
+        frameInitTarget();
         D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
         func_800D455C(D_803276D8);
         temp_v1_3 = D_803276D4;
@@ -1311,7 +1311,7 @@ block_14:
     tableSelectIndex(3);
     textSetPosition(0x31, 0xCE);
     textDrawString((s32 *) &D_803276D4, &D_800740C0);
-    local.sp44 = func_800AB95C(0U);
+    local.sp44 = tableSelectMode(0U);
     if (D_80327614 != 0) {
         func_800F4DFC(&D_803276D4, 0x3E, 0x4C, 0xC3, 0x69, 0, 0, 0, 0xC8);
         temp_v0_10 = D_803276D4;
@@ -1492,7 +1492,7 @@ block_14:
     (*(u8 **)((u8 *)(temp_v0_19) + 0x1C)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
     D_803276D4 = temp_v0_19 + 9;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x24, 0xCE, 9, 9, 0, 0, temp_f20_3, temp_f20_3);
-    return func_800AB95C((u32) local.sp44);
+    return tableSelectMode((u32) local.sp44);
 }
 #else
 INCLUDE_ASM("span_1000", func_800D6BC0);
@@ -1504,7 +1504,7 @@ static inline void drawMenuFrame(s32 (*draw)(s32))
     Gfx *cmd;
     s32 next;
     s32 mask;
-    func_8007D850();
+    frameInitTarget();
     D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
     draw(D_803276D8);
     cmd = D_803276D4;

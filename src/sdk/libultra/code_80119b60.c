@@ -20,7 +20,7 @@ struct Shape_func_80119B60;
 
 
 
-void func_80119B60(struct Owner *owner, struct Shape_func_80119B60 *src, int index) {
+void voiceNodeInit(struct Owner *owner, struct Shape_func_80119B60 *src, int index) {
     owner->nodes[index].src = src;
     owner->nodes[index].b7 = src->b1;
     owner->nodes[index].b9 = src->b0;
@@ -45,7 +45,7 @@ struct Shape_func_80119BB4;
 
 
 
-void func_80119BB4(Shape_func_80119BB4 *owner, int index) {
+void voiceEntryReset(Shape_func_80119BB4 *owner, int index) {
     owner->entries[index].unk6 = 0;
     owner->entries[index].unkA = 0;
     owner->entries[index].unk7 = 0x40;

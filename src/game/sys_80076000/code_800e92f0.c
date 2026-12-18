@@ -43,7 +43,7 @@ f32 func_800E9318(struct ResetState *context) {
         local.start[1] = unit->position[0];
         target = unit->targetPoint;
         local.start[0] = ((CombatUnit *)context->unit)->position[2];
-        distance = func_800E0C8C(local.start, target);
+        distance = pointDistanceApprox(local.start, target);
         if (!(historyDistanceLimit() < distance)) {
             historyInitBuffer((struct InlineBuffer *)local.path);
             path = local.path;
@@ -83,7 +83,7 @@ float aiScoreInvertContext9318(void *context) {
     return D_8007486C - func_800E9318(context);
 }
 
-f32 func_800E9480(void *arg0) {
+f32 aiScorePairingWeight(void *arg0) {
     u8 partner;
 
     partner = (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 8))) + 0x359));
@@ -93,7 +93,7 @@ f32 func_800E9480(void *arg0) {
         return (*(f32 *)((u8 *)(unitFindPairing((*(s16 *)((u8 *)(arg0) + 0x18)), partner)) + 8)) * D_80074870;
     }
 }
-f32 func_800E94D8(void *arg0) {
+f32 aiScorePairingWeightInverse(void *arg0) {
     f32 var_f2;
     u8 temp_a1;
 

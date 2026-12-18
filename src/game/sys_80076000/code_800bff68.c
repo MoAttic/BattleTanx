@@ -7,7 +7,7 @@
 #include "shared/bt_gfx.h"
 #include "shared/bt_menu_render.h"
 
-u8 func_800BFF68(void) {
+u8 inputReadHoldFlagsB(void) {
     s32 temp_v0;
 
     temp_v0 = func_80096920(0, 0);
@@ -91,7 +91,7 @@ void func_800BFFC8(Gfx **list) {
 }
 
 INCLUDE_DATA("span_1000", D_800734F4);
-s32 func_800C082C(s32 arg0, s16 arg1) {
+s32 soundPlayAtVolumeB(s32 arg0, s16 arg1) {
     s32 temp_v0;
 
     temp_v0 = func_800796F0(arg0, 0);

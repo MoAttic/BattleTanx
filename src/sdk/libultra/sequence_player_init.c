@@ -41,7 +41,7 @@ void func_8011B314(ALSeqPlayer *player, AlSeqpConfig *config) {
     player->nextEvent.type = 9;
     player->maxChannels = config->maxChannels;
     player->chanState = (AlChanState *)audioHeapAllocate(0, 0, heap, config->maxChannels, sizeof(AlChanState));
-    func_8011B2A4(player);
+    channelsResetAll(player);
     voices = (AlVoiceState *)audioHeapAllocate(0, 0, heap, config->maxVoices, sizeof(AlVoiceState));
     player->vFreeList = NULL;
     for (i = 0; i < config->maxVoices; i++) {
@@ -50,9 +50,9 @@ void func_8011B314(ALSeqPlayer *player, AlSeqpConfig *config) {
     }
     player->vAllocTail = player->vAllocHead = NULL;
     events = (AlEventListItem *)audioHeapAllocate(0, 0, heap, config->maxEvents, sizeof(AlEventListItem));
-    func_8011B7BC(&player->evtq, events, config->maxEvents);
+    eventPoolInit(&player->evtq, events, config->maxEvents);
     player->node.next = NULL;
     player->node.handler = func_8011AB7C;
     player->node.clientData = player;
-    func_8011D450((AlSynth *)audioSynthDriver, player);
+    listPushFrontMasked((AlSynth *)audioSynthDriver, player);
 }

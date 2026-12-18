@@ -19,7 +19,7 @@ struct Unknown800A42BC {
     int value;
 };
 
-s32 func_800A6AB4();
+s32 effectSpawnKind14Station();
 
 struct Unknown800A4D1C {
     int unk_000[130];

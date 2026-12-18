@@ -11,7 +11,7 @@ void menuCallSceneInit1(void) {
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
 
-void func_800ABFD0(void) {
+void menuDrawTitleText(void) {
     func_800F4DFC(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
     func_8010698C(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
@@ -32,9 +32,9 @@ s32 func_800AC070(void) {
     func_801053B0(1);
     do {
         do {
-            func_8007D850();
+            frameInitTarget();
             D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
-            func_800ABFD0();
+            menuDrawTitleText();
             gSPEndDisplayList(D_803276D4++);
             frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
             if (++D_803276D8 >= 3) {

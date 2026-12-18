@@ -35,7 +35,7 @@ struct Shape_func_8011A134;
 
 
 
-unsigned char func_8011A134(struct Shape_func_8011A134 *a, struct B *b) {
+unsigned char voiceLevelClamped(struct Shape_func_8011A134 *a, struct B *b) {
     int v;
 
     v = b->unk60[a->unk31].unk7 + a->unk20->c;

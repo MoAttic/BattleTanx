@@ -87,13 +87,13 @@ void counter803C4D70Clear(void) {
 #include "shared/bt_span_1000_code_8010bfdc.h"
 
 
-void func_8010D9B0(EffectKind1D *effect) {
+void effectKind1DDraw(EffectKind1D *effect) {
     Unknown8008FC9C matrix;
 
     matrix = D_auto_800755D0;
     if (effect->startTick == 0) {
-        func_800A7744(matrix.value00, *(s32 *)&effect->center.x, 0, *(s32 *)&effect->center.z, 0);
-        func_80084CC4(sceneGet(), D_auto_802D5ACA, matrix.value00, NULL, 3,
+        targetSetRotationBasis(matrix.value00, *(s32 *)&effect->center.x, 0, *(s32 *)&effect->center.z, 0);
+        sceneDrawModelIfSphereVisible(sceneGet(), D_auto_802D5ACA, matrix.value00, NULL, 3,
                       (D_801B4AA8 / 8) % 2, &effect->center.z, D_80075614);
     }
 }
@@ -131,7 +131,7 @@ s32 func_8010DAA0(Unknown80090A0CPart1 *pos, s32 tag) {
             }
         }
     }
-    effect = func_8008AD10(0, 0x1D, 0x28);
+    effect = effectAllocate(0, 0x1D, 0x28);
     if (effect == 0) {
         return -1;
     }
@@ -145,21 +145,21 @@ s32 func_8010DAA0(Unknown80090A0CPart1 *pos, s32 tag) {
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8010bfdc.h"
-void func_8010DC0C(EffectKind1D *effect, s32 *state)
+void effectKind1DTick(EffectKind1D *effect, s32 *state)
 {
     f32 point[3];
     if (effect->startTick == 0) {
         point[0] = effect->center.x;
         point[1] = 0.0f;
         point[2] = effect->center.z;
-        func_800ED8C0(point, 13);
+        effectSpawnKind26(point, 13);
         if (effect->motion != 0) {
             func_80107170(effect->motion);
         }
         func_80085B4C(5, effect->center.x, effect->center.z);
         effect->startTick = D_801B4AA8;
     } else if (effect->startTick + 8 < D_801B4AA8) {
-        func_8009F958(effect, &effect->center, 108.0f, 20.0f, (u8)effect->owner);
+        effectBroadcastRadius(effect, &effect->center, 108.0f, 20.0f, (u8)effect->owner);
         *state = 2;
     }
 }
@@ -199,7 +199,7 @@ void func_8010DC0C(EffectKind1D *effect, s32 *state)
 
 
 /* Checks the pending action and updates its result fields when the timer allows it. */
-inline void func_8010DCD0(EffectKind1D *arg0, HandlerSender *arg1, s32 arg2, EffectMessage *arg3) {
+inline void effectKind1DHandler(EffectKind1D *arg0, HandlerSender *arg1, s32 arg2, EffectMessage *arg3) {
     s32 action;
     s32 result;
 
@@ -230,7 +230,7 @@ inline void func_8010DCD0(EffectKind1D *arg0, HandlerSender *arg1, s32 arg2, Eff
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-inline void func_8010DD78(Unknown8010DD78 *effect, void *unused1, void *unused2,
+inline void effectReportDeadline(Unknown8010DD78 *effect, void *unused1, void *unused2,
                                           Unknown8010DD78Part1 *report)
 {
     report->value00 = 1;
@@ -244,7 +244,7 @@ void effectForwardCall8B89C(void *effect) {
 }
 
 #include "span_1000/code_8008f4ec.h"
-void func_8010DDB4(void *effect) {
+void effectForwardTo8B89C(void *effect) {
     func_8008B89C(effect);
 }
 
@@ -252,10 +252,10 @@ void func_8010DDD4(EffectKind1D *effect, HandlerSender *sender, u32 action,
                    void *unused, EffectMessage *result) {
     switch (action) {
     case 0:
-        func_8010DCD0(effect, sender, action, result);
+        effectKind1DHandler(effect, sender, action, result);
         break;
     case 2:
-        func_8010DD78((Unknown8010DD78 *)effect, sender, unused, (Unknown8010DD78Part1 *)result);
+        effectReportDeadline((Unknown8010DD78 *)effect, sender, unused, (Unknown8010DD78Part1 *)result);
         break;
     case 3:
     case 7:
@@ -264,8 +264,8 @@ void func_8010DDD4(EffectKind1D *effect, HandlerSender *sender, u32 action,
     }
 }
 
-void func_8010DED4(Unknown80094704 *a, Unknown80094704 *b, Unknown80094704 *c, s32 param, u16 value30, u8 value32) {
-    Unknown8010DED4 *e = func_8008AD10(1, 0x1E, 0x34);
+void effectSpawnKind1E(Unknown80094704 *a, Unknown80094704 *b, Unknown80094704 *c, s32 param, u16 value30, u8 value32) {
+    Unknown8010DED4 *e = effectAllocate(1, 0x1E, 0x34);
 
     if (e != 0) {
         e->value14.value04 = a->value04;

@@ -97,7 +97,7 @@ s32 func_800CE214(void)
 }
 
 INCLUDE_DATA("span_1000", D_800738E8);
-void func_800CE4B0(void) {
+void screenLoadImage8(void) {
     u32 temp_s0;
 
     temp_s0 = &D_auto_B04B3280 - &D_auto_B04B1300;
@@ -142,12 +142,12 @@ void func_800CE554(void) {
     func_800F4DFC(&D_803276D4, left < 0 ? 0 : left, 70, right, 170, 0, 0, 0, 255);
     gDPSetCombine(D_803276D4++, 0xFFFFFF, 0xFFFCF279);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
-    mode = func_800AB95C(0);
+    mode = tableSelectMode(0);
     if (D_auto_80327674) {
         pakDrawPanel(14, 0, 0, 320, 70, D_80073B7C);
     }
     gDPSetRenderMode(D_803276D4++, 0x504240, 0);
-    func_800AB95C(mode);
+    tableSelectMode(mode);
     pakDrawPanel(3, left + 53, 22, 213, 29, D_auto_80073B80);
     func_8010698C((Unknown800AB128 **)&D_803276D4);
     textSetColor(255, 80, 0, 255);
@@ -200,7 +200,7 @@ void func_800CE554(void) {
         if (D_auto_80328170 >= 4) {
             func_80105A50(&D_803276D4, D_80073AE4, left, right);
             textSetPosition(left, 100);
-            func_800A9564(name, D_80327F5E + 32 * D_80328150);
+            entryNameDecode(name, D_80327F5E + 32 * D_80328150);
             func_80105A50(&D_803276D4, (char *)name, left, right);
             prompt = D_auto_80073B04;
         } else {
@@ -222,27 +222,27 @@ void func_800CE554(void) {
 }
 
 void func_800CE554(void);
-s32 func_800CF374(void);
-s32 func_800CF454(void);
+s32 savePakProbe(void);
+s32 saveFindSlotByName(void);
 s32 func_800CF4C0(void);
 
 s32 func_800CEE2C(void) {
     s32 mode, back = 10, next = 10;
     u8 action;
 
-    func_800CE4B0();
+    screenLoadImage8();
     mode = D_80134E75;
     switch (mode) {
     case 0:
         back = 0;
-        func_800CF374();
+        savePakProbe();
         if (!D_8032815C) {
             return 0;
         }
         break;
     case 1:
         back = 2;
-        func_800CF374();
+        savePakProbe();
         break;
     case 2:
         back = 2;
@@ -261,18 +261,18 @@ s32 func_800CEE2C(void) {
                     next = 0;
                     break;
                 }
-                D_8032816C = func_800CF454();
+                D_8032816C = saveFindSlotByName();
                 if (D_8032816C != -1) {
                     if (mode == 1) {
                         return 2;
                     }
                     if (mode == 2) {
-                        return func_800D0B0C() ? 10 : 11;
+                        return saveSettingsApplyLoaded() ? 10 : 11;
                     }
                     D_auto_80328170 = 7;
                 } else if (D_80328164 >= 257 && D_80328168 < 16) {
                     if (mode != 3) {
-                        func_800D05DC();
+                        saveSettingsInitDefaults();
                     }
                     D_auto_80328170 = 6;
                 } else {
@@ -308,7 +308,7 @@ s32 func_800CEE2C(void) {
         flag802E17D0Set();
         flag802E17D0WaitClear();
         action = func_800CF4C0();
-        func_8007D850();
+        frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
         func_800CE554();
         gSPEndDisplayList(D_803276D4++);
@@ -329,7 +329,7 @@ INCLUDE_ASM("span_1000", func_800CE554);
 INCLUDE_ASM("span_1000", func_800CEE2C);
 #endif
 #include "game/sys_80076000.h"
-s32 func_800CF374(void) {
+s32 savePakProbe(void) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;
@@ -337,13 +337,13 @@ s32 func_800CF374(void) {
     temp_v0 = controllerFirstConnectedIndex();
     D_8032815C = temp_v0;
     if (temp_v0 != 0) {
-        temp_v0_2 = func_800A9484(temp_v0);
+        temp_v0_2 = controllerPakProbe(temp_v0);
         D_80328160 = temp_v0_2;
         if (((temp_v0_2 == 2) | (temp_v0_2 == 0)) != 0) {
             temp_v0_3 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
             D_80328160 = temp_v0_3;
             if (temp_v0_3 == 0) {
-                D_80328160 = func_800A9B70(D_8032815C, &D_80328164);
+                D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
                 goto block_5;
             }
         } else {
@@ -364,7 +364,7 @@ block_5:
 #include "shared/bt_span_1000_code_8007a470.h"
 
 #include "game/sys_80076000.h"
-s32 func_800CF454(void) {
+s32 saveFindSlotByName(void) {
     s32 i;
     s32 j;
     u8 *name;
@@ -383,8 +383,8 @@ s32 func_800CF454(void) {
     return -1;
 }
 #ifdef NON_MATCHING
-s32 func_800A96CC(s32, s32 *);
-s32 func_800A9AB0(s32);
+s32 controllerPakFindFile(s32, s32 *);
+s32 controllerStatusLocked(s32);
 
 s32 func_800CF4C0(void) {
     s32 temp_v0;
@@ -438,14 +438,14 @@ s32 func_800CF4C0(void) {
             temp_v0_2 = controllerFirstConnectedIndex();
             D_8032815C = temp_v0_2;
             if (temp_v0_2 != 0) {
-                temp_v0_3 = func_800A9484(temp_v0_2);
+                temp_v0_3 = controllerPakProbe(temp_v0_2);
                 D_80328160 = temp_v0_3;
                 if (((temp_v0_3 == 2) | (temp_v0_3 == 0)) != 0) {
                     temp_v0_4 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
                     D_80328160 = temp_v0_4;
                     var_s1 = 5;
                     if (temp_v0_4 == 0) {
-                        D_80328160 = func_800A9B70(D_8032815C, &D_80328164);
+                        D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
                         goto block_13;
                     }
                     goto block_120;
@@ -470,18 +470,18 @@ block_120:
         if (!(temp_v0 & 0x20)) {
             var_v0 = 0;
             if (temp_v0 & 0x10) {
-                func_800A9AB0(D_8032815C);
+                controllerStatusLocked(D_8032815C);
                 temp_v0_5 = controllerFirstConnectedIndex();
                 D_8032815C = temp_v0_5;
                 if (temp_v0_5 != 0) {
-                    temp_v0_6 = func_800A9484(temp_v0_5);
+                    temp_v0_6 = controllerPakProbe(temp_v0_5);
                     D_80328160 = temp_v0_6;
                     if (((temp_v0_6 == 2) | (temp_v0_6 == 0)) != 0) {
                         temp_v0_7 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
                         D_80328160 = temp_v0_7;
                         var_s1 = 5;
                         if (temp_v0_7 == 0) {
-                            D_80328160 = func_800A9B70(D_8032815C, &D_80328164);
+                            D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
                             goto block_22;
                         }
                         goto block_120;
@@ -505,20 +505,20 @@ block_99:
         var_s1 = 4;
         goto block_120;
     case 10:
-        func_800D0CB4(temp_v0 & 0xFF);
+        menuMoveCursorClamped(temp_v0 & 0xFF);
         if (!(temp_v0 & 0x20)) {
             var_v0 = 0;
             if (temp_v0 & 0x10) {
                 temp_v0_8 = controllerFirstConnectedIndex();
                 D_8032815C = temp_v0_8;
                 if (temp_v0_8 != 0) {
-                    temp_v0_9 = func_800A9484(temp_v0_8);
+                    temp_v0_9 = controllerPakProbe(temp_v0_8);
                     D_80328160 = temp_v0_9;
                     if (((temp_v0_9 == 2) | (temp_v0_9 == 0)) != 0) {
                         temp_v0_10 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
                         D_80328160 = temp_v0_10;
                         if (temp_v0_10 == 0) {
-                            D_80328160 = func_800A9B70(D_8032815C, &D_80328164);
+                            D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
                             goto block_31;
                         }
                     } else {
@@ -553,14 +553,14 @@ block_119:
             temp_v0_11 = controllerFirstConnectedIndex();
             D_8032815C = temp_v0_11;
             if (temp_v0_11 != 0) {
-                temp_v0_12 = func_800A9484(temp_v0_11);
+                temp_v0_12 = controllerPakProbe(temp_v0_11);
                 D_80328160 = temp_v0_12;
                 if (((temp_v0_12 == 2) | (temp_v0_12 == 0)) != 0) {
                     temp_v0_13 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
                     D_80328160 = temp_v0_13;
                     var_s1 = 5;
                     if (temp_v0_13 == 0) {
-                        D_80328160 = func_800A9B70(D_8032815C, &D_80328164);
+                        D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
                         goto block_43;
                     }
                     goto block_120;
@@ -579,7 +579,7 @@ block_43:
 
         return var_v0;
     case 0:
-        func_800D0CB4(temp_v0 & 0xFF);
+        menuMoveCursorClamped(temp_v0 & 0xFF);
         if (temp_v0 & 0x20) {
             var_s1 = 4;
             goto block_120;
@@ -605,7 +605,7 @@ block_43:
         }
         var_v0 = 0;
         if (temp_v0 & 0x10) {
-            temp_v0_14 = func_800A979C(D_8032815C, (D_80328150 << 5) + (u8 *)&D_80327F50);
+            temp_v0_14 = controllerPakFileOpA(D_8032815C, (D_80328150 << 5) + (u8 *)&D_80327F50);
             D_80328160 = temp_v0_14;
             if (temp_v0_14 != 0) {
                 var_s1 = 5;
@@ -615,14 +615,14 @@ block_43:
             temp_v0_15 = controllerFirstConnectedIndex();
             D_8032815C = temp_v0_15;
             if (temp_v0_15 != 0) {
-                temp_v0_16 = func_800A9484(temp_v0_15);
+                temp_v0_16 = controllerPakProbe(temp_v0_15);
                 D_80328160 = temp_v0_16;
                 if (((temp_v0_16 == 2) | (temp_v0_16 == 0)) != 0) {
                     temp_v0_17 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
                     D_80328160 = temp_v0_17;
                     var_v0 = 0;
                     if (temp_v0_17 == 0) {
-                        D_80328160 = func_800A9B70(D_8032815C, &D_80328164);
+                        D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
                         goto block_63;
                     }
 
@@ -643,7 +643,7 @@ block_63:
 
         return var_v0;
     case 1:
-        func_800D0CB4(temp_v0 & 0xFF);
+        menuMoveCursorClamped(temp_v0 & 0xFF);
         if (!(temp_v0 & 0x20)) {
             var_v0 = 0;
             if (temp_v0 & 0x10) {
@@ -668,7 +668,7 @@ block_63:
         }
         var_v0 = 0;
         if (temp_v0 & 0x10) {
-            temp_v0_18 = func_800A979C(D_8032815C, (D_80328150 << 5) + (u8 *)&D_80327F50);
+            temp_v0_18 = controllerPakFileOpA(D_8032815C, (D_80328150 << 5) + (u8 *)&D_80327F50);
             D_80328160 = temp_v0_18;
             if (temp_v0_18 != 0) {
                 var_s1 = 5;
@@ -677,14 +677,14 @@ block_63:
             temp_v0_19 = controllerFirstConnectedIndex();
             D_8032815C = temp_v0_19;
             if (temp_v0_19 != 0) {
-                temp_v0_20 = func_800A9484(temp_v0_19);
+                temp_v0_20 = controllerPakProbe(temp_v0_19);
                 D_80328160 = temp_v0_20;
                 if (((temp_v0_20 == 2) | (temp_v0_20 == 0)) != 0) {
                     temp_v0_21 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
                     D_80328160 = temp_v0_21;
                     var_s1 = 5;
                     if (temp_v0_21 == 0) {
-                        D_80328160 = func_800A9B70(D_8032815C, &D_80328164);
+                        D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
                         goto block_81;
                     }
                     goto block_120;
@@ -703,23 +703,23 @@ block_81:
 
         return var_v0;
     case 6:
-        func_800D0CB4(temp_v0 & 0xFF);
+        menuMoveCursorClamped(temp_v0 & 0xFF);
         if (!(temp_v0 & 0x20)) {
             var_v0 = 0;
             if (temp_v0 & 0x10) {
-                temp_v0_22 = func_800A96CC(D_8032815C, &D_8032816C);
+                temp_v0_22 = controllerPakFindFile(D_8032815C, &D_8032816C);
                 D_80328160 = temp_v0_22;
                 if ((temp_v0_22 == 0) && (temp_v0_23 = func_800A9920(D_8032815C, D_8032816C, &D_auto_80328180), D_80328160 = temp_v0_23, (temp_v0_23 == 0))) {
                     temp_v0_24 = controllerFirstConnectedIndex();
                     D_8032815C = temp_v0_24;
                     if (temp_v0_24 != 0) {
-                        temp_v0_25 = func_800A9484(temp_v0_24);
+                        temp_v0_25 = controllerPakProbe(temp_v0_24);
                         D_80328160 = temp_v0_25;
                         if (((temp_v0_25 == 2) | (temp_v0_25 == 0)) != 0) {
                             temp_v0_26 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
                             D_80328160 = temp_v0_26;
                             if (temp_v0_26 == 0) {
-                                D_80328160 = func_800A9B70(D_8032815C, &D_80328164);
+                                D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
                                 goto block_92;
                             }
                             goto block_94;
@@ -750,13 +750,13 @@ block_94:
             D_8032815C = var_v0_2;
             if (var_v0_2 != 0) {
 block_110:
-                temp_v0_27 = func_800A9484(var_v0_2);
+                temp_v0_27 = controllerPakProbe(var_v0_2);
                 D_80328160 = temp_v0_27;
                 if (((temp_v0_27 == 2) | (temp_v0_27 == 0)) != 0) {
                     temp_v0_28 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
                     D_80328160 = temp_v0_28;
                     if (temp_v0_28 == 0) {
-                        D_80328160 = func_800A9B70(D_8032815C, &D_80328164);
+                        D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
                         goto block_114;
                     }
                 } else {
@@ -829,7 +829,7 @@ void func_800CFEB0(u8 highlight) {
         return;
     }
     if (!(D_auto_80134E70++ & 63)) {
-        func_800CF374();
+        savePakProbe();
     }
     gDPSetCombine(D_803276D4++, 0xFFFFFF, 0xFFFCF279);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
@@ -850,7 +850,7 @@ void func_800CFEB0(u8 highlight) {
     textSetPosition(x + 240, 210);
     textDrawString((s32 *)&D_803276D4, D_80073C50);
     textSetPosition(x + 281, 210);
-    func_801055D4(&D_803276D4, D_80328164 / 256);
+    textDrawNumberReversed(&D_803276D4, D_80328164 / 256);
     for (i = 0; i < 5; i++) {
         index = i + D_80328150;
         if (index >= 16) {
@@ -865,17 +865,17 @@ void func_800CFEB0(u8 highlight) {
         }
         entry = D_80327F5E + index * 32;
         if (*entry) {
-            func_800A9564(name, entry);
+            entryNameDecode(name, entry);
             textDrawString((s32 *)&D_803276D4, name);
             textDrawString((s32 *)&D_803276D4, D_80073C60);
-            func_800A9564(name, entry - 4);
+            entryNameDecode(name, entry - 4);
             textDrawString((s32 *)&D_803276D4, name);
         } else {
             textDrawString((s32 *)&D_803276D4, D_80073C58);
         }
         textSetPosition(x + 276, y);
         bytes = *(u32 *)((u8 *)&D_80327F50 + index * 32);
-        func_801055D4(&D_803276D4, bytes >> 8);
+        textDrawNumberReversed(&D_803276D4, bytes >> 8);
     }
 }
 #else
@@ -883,7 +883,7 @@ INCLUDE_ASM("span_1000", func_800CF4C0);
 INCLUDE_ASM("span_1000", func_800CFEB0);
 #endif
 
-void func_800D05DC(void) {
+void saveSettingsInitDefaults(void) {
     SavedSettings *settings = D_80134E78;
     SavedSettings *next, *third;
     SavedSettings *dest;
@@ -910,13 +910,13 @@ s32 func_800D0690(void) {
     temp_v0 = controllerFirstConnectedIndex();
     D_8032815C = temp_v0;
     if (temp_v0 != 0) {
-        temp_v0_2 = func_800A9484(temp_v0);
+        temp_v0_2 = controllerPakProbe(temp_v0);
         D_80328160 = temp_v0_2;
         if (((temp_v0_2 == 2) | (temp_v0_2 == 0)) != 0) {
             temp_v0_3 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
             D_80328160 = temp_v0_3;
             if (temp_v0_3 == 0) {
-                D_80328160 = func_800A9B70(D_8032815C, &D_80328164);
+                D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
                 goto block_5;
             }
         } else {
@@ -1018,7 +1018,7 @@ s32 func_800D0828(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 *arg5) {
     } while (var_t3 != temp_a3);
     *var_a2 = *var_t3;
     if (func_800D0690() != 0) {
-        func_800D0940();
+        cartWaitCommandDone();
     }
     return 0;
 }
@@ -1029,7 +1029,7 @@ INCLUDE_ASM("span_1000", func_800D0828);
 #include "game/sys_80076000.h"
 
 
-void func_800D0940(void) {
+void cartWaitCommandDone(void) {
     cartWaitReady();
     func_800AB690();
     D_80134E75 = 3;
@@ -1048,13 +1048,13 @@ s32 func_800D0994(void) {
     temp_v0 = controllerFirstConnectedIndex();
     D_8032815C = temp_v0;
     if (temp_v0 != 0) {
-        temp_v0_2 = func_800A9484(temp_v0);
+        temp_v0_2 = controllerPakProbe(temp_v0);
         D_80328160 = temp_v0_2;
         if (((temp_v0_2 == 2) | (temp_v0_2 == 0)) != 0) {
             temp_v0_3 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
             D_80328160 = temp_v0_3;
             if (temp_v0_3 == 0) {
-                D_80328160 = func_800A9B70(D_8032815C, &D_80328164);
+                D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
                 goto block_5;
             }
         } else {
@@ -1089,17 +1089,17 @@ block_5:
 done:
         D_8032816C = found;
         if (found != -1) {
-            var_a3 = func_800D0B0C();
+            var_a3 = saveSettingsApplyLoaded();
         }
     }
     return var_a3;
 }
 
-s32 func_800D0B0C(void) {
+s32 saveSettingsApplyLoaded(void) {
     s32 temp_v0;
     s32 result = -1;
 
-    temp_v0 = func_800A9850(D_8032815C, D_8032816C, &D_auto_80328180);
+    temp_v0 = controllerPakReadPageChecked(D_8032815C, D_8032816C, &D_auto_80328180);
     D_80328160 = temp_v0;
     if (temp_v0 == 0) {
         SavedSettings *settings = D_80134E78;
@@ -1119,7 +1119,7 @@ s32 func_800D0B0C(void) {
 }
 
 #include "game/sys_80076000.h"
-s32 func_800D0BD4(void) {
+s32 savePakProbeHasController(void) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;
@@ -1127,13 +1127,13 @@ s32 func_800D0BD4(void) {
     temp_v0 = controllerFirstConnectedIndex();
     D_8032815C = temp_v0;
     if (temp_v0 != 0) {
-        temp_v0_2 = func_800A9484(temp_v0);
+        temp_v0_2 = controllerPakProbe(temp_v0);
         D_80328160 = temp_v0_2;
         if (((temp_v0_2 == 2) | (temp_v0_2 == 0)) != 0) {
             temp_v0_3 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
             D_80328160 = temp_v0_3;
             if (temp_v0_3 == 0) {
-                D_80328160 = func_800A9B70(D_8032815C, &D_80328164);
+                D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
                 goto block_5;
             }
         } else {
@@ -1152,7 +1152,7 @@ block_5:
 #include "game/sys_80076000.h"
 
 
-void func_800D0CB4(s32 arg0) {
+void menuMoveCursorClamped(s32 arg0) {
     s32 temp_v0;
     s32 temp_v1;
     s32 var_a0;

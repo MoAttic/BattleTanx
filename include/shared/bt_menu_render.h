@@ -8,7 +8,7 @@
  * reads. Existing scalar return contracts are retained when this caller
  * ignores their result. The timer returns its 64-bit O32 v0/v1 pair. */
 s32 soundStopSlot(s32);
-void func_800AB9FC(s32 previous, s32 next);
+void screenTransitionSetup(s32 previous, s32 next);
 s32 func_800AC070(void);
 s32 func_800B850C(void);
 s32 func_800BFDB4(void);

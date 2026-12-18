@@ -170,7 +170,7 @@ s32 func_80122DC0(u8 *(*append)(u8 *, const u8 *, u32), u8 *out, const char *for
             return state.written;
         }
         state.flags = 0;
-        while ((flag = func_8011D404(D_80075EA4, *cursor)) != NULL) {
+        while ((flag = stringFindChar(D_80075EA4, *cursor)) != NULL) {
             state.flags |= D_80075EAC[flag - D_80075EA4];
             cursor++;
         }
@@ -184,7 +184,7 @@ s32 func_80122DC0(u8 *(*append)(u8 *, const u8 *, u32), u8 *out, const char *for
             cursor++;
             state.precision = formatNumber(&cursor, &values);
         }
-        state.modifier = func_8011D404(D_auto_80075EA0, *cursor) ? *cursor++ : 0;
+        state.modifier = stringFindChar(D_auto_80075EA0, *cursor) ? *cursor++ : 0;
         if (state.modifier == 'l' && *cursor == 'l') {
             state.modifier = 'L';
             cursor++;

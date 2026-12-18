@@ -9,7 +9,7 @@ static inline s32 spawnEffectKind08(Vec3f *position, Vec3f *direction, s16 arg2,
 {
     EffectKind08 *effect;
 
-    effect = func_8008AD10(1, 8, 0x40);
+    effect = effectAllocate(1, 8, 0x40);
     if (effect == 0) {
         return -1;
     }
@@ -98,9 +98,9 @@ void func_8008F248(void *arg0, s32 arg1, u16 arg2, f32 arg3, f32 arg4, f32 arg5,
     if (arg1 > 0) {
         temp_f30 = D_80071C58;
         do {
-            sp14 = arg3 + func_800F3880(arg4 - arg3);
-            temp_f20 = func_800F3880(temp_f30);
-            temp_f0 = func_800F3880(temp_f30);
+            sp14 = arg3 + randomFloatScaled(arg4 - arg3);
+            temp_f20 = randomFloatScaled(temp_f30);
+            temp_f0 = randomFloatScaled(temp_f30);
             sp10 = temp_f28 + (sp3C * temp_f20) + (sp4C * temp_f0);
             sp18 = temp_f26 + (sp44 * temp_f20) + (temp_fp * temp_f0);
             temp_ret = randomNext();
@@ -109,8 +109,8 @@ void func_8008F248(void *arg0, s32 arg1, u16 arg2, f32 arg3, f32 arg4, f32 arg5,
             temp_s0 = ((sp36 + (randomNext() & 0xFFF)) - 0x800) & 0xFFFF;
             sp20 = angleSin(temp_s0) * 9.0f;
             sp28 = angleCos(temp_s0) * 9.0f;
-            sp24 = func_800F3880(D_auto_80071C5C) + D_auto_80071C60;
-            temp_v0 = func_8008AD10(1, 8, 0x40);
+            sp24 = randomFloatScaled(D_auto_80071C5C) + D_auto_80071C60;
+            temp_v0 = effectAllocate(1, 8, 0x40);
             var_s1 += 1;
             if (temp_v0 != NULL) {
                 (*(f32 *)((u8 *)(temp_v0) + 0xC)) = sp10;
@@ -138,7 +138,7 @@ void func_8008F248(void *arg0, s32 arg1, u16 arg2, f32 arg3, f32 arg4, f32 arg5,
 INCLUDE_ASM("span_1000", func_8008F248);
 #endif
 #include "game/sys_80076000.h"
-void func_8008F4EC(f32 *max, f32 *min, FrameVertex *vertices, s32 count) {
+void vertexBoundsExtend(f32 *max, f32 *min, FrameVertex *vertices, s32 count) {
     s32 i;
 
     for (i = 0; i < count; i++) {
@@ -188,7 +188,7 @@ void func_8008F5D4(void *arg0, void *arg1, void *arg2) {
         var_s0 = temp_a0;
         do {
             if ((*(u8 *)((u8 *)(var_s0) + 0)) == 4) {
-                func_8008F4EC(&local.sp20, &local.sp10, (*(s32 *)((u8 *)(var_s0) + 4)), (u16) (*(u16 *)((u8 *)(var_s0) + 2)) >> 0xA);
+                vertexBoundsExtend(&local.sp20, &local.sp10, (*(s32 *)((u8 *)(var_s0) + 4)), (u16) (*(u16 *)((u8 *)(var_s0) + 2)) >> 0xA);
             }
             var_s0 += 2;
         } while (*var_s0 != 0xB8000000);
@@ -260,7 +260,7 @@ void func_8008F6F4(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angl
         var_a2 += 4;
         var_a3 += 4;
     } while (var_a2 != (void *)((u8 *)&D_80071C80 + 0x40));
-    temp_v0 = func_8008AD10(1U, 0x11, 0x48);
+    temp_v0 = effectAllocate(1U, 0x11, 0x48);
     if (temp_v0 != NULL) {
         (*(f32 *)((u8 *)(temp_v0) + 0xC)) = (f32) (*(f32 *)((u8 *)(arg0) + 0));
         (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) (*(f32 *)((u8 *)(arg0) + 4));
@@ -285,7 +285,7 @@ void func_8008F6F4(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angl
                 var_s0 = temp_a0;
                 do {
                     if ((*(u8 *)((u8 *)(var_s0) + 0)) == 4) {
-                        func_8008F4EC(&local.sp70, &local.sp60, (*(FrameVertex **)((u8 *)(var_s0) + 4)), (s32) ((u16) (*(u16 *)((u8 *)(var_s0) + 2)) >> 0xA));
+                        vertexBoundsExtend(&local.sp70, &local.sp60, (*(FrameVertex **)((u8 *)(var_s0) + 4)), (s32) ((u16) (*(u16 *)((u8 *)(var_s0) + 2)) >> 0xA));
                     }
                     var_s0 += 2;
                 } while (*var_s0 != 0xB8000000);
@@ -305,12 +305,12 @@ void func_8008F6F4(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angl
             temp_f22 = D_auto_80071CC4;
             temp_f24 = D_auto_80071CC8;
             temp_s0_2 = temp_s0 & 0xFFFF;
-            (*(f32 *)((u8 *)(temp_v0) + 0x28)) = (f32) ((func_800F3880(temp_f22) + temp_f24) * D_auto_80071CCC);
+            (*(f32 *)((u8 *)(temp_v0) + 0x28)) = (f32) ((randomFloatScaled(temp_f22) + temp_f24) * D_auto_80071CCC);
             temp_f26 = D_auto_80071CD0;
             temp_f20_2 = angleSin(temp_s0_2);
-            (*(f32 *)((u8 *)(temp_v0) + 0x24)) = (f32) (temp_f20_2 * temp_f26 * (func_800F3880(temp_f22) + temp_f24));
+            (*(f32 *)((u8 *)(temp_v0) + 0x24)) = (f32) (temp_f20_2 * temp_f26 * (randomFloatScaled(temp_f22) + temp_f24));
             temp_f20_3 = angleCos(temp_s0_2);
-            var_f20 = temp_f20_3 * temp_f26 * (func_800F3880(temp_f22) + temp_f24);
+            var_f20 = temp_f20_3 * temp_f26 * (randomFloatScaled(temp_f22) + temp_f24);
         } else {
             temp_f22_2 = D_auto_80071CD4;
             temp_f20_4 = temp_f20 * temp_f22_2;
@@ -332,7 +332,7 @@ void func_8008F6F4(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angl
         (*(u16 *)((u8 *)(temp_v0) + 0x34)) = local.sp96;
         (*(f32 *)((u8 *)(temp_v0) + 0x14)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x14)) + local.sp10.z);
         if ((u8) arg13 & 8) {
-            (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x10)) - func_800F3880(D_auto_80071CD8));
+            (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x10)) - randomFloatScaled(D_auto_80071CD8));
         }
     }
 }
@@ -362,7 +362,7 @@ void func_8008FB1C(Unknown8008FB1C *d, s32 *state) {
     if (flags & 2) {
         d->value40 = flags ^= 4;
         if (flags & 4) {
-            func_800ED8C0(d->value0C, (flags & 0x10) ? 0x19 : 0x15);
+            effectSpawnKind26(d->value0C, (flags & 0x10) ? 0x19 : 0x15);
         }
     }
     if ((!(d->value24[1] < 0.0f) || (!(d->value40 & 1) && ((d->value40 & 0xA) || (randomNext() & 7)))) && (d->value0C[1] > 0.0f)) {
@@ -375,7 +375,7 @@ void func_8008FB1C(Unknown8008FB1C *d, s32 *state) {
 }
 #include "shared/bt_span_1000_code_8008011c.h"
 
-void func_8008FC9C(Unknown8008FC9CPart1 *obj) {
+void objectDrawTransformed(Unknown8008FC9CPart1 *obj) {
     Unknown8008FC9C xf = D_80071C04;
     s32 session;
 
@@ -412,11 +412,11 @@ void func_8008FD6C(QueryObject *object, s32 *state) {
             if (!(*options & 8)) {
                 center.x = pos[0];
                 center.z = pos[2];
-                func_800ED8C0((Unknown800ED8C0 *)pos, 22);
-                func_8009F958(object, &center, 108.0f, 20.0f, 255);
+                effectSpawnKind26((Unknown800ED8C0 *)pos, 22);
+                effectBroadcastRadius(object, &center, 108.0f, 20.0f, 255);
             }
         } else {
-            func_800ED8C0((Unknown800ED8C0 *)pos, 5);
+            effectSpawnKind26((Unknown800ED8C0 *)pos, 5);
         }
         func_80107A14(&D_803B8254[object->index].box, 0x100, hits, &count);
         for (i = 0; i < count; i++) {
@@ -426,7 +426,7 @@ void func_8008FD6C(QueryObject *object, s32 *state) {
         }
     }
     if ((((u32 *)object)[7] & 0xC0000) == 0x40000) {
-        func_800ED8C0((Unknown800ED8C0 *)pos, 20);
+        effectSpawnKind26((Unknown800ED8C0 *)pos, 20);
         func_80085B4C(4, pos[0], pos[2]);
     }
     *options &= ~8;
@@ -562,7 +562,7 @@ INCLUDE_ASM("span_1000", func_800905D8);
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "span_1000/code_8008f4ec.h"
 
-/* func_8008AD10: types.abi.declared: reuse existing C; propagated semantic conflicts remain named */
+/* effectAllocate: types.abi.declared: reuse existing C; propagated semantic conflicts remain named */
 /* func_80106D18: types.abi.declared: reuse existing C; propagated semantic conflicts remain named; types.abi.draft_words: complete O32 argument slots, including caller stack operands */
 
 /* types.abi.stack_argument: func_80106D18: stack16: all mapped call sites prove the operand */
@@ -570,10 +570,10 @@ INCLUDE_ASM("span_1000", func_800905D8);
 /* types.abi.stack_argument: func_80106D18: stack24: all mapped call sites prove the operand */
                                                   /* size = 0x50 */
 
-s32 func_800907CC(s32 arg0, s32 arg1, s32 arg2, u16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s8 arg8) {
+s32 effectSpawnKind12(s32 arg0, s32 arg1, s32 arg2, u16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s8 arg8) {
     EffectKind12 *effect;
 
-    effect = func_8008AD10(0, 0x12, 0x20);
+    effect = effectAllocate(0, 0x12, 0x20);
     if (effect == 0) {
         return -1;
     }
@@ -592,7 +592,7 @@ void effectFillReport(Unknown800908CC *effect, void *unused1, void *unused2, Unk
     report->value08 = effect->value0C;
     report->value04 = effect->value10;
 }
-void func_800908F0(Unknown800908F0 *entity, s32 unused, f32 *target) {
+void effectAimAtTarget(Unknown800908F0 *entity, s32 unused, f32 *target) {
     f32 dx = target[1] - (f32)entity->value0C;
     f32 dz = target[0] - (f32)entity->value10;
 
@@ -607,7 +607,7 @@ void func_800908F0(Unknown800908F0 *entity, s32 unused, f32 *target) {
     entity->value1D |= 8;
     func_8008B89C(entity);
 }
-void func_80090A0C(Unknown80090A0C *mover, s32 unused, Unknown80090A0CPart1 *point) {
+void effectAimAtPoint(Unknown80090A0C *mover, s32 unused, Unknown80090A0CPart1 *point) {
     f32 dy = point->value04 - (f32)mover->value0C;
     f32 dx = point->value00 - (f32)mover->value10;
     s16 heading;

@@ -23,7 +23,7 @@ struct CommandQueueOwner {
 
 #pragma once
 
-void func_8011B9E0(CommandQueueOwner *owner);
+void audioPostEventType11(CommandQueueOwner *owner);
 
 #pragma once
 
@@ -43,7 +43,7 @@ struct Slot {
     char pad2C[0x4];
 };
 
-int func_8011C300(SlotTable *owner);
+int slotTableCurrentValue28(SlotTable *owner);
 #include "sdk/libultra.h"
 #pragma once
 

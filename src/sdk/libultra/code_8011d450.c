@@ -12,7 +12,7 @@ typedef struct Record8011D450B {
     s32 value20;
 } Record8011D450B;
 
-void func_8011D450(void *arg0, void *arg1) {
+void listPushFrontMasked(void *arg0, void *arg1) {
     Record8011D450A *arg1Record = arg1;
     Record8011D450B *arg0Record = arg0;
     s32 temp_a0;

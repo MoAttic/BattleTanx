@@ -111,7 +111,7 @@ s32 func_8009453C(f32 *point, f32 *screen, s32 index) {
         return result;
     }
     matrixMultiply4x4(record->camera.view.matrix, record->matrix.matrix, matrix);
-    func_800A7DBC(matrix, point, screen);
+    matrixTransformPointProjected(matrix, point, screen);
     viewport = record->viewport;
     screen[0] = (screen[0] * viewport->scale[0] + viewport->translate[0]) / 4.0f;
     viewport = record->viewport;

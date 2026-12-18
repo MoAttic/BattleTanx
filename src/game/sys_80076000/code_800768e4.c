@@ -5,7 +5,7 @@
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_80076000.h"
 #include "shared/bt_span_1000_code_80076068.h"
-void func_800768E4(void) {
+void cartProbeMemorySize(void) {
     s32 saved;
     u32 size;
     saved = cartDisableInterrupts();

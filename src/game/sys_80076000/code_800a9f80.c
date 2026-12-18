@@ -9,7 +9,7 @@ void frameSetTextureShift(s32 s, s32 t) {
     frame->t = t << 6;
 }
 
-void func_800A9FC4(f32 x, f32 y, f32 z) {
+void frameAddVertexXYZ(f32 x, f32 y, f32 z) {
     u16 count;
     FrameState *frame;
     FrameVertex *vertex;
@@ -33,7 +33,7 @@ void func_800A9FC4(f32 x, f32 y, f32 z) {
     frame->vertexCount++;
 }
 
-void func_800AA098(FrameVertexInput *source) {
+void frameAddVertexFromInput(FrameVertexInput *source) {
     u16 index;
     FrameState *frame;
     FrameVertex *vertex;

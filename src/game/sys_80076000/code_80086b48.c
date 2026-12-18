@@ -3,7 +3,7 @@
 #include "game/sys_80076000.h"
 #include <ultra64.h>
 
-void func_80086B48(u8 *arg0, f32 arg1) {
+void colorScaleClamped(u8 *arg0, f32 arg1) {
     f32 t;
     f32 t2;
     f32 t3;
@@ -171,7 +171,7 @@ INCLUDE_ASM("span_1000", func_80086DC0);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-s32 func_80086F3C(Unknown80086F3CPart2 *owner, s32 key, s32 value, s32 addRef) {
+s32 sceneRegisterKeyA(Unknown80086F3CPart2 *owner, s32 key, s32 value, s32 addRef) {
     Unknown80086F3CPart1 *table = owner->value28;
     s32 i;
 
@@ -191,7 +191,7 @@ s32 func_80086F3C(Unknown80086F3CPart2 *owner, s32 key, s32 value, s32 addRef) {
     table->value9370[table->value936C++].value04 = value;
     return 0;
 }
-s32 func_80087054(Unknown80086F3CPart2 *owner, s32 key, s32 value, s32 addRef) {
+s32 sceneRegisterKeyB(Unknown80086F3CPart2 *owner, s32 key, s32 value, s32 addRef) {
     Unknown80086F3CPart1 *table = owner->value28;
     s32 i;
 
@@ -281,7 +281,7 @@ s32 func_8008716C(Unknown800874F4Part1 *bank, s32 index, s32 hold) {
 #else
 INCLUDE_ASM("span_1000", func_8008716C);
 #endif
-s32 func_800874F4(Unknown800874F4Part1 *bank, s32 group, s32 hold)
+s32 sceneLoadGroupRefCounted(Unknown800874F4Part1 *bank, s32 group, s32 hold)
 {
     Unknown800874F4 *state = bank->value28;
     s32 refs;
@@ -323,7 +323,7 @@ s32 func_80087634(Unknown80087634Part1 *bank, s32 set, s32 hold)
     if (refs == 0) {
         state->value0C[set].value00 = (hold != 0) ? 2 : 1;
         for (i = 0; i < bank->value0C[set].value00; i++) {
-            if (func_800874F4(bank, bank->value0C[set].value02 + i, hold) < 0) {
+            if (sceneLoadGroupRefCounted(bank, bank->value0C[set].value02 + i, hold) < 0) {
                 return -1;
             }
         }
@@ -332,14 +332,14 @@ s32 func_80087634(Unknown80087634Part1 *bank, s32 set, s32 hold)
     if (hold != 0) {
         state->value0C[set].value00 = refs + 1;
         for (i = 0; i < bank->value0C[set].value00; i++) {
-            if (func_800874F4(bank, bank->value0C[set].value02 + i, hold) < 0) {
+            if (sceneLoadGroupRefCounted(bank, bank->value0C[set].value02 + i, hold) < 0) {
                 return -1;
             }
         }
     }
     return 0;
 }
-s32 func_80087798(Unknown80087798Part3 *bank, s32 group) {
+s32 sceneLoadGroup(Unknown80087798Part3 *bank, s32 group) {
     Unknown80087798Part2 *state = bank->value28;
     s32 i;
 
@@ -671,7 +671,7 @@ s16 func_800880B4(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 inde
 #else
 INCLUDE_ASM("span_1000", func_800880B4);
 #endif
-s32 func_80088280(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 index)
+s32 sceneCopyEntryChain(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 index)
 {
     s32 slot;
     Unknown80088280 *in;

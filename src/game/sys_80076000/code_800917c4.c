@@ -107,7 +107,7 @@ INCLUDE_ASM("span_1000", func_80091814);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_8009189C(s32 t, Unknown8009189C *start, Unknown8009189C *end, Unknown8009189C *out)
+void colorPointLerp(s32 t, Unknown8009189C *start, Unknown8009189C *end, Unknown8009189C *out)
 {
     out->value00 = start->value00 + (((end->value00 - start->value00) * t) >> 8);
     out->value02 = start->value02 + (((end->value02 - start->value02) * t) >> 8);
@@ -117,7 +117,7 @@ void func_8009189C(s32 t, Unknown8009189C *start, Unknown8009189C *end, Unknown8
     out->value0E = start->value0E + (((s32)(end->value0E - start->value0E) * t) >> 8);
 }
 
-void func_8009196C(s32 t, s32 count, Unknown8009189C *start, Unknown8009189C *end, Unknown8009189C *out)
+void colorPointLerpArray(s32 t, s32 count, Unknown8009189C *start, Unknown8009189C *end, Unknown8009189C *out)
 {
     s32 i;
 
@@ -173,7 +173,7 @@ Unknown80091CA4 *effectKind13Create(s32 value0C, s32 value10, s32 value14)
 {
     Unknown80091CA4 *effect;
 
-    effect = func_8008AD10(0, 0x13, sizeof(Unknown80091CA4));
+    effect = effectAllocate(0, 0x13, sizeof(Unknown80091CA4));
     if (effect == 0) {
         return 0;
     }
@@ -194,17 +194,17 @@ int effectFinishReturn2(void *unused, int *out) {
 }
 
 void sceneStartEffectFromRecord(Data80135834Ptr *arg0) {
-    func_80084CC4(sceneGet(), arg0->unkC, 0, arg0->unk10, 6, 0, arg0->unk14, D_80071E90);
+    sceneDrawModelIfSphereVisible(sceneGet(), arg0->unkC, 0, arg0->unk10, 6, 0, arg0->unk14, D_80071E90);
 }
 
-Unknown80091D6C *func_80091D6C(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 flags, u8 value0C)
+Unknown80091D6C *effectSpawnKind09(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 flags, u8 value0C)
 {
     Unknown80091D6C *effect;
     Unknown80091D6CPart3 *context;
     Unknown80091D6CPart2 *slot;
     Unknown80091D6CPart1 *entry;
 
-    effect = func_8008AD10(0, 9, 0x20);
+    effect = effectAllocate(0, 9, 0x20);
     if (effect == 0) {
         return 0;
     }
@@ -234,7 +234,7 @@ Unknown80091E98Part3 *func_80091E98(s32 group, s32 arg1, s32 arg2, s32 arg3, s32
     s16 attr;
     u8 mode;
 
-    effect = func_8008AD10(0, 5, 0x28);
+    effect = effectAllocate(0, 5, 0x28);
     mode = flags;
     if (effect == 0) {
         return 0;
@@ -317,7 +317,7 @@ void func_8009201C(Unknown80091D6C *effect, s32 *result) {
         position[0] = object->x;
         position[1] = 0;
         position[2] = object->z;
-        func_800ED8C0((Unknown800ED8C0 *)position, 7);
+        effectSpawnKind26((Unknown800ED8C0 *)position, 7);
         parts = scene->modelParts;
         for (i = 0; i < current->count; i++) {
             parts[current->first + i].frame = parts[end->first + i].frame;
@@ -568,7 +568,7 @@ block_21:
             }
             if (((u8) arg0->prefix[0xE] == ((u8) arg0->prefix[0xD] - 2)) && ((s32) (*(u8 *)((u8 *)(arg0) + 0xC)) & 0x0C000000)) {
                 temp_s0 = ((*(u16 *)((u8 *)(temp_s4_2) + 2)) + (*(u8 *)((u8 *)(temp_s4_2) + 0))) - 1;
-                var_v0 = func_8008AD10(0U, 0x13, 0x18);
+                var_v0 = effectAllocate(0U, 0x13, 0x18);
                 if (var_v0 == NULL) {
                     var_v0 = NULL;
                 } else {
@@ -777,7 +777,7 @@ void func_80093080(void *target, EffectContact *sender, void *data, s32 *result)
         }
         return;
     case 0:
-        func_80099CD8(sender->unit, 0x11);
+        unitPlayHitSound(sender->unit, 0x11);
         break;
     }
     *result = 0;
@@ -814,7 +814,7 @@ void sequenceEffectAdvanceStep(SequenceEffect *effect)
         func_80093F3C(effect);
     }
 }
-void func_8009345C(void *arg0, EffectContact *sender, u32 event, void *arg3, void *arg4) {
+void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *arg3, void *arg4) {
     SequenceEffect *effect = arg0;
     SceneObject *entry;
 

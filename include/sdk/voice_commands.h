@@ -11,12 +11,12 @@ struct AudioParameter;
 struct FilterState;
 struct Heap;
 
-void func_8011D790(struct AudioClock *clock, struct AudioParameter *parameter, u8 value);
-void func_8011D830(struct AudioClock *clock, struct AudioParameter *parameter, u8 value);
-void func_8011D8C0(struct AudioClock *clock, struct AudioParameter *parameter, f32 value);
-void func_8011DA00(struct AudioClock *clock, struct AudioParameter *parameter, s32 value);
-void func_8011DB80(struct AudioClock *clock, struct AudioParameter *parameter);
-void func_80119C34(ALSeqPlayer *player, ALBank *bank);
-void func_80119F70(struct Heap *heap, void *payload);
+void audioVoicePostType16(struct AudioClock *clock, struct AudioParameter *parameter, u8 value);
+void audioVoicePostType12(struct AudioClock *clock, struct AudioParameter *parameter, u8 value);
+void audioVoicePostPitch(struct AudioClock *clock, struct AudioParameter *parameter, f32 value);
+void audioVoicePostType14(struct AudioClock *clock, struct AudioParameter *parameter, s32 value);
+void audioVoicePostType15(struct AudioClock *clock, struct AudioParameter *parameter);
+void seqPlayerInitChannels(ALSeqPlayer *player, ALBank *bank);
+void heapBlockFree(struct Heap *heap, void *payload);
 
 #endif

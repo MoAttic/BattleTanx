@@ -28,7 +28,7 @@ void schedulerMessageLoop(Scheduler *scheduler) {
                 func_800790EC(scheduler);
                 break;
             case 0x29B:
-                func_800792C8(scheduler);
+                schedulerHandleTaskDone(scheduler);
                 break;
             case 0x29C:
                 schedulerHandleFrameSwap(scheduler);
@@ -98,7 +98,7 @@ void func_800790EC(void *state) {
             }
         }
         if ((D_801502E0 & 0xF) == 0xF) {
-            func_800A9010();
+            controllerPakRefreshAll();
         }
     } else {
         ticks = scheduler->value1EE + 1;
@@ -143,7 +143,7 @@ void func_800790EC(void *state) {
     }
 }
 
-void func_800792C8(void *state) {
+void schedulerHandleTaskDone(void *state) {
     Scheduler *scheduler = state;
     SchedulerTask *temp_a0;
     u16 temp_v1;

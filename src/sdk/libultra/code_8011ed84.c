@@ -29,7 +29,7 @@ s16 func_8011ED84(s32 samples, f64 target, f64 current, u16 *fraction) {
         current = 1.0;
     }
     count = (s32)((1.0 / samples) * scale);
-    index = (s32)(func_8011EBB8(target / current, &exponent) * 16.0);
+    index = (s32)(floatSplitMantissa(target / current, &exponent) * 16.0);
     step = 1.0 + (D_auto_801460B0[index - 8] + exponent) * D_80075DD0 / scale;
     while (count != 0) {
         if (count & 1) {

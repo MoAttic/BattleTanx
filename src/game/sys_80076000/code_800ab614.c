@@ -1,7 +1,7 @@
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
-void *func_800AB614(u32 table, u16 index) { return 0; }
+void *textureTableLookupStub(u32 table, u16 index) { return 0; }
 
 TextureInfo *textureTableGetInfo(s32 table) { return D_8013227C[table].info; }
 

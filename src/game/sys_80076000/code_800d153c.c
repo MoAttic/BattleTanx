@@ -63,10 +63,10 @@ void menuDrawLabel800D171C(void) {
     textDrawString(&D_8037A174, &D_80073CDC);
 }
 
-void func_800D176C(s32 value) {
+void menuDrawValueWhite6A(s32 value) {
     textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
     textSetPosition(0x10C, 0x6A);
-    func_80105688(&D_8037A174, value);
+    textDrawNumberDigits(&D_8037A174, value);
 }
 #include "shared/bt_menu_render.h"
 #include "game/sys_80076000.h"
@@ -97,31 +97,31 @@ void menuDrawLabel800D1874(void) {
     textDrawString(&D_8037A174, &D_80073D08);
 }
 
-void func_800D18C4(s32 arg0, void *arg1) {
+void menuDrawRowLabel(s32 arg0, void *arg1) {
     textSetColor(0, 0xFF, 0, 0xFF);
     textSetPosition(0x2E, (arg0 * 0xC) + 0x3A);
     textDrawString(&D_8037A174, arg1);
 }
 
-void func_800D1930(s32 value) {
+void menuDrawValueYellow3A(s32 value) {
     textSetColor(0xFF, 0xFF, 0, 0xFF);
     textSetPosition(0x10C, 0x3A);
-    func_80105688(&D_8037A174, value);
+    textDrawNumberDigits(&D_8037A174, value);
 }
 
 #include "shared/bt_menu_render.h"
 #include "game/sys_80076000.h"
 
 
-void func_800D1998(s32 value) {
+void menuDrawValueWhite46(s32 value) {
     textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
     textSetPosition(0x10C, 0x46);
-    func_80105688(&D_8037A174, value);
+    textDrawNumberDigits(&D_8037A174, value);
 }
 
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
-void func_800D1A00(s32 ticks) {
+void menuDrawTimeLineA(s32 ticks) {
     char secondsText[8];
     char text[0x10];
     s32 seconds;
@@ -132,10 +132,10 @@ void func_800D1A00(s32 ticks) {
     formatString(text, D_80073D18, minutes, secondsText + 1);
     textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
     textSetPosition(0xEC, 0x52);
-    func_80105750(&D_8037A174, text);
+    textDrawDigitAware(&D_8037A174, text);
 }
 
-void func_800D1AD0(s32 ticks) {
+void menuDrawTimeLineB(s32 ticks) {
     char secondsText[8];
     char text[0x10];
     s32 seconds;
@@ -146,7 +146,7 @@ void func_800D1AD0(s32 ticks) {
     formatString(text, D_80073D18, minutes, secondsText + 1);
     textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
     textSetPosition(0xEC, 0x5E);
-    func_80105750(&D_8037A174, text);
+    textDrawDigitAware(&D_8037A174, text);
 }
 
 #ifdef NON_MATCHING

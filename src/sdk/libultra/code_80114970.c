@@ -28,7 +28,7 @@ void func_80114970(void *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 near, f32 
     void *temp_v0;
     void *var_v0;
 
-    func_801147A0(m);
+    matrixSetIdentityFloat(m);
     temp_f12 = (f32) ((f64) fovy * D_80075A00) / 2.0f;
     sp1C = temp_f12;
     sp20 = func_801113A0(temp_f12);

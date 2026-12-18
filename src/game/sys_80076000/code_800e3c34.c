@@ -15,7 +15,7 @@
 
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
-s32 func_800E3C34(CombatUnit *unit, void *object, u32 serial) {
+s32 unitCanReachTargetEffect(CombatUnit *unit, void *object, u32 serial) {
     u32 storage[128];
     PointZX origin;
     EffectKind1B *target;
@@ -36,7 +36,7 @@ s32 func_800E3C34(CombatUnit *unit, void *object, u32 serial) {
     origin.x = unit->position[0];
     origin.z = unit->position[2];
     historyInitBuffer((struct InlineBuffer *)storage);
-    func_800DE1B4((U16HistoryQueue *)storage, unit->slot * 3);
+    historyQueuePush((U16HistoryQueue *)storage, unit->slot * 3);
     return (u16)func_800DE664(storage, &origin, &target->point, 1, 0) != 0;
 }
 #ifdef NON_MATCHING
@@ -53,7 +53,7 @@ s16 func_800E3CF0(AiUnitContext *context, f32 *weights, s32 *tracking) {
     u16 i;
 
     if (tracking) {
-        if (func_800E3C34(unit, unit->tracked, 0)) {
+        if (unitCanReachTargetEffect(unit, unit->tracked, 0)) {
             *tracking = 1;
             return 0xFF;
         }
@@ -124,7 +124,7 @@ s16 func_800E3F90(void *context) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800E4094(s16 unitId) {
+void unitClearPairingsFor(s16 unitId) {
     s16 other;
 
     for (other = 0; other < 20; other++) {
@@ -181,11 +181,11 @@ void func_800E4104(s16 arg0, s32 arg1, s8 arg2) {
     temp_f20 = D_8007463C;
     temp_s0_2 = temp_s1 + 0x98;
     temp_f22 = D_auto_80074640;
-    (*(f32 *)((u8 *)(temp_s1) + 0x70)) = (f32) ((temp_f24 * temp_f20) + (func_800F3940() * temp_f22));
+    (*(f32 *)((u8 *)(temp_s1) + 0x70)) = (f32) ((temp_f24 * temp_f20) + (randomFloatAveraged() * temp_f22));
     temp_f24_2 = temp_s3->intelligence;
-    (*(f32 *)((u8 *)(temp_s1) + 0x74)) = (f32) ((temp_f24_2 * temp_f20) + (func_800F3940() * temp_f22));
+    (*(f32 *)((u8 *)(temp_s1) + 0x74)) = (f32) ((temp_f24_2 * temp_f20) + (randomFloatAveraged() * temp_f22));
     historyInitBuffer(temp_s0_2);
-    func_800E1EE0(temp_s1 + 0x298);
+    searchResultReset(temp_s1 + 0x298);
     local.sp1C = temp_v0->position[0];
     local.sp18 = temp_v0->position[0];
     (*(s16 *)((u8 *)(temp_s1) + 0x2AA)) = func_800DE3EC(temp_s0_2, &local.sp18);
@@ -243,8 +243,8 @@ static inline void setUnitMode(CombatUnit *unit, u8 mode) {
     if (mode == 2) {
         unit->value40A = 0x80;
         if (previous == 1 && !(unit->flags & 4)) {
-            func_800E9894(&context, findUnitMemberId(unit));
-            func_800EA1FC(&context, 0);
+            aiScoreContextInit(&context, findUnitMemberId(unit));
+            aiQueueRunUntil(&context, 0);
             callbackStackPush(context.value10, 0xB);
         }
     } else {
@@ -264,7 +264,7 @@ void func_800E4344(CombatUnit *unit, s32 engaged) {
     }
 }
 
-void func_800E445C(CombatUnit *unit) {
+void unitStopAndIdle(CombatUnit *unit) {
     func_800E4344(unit, 0);
     setUnitMode(unit, 0);
 }
@@ -272,7 +272,7 @@ void func_800E445C(CombatUnit *unit) {
 #include "shared/bt_player.h"
 #include "shared/bt_unit.h"
 #include "span_1000/code_8007eba0.h"
-void func_800E4494(CombatUnit *unit)
+void unitAwardKill(CombatUnit *unit)
 {
     PlayerRecord *entity;
     u16 count;
@@ -285,7 +285,7 @@ void func_800E4494(CombatUnit *unit)
     }
 }
 
-void func_800E44EC(Unknown800E44ECRaw0 *arg0, Unknown800E44ECRaw1 *arg1) {
+void unitAwardKillEither(Unknown800E44ECRaw0 *arg0, Unknown800E44ECRaw1 *arg1) {
     u16 temp_v1;
     u8 var_a0;
     Unknown800E44ECRaw2 *temp_v0;
@@ -306,7 +306,7 @@ block_4:
         }
     }
 }
-void func_800E4584(Unknown800E4584Part1 *first, Unknown800E4584Part1 *second)
+void unitAwardKillPair(Unknown800E4584Part1 *first, Unknown800E4584Part1 *second)
 {
     Unknown800A5D5C *record;
     u8 entityId;
@@ -352,7 +352,7 @@ void func_800E4660(CombatUnit *unit, void *effect, s32 unused, f32 *point) {
     }
     kind = contact->kind;
     if (kind == 0x1B) {
-        func_800A2DC0(effect);
+        effectKind1BExplode(effect);
     } else if (kind == 0) {
         other = contact->unit;
         if (unit->value350 == 2) {
@@ -386,18 +386,18 @@ INCLUDE_ASM("span_1000", func_800E4660);
 #endif
 #include "shared/bt_span_1000_code_800e3bc0.h"
 
-/* func_800E480C -- does nothing.
+/* unitHandlerEmptyA -- does nothing.
  *
  * Two words: the return and an empty delay slot. The cartridge keeps the entry point, so
  * something calls it; what it was meant to do, if anything, is not in the image.
  */
 
-void func_800E480C(void) {
+void unitHandlerEmptyA(void) {
 }
 
               /* size 0x0 */
 
-void func_800E4814(void) {
+void unitHandlerEmptyB(void) {
 
 }
 

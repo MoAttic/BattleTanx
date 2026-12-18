@@ -11,7 +11,7 @@ s32 func_8007A5A4(AudioFrameInfo *frame, AudioFrameInfo *previous) {
     void *message;
     u64 **commandList;
 
-    func_8007A968();
+    audioDmaBuffersReclaim();
     outputBuffer = osVirtualToPhysical(frame->outputBuffer);
     if (previous != 0) {
         osAiSetNextBuffer(previous->outputBuffer, previous->frameSamples << 2);

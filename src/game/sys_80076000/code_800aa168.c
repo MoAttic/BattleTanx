@@ -5,7 +5,7 @@
 #include "shared/bt_span_1000_code_8007eba0.h"
 
 
-void func_800AA168(u16 count, FrameVertexSource *source)
+void frameAddVertexArray(u16 count, FrameVertexSource *source)
 {
     FrameState *record;
     FrameVertex *vertex;

@@ -108,12 +108,12 @@ void func_8007B280(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
     *(u16 *)&request[2] = arg3;
     do {
         mode = D_auto_801B4AD0;
-        if (mode == 0 && func_8007C58C(15) < 0) {
+        if (mode == 0 && gameRunStateUntilResolved(15) < 0) {
             D_801B4AE0 = 2;
             return;
         }
         if (mode == 5 || mode == 9 || mode == 13) {
-            func_8007C58C(16 + (mode - 5) / 4);
+            gameRunStateUntilResolved(16 + (mode - 5) / 4);
         }
         D_801B4AE0 = 2;
         for (index = 0; index < 0x220 / 4; index++) {
@@ -392,7 +392,7 @@ loop_3:
     func_8008B9E8();
     temp_v1 = (*(u32 *)((u8 *)(arg0) + 0));
     if ((temp_v1 < 3U) || (temp_v1 == 9)) {
-        func_800A30A8();
+        playerOrderShuffle();
     } else {
         playerIndexTablesInit();
     }
@@ -431,7 +431,7 @@ block_12:
         if (value80137900Get() != 0) {
             cameraResetForPlayer0();
         } else {
-            func_8007C2A0(arg0);
+            gameSetupHudSizeForMode(arg0);
         }
         func_800F5960();
         if ((*(u32 *)((u8 *)(arg0) + 0)) != 8) {
@@ -465,7 +465,7 @@ loop_23:
             audioSlotsEnableAll();
             func_8007F2A0();
             flag802E17D0Set();
-            func_8007D850();
+            frameInitTarget();
             sceneRenderFrame();
             func_800803A4();
             temp_s0 = func_8007D998();
@@ -536,7 +536,7 @@ typedef struct Record8007C2A0A {
     s32 value1CC;
 } Record8007C2A0A;
 
-void func_8007C2A0(void *arg0) {
+void gameSetupHudSizeForMode(void *arg0) {
     Record8007C2A0A *state = arg0;
     u32 mode;
 
@@ -547,7 +547,7 @@ void func_8007C2A0(void *arg0) {
     case 4:
     case 6:
         func_800A4B2C();
-        func_800A66C8();
+        teamPointsTally();
         break;
     }
     if (state->value1CC == 1) {
@@ -589,7 +589,7 @@ s32 func_8007C344(s32 mode) {
         case 6: D_801B4AE0 = func_800D6060(); break;
         case 7: D_801B4AE0 = func_800D89F4(); break;
         case 8: D_801B4AE0 = func_800DA9B4(); break;
-        case 9: D_801B4AE0 = func_800DC93C(); break;
+        case 9: D_801B4AE0 = screenRunLoop(); break;
         case 10: D_801B4AE0 = func_800CEE2C(); break;
         case 12: D_801B4AE0 = 11; break;
         case 14: D_801B4AE0 = func_800AC070(); break;
@@ -599,7 +599,7 @@ s32 func_8007C344(s32 mode) {
         case 18: D_801B4AE0 = func_800C3534(); break;
         case 19: D_801B4AE0 = func_800C4AE0(); break;
         }
-        func_800AB9FC(previous, (u8)D_801B4AE0);
+        screenTransitionSetup(previous, (u8)D_801B4AE0);
     }
     cartWaitReady();
     D_auto_801B4BF8 = 0;

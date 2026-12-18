@@ -105,7 +105,7 @@ s32 areaIsClearAt(f32 x, f32 y, s32 sizeIndex)
     s32 count;
     f32 half;
     half = D_80126038[sizeIndex] * D_80072C80;
-    func_80109268(&box, x, y, -half, half, -half, half, 0);
+    areaBoxInit(&box, x, y, -half, half, -half, half, 0);
     return !func_80107A14(&box, 16, results, &count);
 }
 
@@ -113,7 +113,7 @@ s32 areaIsClearAt(f32 x, f32 y, s32 sizeIndex)
 #include "shared/bt_externs.h"
 static inline void buildBox(AreaBox *box, f32 x, f32 y, f32 half)
 {
-    func_80109268(box, x, y, -half, half, -half, half, 0);
+    areaBoxInit(box, x, y, -half, half, -half, half, 0);
 }
 
 s32 areaIsClearAtSized(f32 x, f32 y, s32 unused2, s32 unused3, s32 sizeIndex)
@@ -150,11 +150,11 @@ s32 func_800A1408(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from,
     if (check) {
         for (i = 0; i < 2; i++) {
             size = D_80126038[sizeIndex] * D_80072C88;
-            func_80109268(&box, from->x, from->z, -size, size, -size, size, 0);
+            areaBoxInit(&box, from->x, from->z, -size, size, -size, size, 0);
             if (func_80107A14((struct QueryBox *)&box, 16, results, &count)) return -1;
         }
     }
-    effect = func_8008AD10(1, 0x1B, 0x3C);
+    effect = effectAllocate(1, 0x1B, 0x3C);
     if (!effect) return -1;
     base = &effect->base;
     effect->sequence = D_8012607C;
@@ -327,7 +327,7 @@ void func_800A16C0(void *arg0, s32 *arg1) {
             temp_f0 = temp_f26 * D_80072C94;
             temp_f2 = (s32) temp_f0;
             temp_f2_2 = (s32) -temp_f0;
-            func_80109268(&local.sp68, (s32) (*(f32 *)((u8 *)(arg0) + 0x20)), (s32) (*(f32 *)((u8 *)(arg0) + 0x1C)), temp_f2_2, temp_f2, temp_f2_2, temp_f2, 0U);
+            areaBoxInit(&local.sp68, (s32) (*(f32 *)((u8 *)(arg0) + 0x20)), (s32) (*(f32 *)((u8 *)(arg0) + 0x1C)), temp_f2_2, temp_f2, temp_f2_2, temp_f2, 0U);
             if (!(func_80107A14(&local.sp68, 0x10, &local.sp28, &local.sp80) & 0xFF)) {
                 (*(s32 *)((u8 *)(arg0) + 0x28)) = 0;
                 (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) & 0xF6);
@@ -473,7 +473,7 @@ block_61:
                         } while (var_a2 != (&D_auto_80072C24 + 0x40));
                         if ((*(u8 *)((u8 *)(arg0) + 0x31)) == 0) {
                             (*(u8 *)((u8 *)(arg0) + 0x31)) = 0x10U;
-                            func_800A7744(&local.sp28, (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
+                            targetSetRotationBasis(&local.sp28, (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
                             temp_v0_5 = temp_s4 * 0xC;
                             local.sp88 = *(s32 *)((u8 *)&D_auto_80125FD0 + temp_v0_5);
                             local.sp8C = *(s32 *)((u8 *)&D_auto_80125FD4 + temp_v0_5);
@@ -513,7 +513,7 @@ block_80:
                             goto block_85;
                         }
                         if ((*(u8 *)((u8 *)(arg0) + 0x32)) != 0) {
-                            func_800A7744(&local.sp28, (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
+                            targetSetRotationBasis(&local.sp28, (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
                             temp_v0_6 = temp_s4 * 0xC;
                             local.sp88 = *(s32 *)((u8 *)&D_auto_80125FD0 + temp_v0_6);
                             local.sp8C = *(s32 *)((u8 *)&D_auto_80125FD4 + temp_v0_6);
@@ -533,7 +533,7 @@ block_80:
                             local.spA0 = (*(f32 *)((u8 *)(temp_v0_3) + 0x2C));
 block_85:
                             if ((*(u8 *)((u8 *)(arg0) + 0x32)) != 0) {
-                                func_800E3C18(temp_v0_3, arg0);
+                                objectSetLinkIfEmpty(temp_v0_3, arg0);
                                 var_v0_7 = 1;
                                 if ((u32) (temp_s2 & 0xFFFF) < 0x200U) {
                                     temp_f6_2 = (*(f32 *)((u8 *)(temp_v0_3) + 0x24)) - (*(f32 *)&local.sp68);
@@ -691,7 +691,7 @@ block_151:
                             var_a2_2 += 0x10;
                             var_a3_2 += 0x10;
                         } while (var_a2_2 != (&D_auto_80072C24 + 0x40));
-                        func_800A7744(&local.sp68.values[8], (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
+                        targetSetRotationBasis(&local.sp68.values[8], (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
                         temp_v0_10 = temp_s4 * 0xC;
                         local.spD8 = *(s32 *)((u8 *)&D_auto_80125FD0 + temp_v0_10);
                         local.spDC = *(s32 *)((u8 *)&D_auto_80125FD4 + temp_v0_10);
@@ -786,7 +786,7 @@ void func_800A27D0(void *arg0, void *arg1, void *arg2, s32 *arg3) {
             point[1] = 0;
             point[0] = (*(f32 *)((u8 *)(arg0) + 0x20));
             point[2] = (*(f32 *)((u8 *)(arg0) + 0x1C));
-            func_800ED8C0((Unknown800ED8C0 *) &point[0], 5);
+            effectSpawnKind26((Unknown800ED8C0 *) &point[0], 5);
             func_8008EF1C(&point[0], &velocity[0], 0, (*(u16 *)((u8 *)(arg0) + 0x18)), 0, D_auto_80072D84, D_80125FB0[*(s32 *)((u8 *)arg0 + 0x14)], 1, D_80126038[(*(s32 *)((u8 *)(arg0) + 0x14))], (s32) playerGetRecord((*(u16 *)((u8 *)(arg0) + 0x12)))->soundClass);
             (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) | 1);
             temp_v0_3 = playerGetRecord((*(u16 *)((u8 *)(arg2) + 0x16)));
@@ -907,7 +907,7 @@ INCLUDE_ASM("span_1000", func_800A2A44);
 INCLUDE_ASM("span_1000", func_800A2C38);
 #endif
 
-void func_800A2DC0(EffectKind1B *effect) {
+void effectKind1BExplode(EffectKind1B *effect) {
     f32 position[3];
     Vec3f velocity = D_80072CCC;
 
@@ -915,7 +915,7 @@ void func_800A2DC0(EffectKind1B *effect) {
     position[0] = effect->point.x;
     position[1] = 0.0f;
     position[2] = effect->point.z;
-    func_800ED8C0((Unknown800ED8C0 *)position, 5);
+    effectSpawnKind26((Unknown800ED8C0 *)position, 5);
     func_8008EF1C(position, &velocity, 0, effect->value18, 0, D_80072D94,
                   D_80125FB0[effect->value14], 1, D_80126038[effect->value14],
                   playerGetRecord(effect->value12)->soundClass);
@@ -949,7 +949,7 @@ void func_800A2DC0(EffectKind1B *effect) {
 
 /* extern */
 
-void func_800A2EA4(EffectKind1B *arg0, s32 arg1, u32 arg2, s32 arg3, PositionReport *arg4) {
+void effectKind1BReport(EffectKind1B *arg0, s32 arg1, u32 arg2, s32 arg3, PositionReport *arg4) {
     switch (arg2) {                                 /* irregular */
     case 0:
         func_800A27D0(arg0, arg1, arg3, arg4);

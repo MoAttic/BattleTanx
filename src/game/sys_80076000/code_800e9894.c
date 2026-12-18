@@ -54,7 +54,7 @@
 
 
 /* Initializes an object from the selected resource and its metadata. */
-void func_800E9894(AiUnitContext *arg0, s16 arg1) {
+void aiScoreContextInit(AiUnitContext *arg0, s16 arg1) {
     s16 temp_a1;
     u8 temp_v1;
     CombatUnit *temp_a0;
@@ -77,7 +77,7 @@ void func_800E9894(AiUnitContext *arg0, s16 arg1) {
     arg0->selection = &temp_a0->state;
     arg0->queue = &temp_a0->callbackQueue;
 }
-void func_800E9940(void *arg0, s32 arg1) {
+void aiContextInit(void *arg0, s32 arg1) {
     PlayerRecord *temp_v0;
     u8 temp_v1;
 

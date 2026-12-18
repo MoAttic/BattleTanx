@@ -11,7 +11,7 @@ struct Shape_func_8011B7BC;
 
 
 
-/* func_8011B7BC -- clears the five words at the head of the accumulator, then walks `count`
+/* eventPoolInit -- clears the five words at the head of the accumulator, then walks `count`
  * consecutive 0x1C-byte entries and hands each one, with the accumulator, to audioLinkNode. The
  * five sw of $zero fix the head as five words; the 0x1C add per iteration fixes the entry stride.
  */
@@ -21,7 +21,7 @@ struct Shape_func_8011B7BC;
 
 
 
-void func_8011B7BC(struct Accum *accum, struct Shape_func_8011B7BC *entries, int count) {
+void eventPoolInit(struct Accum *accum, struct Shape_func_8011B7BC *entries, int count) {
     int i;
     struct Shape_func_8011B7BC *entry;
 

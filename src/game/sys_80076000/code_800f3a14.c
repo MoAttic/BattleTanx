@@ -18,7 +18,7 @@ typedef struct Record800F3A24A {
     f32 value08;
 } Record800F3A24A;
 
-f32 func_800F3A24(void *arg0) {
+f32 vec3Normalize(void *arg0) {
     Record800F3A24A *arg0Record = arg0;
     f32 temp_f0;
     f32 temp_f2;

@@ -13,7 +13,7 @@ typedef struct Record8011B730B {
     s32 value08;
 } Record8011B730B;
 
-s32 func_8011B730(void *arg0, s16 *arg1) {
+s32 eventListNext(void *arg0, s16 *arg1) {
     Record8011B730A *arg0Record = arg0;
     s32 delta;
     s32 mask;

@@ -41,7 +41,7 @@ typedef struct Record8007D850D {
     s32 value14;
 } Record8007D850D;
 
-void func_8007D850(void) {
+void frameInitTarget(void) {
     void *sp0;
     Record8007D850C *sp4;
     Record8007D850D *sp8;

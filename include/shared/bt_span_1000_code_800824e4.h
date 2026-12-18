@@ -6,7 +6,7 @@ s32 func_80094C58(s32 a, s32 b, s32 c, s32 d, s32 view, s32 *x0, s32 *d0, s32 *x
 extern void noopStub80085468(void);
 
 
-extern void func_80085330(void * arg0, s32 arg1);
+extern void gfxListPatchApply(void * arg0, s32 arg1);
 
 
 extern void noopStub80085460(void);

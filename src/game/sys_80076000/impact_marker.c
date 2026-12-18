@@ -34,7 +34,7 @@ void func_80090BE0(ImpactMarker *marker, s32 *sender, u32 event, f32 *point, s32
             *reply = 0;
             break;
         case 0:
-            func_80099CD8((struct CombatUnit *)sender[3], 0x23);
+            unitPlayHitSound((struct CombatUnit *)sender[3], 0x23);
             marker->active = 1;
             marker->angle = ((u16 *)point)[6];
             func_8008B89C(marker);

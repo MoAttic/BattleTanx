@@ -55,8 +55,8 @@ void func_80090F94(void *object) {
                 }
             }
         }
-        func_800A7744(matrix.value00, (*(s32 *)((u8 *)(effect) + 0x10)), 0, (*(s32 *)((u8 *)(effect) + 0xC)), (s32) (*(u16 *)((u8 *)(effect) + 0x14)));
-        func_80084B90(sceneGet(), D_auto_802D5A30[D_auto_80125CE0[(*(s32 *)((u8 *)(effect) + 0x18))]], matrix.value00, 3, 0, effect + 0xC, (s32) (*(u8 *)((u8 *)(effect) + 0x30)));
+        targetSetRotationBasis(matrix.value00, (*(s32 *)((u8 *)(effect) + 0x10)), 0, (*(s32 *)((u8 *)(effect) + 0xC)), (s32) (*(u16 *)((u8 *)(effect) + 0x14)));
+        sceneDrawModelIfVisibleMasked(sceneGet(), D_auto_802D5A30[D_auto_80125CE0[(*(s32 *)((u8 *)(effect) + 0x18))]], matrix.value00, 3, 0, effect + 0xC, (s32) (*(u8 *)((u8 *)(effect) + 0x30)));
     }
 }
 
@@ -64,7 +64,7 @@ void func_80090F94(void *object) {
 #include "game/sys_80076000.h"
 
 
-void func_80091108(struct PolygonPoint *origin, struct PolygonPoint *out) {
+void quadOffsetFromOrigin(struct PolygonPoint *origin, struct PolygonPoint *out) {
     Quad2f quad;
     s32 i;
     quad = D_80071E64;
@@ -92,7 +92,7 @@ s32 func_800911A0(struct PolygonPoint *position, s32 kind, s32 duration, s32 own
     if (kind == 5 ? D_80134E69 : (kind && !D_80134E65)) {
         return 0;
     }
-    effect = func_8008AD10(duration > 0, 3, sizeof(PickupEffect));
+    effect = effectAllocate(duration > 0, 3, sizeof(PickupEffect));
     if (!effect) {
         return -1;
     }
@@ -103,7 +103,7 @@ s32 func_800911A0(struct PolygonPoint *position, s32 kind, s32 duration, s32 own
     effect->kind = kind;
     effect->state = 0;
     effect->position = *position;
-    func_80091108(&effect->position, corners);
+    quadOffsetFromOrigin(&effect->position, corners);
     effect->motion = func_80106D18((s32)effect, (s32)position->x, (s32)position->y,
                                    -35, 35, -35, 35, 2, 0);
     effect->deadline = duration > 0 ? D_801B4AA8 + duration : 0;
@@ -226,7 +226,7 @@ INCLUDE_ASM("span_1000", func_800913AC);
 
 
 
-void func_80091608(HandlerEffect *arg0, HandlerSender *arg1, void *arg2, HandlerReply *arg3) {
+void effectPickupHandlerA(HandlerEffect *arg0, HandlerSender *arg1, void *arg2, HandlerReply *arg3) {
     if (arg0->unk20 == 0) {
         if ((arg1->unk8 == 0) && ((unitGetTeam(arg1->unit) & 0xFF) != arg0->unk2C) && (unitIsState2(arg1->unit) == 0)) {
             arg3->code = 3;
@@ -259,7 +259,7 @@ block_6:
                              /* extern */
                              /* extern */
 
-void func_800916B8(HandlerEffect *arg0, HandlerSender *arg1, s32 arg2, void *arg3, HandlerReply *arg4) {
+void effectPickupHandlerB(HandlerEffect *arg0, HandlerSender *arg1, s32 arg2, void *arg3, HandlerReply *arg4) {
     s32 temp_v0;
     s32 local_arr[1];
 

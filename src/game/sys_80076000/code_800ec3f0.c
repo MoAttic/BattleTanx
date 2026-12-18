@@ -70,7 +70,7 @@ s32 func_800EC410(void) {
         D_8033B624 = -1;
     }
     D_8033B628 = -1;
-    func_800ECBA8();
+    modeSelectDefaultValue();
     return 0;
 }
 
@@ -88,7 +88,7 @@ s32 value80137900Doubled(void) {
     return (D_80137900 != 0) * 2;
 }
 
-s32 func_800EC668(s32 arg0) {
+s32 scoreSplitGet(s32 arg0) {
     if (D_80137900 == 0) {
         return 0;
     }
@@ -126,7 +126,7 @@ f32 *tableEntryOrNull8033B61C(s32 index) {
     return result;
 }
 
-u8 func_800EC738(s32 kind)
+u8 demoEventValueForKind(s32 kind)
 {
     DemoEvent *event;
 
@@ -231,7 +231,7 @@ s32 func_800EC8C4(void) {
                     local.x = (f32) event->x;
                     local.y = 0;
                     local.z = (f32) event->z;
-                    func_800ED8C0((Unknown800ED8C0 *) &local.x, (s32) event->value);
+                    effectSpawnKind26((Unknown800ED8C0 *) &local.x, (s32) event->value);
                     if (D_8033B620[D_8033B624].value == 0xD) {
                         func_80085B4C(6, local.x, local.z);
                     }
@@ -274,7 +274,7 @@ s32 value80137908Get(void) {
     return D_80137908;
 }
 
-void func_800ECBA8(void) {
+void modeSelectDefaultValue(void) {
     switch (D_80137904) {
     case 2:
     case 3:

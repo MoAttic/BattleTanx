@@ -30,7 +30,7 @@ void textDrawString(int *context, void *text)
     }
 }
 
-void func_801055D4(void *context, s64 value) {
+void textDrawNumberReversed(void *context, s64 value) {
     u8 digit;
 
     if (value < 0) {
@@ -44,7 +44,7 @@ void func_801055D4(void *context, s64 value) {
     } while (value != 0);
     D_803B75A0 = 1;
 }
-void func_80105688(void **displayList, s64 value) {
+void textDrawNumberDigits(void **displayList, s64 value) {
     if (value < 0) {
         value = -value;
     }

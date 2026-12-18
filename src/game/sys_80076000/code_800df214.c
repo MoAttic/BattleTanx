@@ -12,7 +12,7 @@
 #include "shared/bt_navigation_mesh.h"
 
 
-s32 func_800DF214(u16 id) {
+s32 meshCellCostClass(u16 id) {
     s32 kind = D_80135834->kinds[id];
 
     if (D_80135834->enabled[kind] == 0) {
@@ -60,12 +60,12 @@ typedef struct PathWork {
 } PathWork;
 
 
-f32 func_800DF2DC(PathWork *work, PathSearchNode *next, u16 id) {
+f32 pathStepCost(PathWork *work, PathSearchNode *next, u16 id) {
     PathSearchNode *node = &work->nodes[id];
-    s32 kind = func_800DF214(id);
+    s32 kind = meshCellCostClass(id);
     f32 penalty = work->weights[id] * D_800743F4 + D_auto_800743F8 + D_80135840[kind];
 
-    return node->cost + func_800E0C8C(node->position, next->position) + penalty;
+    return node->cost + pointDistanceApprox(node->position, next->position) + penalty;
 }
 
 void func_800DF3A0(PathWork *work, u16 id, u16 parent) {
@@ -75,25 +75,25 @@ void func_800DF3A0(PathWork *work, u16 id, u16 parent) {
     f32 penalty;
     s32 kind;
 
-    meshCellCentroid((MeshCorner *)func_800E09B0(id), (struct PolygonPoint *)node->position);
+    meshCellCentroid((MeshCorner *)meshTrianglesForCell(id), (struct PolygonPoint *)node->position);
     node->active = 1;
     node->closed = 1;
     node->parent = parent;
     node->left = 0;
     node->right = 0;
-    remaining = func_800E0C8C(node->position, work->target);
+    remaining = pointDistanceApprox(node->position, work->target);
     if (parent == 0) {
         node->cost = 0.0f;
     } else {
         prev = &work->nodes[parent];
-        kind = func_800DF214(parent);
+        kind = meshCellCostClass(parent);
         penalty = work->weights[parent] * D_800743FC + D_auto_80074400 + D_80135840[kind];
-        node->cost = prev->cost + func_800E0C8C(prev->position, node->position) + penalty;
+        node->cost = prev->cost + pointDistanceApprox(prev->position, node->position) + penalty;
     }
     node->total = node->cost + remaining;
 }
 
-void func_800DF4E8(void *tree, u16 item) {
+void pathTreeInsert(void *tree, u16 item) {
     f32 key;
     u16 *link;
     u16 index;
@@ -122,7 +122,7 @@ void func_800DF4E8(void *tree, u16 item) {
 #include "game/sys_80076000.h"
 #include "shared/bt_path_search.h"
 
-u16 *func_800DF55C(PathSearchNode *pool, PathSearchNode *record)
+u16 *pathNodeLeftmostLink(PathSearchNode *pool, PathSearchNode *record)
 {
     u16 *link;
 
@@ -136,7 +136,7 @@ u16 *func_800DF55C(PathSearchNode *pool, PathSearchNode *record)
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-Unknown800DF58C *func_800DF58C(Unknown800DF58C *pool, u16 *freeHead) {
+Unknown800DF58C *pathNodeAllocate(Unknown800DF58C *pool, u16 *freeHead) {
     Unknown800DF58C *node;
     Unknown800DF58C *tail;
     u16 children;
@@ -164,7 +164,7 @@ Unknown800DF58C *func_800DF58C(Unknown800DF58C *pool, u16 *freeHead) {
 #include "game/sys_80076000.h"
 #include "shared/bt_path_search.h"
 
-s32 func_800DF60C(PathSearch *tree, u16 id) {
+s32 pathTreeRemove(PathSearch *tree, u16 id) {
     s32 removed = 0;
     u16 *link = &tree->root;
     f32 key = tree->nodes[id].total;
@@ -222,7 +222,7 @@ static inline void spliceRightSubtree(Unknown800DF6F4Part1 *tree, u16 *parentSlo
     }
 }
 
-u16 func_800DF6F4(Unknown800DF6F4Part1 *tree) {
+u16 pathTreePopMin(Unknown800DF6F4Part1 *tree) {
     u16 dummy;
     u16 *slot;
     u16 *parentSlot;
@@ -265,7 +265,7 @@ void func_800DF7D0(PathWork *work) {
 
     historyTruncate(queue, 0);
     while ((parent = work->nodes[id].parent) != 0) {
-        cell = (MeshCorner *)func_800E09B0(id);
+        cell = (MeshCorner *)meshTrianglesForCell(id);
         edge = 0;
         for (i = 0; i < 3; i++) {
             if (cell[i].neighbor / 3 == parent) {
@@ -273,7 +273,7 @@ void func_800DF7D0(PathWork *work) {
                 break;
             }
         }
-        if (!func_800DE1B4(queue, edge)) {
+        if (!historyQueuePush(queue, edge)) {
             break;
         }
         id = parent;
@@ -334,13 +334,13 @@ u16 func_800DFA68(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
     temp_a0 = (*(u16 *)((u8 *)(temp_s2) + 0x11954));
     temp_s0 = &temp_s2->value00[temp_a0];
     temp_s1 = &temp_s0->reserved08[8];
-    meshCellCentroid(func_800E09B0((s32) temp_a0), (struct PolygonPoint *) temp_s1);
+    meshCellCentroid(meshTrianglesForCell((s32) temp_a0), (struct PolygonPoint *) temp_s1);
     temp_s0->value00 = 1;
     temp_s0->value01 = 1;
     (*(s16 *)((u8 *)(temp_s0) + 2)) = 0;
     temp_s0->value04 = 0;
     temp_s0->value06 = 0;
-    temp_f0 = func_800E0C8C((f32 *) temp_s1, (f32 *) &temp_s2->reserved18[0x11928]);
+    temp_f0 = pointDistanceApprox((f32 *) temp_s1, (f32 *) &temp_s2->reserved18[0x11928]);
     (*(f32 *)((u8 *)(temp_s0) + 8)) = 0.0f;
     (*(f32 *)((u8 *)(temp_s0) + 0xC)) = (f32) (temp_f0 + (*(f32 *)((u8 *)(temp_s0) + 8)));
     temp_a2 = (*(u16 *)((u8 *)(D_80135830) + 0x11954));
@@ -365,11 +365,11 @@ u16 func_800DFA68(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
     *var_a0 = temp_a2;
     sp1C = 0;
 loop_6:
-    temp_v0_3 = func_800DF6F4(D_80135830);
+    temp_v0_3 = pathTreePopMin(D_80135830);
     temp_s0_2 = temp_v0_3 & 0xFFFF;
     if (temp_s0_2 != 0) {
         if (temp_s0_2 != (*(u16 *)((u8 *)(D_80135830) + 0x11956))) {
-            sp24 = func_800E09B0(temp_s0_2);
+            sp24 = meshTrianglesForCell(temp_s0_2);
             var_s6 = 0;
             do {
                 temp_v0_4 = sp24 + ((var_s6 & 0xFFFF) * 4);
@@ -377,15 +377,15 @@ loop_6:
                     temp_s5 = (*(u16 *)((u8 *)(temp_v0_4) + 2)) / 3;
                     temp_s2_2 = temp_s5 & 0xFFFF;
                     temp_s0_3 = D_80135830;
-                    if ((u32) (*(u32 *)((u8 *)(temp_s0_3) + 0x11964)) >= func_800DF214(temp_s2_2)) {
+                    if ((u32) (*(u32 *)((u8 *)(temp_s0_3) + 0x11964)) >= meshCellCostClass(temp_s2_2)) {
                         temp_s1_2 = &temp_s0_3->value00[temp_s2_2];
                         if (temp_s1_2->value00 != 0) {
                             temp_s0_4 = &temp_s0_3->value00[temp_s0_2];
-                            temp_f20 = ((f32) *(u8 *)((*(s32 *)((u8 *)(temp_s0_3) + 0x1194C)) + temp_s0_2) * D_80074404) + D_auto_80074408 + D_80135840[func_800DF214((u16) temp_s0_2)];
-                            temp_f2 = (*(f32 *)((u8 *)(temp_s0_4) + 8)) + func_800E0C8C((f32 *) &temp_s0_4->reserved08[8], (f32 *) &temp_s1_2->reserved08[8]) + temp_f20;
+                            temp_f20 = ((f32) *(u8 *)((*(s32 *)((u8 *)(temp_s0_3) + 0x1194C)) + temp_s0_2) * D_80074404) + D_auto_80074408 + D_80135840[meshCellCostClass((u16) temp_s0_2)];
+                            temp_f2 = (*(f32 *)((u8 *)(temp_s0_4) + 8)) + pointDistanceApprox((f32 *) &temp_s0_4->reserved08[8], (f32 *) &temp_s1_2->reserved08[8]) + temp_f20;
                             if (!((*(f32 *)((u8 *)(temp_s1_2) + 8)) <= temp_f2)) {
                                 if (temp_s1_2->value01 == 0) {
-                                    func_800DF60C((PathSearch *) D_80135830, temp_s2_2);
+                                    pathTreeRemove((PathSearch *) D_80135830, temp_s2_2);
                                 }
                                 (*(u16 *)((u8 *)(temp_s1_2) + 2)) = temp_v0_3;
                                 temp_f2_2 = temp_f2 + ((*(f32 *)((u8 *)(temp_s1_2) + 0xC)) - (*(f32 *)((u8 *)(temp_s1_2) + 8)));
@@ -415,19 +415,19 @@ loop_6:
                             }
                         } else {
                             temp_s2_3 = &temp_s1_2->reserved08[8];
-                            meshCellCentroid(func_800E09B0((s32) temp_s2_2), (struct PolygonPoint *) temp_s2_3);
+                            meshCellCentroid(meshTrianglesForCell((s32) temp_s2_2), (struct PolygonPoint *) temp_s2_3);
                             temp_s1_2->value00 = 1;
                             temp_s1_2->value01 = 1;
                             (*(u16 *)((u8 *)(temp_s1_2) + 2)) = temp_v0_3;
                             temp_s1_2->value04 = 0;
                             temp_s1_2->value06 = 0;
-                            temp_f22 = func_800E0C8C((f32 *) temp_s2_3, (f32 *) &temp_s0_3->reserved18[0x11928]);
+                            temp_f22 = pointDistanceApprox((f32 *) temp_s2_3, (f32 *) &temp_s0_3->reserved18[0x11928]);
                             if (temp_s0_2 == 0) {
                                 (*(f32 *)((u8 *)(temp_s1_2) + 8)) = 0.0f;
                             } else {
                                 temp_s0_5 = &temp_s0_3->value00[temp_s0_2];
-                                temp_f20_2 = ((f32) *(u8 *)((*(s32 *)((u8 *)(temp_s0_3) + 0x1194C)) + temp_s0_2) * D_auto_8007440C) + D_auto_80074410 + D_80135840[func_800DF214((u16) temp_s0_2)];
-                                (*(f32 *)((u8 *)(temp_s1_2) + 8)) = (f32) ((*(f32 *)((u8 *)(temp_s0_5) + 8)) + func_800E0C8C((f32 *) &temp_s0_5->reserved08[8], (f32 *) temp_s2_3) + temp_f20_2);
+                                temp_f20_2 = ((f32) *(u8 *)((*(s32 *)((u8 *)(temp_s0_3) + 0x1194C)) + temp_s0_2) * D_auto_8007440C) + D_auto_80074410 + D_80135840[meshCellCostClass((u16) temp_s0_2)];
+                                (*(f32 *)((u8 *)(temp_s1_2) + 8)) = (f32) ((*(f32 *)((u8 *)(temp_s0_5) + 8)) + pointDistanceApprox((f32 *) &temp_s0_5->reserved08[8], (f32 *) temp_s2_3) + temp_f20_2);
                             }
                             var_a0_2 = &D_80135830->value11958;
                             temp_v0_7 = &D_80135830->value00[temp_s5 & 0xFFFF];
@@ -494,7 +494,7 @@ typedef struct PathEdge {
 
 s32 func_800E004C(u16 id, f32 *point, s32 checkFirst, s32 checkSecond, u16 *first, u16 *second) {
     PathEdge edges[3];
-    MeshCorner *cell = (MeshCorner *)func_800E09B0(id);
+    MeshCorner *cell = (MeshCorner *)meshTrianglesForCell(id);
     f32 a = D_80074414;
     f32 b = D_auto_80074418;
     u16 i, left = 0, right = 0, other;
@@ -511,8 +511,8 @@ s32 func_800E004C(u16 id, f32 *point, s32 checkFirst, s32 checkSecond, u16 *firs
         edge->id = id * 3 + i;
         edge->neighbor = cell[i].neighbor;
         edge->open = edge->neighbor != 0 && !meshCellEnabled(edge->neighbor / 3);
-        func_800E0B00(edge->id, &edge->point);
-        edge->distance = func_800E0C8C((f32 *)&edge->point, point);
+        meshEdgeMidpointPoint(edge->id, &edge->point);
+        edge->distance = pointDistanceApprox((f32 *)&edge->point, point);
         if (a < edge->distance) {
             a = edge->distance;
             left = i;
@@ -552,7 +552,7 @@ s32 func_800E031C(U16HistoryQueue *queue, f32 *start, f32 *target) {
         if (!func_800E004C(cell, target, 0, 1, &first, &second)) {
             return 0;
         }
-        func_800DE1B4(queue, second);
+        historyQueuePush(queue, second);
         cell = second / 3;
     }
     return cell;
@@ -566,11 +566,11 @@ INCLUDE_ASM("span_1000", func_800E031C);
 
 #include "game/sys_80076000.h"
 
-void func_800E055C(s16 arg0) {
+void meshSelectCell(s16 arg0) {
     s32 temp_v0;
 
     D_80135838 = arg0;
-    temp_v0 = func_800E09B0(arg0 & 0xFFFF);
+    temp_v0 = meshTrianglesForCell(arg0 & 0xFFFF);
     D_8013583C = temp_v0;
     meshCellCentroid((const struct MeshCorner *)temp_v0, &D_80328450);
 }
@@ -587,7 +587,7 @@ s32 func_800E05A4(f32 *point) {
 
     for (id = 1; id < D_80135834->cellCount; id++) {
         if (!meshCellEnabled(id)) {
-            cell = (MeshCorner *)func_800E09B0(id);
+            cell = (MeshCorner *)meshTrianglesForCell(id);
             center[0] = center[1] = 0.0f;
             for (i = 0; i < 3; i++) {
                 vertex = &D_80135834->vertices[cell[i].vertex];
@@ -596,7 +596,7 @@ s32 func_800E05A4(f32 *point) {
             }
             center[1] /= D_8007441C;
             center[0] /= D_8007441C;
-            distance = func_800E0C8C(point, center);
+            distance = pointDistanceApprox(point, center);
             if (distance < best) {
                 best = (u16)distance;
                 result = id;
@@ -623,7 +623,7 @@ s32 func_800E0790(s32 arg0) {
     Record800E0790A *temp_v0;
 
     temp_s0 = arg0 & 0xFFFF;
-    temp_s3 = func_800E09B0(temp_s0);
+    temp_s3 = meshTrianglesForCell(temp_s0);
     var_s2 = 0;
     var_s1 = 0;
     var_v0_2 = 0 & 0xFFFF;
@@ -662,7 +662,7 @@ s32 func_800E0870(void *point) {
 
     temp_v0 = func_800E05A4(point);
     temp_s0 = temp_v0 & 0xFFFF;
-    temp_s3 = func_800E09B0(temp_s0);
+    temp_s3 = meshTrianglesForCell(temp_s0);
     var_s2 = 0;
     var_s1 = 0;
     var_v0_2 = 0 & 0xFFFF;
@@ -700,7 +700,7 @@ u8 *meshArenaAllocate(u32 size) {
 }
 #include "span_1000/code_800e0b00.h"
 #include "game/sys_80076000.h"
-void func_800E097C(s32 arg0) {
+void meshSetField20(s32 arg0) {
     D_80135834->unk20 = arg0;
 }
 
@@ -710,7 +710,7 @@ void meshCornerClear(u16 index) {
     corner->neighbor = 0;
 }
 
-s32 func_800E09B0(s32 index) {
+s32 meshTrianglesForCell(s32 index) {
     u32 cell = index & 0xFFFF;
 
     if (cell < D_80135834->cellCount) {
@@ -721,7 +721,7 @@ s32 func_800E09B0(s32 index) {
     return 0;
 }
 
-s32 func_800E09F4(s32 index) {
+s32 meshCornersForIndex(s32 index) {
     u32 cell = ((index & 0xFFFF) / 3U) & 0xFFFF;
 
     if (cell < D_80135834->cellCount) {
@@ -736,7 +736,7 @@ s32 func_800E09F4(s32 index) {
 #include "shared/bt_navigation_mesh.h"
 
 
-struct PolygonPoint *func_800E0A48(u32 id)
+struct PolygonPoint *meshVertexById(u32 id)
 {
     id &= 0xFFFF;
     if (id >= D_80135834->vertexCount) {
@@ -748,7 +748,7 @@ struct PolygonPoint *func_800E0A48(u32 id)
     return &D_80135834->vertices[id];
 }
 
-void func_800E0A84(u16 *indices, struct PolygonPoint *out) {
+void meshLoadQuadVertices(u16 *indices, struct PolygonPoint *out) {
     u16 i;
 
     for (i = 0; i < 4; i++) {

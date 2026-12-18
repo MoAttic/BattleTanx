@@ -9,7 +9,7 @@
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800abfd0.h"
-s32 func_8007C58C(s32 state) {
+s32 gameRunStateUntilResolved(s32 state) {
     u16 result;
     switch (state) {
     case 15:
@@ -113,7 +113,7 @@ s32 gameStateModeIsInGroup(void) {
     }
 }
 
-void func_8007C770(GameSettings *src, GameSettings *dst) {
+void gameSettingsMerge(GameSettings *src, GameSettings *dst) {
     s32 i;
     if (src->value00 != 0.0f) dst->value00 = src->value00;
     if (src->value04 != 0.0f) dst->value04 = src->value04;
@@ -404,7 +404,7 @@ loop_74:
             var_s4 += 1;
         } while ((var_s4 & 0xFFFF) < (*(s32 *)((u8 *)(temp_s3) + 0x1D0)));
     }
-    func_8007D2A0((u32) D_801B4ABC->unk4);
+    musicSelectForScreen((u32) D_801B4ABC->unk4);
 }
 
 s32 func_8007D1F8(S *settings, s32 index) {

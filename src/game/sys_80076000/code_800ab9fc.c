@@ -11,7 +11,7 @@
 #include "shared/bt_span_1000_code_800f29f0.h"
 void func_800ABAB8(s32 previous, s32 next);
 
-void func_800AB9FC(s32 previous, s32 next) {
+void screenTransitionSetup(s32 previous, s32 next) {
     cartWaitReady();
     switch (next) {
     case 1:
@@ -149,7 +149,7 @@ block_17:
     sp1C = (temp_s4 * 4) + &D_80073180;
     sp24 = &D_auto_80327620[previous];
     do {
-        func_8007D850();
+        frameInitTarget();
         temp_a0 = D_803276D0 + (D_803276D8 * 0x11000);
         D_803276D4 = temp_a0;
         var_a1 = var_s1;

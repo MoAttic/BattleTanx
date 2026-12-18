@@ -339,7 +339,7 @@ block_5:
 }
 
 #include "game/menu_timing.h"
-s32 func_800BD19C(s32, s32);
+s32 soundPlayAtVolumeA(s32, s32);
 void func_800BB69C(f32 arg0) {
     Gfx *temp_v0;
     f32 temp_f2;
@@ -523,7 +523,7 @@ block_89:
                 }
                 if (((u32) D_80327BA0 < temp_s2) || ((temp_s2 == D_80327BA0) && ((u32) D_auto_80327BA4 < temp_s3))) {
                     if (D_80327BBC == 0) {
-                        D_80327C20 = func_800BD19C(0x28, 0x7000);
+                        D_80327C20 = soundPlayAtVolumeA(0x28, 0x7000);
                     }
                     D_80327BBC = 0xFF;
                 }

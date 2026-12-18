@@ -10,7 +10,7 @@
 struct S;
 
 void gameFrameRunSteps(s32 mode) {
-    func_8007AB04();
+    gameInitSubsystems();
     gameStateMachineRun(0);
     noopStub8007C298();
 }
@@ -47,7 +47,7 @@ S *gameGetCurrentState(void) {
 #include "game/mapped_data.h"
 #include "shared/bt_span_1000_code_80094704.h"
 
-void func_8007AB04(void) {
+void gameInitSubsystems(void) {
     ButtonState *input;
 
     D_auto_801B4AA4 = (s32 *)D_801C9190;
@@ -56,13 +56,13 @@ void func_8007AB04(void) {
     func_8007D4E8();
     func_800A8940();
     if (D_auto_80000300 == 2) {
-        func_80078E30(3, 0x1E, 0x1E, 1, 2);
+        videoSchedulerStart(3, 0x1E, 0x1E, 1, 2);
     } else {
-        func_80078E30(3, 0x1E, 2, 1, 2);
+        videoSchedulerStart(3, 0x1E, 2, 1, 2);
     }
     func_800865E0();
     controllerInitBindings();
-    func_800D05DC();
+    saveSettingsInitDefaults();
     randomSetSeed((s32) (u32) osGetTime());
     flag802E17D0Set();
     flag802E17D0WaitClear();

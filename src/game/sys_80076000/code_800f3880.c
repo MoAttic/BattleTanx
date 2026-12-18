@@ -5,7 +5,7 @@
 #include "shared/bt_span_1000_code_800f29f0.h"
 
 
-f32 func_800F3880(f32 arg0) {
+f32 randomFloatScaled(f32 arg0) {
     f64 var_ft0;
     s32 temp_v1;
 
@@ -26,7 +26,7 @@ unsigned int randomNext(void) {
     return (temp_v0 << 0x10) | ((u32) temp_v0 >> 0x10);
 }
 
-f32 func_800F3940(void)
+f32 randomFloatAveraged(void)
 {
     u32 seed;
     u32 seed2;

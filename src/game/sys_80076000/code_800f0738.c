@@ -76,7 +76,7 @@ void func_800F0738(EffectKind21 *effect, void *sender, void *input, void *output
 
 INCLUDE_RODATA("span_1000", D_80074D20);
 INCLUDE_DATA("span_1000", D_80074D28);
-void func_800F0958(void *arg0, s32 unused1, s32 unused2, void *arg3) {
+void effectReportObjectPosition(void *arg0, s32 unused1, s32 unused2, void *arg3) {
     void *temp_v0;
 
     if (!((*(u8 *)((u8 *)(arg0) + 0xC)) & 4)) {
@@ -133,7 +133,7 @@ void func_800F0B60(EffectKind21 *effect, void *sender, void *input) {
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
-void func_800F0CF0(EffectKind21 *effect, void *sender, u32 message, void *input, PositionReport *report)
+void effectKind21Report(EffectKind21 *effect, void *sender, u32 message, void *input, PositionReport *report)
 {
     SceneObject *object;
     switch (message) {
@@ -159,7 +159,7 @@ void func_800F0CF0(EffectKind21 *effect, void *sender, u32 message, void *input,
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-void func_800F0DE0(EffectKind0C *effect, s32 *state)
+void effectTickSoundTimer(EffectKind0C *effect, s32 *state)
 {
     f32 remaining = effect->remaining - D_80074D20;
     s32 sound;
@@ -255,7 +255,7 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
     u32 temp_s0_3;
 
     var_s3 = 0;
-    if ((arg5 <= 0) || (temp_v0 = func_8008AD10(1U, 0xC, 0x2C), (temp_v0 == NULL))) {
+    if ((arg5 <= 0) || (temp_v0 = effectAllocate(1U, 0xC, 0x2C), (temp_v0 == NULL))) {
         return -1;
     }
     (*(s16 *)((u8 *)(temp_v0) + 0x18)) = (s16) (arg1 + 0x8000);
@@ -335,7 +335,7 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
     } while (var_s3 == 0);
     if (var_s5 != 0) {
         hit.y = (*(f32 *)((u8 *)(spawnArgs) + 4));
-        func_800ED8C0((Unknown800ED8C0 *) &hit.x, (s32) arg3);
+        effectSpawnKind26((Unknown800ED8C0 *) &hit.x, (s32) arg3);
         if (arg3 == 8) {
             (*(s32 *)((u8 *)(temp_v0) + 0x24)) = 0xB;
         }
@@ -354,11 +354,11 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
             local.sp48 = hit.x + angleSin(temp_a0);
             local.sp50 = hit.z + angleCos(temp_s0_2);
             temp_s2 = arg5 - 1;
-            func_800F15A0(&local.sp48, (s16) temp_s0_2, temp_s4, arg3, arg4, temp_s2, arg6, randomNext() % 3);
+            effectSpawnKind0D(&local.sp48, (s16) temp_s0_2, temp_s4, arg3, arg4, temp_s2, arg6, randomNext() % 3);
             temp_s0_3 = ((var_s7 + (randomNext() & 0xFFF)) - 0x800) & 0xFFFF;
             local.sp48 = hit.x + angleSin(temp_s0_3);
             local.sp50 = hit.z + angleCos(temp_s0_3);
-            func_800F15A0(&local.sp48, (s16) temp_s0_3, temp_s4, arg3, arg4, temp_s2, arg6, randomNext() % 3);
+            effectSpawnKind0D(&local.sp48, (s16) temp_s0_3, temp_s4, arg3, arg4, temp_s2, arg6, randomNext() % 3);
         }
     }
     temp_f2_3 = local.sp2C - (*(f32 *)((u8 *)(spawnArgs) + 0));
@@ -383,12 +383,12 @@ INCLUDE_ASM("span_1000", func_800F0FD8);
 
 
 
-s32 func_800F15A0(f32 *pos, s16 value18, s8 value1A, s16 value1C, s32 value20, s32 value24,
+s32 effectSpawnKind0D(f32 *pos, s16 value18, s8 value1A, s16 value1C, s32 value20, s32 value24,
                          s32 value28, s32 value2C)
 {
     EffectKind0D *effect;
 
-    effect = func_8008AD10(1, 0xD, sizeof(EffectKind0D));
+    effect = effectAllocate(1, 0xD, sizeof(EffectKind0D));
     if (effect == 0) {
         return -1;
     }
@@ -408,7 +408,7 @@ s32 func_800F15A0(f32 *pos, s16 value18, s8 value1A, s16 value1C, s32 value20, s
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800F1670(Unknown800F1670 *spawn, s32 *state)
+void effectTickSpawnDelay(Unknown800F1670 *spawn, s32 *state)
 {
     if (spawn->value2C == 0) {
         func_800F0FD8(spawn->value0C, spawn->value18, spawn->value1A, spawn->value1C, spawn->value20,
@@ -463,7 +463,7 @@ void func_800F1708(EffectKind23 *effect) {
     color[0] = 0xFA000000;
     color[1] = ((u32)effect->red << 24) | ((u32)effect->green << 16) |
                ((u32)effect->blue << 8) | 255;
-    region = func_8008488C((Unknown8008488CPart1 *)scene, effect->position.x, effect->position.z, 1.0f);
+    region = sceneSphereVisibleMask((Unknown8008488CPart1 *)scene, effect->position.x, effect->position.z, 1.0f);
     func_80082AA8(scene, D_auto_802D5A44, &matrix, 3, 0, region, color, 1, &D_80125808);
 }
 
@@ -483,7 +483,7 @@ void func_800F195C(f32 *origin, f32 *position, s32 arg2, s32 arg3, u8 byte0, u8 
     f32 temp_f6_2;
     void *temp_v0;
 
-    temp_v0 = func_8008AD10(1, 0x23, 0x44);
+    temp_v0 = effectAllocate(1, 0x23, 0x44);
     if (temp_v0 != NULL) {
         (*(f32 *)((u8 *)(temp_v0) + 0xC)) = (f32) (*(f32 *)((u8 *)(origin) + 0));
         (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) (*(f32 *)((u8 *)(origin) + 4));
@@ -532,15 +532,15 @@ INCLUDE_ASM("span_1000", func_800F1708);
 INCLUDE_ASM("span_1000", func_800F195C);
 #endif
 #include "game/sys_80076000.h"
-void func_800F1BB4(f32 *origin, u8 byte0, u8 byte1, u8 byte2) {
+void effectSpawnSparkBurst(f32 *origin, u8 byte0, u8 byte1, u8 byte2) {
     f32 range = D_80074DE0;
     f32 offset = D_80074DE4;
     f32 position[3];
     s32 i;
     for (i = 0; i < 15; i++) {
-        position[0] = origin[0] + func_800F3880(range) - offset;
-        position[1] = origin[1] + func_800F3880(range) - offset;
-        position[2] = origin[2] + func_800F3880(range) - offset;
+        position[0] = origin[0] + randomFloatScaled(range) - offset;
+        position[1] = origin[1] + randomFloatScaled(range) - offset;
+        position[2] = origin[2] + randomFloatScaled(range) - offset;
         func_800F195C(origin, position, 12, 0, byte0, byte1, byte2);
     }
 }
@@ -552,9 +552,9 @@ void func_800F1CA0(void *arg0, s32 *result) {
     f32 range = D_auto_80074DEC;
 
     effect->value18.value04 -= D_80074DE8;
-    position.value00 = effect->value0C.value00 + effect->value18.value00 + func_800F3880(range) - (offset = D_auto_80074DF0);
-    position.value04 = effect->value0C.value04 + effect->value18.value04 + func_800F3880(range) - offset;
-    position.value08 = effect->value0C.value08 + effect->value18.value08 + func_800F3880(range) - offset;
+    position.value00 = effect->value0C.value00 + effect->value18.value00 + randomFloatScaled(range) - (offset = D_auto_80074DF0);
+    position.value04 = effect->value0C.value04 + effect->value18.value04 + randomFloatScaled(range) - offset;
+    position.value08 = effect->value0C.value08 + effect->value18.value08 + randomFloatScaled(range) - offset;
     func_800F195C(&effect->value0C.value00, &position.value00, sizeof(position), 1,
                   effect->value24, effect->value25, effect->value26);
     effect->value0C = position;
@@ -562,9 +562,9 @@ void func_800F1CA0(void *arg0, s32 *result) {
         *result = 2;
     }
 }
-s32 func_800F1DC4(Unknown800F1DC4 *a, Unknown800F1DC4 *b, s32 arg2, s32 arg3, u8 arg4)
+s32 effectSpawnKind24(Unknown800F1DC4 *a, Unknown800F1DC4 *b, s32 arg2, s32 arg3, u8 arg4)
 {
-    Unknown800F1DC4Part1 *effect = func_8008AD10(1, 0x24, 0x28);
+    Unknown800F1DC4Part1 *effect = effectAllocate(1, 0x24, 0x28);
 
     if (effect == 0) {
         return -1;
@@ -601,7 +601,7 @@ void func_800F1E74(Unknown800F1DC4 *origin) {
         red = (i & 1) ? -6 : 0;
         green = (i & 2) ? -6 : 0;
         blue = (i & 4) ? -6 : 0;
-        effect = func_8008AD10(1, 0x24, 0x28);
+        effect = effectAllocate(1, 0x24, 0x28);
         if (effect != 0) {
             effect->value0C = *origin;
             effect->value18 = velocity;

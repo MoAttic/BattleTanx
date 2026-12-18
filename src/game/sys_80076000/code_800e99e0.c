@@ -61,7 +61,7 @@ f32 aiScoreSamePlayOrFlag4(AiScoreContext *context) {
 
 #include "game/world_data.h"
 
-f32 func_800E9A9C(AiScoreContext *context) {
+f32 aiScoreMemberKindA(AiScoreContext *context) {
     f32 score;
     s32 kind;
     CombatUnit *unit;
@@ -91,7 +91,7 @@ standard:
     return D_auto_80074900;
 }
 
-f32 func_800E9B24(AiScoreContext *context) {
+f32 aiScoreMemberKindB(AiScoreContext *context) {
     f32 score;
     s32 kind;
     CombatUnit *unit;

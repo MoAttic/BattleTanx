@@ -50,7 +50,7 @@ extern void soundSetPitch(int a, float b);
 extern void soundSetMasterVolume(s32 arg0);
 
 
-extern void func_80079EFC(void);
+extern void audioInitSynthDriver(void);
 
 
 

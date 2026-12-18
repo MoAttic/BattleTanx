@@ -3,9 +3,9 @@
 extern unsigned char __osContDataCrc(unsigned char *data);
 
 
-extern void func_801147A0(float (*m)[4]);
+extern void matrixSetIdentityFloat(float (*m)[4]);
 
 
-extern void func_80114828(void *arg);
+extern void matrixBuildPacked(void *arg);
 
 #endif

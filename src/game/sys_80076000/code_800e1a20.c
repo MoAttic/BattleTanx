@@ -24,7 +24,7 @@ f32 unitDistanceToPoint(CombatUnit *unit, f32 *point) {
         z = -z;
     }
     offset[0] = z;
-    return func_800E0BC4(offset);
+    return vectorLengthApprox(offset);
 }
 #include "span_1000/code_800dda08.h"
 
@@ -55,7 +55,7 @@ NavigationItem *func_800E1A84(CombatUnit *unit) {
     for (id = D_803B8240; id != -1; id = D_803B8248[id].next) {
         item = (NavigationItem *)D_803B8248[id].owner;
         if (item && item->header.kind == 3 && !item->state && !item->disabled) {
-            current = func_800E0C8C(point, &item->point.z);
+            current = pointDistanceApprox(point, &item->point.z);
             if (!(distance <= current)) {
                 cell = func_800DE3EC(&buffer.header, &item->point);
                 if (cell && !(u8)byteAnd(meshCellEnabled(cell), 3)) {
@@ -78,7 +78,7 @@ void *func_800E1C00(CombatUnit *unit) {
     for (id = D_803B8240; id != -1; id = D_803B8248[id].next) {
         shot = (ShotEffect *)D_803B8248[id].owner;
         if (shot && shot->header.kind == 0x1A && !shot->alternate) {
-            distance = func_800E0D54(unit->position, shot->position);
+            distance = positionDistanceApprox(unit->position, shot->position);
             if (!(800.0f <= distance) && !(best <= distance)) {
                 nearest = shot;
                 best = distance;
@@ -177,9 +177,9 @@ block_16:
                 temp_v0 = historyAt(temp_s0, 0);
                 temp_s0_2 = temp_v0 & 0xFFFF;
                 if (temp_s0_2 != 0) {
-                    func_800E0B00(temp_s0_2, temp_s1);
+                    meshEdgeMidpointPoint(temp_s0_2, temp_s1);
                     arg1Record->value04 = temp_s1;
-                    ((Record800E1D40C *)temp_s1)->value08 = func_800E0C8C(arg2, temp_s1);
+                    ((Record800E1D40C *)temp_s1)->value08 = pointDistanceApprox(arg2, temp_s1);
                     ((Record800E1D40C *)temp_s1)->value10 = temp_v0;
                     ((Record800E1D40C *)temp_s1)->value12 = (s16) ((temp_v0 & 0xFFFF) / 3);
                 }
@@ -196,13 +196,13 @@ INCLUDE_ASM("span_1000", func_800E1D40);
 #include "game/sys_80076000.h"
 
 
-f32 func_800E1ED0(void) {
+f32 floatGetConstant4E4(void) {
     return D_800744E4;
 }
 
 #include "game/ai_commands.h"
 
-void func_800E1EE0(SearchResult *result) {
+void searchResultReset(SearchResult *result) {
     result->value = 0;
     result->point.x = 0.0f;
     result->point.z = 0.0f;
@@ -223,17 +223,17 @@ void func_800E1F14(s16 firstId, s16 secondId, f32 distance) {
     second = unitGetRecord(secondId);
     state = second->state;
     if (state == 9) {
-        func_800E349C(second);
+        unitClearTurnStateFull(second);
         return;
     }
     if (state == 8) {
         if (distance < D_800744EC) {
-            func_800E349C(first);
+            unitClearTurnStateFull(first);
         }
     } else if (first->state == 8) {
         if (distance < D_auto_800744F0) {
             if (first->reserved0B0 != (u32)second) {
-                func_800E4494(first);
+                unitAwardKill(first);
             } else {
                 second->target = 0;
                 second->value34A = 0;
@@ -257,7 +257,7 @@ void func_800E1F14(s16 firstId, s16 secondId, f32 distance) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800E2058(Unknown800E2058Part1 *unit, f32 *point)
+void unitSetGoalPoint(Unknown800E2058Part1 *unit, f32 *point)
 {
     Unknown800E2058 *goal = &unit->value334;
     f32 delta[2];
@@ -269,7 +269,7 @@ void func_800E2058(Unknown800E2058Part1 *unit, f32 *point)
         }
         delta[1] = unit->valueA4[1] - unit->value24;
         delta[0] = unit->valueA4[0] - unit->value2C;
-        scale = D_800744F8 / func_800E0BC4(delta);
+        scale = D_800744F8 / vectorLengthApprox(delta);
         goal->value04 = unit->valueA4[1] + delta[1] * scale;
         goal->value00 = unit->valueA4[0] + delta[0] * scale;
     } else {
@@ -280,7 +280,7 @@ void func_800E2058(Unknown800E2058Part1 *unit, f32 *point)
     goal->value15 = 1;
     goal->value14 = 1;
 }
-s32 func_800E2110(CombatUnit *unit, f32 *target) {
+s32 unitLineOfFireBlocked(CombatUnit *unit, f32 *target) {
     struct {
         f32 start[2];
         struct {
@@ -414,7 +414,7 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
                     var_f20 /= D_auto_80074578;
                 }
                 var_v0_2 = 1;
-                if (!(func_800F3880(D_auto_8007457C) < var_f20)) {
+                if (!(randomFloatScaled(D_auto_8007457C) < var_f20)) {
                     var_v0_2 = 0;
                 }
                 if (var_v0_2 != 0) {
@@ -443,7 +443,7 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
                         if (temp_v0_2 == 0) {
                             temp_f20_2 = (var_f22 * D_auto_8007458C) + D_auto_80074590;
                             var_v0_3 = 1;
-                            if (!(func_800F3880(temp_f24) < temp_f20_2)) {
+                            if (!(randomFloatScaled(temp_f24) < temp_f20_2)) {
                                 var_v0_3 = 0;
                             }
                             if (var_v0_3 != 0) {
@@ -459,7 +459,7 @@ void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
                     } else if (temp_s2 != 0) {
                         temp_f20_3 = (var_f22 * D_auto_80074594) + D_auto_80074598;
                         var_v0_4 = 1;
-                        if (!(func_800F3880(temp_f24) < temp_f20_3)) {
+                        if (!(randomFloatScaled(temp_f24) < temp_f20_3)) {
                             var_v0_4 = 0;
                         }
                         if (var_v0_4 != 0) {
@@ -499,7 +499,7 @@ INCLUDE_ASM("span_1000", func_800E21E4);
 
               /* size 0x0 */
 
-s32 func_800E2614(CombatUnit *unit) {
+s32 unitSetMode16(CombatUnit *unit) {
     s32 value = 0x10;
     unit->value40A = value;
     return value;
@@ -507,19 +507,19 @@ s32 func_800E2614(CombatUnit *unit) {
 
               /* size 0x0 */
 
-s32 func_800E2620(CombatUnit *unit) {
+s32 unitSetMode128(CombatUnit *unit) {
     s32 value = 0x80;
     unit->value40A = value;
     return value;
 }
 
-s32 func_800E262C(Unknown800E262C *member)
+s32 memberFlagBit5Clear(Unknown800E262C *member)
 {
     return ((member->value14 >> 5) ^ 1) & 1;
 }
 #include "span_1000/code_80097038.h"
 
-s32 func_800E2640(Unknown800E2640 *unit) {
+s32 unitFindIndexInGroup(Unknown800E2640 *unit) {
     s16 i;
     s32 start;
 
@@ -554,8 +554,8 @@ void func_800E26DC(CombatUnit *unit, u8 mode) {
     if (mode == 2) {
         unit->value40A = 0x80;
         if (previous == 1 && !(unit->flags & 4)) {
-            func_800E9894(&context, findUnitMemberId(unit));
-            func_800EA1FC(&context, 0);
+            aiScoreContextInit(&context, findUnitMemberId(unit));
+            aiQueueRunUntil(&context, 0);
             callbackStackPush(context.value10, 0xB);
         }
     } else {
@@ -565,7 +565,7 @@ void func_800E26DC(CombatUnit *unit, u8 mode) {
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800e0b00.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
-s32 func_800E27E4(u16 angle, u16 reference) {
+s32 angleIsBefore(u16 angle, u16 reference) {
     u16 delta;
     if (angle > reference) {
         delta = angle - reference;
@@ -575,14 +575,14 @@ s32 func_800E27E4(u16 angle, u16 reference) {
     return delta > 0x8000;
 }
 
-u16 func_800E2820(f32 *from, f32 *to)
+u16 headingFromTo(f32 *from, f32 *to)
 {
     f32 offset[2];
     f32 length;
     u16 heading;
     offset[1] = to[1] - from[1];
     offset[0] = to[0] - from[0];
-    length = func_800E0BC4(offset);
+    length = vectorLengthApprox(offset);
     offset[1] /= length;
     offset[0] /= length;
     if (offset[1] < 0.0f) {
@@ -594,7 +594,7 @@ u16 func_800E2820(f32 *from, f32 *to)
 }
 
 #include "game/sys_80076000.h"
-s32 func_800E289C(s32 from, s32 to) {
+s32 angleSignedDelta(s32 from, s32 to) {
     to -= from;
     if (to > 0) {
         if (to > 0x8000) {

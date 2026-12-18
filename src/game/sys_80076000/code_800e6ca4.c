@@ -29,7 +29,7 @@
 
 /* extern */
 
-s32 func_800E6CA4(CombatUnit *unit, s32 arg1) {
+s32 unitIsNearRail(CombatUnit *unit, s32 arg1) {
     f32 sp10[4];
     f32 temp_f20;
     f32 temp_f4;

@@ -122,7 +122,7 @@ void func_8008B080(void) {
 
 
 
-void func_8008B1F0(void) {
+void effectListsRecycle(void) {
     s16 index;
     s32 next;
 
@@ -147,7 +147,7 @@ void func_8008B2C8(s32 mode) {
     EffectSlot *slot;
     s32 action;
 
-    func_8008B1F0();
+    effectListsRecycle();
     link = &D_802C13F4;
     while (*link != -1) {
         slot = &D_802C3A30[*link];
@@ -176,7 +176,7 @@ void func_8008B2C8(s32 mode) {
             break;
         }
     }
-    func_8008B1F0();
+    effectListsRecycle();
 }
 #else
 INCLUDE_ASM("span_1000", func_8008B2C8);
@@ -286,25 +286,25 @@ void func_8008B9E8(void) {
     bzero(D_802C3800, 46 * sizeof(EffectKind));
     bzero(D_802C3A30, 1024 * sizeof(EffectSlot));
     D_802C3800[1].update = (EffectUpdate)func_8008C9E4;
-    D_802C3800[1].draw = (EffectDraw)func_8008CDB0;
+    D_802C3800[1].draw = (EffectDraw)effectPlaceRotatedModel;
     D_802C3800[1].event = (EffectEvent)effectEventContactCancel;
     D_802C3800[22].update = (EffectUpdate)func_8008D768;
     D_802C3800[22].event = (EffectEvent)recordBuildRotationMatrixIfEnabled;
     D_802C3800[22].draw = (EffectDraw)func_8008DDCC;
     D_802C3800[2].update = (EffectUpdate)func_8008CF40;
-    D_802C3800[2].draw = (EffectDraw)func_8008D588;
+    D_802C3800[2].draw = (EffectDraw)effectPlaceModelKindA;
     D_802C3800[34].update = (EffectUpdate)func_8008E480;
-    D_802C3800[34].draw = (EffectDraw)func_8008EBA0;
-    D_802C3800[12].update = (EffectUpdate)func_800F0DE0;
+    D_802C3800[34].draw = (EffectDraw)effectPlaceModelKindB;
+    D_802C3800[12].update = (EffectUpdate)effectTickSoundTimer;
     D_802C3800[12].draw = (EffectDraw)func_800F0E4C;
     D_802C3800[35].update = (EffectUpdate)effectKind23Update;
     D_802C3800[35].draw = (EffectDraw)func_800F1708;
     D_802C3800[36].update = (EffectUpdate)func_800F1CA0;
-    D_802C3800[13].update = (EffectUpdate)func_800F1670;
+    D_802C3800[13].update = (EffectUpdate)effectTickSpawnDelay;
     D_802C3800[24].update = (EffectUpdate)effectKind18Update;
     D_802C3800[24].draw = (EffectDraw)func_800F26B4;
     D_802C3800[14].update = (EffectUpdate)func_800F2AE4;
-    D_802C3800[14].draw = (EffectDraw)func_800F2D58;
+    D_802C3800[14].draw = (EffectDraw)effectDrawRotatedModel;
     D_802C3800[15].update = (EffectUpdate)func_800F3490;
     D_802C3800[15].draw = (EffectDraw)func_800F3770;
     D_802C3800[25].update = (EffectUpdate)effectKind19Update;
@@ -321,13 +321,13 @@ void func_8008B9E8(void) {
     D_802C3800[40].draw = (EffectDraw)func_800EE28C;
     D_802C3800[41].update = (EffectUpdate)func_800EE75C;
     D_802C3800[41].draw = (EffectDraw)func_800EE8B4;
-    D_802C3800[41].event = (EffectEvent)func_800EECA0;
+    D_802C3800[41].event = (EffectEvent)effectCollisionHandlerB;
     D_802C3800[8].update = (EffectUpdate)func_8008EC80;
-    D_802C3800[8].draw = (EffectDraw)func_8008EE04;
+    D_802C3800[8].draw = (EffectDraw)effectDrawScaledModel;
     D_802C3800[17].update = (EffectUpdate)func_8008FB1C;
-    D_802C3800[17].draw = (EffectDraw)func_8008FC9C;
+    D_802C3800[17].draw = (EffectDraw)objectDrawTransformed;
     D_802C3800[5].update = (EffectUpdate)func_80092734;
-    D_802C3800[5].event = (EffectEvent)func_8009345C;
+    D_802C3800[5].event = (EffectEvent)effectSequenceReport;
     D_802C3800[23].update = (EffectUpdate)effectKind20Update;
     D_802C3800[23].event = (EffectEvent)func_800F2478;
     D_802C3800[18].update = (EffectUpdate)func_8008FD6C;
@@ -337,17 +337,17 @@ void func_8008B9E8(void) {
     D_802C3800[0].event = (EffectEvent)func_8009F5E0;
     D_802C3800[26].update = (EffectUpdate)objectReleaseChild;
     D_802C3800[26].draw = (EffectDraw)func_800A05A0;
-    D_802C3800[26].event = (EffectEvent)func_800A0B8C;
+    D_802C3800[26].event = (EffectEvent)effectShotReport;
     D_802C3800[27].update = (EffectUpdate)func_800A16C0;
     D_802C3800[27].draw = (EffectDraw)D_auto_800A0CE0;
-    D_802C3800[27].event = (EffectEvent)func_800A2EA4;
+    D_802C3800[27].event = (EffectEvent)effectKind1BReport;
     D_802C3800[3].update = (EffectUpdate)func_800913AC;
     if (gameGetCurrentState()->unk0 != 8) {
         D_802C3800[3].draw = (EffectDraw)func_80090F94;
     }
-    D_802C3800[3].event = (EffectEvent)func_800916B8;
+    D_802C3800[3].event = (EffectEvent)effectPickupHandlerB;
     D_802C3800[6].update = (EffectUpdate)func_800EF440;
-    D_802C3800[6].draw = (EffectDraw)func_800EF380;
+    D_802C3800[6].draw = (EffectDraw)effectModelDrawTilted;
     D_802C3800[6].event = (EffectEvent)func_800EFFC8;
     D_802C3800[4].update = (EffectUpdate)effectReleaseChild;
     D_802C3800[4].draw = (EffectDraw)noopStub80093F34;
@@ -356,20 +356,20 @@ void func_8008B9E8(void) {
     D_802C3800[7].update = (EffectUpdate)func_800788EC;
     D_802C3800[7].event = (EffectEvent)cameraApplyAnchorTargetIfEnabled;
     D_802C3800[30].update = (EffectUpdate)func_8010DF90;
-    D_802C3800[29].update = (EffectUpdate)func_8010DC0C;
+    D_802C3800[29].update = (EffectUpdate)effectKind1DTick;
     D_802C3800[29].event = (EffectEvent)func_8010DDD4;
-    D_802C3800[29].draw = (EffectDraw)func_8010D9B0;
+    D_802C3800[29].draw = (EffectDraw)effectKind1DDraw;
     D_802C3800[9].update = (EffectUpdate)func_8009201C;
     D_802C3800[9].event = (EffectEvent)func_80093A5C;
     D_802C3800[33].update = (EffectUpdate)func_800F03B4;
-    D_802C3800[33].event = (EffectEvent)func_800F0CF0;
+    D_802C3800[33].event = (EffectEvent)effectKind21Report;
     D_802C3800[33].draw = (EffectDraw)func_800F0294;
     D_802C3800[10].update = (EffectUpdate)stateCompleteResult;
     D_802C3800[10].draw = (EffectDraw)D_auto_800DD8B8;
     D_802C3800[11].update = (EffectUpdate)func_800E6754;
     D_802C3800[16].update = (EffectUpdate)D_auto_800ECC10;
-    D_802C3800[16].event = (EffectEvent)func_800ED810;
-    D_802C3800[20].event = (EffectEvent)func_800A74AC;
+    D_802C3800[16].event = (EffectEvent)effectKind10Report;
+    D_802C3800[20].event = (EffectEvent)unitReleaseEffectsForAllyB;
     D_802C3800[21].event = (EffectEvent)effectCheckStateAndReportB;
     D_802C3800[21].draw = (EffectDraw)func_800A6BE0;
     D_802C3800[21].update = (EffectUpdate)effectKind15Expire;
@@ -377,12 +377,12 @@ void func_8008B9E8(void) {
     D_802C3800[31].update = (EffectUpdate)noopStub800A7548;
     D_802C3800[11].draw = NULL;
     D_802C3800[11].event = NULL;
-    D_802C3800[43].update = (EffectUpdate)func_8010BEFC;
-    D_802C3800[43].draw = (EffectDraw)func_8010CAE8;
+    D_802C3800[43].update = (EffectUpdate)effectKind2BTick;
+    D_802C3800[43].draw = (EffectDraw)effectDispatchIfListNotFull;
     D_802C3800[45].update = (EffectUpdate)func_8010CC44;
     D_802C3800[44].update = NULL;
     D_802C3800[44].draw = NULL;
-    D_802C3800[45].draw = (EffectDraw)func_8010D388;
+    D_802C3800[45].draw = (EffectDraw)effectKind2DDrawLine;
 
     values80125D40Clear();
     value802DF350Clear();
@@ -504,10 +504,10 @@ void func_8008C2EC(void *position, s32 radius) {
         D_auto_802C13E4++;
     }
     if (radius > 2000) {
-        func_800F2E50(-1, -1, -1, 12, -1);
+        effectSpawnKind19(-1, -1, -1, 12, -1);
         if (!value80137900Get()) {
             color = D_auto_801259DC[gameGetCurrentState()->unk4];
-            func_800F3014(-30, -38, 0, color[0], color[1], color[2], 240, 0);
+            effectSpawnKind20(-30, -38, 0, color[0], color[1], color[2], 240, 0);
         }
     }
 }
@@ -564,11 +564,11 @@ typedef struct EffectKind01 {
     s8 active;
 } EffectKind01;
 
-void func_8008C8D0(f32 x, f32 z, s16 angle) {
+void effectSpawnKind01(f32 x, f32 z, s16 angle) {
     f32 corners[8];
     EffectKind01 *effect;
 
-    effect = func_8008AD10(1, 1, sizeof(EffectKind01));
+    effect = effectAllocate(1, 1, sizeof(EffectKind01));
     if (effect != 0) {
         effect->x = x;
         effect->z = z;
@@ -638,12 +638,12 @@ void func_8008C9E4(void *arg0, s32 *arg1) {
         corners[6] = (*(f32 *)((u8 *)(arg0) + 0x10)) + temp_f22;
         noopStub80106D08((*(s32 *)((u8 *)(arg0) + 0x18)), (s32) (*(f32 *)((u8 *)(arg0) + 0xC)), (s32) (*(f32 *)((u8 *)(arg0) + 0x10)), 0x32, 0, corners);
     }
-    if ((f64) func_800F3880(D_auto_80071A90) < D_80071A98) {
+    if ((f64) randomFloatScaled(D_auto_80071A90) < D_80071A98) {
         *arg1 = 2;
         temp_f20 = (*(f32 *)((u8 *)(arg0) + 0xC));
         temp_f24 = (*(f32 *)((u8 *)(arg0) + 0x10));
         temp_s2 = (*(u16 *)((u8 *)(arg0) + 0x14)) + 0x1020;
-        temp_v0 = func_8008AD10(1, 1, 0x20);
+        temp_v0 = effectAllocate(1, 1, 0x20);
         if (temp_v0 != 0) {
             (*(f32 *)((u8 *)(temp_v0) + 0xC)) = temp_f20;
             (*(f32 *)((u8 *)(temp_v0) + 0x10)) = temp_f24;
@@ -662,7 +662,7 @@ void func_8008C9E4(void *arg0, s32 *arg1) {
         temp_f20_2 = (*(f32 *)((u8 *)(arg0) + 0xC));
         temp_f24_2 = (*(f32 *)((u8 *)(arg0) + 0x10));
         temp_s2_2 = (*(u16 *)((u8 *)(arg0) + 0x14)) - 0x1020;
-        temp_v0_2 = func_8008AD10(1, 1, 0x20);
+        temp_v0_2 = effectAllocate(1, 1, 0x20);
         if (temp_v0_2 != 0) {
             (*(f32 *)((u8 *)(temp_v0_2) + 0xC)) = temp_f20_2;
             (*(f32 *)((u8 *)(temp_v0_2) + 0x10)) = temp_f24_2;
@@ -689,7 +689,7 @@ block_17:
 INCLUDE_ASM("span_1000", func_8008C9E4);
 #endif
 
-void func_8008CDB0(void *arg0) {
+void effectPlaceRotatedModel(void *arg0) {
     f32 point[2];
     Unknown8008FC9C matrix;
     s32 scene;
@@ -699,7 +699,7 @@ void func_8008CDB0(void *arg0) {
     scene = (s32)sceneGet();
     point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
     point[0] = (*(f32 *)((u8 *)(arg0) + 0x10));
-    func_80084A74(scene, D_auto_802D5A60, (s32)&matrix, 2, 0, point);
+    sceneDrawModelIfVisible(scene, D_auto_802D5A60, (s32)&matrix, 2, 0, point);
 }
 
 #include "shared/bt_records.h"
@@ -818,11 +818,11 @@ void func_8008CF40(QueryObject *arg0, s32 *arg1) {
             local.sp34 = (*(f32 *)((u8 *)(arg0) + 0x10));
             temp_a1 = (*(s16 *)((u8 *)(arg0) + 0x30));
             if (temp_a1 != 0) {
-                func_800ED8C0((Unknown800ED8C0 *) &local.sp30, (s32) temp_a1);
+                effectSpawnKind26((Unknown800ED8C0 *) &local.sp30, (s32) temp_a1);
             }
         }
         if (func_8010874C(&local.sp48, &local.sp40, 4, &local.sp18, (*(u32 *)((u8 *)(arg0) + 0x34))) != 0) {
-            local.sp20 = ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071B04) + func_800F3880(D_80071B00);
+            local.sp20 = ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071B04) + randomFloatScaled(D_80071B00);
             if (local.sp18 >= 4U) {
                 if (local.sp18 != (*(u32 *)((u8 *)(arg0) + 0x34))) {
                     local.sp70 = (*(u32 *)((u8 *)(&D_auto_80071AF0) + 0));
@@ -906,10 +906,10 @@ void func_8008CF40(QueryObject *arg0, s32 *arg1) {
                     temp_f6 = sqrtf((temp_f2_2 * temp_f2_2) + ((*(f32 *)&temp_f0_3) * (*(f32 *)&temp_f0_3)));
                     local.sp1C -= ((*(f32 *)((u8 *)(arg0) + 0x1C)) * D_auto_80071B08) / temp_f6;
                     local.sp24 -= ((*(f32 *)&arg0->index) * D_auto_80071B08) / temp_f6;
-                    func_800ED8C0((Unknown800ED8C0 *) &local.sp1C, 0xB);
+                    effectSpawnKind26((Unknown800ED8C0 *) &local.sp1C, 0xB);
                     return;
                 case 2:
-                    func_800ED8C0((Unknown800ED8C0 *) &local.sp1C, 9);
+                    effectSpawnKind26((Unknown800ED8C0 *) &local.sp1C, 9);
                     return;
                 case 1:
                     if ((local.sp18 < 3U) || ((*(s32 *)((u8 *)(local.sp18) + 8)) != 0)) {
@@ -919,7 +919,7 @@ void func_8008CF40(QueryObject *arg0, s32 *arg1) {
                         local.sp1C -= ((*(f32 *)((u8 *)(arg0) + 0x1C)) * D_auto_80071B0C) / temp_f6_2;
                         local.sp24 -= ((*(f32 *)&arg0->index) * D_auto_80071B0C) / temp_f6_2;
                     }
-                    func_800ED8C0((Unknown800ED8C0 *) &local.sp1C, 0x17);
+                    effectSpawnKind26((Unknown800ED8C0 *) &local.sp1C, 0x17);
                     return;
                 }
             }
@@ -938,30 +938,30 @@ block_55:
 #else
 INCLUDE_ASM("span_1000", func_8008CF40);
 #endif
-void func_8008D588(void *arg0) {
+void effectPlaceModelKindA(void *arg0) {
     f32 point[2];
     EffectTransform matrix;
     s32 scene;
 
     matrix = D_80071B10;
     if ((*(s16 *)((u8 *)(arg0) + 0x2E)) == 1) {
-        func_800A7744(matrix.m, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x28)));
+        targetSetRotationBasis(matrix.m, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x28)));
         scene = (s32)sceneGet();
         point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
         point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
-        func_80084A74(scene, D_auto_802D5A78, (s32)&matrix, 3, 0, point);
+        sceneDrawModelIfVisible(scene, D_auto_802D5A78, (s32)&matrix, 3, 0, point);
     }
 }
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-s32 func_8008D660(f32 *pos, f32 *pairA, f32 *pairB, s16 value28, u8 value2D,
+s32 effectSpawnKind02(f32 *pos, f32 *pairA, f32 *pairB, s16 value28, u8 value2D,
                                 u8 value2C, u16 value2E, u16 value30, s32 value34, u8 value32)
 {
     Unknown8008D660 *effect;
 
-    effect = func_8008AD10(1, 2, sizeof(Unknown8008D660));
+    effect = effectAllocate(1, 2, sizeof(Unknown8008D660));
     if (effect == 0) {
         return -1;
     }
@@ -1080,10 +1080,10 @@ void func_8008D768(QueryObject *arg0, s32 *arg1) {
             }
             temp_a1 = (*(s16 *)((u8 *)(arg0) + 0x20));
             if (temp_a1 != 0) {
-                func_800ED8C0((Unknown800ED8C0 *) &local.sp38, (s32) temp_a1);
+                effectSpawnKind26((Unknown800ED8C0 *) &local.sp38, (s32) temp_a1);
             }
             if (func_8010874C(&local.sp50, &local.sp48, 4, &local.sp20, (*(s32 *)((u8 *)(arg0) + 0x40))) != 0) {
-                local.sp28 = ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071B64) + func_800F3880(D_auto_80071B60);
+                local.sp28 = ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071B64) + randomFloatScaled(D_auto_80071B60);
                 if (local.sp20 >= 4U) {
                     local.sp78 = (*(u32 *)((u8 *)(&D_auto_80071AF0) + 0));
                     local.sp7C = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 4));
@@ -1138,10 +1138,10 @@ void func_8008D768(QueryObject *arg0, s32 *arg1) {
                         var_a0 = 3;
                     }
                     func_80085B4C(var_a0, local.sp24, local.sp2C);
-                    func_800ED8C0((Unknown800ED8C0 *) &local.sp24, 0xB);
+                    effectSpawnKind26((Unknown800ED8C0 *) &local.sp24, 0xB);
                 }
             } else if (pointInsideBounds(local.sp4C, local.sp48) == 0) {
-                func_800ED8C0((Unknown800ED8C0 *) &arg0->prefix[0xC], 0xB);
+                effectSpawnKind26((Unknown800ED8C0 *) &arg0->prefix[0xC], 0xB);
                 *arg1 = 2;
             } else {
                 (*(f32 *)((u8 *)(arg0) + 0xC)) = local.sp4C;
@@ -1181,7 +1181,7 @@ void func_8008DDCC(void *object) {
         scene = (s32)sceneGet();
         point[1] = *(f32 *)(arg0 + 0xC);
         point[0] = *(f32 *)(arg0 + 0x14);
-        func_80084A74(scene, D_auto_802D5AB2, (s32)&matrix, 3, (D_801B4AA8 / 8) % 2, point);
+        sceneDrawModelIfVisible(scene, D_auto_802D5AB2, (s32)&matrix, 3, (D_801B4AA8 / 8) % 2, point);
     }
 }
 #include "shared/bt_span_1000_code_8008b1f0.h"
@@ -1206,7 +1206,7 @@ EffectKind16 *func_8008DF2C(Vec3f *pos, f32 speed, u16 angle, s8 arg3, u8 arg4, 
     Vec3f endOffset;
     EffectKind16 *e;
 
-    e = func_8008AD10(1, 0x16, 0x48);
+    e = effectAllocate(1, 0x16, 0x48);
     if (e == 0) {
         return 0;
     }
@@ -1285,7 +1285,7 @@ typedef struct RayEffect {
 
 s32 func_8008E29C(f32 *origin, f32 *velocity, f32 speed, s16 angle, u8 value38,
                   u8 value37, u16 value34, u16 value35, s32 owner, u8 enabled) {
-    RayEffect *effect = func_8008AD10(1, 0x22, sizeof(RayEffect));
+    RayEffect *effect = effectAllocate(1, 0x22, sizeof(RayEffect));
     f32 start[2], end[2], hit[6];
     f32 dx, dz;
 
@@ -1396,7 +1396,7 @@ void func_8008E480(QueryObject *arg0, s32 *arg1) {
             local.sp34 = (*(f32 *)((u8 *)(arg0) + 0x10));
             temp_a1 = (*(u8 *)((u8 *)(arg0) + 0x35));
             if (temp_a1 != 0) {
-                func_800ED8C0((Unknown800ED8C0 *) &local.sp30, (s32) temp_a1);
+                effectSpawnKind26((Unknown800ED8C0 *) &local.sp30, (s32) temp_a1);
             }
         }
         var_a2 = 0x400;
@@ -1404,7 +1404,7 @@ void func_8008E480(QueryObject *arg0, s32 *arg1) {
             var_a2 = 4;
         }
         if (func_8010874C(&local.sp48, &local.sp40, var_a2, &hit.object, (*(u32 *)((u8 *)(arg0) + 0x2C))) != 0) {
-            hit.y = ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071BC4) + func_800F3880(D_80071BC0);
+            hit.y = ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071BC4) + randomFloatScaled(D_80071BC0);
             if (hit.object >= 4U) {
                 local.sp70 = (*(u32 *)((u8 *)(&D_auto_80071AF0) + 0));
                 local.sp74 = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 4));
@@ -1446,7 +1446,7 @@ void func_8008E480(QueryObject *arg0, s32 *arg1) {
                     temp_s3 = (*(u8 *)((u8 *)(arg0) + 0x35));
                     temp_f20 = (*(f32 *)((u8 *)(arg0) + 0x20));
                     temp_s0 = (*(u8 *)((u8 *)(arg0) + 0x37));
-                    temp_v0_3 = func_8008AD10(1U, 0x22, 0x3C);
+                    temp_v0_3 = effectAllocate(1U, 0x22, 0x3C);
                     if (temp_v0_3 != NULL) {
                         (*(s8 *)((u8 *)(temp_v0_3) + 0x36)) = 0;
                         (*(u8 *)((u8 *)(temp_v0_3) + 0x34)) = temp_s2;
@@ -1513,17 +1513,17 @@ block_35:
                     case 0:
                         hit.x -= ((*(f32 *)((u8 *)(arg0) + 0x1C)) * D_auto_80071BD8) / (*(f32 *)((u8 *)(arg0) + 0x20));
                         hit.z -= ((*(f32 *)&arg0->index) * D_auto_80071BD8) / (*(f32 *)((u8 *)(arg0) + 0x20));
-                        func_800ED8C0((Unknown800ED8C0 *) &hit.x, 0xB);
+                        effectSpawnKind26((Unknown800ED8C0 *) &hit.x, 0xB);
                         return;
                     case 2:
-                        func_800ED8C0((Unknown800ED8C0 *) &hit.x, 9);
+                        effectSpawnKind26((Unknown800ED8C0 *) &hit.x, 9);
                         return;
                     case 1:
                         if ((hit.object < 3U) || ((*(s32 *)((u8 *)(hit.object) + 8)) != 0)) {
                             hit.x -= ((*(f32 *)((u8 *)(arg0) + 0x1C)) * D_auto_80071BDC) / (*(f32 *)((u8 *)(arg0) + 0x20));
                             hit.z -= ((*(f32 *)&arg0->index) * D_auto_80071BDC) / (*(f32 *)((u8 *)(arg0) + 0x20));
                         }
-                        func_800ED8C0((Unknown800ED8C0 *) &hit.x, 0x17);
+                        effectSpawnKind26((Unknown800ED8C0 *) &hit.x, 0x17);
                         return;
                     }
                 }
@@ -1544,17 +1544,17 @@ block_58:
 INCLUDE_ASM("span_1000", func_8008E29C);
 INCLUDE_ASM("span_1000", func_8008E480);
 #endif
-void func_8008EBA0(void *arg0) {
+void effectPlaceModelKindB(void *arg0) {
     f32 point[2];
     EffectTransform matrix;
     s32 scene;
 
     matrix = D_80071B10;
     if ((*(u8 *)((u8 *)(arg0) + 0x34)) == 1) {
-        func_800A7744(matrix.m, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x30)));
+        targetSetRotationBasis(matrix.m, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x30)));
         scene = (s32)sceneGet();
         point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
         point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
-        func_80084A74(scene, D_auto_802D5A78, (s32)&matrix, 3, 0, point);
+        sceneDrawModelIfVisible(scene, D_auto_802D5A78, (s32)&matrix, 3, 0, point);
     }
 }

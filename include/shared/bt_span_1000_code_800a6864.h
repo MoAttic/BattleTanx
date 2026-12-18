@@ -4,7 +4,7 @@
 extern s32 value802DF350Get(void);
 
 
-extern void func_800A7550(float arg0, float arg1, s32 arg2);
+extern void effectSpawnKind1F(float arg0, float arg1, s32 arg2);
 
 
 

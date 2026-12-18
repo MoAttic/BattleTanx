@@ -10,7 +10,7 @@ s16 musicGetDivision(void) {
     return sequenceGetDivision(D_80150350);
 }
 
-void func_80079DC8(s32 input) {
+void audioInitDriver(s32 input) {
     struct {
         s32 maxVVoices;
         s32 maxPVoices;
@@ -26,7 +26,7 @@ void func_80079DC8(s32 input) {
     f64 rounded;
     s32 whole;
 
-    func_801121A0(&D_80150340, &D_auto_80152FA8, 0x61A80);
+    audioHeapInit(&D_80150340, &D_auto_80152FA8, 0x61A80);
     config.maxVVoices = 0x30;
     config.maxPVoices = 0x30;
     config.maxUpdates = 0xC4;

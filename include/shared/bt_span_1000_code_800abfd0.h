@@ -10,7 +10,7 @@ extern void noopStub800B87F4(void);
 
 
 
-extern unsigned char func_800B8750();
+extern unsigned char inputReadHoldFlagsC();
 
 
 

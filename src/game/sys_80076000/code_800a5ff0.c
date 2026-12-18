@@ -12,7 +12,7 @@ void *sceneGet();
 s32 func_800A31C0(PlayerRecord *, s16 *);
 s32 func_800E4DF8();
 s32 gameModeIsActive();
-s32 func_800EC668(s32);
+s32 scoreSplitGet(s32);
 s32 func_8010D850();
 #include "game/display_state.h"
 
@@ -80,7 +80,7 @@ void func_800A5FF0(void *arg0) {
         if ((*(s32 *)((u8 *)(arg0) + 0x1D0)) > 0) {
             var_s0 = 0 & 0xFFFF;
             do {
-                local.sp28 = func_800EC668(var_s0);
+                local.sp28 = scoreSplitGet(var_s0);
                 local.sp10 = var_s1;
                 local.sp31 = (s8) var_s1;
                 local.sp12 = var_s0 * 5;
@@ -337,7 +337,7 @@ void noopStub800A66C0(void) {
 }
 
 #include "game/mapped_data.h"
-void func_800A66C8(void) {
+void teamPointsTally(void) {
     u16 i;
     s32 count;
     PlayerRecord *player;

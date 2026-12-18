@@ -14,7 +14,7 @@
  /* extern */
                   /* extern */
 
-void func_80079EFC(void) {
+void audioInitSynthDriver(void) {
     Func79EFCArg_Shared80079EFC arg;
     s32 temp_v0;
 
@@ -85,7 +85,7 @@ s32 func_8007A004(void) {
     return (s32)buffer;
 }
 
-s32 func_8007A178(void) {
+s32 audioInitBlockPool(void) {
     typedef struct AudioBlock {
         ListNode link;
         u32 reserved[2];

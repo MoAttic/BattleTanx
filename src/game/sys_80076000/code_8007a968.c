@@ -10,7 +10,7 @@
 
 
 
-void func_8007A968(void) {
+void audioDmaBuffersReclaim(void) {
     u32 i;
     void *message = 0;
     AudioDmaBuffer *buffer;

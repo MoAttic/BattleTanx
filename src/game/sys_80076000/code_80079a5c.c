@@ -25,7 +25,7 @@ s32 soundPlaySlotWithVolume(s32 arg0, s32 arg1) {
     var_v0 = -1;
     if (arg0 != -1) {
         soundPlayerSelectSlot(D_80150380, (s16) arg0);
-        var_v0 = func_8011CAA0(D_80150380, arg1 & 0xFF);
+        var_v0 = soundPostPan(D_80150380, arg1 & 0xFF);
     }
     return var_v0;
 }
@@ -34,12 +34,12 @@ void gameAudioInit(s32 input) {
     D_80125768 = 0;
     D_8012576C = 0;
     D_80125770 = 0;
-    func_80079DC8(input);
+    audioInitDriver(input);
     func_8007A004();
-    func_8007A178();
+    audioInitBlockPool();
     audioAllocateFrames();
     audioDrainQueues();
-    func_80079EFC();
+    audioInitSynthDriver();
     audioInitSoundPlayer();
     osStartThread(&D_80152A38);
 }
@@ -47,5 +47,5 @@ void gameAudioInit(s32 input) {
 
 void audioResetEventAndKick(void) {
     D_80125710 = -1;
-    func_8011B9E0(D_80150350);
+    audioPostEventType11(D_80150350);
 }

@@ -20,7 +20,7 @@
 
 
 
-void func_8011E564(func_8011E564_S1_Shared8011E564 *arg0, s32 (*arg1)(void *), s32 arg2) {
+void callbackSetupSource0(func_8011E564_S1_Shared8011E564 *arg0, s32 (*arg1)(void *), s32 arg2) {
     callbackRecordSetup(arg0, func_8011FEBC, func_8011F810, 0);
     arg0->unk14 = audioHeapAllocate(0, 0, arg2, 1, 0x20);
     arg0->unk18 = audioHeapAllocate(0, 0, arg2, 1, 0x20);

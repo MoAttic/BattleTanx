@@ -456,7 +456,7 @@ void func_8009EEC0(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg2, u32 *ar
         *arg3 = 0;
         func_800983E0(temp_s0, (*(s32 *)((u8 *)(arg2) + 0x10)), (s32) (*(u8 *)((u8 *)(arg1) + 0x28)), (s32) (*(u8 *)((u8 *)(arg2) + 0x18)));
         if (temp_s0->health == 0) {
-            func_800ED8C0(arg2, 0x13);
+            effectSpawnKind26(arg2, 0x13);
             return;
         }
         return;
@@ -867,7 +867,7 @@ void unitClampValues3E0And3E4(Unknown8009F100 *t, f32 x, f32 y)
 }
 #include "shared/bt_span_1000_code_80091a60.h"
 
-void func_8009F958(void *sender, PointZX *center, f32 radius, f32 damage, u8 owner) {
+void effectBroadcastRadius(void *sender, PointZX *center, f32 radius, f32 damage, u8 owner) {
     struct {
         u32 hits[64];
         f32 z;

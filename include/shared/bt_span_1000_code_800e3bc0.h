@@ -8,10 +8,10 @@ extern void noopStub800E51B8(void);
 extern void noopStub800E5198(void);
 
 
-extern void func_800E480C(void);
+extern void unitHandlerEmptyA(void);
 
 
-extern void func_800E4814(void);
+extern void unitHandlerEmptyB(void);
 
 
 
