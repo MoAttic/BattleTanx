@@ -170,7 +170,7 @@
       }
     },
     {
-      "name": "game/sys_80076000/code_800768e4.c",
+      "name": "game/sys_80076000/cart_commands.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1972",
@@ -281,7 +281,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800768e4.c",
+        "source_path": "src/game/sys_80076000/cart_commands.c",
         "progress_categories": [
           "game"
         ]
@@ -398,7 +398,7 @@
       }
     },
     {
-      "name": "game/sys_80076000/code_80077b10.c",
+      "name": "game/sys_80076000/camera_view.c",
       "measures": {
         "fuzzy_match_percent": 68.1058,
         "total_code": "5196",
@@ -549,14 +549,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_80077b10.c",
+        "source_path": "src/game/sys_80076000/camera_view.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80078f60.c",
+      "name": "game/sys_80076000/scheduler_loop.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1608",
@@ -667,14 +667,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_80078f60.c",
+        "source_path": "src/game/sys_80076000/scheduler_loop.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800795b0.c",
+      "name": "game/sys_80076000/audio_messages.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "108",
@@ -713,14 +713,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800795b0.c",
+        "source_path": "src/game/sys_80076000/audio_messages.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8007961c.c",
+      "name": "game/sys_80076000/audio_thread_start.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "96",
@@ -759,14 +759,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8007961c.c",
+        "source_path": "src/game/sys_80076000/audio_thread_start.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8007967c.c",
+      "name": "game/sys_80076000/audio_slots_enable.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "56",
@@ -813,14 +813,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8007967c.c",
+        "source_path": "src/game/sys_80076000/audio_slots_enable.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800796b4.c",
+      "name": "game/sys_80076000/sound_player_select.c",
       "measures": {
         "fuzzy_match_percent": 63.672,
         "total_code": "524",
@@ -859,14 +859,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800796b4.c",
+        "source_path": "src/game/sys_80076000/sound_player_select.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800798c0.c",
+      "name": "game/sys_80076000/sound_stop.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "256",
@@ -905,14 +905,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800798c0.c",
+        "source_path": "src/game/sys_80076000/sound_stop.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800799c0.c",
+      "name": "game/sys_80076000/sound_volume.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "156",
@@ -951,14 +951,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800799c0.c",
+        "source_path": "src/game/sys_80076000/sound_volume.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80079a5c.c",
+      "name": "game/sys_80076000/game_audio_init.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "344",
@@ -1013,14 +1013,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_80079a5c.c",
+        "source_path": "src/game/sys_80076000/game_audio_init.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80079bb4.c",
+      "name": "game/sys_80076000/game_music_stop.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -1059,14 +1059,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_80079bb4.c",
+        "source_path": "src/game/sys_80076000/game_music_stop.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80079bf4.c",
+      "name": "game/sys_80076000/music_start.c",
       "measures": {
         "fuzzy_match_percent": 77.5281,
         "total_code": "356",
@@ -1105,14 +1105,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_80079bf4.c",
+        "source_path": "src/game/sys_80076000/music_start.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80079d58.c",
+      "name": "game/sys_80076000/music_stop.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "68",
@@ -1143,14 +1143,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_80079d58.c",
+        "source_path": "src/game/sys_80076000/music_stop.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80079d9c.c",
+      "name": "game/sys_80076000/audio_driver_init.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "352",
@@ -1189,14 +1189,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_80079d9c.c",
+        "source_path": "src/game/sys_80076000/audio_driver_init.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80079efc.c",
+      "name": "game/sys_80076000/audio_synth_init.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1244",
@@ -1267,7 +1267,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_80079efc.c",
+        "source_path": "src/game/sys_80076000/audio_synth_init.c",
         "progress_categories": [
           "game"
         ]
@@ -1312,7 +1312,7 @@
       }
     },
     {
-      "name": "game/sys_80076000/code_8007a470.c",
+      "name": "game/sys_80076000/audio_thread_main.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "308",
@@ -1343,14 +1343,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8007a470.c",
+        "source_path": "src/game/sys_80076000/audio_thread_main.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8007a5a4.c",
+      "name": "game/sys_80076000/audio_frame_task.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "436",
@@ -1381,14 +1381,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8007a5a4.c",
+        "source_path": "src/game/sys_80076000/audio_frame_task.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8007a758.c",
+      "name": "game/sys_80076000/audio_frame_length.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "68",
@@ -1419,14 +1419,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8007a758.c",
+        "source_path": "src/game/sys_80076000/audio_frame_length.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8007a79c.c",
+      "name": "game/sys_80076000/audio_dma_state.c",
       "measures": {
         "fuzzy_match_percent": 54.0451,
         "total_code": "460",
@@ -1465,14 +1465,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_8007a79c.c",
+        "source_path": "src/game/sys_80076000/audio_dma_state.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8007a968.c",
+      "name": "game/sys_80076000/audio_dma_reclaim.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "264",
@@ -1503,14 +1503,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8007a968.c",
+        "source_path": "src/game/sys_80076000/audio_dma_reclaim.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8007aa70.c",
+      "name": "game/sys_80076000/game_frame_steps.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "432",
@@ -1589,14 +1589,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8007aa70.c",
+        "source_path": "src/game/sys_80076000/game_frame_steps.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8007ac20.c",
+      "name": "game/sys_80076000/game_state_machine.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "164",
@@ -1627,14 +1627,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8007ac20.c",
+        "source_path": "src/game/sys_80076000/game_state_machine.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8007acc4.c",
+      "name": "game/sys_80076000/game_timers_init.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "104",
@@ -1665,14 +1665,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8007acc4.c",
+        "source_path": "src/game/sys_80076000/game_timers_init.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8007ad2c.c",
+      "name": "game/sys_80076000/frame_timing.c",
       "measures": {
         "fuzzy_match_percent": 52.283,
         "total_code": "6240",
@@ -1799,14 +1799,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_8007ad2c.c",
+        "source_path": "src/game/sys_80076000/frame_timing.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8007c58c.c",
+      "name": "game/sys_80076000/game_state_resolve.c",
       "measures": {
         "fuzzy_match_percent": 58.763,
         "total_code": "3348",
@@ -1909,14 +1909,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_8007c58c.c",
+        "source_path": "src/game/sys_80076000/game_state_resolve.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8007d2a0.c",
+      "name": "game/sys_80076000/music_screen_select.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "396",
@@ -1955,7 +1955,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8007d2a0.c",
+        "source_path": "src/game/sys_80076000/music_screen_select.c",
         "progress_categories": [
           "game"
         ]
@@ -2008,7 +2008,7 @@
       }
     },
     {
-      "name": "game/sys_80076000/code_8007d430.c",
+      "name": "game/sys_80076000/frame_system_init.c",
       "measures": {
         "fuzzy_match_percent": 25.656,
         "total_code": "872",
@@ -2039,7 +2039,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_8007d430.c",
+        "source_path": "src/game/sys_80076000/frame_system_init.c",
         "progress_categories": [
           "game"
         ]
@@ -2268,7 +2268,7 @@
       }
     },
     {
-      "name": "game/sys_80076000/code_8007e140.c",
+      "name": "game/sys_80076000/frame_matrix_lists.c",
       "measures": {
         "fuzzy_match_percent": 55.0687,
         "total_code": "20592",
@@ -2795,14 +2795,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_8007e140.c",
+        "source_path": "src/game/sys_80076000/frame_matrix_lists.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80083394.c",
+      "name": "game/sys_80076000/scene_visibility.c",
       "measures": {
         "fuzzy_match_percent": 75.5023,
         "total_code": "12200",
@@ -3041,14 +3041,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_80083394.c",
+        "source_path": "src/game/sys_80076000/scene_visibility.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80086378.c",
+      "name": "game/sys_80076000/format_zero_padded.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "124",
@@ -3079,14 +3079,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_80086378.c",
+        "source_path": "src/game/sys_80076000/format_zero_padded.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800863f4.c",
+      "name": "game/sys_80076000/level_asset_ranges.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1872",
@@ -3141,14 +3141,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800863f4.c",
+        "source_path": "src/game/sys_80076000/level_asset_ranges.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80086b48.c",
+      "name": "game/sys_80076000/vertex_color_scale.c",
       "measures": {
         "fuzzy_match_percent": 65.3703,
         "total_code": "6728",
@@ -3299,14 +3299,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_80086b48.c",
+        "source_path": "src/game/sys_80076000/vertex_color_scale.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80088590.c",
+      "name": "game/sys_80076000/level_load_init.c",
       "measures": {
         "fuzzy_match_percent": 36.1947,
         "total_code": "10108",
@@ -3353,14 +3353,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_80088590.c",
+        "source_path": "src/game/sys_80076000/level_load_init.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8008ad10.c",
+      "name": "game/sys_80076000/effect_allocate.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "208",
@@ -3391,14 +3391,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8008ad10.c",
+        "source_path": "src/game/sys_80076000/effect_allocate.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8008ade0.c",
+      "name": "game/sys_80076000/effect_slot_lists.c",
       "measures": {
         "fuzzy_match_percent": 68.8595,
         "total_code": "16020",
@@ -3677,14 +3677,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_8008ade0.c",
+        "source_path": "src/game/sys_80076000/effect_slot_lists.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8008ec80.c",
+      "name": "game/sys_80076000/effect_falling_debris.c",
       "measures": {
         "fuzzy_match_percent": 87.3781,
         "total_code": "960",
@@ -3731,14 +3731,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_8008ec80.c",
+        "source_path": "src/game/sys_80076000/effect_falling_debris.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8008f040.c",
+      "name": "game/sys_80076000/effect_debris_burst.c",
       "measures": {
         "fuzzy_match_percent": 55.6023,
         "total_code": "6876",
@@ -3881,7 +3881,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_8008f040.c",
+        "source_path": "src/game/sys_80076000/effect_debris_burst.c",
         "progress_categories": [
           "game"
         ]
@@ -3964,7 +3964,7 @@
       }
     },
     {
-      "name": "game/sys_80076000/code_80090ee0.c",
+      "name": "game/sys_80076000/pickup_effect.c",
       "measures": {
         "fuzzy_match_percent": 69.9232,
         "total_code": "2188",
@@ -4051,14 +4051,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_80090ee0.c",
+        "source_path": "src/game/sys_80076000/pickup_effect.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800917c4.c",
+      "name": "game/sys_80076000/model_vertex_blend.c",
       "measures": {
         "fuzzy_match_percent": 51.4319,
         "total_code": "9576",
@@ -4289,14 +4289,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800917c4.c",
+        "source_path": "src/game/sys_80076000/model_vertex_blend.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80093d30.c",
+      "name": "game/sys_80076000/effect_child_release.c",
       "measures": {
         "fuzzy_match_percent": 57.9303,
         "total_code": "812",
@@ -4359,14 +4359,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_80093d30.c",
+        "source_path": "src/game/sys_80076000/effect_child_release.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80094060.c",
+      "name": "game/sys_80076000/view_cone.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "584",
@@ -4421,14 +4421,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_80094060.c",
+        "source_path": "src/game/sys_80076000/view_cone.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800942a8.c",
+      "name": "game/sys_80076000/view_quad_culling.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1808",
@@ -4491,14 +4491,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800942a8.c",
+        "source_path": "src/game/sys_80076000/view_quad_culling.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800949b8.c",
+      "name": "game/sys_80076000/best_keep_lowest.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "32",
@@ -4529,14 +4529,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800949b8.c",
+        "source_path": "src/game/sys_80076000/best_keep_lowest.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800949d8.c",
+      "name": "game/sys_80076000/depth_samples_rect.c",
       "measures": {
         "fuzzy_match_percent": 39.7112,
         "total_code": "640",
@@ -4567,14 +4567,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800949d8.c",
+        "source_path": "src/game/sys_80076000/depth_samples_rect.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80094c58.c",
+      "name": "game/sys_80076000/scene_clip_edge.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1732",
@@ -4605,14 +4605,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_80094c58.c",
+        "source_path": "src/game/sys_80076000/scene_clip_edge.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8009531c.c",
+      "name": "game/sys_80076000/key_lookup_store.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "144",
@@ -4643,14 +4643,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8009531c.c",
+        "source_path": "src/game/sys_80076000/key_lookup_store.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800953ac.c",
+      "name": "game/sys_80076000/depth_samples_span.c",
       "measures": {
         "fuzzy_match_percent": 49.5942,
         "total_code": "2816",
@@ -4705,14 +4705,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800953ac.c",
+        "source_path": "src/game/sys_80076000/depth_samples_span.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80095eac.c",
+      "name": "game/sys_80076000/depth_samples_clip_test.c",
       "measures": {
         "fuzzy_match_percent": 50.386,
         "total_code": "2228",
@@ -4759,14 +4759,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_80095eac.c",
+        "source_path": "src/game/sys_80076000/depth_samples_clip_test.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80096760.c",
+      "name": "game/sys_80076000/controller_preset.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "36",
@@ -4805,14 +4805,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_80096760.c",
+        "source_path": "src/game/sys_80076000/controller_preset.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80096784.c",
+      "name": "game/sys_80076000/controller_read_mirrored.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "176",
@@ -4843,14 +4843,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_80096784.c",
+        "source_path": "src/game/sys_80076000/controller_read_mirrored.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80096834.c",
+      "name": "game/sys_80076000/controller_buttons_held.c",
       "measures": {
         "fuzzy_match_percent": 34.8357,
         "total_code": "1600",
@@ -4913,14 +4913,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_80096834.c",
+        "source_path": "src/game/sys_80076000/controller_buttons_held.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80096e80.c",
+      "name": "game/sys_80076000/unit_sound_stop.c",
       "measures": {
         "fuzzy_match_percent": 42.603,
         "total_code": "3492",
@@ -4983,14 +4983,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_80096e80.c",
+        "source_path": "src/game/sys_80076000/unit_sound_stop.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80097c24.c",
+      "name": "game/sys_80076000/block_clear.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "64",
@@ -5021,14 +5021,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_80097c24.c",
+        "source_path": "src/game/sys_80076000/block_clear.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80097c64.c",
+      "name": "game/sys_80076000/unit_motion_damage.c",
       "measures": {
         "fuzzy_match_percent": 33.6665,
         "total_code": "26424",
@@ -5179,14 +5179,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_80097c64.c",
+        "source_path": "src/game/sys_80076000/unit_motion_damage.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8009e39c.c",
+      "name": "game/sys_80076000/member_getter.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "8",
@@ -5217,14 +5217,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8009e39c.c",
+        "source_path": "src/game/sys_80076000/member_getter.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8009e3a4.c",
+      "name": "game/sys_80076000/unit_damage_events.c",
       "measures": {
         "fuzzy_match_percent": 48.4274,
         "total_code": "6120",
@@ -5359,14 +5359,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_8009e3a4.c",
+        "source_path": "src/game/sys_80076000/unit_damage_events.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8009fb8c.c",
+      "name": "game/sys_80076000/unit_heading.c",
       "measures": {
         "fuzzy_match_percent": 71.2134,
         "total_code": "2152",
@@ -5469,14 +5469,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_8009fb8c.c",
+        "source_path": "src/game/sys_80076000/unit_heading.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a0400.c",
+      "name": "game/sys_80076000/shot_effect.c",
       "measures": {
         "fuzzy_match_percent": 65.4828,
         "total_code": "2260",
@@ -5571,14 +5571,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800a0400.c",
+        "source_path": "src/game/sys_80076000/shot_effect.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a1170.c",
+      "name": "game/sys_80076000/effect_kind1b_target.c",
       "measures": {
         "fuzzy_match_percent": 36.0972,
         "total_code": "7640",
@@ -5689,14 +5689,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800a1170.c",
+        "source_path": "src/game/sys_80076000/effect_kind1b_target.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a3070.c",
+      "name": "game/sys_80076000/player_index_tables.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "56",
@@ -5727,14 +5727,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800a3070.c",
+        "source_path": "src/game/sys_80076000/player_index_tables.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a30a8.c",
+      "name": "game/sys_80076000/player_camera.c",
       "measures": {
         "fuzzy_match_percent": 57.5033,
         "total_code": "4628",
@@ -5821,14 +5821,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800a30a8.c",
+        "source_path": "src/game/sys_80076000/player_camera.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a42bc.c",
+      "name": "game/sys_80076000/value_setter.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "8",
@@ -5859,14 +5859,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800a42bc.c",
+        "source_path": "src/game/sys_80076000/value_setter.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a42c4.c",
+      "name": "game/sys_80076000/squad_routes.c",
       "measures": {
         "fuzzy_match_percent": 55.4991,
         "total_code": "2636",
@@ -5969,14 +5969,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800a42c4.c",
+        "source_path": "src/game/sys_80076000/squad_routes.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a4d10.c",
+      "name": "game/sys_80076000/countdown_timer.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "36",
@@ -6015,14 +6015,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800a4d10.c",
+        "source_path": "src/game/sys_80076000/countdown_timer.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a4d34.c",
+      "name": "game/sys_80076000/camera_effect_mode.c",
       "measures": {
         "fuzzy_match_percent": 54.0745,
         "total_code": "4784",
@@ -6173,14 +6173,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800a4d34.c",
+        "source_path": "src/game/sys_80076000/camera_effect_mode.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a5ff0.c",
+      "name": "game/sys_80076000/player_records.c",
       "measures": {
         "fuzzy_match_percent": 37.9353,
         "total_code": "1960",
@@ -6243,14 +6243,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800a5ff0.c",
+        "source_path": "src/game/sys_80076000/player_records.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a6798.c",
+      "name": "game/sys_80076000/team_ref_counts.c",
       "measures": {
         "fuzzy_match_percent": 76.0237,
         "total_code": "3756",
@@ -6473,14 +6473,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800a6798.c",
+        "source_path": "src/game/sys_80076000/team_ref_counts.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a7650.c",
+      "name": "game/sys_80076000/matrix_identity.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "80",
@@ -6511,14 +6511,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800a7650.c",
+        "source_path": "src/game/sys_80076000/matrix_identity.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a76a0.c",
+      "name": "game/sys_80076000/vec3_copy.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "28",
@@ -6549,14 +6549,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800a76a0.c",
+        "source_path": "src/game/sys_80076000/vec3_copy.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a76bc.c",
+      "name": "game/sys_80076000/matrix_euler.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1024",
@@ -6619,14 +6619,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800a76bc.c",
+        "source_path": "src/game/sys_80076000/matrix_euler.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a7abc.c",
+      "name": "game/sys_80076000/matrix_transform.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "2400",
@@ -6745,14 +6745,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800a7abc.c",
+        "source_path": "src/game/sys_80076000/matrix_transform.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a841c.c",
+      "name": "game/sys_80076000/matrix_rotate_axis.c",
       "measures": {
         "fuzzy_match_percent": 66.9866,
         "total_code": "1316",
@@ -6799,14 +6799,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800a841c.c",
+        "source_path": "src/game/sys_80076000/matrix_rotate_axis.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a8940.c",
+      "name": "game/sys_80076000/controller_system.c",
       "measures": {
         "fuzzy_match_percent": 88.0337,
         "total_code": "4820",
@@ -7005,14 +7005,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800a8940.c",
+        "source_path": "src/game/sys_80076000/controller_system.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a9c20.c",
+      "name": "game/sys_80076000/frame_vertex_batch.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "164",
@@ -7051,14 +7051,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800a9c20.c",
+        "source_path": "src/game/sys_80076000/frame_vertex_batch.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a9cc4.c",
+      "name": "game/sys_80076000/frame_vertex_overlay.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "124",
@@ -7089,14 +7089,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800a9cc4.c",
+        "source_path": "src/game/sys_80076000/frame_vertex_overlay.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a9d40.c",
+      "name": "game/sys_80076000/frame_prim_color.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "104",
@@ -7127,14 +7127,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800a9d40.c",
+        "source_path": "src/game/sys_80076000/frame_prim_color.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a9da8.c",
+      "name": "game/sys_80076000/frame_blend_color.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "312",
@@ -7181,14 +7181,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800a9da8.c",
+        "source_path": "src/game/sys_80076000/frame_blend_color.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a9ee0.c",
+      "name": "game/sys_80076000/frame_env_color.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "160",
@@ -7227,14 +7227,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800a9ee0.c",
+        "source_path": "src/game/sys_80076000/frame_env_color.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800a9f80.c",
+      "name": "game/sys_80076000/frame_vertex_add.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "488",
@@ -7281,14 +7281,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800a9f80.c",
+        "source_path": "src/game/sys_80076000/frame_vertex_add.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800aa168.c",
+      "name": "game/sys_80076000/frame_vertex_array.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "280",
@@ -7319,14 +7319,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800aa168.c",
+        "source_path": "src/game/sys_80076000/frame_vertex_array.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800aa280.c",
+      "name": "game/sys_80076000/frame_triangles.c",
       "measures": {
         "fuzzy_match_percent": 63.8734,
         "total_code": "664",
@@ -7373,14 +7373,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800aa280.c",
+        "source_path": "src/game/sys_80076000/frame_triangles.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800aa518.c",
+      "name": "game/sys_80076000/frame_texture_load.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "3304",
@@ -7451,14 +7451,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800aa518.c",
+        "source_path": "src/game/sys_80076000/frame_texture_load.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800ab200.c",
+      "name": "game/sys_80076000/frame_alpha_dither.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "800",
@@ -7513,14 +7513,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800ab200.c",
+        "source_path": "src/game/sys_80076000/frame_alpha_dither.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800ab520.c",
+      "name": "game/sys_80076000/table_lookup_clamped.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "244",
@@ -7551,14 +7551,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800ab520.c",
+        "source_path": "src/game/sys_80076000/table_lookup_clamped.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800ab614.c",
+      "name": "game/sys_80076000/texture_table.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "60",
@@ -7605,14 +7605,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800ab614.c",
+        "source_path": "src/game/sys_80076000/texture_table.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800ab65c.c",
+      "name": "game/sys_80076000/list_node_unlink.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "704",
@@ -7651,14 +7651,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800ab65c.c",
+        "source_path": "src/game/sys_80076000/list_node_unlink.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800ab91c.c",
+      "name": "game/sys_80076000/video_features.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "224",
@@ -7705,14 +7705,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800ab91c.c",
+        "source_path": "src/game/sys_80076000/video_features.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800ab9fc.c",
+      "name": "game/sys_80076000/screen_transition.c",
       "measures": {
         "fuzzy_match_percent": 36.6396,
         "total_code": "1452",
@@ -7783,7 +7783,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800ab9fc.c",
+        "source_path": "src/game/sys_80076000/screen_transition.c",
         "progress_categories": [
           "game"
         ]
@@ -7980,7 +7980,7 @@
       }
     },
     {
-      "name": "game/sys_80076000/code_800b1520.c",
+      "name": "game/sys_80076000/intro_screen_draw.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "28652",
@@ -8011,14 +8011,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800b1520.c",
+        "source_path": "src/game/sys_80076000/intro_screen_draw.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800b850c.c",
+      "name": "game/sys_80076000/intro_screen_run.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "580",
@@ -8049,14 +8049,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800b850c.c",
+        "source_path": "src/game/sys_80076000/intro_screen_run.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800b8750.c",
+      "name": "game/sys_80076000/intro_screen_overlay.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "5308",
@@ -8103,14 +8103,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800b8750.c",
+        "source_path": "src/game/sys_80076000/intro_screen_overlay.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800b9c0c.c",
+      "name": "game/sys_80076000/string_length.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "40",
@@ -8141,14 +8141,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800b9c0c.c",
+        "source_path": "src/game/sys_80076000/string_length.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800b9c34.c",
+      "name": "game/sys_80076000/legal_screen_state.c",
       "measures": {
         "fuzzy_match_percent": 41.8989,
         "total_code": "9696",
@@ -8251,14 +8251,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800b9c34.c",
+        "source_path": "src/game/sys_80076000/legal_screen_state.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800bc214.c",
+      "name": "game/sys_80076000/legal_screen_run.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "564",
@@ -8289,14 +8289,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800bc214.c",
+        "source_path": "src/game/sys_80076000/legal_screen_run.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800bc448.c",
+      "name": "game/sys_80076000/legal_screen_overlay.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "3496",
@@ -8343,14 +8343,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800bc448.c",
+        "source_path": "src/game/sys_80076000/legal_screen_overlay.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800bd1f0.c",
+      "name": "game/sys_80076000/warning_screen_state.c",
       "measures": {
         "fuzzy_match_percent": 31.0437,
         "total_code": "11640",
@@ -8429,14 +8429,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800bd1f0.c",
+        "source_path": "src/game/sys_80076000/warning_screen_state.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800bff68.c",
+      "name": "game/sys_80076000/warning_screen_overlay.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "2328",
@@ -8483,14 +8483,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800bff68.c",
+        "source_path": "src/game/sys_80076000/warning_screen_overlay.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800c0880.c",
+      "name": "game/sys_80076000/credits_screen_state.c",
       "measures": {
         "fuzzy_match_percent": 35.425,
         "total_code": "11952",
@@ -8601,14 +8601,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800c0880.c",
+        "source_path": "src/game/sys_80076000/credits_screen_state.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800c3730.c",
+      "name": "game/sys_80076000/credits_image_screen.c",
       "measures": {
         "fuzzy_match_percent": 52.1221,
         "total_code": "7616",
@@ -8703,14 +8703,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800c3730.c",
+        "source_path": "src/game/sys_80076000/credits_image_screen.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800c54f0.c",
+      "name": "game/sys_80076000/image_screen_one.c",
       "measures": {
         "fuzzy_match_percent": 46.4723,
         "total_code": "1696",
@@ -8765,14 +8765,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800c54f0.c",
+        "source_path": "src/game/sys_80076000/image_screen_one.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800c5b90.c",
+      "name": "game/sys_80076000/digit_screen.c",
       "measures": {
         "fuzzy_match_percent": 54.9979,
         "total_code": "34424",
@@ -8931,14 +8931,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800c5b90.c",
+        "source_path": "src/game/sys_80076000/digit_screen.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800ce214.c",
+      "name": "game/sys_80076000/save_screen.c",
       "measures": {
         "fuzzy_match_percent": 39.418,
         "total_code": "11028",
@@ -9089,14 +9089,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800ce214.c",
+        "source_path": "src/game/sys_80076000/save_screen.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800d0d30.c",
+      "name": "game/sys_80076000/image_screen_four.c",
       "measures": {
         "fuzzy_match_percent": 50.3714,
         "total_code": "1748",
@@ -9143,14 +9143,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800d0d30.c",
+        "source_path": "src/game/sys_80076000/image_screen_four.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800d153c.c",
+      "name": "game/sys_80076000/menu_labels.c",
       "measures": {
         "fuzzy_match_percent": 84.0406,
         "total_code": "2432",
@@ -9309,14 +9309,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800d153c.c",
+        "source_path": "src/game/sys_80076000/menu_labels.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800d1ebc.c",
+      "name": "game/sys_80076000/hud_level_results.c",
       "measures": {
         "fuzzy_match_percent": 34.1211,
         "total_code": "7764",
@@ -9411,14 +9411,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800d1ebc.c",
+        "source_path": "src/game/sys_80076000/hud_level_results.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800d3d10.c",
+      "name": "game/sys_80076000/controller_setup_screen.c",
       "measures": {
         "fuzzy_match_percent": 34.9568,
         "total_code": "21332",
@@ -9561,14 +9561,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800d3d10.c",
+        "source_path": "src/game/sys_80076000/controller_setup_screen.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800d9080.c",
+      "name": "game/sys_80076000/index_screen.c",
       "measures": {
         "fuzzy_match_percent": 56.0223,
         "total_code": "18196",
@@ -9727,14 +9727,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800d9080.c",
+        "source_path": "src/game/sys_80076000/index_screen.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800dd970.c",
+      "name": "game/sys_80076000/mesh_load_level.c",
       "measures": {
         "fuzzy_match_percent": 62.7251,
         "total_code": "748",
@@ -9813,7 +9813,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800dd970.c",
+        "source_path": "src/game/sys_80076000/mesh_load_level.c",
         "progress_categories": [
           "game"
         ]
@@ -9898,7 +9898,7 @@
       }
     },
     {
-      "name": "game/sys_80076000/code_800ddc60.c",
+      "name": "game/sys_80076000/path_history.c",
       "measures": {
         "fuzzy_match_percent": 50.3949,
         "total_code": "5004",
@@ -10025,14 +10025,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800ddc60.c",
+        "source_path": "src/game/sys_80076000/path_history.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800df214.c",
+      "name": "game/sys_80076000/path_tree.c",
       "measures": {
         "fuzzy_match_percent": 58.4914,
         "total_code": "6380",
@@ -10239,14 +10239,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800df214.c",
+        "source_path": "src/game/sys_80076000/path_tree.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e0b00.c",
+      "name": "game/sys_80076000/vector_distance.c",
       "measures": {
         "fuzzy_match_percent": 61.2544,
         "total_code": "3036",
@@ -10373,7 +10373,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800e0b00.c",
+        "source_path": "src/game/sys_80076000/vector_distance.c",
         "progress_categories": [
           "game"
         ]
@@ -10496,7 +10496,7 @@
       }
     },
     {
-      "name": "game/sys_80076000/code_800e1a20.c",
+      "name": "game/sys_80076000/unit_nearest_search.c",
       "measures": {
         "fuzzy_match_percent": 80.625,
         "total_code": "3760",
@@ -10671,14 +10671,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800e1a20.c",
+        "source_path": "src/game/sys_80076000/unit_nearest_search.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e28dc.c",
+      "name": "game/sys_80076000/unit_heading_errors.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "496",
@@ -10709,14 +10709,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e28dc.c",
+        "source_path": "src/game/sys_80076000/unit_heading_errors.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e2acc.c",
+      "name": "game/sys_80076000/unit_drive_steering.c",
       "measures": {
         "fuzzy_match_percent": 77.0285,
         "total_code": "4428",
@@ -10931,14 +10931,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800e2acc.c",
+        "source_path": "src/game/sys_80076000/unit_drive_steering.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e3c18.c",
+      "name": "game/sys_80076000/object_link.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "28",
@@ -10969,14 +10969,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e3c18.c",
+        "source_path": "src/game/sys_80076000/object_link.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e3c34.c",
+      "name": "game/sys_80076000/unit_ai_state.c",
       "measures": {
         "fuzzy_match_percent": 69.5659,
         "total_code": "3048",
@@ -11103,14 +11103,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800e3c34.c",
+        "source_path": "src/game/sys_80076000/unit_ai_state.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e4820.c",
+      "name": "game/sys_80076000/ai_player_dispatch.c",
       "measures": {
         "fuzzy_match_percent": 70.1884,
         "total_code": "2684",
@@ -11229,14 +11229,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800e4820.c",
+        "source_path": "src/game/sys_80076000/ai_player_dispatch.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e52a0.c",
+      "name": "game/sys_80076000/ai_pairings.c",
       "measures": {
         "fuzzy_match_percent": 59.807,
         "total_code": "6516",
@@ -11467,14 +11467,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800e52a0.c",
+        "source_path": "src/game/sys_80076000/ai_pairings.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e6c14.c",
+      "name": "game/sys_80076000/ai_op_copy_value.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "72",
@@ -11505,14 +11505,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e6c14.c",
+        "source_path": "src/game/sys_80076000/ai_op_copy_value.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e6c5c.c",
+      "name": "game/sys_80076000/ai_op_flag_player.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "36",
@@ -11543,14 +11543,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e6c5c.c",
+        "source_path": "src/game/sys_80076000/ai_op_flag_player.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e6c80.c",
+      "name": "game/sys_80076000/ai_op_unit_routine.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "36",
@@ -11581,14 +11581,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e6c80.c",
+        "source_path": "src/game/sys_80076000/ai_op_unit_routine.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e6ca4.c",
+      "name": "game/sys_80076000/ai_op_context_routine.c",
       "measures": {
         "fuzzy_match_percent": 61.2979,
         "total_code": "852",
@@ -11659,7 +11659,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800e6ca4.c",
+        "source_path": "src/game/sys_80076000/ai_op_context_routine.c",
         "progress_categories": [
           "game"
         ]
@@ -11962,7 +11962,7 @@
       }
     },
     {
-      "name": "game/sys_80076000/code_800e76d0.c",
+      "name": "game/sys_80076000/ai_op_unit_status.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "4012",
@@ -12305,14 +12305,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e76d0.c",
+        "source_path": "src/game/sys_80076000/ai_op_unit_status.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e867c.c",
+      "name": "game/sys_80076000/ai_score_objective_low.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "76",
@@ -12351,14 +12351,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e867c.c",
+        "source_path": "src/game/sys_80076000/ai_score_objective_low.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e86c8.c",
+      "name": "game/sys_80076000/ai_score_objective_high.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "120",
@@ -12405,14 +12405,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e86c8.c",
+        "source_path": "src/game/sys_80076000/ai_score_objective_high.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e8740.c",
+      "name": "game/sys_80076000/ai_score_visibility.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1724",
@@ -12555,14 +12555,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e8740.c",
+        "source_path": "src/game/sys_80076000/ai_score_visibility.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e8dfc.c",
+      "name": "game/sys_80076000/ai_score_linked_player.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1268",
@@ -12713,14 +12713,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e8dfc.c",
+        "source_path": "src/game/sys_80076000/ai_score_linked_player.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e92f0.c",
+      "name": "game/sys_80076000/ai_score_unit_kind.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "584",
@@ -12783,14 +12783,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e92f0.c",
+        "source_path": "src/game/sys_80076000/ai_score_unit_kind.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e9538.c",
+      "name": "game/sys_80076000/ai_score_unit_check.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "112",
@@ -12829,14 +12829,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e9538.c",
+        "source_path": "src/game/sys_80076000/ai_score_unit_check.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e95a8.c",
+      "name": "game/sys_80076000/ai_score_elapsed.c",
       "measures": {
         "fuzzy_match_percent": 82.9041,
         "total_code": "584",
@@ -12899,14 +12899,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800e95a8.c",
+        "source_path": "src/game/sys_80076000/ai_score_elapsed.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e97f0.c",
+      "name": "game/sys_80076000/ai_parameters.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "144",
@@ -12961,14 +12961,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e97f0.c",
+        "source_path": "src/game/sys_80076000/ai_parameters.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e9880.c",
+      "name": "game/sys_80076000/ai_parameter_address.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "20",
@@ -12999,14 +12999,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e9880.c",
+        "source_path": "src/game/sys_80076000/ai_parameter_address.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e9894.c",
+      "name": "game/sys_80076000/ai_context_init.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "320",
@@ -13045,14 +13045,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e9894.c",
+        "source_path": "src/game/sys_80076000/ai_context_init.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e99d4.c",
+      "name": "game/sys_80076000/ai_param_stack_reset.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "12",
@@ -13083,14 +13083,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e99d4.c",
+        "source_path": "src/game/sys_80076000/ai_param_stack_reset.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e99e0.c",
+      "name": "game/sys_80076000/ai_param_push.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "444",
@@ -13177,14 +13177,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e99e0.c",
+        "source_path": "src/game/sys_80076000/ai_param_push.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e9b9c.c",
+      "name": "game/sys_80076000/ai_score_member_kind.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "520",
@@ -13239,14 +13239,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800e9b9c.c",
+        "source_path": "src/game/sys_80076000/ai_score_member_kind.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800e9da4.c",
+      "name": "game/sys_80076000/ai_queue_run.c",
       "measures": {
         "fuzzy_match_percent": 43.8587,
         "total_code": "3584",
@@ -13365,14 +13365,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800e9da4.c",
+        "source_path": "src/game/sys_80076000/ai_queue_run.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800eabb0.c",
+      "name": "game/sys_80076000/ai_rule_ops.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "6204",
@@ -14299,14 +14299,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800eabb0.c",
+        "source_path": "src/game/sys_80076000/ai_rule_ops.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800ec3f0.c",
+      "name": "game/sys_80076000/game_mode_table.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "2068",
@@ -14441,14 +14441,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800ec3f0.c",
+        "source_path": "src/game/sys_80076000/game_mode_table.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800ecc1c.c",
+      "name": "game/sys_80076000/effect_kind10.c",
       "measures": {
         "fuzzy_match_percent": 86.7958,
         "total_code": "3840",
@@ -14567,14 +14567,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800ecc1c.c",
+        "source_path": "src/game/sys_80076000/effect_kind10.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800edb20.c",
+      "name": "game/sys_80076000/effect_profile39.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "836",
@@ -14613,14 +14613,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800edb20.c",
+        "source_path": "src/game/sys_80076000/effect_profile39.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800ede64.c",
+      "name": "game/sys_80076000/effect_profile_sprite.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "412",
@@ -14651,14 +14651,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800ede64.c",
+        "source_path": "src/game/sys_80076000/effect_profile_sprite.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800ee000.c",
+      "name": "game/sys_80076000/effect_profile40.c",
       "measures": {
         "fuzzy_match_percent": 82.8381,
         "total_code": "1236",
@@ -14713,14 +14713,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800ee000.c",
+        "source_path": "src/game/sys_80076000/effect_profile40.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800ee4d4.c",
+      "name": "game/sys_80076000/effect_profile41.c",
       "measures": {
         "fuzzy_match_percent": 79.0835,
         "total_code": "2436",
@@ -14791,14 +14791,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800ee4d4.c",
+        "source_path": "src/game/sys_80076000/effect_profile41.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800eee58.c",
+      "name": "game/sys_80076000/effect_profile42.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1144",
@@ -14861,14 +14861,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800eee58.c",
+        "source_path": "src/game/sys_80076000/effect_profile42.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800ef2d0.c",
+      "name": "game/sys_80076000/effect_kind06.c",
       "measures": {
         "fuzzy_match_percent": 67.7773,
         "total_code": "3840",
@@ -14963,14 +14963,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800ef2d0.c",
+        "source_path": "src/game/sys_80076000/effect_kind06.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800f01d0.c",
+      "name": "game/sys_80076000/effect_gate_kind21.c",
       "measures": {
         "fuzzy_match_percent": 85.0525,
         "total_code": "1384",
@@ -15033,14 +15033,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800f01d0.c",
+        "source_path": "src/game/sys_80076000/effect_gate_kind21.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800f0738.c",
+      "name": "game/sys_80076000/effect_gate_events.c",
       "measures": {
         "fuzzy_match_percent": 67.557,
         "total_code": "6348",
@@ -15199,14 +15199,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800f0738.c",
+        "source_path": "src/game/sys_80076000/effect_gate_events.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800f2010.c",
+      "name": "game/sys_80076000/effect_wall.c",
       "measures": {
         "fuzzy_match_percent": 84.8452,
         "total_code": "5244",
@@ -15381,14 +15381,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800f2010.c",
+        "source_path": "src/game/sys_80076000/effect_wall.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800f3490.c",
+      "name": "game/sys_80076000/effect_grenade.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1008",
@@ -15427,14 +15427,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800f3490.c",
+        "source_path": "src/game/sys_80076000/effect_grenade.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800f3880.c",
+      "name": "game/sys_80076000/random_float.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "404",
@@ -15481,14 +15481,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800f3880.c",
+        "source_path": "src/game/sys_80076000/random_float.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800f3a14.c",
+      "name": "game/sys_80076000/random_seed.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "204",
@@ -15527,14 +15527,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_800f3a14.c",
+        "source_path": "src/game/sys_80076000/random_seed.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800f3ae0.c",
+      "name": "game/sys_80076000/angle_tables.c",
       "measures": {
         "fuzzy_match_percent": 43.499,
         "total_code": "2792",
@@ -15613,14 +15613,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800f3ae0.c",
+        "source_path": "src/game/sys_80076000/angle_tables.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800f45c8.c",
+      "name": "game/sys_80076000/demo_camera_arith.c",
       "measures": {
         "fuzzy_match_percent": 49.6482,
         "total_code": "2912",
@@ -15683,14 +15683,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800f45c8.c",
+        "source_path": "src/game/sys_80076000/demo_camera_arith.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_800f5128.c",
+      "name": "game/sys_80076000/arith_decode.c",
       "measures": {
         "fuzzy_match_percent": 47.9076,
         "total_code": "65864",
@@ -15937,14 +15937,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_800f5128.c",
+        "source_path": "src/game/sys_80076000/arith_decode.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8010527c.c",
+      "name": "game/sys_80076000/credits_scroll.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "308",
@@ -15983,14 +15983,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8010527c.c",
+        "source_path": "src/game/sys_80076000/credits_scroll.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_801053b0.c",
+      "name": "game/sys_80076000/font_init_table.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "272",
@@ -16021,14 +16021,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_801053b0.c",
+        "source_path": "src/game/sys_80076000/font_init_table.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_801054c0.c",
+      "name": "game/sys_80076000/text_table_select.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "108",
@@ -16075,14 +16075,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_801054c0.c",
+        "source_path": "src/game/sys_80076000/text_table_select.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8010552c.c",
+      "name": "game/sys_80076000/text_draw_basic.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "548",
@@ -16153,14 +16153,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8010552c.c",
+        "source_path": "src/game/sys_80076000/text_draw_basic.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80105750.c",
+      "name": "game/sys_80076000/text_draw_numbers.c",
       "measures": {
         "fuzzy_match_percent": 69.5854,
         "total_code": "1304",
@@ -16223,14 +16223,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_80105750.c",
+        "source_path": "src/game/sys_80076000/text_draw_numbers.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80105c68.c",
+      "name": "game/sys_80076000/text_draw_lines_left.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "296",
@@ -16261,14 +16261,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_80105c68.c",
+        "source_path": "src/game/sys_80076000/text_draw_lines_left.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80105d90.c",
+      "name": "game/sys_80076000/text_draw_lines_centered.c",
       "measures": {
         "fuzzy_match_percent": 32.0161,
         "total_code": "3480",
@@ -16331,14 +16331,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_80105d90.c",
+        "source_path": "src/game/sys_80076000/text_draw_lines_centered.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80106b28.c",
+      "name": "game/sys_80076000/display_list_end.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "44",
@@ -16369,14 +16369,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_80106b28.c",
+        "source_path": "src/game/sys_80076000/display_list_end.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_80106b60.c",
+      "name": "game/sys_80076000/spatial_grid.c",
       "measures": {
         "fuzzy_match_percent": 52.5325,
         "total_code": "16140",
@@ -16647,14 +16647,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_80106b60.c",
+        "source_path": "src/game/sys_80076000/spatial_grid.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8010aa6c.c",
+      "name": "game/sys_80076000/segment_intersect.c",
       "measures": {
         "fuzzy_match_percent": 51.0775,
         "total_code": "4508",
@@ -16709,14 +16709,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_8010aa6c.c",
+        "source_path": "src/game/sys_80076000/segment_intersect.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8010bc08.c",
+      "name": "game/sys_80076000/segment_intersect_point.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "408",
@@ -16755,14 +16755,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8010bc08.c",
+        "source_path": "src/game/sys_80076000/segment_intersect_point.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8010bda0.c",
+      "name": "game/sys_80076000/effect_kind2b_spawn.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "348",
@@ -16793,14 +16793,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8010bda0.c",
+        "source_path": "src/game/sys_80076000/effect_kind2b_spawn.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8010befc.c",
+      "name": "game/sys_80076000/effect_overlay_quad.c",
       "measures": {
         "fuzzy_match_percent": 50.4919,
         "total_code": "3168",
@@ -16871,14 +16871,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_8010befc.c",
+        "source_path": "src/game/sys_80076000/effect_overlay_quad.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8010cb60.c",
+      "name": "game/sys_80076000/effect_kind2d_lines.c",
       "measures": {
         "fuzzy_match_percent": 58.0935,
         "total_code": "3300",
@@ -16957,14 +16957,14 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/game/sys_80076000/code_8010cb60.c",
+        "source_path": "src/game/sys_80076000/effect_kind2d_lines.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8010d850.c",
+      "name": "game/sys_80076000/effect_kind1d_marker.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "1856",
@@ -17083,14 +17083,14 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8010d850.c",
+        "source_path": "src/game/sys_80076000/effect_kind1d_marker.c",
         "progress_categories": [
           "game"
         ]
       }
     },
     {
-      "name": "game/sys_80076000/code_8010df90.c",
+      "name": "game/sys_80076000/effect_barrage.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "456",
@@ -17121,7 +17121,7 @@
       ],
       "metadata": {
         "complete": true,
-        "source_path": "src/game/sys_80076000/code_8010df90.c",
+        "source_path": "src/game/sys_80076000/effect_barrage.c",
         "progress_categories": [
           "game"
         ]
