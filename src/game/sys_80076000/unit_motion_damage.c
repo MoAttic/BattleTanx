@@ -1253,11 +1253,16 @@ block_56:
     }
 }
 
+#else
+INCLUDE_ASM("span_1000", unitAwardKillPoints);
+#endif
+
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "shared/bt_span_1000_code_8010bfdc.h"
 #include <ultra64.h>
 #include "shared/bt_span_1000_code_80094704.h"
+
 void unitDropRewardByKind(ButtonBinding *arg0, u32 arg1) {
     switch (arg1) {
     case 23:
@@ -1328,10 +1333,6 @@ void unitDropRewardByKind(ButtonBinding *arg0, u32 arg1) {
         break;
     }
 }
-#else
-INCLUDE_ASM("span_1000", unitAwardKillPoints);
-INCLUDE_ASM("span_1000", unitDropRewardByKind);
-#endif
 #ifndef NON_MATCHING
 INCLUDE_ASM("span_1000", unitUpdateDriveControl);
 #endif

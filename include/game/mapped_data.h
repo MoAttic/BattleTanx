@@ -649,7 +649,7 @@ extern u8 D_80135698[][10];
 extern u8 D_80135760, D_auto_80135761, D_auto_80135765;
 extern u8 D_auto_8013576A, D_auto_8013576B, D_80135770;
 extern u8 D_auto_80135771, D_auto_80135772, D_80135773, D_auto_80135775;
-extern f32 D_8007495C;
+extern const f32 D_8007495C;
 extern f32 D_auto_80074BC0;
 extern s16 D_auto_802D5ABE;
 extern f32 D_auto_80074BD8, D_auto_80074BDC;

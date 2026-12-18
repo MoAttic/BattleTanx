@@ -34,8 +34,6 @@ f32 aiScoreNearOrigin(AiScoreContext *context) {
     return r;
 }
 
-INCLUDE_RODATA("span_1000", D_8007495C);
-INCLUDE_RODATA("span_1000", D_80074960);
 INCLUDE_RODATA("span_1000", D_800749A0);
 INCLUDE_DATA("span_1000", D_800749A4);
 INCLUDE_RODATA("span_1000", D_800749A8);
@@ -179,8 +177,8 @@ void aiQueueRunUntil(AiUnitContext *arg0, u32 arg1) {
     }
 }
 
+const f32 D_8007495C = 1.0f;
 
-#ifdef NON_MATCHING
 s32 aiChooseAction(AiUnitContext *context) {
     S *settings = gameGetCurrentState();
     s32 temp;
@@ -228,9 +226,6 @@ s32 aiChooseAction(AiUnitContext *context) {
         return 12;
     }
 }
-#else
-INCLUDE_ASM("span_1000", aiChooseAction);
-#endif
 
 void aiPushAction(AiUnitContext *context) {
     struct ActionQueue {

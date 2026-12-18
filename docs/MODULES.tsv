@@ -399,7 +399,7 @@ rom	vram	bytes	symbol	module	body
 0x029A08	0x80099A08	720	unitUpdateShake	src/game/sys_80076000/unit_motion_damage.c	draft
 0x029CD8	0x80099CD8	184	unitPlayHitSound	src/game/sys_80076000/unit_motion_damage.c	C
 0x029D90	0x80099D90	1180	unitAwardKillPoints	src/game/sys_80076000/unit_motion_damage.c	draft
-0x02A22C	0x8009A22C	296	unitDropRewardByKind	src/game/sys_80076000/unit_motion_damage.c	draft
+0x02A22C	0x8009A22C	296	unitDropRewardByKind	src/game/sys_80076000/unit_motion_damage.c	C
 0x02A354	0x8009A354	6152	unitUpdateDriveControl	src/game/sys_80076000/unit_motion_damage.c	draft
 0x02BB5C	0x8009BB5C	100	unitStopSoundShowMessage	src/game/sys_80076000/unit_motion_damage.c	C
 0x02BBC0	0x8009BBC0	3336	unitUpdateDriveAuto	src/game/sys_80076000/unit_motion_damage.c	draft
@@ -1094,7 +1094,7 @@ rom	vram	bytes	symbol	module	body
 0x07A1B8	0x800EA1B8	52	callbackStackPush	src/game/sys_80076000/ai_queue_run.c	C
 0x07A1EC	0x800EA1EC	16	counterDecrement	src/game/sys_80076000/ai_queue_run.c	C
 0x07A1FC	0x800EA1FC	168	aiQueueRunUntil	src/game/sys_80076000/ai_queue_run.c	C
-0x07A2A4	0x800EA2A4	300	aiChooseAction	src/game/sys_80076000/ai_queue_run.c	draft
+0x07A2A4	0x800EA2A4	300	aiChooseAction	src/game/sys_80076000/ai_queue_run.c	C
 0x07A3D0	0x800EA3D0	168	aiPushAction	src/game/sys_80076000/ai_queue_run.c	C
 0x07A478	0x800EA478	944	aiRunQueuedActions	src/game/sys_80076000/ai_queue_run.c	draft
 0x07A828	0x800EA828	116	aiRunOpWithTargetMode2	src/game/sys_80076000/ai_queue_run.c	C
