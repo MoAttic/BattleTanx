@@ -19,7 +19,7 @@ void frameOverlaySetAlphaDither(s32 value) {
     gSPSetOtherMode(command, G_SETOTHERMODE_H, G_MDSFT_ALPHADITHER, 2, value);
 }
 
-void func_800AB24C(void *arg0, void *arg1, void *arg2, f32 fraction) {
+void colorLerpRgba(void *arg0, void *arg1, void *arg2, f32 fraction) {
     u8 *out = arg0;
     u8 *a = arg1, *b = arg2;
 
@@ -39,7 +39,7 @@ typedef struct Record800AB3C4B {
     s32 value04;
 } Record800AB3C4B;
 
-void func_800AB3C4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
+void gfxDrawRectPrimColor(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
     void *temp_a0;
     void *temp_a0_2;
     void *temp_a0_3;

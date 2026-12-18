@@ -109,7 +109,7 @@ block_29:
 block_30:
     (*(u16 *)((u8 *)(arg0) + 0x20)) = (u16) *var_s1;
     if (((*(u8 *)((u8 *)(arg0) + 0x1A6)) == 0) && (D_80135834 != 0)) {
-        func_800E4344(var_s0, 0);
+        unitSetModeFromVisibility(var_s0, 0);
     }
     return var_s0;
 }
@@ -127,7 +127,7 @@ static inline CombatUnit *makeUnitActive(Unknown800A4500 *squad, CombatUnit *uni
     unit->flags &= 0x7FFF;
     squad->value20 = *slot;
     if (squad->value1A6 == 0 && D_80135834 != 0) {
-        func_800E4344(unit, 0);
+        unitSetModeFromVisibility(unit, 0);
     }
     return unit;
 }
@@ -222,8 +222,8 @@ loop_6:
                 ((Record800A4610A *)arg0)->value20 = (s16) (u16) *temp_s3;
                 if (((Record800A4610A *)arg0)->value1A6 == 0) {
                     if (D_80135834 != 0) {
-                        func_800E4344(temp_v0, 1);
-                        func_800E4344(temp_s0, 0);
+                        unitSetModeFromVisibility(temp_v0, 1);
+                        unitSetModeFromVisibility(temp_s0, 0);
                     }
                     if ((((Record800A4610A *)arg0)->value204 == 0) && !((u16) temp_s0->value14 & 4)) {
                         temp_s0->value3FC = (f32) temp_s0->value400;
@@ -317,8 +317,8 @@ loop_14:
                         var_a0 = temp_v0_2;
                         if (D_80135834 != 0) {
 block_18:
-                            func_800E4344(var_a0, 1);
-                            func_800E4344(var_s0, 0);
+                            unitSetModeFromVisibility(var_a0, 1);
+                            unitSetModeFromVisibility(var_s0, 0);
 block_19:
                             if (((*(u8 *)((u8 *)(arg0) + 0x204)) == 0) && !((*(u16 *)((u8 *)(var_s0) + 0x14)) & 4)) {
                                 (*(f32 *)((u8 *)(var_s0) + 0x3FC)) = (f32) (*(f32 *)((u8 *)(var_s0) + 0x400));

@@ -7,7 +7,7 @@
 #include "shared/bt_span_1000_code_800a9fc4.h"
 #include "shared/bt_span_1000_code_8007eba0.h"
 #include "game/sys_80076000.h"
-void func_800AA518(u32 table, u16 index)
+void textureLoadBlockFromTable(u32 table, u16 index)
 {
     RenderFrame *frame = frameGetState();
     void *texture = tableLookupClamped(table, index);
@@ -70,7 +70,7 @@ static inline void loadTile8b(RenderFrame *frame, TextureInfo *info, void *textu
 }
 
 
-void func_800AACCC(u32 table, u16 index, s32 tile)
+void textureLoadTileFromTable(u32 table, u16 index, s32 tile)
 {
     RenderFrame *frame = frameGetState();
     void *texture = tableLookupClamped(table, index);

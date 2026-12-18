@@ -21,7 +21,7 @@
 int func_8010874C(void * arg0, float * arg1, int arg2, void * arg3, void * arg4);
 
 
-void func_800F3490(GrenadeEffect *e, s32 *status)
+void effectUpdateGrenade(GrenadeEffect *e, s32 *status)
 {
     f32 next[3];
     PointZX start;
@@ -33,7 +33,7 @@ void func_800F3490(GrenadeEffect *e, s32 *status)
     start.z = e->z;
     if (--e->timer == 0) {
         effectSpawnKind26(&e->x, 0x1A);
-        func_800902BC(&e->x, 4);
+        effectSpawnSpinBurst(&e->x, 4);
         effectBroadcastRadius(e, &start, 100.0f, 22.0f, e->owner);
         func_80085B4C(5, e->x, e->z);
         *status = 2;
@@ -77,7 +77,7 @@ INCLUDE_RODATA("span_1000", D_80074F0C);
 INCLUDE_RODATA("span_1000", D_80074F10);
 INCLUDE_DATA("span_1000", D_80074F18);
 INCLUDE_DATA("span_1000", D_80074F1C);
-void func_800F3770(void *arg0) {
+void effectDrawGrenade(void *arg0) {
     f32 point[2];
     EffectTransform matrix;
     f32 scale;

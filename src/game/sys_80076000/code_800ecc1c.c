@@ -15,7 +15,7 @@
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800ECC1C(s32 arg0, s32 x, s32 z, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8)
+void effectSpawnKind10(s32 arg0, s32 x, s32 z, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8)
 {
     Unknown800ECC1C *effect;
 
@@ -31,14 +31,14 @@ void func_800ECC1C(s32 arg0, s32 x, s32 z, s32 arg3, s32 arg4, s32 arg5, s32 arg
         effect->value20 = func_80106D18(effect, x, z, arg3, arg4, arg5, arg6, 0xF85F, (u16)arg7);
     }
 }
-void func_800ECD30(Unknown800ECC1C *effect) {
+void effectKind10Explode(Unknown800ECC1C *effect) {
     Unknown800F1DC4 center;
     Unknown80108E74Part1 corners[4];
     Unknown800F1DC4 point;
     f32 spread, radius;
     s32 i;
 
-    func_80108E74(effect->value20, corners);
+    spatialIndexGetCorners(effect->value20, corners);
     center.value00 = (corners[0].value04 + corners[2].value04) / D_800749F4;
     center.value04 = D_auto_800749F8;
     center.value08 = (corners[0].value00 + corners[2].value00) / D_800749F4;
@@ -51,7 +51,7 @@ void func_800ECD30(Unknown800ECC1C *effect) {
             point.value00 = center.value00 + randomFloatScaled(spread) - radius;
             point.value04 = center.value04;
             point.value08 = center.value08 + randomFloatScaled(spread) - radius;
-            func_800F1E74(&point);
+            effectSpawnColorSparks(&point);
         } while (++i < 4);
         effectSpawnKind26((Unknown800ED8C0 *)&center, 27);
     } else {
@@ -117,14 +117,14 @@ void func_800ECE4C(void *arg0, void *arg1, f32 *arg2, s32 *arg3) {
             *arg3 = 6;
             temp_a1_2 = (*(u32 *)((u8 *)(arg1) + 8));
             if ((((temp_a1_2 == 2) | (temp_a1_2 == 0x16)) != 0) || (temp_a1_2 == 0x22)) {
-                func_80108E74((*(s32 *)((u8 *)(arg0) + 0x20)), &sp28);
+                spatialIndexGetCorners((*(s32 *)((u8 *)(arg0) + 0x20)), &sp28);
                 func_8008F248(&sp28, 6, (*(u16 *)((u8 *)(arg2) + 0xC)), 15.0f, D_auto_80074ABC, D_auto_80074AC0, 0xF);
             }
             temp_f20 = D_auto_80074AC4;
             (*(s32 *)((u8 *)(arg2) + 4)) = temp_f20;
             var_a0 = arg2;
             if ((*(u8 *)((u8 *)(arg0) + 0x24)) != 0) {
-                func_80108E74((*(s32 *)((u8 *)(arg0) + 0x20)), &bounds[0]);
+                spatialIndexGetCorners((*(s32 *)((u8 *)(arg0) + 0x20)), &bounds[0]);
                 sp4C = temp_f20;
                 sp48 = (bounds[1] + bounds[5]) / D_auto_80074AC8;
                 sp50 = (bounds[0] + bounds[4]) / D_auto_80074AC8;
@@ -138,7 +138,7 @@ void func_800ECE4C(void *arg0, void *arg1, f32 *arg2, s32 *arg3) {
                         sp7C = sp4C;
                         sp78 = temp_f2;
                         sp80 = (sp50 + randomFloatScaled(D_auto_80074AD4)) - temp_f20_2;
-                        func_800F1E74(&sp78);
+                        effectSpawnColorSparks(&sp78);
                         var_a0 = &sp48;
                     } while (var_s0 < 4);
                     var_a1 = 0x1B;
@@ -192,13 +192,13 @@ block_12:
                 (*(s32 *)((u8 *)(temp_a1_3) + 4)) = 0x1C;
                 (*(u16 *)((u8 *)(temp_a1_3) + 0x54)) = (u16) ((*(u16 *)((u8 *)(temp_a1_3) + 0x54)) + 1);
                 modeFlagsClear((*(s32 *)((u8 *)(arg0) + 0x20)), 0x5D);
-                func_80108E74((*(s32 *)((u8 *)(arg0) + 0x20)), &sp48);
+                spatialIndexGetCorners((*(s32 *)((u8 *)(arg0) + 0x20)), &sp48);
                 temp_f24 = D_auto_80074AF0;
                 temp_f20_3 = D_auto_80074AF4;
                 temp_f22 = D_auto_80074AF8;
                 func_8008F248(&sp48, 6, (*(u16 *)((u8 *)(arg2) + 0xC)), 15.0f, temp_f24, temp_f20_3, 0xF);
                 (*(s32 *)((u8 *)(arg2) + 4)) = temp_f22;
-                func_80108E74((*(s32 *)((u8 *)(arg0) + 0x20)), &otherBounds[0]);
+                spatialIndexGetCorners((*(s32 *)((u8 *)(arg0) + 0x20)), &otherBounds[0]);
                 sp8C = temp_f22;
                 sp88 = (otherBounds[1] + otherBounds[5]) / temp_f20_3;
                 sp90 = (otherBounds[0] + otherBounds[4]) / temp_f20_3;
@@ -211,7 +211,7 @@ block_12:
                         spBC = sp8C;
                         spB8 = temp_f2_3;
                         spC0 = (sp90 + randomFloatScaled(D_auto_80074B00)) - temp_f24;
-                        func_800F1E74(&spB8);
+                        effectSpawnColorSparks(&spB8);
                     } while (var_s0_2 < 4);
                     var_a1_2 = 0x1B;
                 } else {
@@ -245,7 +245,7 @@ void effectReportValues(Unknown800ED358 *effect, s32 arg1, s32 arg2, Unknown800E
     }
 }
 
-void func_800ED380(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *hit, s32 unused3) {
+void effectKind10OnHitA(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *hit, s32 unused3) {
     Unknown800F1DC4 point;
     Unknown80108E74Part1 corners[4];
     f32 dz, dx, radius, spread;
@@ -287,17 +287,17 @@ void func_800ED380(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *h
                 point.value04 = effect->value10;
                 i += 1;
                 point.value08 = (effect->value14 + randomFloatScaled(spread)) - radius;
-                func_800F1E74(&point);
+                effectSpawnColorSparks(&point);
             } while (i < 4);
             effectSpawnKind26((Unknown800ED8C0 *)&effect->value0C, 0x1B);
             return;
         }
-        func_80108E74(effect->value20, corners);
+        spatialIndexGetCorners(effect->value20, corners);
         func_8008F248(corners, 6, angle & 0xFFFF, 15.0f, D_auto_80074B0C, D_auto_80074B10, 0xF);
     }
 }
 
-void func_800ED5C8(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *hit) {
+void effectKind10OnHitB(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *hit) {
     Unknown800F1DC4 point;
     Unknown80108E74Part1 corners[4];
     f32 dz, dx, radius, spread;
@@ -339,12 +339,12 @@ void func_800ED5C8(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *h
                 point.value04 = effect->value10;
                 i += 1;
                 point.value08 = (effect->value14 + randomFloatScaled(spread)) - radius;
-                func_800F1E74(&point);
+                effectSpawnColorSparks(&point);
             } while (i < 4);
             effectSpawnKind26((Unknown800ED8C0 *)&effect->value0C, 0x1B);
             return;
         }
-        func_80108E74(effect->value20, corners);
+        spatialIndexGetCorners(effect->value20, corners);
         func_8008F248(corners, 6, angle & 0xFFFF, 15.0f, D_auto_80074B1C, D_auto_80074B20, 0xF);
     }
 }
@@ -390,10 +390,10 @@ void effectKind10Report(EffectKind10 *arg0, s32 arg1, u32 arg2, s32 arg3, Positi
         }
         return;
     case 3:
-        func_800ED380((Unknown800ECC1C *)arg0, 0, (Unknown80108E74Part1 *)arg3, 0);
+        effectKind10OnHitA((Unknown800ECC1C *)arg0, 0, (Unknown80108E74Part1 *)arg3, 0);
         return;
     case 7:
-        func_800ED5C8((Unknown800ECC1C *)arg0, arg1, (Unknown80108E74Part1 *)arg3);
+        effectKind10OnHitB((Unknown800ECC1C *)arg0, arg1, (Unknown80108E74Part1 *)arg3);
         break;
     }
 }
@@ -433,7 +433,7 @@ static inline s32 scriptHasStep(EffectScriptStep *script, s32 step) {
     return entry->handler != 0;
 }
 
-void func_800ED994(ScriptedEffect *effect, s32 *status) {
+void effectRunScript(ScriptedEffect *effect, s32 *status) {
     EffectScriptStep *script = D_80138F3C[effect->script];
     s32 step;
     s32 next;

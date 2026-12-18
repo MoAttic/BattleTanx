@@ -259,7 +259,7 @@ loop_34:
             (*(u16 *)((u8 *)(arg0) + 8)) = (u16) ((*(u16 *)((u8 *)(arg0) + 8)) + 1);
         }
         temp_s0 = var_s0_4 & 0xFFFF;
-        func_800E18B0(temp_s0, &local.sp20, &local.sp24);
+        meshCornerEdgeVertices(temp_s0, &local.sp20, &local.sp24);
         if (polygonCrossIsNegative(local.sp20, local.sp24, arg2) == 0) {
             temp_v0_5 = meshCornerNeighbor(temp_s0);
             temp_v1_3 = temp_v0_5 & 0xFFFF;

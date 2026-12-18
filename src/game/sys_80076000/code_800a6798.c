@@ -99,7 +99,7 @@ int effectKind15Expire(EffectKind15 *arg0, s32 *arg1)
 
 #include "game/world_data.h"
 
-EffectKind15 *func_800A6958(u8 player, PointZX *point) {
+EffectKind15 *effectSpawnKind15Box(u8 player, PointZX *point) {
     EffectKind15 *node;
     PointZX corners[4];
 
@@ -153,12 +153,12 @@ s32 effectSpawnKind14Station(u8 player, PointZX *point, void *unused, u8 *source
     if (gameGetCurrentState()->unk0 == 6 && !player) {
         station->head = NULL;
     } else {
-        station->head = func_800A6958(player, point);
+        station->head = effectSpawnKind15Box(player, point);
         station->head->value28 = (s32)station;
     }
     station->source = source;
     station->value18 = 0;
-    func_80108E74(index, corners);
+    spatialIndexGetCorners(index, corners);
     station->corners[0].value04 = corners[2].value04;
     station->corners[0].value00 = corners[2].value00;
     station->corners[1].value04 = corners[3].value04;
@@ -283,7 +283,7 @@ void func_800A6FC0(EffectKind15 *node, f32 x, f32 z, s32 index) {
     if (node->value18 == -1) {
         effectPlaceNode(node, x, z, index);
         node->deadline = D_801B4AA8 + 120;
-        func_8008B89C(node);
+        effectMoveToFreeList(node);
         node->value28 = 0;
     }
 }

@@ -3,7 +3,7 @@
 #include "sdk/libultra.h"
 
 
-s32 func_801181B0(OSPfs *pak) {
+s32 pakCheckIdPageB(OSPfs *pak) {
     s32 i;
     u16 sum, inverse;
     Header original, repaired;
@@ -26,7 +26,7 @@ s32 func_801181B0(OSPfs *pak) {
     if (id->unk_1C != sum || id->unk_1E != inverse) {
         result = pakRestoreId(pak, id);
         if (result == 10) {
-            result = func_80115474(pak, id, &repaired);
+            result = pakRepairId(pak, id, &repaired);
             if (result) {
                 return result;
             }
@@ -36,7 +36,7 @@ s32 func_801181B0(OSPfs *pak) {
         }
     }
     if (!(id->unk_18 & 1)) {
-        result = func_80115474(pak, id, &repaired);
+        result = pakRepairId(pak, id, &repaired);
         if (result) {
             return result;
         }

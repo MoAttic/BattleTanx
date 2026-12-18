@@ -1,6 +1,6 @@
 #include "sdk/controller_io.h"
 
-s32 func_80117940(OSMesgQueue *queue, u8 *pattern) {
+s32 pakDetectPattern(OSMesgQueue *queue, u8 *pattern) {
     s32 result = 0;
     OSMesg message;
     u8 connected;

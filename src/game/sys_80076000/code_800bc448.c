@@ -21,7 +21,7 @@ u8 inputReadHoldFlagsA(void) {
     return D_80327C0F;
 }
 
-void func_800BC4A8(Gfx **list) {
+void legalScreenOverlayDraw(Gfx **list) {
     Gfx *gfx = *list;
     u64 now;
     f32 f;
@@ -52,7 +52,7 @@ void func_800BC4A8(Gfx **list) {
         func_800F4DFC(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
-        func_8010698C(&gfx);
+        gfxSetTextRenderState(&gfx);
         textSetPosition(0, 150);
         textSetColor(200, 200, 200, D_80327BE0);
         switch (D_80327C11) {
@@ -62,7 +62,7 @@ void func_800BC4A8(Gfx **list) {
                 D_80327C11 = 1;
                 D_80327BE4 = 5000000;
             }
-            func_80105D90(&gfx, D_80132F00, 3, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_80132F00, 3, 12, 0, 320);
             break;
         case 1:
             if (now > D_80327BC8) {
@@ -70,13 +70,13 @@ void func_800BC4A8(Gfx **list) {
                 D_80327C11 = 2;
                 D_80327BE4 = 5000000;
             }
-            func_80105D90(&gfx, D_80132F4C, 2, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_80132F4C, 2, 12, 0, 320);
             break;
         case 2:
             if (now > D_80327BC8) {
                 D_80327C11 = 3;
             }
-            func_80105D90(&gfx, D_80132F80, 3, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_80132F80, 3, 12, 0, 320);
             break;
         }
         break;
@@ -85,7 +85,7 @@ void func_800BC4A8(Gfx **list) {
         func_800F4DFC(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
-        func_8010698C(&gfx);
+        gfxSetTextRenderState(&gfx);
         textSetPosition(0, 150);
         textSetColor(200, 200, 200, D_80327BE0);
         switch (D_80327C11) {
@@ -95,7 +95,7 @@ void func_800BC4A8(Gfx **list) {
                 D_80327C11 = 1;
                 D_80327BE4 = 4000000;
             }
-            func_80105D90(&gfx, D_801330C4, 1, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_801330C4, 1, 12, 0, 320);
             break;
         case 1:
             if (now > D_80327BC8) {
@@ -103,13 +103,13 @@ void func_800BC4A8(Gfx **list) {
                 D_80327C11 = 2;
                 D_80327BE4 = 5000000;
             }
-            func_80105D90(&gfx, D_801330E4, 1, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_801330E4, 1, 12, 0, 320);
             break;
         case 2:
             if (now > D_80327BC8) {
                 D_80327C11 = 3;
             }
-            func_80105D90(&gfx, D_80133100, 2, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_80133100, 2, 12, 0, 320);
             break;
         }
         break;
@@ -118,18 +118,18 @@ void func_800BC4A8(Gfx **list) {
         func_800F4DFC(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
-        func_8010698C(&gfx);
+        gfxSetTextRenderState(&gfx);
         textSetPosition(0, 150);
         textSetColor(200, 200, 200, D_80327BE0);
-        func_80105D90(&gfx, D_80133220, 4, 12, 0, 320);
+        textDrawLinesCentered(&gfx, D_80133220, 4, 12, 0, 320);
         break;
     case 8:
         func_800F4DFC(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
-        func_8010698C(&gfx);
-        func_8010698C(&gfx);
+        gfxSetTextRenderState(&gfx);
+        gfxSetTextRenderState(&gfx);
         textSetPosition(0, 150);
         textSetColor(200, 200, 200, D_80327BE0);
         switch (D_80327C11) {
@@ -139,14 +139,14 @@ void func_800BC4A8(Gfx **list) {
                 D_80327C11 = 1;
                 D_80327BE4 = 5000000;
             }
-            func_80105D90(&gfx, D_801332FC, 3, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_801332FC, 3, 12, 0, 320);
             break;
         case 1:
             if (now > D_80327BC8) {
                 D_80327C12 = 1;
                 D_80327C11 = 2;
             }
-            func_80105D90(&gfx, D_80133360, 2, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_80133360, 2, 12, 0, 320);
             break;
         }
         break;

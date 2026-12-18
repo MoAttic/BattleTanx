@@ -23,7 +23,7 @@ s32 entityProbeUnitPointSign(void *entity, s16 unitId)
 
     point[1] = unit->position[0];
     point[0] = unit->position[2];
-    func_800E28DC(entity, point, 0, &result, 0);
+    unitComputeHeadingErrors(entity, point, 0, &result, 0);
     return (u32)result >> 31;
 }
 
@@ -105,7 +105,7 @@ f32 aiScoreLinkedHeading(struct ResetState *context) {
         linked = unitGetRecord(player->linkedId);
         point[1] = linked->position[0];
         point[0] = linked->position[2];
-        func_800E28DC(unit, point, NULL, &delta, 0);
+        unitComputeHeadingErrors(unit, point, NULL, &delta, 0);
         score = D_80074830;
         if (delta < 0) {
             return score;
@@ -128,7 +128,7 @@ f32 aiScoreLinkedUnitAhead(struct ResetState *context) {
         linked = unitGetRecord(player->linkedId);
         point[1] = linked->position[0];
         point[0] = linked->position[2];
-        func_800E28DC(unit, point, NULL, &delta, 0);
+        unitComputeHeadingErrors(unit, point, NULL, &delta, 0);
         score = 0.0f;
         if (delta >= 0) {
             score = D_80074834;

@@ -13,13 +13,13 @@ void value801416F0SetFA(void) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_80105290(void **gfxp)
+void creditsDrawScroll(void **gfxp)
 {
     void *gfx;
     s32 i;
 
     gfx = *gfxp;
-    func_8010698C(&gfx);
+    gfxSetTextRenderState(&gfx);
     for (i = 0; i < 48; i++) {
         if ((u32)(D_801416F0 + i * 14 + 9) < 0x149) {
             textSetColor(D_80142904[i].value04[0], D_80142904[i].value04[1],

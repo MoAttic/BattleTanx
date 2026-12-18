@@ -5,7 +5,7 @@
 #include "shared/bt_common_types_d507c48987bb.h"
 struct QueryBox;
 
-extern s32 func_8010A8A8(struct QueryBox * arg0, struct QueryBox * arg1, f32 * arg2);
+extern s32 spatialBoxesCollide(struct QueryBox * arg0, struct QueryBox * arg1, f32 * arg2);
 
 
 extern s32 returnMinusOne7168(void);
@@ -14,7 +14,7 @@ extern s32 returnMinusOne7168(void);
 extern void noopStub8010BC08();
 
 
-extern void func_8010A474(void * arg0, void * arg1);
+extern void spatialBoxGetCorners(void * arg0, void * arg1);
 
 
 extern void noopStub80107704(void);
@@ -29,10 +29,10 @@ extern u8 func_80107A14(struct QueryBox *, int, struct QueryResult **, int *);
 
 struct QueryBox;
 
-extern s32 func_8010A680(struct QueryBox * dst, struct QueryBox * base, struct QueryBox * other);
+extern s32 spatialBoxesSeparated(struct QueryBox * dst, struct QueryBox * base, struct QueryBox * other);
 
 
-extern s32 func_80107F14(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *owner);
+extern s32 spatialQueryBodyHit(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *owner);
 
 
 

@@ -198,7 +198,7 @@ s32 func_80077E94(void *camera) {
         D_802C3804[temp_v1].callback((*(QueryResult **)((u8 *)(camera) + 0x18)), (QueryObject *) camera, 1, &local.sp28, &sp30[0]);
     }
     if ((*(s32 *)((u8 *)(camera) + 0x1C)) == 3) {
-        func_800A8034((f32 (*)[4]) &sp30[0], camera + 0x48, temp_s2, temp_s4);
+        matrixViewFromModel((f32 (*)[4]) &sp30[0], camera + 0x48, temp_s2, temp_s4);
     } else {
         if ((*(u8 *)((u8 *)(camera) + 0x14)) == 0x40) {
             matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp70, &local.spD0);
@@ -285,7 +285,7 @@ block_22:
         if (D_802C3804[temp_v1_4].callback != NULL) {
             D_802C3804[temp_v1_4].callback((*(QueryResult **)((u8 *)(camera) + 0x18)), (QueryObject *) camera, 1, &local.sp28, &sp30[0]);
         }
-        func_800A8034((f32 (*)[4]) &sp30[0], (f32 (*)[4]) &sp120[0], &local.sp160, &local.sp170);
+        matrixViewFromModel((f32 (*)[4]) &sp30[0], (f32 (*)[4]) &sp120[0], &local.sp160, &local.sp170);
         temp_f24 = local.sp170 - local.sp160;
         temp_f22_4 = ((f32 *)&local.sp170)[1] - ((f32 *)&local.sp160)[1];
         temp_f20_5 = ((f32 *)&local.sp170)[2] - ((f32 *)&local.sp160)[2];
@@ -571,7 +571,7 @@ void cameraApplyAnchorTarget(Unknown80078CF8 *record, s32 unused, Unknown80078CF
         targetSetRotationBasis(target, record->value14, 0, record->value10, record->value0E);
         break;
     case 1:
-        func_800EC7A8(target, source->value04);
+        modeAnimFrameMatrix(target, source->value04);
         break;
     }
 }
@@ -587,7 +587,7 @@ void cameraApplyAnchorTargetIfEnabled(Unknown80078CF8 *record, s32 unused, s32 e
             targetSetRotationBasis(target, record->value14, 0, record->value10, record->value0E);
             break;
         case 1:
-            func_800EC7A8(target, source->value04);
+            modeAnimFrameMatrix(target, source->value04);
             break;
         }
     }

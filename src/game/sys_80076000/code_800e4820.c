@@ -9,7 +9,7 @@
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800E4820(u16 slot)
+void playerRefreshUnitQueues(u16 slot)
 {
     s16 *members = playerGetRecord(slot);
     Unknown800E4820 query;
@@ -77,7 +77,7 @@ void aiFlagAllPlayers(void) {
 
 #include "game/world_data.h"
 
-void func_800E4AA4(void) {
+void aiTickAllPlayers(void) {
     Unknown800E26DCPart2 context;
     PlayerRecord *player;
     CombatUnit *unit;

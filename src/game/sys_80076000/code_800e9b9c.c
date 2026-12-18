@@ -35,7 +35,7 @@ f32 aiScoreMemberKindC(AiScoreContext *context)
 INCLUDE_RODATA("span_1000", D_80074928);
 INCLUDE_RODATA("span_1000", D_80074948);
 INCLUDE_RODATA("span_1000", D_8007494C);
-f32 func_800E9C24(AiScoreContext *context) {
+f32 aiScoreObjectiveProximity(AiScoreContext *context) {
     f32 point[2];
     f32 distance;
     f32 score;

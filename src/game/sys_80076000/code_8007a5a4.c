@@ -3,7 +3,7 @@
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_80121f10.h"
 
-s32 func_8007A5A4(AudioFrameInfo *frame, AudioFrameInfo *previous) {
+s32 audioBuildFrameTask(AudioFrameInfo *frame, AudioFrameInfo *previous) {
     s32 commandCount;
     u32 outputBuffer;
     u64 *commandEnd;

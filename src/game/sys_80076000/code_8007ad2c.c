@@ -8,7 +8,7 @@
 #include "shared/bt_span_1000_code_8010bfdc.h"
 #include <ultra64.h>
 
-void func_8007AD2C(void) {
+void frameTimingUpdate(void) {
     u64 now;
     u64 delta;
     s32 var_s0;
@@ -326,7 +326,7 @@ s32 frameResetScratchBuffers();
 s32 scratchPoolReset(void);
 s32 func_80081AD0(s32, void *);
 s32 effectNotifyAllLists();
-s32 func_8008B9E8();
+s32 effectTablesInit();
 s32 markerSlotsClear();
 s32 playerIndexTablesInit();
 s32 callbackWordValueGet(void *);
@@ -335,7 +335,7 @@ s32 noopStub800B87F4();
 s32 levelHasAlternateStart(s32, s32, s32, s32);
 s32 gameModeTableGet(u32);
 s32 value80137900Doubled();
-s32 func_800F5960();
+s32 gameLoadStageAssets();
 s32 counter803C4D70Clear();
 
 void debugHandleScreenshot(ScreenshotState *state, ScreenshotRequest *request) {
@@ -389,7 +389,7 @@ loop_3:
     D_801B4ABC = arg0;
     scratchPoolReset();
     noopStub800B87F4();
-    func_8008B9E8();
+    effectTablesInit();
     temp_v1 = (*(u32 *)((u8 *)(arg0) + 0));
     if ((temp_v1 < 3U) || (temp_v1 == 9)) {
         playerOrderShuffle();
@@ -398,7 +398,7 @@ loop_3:
     }
     levelHasAlternateStart((*(s32 *)((u8 *)(arg0) + 4)), -1, (*(s32 *)((u8 *)(arg0) + 0x1D0)), (*(s32 *)((u8 *)(arg0) + 0x1CC)));
     if ((*(u32 *)((u8 *)(arg0) + 0)) == 8) {
-        if (func_800EC410() >= 0) {
+        if (modeDataLoadFromRom() >= 0) {
             temp_v0 = value80137900Doubled();
             D_801B4AB8 = temp_v0;
             (*(s32 *)((u8 *)(arg0) + 0x1D0)) = temp_v0;
@@ -433,7 +433,7 @@ block_12:
         } else {
             gameSetupHudSizeForMode(arg0);
         }
-        func_800F5960();
+        gameLoadStageAssets();
         if ((*(u32 *)((u8 *)(arg0) + 0)) != 8) {
             gameMusicStop();
         }
@@ -452,7 +452,7 @@ block_12:
         D_auto_801B4BF9 = 1;
         D_auto_801B4BF8 = 0;
         D_801257B0 = D_auto_80071170;
-        func_801053B0(0);
+        fontInitTable(0);
         if ((D_8012578C != 0) && (D_auto_80125798 == 0)) {
 loop_23:
             colorSet801257F0(0, 0, 0, 0, 0);
@@ -489,7 +489,7 @@ loop_23:
                 D_80125780 = 0;
             }
             D_801B4AA0 += 1;
-            func_8007AD2C();
+            frameTimingUpdate();
             if ((D_8012578C != 0) && (D_auto_80125798 == 0)) {
                 goto loop_23;
             }
@@ -576,7 +576,7 @@ s32 func_8007C344(s32 mode) {
     D_auto_801B4BF9 = 0;
     D_auto_801B4BF8 = 1;
     cartWaitReady();
-    func_800AB690();
+    screenCallbackTablesInit();
     while (D_801B4AE0 != 11 && D_801B4AE0 != 13 && D_801B4AE0 != 20) {
         previous = D_801B4AE0;
         switch (previous) {
@@ -584,19 +584,19 @@ s32 func_8007C344(s32 mode) {
         case 1: D_801B4AE0 = func_800C5848(); break;
         case 2: D_801B4AE0 = func_800CBDBC(); break;
         case 3: D_801B4AE0 = func_800C7D74(); break;
-        case 4: D_801B4AE0 = func_800CA398(); break;
+        case 4: D_801B4AE0 = menuRunSelectionScreen(); break;
         case 5: D_801B4AE0 = func_800CDFFC(); break;
         case 6: D_801B4AE0 = func_800D6060(); break;
-        case 7: D_801B4AE0 = func_800D89F4(); break;
+        case 7: D_801B4AE0 = menuRunPlayerSelect(); break;
         case 8: D_801B4AE0 = func_800DA9B4(); break;
         case 9: D_801B4AE0 = screenRunLoop(); break;
         case 10: D_801B4AE0 = func_800CEE2C(); break;
         case 12: D_801B4AE0 = 11; break;
         case 14: D_801B4AE0 = func_800AC070(); break;
-        case 15: D_801B4AE0 = func_800B850C(); break;
-        case 16: D_801B4AE0 = func_800BC214(); break;
-        case 17: D_801B4AE0 = func_800BFDB4(); break;
-        case 18: D_801B4AE0 = func_800C3534(); break;
+        case 15: D_801B4AE0 = introScreenRun(); break;
+        case 16: D_801B4AE0 = legalScreenRun(); break;
+        case 17: D_801B4AE0 = warningScreenRun(); break;
+        case 18: D_801B4AE0 = creditsScreenRun(); break;
         case 19: D_801B4AE0 = func_800C4AE0(); break;
         }
         screenTransitionSetup(previous, (u8)D_801B4AE0);

@@ -16,7 +16,7 @@ void screenLoadImage1(void)
     func_800F4F60(size, D_803DA800, 0x25800, D_803275F4);
     audioForwardCall80079C20(6);
     musicSetVolume((D_80125794 << 28) >> 16);
-    func_801053B0(1);
+    fontInitTable(1);
 }
 
 #ifdef NON_MATCHING
@@ -82,7 +82,7 @@ void func_800C5580(void) {
     (*(u8 **)((u8 *)(temp_v0) + 0x5C)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 4))];
     D_803276D4 = temp_v0 + 0x88;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 4))] + 0x200, 2, 1, 0x140, 0xF0, 0x20, 0x18, 0, 0, 0x140, 0xF0, 0, 0, temp_f20, temp_f20);
-    func_8010698C(&D_803276D4);
+    gfxSetTextRenderState(&D_803276D4);
     tableSelectIndex(3);
     textSetScale(temp_f20, temp_f20);
     textSetPosition(0, 0xB9);

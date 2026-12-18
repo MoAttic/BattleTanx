@@ -13,7 +13,7 @@
 
 #include "shared/bt_span_1000_code_8008011c.h"
 
-void func_800EDE64(OffsetEffect *effect) {
+void effectDrawProfileSprite(OffsetEffect *effect) {
     OffsetEffect *item = effect;
     u32 commands[4];
     EffectProfile *profile = D_auto_80137940[effect->index];
@@ -24,8 +24,8 @@ void func_800EDE64(OffsetEffect *effect) {
     f32 scale;
     Scene *scene;
 
-    func_800AB24C(env, colors[profile->envStart], colors[profile->envEnd], fraction);
-    func_800AB24C(prim, colors[profile->primStart], colors[profile->primEnd], fraction);
+    colorLerpRgba(env, colors[profile->envStart], colors[profile->envEnd], fraction);
+    colorLerpRgba(prim, colors[profile->primStart], colors[profile->primEnd], fraction);
     commands[0] = 0xFA000000;
     commands[1] = ((u32)prim[0] << 24) | ((u32)prim[1] << 16) | ((u32)prim[2] << 8) | prim[3];
     commands[2] = 0xFB000000;

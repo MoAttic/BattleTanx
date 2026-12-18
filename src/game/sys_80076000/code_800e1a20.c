@@ -36,7 +36,7 @@ typedef struct NavigationItem {
 } NavigationItem;
 
 
-NavigationItem *func_800E1A84(CombatUnit *unit) {
+NavigationItem *unitFindNearestItemKind3(CombatUnit *unit) {
     union {
         InlineBuffer header;
         u8 storage[0x200];
@@ -68,7 +68,7 @@ NavigationItem *func_800E1A84(CombatUnit *unit) {
     return best;
 }
 
-void *func_800E1C00(CombatUnit *unit) {
+void *unitFindNearestShotKind1A(CombatUnit *unit) {
     ShotEffect *nearest = NULL;
     ShotEffect *shot;
     f32 best = 16000.0f;
@@ -214,7 +214,7 @@ void searchResultReset(SearchResult *result) {
     result->distance = D_800744E8;
 }
 
-void func_800E1F14(s16 firstId, s16 secondId, f32 distance) {
+void unitResolveEncounter(s16 firstId, s16 secondId, f32 distance) {
     s32 state;
     CombatUnit *first;
     CombatUnit *second;
@@ -545,7 +545,7 @@ static inline s16 findUnitMemberId(CombatUnit *unit) {
     return 0xFF;
 }
 
-void func_800E26DC(CombatUnit *unit, u8 mode) {
+void unitSetEngageMode(CombatUnit *unit, u8 mode) {
     Unknown800E26DCPart2 context;
     s32 previous;
 

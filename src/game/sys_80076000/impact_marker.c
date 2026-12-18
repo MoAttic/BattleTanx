@@ -30,14 +30,14 @@ void func_80090BE0(ImpactMarker *marker, s32 *sender, u32 event, f32 *point, s32
         case 2:
         case 12:
         case 22:
-            func_8008B89C(marker);
+            effectMoveToFreeList(marker);
             *reply = 0;
             break;
         case 0:
             unitPlayHitSound((struct CombatUnit *)sender[3], 0x23);
             marker->active = 1;
             marker->angle = ((u16 *)point)[6];
-            func_8008B89C(marker);
+            effectMoveToFreeList(marker);
             *reply = 4;
             break;
         }
@@ -62,7 +62,7 @@ void func_80090BE0(ImpactMarker *marker, s32 *sender, u32 event, f32 *point, s32
         }
     case 5:
     case 18:
-        func_8008B89C(marker);
+        effectMoveToFreeList(marker);
         break;
     }
 }

@@ -36,7 +36,7 @@ static inline s32 rowSection(s32 row, s32 first, s32 header, s32 base, s32 *isFi
     *offset = row - header - base;
     return section;
 }
-s32 func_800D1F20(s32 row, s32 count1, s32 count2, s32 count3, s32 count4, s32 *isFirst, s32 *offset) {
+s32 rowSectionForIndex(s32 row, s32 count1, s32 count2, s32 count3, s32 count4, s32 *isFirst, s32 *offset) {
     s32 base6;
     s32 base7;
     s32 base8;
@@ -127,13 +127,13 @@ void func_800D20E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     s32 var_s0_3;
     s32 var_s2;
 
-    temp_fp = func_800D1F20(arg0, arg6, arg7, arg5, arg8, &local.sp20, &local.sp24);
+    temp_fp = rowSectionForIndex(arg0, arg6, arg7, arg5, arg8, &local.sp20, &local.sp24);
     textSetColor(0xFA, 0x1E, 0x1E, 0xFF);
     func_80102050(0x1C, 0x17, 1, 1);
     func_8010316C();
     value803B75ACSet(8);
     textSetColor(0xFF, 0, 0, 0xFF);
-    func_8010698C((Unknown800AB128 **) &D_8037A174);
+    gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
     textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
     tableSelectIndex(4);
     if (arg9 != 0) {
@@ -494,7 +494,7 @@ void menuDrawLevelCounter(s32 level, s32 value)
     char buffer[64];
 
     textSetColor(0xFA, 0x1E, 0x1E, 0xFF);
-    func_8010698C(&D_8037A174);
+    gfxSetTextRenderState(&D_8037A174);
     tableSelectIndex(2);
     formatString(buffer, D_80073D70, value);
     textSetPosition(0x49, 0x50);
@@ -528,7 +528,7 @@ s32 rangeTableFind(s32 value, s32 arg1, s32 arg2, s32 *exact, s32 *offset) {
     return 8;
 }
 
-void func_800D3B2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+void menuDrawTitledValue(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     char title[32];
     char value[16];
@@ -538,7 +538,7 @@ void func_800D3B2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     func_80102050(0x1C, 0x17, 0, 1);
     func_8010316C();
     textSetColor(0xFF, 0, 0, 0xFF);
-    func_8010698C(&D_8037A174);
+    gfxSetTextRenderState(&D_8037A174);
     tableSelectIndex(2);
     formatString(title, D_80073D90);
     textSetPosition(0x49, 0x1E);

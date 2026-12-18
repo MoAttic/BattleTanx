@@ -7,7 +7,7 @@
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "span_1000/code_8007eba0.h"
 
-s32 func_800942A8(f32 (*points)[2], s32 count, SceneView *view)
+s32 sceneViewQuadIsCulled(f32 (*points)[2], s32 count, SceneView *view)
 {
     f32 rel[4][2];
     f32 proj[4][2];
@@ -97,7 +97,7 @@ static inline s32 classifyViewSector(f32 x, f32 y, SceneView *c) {
     return (b > 0.0f) ? 1 : 2;
 }
 
-s32 func_8009453C(f32 *point, f32 *screen, s32 index) {
+s32 playerProjectPointToScreen(f32 *point, f32 *screen, s32 index) {
     PlayerRecord *record = playerGetRecord(index);
     s32 result;
     f32 matrix[4][4];
@@ -141,7 +141,7 @@ s32 pointIsOffLine(Unknown80094704 *a, Unknown80094704 *b, Unknown80094704 *poin
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007a470.h"
 
-s32 func_80094774(f32 *arg0, f32 *arg1) {
+s32 quadContainsPoint(f32 *arg0, f32 *arg1) {
     f32 d[4];
     s32 r;
 

@@ -3,7 +3,7 @@
 #include "game/sys_80076000.h"
 #include <ultra64.h>
 #include "shared/bt_menu_render.h"
-s32 func_800BC214(void) {
+s32 legalScreenRun(void) {
     s32 next;
     s32 mask;
     u8 result;

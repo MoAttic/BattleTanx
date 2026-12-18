@@ -24,7 +24,7 @@ typedef struct PulseEffect {
     s16 base, countdown;
 } PulseEffect;
 
-s32 func_800EE4D4(void *source, u32 indexX, u32 yz) {
+s32 effectSpawnProfile41Pulse(void *source, u32 indexX, u32 yz) {
     PulseEffect *effect = effectAllocate(1, 41, 64);
     Vec3f *position = source;
     s16 y = yz >> 16;
@@ -60,7 +60,7 @@ s32 func_800EE4D4(void *source, u32 indexX, u32 yz) {
     return 1;
 }
 
-void func_800EE75C(PulseEffect *effect) {
+void effectUpdateProfile41Pulse(PulseEffect *effect) {
     EffectProfile *profile = D_auto_80137940[effect->index];
     u32 period;
     u32 elapsed;
@@ -106,12 +106,12 @@ void func_800EE8B4(PulseEffect *effect) {
     matrix.m[3][2] = effect->position.z;
     scale = effect->size / D_auto_80074BD8;
     matrixScaleRows(matrix.m, scale, 1.0f, scale);
-    func_800A841C(matrix.m, rotated.m, effect->angles[0]);
-    func_800A82B8(&rotated, &matrix, effect->angles[1]);
-    func_800A841C(matrix.m, rotated.m, effect->angles[2]);
+    matrixRotateYByAngle(matrix.m, rotated.m, effect->angles[0]);
+    matrixRotateZByAngle(&rotated, &matrix, effect->angles[1]);
+    matrixRotateYByAngle(matrix.m, rotated.m, effect->angles[2]);
     point[0] = effect->position.z;
     point[1] = effect->position.x;
-    func_80084DF4((s32)sceneGet(), D_auto_802D5ABE, (s32)&rotated, 0, 3, 0,
+    sceneQueueDrawForVisibleViews((s32)sceneGet(), D_auto_802D5ABE, (s32)&rotated, 0, 3, 0,
                   (s32)commands, 2, point, D_auto_80074BDC);
 }
 #else
@@ -170,7 +170,7 @@ finish:
         record->type = 1;
     }
 }
-void func_800EED5C(void *data, s32 unused) {
+void effectSpawnProfile42Muzzle(void *data, s32 unused) {
     u8 *owner = data;
     Vec3f offset;
     Vec3f position;

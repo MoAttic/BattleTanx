@@ -9,7 +9,7 @@
 #include "sdk/pak_directory.h"
 #include "shared/bt_records.h"
 
-s32 func_80116A10(Unknown800A979CPart1 *, s32 *);
+s32 pakCountFreePages(Unknown800A979CPart1 *, s32 *);
 
 s32 func_80114C00(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension, s32 size, s32 *index) {
     u16 inode[128], previous[128];
@@ -25,21 +25,21 @@ s32 func_80114C00(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension, s3
     if (pakVerifyId(pak) == 2) {
         return 2;
     }
-    result = func_80118410(pak, company, game, name, extension, index);
+    result = pakFindEntry(pak, company, game, name, extension, index);
     if (result && result != 5) {
         return result;
     }
     if (*index != -1) {
         return 9;
     }
-    func_80116A10((Unknown800A979CPart1 *)pak, &freeBytes);
+    pakCountFreePages((Unknown800A979CPart1 *)pak, &freeBytes);
     if (freeBytes < size) {
         return 7;
     }
     if (!needed) {
         return 5;
     }
-    result = func_80118410(pak, 0, 0, NULL, NULL, index);
+    result = pakFindEntry(pak, 0, 0, NULL, NULL, index);
     if (result && result != 5) {
         return result;
     }

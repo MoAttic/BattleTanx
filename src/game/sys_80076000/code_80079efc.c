@@ -28,7 +28,7 @@ void audioInitSynthDriver(void) {
     arg.unk9 = 0;
     temp_v0 = audioHeapAllocate(0, 0, &D_80150340, 1, 0x88);
     D_80150350 = temp_v0;
-    func_8011B314(temp_v0, &arg);
+    seqPlayerInit(temp_v0, &arg);
     D_80150354 = audioHeapAllocate(0, 0, &D_80150340, 1, 0x1C);
 }
 
@@ -48,7 +48,7 @@ void audioInitSoundPlayer(void) {
 #include "span_1000/code_800e9538.h"
 #include "game/cart_boot.h"
 
-s32 func_8007A004(void) {
+s32 audioLoadBanksAndSequenceBuffer(void) {
     s32 *ends, *starts;
     s32 track;
     u32 soundSize, musicSize;

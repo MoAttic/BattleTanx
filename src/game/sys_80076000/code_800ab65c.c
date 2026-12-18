@@ -13,7 +13,7 @@ void listNodeUnlink(ListNode *node)
 
 #include "game/menu_callbacks.h"
 
-s32 func_800AB690(void) {
+s32 screenCallbackTablesInit(void) {
     u8 *base = D_auto_801B4AA4;
     u32 length;
     s32 i;

@@ -709,7 +709,7 @@ loop_20:
             }
         } while ((u32) (var_s0 & 0xFFFF) < 4U);
         func_80077E94(playerGetRecord(0U) + 0x48);
-        if (func_800EC8C4() < 0) {
+        if (demoPlaybackTick() < 0) {
 block_134:
             D_8012578C = 0;
             return 0;
@@ -1085,10 +1085,10 @@ void sceneRenderFrame(void) {
     if (temp_v0_4 != 0) {
         func_8008228C(temp_v0_4);
         if (value80125854Get() & 0xFF) {
-            func_80083394(temp_v0_4);
+            sceneSweepVisibleBounds(temp_v0_4);
             return;
         }
-        func_80083F04(temp_v0_4);
+        sceneDispatchViewZones(temp_v0_4);
     }
 }
 
@@ -1121,7 +1121,7 @@ s32 frameFillScreen(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     return next;
 }
 
-void func_8008011C(u8 red, u8 green, u8 blue, u8 alpha, s32 viewport)
+void viewportFillColor(u8 red, u8 green, u8 blue, u8 alpha, s32 viewport)
 {
     Gfx *command;
 
@@ -1187,7 +1187,7 @@ void func_800803A4(void) {
     u8 temp_a3;
     void *temp_v1;
 
-    func_8008B48C();
+    effectDrawAllLists();
     func_80080EEC();
     frameStoreCameraMatrices();
     func_80081788();
@@ -1220,7 +1220,7 @@ loop_6:
     if (var_s1 < gameModeGet()) {
         temp_a3 = D_801257E3[var_s0];
         if (temp_a3 != 0) {
-            func_8008011C(D_801257E0[var_s0], D_801257E1[var_s0], D_801257E2[var_s0], temp_a3, var_s1);
+            viewportFillColor(D_801257E0[var_s0], D_801257E1[var_s0], D_801257E2[var_s0], temp_a3, var_s1);
         }
         var_s0 += 4;
         var_s1 += 1;
@@ -1392,7 +1392,7 @@ INCLUDE_ASM("span_1000", func_80080910);
 #include "game/sys_80076000.h"
 #include "span_1000/code_8007eba0.h"
 #include "span_1000/code_800a27d0.h"
-void func_80080AA8(s32 layer, ViewMatrix *views, u16 *perspNorms)
+void drawLayerRenderGroups(s32 layer, ViewMatrix *views, u16 *perspNorms)
 {
     s32 lastPlayer;
     u32 lastMatrix;
@@ -1463,7 +1463,7 @@ void func_80080C60(s32 bucket, void *matrices, u16 *indices) {
                     scale.m[0][0] = item->scaleX;
                     scale.m[1][1] = item->scaleY;
                     if (item->angle) {
-                        func_800A82B8(&scale, &model, item->angle);
+                        matrixRotateZByAngle(&scale, &model, item->angle);
                     } else {
                         model = scale;
                     }
@@ -1934,7 +1934,7 @@ s32 func_80080EEC(void) {
 }
 
 s32 func_80081788(void) {
-    func_80080AA8(4, D_auto_801C8F40, D_801C9050);
+    drawLayerRenderGroups(4, D_auto_801C8F40, D_801C9050);
     return 0;
 }
 #else
@@ -2005,7 +2005,7 @@ s32 value80125850Get(void) {
 
 #ifdef NON_MATCHING
 s32 func_80088CF0(s32, u8 *, s32, u8 *, s32, u8 *, s32, s32 *);
-s32 func_8008B080();
+s32 effectWalkLists();
 s32 effectSpawnKind01(s32, s32, u8, s32);
 s32 gameModeIsActive();
 s32 noopStub8010BC08();
@@ -2206,7 +2206,7 @@ loop_24:
             if (D_auto_80135775 != 0) {
                 effectSpawnKind01(0, 0, D_auto_80135775, 0);
             }
-            func_8008B080();
+            effectWalkLists();
         }
     }
 }

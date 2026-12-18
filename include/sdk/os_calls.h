@@ -7,7 +7,7 @@
 void osInitialize(void);
 
 /* code_801137f0 */
-s32 func_80113958(OSPfs *pak);
+s32 pakReadReplyStatusB(OSPfs *pak);
 
 void matrixUnpackFixed(f32 *values, u32 *packed);
 

@@ -111,7 +111,7 @@ void func_800A05A0(void *arg0) {
 
 static void shotRelease(ShotEffect *shot) {
     func_800905D8((s16)shotEffectSoundForKind(shot), shot->position, 0, shot->volume, 0, shot->soundClass, 0);
-    func_8008B89C(shot);
+    effectMoveToFreeList(shot);
 }
 
 void func_800A06F8(ShotEffect *shot, s32 source, s32 unused, PositionReport *report) {
@@ -182,7 +182,7 @@ void func_800A0930(ShotEffect *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 temp_v1;
 
     if (arg0->alternate == 0) {
-        func_8008B89C(arg0);
+        effectMoveToFreeList(arg0);
         temp_f4 = (*(f32 *)((u8 *)(arg2) + 4)) - arg0->position[0];
         var_v0 = 1;
         temp_f12 = (*(f32 *)((u8 *)(arg2) + 0)) - arg0->position[2];
@@ -259,7 +259,7 @@ void effectDetonateObject(Unknown800A0AD4 *object) {
         break;
     }
     func_800905D8(value, object->value10, 0, object->value1C, 0, object->value26, 0);
-    func_8008B89C(object);
+    effectMoveToFreeList(object);
 }
 #include "game/sys_80076000.h"
 #include "span_1000/code_8008f4ec.h"
@@ -301,7 +301,7 @@ void effectShotReport(ShotEffect *effect, s32 arg1, u32 message, s32 arg3, Posit
             break;
         }
         func_800905D8(sound, effect->position, 0, effect->volume, 0, effect->soundClass, 0);
-        func_8008B89C(effect);
+        effectMoveToFreeList(effect);
         break;
     }
 }

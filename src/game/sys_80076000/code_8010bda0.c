@@ -13,7 +13,7 @@
 
 
 
-EffectKind2B *func_8010BDA0(EffectKind2BParams *params)
+EffectKind2B *effectSpawnKind2B(EffectKind2BParams *params)
 {
     EffectKind2B *effect;
     u8 index;

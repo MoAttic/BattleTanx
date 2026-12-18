@@ -4,7 +4,7 @@
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
-void func_800F45C8(void)
+void demoCameraInit(void)
 {
     u8 first;
     first = randomNext() % (u32)D_80141050;
@@ -133,8 +133,8 @@ void func_800F4794(s32 arg0) {
         var_v0 = temp_a3 << 0x18;
     }
     temp_f20 = D_auto_80074FDC;
-    func_800AB24C(&local.sp68, &D_80141124, &D_auto_80141128, (f32) ((temp_a3 ^ (var_v0 >> 0x1F)) & 0x7F) / temp_f20);
-    func_800AB24C(&local.sp70, &D_auto_8014112C, &D_auto_80141130, (f32) (((*(u8 *)((u8 *)(&D_8035BC74) + 1)) ^ ((s32) ((*(u8 *)((u8 *)(&D_8035BC74) + 1)) << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
+    colorLerpRgba(&local.sp68, &D_80141124, &D_auto_80141128, (f32) ((temp_a3 ^ (var_v0 >> 0x1F)) & 0x7F) / temp_f20);
+    colorLerpRgba(&local.sp70, &D_auto_8014112C, &D_auto_80141130, (f32) (((*(u8 *)((u8 *)(&D_8035BC74) + 1)) ^ ((s32) ((*(u8 *)((u8 *)(&D_8035BC74) + 1)) << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
     frameSetVertexColor(&local.sp70);
     frameSetOverlayEnvColor(&local.sp68);
     D_auto_80141122 = (*(u8 *)((u8 *)(&D_8035BC72) + 1));
@@ -143,7 +143,7 @@ void func_800F4794(s32 arg0) {
     frameOverlaySetPrimColor(&D_80141120);
     var_s0 = 0;
     frameCallList1(&D_auto_801410B8);
-    func_800AA518(3, arg0 & 0xFFFF);
+    textureLoadBlockFromTable(3, arg0 & 0xFFFF);
     gfxAppendSlotMatrixList1(2);
     temp_f20_2 = angleCos(0U);
     temp_f30 = temp_f20_2 * D_auto_80074FE0;
@@ -194,7 +194,7 @@ void func_800F4794(s32 arg0) {
     } while (var_s0 < 2);
     var_s0_2 = 0;
     frameCallList1(&D_auto_80141058);
-    func_800AACCC(0U, (u16) D_8035BC70, 1);
+    textureLoadTileFromTable(0U, (u16) D_8035BC70, 1);
     do {
         temp_f2_3 = (f32) var_s0_2;
         temp_f4_3 = (temp_f28 * temp_f2_3) + D_auto_80074FF0;
@@ -325,14 +325,14 @@ s32 func_800F4F60(u32 sourceSize, u8 *source, u32 destinationSize, u8 *destinati
     cursor = 4096 - 60;
     written = 0;
     while (written < D_auto_8035BCD0) {
-        symbol = func_800F53B8();
+        symbol = arithDecodeSymbol();
         if (symbol < 256) {
             *D_auto_80362100++ = symbol;
             D_auto_8035BCE0[cursor] = symbol;
             cursor = (cursor + 1) & 0xFFF;
             written++;
         } else {
-            offset = (cursor - func_800F5610() - 1) & 0xFFF;
+            offset = (cursor - arithDecodePosition() - 1) & 0xFFF;
             length = symbol - 253;
             for (i = 0; i < length; i++) {
                 value = D_auto_8035BCE0[(offset + i) & 0xFFF];

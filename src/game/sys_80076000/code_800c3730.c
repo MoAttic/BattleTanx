@@ -10,7 +10,7 @@
 
 
 
-void func_800C3730(Gfx **list) {
+void creditsScreenOverlayDraw(Gfx **list) {
     Gfx *gfx = *list;
     u64 now;
     f32 f;
@@ -40,7 +40,7 @@ void func_800C3730(Gfx **list) {
         func_800F4DFC(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
-        func_8010698C(&gfx);
+        gfxSetTextRenderState(&gfx);
         textSetPosition(0, 150);
         textSetColor(200, 200, 200, D_80327D60);
         switch (D_80327D41) {
@@ -50,14 +50,14 @@ void func_800C3730(Gfx **list) {
                 D_80327D41 = 1;
                 D_80327D64 = 10000000;
             }
-            func_80105D90(&gfx, D_80133C38, 4, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_80133C38, 4, 12, 0, 320);
             break;
         case 1:
             if (now > D_80327D48) {
                 D_80327D42 = 1;
                 D_80327D41 = 2;
             }
-            func_80105D90(&gfx, D_80133CAC, 4, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_80133CAC, 4, 12, 0, 320);
             break;
         }
     }
@@ -82,12 +82,12 @@ void value80327E50Clear(void) {
 }
 
 #include "game/cart_boot.h"
-void func_800C3F00(void) {
+void creditsScreenLoadImage(void) {
     s32 size;
     size = D_B05A1110 - D_B0596EA0;
     cartDmaRead(D_B0596EA0, D_803DA800, size);
     func_800F4F60(size, D_803DA800, 0x25800, D_803275F4);
-    func_801053B0(1);
+    fontInitTable(1);
     D_80327EB2 = 0;
     D_80327EB1 = 0;
     switch (D_80327E50) {
@@ -190,10 +190,10 @@ void func_800C4254(f32 elapsed) {
                     var_f2 = 2.0f * (f32)(((((u64)temp_s0_2 << 32) | (u32)temp_s1_2) >> 1) | (temp_s1_2 & 1));
                 }
                 D_80327E60 = (s32) ((var_f2 / D_800735A4) * D_auto_800735A8);
-                func_8010698C((Unknown800AB128 **) &D_803276D4);
+                gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
                 textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
                 textSetPosition(0, D_80327E60);
-                func_80105D90(&D_803276D4, &D_80133E80, 0xB, 0xC, 0, 0x140);
+                textDrawLinesCentered(&D_803276D4, &D_80133E80, 0xB, 0xC, 0, 0x140);
                 return;
             }
             goto block_8;
@@ -264,7 +264,7 @@ void func_800C4254(f32);
 s32 menuReadConfirmButtonsB(void);
 
 s32 func_800C4AE0(void) {
-    func_800C3F00();
+    creditsScreenLoadImage();
     while (!D_80327EB1) {
         flag802E17D0Set();
         flag802E17D0WaitClear();
@@ -370,7 +370,7 @@ void func_800C4E44(Gfx **arg0) {
         D_auto_80327EA8 = ((temp_v0_5 - 0) - (temp_v1_7 < 0x1E8480U)) + D_80327E98 + (temp_v1_8 < (u32) D_auto_80327E9C);
         D_auto_80327EAC = temp_v1_8;
     }
-    func_8010698C((Unknown800AB128 **) &sp28);
+    gfxSetTextRenderState((Unknown800AB128 **) &sp28);
     textSetPosition(0x22, 0x96);
     if ((temp_s2 < (u32) D_auto_80327E90) || ((D_auto_80327E90 == temp_s2) && (temp_s3 < (u32) D_auto_80327E94))) {
         if (((u32) D_auto_80327EA0 >= temp_s2) && ((temp_s2 != D_auto_80327EA0) || ((u32) D_auto_80327EA4 >= temp_s3))) {
@@ -409,7 +409,7 @@ void func_800C4E44(Gfx **arg0) {
         }
     }
     textSetColor(0xC8, 0xC8, 0xC8, (s32) D_auto_80327EB0);
-    func_80105D90(&sp28, &D_80133FAC, 1, 0xC, 0, 0x140);
+    textDrawLinesCentered(&sp28, &D_80133FAC, 1, 0xC, 0, 0x140);
     *arg0 = sp28;
 }
 #else

@@ -8,7 +8,7 @@ s32 lookupAndResolveEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     s32 value1;
     s32 value2;
     s32 value3;
-    if (func_80094C58(arg0, arg1, arg2, arg3, key, &value0, &value1, &value2, &value3) != 0) {
+    if (sceneClipEdgeToView(arg0, arg1, arg2, arg3, key, &value0, &value1, &value2, &value3) != 0) {
         return func_80095CDC(value0, value1, value2, value3, arg4, key);
     }
     return 0;
@@ -44,7 +44,7 @@ s32 func_80095F30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (temp_f4 < arg0) {
         if (temp_f0 < arg1) {
             var_v0_2 = 0;
-            if (func_80094C58(arg0, arg1, arg2, arg1, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
+            if (sceneClipEdgeToView(arg0, arg1, arg2, arg1, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
                 var_v0_2 = func_80095CDC(sp28, sp2C, sp30, sp34, arg4, arg5);
             }
             var_v0 = 1;
@@ -58,7 +58,7 @@ s32 func_80095F30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         var_a1_2 = arg1;
         if (arg3 < temp_f0) {
             var_v0_3 = 0;
-            if (func_80094C58(arg0, var_a1_2, arg0, arg3, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
+            if (sceneClipEdgeToView(arg0, var_a1_2, arg0, arg3, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
                 var_v0_3 = func_80095CDC(sp28, sp2C, sp30, sp34, arg4, arg5);
             }
             var_v0 = 1;
@@ -78,7 +78,7 @@ s32 func_80095F30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (arg2 < temp_f4) {
         if (temp_v0_2 != 0) {
             var_v0_4 = 0;
-            if (func_80094C58(arg0, arg1, arg2, arg1, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
+            if (sceneClipEdgeToView(arg0, arg1, arg2, arg1, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
                 var_v0_4 = func_80095CDC(sp28, sp2C, sp30, sp34, arg4, arg5);
             }
             var_v0 = 1;
@@ -94,7 +94,7 @@ s32 func_80095F30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         var_a0 = arg2;
         if (arg3 < temp_f0) {
             var_v0_5 = 0;
-            if (func_80094C58(var_a0, arg1, arg2, arg3, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
+            if (sceneClipEdgeToView(var_a0, arg1, arg2, arg3, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
                 var_v0_5 = func_80095CDC(sp28, sp2C, sp30, sp34, arg4, arg5);
             }
             var_v0 = 1;
@@ -119,7 +119,7 @@ block_13:
 block_14:
         var_a3 = var_a1_2;
 block_15:
-        if (func_80094C58(var_a0, var_a1_2, var_a2_2, var_a3, arg5, &sp28, &sp2C, &sp30, &sp34) == 0) {
+        if (sceneClipEdgeToView(var_a0, var_a1_2, var_a2_2, var_a3, arg5, &sp28, &sp2C, &sp30, &sp34) == 0) {
             return 0;
         }
         goto block_7;
@@ -129,7 +129,7 @@ block_15:
         var_a2 = arg2;
 block_6:
         var_v0 = 0;
-        if (func_80094C58(arg0, var_a1, var_a2, arg3, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
+        if (sceneClipEdgeToView(arg0, var_a1, var_a2, arg3, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
 block_7:
             return func_80095CDC(sp28, sp2C, sp30, sp34, arg4, arg5);
         }
@@ -180,7 +180,7 @@ s32 func_800962B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
             var_v0 = 0;
             if (arg7 >= ((temp_v1 * temp_v1) + (temp_v0_2 * temp_v0_2))) {
                 var_v0_2 = 0;
-                if (func_80094C58(arg0, arg1, arg2, arg1, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
+                if (sceneClipEdgeToView(arg0, arg1, arg2, arg1, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
                     var_v0_2 = func_80095CDC(sp28, sp2C, sp30, sp34, arg4, arg5);
                 }
                 var_v0 = 1;
@@ -199,7 +199,7 @@ s32 func_800962B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
             var_v0 = 0;
             if (arg7 >= ((temp_v1_2 * temp_v1_2) + (temp_v0_3 * temp_v0_3))) {
                 var_v0_3 = 0;
-                if (func_80094C58(arg0, arg1, arg0, arg3, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
+                if (sceneClipEdgeToView(arg0, arg1, arg0, arg3, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
                     var_v0_3 = func_80095CDC(sp28, sp2C, sp30, sp34, arg4, arg5);
                 }
                 var_v0 = 1;
@@ -230,7 +230,7 @@ s32 func_800962B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
             var_v0 = 0;
             if (arg7 >= ((temp_v1_3 * temp_v1_3) + (temp_v0_5 * temp_v0_5))) {
                 var_v0_4 = 0;
-                if (func_80094C58(arg0, arg1, arg2, arg1, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
+                if (sceneClipEdgeToView(arg0, arg1, arg2, arg1, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
                     var_v0_4 = func_80095CDC(sp28, sp2C, sp30, sp34, arg4, arg5);
                 }
                 var_v0 = 1;
@@ -251,7 +251,7 @@ s32 func_800962B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
             var_v0 = 0;
             if (arg7 >= ((temp_v1_4 * temp_v1_4) + (temp_v0_6 * temp_v0_6))) {
                 var_v0_5 = 0;
-                if (func_80094C58(arg2, arg1, arg2, arg3, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
+                if (sceneClipEdgeToView(arg2, arg1, arg2, arg3, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
                     var_v0_5 = func_80095CDC(sp28, sp2C, sp30, sp34, arg4, arg5);
                 }
                 var_v0 = 1;
@@ -285,7 +285,7 @@ block_15:
 block_16:
             var_a3 = var_a1_2;
 block_17:
-            if (func_80094C58(var_a0, var_a1_2, var_a2_2, var_a3, arg5, &sp28, &sp2C, &sp30, &sp34) == 0) {
+            if (sceneClipEdgeToView(var_a0, var_a1_2, var_a2_2, var_a3, arg5, &sp28, &sp2C, &sp30, &sp34) == 0) {
                 return 0;
             }
             goto block_8;
@@ -299,7 +299,7 @@ block_17:
             var_a2 = arg2;
 block_7:
             var_v0 = 0;
-            if (func_80094C58(arg0, var_a1, var_a2, arg3, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
+            if (sceneClipEdgeToView(arg0, var_a1, var_a2, arg3, arg5, &sp28, &sp2C, &sp30, &sp34) != 0) {
 block_8:
                 return func_80095CDC(sp28, sp2C, sp30, sp34, arg4, arg5);
             }

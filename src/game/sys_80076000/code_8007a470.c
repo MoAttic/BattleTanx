@@ -19,7 +19,7 @@ void audioThreadMain(void *arg)
         osRecvMesg(&D_80152F90, &command, 1);
         switch ((s32)command) {
         case 1:
-            if (func_8007A5A4(D_801B4A48[(u32)D_80125768 % 3], previous) != 0) {
+            if (audioBuildFrameTask(D_801B4A48[(u32)D_80125768 % 3], previous) != 0) {
                 osRecvMesg(&D_801B4A28, &received, 1);
                 audioCheckFrameLength(audioMessageFrame(received));
                 previous = audioMessageFrame(received);

@@ -26,7 +26,7 @@ struct Header;
 
 
 
-int func_80115474(OSPfs *ctx, Header *src, Header *dst) {
+int pakRepairId(OSPfs *ctx, Header *src, Header *dst) {
     int ret;
     unsigned char work[0x20];
     unsigned char read[0x20];

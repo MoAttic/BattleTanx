@@ -62,7 +62,7 @@ void func_80093D50(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
         local.sp24 = temp_f0;
         local.sp28 = arg4;
         local.sp38 = 0x3C;
-        (*(EffectKind2B **)((u8 *)(temp_v0) + 0x24)) = func_8010BDA0((EffectKind2BParams *) &local.sp10);
+        (*(EffectKind2B **)((u8 *)(temp_v0) + 0x24)) = effectSpawnKind2B((EffectKind2BParams *) &local.sp10);
         if ((s16) D_80125D48 == 0) {
             D_80125D44 = (s32) temp_v0;
             D_80125D40 = (s32) temp_v0;
@@ -74,7 +74,7 @@ void func_80093D50(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
             (*(void **)((u8 *)(temp_v1) + 0x28)) = temp_v0;
         }
         if ((s16) D_80125D48 >= 0xB) {
-            func_8008B89C((void *)D_80125D40);
+            effectMoveToFreeList((void *)D_80125D40);
             D_80125D48 -= 1;
             D_80125D40 = (*(s32 *)((u8 *)(D_80125D40) + 0x28));
         }
@@ -118,7 +118,7 @@ s32 func_80093F3C(void *arg0) {
         if (D_80125D40 != 0) {
 loop_2:
             if ((*(s32 *)((u8 *)(D_80125D40) + 0x20)) == arg0) {
-                func_8008B89C((void *)D_80125D40);
+                effectMoveToFreeList((void *)D_80125D40);
                 temp_v0 = (*(s32 *)((u8 *)(D_80125D40) + 0x28));
                 D_80125D48 -= 1;
                 D_80125D40 = temp_v0;
@@ -139,7 +139,7 @@ loop_7:
             if ((*(s32 *)((u8 *)(temp_a0) + 0x20)) != arg0) {
                 var_s0 = (s32) temp_a0;
             } else {
-                func_8008B89C(temp_a0);
+                effectMoveToFreeList(temp_a0);
                 if (D_80125D44 == (*(void **)((u8 *)(var_s0) + 0x28))) {
                     D_80125D44 = var_s0;
                 }

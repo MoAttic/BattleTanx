@@ -35,7 +35,7 @@ void gameAudioInit(s32 input) {
     D_8012576C = 0;
     D_80125770 = 0;
     audioInitDriver(input);
-    func_8007A004();
+    audioLoadBanksAndSequenceBuffer();
     audioInitBlockPool();
     audioAllocateFrames();
     audioDrainQueues();

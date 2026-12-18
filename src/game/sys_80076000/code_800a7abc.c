@@ -151,7 +151,7 @@ static inline void setIdentity(f32 matrix[4][4], const f32 *one) {
         }
     }
 }
-void func_800A8034(f32 src[4][4], f32 view[4][4], f32 eye[3], f32 at[3]) {
+void matrixViewFromModel(f32 src[4][4], f32 view[4][4], f32 eye[3], f32 at[3]) {
     f32 dot[3];
     s32 i;
     s32 j;
@@ -204,7 +204,7 @@ void matrixScaleRows(f32 matrix[4][4], f32 x, f32 y, f32 z) {
     matrix[2][2] *= z;
 }
 
-void func_800A82B8(EffectMatrix16 *target, EffectMatrix16 *matrix, u16 angle) {
+void matrixRotateZByAngle(EffectMatrix16 *target, EffectMatrix16 *matrix, u16 angle) {
     f32 (*src)[4] = target->m;
     f32 (*dst)[4] = matrix->m;
     f32 rot[4][4];

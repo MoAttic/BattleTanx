@@ -89,7 +89,7 @@ void effectFreeListPush(EffectSlot *node)
     node->header.next = oldHead;
 }
 
-void func_8008B080(void) {
+void effectWalkLists(void) {
     s16 index;
 
     index = D_802C13E0;
@@ -187,7 +187,7 @@ INCLUDE_ASM("span_1000", func_8008B2C8);
 
 
 
-void func_8008B48C(void)
+void effectDrawAllLists(void)
 {
     s32 index;
     EffectSlot *effect;
@@ -243,7 +243,7 @@ void effectNotifyAllLists(void) {
 INCLUDE_ASM("span_1000", effectNotifyAllLists);
 #endif
 
-void func_8008B89C(void *object) {
+void effectMoveToFreeList(void *object) {
     EffectSlot *slot = object;
     s16 index = slot - D_802C3A30;
     s16 *link = &D_802C3A28;
@@ -280,7 +280,7 @@ unlink:
 
 #include "game/effect_callbacks.h"
 
-void func_8008B9E8(void) {
+void effectTablesInit(void) {
     s32 i;
 
     bzero(D_802C3800, 46 * sizeof(EffectKind));
@@ -290,7 +290,7 @@ void func_8008B9E8(void) {
     D_802C3800[1].event = (EffectEvent)effectEventContactCancel;
     D_802C3800[22].update = (EffectUpdate)func_8008D768;
     D_802C3800[22].event = (EffectEvent)recordBuildRotationMatrixIfEnabled;
-    D_802C3800[22].draw = (EffectDraw)func_8008DDCC;
+    D_802C3800[22].draw = (EffectDraw)effectDrawKind16Model;
     D_802C3800[2].update = (EffectUpdate)func_8008CF40;
     D_802C3800[2].draw = (EffectDraw)effectPlaceModelKindA;
     D_802C3800[34].update = (EffectUpdate)func_8008E480;
@@ -299,37 +299,37 @@ void func_8008B9E8(void) {
     D_802C3800[12].draw = (EffectDraw)func_800F0E4C;
     D_802C3800[35].update = (EffectUpdate)effectKind23Update;
     D_802C3800[35].draw = (EffectDraw)func_800F1708;
-    D_802C3800[36].update = (EffectUpdate)func_800F1CA0;
+    D_802C3800[36].update = (EffectUpdate)effectUpdateSparkDrift;
     D_802C3800[13].update = (EffectUpdate)effectTickSpawnDelay;
     D_802C3800[24].update = (EffectUpdate)effectKind18Update;
     D_802C3800[24].draw = (EffectDraw)func_800F26B4;
     D_802C3800[14].update = (EffectUpdate)func_800F2AE4;
     D_802C3800[14].draw = (EffectDraw)effectDrawRotatedModel;
-    D_802C3800[15].update = (EffectUpdate)func_800F3490;
-    D_802C3800[15].draw = (EffectDraw)func_800F3770;
+    D_802C3800[15].update = (EffectUpdate)effectUpdateGrenade;
+    D_802C3800[15].draw = (EffectDraw)effectDrawGrenade;
     D_802C3800[25].update = (EffectUpdate)effectKind19Update;
-    D_802C3800[25].draw = (EffectDraw)func_800F2EFC;
-    D_802C3800[32].update = (EffectUpdate)func_800F30C8;
+    D_802C3800[25].draw = (EffectDraw)effectDrawFadeOverlay;
+    D_802C3800[32].update = (EffectUpdate)effectUpdateColorFade;
     D_802C3800[32].draw = (EffectDraw)videoInterpolateFadeColor;
-    D_802C3800[38].update = (EffectUpdate)func_800ED994;
+    D_802C3800[38].update = (EffectUpdate)effectRunScript;
     D_802C3800[28].update = (EffectUpdate)func_8010D59C;
-    D_802C3800[39].update = (EffectUpdate)func_800EDC64;
-    D_802C3800[39].draw = (EffectDraw)func_800EDE64;
-    D_802C3800[42].draw = (EffectDraw)func_800EEE58;
-    D_802C3800[40].update = (EffectUpdate)func_800EE164;
-    D_802C3800[42].update = (EffectUpdate)func_800EDC64;
+    D_802C3800[39].update = (EffectUpdate)effectUpdateProfile;
+    D_802C3800[39].draw = (EffectDraw)effectDrawProfileSprite;
+    D_802C3800[42].draw = (EffectDraw)effectDrawProfile42Unit;
+    D_802C3800[40].update = (EffectUpdate)effectUpdateProfile40;
+    D_802C3800[42].update = (EffectUpdate)effectUpdateProfile;
     D_802C3800[40].draw = (EffectDraw)func_800EE28C;
-    D_802C3800[41].update = (EffectUpdate)func_800EE75C;
+    D_802C3800[41].update = (EffectUpdate)effectUpdateProfile41Pulse;
     D_802C3800[41].draw = (EffectDraw)func_800EE8B4;
     D_802C3800[41].event = (EffectEvent)effectCollisionHandlerB;
-    D_802C3800[8].update = (EffectUpdate)func_8008EC80;
+    D_802C3800[8].update = (EffectUpdate)effectUpdateFallingDebris;
     D_802C3800[8].draw = (EffectDraw)effectDrawScaledModel;
-    D_802C3800[17].update = (EffectUpdate)func_8008FB1C;
+    D_802C3800[17].update = (EffectUpdate)effectUpdateEmber;
     D_802C3800[17].draw = (EffectDraw)objectDrawTransformed;
     D_802C3800[5].update = (EffectUpdate)func_80092734;
     D_802C3800[5].event = (EffectEvent)effectSequenceReport;
     D_802C3800[23].update = (EffectUpdate)effectKind20Update;
-    D_802C3800[23].event = (EffectEvent)func_800F2478;
+    D_802C3800[23].event = (EffectEvent)effectWallHandleEvent;
     D_802C3800[18].update = (EffectUpdate)func_8008FD6C;
     D_802C3800[18].event = (EffectEvent)func_80090BE0;
     D_802C3800[0].update = (EffectUpdate)func_8009E3A4;
@@ -343,7 +343,7 @@ void func_8008B9E8(void) {
     D_802C3800[27].event = (EffectEvent)effectKind1BReport;
     D_802C3800[3].update = (EffectUpdate)func_800913AC;
     if (gameGetCurrentState()->unk0 != 8) {
-        D_802C3800[3].draw = (EffectDraw)func_80090F94;
+        D_802C3800[3].draw = (EffectDraw)effectDrawTargetModel;
     }
     D_802C3800[3].event = (EffectEvent)effectPickupHandlerB;
     D_802C3800[6].update = (EffectUpdate)func_800EF440;
@@ -355,15 +355,15 @@ void func_8008B9E8(void) {
     D_802C3800[19].draw = (EffectDraw)sceneStartEffectFromRecord;
     D_802C3800[7].update = (EffectUpdate)func_800788EC;
     D_802C3800[7].event = (EffectEvent)cameraApplyAnchorTargetIfEnabled;
-    D_802C3800[30].update = (EffectUpdate)func_8010DF90;
+    D_802C3800[30].update = (EffectUpdate)effectUpdateBarrage;
     D_802C3800[29].update = (EffectUpdate)effectKind1DTick;
-    D_802C3800[29].event = (EffectEvent)func_8010DDD4;
+    D_802C3800[29].event = (EffectEvent)effectKind1DHandleEvent;
     D_802C3800[29].draw = (EffectDraw)effectKind1DDraw;
     D_802C3800[9].update = (EffectUpdate)func_8009201C;
     D_802C3800[9].event = (EffectEvent)func_80093A5C;
     D_802C3800[33].update = (EffectUpdate)func_800F03B4;
     D_802C3800[33].event = (EffectEvent)effectKind21Report;
-    D_802C3800[33].draw = (EffectDraw)func_800F0294;
+    D_802C3800[33].draw = (EffectDraw)effectDrawGateKind21;
     D_802C3800[10].update = (EffectUpdate)stateCompleteResult;
     D_802C3800[10].draw = (EffectDraw)D_auto_800DD8B8;
     D_802C3800[11].update = (EffectUpdate)func_800E6754;
@@ -379,7 +379,7 @@ void func_8008B9E8(void) {
     D_802C3800[11].event = NULL;
     D_802C3800[43].update = (EffectUpdate)effectKind2BTick;
     D_802C3800[43].draw = (EffectDraw)effectDispatchIfListNotFull;
-    D_802C3800[45].update = (EffectUpdate)func_8010CC44;
+    D_802C3800[45].update = (EffectUpdate)effectUpdateKind2DFrames;
     D_802C3800[44].update = NULL;
     D_802C3800[44].draw = NULL;
     D_802C3800[45].draw = (EffectDraw)effectKind2DDrawLine;
@@ -1164,7 +1164,7 @@ void func_8008D768(QueryObject *arg0, s32 *arg1) {
 #else
 INCLUDE_ASM("span_1000", func_8008D768);
 #endif
-void func_8008DDCC(void *object) {
+void effectDrawKind16Model(void *object) {
     f32 point[2];
     EffectTransform matrix = D_80071B10;
     EffectMatrix16 rotated;
@@ -1173,8 +1173,8 @@ void func_8008DDCC(void *object) {
 
     if ((*(u8 *)((u8 *)(arg0) + 0x24)) != 0) {
         vec3CopyToUnk30(matrix.m, arg0 + 0xC);
-        func_800A82B8(matrix.m, rotated.m, ~((*(u16 *)((u8 *)(arg0) + 0x1E)) * 6) & 0xFFFF);
-        func_800A841C((f32 (*)[4]) rotated.m, (f32 (*)[4]) matrix.m, (*(u16 *)((u8 *)(arg0) + 0x1C)));
+        matrixRotateZByAngle(matrix.m, rotated.m, ~((*(u16 *)((u8 *)(arg0) + 0x1E)) * 6) & 0xFFFF);
+        matrixRotateYByAngle((f32 (*)[4]) rotated.m, (f32 (*)[4]) matrix.m, (*(u16 *)((u8 *)(arg0) + 0x1C)));
         if (((*(u8 *)((u8 *)(arg0) + 0x46)) != 0) && ((*(s16 *)((u8 *)(arg0) + 0x44)) >= 0)) {
             matrixScaleRows((f32 (*)[4]) matrix.m, D_80071B68, D_80071B68, D_80071B68);
         }
@@ -1197,7 +1197,7 @@ void func_8008DDCC(void *object) {
 
 
 
-EffectKind16 *func_8008DF2C(Vec3f *pos, f32 speed, u16 angle, s8 arg3, u8 arg4, u16 arg5, u8 useLocalPoints,
+EffectKind16 *effectSpawnKind16(Vec3f *pos, f32 speed, u16 angle, s8 arg3, u8 arg4, u16 arg5, u8 useLocalPoints,
                                    Vec3f *start, Vec3f *end, s32 arg9, s16 arg10)
 {
     EffectMatrix16 rotation;
@@ -1237,8 +1237,8 @@ EffectKind16 *func_8008DF2C(Vec3f *pos, f32 speed, u16 angle, s8 arg3, u8 arg4, 
     if (useLocalPoints) {
         rotation = D_80071B6C;
         inverse = D_80071B6C;
-        func_800A82B8(&rotation, &inverse, ~(e->value1E * 3));
-        func_800A841C(&inverse, &rotation, e->angle);
+        matrixRotateZByAngle(&rotation, &inverse, ~(e->value1E * 3));
+        matrixRotateYByAngle(&inverse, &rotation, e->angle);
         matrixTranspose3x3(rotation.m, inverse.m);
         startOffset.x = start->x - e->pos.x;
         startOffset.y = start->y - e->pos.y;
@@ -1257,8 +1257,8 @@ void recordBuildRotationMatrix(Unknown8008E1BC *record, s32 unused1, s32 unused2
     Unknown8008E1BCPart1 matrix;
 
     vec3CopyToUnk30(target, record->value0C);
-    func_800A82B8(target, &matrix, ~(record->value1E * 3) & 0xFFFF);
-    func_800A841C(&matrix, target, record->value1C);
+    matrixRotateZByAngle(target, &matrix, ~(record->value1E * 3) & 0xFFFF);
+    matrixRotateYByAngle(&matrix, target, record->value1C);
 }
 void recordBuildRotationMatrixIfEnabled(Unknown8008E1BC *record, s32 unused, s32 enabled,
                                        s32 unused3, void *target)
@@ -1267,8 +1267,8 @@ void recordBuildRotationMatrixIfEnabled(Unknown8008E1BC *record, s32 unused, s32
 
     if (enabled == 1) {
         vec3CopyToUnk30(target, record->value0C);
-        func_800A82B8(target, &matrix, ~(record->value1E * 3) & 0xFFFF);
-        func_800A841C(&matrix, target, record->value1C);
+        matrixRotateZByAngle(target, &matrix, ~(record->value1E * 3) & 0xFFFF);
+        matrixRotateYByAngle(&matrix, target, record->value1C);
     }
 }
 #ifdef NON_MATCHING

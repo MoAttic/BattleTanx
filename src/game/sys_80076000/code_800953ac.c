@@ -4,7 +4,7 @@
 #include "shared/bt_span_1000_code_800824e4.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 
-void func_800953AC(s32 x0, s32 z0, s32 x1, s32 z1, s32 arg4, s32 arg5, s32 key) {
+void sceneDrawRectEdgesForView(s32 x0, s32 z0, s32 x1, s32 z1, s32 arg4, s32 arg5, s32 key) {
     SceneView *zone;
     s32 cx;
     s32 cz;
@@ -18,50 +18,50 @@ void func_800953AC(s32 x0, s32 z0, s32 x1, s32 z1, s32 arg4, s32 arg5, s32 key) 
     cz = zone->z;
     if (cx < x0) {
         if (cz < z0) {
-            if (func_80094C58(x0, z0, x1, z0, key, &v0, &v1, &v2, &v3)) {
+            if (sceneClipEdgeToView(x0, z0, x1, z0, key, &v0, &v1, &v2, &v3)) {
                 func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
             }
-            if (func_80094C58(x0, z0, x0, z1, key, &v0, &v1, &v2, &v3)) {
+            if (sceneClipEdgeToView(x0, z0, x0, z1, key, &v0, &v1, &v2, &v3)) {
                 func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
             }
         } else if (z1 < cz) {
-            if (func_80094C58(x0, z0, x0, z1, key, &v0, &v1, &v2, &v3)) {
+            if (sceneClipEdgeToView(x0, z0, x0, z1, key, &v0, &v1, &v2, &v3)) {
                 func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
             }
-            if (func_80094C58(x0, z1, x1, z1, key, &v0, &v1, &v2, &v3)) {
+            if (sceneClipEdgeToView(x0, z1, x1, z1, key, &v0, &v1, &v2, &v3)) {
                 func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
             }
         } else {
-            if (func_80094C58(x0, z0, x0, z1, key, &v0, &v1, &v2, &v3)) {
+            if (sceneClipEdgeToView(x0, z0, x0, z1, key, &v0, &v1, &v2, &v3)) {
                 func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
             }
         }
     } else if (x1 < cx) {
         if (cz < z0) {
-            if (func_80094C58(x0, z0, x1, z0, key, &v0, &v1, &v2, &v3)) {
+            if (sceneClipEdgeToView(x0, z0, x1, z0, key, &v0, &v1, &v2, &v3)) {
                 func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
             }
-            if (func_80094C58(x1, z0, x1, z1, key, &v0, &v1, &v2, &v3)) {
+            if (sceneClipEdgeToView(x1, z0, x1, z1, key, &v0, &v1, &v2, &v3)) {
                 func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
             }
         } else if (z1 < cz) {
-            if (func_80094C58(x1, z0, x1, z1, key, &v0, &v1, &v2, &v3)) {
+            if (sceneClipEdgeToView(x1, z0, x1, z1, key, &v0, &v1, &v2, &v3)) {
                 func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
             }
-            if (func_80094C58(x1, z1, x0, z1, key, &v0, &v1, &v2, &v3)) {
+            if (sceneClipEdgeToView(x1, z1, x0, z1, key, &v0, &v1, &v2, &v3)) {
                 func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
             }
         } else {
-            if (func_80094C58(x1, z0, x1, z1, key, &v0, &v1, &v2, &v3)) {
+            if (sceneClipEdgeToView(x1, z0, x1, z1, key, &v0, &v1, &v2, &v3)) {
                 func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
             }
         }
     } else if (cz < z0) {
-        if (func_80094C58(x0, z0, x1, z0, key, &v0, &v1, &v2, &v3)) {
+        if (sceneClipEdgeToView(x0, z0, x1, z0, key, &v0, &v1, &v2, &v3)) {
             func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
         }
     } else if (z1 < cz) {
-        if (func_80094C58(x0, z1, x1, z1, key, &v0, &v1, &v2, &v3)) {
+        if (sceneClipEdgeToView(x0, z1, x1, z1, key, &v0, &v1, &v2, &v3)) {
             func_800949D8(v0, v1, v2, v3, arg4, arg5, key);
         }
     }
@@ -101,7 +101,7 @@ void func_80095768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
             temp_v1 = temp_f4 - arg0;
             if (arg8 >= ((temp_v1 * temp_v1) + (temp_v0_2 * temp_v0_2))) {
                 var_a0 = arg0;
-                if (func_80094C58(arg0, arg1, arg2, arg1, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
+                if (sceneClipEdgeToView(arg0, arg1, arg2, arg1, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
                     func_800949D8(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
                     var_a0 = arg0;
                 }
@@ -116,7 +116,7 @@ void func_80095768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
                 temp_v1_2 = temp_f4 - arg0;
                 if (arg8 >= ((temp_v1_2 * temp_v1_2) + (temp_v0_3 * temp_v0_3))) {
                     var_a0 = arg0;
-                    if (func_80094C58(arg0, arg1, arg0, arg3, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
+                    if (sceneClipEdgeToView(arg0, arg1, arg0, arg3, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
                         func_800949D8(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
                         var_a0 = arg0;
                     }
@@ -143,7 +143,7 @@ void func_80095768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
                 temp_v1_3 = temp_f4 - arg2;
                 if (arg8 >= ((temp_v1_3 * temp_v1_3) + (temp_v0_5 * temp_v0_5))) {
                     var_a0 = arg2;
-                    if (func_80094C58(arg0, arg1, arg2, arg1, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
+                    if (sceneClipEdgeToView(arg0, arg1, arg2, arg1, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
                         func_800949D8(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
                         var_a0 = arg2;
                     }
@@ -158,7 +158,7 @@ void func_80095768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
                     temp_v1_4 = temp_f4 - arg2;
                     if (arg8 >= ((temp_v1_4 * temp_v1_4) + (temp_v0_6 * temp_v0_6))) {
                         var_a0 = arg2;
-                        if (func_80094C58(arg2, arg1, arg2, arg3, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
+                        if (sceneClipEdgeToView(arg2, arg1, arg2, arg3, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
                             func_800949D8(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
                             var_a0 = arg2;
                         }
@@ -192,7 +192,7 @@ block_32:
                 var_a3 = var_a1;
 block_33:
 block_34:
-                if (func_80094C58(var_a0, var_a1, var_a2, var_a3, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
+                if (sceneClipEdgeToView(var_a0, var_a1, var_a2, var_a3, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
                     func_800949D8(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
                 }
             }

@@ -5,7 +5,7 @@
 #include "shared/bt_span_1000_code_8008011c.h"
 
 
-s32 func_80094C58(s32 a, s32 b, s32 c, s32 d, s32 view, s32 *x0, s32 *d0, s32 *x1, s32 *d1) {
+s32 sceneClipEdgeToView(s32 a, s32 b, s32 c, s32 d, s32 view, s32 *x0, s32 *d0, s32 *x1, s32 *d1) {
     Scene *scene = sceneGet();
     SceneView *v = &scene->views[view];
     f32 px1;

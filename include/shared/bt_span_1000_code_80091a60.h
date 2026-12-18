@@ -53,7 +53,7 @@ struct QueryRecord { QueryBox box; char tail[22]; };
 
 struct QueryObject;
 
-extern void func_80092534(struct QueryObject * object);
+extern void objectQueryRunCallbacks(struct QueryObject * object);
 
 
 struct PolygonPoint;

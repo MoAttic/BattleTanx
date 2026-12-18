@@ -13,7 +13,7 @@
 
 
 
-void func_80106B60(s32 width, s32 height)
+void spatialGridInit(s32 width, s32 height)
 {
     u32 i;
     s16 *cells;
@@ -414,10 +414,10 @@ void noopStub80107704(void) {
 
 void recordCallIfValid(s32 index, s32 a, s32 b, s32 c, s32 d) {
     if (index != -1) {
-        func_80109364(&D_803B8254[index], a, b, c, d);
+        spatialRecordSetBounds(&D_803B8254[index], a, b, c, d);
     }
 }
-void func_80107754(s32 arg0, void *arg1) {
+void spatialRecordGetCorners(s32 arg0, void *arg1) {
     SpatialRecord *temp_s0;
     f32 temp_f0;
     f32 temp_f20;
@@ -472,7 +472,7 @@ u8 func_80107A14(QueryBox *box, s32 mask, struct QueryResult **results, s32 *cou
 
     for (id = D_803B8240; id != -1; id = record->next) {
         record = &D_803B8248[id];
-        if ((record->mode & mask) && (u8)func_8010A8A8(box, &record->body, normal)) {
+        if ((record->mode & mask) && (u8)spatialBoxesCollide(box, &record->body, normal)) {
             results[found++] = (struct QueryResult *)record->owner;
             if (found == 32) {
                 break;
@@ -528,7 +528,7 @@ u8 func_80107B44(s32 id, ContactResult *results, s32 *count) {
                 if (!(u8)func_80109498(other->body.values[1], other->body.values[2], &self->body)) {
                     continue;
                 }
-            } else if (!(u8)func_8010A8A8(&self->body, &other->body, normal)) {
+            } else if (!(u8)spatialBoxesCollide(&self->body, &other->body, normal)) {
                 continue;
             }
             overlap = 1;
@@ -553,7 +553,7 @@ u8 func_80107B44(s32 id, ContactResult *results, s32 *count) {
 INCLUDE_ASM("span_1000", func_80107A14);
 INCLUDE_ASM("span_1000", func_80107B44);
 #endif
-s32 func_80107F14(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *owner)
+s32 spatialQueryBodyHit(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *owner)
 {
     Unknown80107F14Part2 cells;
     s32 baseX;
@@ -617,7 +617,7 @@ s32 func_80107F14(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *
                     if (other->value0C.value00 & 0x10) {
                         hit = func_80109498(other->value0C.value02, other->value0C.value04, body);
                     } else {
-                        hit = func_8010A8A8(body, &other->value0C, scratch);
+                        hit = spatialBoxesCollide(body, &other->value0C, scratch);
                     }
                     if (hit) {
                         goto found;
@@ -690,7 +690,7 @@ s32 func_80108538(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
     SpatialRecord *record;
     s32 found = 0;
 
-    if (!func_80109094(dx * dx + dz * dz)) {
+    if (!integerSqrt(dx * dx + dz * dz)) {
         return 0;
     }
     best = D_80075490;
@@ -785,7 +785,7 @@ INCLUDE_ASM("span_1000", func_8010874C);
 
 
 
-u8 func_80108B68(QueryBox *body, s32 self, u16 mask, f32 *delta, f32 *out, s32 arg5, s32 arg6,
+u8 spatialQuerySweep(QueryBox *body, s32 self, u16 mask, f32 *delta, f32 *out, s32 arg5, s32 arg6,
                      s32 *owner)
 {
     s32 rows[4];
@@ -856,7 +856,7 @@ u8 func_80108B68(QueryBox *body, s32 self, u16 mask, f32 *delta, f32 *out, s32 a
 
 #include "shared/bt_span_1000_code_800f29f0.h"
 
-void func_80108E74(s32 index, Unknown80108E74Part1 *out) {
+void spatialIndexGetCorners(s32 index, Unknown80108E74Part1 *out) {
     Unknown80108E74 *area = &D_803B8254[index];
     f32 s = -angleSin(area->value10);
     f32 c = angleCos(area->value10);
@@ -871,7 +871,7 @@ void func_80108E74(s32 index, Unknown80108E74Part1 *out) {
     out[3].value00 = (s * (f32)area->value06) + (c * (f32)area->value0C) + (f32)area->value04;
 }
 
-s32 func_80109094(u32 arg0) {
+s32 integerSqrt(u32 arg0) {
     u32 rest = arg0;
     u32 root = 0;
     u32 trial;
@@ -967,7 +967,7 @@ void areaBoxInit(AreaBox *box, s32 x, s32 y, s32 minA, s32 maxA, s32 minB, s32 m
     box->values[8] = (s16) flags;
     a = (minA < 0 ? -minA : minA) > (maxA < 0 ? -maxA : maxA) ? (minA < 0 ? -minA : minA) : (maxA < 0 ? -maxA : maxA);
     b = (minB < 0 ? -minB : minB) > (maxB < 0 ? -maxB : maxB) ? (minB < 0 ? -minB : minB) : (maxB < 0 ? -maxB : maxB);
-    box->values[7] = func_80109094(a * a + b * b);
+    box->values[7] = integerSqrt(a * a + b * b);
     box->values[0] &= 0xFFF0;
 }
 #include "shared/bt_span_1000_code_80107168.h"
@@ -991,12 +991,12 @@ void recordSetThree(Record *record, int a, int b, int c) {
     record->unk10 = c;
 }
 
-void func_80109364(QueryRecord *record, s32 minZ, s32 maxZ, s32 minX, s32 maxX)
+void spatialRecordSetBounds(QueryRecord *record, s32 minZ, s32 maxZ, s32 minX, s32 maxX)
 {
     s32 a, b;
     a = ((minZ < 0 ? -minZ : minZ) > (maxZ < 0 ? -maxZ : maxZ)) ? (minZ < 0 ? -minZ : minZ) : (maxZ < 0 ? -maxZ : maxZ);
     b = ((minX < 0 ? -minX : minX) > (maxX < 0 ? -maxX : maxX)) ? (minX < 0 ? -minX : minX) : (maxX < 0 ? -maxX : maxX);
-    record->box.values[7] = func_80109094(a * a + b * b);
+    record->box.values[7] = integerSqrt(a * a + b * b);
     record->box.values[3] = minZ;
     record->box.values[4] = maxZ;
     record->box.values[5] = minX;
@@ -1415,7 +1415,7 @@ block_99:
 INCLUDE_ASM("span_1000", func_80109498);
 INCLUDE_ASM("span_1000", func_801095D0);
 #endif
-void func_8010A474(void *source, void *output) {
+void spatialBoxGetCorners(void *source, void *output) {
     Unknown80108E74 *area = source;
     Unknown80108E74Part1 *out = output;
     f32 s = -angleSin(area->value10);
@@ -1439,7 +1439,7 @@ void func_8010A474(void *source, void *output) {
 /* Both callees end in add.s to f0 and jr ra. Each takes the low 16 bits
  * of a0, interpolates a single precision table, and returns f32. */
 
-s32 func_8010A680(struct QueryBox *dst, struct QueryBox *base,
+s32 spatialBoxesSeparated(struct QueryBox *dst, struct QueryBox *base,
                      struct QueryBox *other)
 {
     f32 points[4][2];
@@ -1469,7 +1469,7 @@ s32 func_8010A680(struct QueryBox *dst, struct QueryBox *base,
     dst->values[4] = other->values[4];
     dst->values[5] = other->values[5];
     dst->values[6] = other->values[6];
-    func_8010A474(dst, points);
+    spatialBoxGetCorners(dst, points);
     bounds[1] = bounds[0] = points[0][1];
     bounds[3] = bounds[2] = points[0][0];
     for (i = 1; i < 4; i++) {
@@ -1485,7 +1485,7 @@ s32 func_8010A680(struct QueryBox *dst, struct QueryBox *base,
     return 0;
 }
 
-s32 func_8010A8A8(QueryBox *a, QueryBox *b, f32 *normal) {
+s32 spatialBoxesCollide(QueryBox *a, QueryBox *b, f32 *normal) {
     QueryBox localA;
     QueryBox localB;
     f32 dx;
@@ -1496,10 +1496,10 @@ s32 func_8010A8A8(QueryBox *a, QueryBox *b, f32 *normal) {
     f32 normalSine;
     f32 normalCosine;
 
-    if (func_8010A680(&localA, a, b)) {
+    if (spatialBoxesSeparated(&localA, a, b)) {
         return 0;
     }
-    if (func_8010A680(&localB, b, a)) {
+    if (spatialBoxesSeparated(&localB, b, a)) {
         return 0;
     }
     dx = a->values[1] - b->values[1];

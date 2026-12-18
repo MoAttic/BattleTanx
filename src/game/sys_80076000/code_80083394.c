@@ -42,7 +42,7 @@ static inline void drawSceneObject(Scene *scene, SceneObject *object, s32 view)
     }
 }
 
-void func_80083394(Scene *scene)
+void sceneSweepVisibleBounds(Scene *scene)
 {
     s32 positions[4][2];
     s32 state[4] = {0, 0, 0, 0};
@@ -229,7 +229,7 @@ static inline void submitLevelObject(Scene *level, SceneObject *obj, s32 view)
         break;
     }
 }
-void func_80083F04(Scene *level)
+void sceneDispatchViewZones(Scene *level)
 {
     s32 view[4][2];
     s32 modes[4];
@@ -267,7 +267,7 @@ void func_80083F04(Scene *level)
             if (modes[i] == 0) {
                 zoneFlags = obj->mode;
                 if ((zoneFlags & 0x80) && ((obj->flags >> (i + 4)) & 1)) {
-                    func_800953AC(group->rectangle[0], group->rectangle[1], group->rectangle[2], group->rectangle[3], zoneFlags & ~0x80,
+                    sceneDrawRectEdgesForView(group->rectangle[0], group->rectangle[1], group->rectangle[2], group->rectangle[3], zoneFlags & ~0x80,
                                                   group->object, i);
                 }
             } else {
@@ -277,7 +277,7 @@ void func_80083F04(Scene *level)
                 }
                 zoneFlags &= ~0x80;
                 if (zoneFlags >= 2 && ((obj->flags >> (i + 4)) & 1)) {
-                    func_800953AC(group->rectangle[0], group->rectangle[1], group->rectangle[2], group->rectangle[3], zoneFlags, group->object,
+                    sceneDrawRectEdgesForView(group->rectangle[0], group->rectangle[1], group->rectangle[2], group->rectangle[3], zoneFlags, group->object,
                                                   i);
                 }
             }
@@ -370,7 +370,7 @@ loop_3:
             }
             var_a0 += 1;
             if (var_v0 != 0) {
-                if (func_800942A8(arg5, arg6, temp_a2) == 0) {
+                if (sceneViewQuadIsCulled(arg5, arg6, temp_a2) == 0) {
                     func_800824E4(arg0, arg1, arg2, 0, arg3, arg4, var_s0);
                     var_s0 += 1;
                 } else {
@@ -413,7 +413,7 @@ s32 sceneQuadVisibleMask(Scene *scene, f32 (*quad)[2])
         view = &scene->views[i];
         for (; j < 4; j++) {
             if (withinRadius(quad[j][0], quad[j][1], view->z, view->x)) {
-                if (func_800942A8(quad, 4, view) == 0) mask |= 1 << i;
+                if (sceneViewQuadIsCulled(quad, 4, view) == 0) mask |= 1 << i;
                 break;
             }
         }
@@ -524,7 +524,7 @@ void sceneDrawModelIfSphereVisible(Scene *scene, s32 model, void *matrix, void *
     }
 }
 
-void func_80084DF4(s32 scene, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, void *point, f32 radius) {
+void sceneQueueDrawForVisibleViews(s32 scene, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, void *point, f32 radius) {
     u8 mask = 0;
     s32 count = gameModeGet();
     s32 i;

@@ -48,7 +48,7 @@ void func_800D3E28(s32 tick, s32 kind, s32 points, s32 bonus, s32 level, s32 tim
         menuSetListBounds(points, bonus);
     }
     phase = rangeTableFind(tick, points, bonus, &exact, &offset);
-    func_800D3B2C(level, points + bonus - 1, time, mode);
+    menuDrawTitledValue(level, points + bonus - 1, time, mode);
     if (phase < 2) {
         return;
     }
@@ -478,7 +478,7 @@ loop_15:
                 } while (var_s2 < D_80135034[*var_s5]);
             }
             var_s1_2 = 0x58;
-            func_8010698C((Unknown800AB128 **) &D_803276D4);
+            gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
             tableSelectIndex(1);
             textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
             temp_s3_2 = sp4C + var_fp + 0x23;
@@ -594,7 +594,7 @@ loop_15:
         temp_v0_12->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
         D_803276D4 = temp_v0_12 + 6;
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x51, 0xCD, 9, 9, 0, 0, temp_f20_2, temp_f20_2);
-        func_8010698C((Unknown800AB128 **) &D_803276D4);
+        gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         tableSelectIndex(3);
         textSetPosition(0x6B, 0x3C);
@@ -693,7 +693,7 @@ static inline u8 findSlot(s32 player, s32 n) {
     }
     return i;
 }
-void func_800D6274(s32 player, s32 n, u32 value) {
+void menuAssignSlotValueSwap(s32 player, s32 n, u32 value) {
     s32 ok = 1;
     u8 slot = findSlot(player, n);
     s32 other = -1;
@@ -762,7 +762,7 @@ s32 func_800D64CC(void) {
         if (*cursor < D_80135034[D_803283B8[player]]) {
             pressed = controllerReadRaw(player)->pressed & 0xE03F;
             if (pressed) {
-                func_800D6274(player, *cursor, pressed & (0U - pressed));
+                menuAssignSlotValueSwap(player, *cursor, pressed & (0U - pressed));
                 if (player == 0) {
                     D_8012579D = 1;
                 }
@@ -831,7 +831,7 @@ void menuSelectionReset(void) {
 
 
 
-void func_800D6908(void)
+void menuSetupPlayerSlotsA(void)
 {
     u32 size = D_B03D6940 - D_B03D16D0;
     s32 *option = D_80328400;
@@ -859,7 +859,7 @@ void func_800D6908(void)
     D_803283C0 = menuCountDistinctSlots();
 }
 
-void func_800D6A54(void) {
+void menuSetupPlayerSlotsB(void) {
     u32 size = D_B03D6940 - D_B03D16D0;
     s32 i;
 
@@ -1196,7 +1196,7 @@ loop_2:
     var_fp_2 = 0;
     D_803276D4 = temp_t0_4 + 7;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0xC))] + 0x200, 2, 1, 0x71, 0x3F, 0x20, 0x20, 0xA0, 0x80, 0x71, 0x3F, 0, 0, temp_f20_2, temp_f20_2);
-    func_8010698C((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
     tableSelectIndex(3);
     do {
         local.sp4F = 0xFF;
@@ -1306,7 +1306,7 @@ block_14:
     (*(u8 **)((u8 *)(temp_v0_9) + 0x1C)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x24))];
     D_803276D4 = temp_v0_9 + 9;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x24))] + 0x200, 2, 1, 0xD4, 0x1B, 0x20, 0x20, 0x36, 0x18, 0xD4, 0x1B, 0, 0, temp_f20_3, temp_f20_3);
-    func_8010698C((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     tableSelectIndex(3);
     textSetPosition(0x31, 0xCE);
@@ -1455,7 +1455,7 @@ block_14:
         temp_v0_18->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
         D_803276D4 = temp_v0_18 + 6;
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x60, 0xA5, 9, 9, 0, 0, temp_f20_3, temp_f20_3);
-        func_8010698C((Unknown800AB128 **) &D_803276D4);
+        gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         tableSelectIndex(3);
         textSetPosition(0x73, 0x52);
@@ -1519,14 +1519,14 @@ static inline void drawMenuFrame(s32 (*draw)(s32))
     func_8007D998();
 }
 
-s32 func_800D89F4(void) {
+s32 menuRunPlayerSelect(void) {
     u8 result = 0;
     s32 i;
 
     if (D_80134E58 == D_801352A4) {
-        func_800D6908();
+        menuSetupPlayerSlotsA();
     } else {
-        func_800D6A54();
+        menuSetupPlayerSlotsB();
     }
     D_801352A4 = D_80134E58;
     while (!result) {

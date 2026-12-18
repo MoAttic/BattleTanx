@@ -61,8 +61,8 @@ void effectModelDrawTilted(ModelEffect *effect) {
             angle = effect->heading - effect->angle;
         }
         targetSetRotationBasis(matrix, effect->x, height, effect->z, (u16)angle);
-        func_800A8580(matrix, rotated, effect->tilt);
-        func_800A841C(rotated, model.transform, effect->heading);
+        matrixRotateXByAngle(matrix, rotated, effect->tilt);
+        matrixRotateYByAngle(rotated, model.transform, effect->heading);
         sceneDrawModelIfVisible((s32)sceneGet(), effect->model, (s32)model.transform, 3, 0, &effect->z);
     }
 }
@@ -316,7 +316,7 @@ void func_800EFAD8(void *arg0, void *arg1, void *arg2, s32 *arg3) {
         }
         temp_s3 = sceneGet();
         func_80085B4C(7, (*(f32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0xC)));
-        func_8008B89C(arg0);
+        effectMoveToFreeList(arg0);
         if ((*(u8 *)((u8 *)(arg0) + 0x2D)) & 1) {
             local.sp24 = 0;
             local.sp20 = (*(f32 *)((u8 *)(arg0) + 0x10));
@@ -364,7 +364,7 @@ void effectReportValuesEFCA8(Unknown800EFCA8 *effect, s32 arg1, s32 arg2, Unknow
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 
-void func_800EFCD0(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos) {
+void effectHitFaceSource(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos) {
     Unknown800EFCD0Part2 *session;
     f32 dz;
     f32 dx;
@@ -373,7 +373,7 @@ void func_800EFCD0(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos)
         return;
     }
     session = sceneGet();
-    func_8008B89C(effect);
+    effectMoveToFreeList(effect);
     effect->value18 = 1;
     dz = pos->value04 - effect->value10;
     dx = pos->value00 - effect->value0C;
@@ -392,7 +392,7 @@ void func_800EFCD0(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos)
         effect->value1C = -1;
     }
 }
-void func_800EFE4C(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos) {
+void effectHitFaceSourceAlt(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos) {
     Unknown800EFCD0Part2 *session;
     f32 dz;
     f32 dx;
@@ -401,7 +401,7 @@ void func_800EFE4C(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos)
         return;
     }
     session = sceneGet();
-    func_8008B89C(effect);
+    effectMoveToFreeList(effect);
     effect->value18 = 1;
     dz = pos->value04 - effect->value10;
     dx = pos->value00 - effect->value0C;
@@ -450,7 +450,7 @@ void func_800EFFC8(SceneMarker *marker, s32 sender, u32 event, f32 *point, s32 *
     case 3:
         if (!marker->active) {
             scene = sceneGet();
-            func_8008B89C(marker);
+            effectMoveToFreeList(marker);
             marker->active = 1;
             dx = point[1] - marker->x;
             dz = point[0] - marker->z;
@@ -468,7 +468,7 @@ void func_800EFFC8(SceneMarker *marker, s32 sender, u32 event, f32 *point, s32 *
         }
         break;
     case 7:
-        func_800EFE4C(marker, sender, point);
+        effectHitFaceSourceAlt(marker, sender, point);
         break;
     }
 }

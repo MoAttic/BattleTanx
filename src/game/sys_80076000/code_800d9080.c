@@ -14,7 +14,7 @@ void screenLoadImage9(void) {
     temp_s0 = &D_auto_B03EA970 - &D_auto_B03DFD10;
     cartDmaRead(&D_auto_B03DFD10, D_803DA800, temp_s0);
     func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
-    func_801053B0(1U);
+    fontInitTable(1U);
     if (D_80134E5C == 0) {
         D_80328410 = 0x1C;
         return;
@@ -295,7 +295,7 @@ loop_2:
             } while (var_s2_2 < D_80328410);
         }
     }
-    func_8010698C((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
     textSetColor(0xFF, 0xAA, 0, 0xFF);
     tableSelectIndex(3);
     textSetPosition(0xDF, 0x87);
@@ -361,7 +361,7 @@ block_26:
             var_s0_3 += 2;
         } while (var_s2_3 < D_80328410);
     }
-    func_8010698C((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     tableSelectIndex(3);
     textSetPosition(0x31, 0xCE);
@@ -455,7 +455,7 @@ block_26:
         temp_v0_15->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
         D_803276D4 = temp_v0_15 + 6;
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x54, 0x92, 9, 9, 0, 0, temp_f20_4, temp_f20_4);
-        func_8010698C((Unknown800AB128 **) &D_803276D4);
+        gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         tableSelectIndex(3);
         textSetPosition(0x67, 0x56);
@@ -513,7 +513,7 @@ s32 func_800DA9B4(void) {
     temp_s0 = &D_auto_B03EA970 - &D_auto_B03DFD10;
     cartDmaRead(&D_auto_B03DFD10, D_803DA800, temp_s0);
     func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
-    func_801053B0(1U);
+    fontInitTable(1U);
     if (D_80134E5C == 0) {
         D_80328410 = 0x1C;
         var_v0_2 = 0 & 0xFF;
@@ -657,7 +657,7 @@ void screenLoadImage6(void)
 
     cartDmaRead((u32)D_B04AC150, D_803DA800, size);
     func_800F4F60(size, D_803DA800, 0x25800, D_803275F4);
-    func_801053B0(1);
+    fontInitTable(1);
 }
 
 #ifdef NON_MATCHING
@@ -917,7 +917,7 @@ void func_800DAE30(s32 index) {
     temp_v0_11->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x1C))];
     D_803276D4 = temp_v0_11 + 6;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x1C))] + 0x200, 2, 1, 0xF6, 5, 0x20, 0x20, D_auto_803275F8 + 0x25, 0x8A, 0xF6, 5, 0, 0, temp_f20, temp_f20);
-    func_8010698C((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
     tableSelectIndex(2);
     textSetScale(temp_f20, temp_f20);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
@@ -1129,7 +1129,7 @@ block_20:
         temp_v0_18->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
         D_803276D4 = temp_v0_18 + 6;
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x54, 0xA1, 9, 9, 0, 0, temp_f20_2, temp_f20_2);
-        func_8010698C((Unknown800AB128 **) &D_803276D4);
+        gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         tableSelectIndex(3);
         textSetPosition(0x67, 0x56);
@@ -1185,13 +1185,13 @@ s32 screenRunLoop(void) {
 
     size = loadRomSpan(D_B04AC150, D_B04AD7E0, D_803DA800);
     func_800F4F60(size, D_803DA800, 0x25800, D_803275F4);
-    func_801053B0(1);
+    fontInitTable(1);
     do {
         Gfx *cmd;
 
         flag802E17D0Set();
         flag802E17D0WaitClear();
-        done = func_800DCCC0();
+        done = menuHandleCodeEntryInput();
         frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
         func_800DAE30(D_803276D8);
@@ -1219,7 +1219,7 @@ void func_800DCA7C(void) {
     s32 level, stage, score, lives, mode, i, j;
     PasswordProgress *progress;
 
-    if (func_800DD544(D_80328430, &level, &stage, &score, &lives, &mode)) {
+    if (passwordDecodeFields(D_80328430, &level, &stage, &score, &lives, &mode)) {
         D_8032843A = 1;
         D_80328440 = 14;
         progress = D_80134E78;
@@ -1265,7 +1265,7 @@ INCLUDE_ASM("span_1000", func_800DCA7C);
 #endif
 #include "game/sys_80076000.h"
 #include "span_1000/code_800abfd0.h"
-s32 func_800DCCC0(void) {
+s32 menuHandleCodeEntryInput(void) {
     s32 count = 0;
     s32 buttons;
     s32 delta;
@@ -1377,7 +1377,7 @@ s32 func_800DCCC0(void) {
 #include "game/sys_80076000.h"
 
 
-void func_800DCFCC(u32 arg0, u8 *arg1) {
+void passwordEncode(u32 arg0, u8 *arg1) {
     u32 key = arg0 ^ 0xEFF8DF2B;
     u32 check;
 
@@ -1395,7 +1395,7 @@ void func_800DCFCC(u32 arg0, u8 *arg1) {
     arg1[10] = 0;
 }
 
-s32 func_800DD0DC(u8 *password, s32 *outValue) {
+s32 passwordDecode(u8 *password, s32 *outValue) {
     s32 value = 0, check = 0;
     s32 i, digit, found;
 
@@ -1504,7 +1504,7 @@ void func_800DD310(s32 level, s32 score, s32 time, s32 mode, s32 flags, char *ou
     }
     packed = ((u32)mode << 28) + ((u32)flags << 26) + ((u32)(time / 1000) << 11)
            + ((u32)score << 5) + level;
-    func_800DCFCC(bitsXorStrideTable(packed), (u8 *)out);
+    passwordEncode(bitsXorStrideTable(packed), (u8 *)out);
 }
 #else
 INCLUDE_ASM("span_1000", func_800DD310);
@@ -1572,7 +1572,7 @@ static inline u32 unpropagateBitStrideTable(u32 value)
     }
     return value;
 }
-s32 func_800DD544(unsigned char *code, s32 *level, s32 *stage, s32 *score, s32 *lives, s32 *mode) {
+s32 passwordDecodeFields(unsigned char *code, s32 *level, s32 *stage, s32 *score, s32 *lives, s32 *mode) {
     u32 value;
     s32 n;
 

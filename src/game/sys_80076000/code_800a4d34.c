@@ -513,7 +513,7 @@ static inline void showEntityMessage(PlayerRecord *entity, char *text0, char *te
         formatString(entity->messageLine1, D_80072DE8, text1);
     }
 }
-void func_800A5B6C(u16 index, s32 delta) {
+void playerAdjustTeamCounter(u16 index, s32 delta) {
     char line0[0x20];
     char line1[0x20];
     PlayerRecord *entity;

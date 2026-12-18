@@ -13,7 +13,7 @@ s32 func_800A31C0(PlayerRecord *, s16 *);
 s32 func_800E4DF8();
 s32 gameModeIsActive();
 s32 scoreSplitGet(s32);
-s32 func_8010D850();
+s32 playerDecayVelocityScale();
 #include "game/display_state.h"
 
 void func_800A5FF0(void *arg0) {
@@ -297,7 +297,7 @@ block_56:
                 var_s6 += 4;
             } while (var_s0_2 < (*(s32 *)((u8 *)(arg0) + 0x1D0)));
         }
-        func_8010D850();
+        playerDecayVelocityScale();
         if (D_80135834 != 0) {
             func_800E4DF8();
         }

@@ -11,7 +11,7 @@
 #include "sdk/audio_heap_allocate.h"
 ALMicroTime func_8011AB7C(void *);
 
-void func_8011B314(ALSeqPlayer *player, AlSeqpConfig *config) {
+void seqPlayerInit(ALSeqPlayer *player, AlSeqpConfig *config) {
     AlEvent event;
     AlHeap *heap = config->heap;
     AlVoiceState *voices;

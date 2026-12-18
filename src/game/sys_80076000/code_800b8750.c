@@ -41,7 +41,7 @@ void noopStub800B87F4(void) {
     s32 unused[4];
 }
 
-void func_800B8804(Gfx **list) {
+void introScreenOverlayDraw(Gfx **list) {
     Gfx *gfx;
     u64 now;
     u64 t;
@@ -71,7 +71,7 @@ void func_800B8804(Gfx **list) {
         }
         D_80327B28 = (osGetTime() * 1000000 / D_80145DA0) - D_803277A0;
         D_80327B30 = (f32)D_80327B28 / 66666.0f;
-        func_8010698C(&gfx);
+        gfxSetTextRenderState(&gfx);
         textSetColor(200, 200, 200, 255);
         textSetPosition(34, 150);
         switch (D_803277DC) {
@@ -88,7 +88,7 @@ void func_800B8804(Gfx **list) {
                 D_80327B34 = -1;
             }
             D_80327B30 = (D_80327B30 > 0) ? D_80327B30 : 1;
-            func_80105C68(&gfx, D_801324CC, 2, 12, D_80327B30);
+            textDrawLinesLeft(&gfx, D_801324CC, 2, 12, D_80327B30);
             break;
         case 1:
             n = D_803277D4;
@@ -103,7 +103,7 @@ void func_800B8804(Gfx **list) {
                 D_80327B34 = -1;
             }
             D_80327B30 = (D_80327B30 > 0) ? D_80327B30 : 1;
-            func_80105C68(&gfx, D_8013250C, 5, 12, D_80327B30);
+            textDrawLinesLeft(&gfx, D_8013250C, 5, 12, D_80327B30);
             break;
         case 2:
             n = D_803277D8;
@@ -119,7 +119,7 @@ void func_800B8804(Gfx **list) {
                 soundStopSlot(D_80327B34);
                 D_80327B34 = -1;
             }
-            func_80105C68(&gfx, D_8013259C, 5, 12, D_80327B30);
+            textDrawLinesLeft(&gfx, D_8013259C, 5, 12, D_80327B30);
             break;
         }
         break;
@@ -139,7 +139,7 @@ void func_800B8804(Gfx **list) {
         }
         D_80327B28 = (osGetTime() * 1000000 / D_80145DA0) - D_803278C0;
         D_80327B30 = (f32)D_80327B28 / 66666.0f;
-        func_8010698C(&gfx);
+        gfxSetTextRenderState(&gfx);
         textSetPosition(34, 150);
         switch (D_803278D8) {
         case 0:
@@ -155,7 +155,7 @@ void func_800B8804(Gfx **list) {
                 D_80327B34 = -1;
             }
             D_80327B30 = (D_80327B30 > 0) ? D_80327B30 : 1;
-            func_80105C68(&gfx, D_80132AC8, 2, 12, D_80327B30);
+            textDrawLinesLeft(&gfx, D_80132AC8, 2, 12, D_80327B30);
             break;
         case 1:
             n = D_803278CC;
@@ -170,7 +170,7 @@ void func_800B8804(Gfx **list) {
                 D_80327B34 = -1;
             }
             D_80327B30 = (D_80327B30 > 0) ? D_80327B30 : 1;
-            func_80105C68(&gfx, D_80132B04, 5, 12, D_80327B30);
+            textDrawLinesLeft(&gfx, D_80132B04, 5, 12, D_80327B30);
             break;
         case 2:
             n = D_803278D0;
@@ -185,7 +185,7 @@ void func_800B8804(Gfx **list) {
                 D_80327B34 = -1;
             }
             D_80327B30 = (D_80327B30 > 0) ? D_80327B30 : 1;
-            func_80105C68(&gfx, D_80132BB0, 4, 12, D_80327B30);
+            textDrawLinesLeft(&gfx, D_80132BB0, 4, 12, D_80327B30);
             break;
         case 3:
             n = D_803278D4;
@@ -201,7 +201,7 @@ void func_800B8804(Gfx **list) {
                 soundStopSlot(D_80327B34);
                 D_80327B34 = -1;
             }
-            func_80105C68(&gfx, D_80132C30, 4, 12, D_80327B30);
+            textDrawLinesLeft(&gfx, D_80132C30, 4, 12, D_80327B30);
             break;
         }
         break;
@@ -220,7 +220,7 @@ void func_800B8804(Gfx **list) {
             D_80327A54 = 0;
         }
         now = (osGetTime() * 1000000 / D_80145DA0);
-        func_8010698C(&gfx);
+        gfxSetTextRenderState(&gfx);
         textSetPosition(34, 150);
         if (now < D_80327A30) {
             if (now <= D_80327A40) {
@@ -244,7 +244,7 @@ void func_800B8804(Gfx **list) {
                 D_80327B24 = 1;
                 D_80327A38 = 6000000;
             }
-            func_80105D90(&gfx, D_801327EC, 2, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_801327EC, 2, 12, 0, 320);
             break;
         case 1:
             if (now > D_80327A30) {
@@ -252,7 +252,7 @@ void func_800B8804(Gfx **list) {
                 D_80327B24 = 1;
                 D_80327A38 = 7000000;
             }
-            func_80105D90(&gfx, D_8013281C, 2, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_8013281C, 2, 12, 0, 320);
             break;
         case 2:
             if (now > D_80327A30) {
@@ -260,7 +260,7 @@ void func_800B8804(Gfx **list) {
                 D_80327B24 = 1;
                 D_80327A38 = 10000000;
             }
-            func_80105D90(&gfx, D_8013285C, 4, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_8013285C, 4, 12, 0, 320);
             break;
         case 3:
             if (now > D_80327A30) {
@@ -268,13 +268,13 @@ void func_800B8804(Gfx **list) {
                 D_80327B24 = 1;
                 D_80327A38 = 7000000;
             }
-            func_80105D90(&gfx, D_801328D8, 5, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_801328D8, 5, 12, 0, 320);
             break;
         case 4:
             if (now > D_80327A30) {
                 D_80327A50 = 5;
             }
-            func_80105D90(&gfx, D_8013297C, 1, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_8013297C, 1, 12, 0, 320);
             break;
         }
         break;

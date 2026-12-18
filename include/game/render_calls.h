@@ -17,16 +17,16 @@ s32 angleFromRadiansShifted(f32 radians);
 void func_800F4794(s32 arg0);
 
 /* code_8010527c */
-void func_80105290(void **gfxp);
+void creditsDrawScroll(void **gfxp);
 
 /* code_80105d90 */
 void func_80105F24(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
 
 /* code_8010cb60 */
-s32 func_8010D480(void *arg0, s32 arg1, f32 arg2, f32 arg3, u16 arg4, u8 arg5);
+s32 effectSpawnKind1C(void *arg0, s32 arg1, f32 arg2, f32 arg3, u16 arg4, u8 arg5);
 
 /* code_8010d850 */
-void func_8010D850(void);
+void playerDecayVelocityScale(void);
 void counter803C4D70Clear(void);
 
 #endif

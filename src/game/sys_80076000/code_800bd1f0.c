@@ -32,7 +32,7 @@ s32 func_800BD20C(void) {
     temp_s0 = (u32)&D_auto_B056FDB0 - (u32)&D_auto_B0554D00;
     cartDmaRead(&D_auto_B0554D00, D_803DA800, temp_s0);
     func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
-    func_801053B0(1U);
+    fontInitTable(1U);
     D_80327D2D = 0;
     D_80327D2C = 0;
     if (D_80327C30 != 1) {
@@ -160,7 +160,7 @@ void func_800BD994(void) {
     temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x10)) + D_803275F4);
     D_803276D4 = temp_v0_3 + 7;
     func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x10)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
-    func_8010698C(&D_803276D4);
+    gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     textSetPosition(0, 0x96);
     switch (D_auto_80327CA8) {
@@ -168,7 +168,7 @@ void func_800BD994(void) {
         var_a1 = &D_80133620;
         var_a2 = 2;
 block_12:
-        func_80105D90(&D_803276D4, var_a1, var_a2, 0xC, 0, 0x140);
+        textDrawLinesCentered(&D_803276D4, var_a1, var_a2, 0xC, 0, 0x140);
         break;
     case 1:
         var_a1 = &D_auto_8013365C;
@@ -252,7 +252,7 @@ void func_800BDEF8(void) {
     temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x1C)) + D_803275F4);
     D_803276D4 = temp_v0_3 + 7;
     func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x1C)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
-    func_8010698C(&D_803276D4);
+    gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     textSetPosition(0, 0x96);
     switch (D_auto_80327CE8) {
@@ -260,7 +260,7 @@ void func_800BDEF8(void) {
         var_a1 = &D_801336F0;
         var_a2 = 5;
 block_12:
-        func_80105D90(&D_803276D4, var_a1, var_a2, 0xC, 0, 0x140);
+        textDrawLinesCentered(&D_803276D4, var_a1, var_a2, 0xC, 0, 0x140);
         break;
     case 1:
         var_a1 = &D_80133778;
@@ -306,12 +306,12 @@ void func_800BE45C(void) {
         temp_t0[9].words.w1 = 0;
         temp_t0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x20)) + D_803275F4);
         func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x20)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073484, D_80073484);
-        func_8010698C(&D_803276D4);
+        gfxSetTextRenderState(&D_803276D4);
         textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
         textSetPosition(0, 0x96);
         var_a1 = &D_80133820;
 block_11:
-        func_80105D90(&D_803276D4, var_a1, 5, 0xC, 0, 0x140);
+        textDrawLinesCentered(&D_803276D4, var_a1, 5, 0xC, 0, 0x140);
         return;
     case 1:
         temp_t0[3].words.w0 = 0xFA000101;
@@ -330,7 +330,7 @@ block_11:
         temp_t0[9].words.w1 = 0;
         temp_t0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4);
         func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_auto_80073488, D_auto_80073488);
-        func_8010698C(&D_803276D4);
+        gfxSetTextRenderState(&D_803276D4);
         textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
         textSetPosition(0, 0x96);
         var_a1 = &D_801338BC;
@@ -352,7 +352,7 @@ block_11:
         temp_t0[9].words.w1 = 0;
         temp_t0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x24)) + D_803275F4);
         func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x24)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_auto_8007348C, D_auto_8007348C);
-        func_8010698C(&D_803276D4);
+        gfxSetTextRenderState(&D_803276D4);
         textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
         textSetPosition(0, 0x96);
         var_a1 = &D_80133964;
@@ -461,7 +461,7 @@ void func_800BE99C(f32 unused) {
                 if ((u8) D_80327D2D != 0) {
                     goto block_33;
                 }
-                func_8010698C((Unknown800AB128 **) &D_803276D4);
+                gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
                 textSetColor(0xC8, 0xC8, 0xC8, (s32) D_auto_80327C58);
                 textSetPosition(0, 0x46);
                 func_80105A50(&D_803276D4, &D_80073470, 0, 0x140);
@@ -668,7 +668,7 @@ INCLUDE_ASM("span_1000", func_800BE99C);
 #include "game/mapped_data.h"
 #include "shared/bt_menu_render.h"
 
-s32 func_800BFDB4(void)
+s32 warningScreenRun(void)
 {
     Gfx *dl;
     Gfx *cmd;

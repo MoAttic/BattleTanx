@@ -133,17 +133,17 @@ block_25:
             func_800AA3D0(1);
             if (obj->value0C != 0) {
                 var_f22 = D_auto_80075584;
-                func_800AACCC(0U, (u16) (*(u8 *)((u8 *)(obj) + 0x3C)), 0);
+                textureLoadTileFromTable(0U, (u16) (*(u8 *)((u8 *)(obj) + 0x3C)), 0);
                 var_a0_2 = 0;
             } else {
                 var_f22 = D_auto_80075580;
-                func_800AACCC(2U, (u16) (*(u8 *)((u8 *)(obj) + 0x3C)), 0);
+                textureLoadTileFromTable(2U, (u16) (*(u8 *)((u8 *)(obj) + 0x3C)), 0);
                 var_a0_2 = 2;
             }
-            func_800AACCC(var_a0_2, (u16) (*(u8 *)((u8 *)(obj) + 0x3D)), 1);
-            func_800AB24C(&local.sp18, var_s2, var_s3, var_f20);
+            textureLoadTileFromTable(var_a0_2, (u16) (*(u8 *)((u8 *)(obj) + 0x3D)), 1);
+            colorLerpRgba(&local.sp18, var_s2, var_s3, var_f20);
             local.sp1B = (s8) var_s1;
-            func_800AB24C(&local.sp20, var_s5, local.sp74, var_f20);
+            colorLerpRgba(&local.sp20, var_s5, local.sp74, var_f20);
             var_s3_2 = 0;
             local.sp23 = (s8) (*(u16 *)((u8 *)(obj) + 0x40));
             frameSetOverlayEnvColor(&local.sp18);
@@ -252,16 +252,16 @@ void func_8010C450(void *obj) {
     void *temp_v0_9;
 
     func_800AA3D0(1);
-    func_800AACCC(2U, (u16) (*(u8 *)((u8 *)(obj) + 0x3C)), 0);
-    func_800AACCC(2U, (u16) (*(u8 *)((u8 *)(obj) + 0x3D)), 1);
+    textureLoadTileFromTable(2U, (u16) (*(u8 *)((u8 *)(obj) + 0x3C)), 0);
+    textureLoadTileFromTable(2U, (u16) (*(u8 *)((u8 *)(obj) + 0x3D)), 1);
     gfxAppendSlotMatrixList1(2);
     var_s5 = 0;
     temp_a0 = (*(u8 *)((u8 *)(obj) + 0x3E));
     temp_f20 = D_80075588;
     local.sp5C = gameModeGet();
-    func_800AB24C(&local.sp48, &D_80142CB0, &D_auto_80142CB4, (f32) ((temp_a0 ^ ((s32) (temp_a0 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
+    colorLerpRgba(&local.sp48, &D_80142CB0, &D_auto_80142CB4, (f32) ((temp_a0 ^ ((s32) (temp_a0 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
     temp_a0_2 = (*(u8 *)((u8 *)(obj) + 0x3F));
-    func_800AB24C(&local.sp50, &D_auto_80142CB8, &D_auto_80142CBC, (f32) ((temp_a0_2 ^ ((s32) (temp_a0_2 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
+    colorLerpRgba(&local.sp50, &D_auto_80142CB8, &D_auto_80142CBC, (f32) ((temp_a0_2 ^ ((s32) (temp_a0_2 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
     local.sp53 = (s8) (*(u16 *)((u8 *)(obj) + 0x40));
     frameSetOverlayEnvColor(&local.sp48);
     frameOverlaySetPrimColor(&local.sp50);
@@ -285,7 +285,7 @@ void func_8010C450(void *obj) {
                 planePointFromBasis(temp_s3, temp_s2, temp_f24, temp_f20_2, (f32 (*)[3]) &local.sp24[0]);
                 planePointFromBasis(temp_s3, temp_s2, temp_f24, temp_f26, (f32 (*)[3]) &local.sp30[0]);
                 planePointFromBasis(temp_s3, temp_s2, temp_f22, temp_f26, (f32 (*)[3]) &local.sp3C[0]);
-                func_8010C9E8((s32) obj, (f32 (*)[3]) &local.sp18[0]);
+                frameEmitQuad((s32) obj, (f32 (*)[3]) &local.sp18[0]);
                 break;
             default:
                 var_s0 = 0;
@@ -312,7 +312,7 @@ void func_8010C450(void *obj) {
                         local.sp3C[1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_5) + 4)));
                         var_s0 += 1;
                         local.sp3C[2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_5) + 8)));
-                        func_8010C9E8((s32) obj, (f32 (*)[3]) &local.sp18[0]);
+                        frameEmitQuad((s32) obj, (f32 (*)[3]) &local.sp18[0]);
                         var_a0 = var_s0 * 0x10;
                     } while (var_s0 < 4);
                 }
@@ -339,7 +339,7 @@ void func_8010C450(void *obj) {
                     local.sp3C[1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_9) + 4)));
                     var_s0_2 += 1;
                     local.sp3C[2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_9) + 8)));
-                    func_8010C9E8((s32) obj, (f32 (*)[3]) &local.sp18[0]);
+                    frameEmitQuad((s32) obj, (f32 (*)[3]) &local.sp18[0]);
                     var_a0_2 = var_s0_2 * 0x10;
                 } while (var_s0_2 < 3);
                 break;
@@ -356,7 +356,7 @@ INCLUDE_ASM("span_1000", func_8010C450);
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800a9fc4.h"
 
-void func_8010C9E8(s32 unused, f32 (*v)[3]) {
+void frameEmitQuad(s32 unused, f32 (*v)[3]) {
     f32 one = D_8007558C;
     D_80142CC0 += 0x64;
     frameBeginVertexBatch();

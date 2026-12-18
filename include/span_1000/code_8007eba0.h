@@ -4,8 +4,8 @@
 #pragma once
 
 void func_8008228C();
-void func_80083394(Scene *scene);
-void func_80083F04(Scene *scene);
+void sceneSweepVisibleBounds(Scene *scene);
+void sceneDispatchViewZones(Scene *scene);
 #include "shared/bt_player.h"
 
 extern u8 D_801257F5;

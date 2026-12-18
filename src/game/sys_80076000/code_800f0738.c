@@ -19,9 +19,9 @@ static inline void releaseGate(EffectKind21 *effect)
 {
     SceneObject *object = &sceneGet()->objects[effect->slot];
     if ((object->flags & 15) == 15) object->flags &= 240;
-    func_8008B89C(effect);
+    effectMoveToFreeList(effect);
 }
-void func_800F0738(EffectKind21 *effect, void *sender, void *input, void *output)
+void effectGateHandleEvent(EffectKind21 *effect, void *sender, void *input, void *output)
 {
     struct QueryResult *message = sender;
     s32 *result = output;
@@ -86,7 +86,7 @@ void effectReportObjectPosition(void *arg0, s32 unused1, s32 unused2, void *arg3
         (*(f32 *)((u8 *)(arg3) + 4)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x48));
     }
 }
-void func_800F09D0(EffectKind21 *effect, void *sender, void *input, void *output) {
+void effectGateHandleHitA(EffectKind21 *effect, void *sender, void *input, void *output) {
     SceneObject *object;
     f32 *point = input;
     f32 dx, dz;
@@ -108,7 +108,7 @@ void func_800F09D0(EffectKind21 *effect, void *sender, void *input, void *output
     }
     releaseGate(effect);
 }
-void func_800F0B60(EffectKind21 *effect, void *sender, void *input) {
+void effectGateHandleHitB(EffectKind21 *effect, void *sender, void *input) {
     SceneObject *object;
     f32 *point = input;
     f32 dx, dz;
@@ -138,7 +138,7 @@ void effectKind21Report(EffectKind21 *effect, void *sender, u32 message, void *i
     SceneObject *object;
     switch (message) {
     case 0:
-        func_800F0738(effect, sender, input, report);
+        effectGateHandleEvent(effect, sender, input, report);
         return;
     case 2:
         if (!(effect->flags & 4)) {
@@ -149,10 +149,10 @@ void effectKind21Report(EffectKind21 *effect, void *sender, u32 message, void *i
         }
         return;
     case 3:
-        func_800F09D0(effect, 0, input, 0);
+        effectGateHandleHitA(effect, 0, input, 0);
         return;
     case 7:
-        func_800F0B60(effect, sender, input);
+        effectGateHandleHitB(effect, sender, input);
         break;
     }
 }
@@ -191,7 +191,7 @@ void func_800F0E4C(BeamSegment *effect) {
     Scene *scene;
 
     matrix.m[2][2] = effect->length;
-    func_800A841C(matrix.m, rotated.m, effect->angle);
+    matrixRotateYByAngle(matrix.m, rotated.m, effect->angle);
     rotated.m[3][0] = effect->position.x;
     rotated.m[3][1] = effect->position.y;
     rotated.m[3][2] = effect->position.z;
@@ -545,7 +545,7 @@ void effectSpawnSparkBurst(f32 *origin, u8 byte0, u8 byte1, u8 byte2) {
     }
 }
 
-void func_800F1CA0(void *arg0, s32 *result) {
+void effectUpdateSparkDrift(void *arg0, s32 *result) {
     Unknown800F1DC4Part1 *effect = arg0;
     Unknown800F1DC4 position;
     f32 offset;
@@ -578,7 +578,7 @@ s32 effectSpawnKind24(Unknown800F1DC4 *a, Unknown800F1DC4 *b, s32 arg2, s32 arg3
 }
 #include "shared/bt_span_1000_code_800f29f0.h"
 
-void func_800F1E74(Unknown800F1DC4 *origin) {
+void effectSpawnColorSparks(Unknown800F1DC4 *origin) {
     Unknown800F1DC4 velocity;
     Unknown800F1E74 *effect;
     f64 scale;

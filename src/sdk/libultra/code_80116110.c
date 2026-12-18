@@ -1,6 +1,6 @@
 #include "sdk/pak_directory.h"
 
-s32 func_80116110(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension) {
+s32 pakDeleteFile(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension) {
     s32 index, i, result;
     u16 inode[128];
     PakEntry entry;
@@ -24,7 +24,7 @@ s32 func_80116110(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension) {
             return result;
         }
     }
-    result = func_80118410(pak, company, game, name, extension, &index);
+    result = pakFindEntry(pak, company, game, name, extension, &index);
     if (result) {
         return result;
     }
@@ -42,7 +42,7 @@ s32 func_80116110(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension) {
         if (result) {
             return result;
         }
-        result = func_801163F0(pak, inode, page, &sum, bank, &link.value, 1);
+        result = pakReleaseInodeChain(pak, inode, page, &sum, bank, &link.value, 1);
         if (result) {
             return result;
         }
@@ -74,7 +74,7 @@ s32 func_80116110(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension) {
     return result;
 }
 
-s32 func_801163F0(OSPfs *pak, u16 *inode, u8 page, u16 *sum, u8 bank, u16 *next, s32 release) {
+s32 pakReleaseInodeChain(OSPfs *pak, u16 *inode, u8 page, u16 *sum, u8 bank, u16 *next, s32 release) {
     PakPage link;
     PakPage previous;
     s32 result = 0;

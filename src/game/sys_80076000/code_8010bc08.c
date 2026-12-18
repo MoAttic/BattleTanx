@@ -9,7 +9,7 @@
 void noopStub8010BC08(void) {
 }
 
-s32 func_8010BC10(struct PolygonPoint a, struct PolygonPoint b, struct PolygonPoint c, struct PolygonPoint d, struct PolygonPoint *hit)
+s32 segmentIntersectPoint(struct PolygonPoint a, struct PolygonPoint b, struct PolygonPoint c, struct PolygonPoint d, struct PolygonPoint *hit)
 {
     f64 abX;
     f64 abY;

@@ -13,7 +13,7 @@
 /* Shared scale immediately before this routine's literal pool. */
 const f32 D_80073210 = 1.0f;
 
-void func_800B1520(f32 unused) {
+void introScreenDrawFrame(f32 unused) {
     char *text;
     u64 now;
     u64 delta;
@@ -109,7 +109,7 @@ block_51:
         musicSetVolume((s32) (s16) (D_80125794 << 0xC));
         return;
         } else {
-            func_8010698C(&D_803276D4);
+            gfxSetTextRenderState(&D_803276D4);
             textSetColor(0xC8, 0xC8, 0xC8, D_803276E1);
             textSetPosition(0, 0x46);
             func_80105A50(&D_803276D4, D_800731C0, 0, 0x140);
@@ -821,7 +821,7 @@ block_531:
         D_80327A28 = temp_ret_120 + 0x3D0900ULL;
         return;
         } else {
-            func_8010698C(&D_803276D4);
+            gfxSetTextRenderState(&D_803276D4);
             textSetColor(0xC8, 0xC8, 0xC8, D_803276E1);
             textSetPosition(0, 0x46);
             func_80105A50(&D_803276D4, D_800731CC, 0, 0x140);

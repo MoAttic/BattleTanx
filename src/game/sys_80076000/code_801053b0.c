@@ -9,7 +9,7 @@
 #include "game/cart_boot.h"
 
 
-void func_801053B0(u8 font)
+void fontInitTable(u8 font)
 {
     FontTable *table;
 

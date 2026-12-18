@@ -89,7 +89,7 @@ s16 func_800E3CF0(AiUnitContext *context, f32 *weights, s32 *tracking) {
 INCLUDE_ASM("span_1000", func_800E3CF0);
 #endif
 
-s16 func_800E3F90(void *context) {
+s16 teamSelectLowestPairing(void *context) {
     f32 best;
     s16 result = 255;
     void *team = *(void **)context;
@@ -200,7 +200,7 @@ void func_800E4104(s16 arg0, s32 arg1, s8 arg2) {
     } else {
         (*(s8 *)((u8 *)(temp_s1) + 0x2BB)) = 0;
         temp_s0_3 = playerGetRecord((u16) temp_v0->player);
-        func_800E28DC(temp_v0, temp_v0 + 0x4D0, NULL, &local.sp68, 0);
+        unitComputeHeadingErrors(temp_v0, temp_v0 + 0x4D0, NULL, &local.sp68, 0);
         temp_s0_3->value1A5 = local.sp68 <= 0x7FFF;
     }
     (*(s8 *)((u8 *)(temp_s1) + 0x2BD)) = 0xFF;
@@ -214,7 +214,7 @@ void func_800E4104(s16 arg0, s32 arg1, s8 arg2) {
     (*(s32 *)((u8 *)(temp_s1) + 0x2C8)) = temp_v0_2;
     (*(s32 *)((u8 *)(temp_s1) + 0x2CC)) = temp_v0_2;
     (*(s32 *)((u8 *)(temp_s1) + 0x2D0)) = 0;
-    func_800E4344(temp_v0, arg1);
+    unitSetModeFromVisibility(temp_v0, arg1);
     aiFlagAllPlayers();
 }
 #else
@@ -252,7 +252,7 @@ static inline void setUnitMode(CombatUnit *unit, u8 mode) {
     }
 }
 
-void func_800E4344(CombatUnit *unit, s32 engaged) {
+void unitSetModeFromVisibility(CombatUnit *unit, s32 engaged) {
     if (unit->visible) {
         if (engaged) {
             setUnitMode(unit, 2);
@@ -265,7 +265,7 @@ void func_800E4344(CombatUnit *unit, s32 engaged) {
 }
 
 void unitStopAndIdle(CombatUnit *unit) {
-    func_800E4344(unit, 0);
+    unitSetModeFromVisibility(unit, 0);
     setUnitMode(unit, 0);
 }
 #include "game/sys_80076000.h"
@@ -379,7 +379,7 @@ void func_800E4660(CombatUnit *unit, void *effect, s32 unused, f32 *point) {
     } else {
         return;
     }
-    func_800E28DC(unit, point, NULL, &delta, 0);
+    unitComputeHeadingErrors(unit, point, NULL, &delta, 0);
 }
 #else
 INCLUDE_ASM("span_1000", func_800E4660);

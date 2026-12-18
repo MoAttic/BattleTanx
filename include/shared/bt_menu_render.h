@@ -10,8 +10,8 @@
 s32 soundStopSlot(s32);
 void screenTransitionSetup(s32 previous, s32 next);
 s32 func_800AC070(void);
-s32 func_800B850C(void);
-s32 func_800BFDB4(void);
+s32 introScreenRun(void);
+s32 warningScreenRun(void);
 s32 func_800C4AE0(void);
 s32 func_800C5848(void);
 s32 func_800C7D74(void);
@@ -19,7 +19,7 @@ s32 func_800CBDBC(void);
 s32 func_800CDFFC(void);
 s32 func_800D11B0(void);
 s32 func_800D6060(void);
-s32 func_800D89F4(void);
+s32 menuRunPlayerSelect(void);
 s32 func_800DA9B4(void);
 void value801416F0SetFA(void);
 void audioForwardCall80079C20(s32);
@@ -47,6 +47,6 @@ void tableSelectIndex(s32);
 void textSetPosition(int, int);
 void textSetColor(int, int, int, int);
 void func_80105A50(Gfx **, char *, int, int);
-extern void func_8010698C(Unknown800AB128 **gfxp);
+extern void gfxSetTextRenderState(Unknown800AB128 **gfxp);
 
 #endif

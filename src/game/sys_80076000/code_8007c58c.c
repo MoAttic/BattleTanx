@@ -161,7 +161,7 @@ s32 debugDumpTeamSettings(s32 arg1) {
     }
     var_v0 = 0;
     if (var_s1 > 0) {
-        formatString(sp10, &D_800711DC, func_800863F4((u32) temp_s4->unk4));
+        formatString(sp10, &D_800711DC, levelGetName((u32) temp_s4->unk4));
         cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
         if ((D_80134E58 == 1) && (D_80134E5C == 0)) {
             var_a1 = &D_800711E8;

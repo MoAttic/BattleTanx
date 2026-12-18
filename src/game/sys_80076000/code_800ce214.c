@@ -13,7 +13,7 @@
 #include "shared/bt_menu_render.h"
 #include "shared/bt_span_1000_code_8007963c.h"
 #include "span_1000/code_800abfd0.h"
-s32 func_800CE214(void)
+s32 menuHandleSettingsInput(void)
 {
     s32 buttons;
     s32 result;
@@ -103,7 +103,7 @@ void screenLoadImage8(void) {
     temp_s0 = &D_auto_B04B3280 - &D_auto_B04B1300;
     cartDmaRead(&D_auto_B04B1300, D_803DA800, temp_s0);
     func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
-    func_801053B0(1U);
+    fontInitTable(1U);
     D_80328150 = 0;
     D_80328158 = 0;
     D_80328159 = 0;
@@ -149,7 +149,7 @@ void func_800CE554(void) {
     gDPSetRenderMode(D_803276D4++, 0x504240, 0);
     tableSelectMode(mode);
     pakDrawPanel(3, left + 53, 22, 213, 29, D_auto_80073B80);
-    func_8010698C((Unknown800AB128 **)&D_803276D4);
+    gfxSetTextRenderState((Unknown800AB128 **)&D_803276D4);
     textSetColor(255, 80, 0, 255);
     tableSelectIndex(3);
     textSetScale(D_auto_80073B80, D_auto_80073B80);
@@ -709,7 +709,7 @@ block_81:
             if (temp_v0 & 0x10) {
                 temp_v0_22 = controllerPakFindFile(D_8032815C, &D_8032816C);
                 D_80328160 = temp_v0_22;
-                if ((temp_v0_22 == 0) && (temp_v0_23 = func_800A9920(D_8032815C, D_8032816C, &D_auto_80328180), D_80328160 = temp_v0_23, (temp_v0_23 == 0))) {
+                if ((temp_v0_22 == 0) && (temp_v0_23 = controllerPakWritePageVerified(D_8032815C, D_8032816C, &D_auto_80328180), D_80328160 = temp_v0_23, (temp_v0_23 == 0))) {
                     temp_v0_24 = controllerFirstConnectedIndex();
                     D_8032815C = temp_v0_24;
                     if (temp_v0_24 != 0) {
@@ -745,7 +745,7 @@ block_94:
         return var_v0;
     case 3:
         if (temp_v0 & 0x10) {
-            func_800A90E0();
+            controllerSystemRescan();
             var_v0_2 = controllerFirstConnectedIndex();
             D_8032815C = var_v0_2;
             if (var_v0_2 != 0) {
@@ -787,7 +787,7 @@ block_116:
         var_v0_3 = temp_v0 & 0x20;
         if (temp_v0 & 0x10) {
             var_s1 = 5;
-            func_800D0690();
+            controllerPakFindSaveEntry();
             if (D_80328160 == 0) {
                 var_s1 = 3;
             }
@@ -800,7 +800,7 @@ block_116:
         return var_s1;
     case 2:
         if (temp_v0 & 0x10) {
-            func_800A90E0();
+            controllerSystemRescan();
             var_v0_2 = controllerFirstConnectedIndex();
             D_8032815C = var_v0_2;
             if (var_v0_2 != 0) {
@@ -843,7 +843,7 @@ void func_800CFEB0(u8 highlight) {
         pakDrawPanel(1, x + 26, 193, 14, 12, D_80073C64);
         D_80328159--;
     }
-    func_8010698C((Unknown800AB128 **)&D_803276D4);
+    gfxSetTextRenderState((Unknown800AB128 **)&D_803276D4);
     tableSelectIndex(1);
     textSetPosition(x + 259, 141);
     textDrawString((s32 *)&D_803276D4, D_80073C48);
@@ -902,7 +902,7 @@ void saveSettingsInitDefaults(void) {
     dest->preset = *(SavedPreset *)controllerGetPreset(0);
 }
 
-s32 func_800D0690(void) {
+s32 controllerPakFindSaveEntry(void) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;
@@ -950,7 +950,7 @@ block_5:
 done:
         D_8032816C = found;
         if (found != -1) {
-            D_80328160 = func_800A9920(D_8032815C, found, &D_auto_80328180);
+            D_80328160 = controllerPakWritePageVerified(D_8032815C, found, &D_auto_80328180);
             if (!D_80328160) {
                 return 0;
             }
@@ -1017,7 +1017,7 @@ s32 func_800D0828(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 *arg5) {
         var_a2 += 4;
     } while (var_t3 != temp_a3);
     *var_a2 = *var_t3;
-    if (func_800D0690() != 0) {
+    if (controllerPakFindSaveEntry() != 0) {
         cartWaitCommandDone();
     }
     return 0;
@@ -1031,7 +1031,7 @@ INCLUDE_ASM("span_1000", func_800D0828);
 
 void cartWaitCommandDone(void) {
     cartWaitReady();
-    func_800AB690();
+    screenCallbackTablesInit();
     D_80134E75 = 3;
     do {
 
@@ -1039,7 +1039,7 @@ void cartWaitCommandDone(void) {
     cartWaitReady();
 }
 
-s32 func_800D0994(void) {
+s32 controllerPakFindSaveEntryAlt(void) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;

@@ -29,7 +29,7 @@ static inline f32 edgeLength(f32 *a, f32 *b) {
     return approxHorizontalLength(offset, &D_800744B8, &D_auto_800744BC, &D_auto_800744C0, &D_auto_800744C4);
 }
 
-void func_800E1710(f32 *from, f32 *to, f32 scale, f32 *out) {
+void edgeNormalizeScaled(f32 *from, f32 *to, f32 scale, f32 *out) {
     f32 delta[2];
     f32 length;
 
@@ -64,7 +64,7 @@ static inline struct PolygonPoint *meshVertex(u16 *index)
     }
     return &D_80135834->vertices[*index];
 }
-void func_800E18B0(u16 corner, struct PolygonPoint **start, struct PolygonPoint **end)
+void meshCornerEdgeVertices(u16 corner, struct PolygonPoint **start, struct PolygonPoint **end)
 {
     u16 first;
     u16 second;

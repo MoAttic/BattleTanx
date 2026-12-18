@@ -28,7 +28,7 @@ static inline s32 spawnEffectKind08(Vec3f *position, Vec3f *direction, s16 arg2,
     effect->velocity.z *= scale;
     return 0;
 }
-void func_8008F040(Vec3f *position, s32 count, f32 scale, s32 arg3) {
+void effectSpawnDebrisBurst(Vec3f *position, s32 count, f32 scale, s32 arg3) {
     Vec3f dir;
     f32 horizontal;
     u16 yaw;
@@ -320,7 +320,7 @@ void func_8008F6F4(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angl
             var_f20 = temp_f20_4 * angleCos(temp_s0_3) * arg10;
         }
         (*(f32 *)((u8 *)(temp_v0) + 0x2C)) = var_f20;
-        func_800A7800((f32 (*)[4]) &local.sp20[0], local.sp96, local.sp8E, local.sp86);
+        matrixFromEulerAngles16((f32 (*)[4]) &local.sp20[0], local.sp96, local.sp8E, local.sp86);
         matrixTransformPoint((f32 (*)[4]) &local.sp20[0], temp_v0 + 0x18, &local.sp10);
         (*(f32 *)((u8 *)(temp_v0) + 0xC)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0xC)) + (*(f32 *)&local.sp10));
         (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x10)) + local.sp10.y);
@@ -344,7 +344,7 @@ INCLUDE_ASM("span_1000", func_8008F6F4);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_8008FB1C(Unknown8008FB1C *d, s32 *state) {
+void effectUpdateEmber(Unknown8008FB1C *d, s32 *state) {
     u8 flags;
 
     if (d->value40 & 8) {
@@ -470,7 +470,7 @@ INCLUDE_ASM("span_1000", func_8008FD6C);
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 
-void func_800902BC(f32 *arg0, s32 count) {
+void effectSpawnSpinBurst(f32 *arg0, s32 count) {
     s32 i;
     s32 angleX;
     s32 angleY;
@@ -605,7 +605,7 @@ void effectAimAtTarget(Unknown800908F0 *entity, s32 unused, f32 *target) {
         }
     }
     entity->value1D |= 8;
-    func_8008B89C(entity);
+    effectMoveToFreeList(entity);
 }
 void effectAimAtPoint(Unknown80090A0C *mover, s32 unused, Unknown80090A0CPart1 *point) {
     f32 dy = point->value04 - (f32)mover->value0C;
@@ -621,5 +621,5 @@ void effectAimAtPoint(Unknown80090A0C *mover, s32 unused, Unknown80090A0CPart1 *
         }
         mover->value1E = heading;
     }
-    func_8008B89C(mover);
+    effectMoveToFreeList(mover);
 }

@@ -122,7 +122,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
         if (player->team == playerGetRecord(attacker)->team) {
             player->value02C++;
         } else {
-            func_800A5B6C(attacker, 1);
+            playerAdjustTeamCounter(attacker, 1);
             switch (unit->kind) {
             case 1:
                 playerAddScoreById(attacker, 500);
@@ -593,7 +593,7 @@ block_163:
                         }
                         func_80085C68(var_a0_3, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)), 0x3F99999A);
                     }
-                    func_800EED5C(arg0, 0x1D);
+                    effectSpawnProfile42Muzzle(arg0, 0x1D);
                     if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
                         (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
                     }
@@ -633,18 +633,18 @@ block_163:
                 }
                 var_a2 = var_s1 & 0xFFFF;
                 if (unitIsState2(arg0) != 0) {
-                    temp_v0_2 = func_8008DF2C((Vec3f *)&local.sp68, var_f20, var_a2,
+                    temp_v0_2 = effectSpawnKind16((Vec3f *)&local.sp68, var_f20, var_a2,
                         (*(u8 *)((u8 *)(arg0) + 4)), 40, 16, 0, NULL, NULL,
                         (*(s32 *)((u8 *)(arg0) + 0x504)), 0);
                 } else {
-                    temp_v0_2 = func_8008DF2C((Vec3f *)&local.sp68, var_f20, var_a2,
+                    temp_v0_2 = effectSpawnKind16((Vec3f *)&local.sp68, var_f20, var_a2,
                         (*(u8 *)((u8 *)(arg0) + 4)), 40, 16, 1, &temp_s0->camera.eye,
                         &temp_s0->camera.at, (*(s32 *)((u8 *)(arg0) + 0x504)),
                         ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) ? (*(s16 *)((u8 *)(arg0) + 0x496)) : 0);
                 }
                 if (temp_v0_2 != 0) {
                     func_80085B4C(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
-                    func_800EED5C(arg0, 0x1D);
+                    effectSpawnProfile42Muzzle(arg0, 0x1D);
                     if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
                         (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
                     }
@@ -847,7 +847,7 @@ loop_73:
                 }
                 local.sp11C = (*(f32 *)((u8 *)(arg0) + 0x24));
                 local.sp118 = (*(f32 *)((u8 *)(arg0) + 0x2C));
-                if (func_8010DAA0(&local.sp118, (*(u8 *)((u8 *)(arg0) + 4))) >= 0) {
+                if (effectSpawnKind1DMarker(&local.sp118, (*(u8 *)((u8 *)(arg0) + 4))) >= 0) {
                     func_80085B4C(0x19, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                     goto block_139;
                 }
@@ -1610,18 +1610,18 @@ s32 func_8009BBC0(void *self, f32 *rawInput) {
     func_80099A08(unit);
     matrixIdentity(m1);
     matrixIdentity(m2);
-    func_800A82B8((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1]));
-    func_800A8580(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0]));
-    func_800A841C(m2, m1, ANGLE_UNITS(unit->value400));
+    matrixRotateZByAngle((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1]));
+    matrixRotateXByAngle(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0]));
+    matrixRotateYByAngle(m2, m1, ANGLE_UNITS(unit->value400));
     matrixIdentity(m3);
     vec3CopyToUnk30(m3, unit->position);
     matrixMultiply4x4(m1, m3, (f32 (*)[4])&unit->matrix);
 
     matrixIdentity(m1);
     matrixIdentity(m2);
-    func_800A82B8((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1]));
-    func_800A8580(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0]));
-    func_800A841C(m2, m1, ANGLE_UNITS(unit->value3FC));
+    matrixRotateZByAngle((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1]));
+    matrixRotateXByAngle(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0]));
+    matrixRotateYByAngle(m2, m1, ANGLE_UNITS(unit->value3FC));
     matrixIdentity(m3);
     vec3CopyToUnk30(m3, unit->position);
     matrixMultiply4x4(m1, m3, (f32 (*)[4])&unit->savedMatrix);
@@ -1913,7 +1913,7 @@ s32 func_8009A354(void *self, f32 *rawInput, u8 mode) {
             blocked = 0;
             objectOut = 0;
             recordSetThree(motion, (s32)target[0], (s32)target[1], (u16)(u32)(k.heading * 182.04444444));
-            if (func_80107F14(unit->value4A4, (void *)motion, unit->value40A, (s32 *)impact, &objectOut) & 0xFF) {
+            if (spatialQueryBodyHit(unit->value4A4, (void *)motion, unit->value40A, (s32 *)impact, &objectOut) & 0xFF) {
                 blocked = 1;
                 if (attempt == 1) {
                     base = 0.0f;
@@ -1940,7 +1940,7 @@ s32 func_8009A354(void *self, f32 *rawInput, u8 mode) {
                 if (sweep[1] == 0.0f && sweep[0] == 0.0f) {
                     break;
                 }
-                blocked = func_80108B68((void *)motion, unit->value4A4, unit->value40A, sweep, &scratch, (s32)pos,
+                blocked = spatialQuerySweep((void *)motion, unit->value4A4, unit->value40A, sweep, &scratch, (s32)pos,
                                         (s32)impact, &objectOut) & 0xFF;
                 if (!blocked) {
                     break;
@@ -2132,9 +2132,9 @@ settle:
     func_80099A08(unit);
     matrixIdentity(m1);
     matrixIdentity(m2);
-    func_800A82B8((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1] + UNIT_F32(unit, 0x3DC)));
-    func_800A8580(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0] + UNIT_F32(unit, 0x3D8)));
-    func_800A841C(m2, m1, ANGLE_UNITS(unit->value400));
+    matrixRotateZByAngle((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1] + UNIT_F32(unit, 0x3DC)));
+    matrixRotateXByAngle(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0] + UNIT_F32(unit, 0x3D8)));
+    matrixRotateYByAngle(m2, m1, ANGLE_UNITS(unit->value400));
     matrixIdentity(m3);
     unit->position[1] += UNIT_F32(unit, 0x3EC);
     vec3CopyToUnk30(m3, unit->position);
@@ -2143,9 +2143,9 @@ settle:
 
     matrixIdentity(m1);
     matrixIdentity(m2);
-    func_800A82B8((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1] + UNIT_F32(unit, 0x3DC)));
-    func_800A8580(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0] + UNIT_F32(unit, 0x3D8)));
-    func_800A841C(m2, m1, ANGLE_UNITS(unit->value3FC));
+    matrixRotateZByAngle((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1] + UNIT_F32(unit, 0x3DC)));
+    matrixRotateXByAngle(m1, m2, ANGLE_UNITS(*(f32 *)&unit->value3C8[0] + UNIT_F32(unit, 0x3D8)));
+    matrixRotateYByAngle(m2, m1, ANGLE_UNITS(unit->value3FC));
     matrixIdentity(m3);
     unit->position[1] += UNIT_F32(unit, 0x3EC);
     vec3CopyToUnk30(m3, unit->position);
@@ -2471,21 +2471,21 @@ block_43:
         } else {
             var_a2 = (s32) (temp_f2_6 - D_auto_8007279C) | 0x80000000;
         }
-        func_800A82B8((EffectMatrix16 *) &sp58[0], (EffectMatrix16 *) &sp18[0], var_a2 & 0xFFFF);
+        matrixRotateZByAngle((EffectMatrix16 *) &sp58[0], (EffectMatrix16 *) &sp18[0], var_a2 & 0xFFFF);
         temp_f2_7 = (*(f32 *)&arg0->value3C8[0]) * D_auto_800727A0;
         if (!(D_auto_800727A4 <= temp_f2_7)) {
             var_a2_2 = (s32) temp_f2_7;
         } else {
             var_a2_2 = (s32) (temp_f2_7 - D_auto_800727A4) | 0x80000000;
         }
-        func_800A8580((f32 (*)[4]) &sp18[0], (f32 (*)[4]) &sp58[0], var_a2_2 & 0xFFFF);
+        matrixRotateXByAngle((f32 (*)[4]) &sp18[0], (f32 (*)[4]) &sp58[0], var_a2_2 & 0xFFFF);
         temp_f2_8 = arg0->value400 * D_auto_800727A8;
         if (!(D_auto_800727AC <= temp_f2_8)) {
             var_a2_3 = (s32) temp_f2_8;
         } else {
             var_a2_3 = (s32) (temp_f2_8 - D_auto_800727AC) | 0x80000000;
         }
-        func_800A841C((f32 (*)[4]) &sp58[0], (f32 (*)[4]) &sp18[0], var_a2_3 & 0xFFFF);
+        matrixRotateYByAngle((f32 (*)[4]) &sp58[0], (f32 (*)[4]) &sp18[0], var_a2_3 & 0xFFFF);
         matrixIdentity((f32 (*)[4]) &sp98[0]);
         vec3CopyToUnk30(&sp98[0], arg0->position);
         matrixMultiply4x4((f32 (*)[4]) &sp18[0], (f32 (*)[4]) &sp98[0], (f32 (*)[4]) &arg0->matrix);
@@ -2497,21 +2497,21 @@ block_43:
         } else {
             var_a2_4 = (s32) (temp_f2_9 - D_auto_800727B4) | 0x80000000;
         }
-        func_800A82B8((EffectMatrix16 *) &sp58[0], (EffectMatrix16 *) &sp18[0], var_a2_4 & 0xFFFF);
+        matrixRotateZByAngle((EffectMatrix16 *) &sp58[0], (EffectMatrix16 *) &sp18[0], var_a2_4 & 0xFFFF);
         temp_f2_10 = (*(f32 *)&arg0->value3C8[0]) * D_auto_800727B8;
         if (!(D_auto_800727BC <= temp_f2_10)) {
             var_a2_5 = (s32) temp_f2_10;
         } else {
             var_a2_5 = (s32) (temp_f2_10 - D_auto_800727BC) | 0x80000000;
         }
-        func_800A8580((f32 (*)[4]) &sp18[0], (f32 (*)[4]) &sp58[0], var_a2_5 & 0xFFFF);
+        matrixRotateXByAngle((f32 (*)[4]) &sp18[0], (f32 (*)[4]) &sp58[0], var_a2_5 & 0xFFFF);
         temp_f2_11 = arg0->value3FC * D_auto_800727C0;
         if (!(D_auto_800727C4 <= temp_f2_11)) {
             var_a2_6 = (s32) temp_f2_11;
         } else {
             var_a2_6 = (s32) (temp_f2_11 - D_auto_800727C4) | 0x80000000;
         }
-        func_800A841C((f32 (*)[4]) &sp58[0], (f32 (*)[4]) &sp18[0], var_a2_6 & 0xFFFF);
+        matrixRotateYByAngle((f32 (*)[4]) &sp58[0], (f32 (*)[4]) &sp18[0], var_a2_6 & 0xFFFF);
         matrixIdentity((f32 (*)[4]) &sp98[0]);
         vec3CopyToUnk30(&sp98[0], arg0->position);
         matrixMultiply4x4((f32 (*)[4]) &sp18[0], (f32 (*)[4]) &sp98[0], (f32 (*)[4]) &arg0->savedMatrix);

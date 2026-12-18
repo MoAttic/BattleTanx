@@ -17,7 +17,7 @@
 
 
 
-s32 func_800A8940(void) {
+s32 controllerSystemInit(void) {
     u8 pattern;
     s32 i;
     s32 result;
@@ -48,9 +48,9 @@ s32 func_800A8940(void) {
             && (D_802DF390[i].type & 1)) {
             D_802E17A8[D_80126714] = i;
             if (D_802DF390[i].status & 1) {
-                result = func_80116C70(D_802DF360, &D_802DF3A0[i], i);
+                result = pakInitSystem(D_802DF360, &D_802DF3A0[i], i);
                 if (result == 10) {
-                    if (func_80113C40(D_802DF360, &D_802DF3A0[i], i) == 0) {
+                    if (pakInitRumble(D_802DF360, &D_802DF3A0[i], i) == 0) {
                         D_802DF540[D_80126714] = i;
                     } else {
                         D_802DF550[D_80126714] = i;
@@ -69,7 +69,7 @@ s32 func_800A8940(void) {
 }
 
 #ifdef NON_MATCHING
-s32 func_80113958(OSPfs *);
+s32 pakReadReplyStatusB(OSPfs *);
 
 void func_800A8C88(void *arg) {
     OSPfs *var_s1;
@@ -108,19 +108,19 @@ loop_1:
                     temp_v0_4 = temp_v0_3 + 1;
                     *var_s0 = temp_v0_4;
                     if (temp_v0_4 == 0) {
-                        func_80113958(var_s1);
+                        pakReadReplyStatusB(var_s1);
                         *var_s0 = D_802DF580[var_s4];
                     }
                 } else {
                     temp_v0_5 = temp_v0_3 - 1;
                     *var_s0 = temp_v0_5;
                     if (temp_v0_5 == 0) {
-                        func_801137F0(var_s1);
+                        pakReadReplyStatusA(var_s1);
                         *var_s0 = D_802DF590[var_s4];
                     }
                 }
             } else {
-                func_801137F0(var_s1);
+                pakReadReplyStatusA(var_s1);
             }
         }
         var_s1++;
@@ -190,8 +190,8 @@ void controllerPakRefreshAll(void) {
     for (i = 0; i < 4; i++) {
         if (D_802DF540[i] != -1) {
             D_802DF570[i] = 0;
-            func_80113C40(D_802DF360, &D_802DF3A0[i], i);
-            func_801137F0(&D_802DF3A0[i]);
+            pakInitRumble(D_802DF360, &D_802DF3A0[i], i);
+            pakReadReplyStatusA(&D_802DF3A0[i]);
         }
     }
     osSendMesg(D_802DF5B0, &D_802E17A0, 0);
@@ -206,7 +206,7 @@ void controllerPakRefreshAll(void) {
 
 
 
-s32 func_800A90E0(void)
+s32 controllerSystemRescan(void)
 {
     s32 i;
     s32 result;
@@ -227,12 +227,12 @@ s32 func_800A90E0(void)
         if (!(D_802DF390[i].errno & 8) && (D_802DF390[i].type & 4) && (D_802DF390[i].type & 1)) {
             D_802E17A8[D_80126714] = i;
             if (D_802DF390[i].status & 1) {
-                result = func_80116C70(D_802DF360, &D_802DF3A0[i], i);
+                result = pakInitSystem(D_802DF360, &D_802DF3A0[i], i);
                 if (result == 2) {
                     D_80126710 = result;
                 }
                 if (result == 10) {
-                    if (func_80113C40(D_802DF360, &D_802DF3A0[i], i) == 0) {
+                    if (pakInitRumble(D_802DF360, &D_802DF3A0[i], i) == 0) {
                         D_802DF540[D_80126714] = i;
                     } else {
                         D_802DF550[D_80126714] = i;
@@ -253,7 +253,7 @@ s32 controllerCheckAllStillPresent(void)
 {
     s32 stillPresent;
     s32 i;
-    func_800A90E0();
+    controllerSystemRescan();
     stillPresent = 1;
     for (i = 0; i < D_80134E58; i++) {
         if (D_802DF560[i] != 0 && D_802DF540[i] == -1) {
@@ -267,7 +267,7 @@ s32 controllerCheckAllStillPresent(void)
 void controllerRefreshPresence(void)
 {
     s32 i;
-    func_800A90E0();
+    controllerSystemRescan();
     for (i = 0; i < D_80134E58; i++) {
         D_802DF560[i] = D_802DF540[i] != -1;
     }
@@ -300,8 +300,8 @@ s32 controllerPakProbe(s32 channel)
 
     osRecvMesg(D_802DF5B0, &D_802E17A0, 1);
     channel--;
-    status = func_80116C70(D_802DF360, &D_802DF3A0[channel], channel);
-    if (status == 10 && func_80113C40(D_802DF360, &D_802DF3A0[channel], channel) == 0) {
+    status = pakInitSystem(D_802DF360, &D_802DF3A0[channel], channel);
+    if (status == 10 && pakInitRumble(D_802DF360, &D_802DF3A0[channel], channel) == 0) {
         status = 1;
     }
     osSendMesg(D_802DF5B0, &D_802E17A0, 0);
@@ -374,7 +374,7 @@ s32 controllerPakFileOpA(s32 channel, Unknown800A979C *state)
 
     osRecvMesg(D_802DF5B0, &D_802E17A0, 1);
     channel--;
-    status = func_80116110(&D_802DF3A0[channel], state->value08, state->value04, state->value0E,
+    status = pakDeleteFile(&D_802DF3A0[channel], state->value08, state->value04, state->value0E,
                              state->value0A);
     osSendMesg(D_802DF5B0, &D_802E17A0, 0);
     return status;
@@ -390,7 +390,7 @@ s32 controllerPakReadPageChecked(s32 channel, s32 fileNumber, s32 *page) {
     osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
     return status;
 }
-s32 func_800A9920(s32 arg0, s32 arg1, s32 *arg2) {
+s32 controllerPakWritePageVerified(s32 arg0, s32 arg1, s32 *arg2) {
     s32 checksum;
     s32 status;
 
@@ -424,7 +424,7 @@ s32 controllerStatusLocked(s32 channel)
 
     osRecvMesg(D_802DF5B0, &D_802E17A0, 1);
     channel--;
-    status = func_801181B0(&D_802DF3A0[channel]);
+    status = pakCheckIdPageB(&D_802DF3A0[channel]);
     osSendMesg(D_802DF5B0, &D_802E17A0, 0);
     return status;
 }
@@ -446,7 +446,7 @@ s32 controllerPakFreeBytes(s32 channel, s32 *freeBytes)
 
     osRecvMesg(D_802DF5B0, &D_802E17A0, 1);
     channel--;
-    status = func_80116A10(&D_802DF3A0[channel], freeBytes);
+    status = pakCountFreePages(&D_802DF3A0[channel], freeBytes);
     osSendMesg(D_802DF5B0, &D_802E17A0, 0);
     return status;
 }

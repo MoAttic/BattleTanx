@@ -5,7 +5,7 @@
 
 struct Header;
 
-int func_80115474(OSPfs *ctx, struct Header *src, struct Header *dst);
+int pakRepairId(OSPfs *ctx, struct Header *src, struct Header *dst);
 int pakRestoreId(OSPfs *obj, struct Header *target);
 
 #endif

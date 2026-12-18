@@ -10,7 +10,7 @@ extern int func_80106D18(int, int, int, int, int, int, int, int, int);
 extern unsigned char D_802D5BA0[];
 extern unsigned char D_802D5BB7;
 
-void func_8008B89C(void *slot);
+void effectMoveToFreeList(void *slot);
 u8 unitGetTeam(struct CombatUnit *unit);
 extern s32 unitIsState2(const struct CombatUnit *unit);
 

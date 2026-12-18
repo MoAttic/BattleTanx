@@ -36,7 +36,7 @@ int weightedRandomIndex(void) {
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_externs.h"
 
-void func_80090F94(void *object) {
+void effectDrawTargetModel(void *object) {
     Unknown8008FC9C matrix = D_auto_80071E20;
     u8 *effect = object;
     u16 i;
@@ -232,7 +232,7 @@ void effectPickupHandlerA(HandlerEffect *arg0, HandlerSender *arg1, void *arg2, 
             arg3->code = 3;
             arg3->value = (s32) arg0->unk18;
             arg0->unk20 = 1U;
-            func_8008B89C(arg0);
+            effectMoveToFreeList(arg0);
             return;
         }
         goto block_6;
@@ -270,7 +270,7 @@ void effectPickupHandlerB(HandlerEffect *arg0, HandlerSender *arg1, s32 arg2, vo
             temp_v0 = (s32) arg0->unk18;
             arg4->value = temp_v0;
             arg0->unk20 = 1U;
-            func_8008B89C(arg0);
+            effectMoveToFreeList(arg0);
             return;
         }
         arg4->code = 1;

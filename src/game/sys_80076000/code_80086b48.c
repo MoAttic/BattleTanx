@@ -310,7 +310,7 @@ s32 sceneLoadGroupRefCounted(Unknown800874F4Part1 *bank, s32 group, s32 hold)
     }
     return 0;
 }
-s32 func_80087634(Unknown80087634Part1 *bank, s32 set, s32 hold)
+s32 sceneLoadGroupSetRefCounted(Unknown80087634Part1 *bank, s32 set, s32 hold)
 {
     Unknown80087634 *state = bank->value28;
     s32 refs;
@@ -351,7 +351,7 @@ s32 sceneLoadGroup(Unknown80087798Part3 *bank, s32 group) {
     }
     state->valueE20[group].value00 = 1;
     for (i = 0; i < bank->value10[group].value00; i++) {
-        if (func_80087634(bank, bank->value10[group].value02 + i, 0) < 0) {
+        if (sceneLoadGroupSetRefCounted(bank, bank->value10[group].value02 + i, 0) < 0) {
             return -1;
         }
     }
@@ -446,7 +446,7 @@ loop_6:
 loop_12:
                         sp60 = var_a3;
                         var_s0_2 += 1;
-                        if (func_80087634(arg0, (*(u16 *)((u8 *)(var_v0_3) + 2)) + var_s0_2, 0) >= 0) {
+                        if (sceneLoadGroupSetRefCounted(arg0, (*(u16 *)((u8 *)(var_v0_3) + 2)) + var_s0_2, 0) >= 0) {
                             temp_v1_4 = (*(s32 *)((u8 *)(arg0) + 0x10));
                             var_v0_3 = temp_s2 + temp_v1_4;
                             if (var_s0_2 >= (s32) *(s32 *)(temp_s2 + temp_v1_4)) {
@@ -468,7 +468,7 @@ block_14:
             } else {
 block_16:
                 temp_a1 = (*(s16 *)((u8 *)(temp_s6) + 0x18));
-                if ((temp_a1 == var_a3) || (sp60 = var_a3, var_v0 = -1, (func_80087634(arg0, (s32) temp_a1, (*(u8 *)((u8 *)(temp_s6) + 0)) & 1) >= 0))) {
+                if ((temp_a1 == var_a3) || (sp60 = var_a3, var_v0 = -1, (sceneLoadGroupSetRefCounted(arg0, (s32) temp_a1, (*(u8 *)((u8 *)(temp_s6) + 0)) & 1) >= 0))) {
                     var_s4 += 1;
                     if (var_s4 >= (s32) (*(u16 *)((u8 *)(var_s7) + 0))) {
                         goto block_19;
@@ -493,7 +493,7 @@ block_21:
         var_s1 = D_auto_802D5A30;
         do {
             if (*var_s1 != -1) {
-                func_80087634(arg0, var_s0 + (*(s32 *)((u8 *)(temp_fp) + 0x2DC)), 0);
+                sceneLoadGroupSetRefCounted(arg0, var_s0 + (*(s32 *)((u8 *)(temp_fp) + 0x2DC)), 0);
             }
             var_s0 += 1;
             var_s1++;
@@ -552,7 +552,7 @@ INCLUDE_ASM("span_1000", func_8008785C);
 #endif
 #include "shared/bt_span_1000_code_8007a470.h"
 
-void func_80087D30(Unknown80087D30Part6 *ctx, s32 player, u32 *slots) {
+void sceneSwapPlayerTextures(Unknown80087D30Part6 *ctx, s32 player, u32 *slots) {
     u32 swap[2][4];
     Unknown80087D30 *rec;
     Unknown80087D30Part1 *group;
@@ -706,7 +706,7 @@ static inline s32 copyGroup(Unknown80088280Part2 *src, Unknown80088280Part3 *dst
     return slot;
 }
 
-s32 func_80088360(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 index)
+s32 sceneCopyGroupSet(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 index)
 {
     s32 slot;
     Unknown80088360 *in;

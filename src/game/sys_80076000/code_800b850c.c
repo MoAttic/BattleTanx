@@ -8,7 +8,7 @@
 #include "shared/bt_span_1000_code_800abfd0.h"
 #include "include_asm.h"
 
-s32 func_800B850C(void)
+s32 introScreenRun(void)
 {
     Gfx *dl;
     Gfx *cmd;
@@ -23,7 +23,7 @@ s32 func_800B850C(void)
         frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
         if (D_80327B20 == 0) {
-            func_800B1520(D_800733B4);
+            introScreenDrawFrame(D_800733B4);
         }
         cmd = D_803276D4;
         dl = D_803276D0 + D_803276D8 * 0x2200;

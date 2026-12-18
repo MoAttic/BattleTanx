@@ -25,7 +25,7 @@ void schedulerMessageLoop(Scheduler *scheduler) {
         osRecvMesg(scheduler, &message, 1);
         switch ((s32) message) {
             case 0x29A:
-                func_800790EC(scheduler);
+                schedulerHandleRetrace(scheduler);
                 break;
             case 0x29B:
                 schedulerHandleTaskDone(scheduler);
@@ -77,7 +77,7 @@ void cartWaitReady(void) {
     } while (current.busy || current.pending || current.state < 5);
 }
 
-void func_800790EC(void *state) {
+void schedulerHandleRetrace(void *state) {
     Scheduler *scheduler = state;
     s32 pending;
     s32 audioTask;

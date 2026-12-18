@@ -65,14 +65,14 @@ void callbackStateClear(struct CallbackState *arg0) {
     ((arg0))->state = 0;
 }
 
-void func_800F2128(EffectKind17 *effect, void *sender, s32 *index)
+void effectWallSyncBox(EffectKind17 *effect, void *sender, s32 *index)
 {
     QueryBox box;
     box = D_803B8254[*index].box;
     effect->x = box.values[1];
     effect->z = box.values[2];
     func_801074AC(effect->motion, box.values[1], box.values[2], box.values[8]);
-    func_80109364(&D_803B8254[effect->motion], box.values[3] * D_80074E00, box.values[4] * D_80074E00,
+    spatialRecordSetBounds(&D_803B8254[effect->motion], box.values[3] * D_80074E00, box.values[4] * D_80074E00,
         box.values[5] * D_80074E00, box.values[6] * D_80074E00);
 }
 
@@ -84,7 +84,7 @@ typedef struct WallHit {
     s32 owner;
 } WallHit;
 
-s32 func_800F2270(EffectKind17 *wall, void *sender, WallHit *hit, void *output) {
+s32 effectWallHandleHit(EffectKind17 *wall, void *sender, WallHit *hit, void *output) {
     f32 point[2];
     f32 corners[8];
     Vec3f offset;
@@ -104,8 +104,8 @@ s32 func_800F2270(EffectKind17 *wall, void *sender, WallHit *hit, void *output) 
     if (hit->owner != wall->owner) {
         point[1] = hit->position.x + angleSin(hit->angle);
         point[0] = hit->position.z + angleCos(hit->angle);
-        func_80108E74(wall->motion, corners);
-        if (func_80094774(corners, &point[0]) == 0) {
+        spatialIndexGetCorners(wall->motion, corners);
+        if (quadContainsPoint(corners, &point[0]) == 0) {
             goto ignore;
         }
         dx = hit->position.x - wall->x;
@@ -135,19 +135,19 @@ ignore:
     return 1;
 }
 #include "game/sys_80076000.h"
-void func_800F2478(EffectKind17 *effect, void *sender, u32 event, s32 *index, void *output)
+void effectWallHandleEvent(EffectKind17 *effect, void *sender, u32 event, s32 *index, void *output)
 {
     QueryBox box;
     switch (event) {
     case 0:
-        func_800F2270(effect, sender, (WallHit *)index, output);
+        effectWallHandleHit(effect, sender, (WallHit *)index, output);
         break;
     case 5:
     box = D_803B8254[*index].box;
     effect->x = box.values[1];
     effect->z = box.values[2];
     func_801074AC(effect->motion, box.values[1], box.values[2], box.values[8]);
-    func_80109364(&D_803B8254[effect->motion], box.values[3] * D_80074E04, box.values[4] * D_80074E04,
+    spatialRecordSetBounds(&D_803B8254[effect->motion], box.values[3] * D_80074E04, box.values[4] * D_80074E04,
         box.values[5] * D_80074E04, box.values[6] * D_80074E04);
         break;
     case 4:
@@ -267,8 +267,8 @@ void func_800F26B4(QueryObject *arg0) {
             var_a3_2 = var_f20;
             var_f22 = var_f20 * D_auto_80074E5C;
         }
-        func_800AB24C(&local.sp40, var_a1, var_a2_2, var_a3_2);
-        func_800AB24C(&local.sp48, var_s1, var_s0, var_f20);
+        colorLerpRgba(&local.sp40, var_a1, var_a2_2, var_a3_2);
+        colorLerpRgba(&local.sp48, var_s1, var_s0, var_f20);
         vec3CopyToUnk30(&local.sp60, &local.sp30);
         temp_f2 = (f32) (*(s32 *)((u8 *)(arg0) + 0x24)) * D_auto_80074E60;
         if (!(D_auto_80074E64 <= temp_f2)) {
@@ -276,8 +276,8 @@ void func_800F26B4(QueryObject *arg0) {
         } else {
             var_a2_3 = (s32) (temp_f2 - D_auto_80074E64) | 0x80000000;
         }
-        func_800A82B8(&local.sp60, &local.spA8, var_a2_3 & 0xFFFF);
-        func_800A841C((f32 (*)[4]) &local.spA8, (f32 (*)[4]) &local.sp60, (*(u16 *)((u8 *)(arg0) + 0x18)));
+        matrixRotateZByAngle(&local.sp60, &local.spA8, var_a2_3 & 0xFFFF);
+        matrixRotateYByAngle((f32 (*)[4]) &local.spA8, (f32 (*)[4]) &local.sp60, (*(u16 *)((u8 *)(arg0) + 0x18)));
         matrixScaleRows((f32 (*)[4]) &local.sp60, var_f22, var_f22, var_f22);
         temp_a0 = sceneGet();
         local.spE8 = 0xFA000000;
@@ -286,7 +286,7 @@ void func_800F26B4(QueryObject *arg0) {
         local.sp2C = local.sp30;
         local.sp28 = local.sp38;
         local.spF4 = (local.sp40 << 0x18) | (local.sp41 << 0x10) | (local.sp42 << 8) | local.sp43;
-        func_80084DF4(temp_a0, D_auto_802D5AB6, &local.sp60, 0, 4, 0, &local.spE8, 2, &local.sp28, var_f22);
+        sceneQueueDrawForVisibleViews(temp_a0, D_auto_802D5AB6, &local.sp60, 0, 4, 0, &local.spE8, 2, &local.sp28, var_f22);
         var_v0 = (*(s32 *)((u8 *)(arg0) + 0x24)) + 1;
     }
     (*(s32 *)((u8 *)(arg0) + 0x24)) = var_v0;
@@ -462,7 +462,7 @@ typedef struct FadeEffect {
     s32 slot;
 } FadeEffect;
 
-void func_800F2EFC(void *arg0) {
+void effectDrawFadeOverlay(void *arg0) {
     FadeEffect *fade = arg0;
     s32 slot = fade->slot;
     s32 flag;
@@ -510,7 +510,7 @@ void effectSpawnKind20(s8 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5, s32
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_800F30C8(Unknown800F30C8 *effect, s32 *state) {
+void effectUpdateColorFade(Unknown800F30C8 *effect, s32 *state) {
     Unknown800F30C8 *next;
     s32 mode;
 

@@ -26,7 +26,7 @@ void driveCommandClear(s32 unused, DriveCommand *command)
     command->buttons[4] = 0;
 }
 
-void func_800E2AF0(CombatUnit *unit, DriveCommand *out, void *target) {
+void unitComputeDriveSteering(CombatUnit *unit, DriveCommand *out, void *target) {
     s32 hasTarget = 1;
     s32 angle;
     s32 magnitude;
@@ -48,7 +48,7 @@ void func_800E2AF0(CombatUnit *unit, DriveCommand *out, void *target) {
         }
         hasTarget = 0;
     } else {
-        func_800E28DC(unit, target, &angle, 0, 0);
+        unitComputeHeadingErrors(unit, target, &angle, 0, 0);
     }
 
     magnitude = (angle >= 0) ? angle : -angle;
@@ -108,7 +108,7 @@ void unitApplyModeValue(Unknown800E2CFC *obj, s32 arg1)
     } else {
         value = 0;
     }
-    func_800E2AF0(obj, arg1, value);
+    unitComputeDriveSteering(obj, arg1, value);
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800e0b00.h"
@@ -183,7 +183,7 @@ block_9:
             if ((temp_s2 != 0) && !(aiStoreFloatGet(arg0, 3) > 0.0f)) {
                 point[1] = (*(f32 *)((u8 *)(arg0) + 0x24));
                 point[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
-                func_800E28DC(arg0, temp_s2, 0, &sp20, 0);
+                unitComputeHeadingErrors(arg0, temp_s2, 0, &sp20, 0);
                 var_a1 = sp20;
                 if (sp20 < 0) {
                     var_a1 = -var_a1;
@@ -292,7 +292,7 @@ void func_800E30F8(void *arg0, void *arg1) {
             } else {
                 var_a2 = 0;
 block_6:
-                func_800E2AF0(arg0, arg1, var_a2);
+                unitComputeDriveSteering(arg0, arg1, var_a2);
             }
             temp_v0_2 = playerGetRecord((*(u8 *)((u8 *)(arg0) + 4)));
             var_f0 = (*(f32 *)((u8 *)(temp_v0_2) + 0x1A0));
@@ -342,16 +342,16 @@ block_32:
                 temp_v0_3 = (*(u32 *)((u8 *)(arg0) + 0xB4));
                 if (temp_v0_3 != 0) {
                     if (temp_v0_3 < 5U) {
-                        func_800E2AF0(arg0, arg1, (*(void **)((u8 *)(arg0) + 0xB8)));
+                        unitComputeDriveSteering(arg0, arg1, (*(void **)((u8 *)(arg0) + 0xB8)));
                     }
                 } else {
-                    func_800E2AF0(arg0, arg1, 0);
+                    unitComputeDriveSteering(arg0, arg1, 0);
                 }
             } else {
 block_36:
                 func_800E2DE8(arg0, arg1);
                 if (temp_s2 != 0) {
-                    func_800E28DC(arg0, temp_s2, &sp20, 0, 0);
+                    unitComputeHeadingErrors(arg0, temp_s2, &sp20, 0, 0);
                     var_v0_2 = sp20;
                     if (var_v0_2 < 0) {
                         var_v0_2 = -var_v0_2;
@@ -390,7 +390,7 @@ block_36:
 block_51:
                     var_a2_2 = 0;
 block_52:
-                    func_800E2AF0(arg0, arg1, var_a2_2);
+                    unitComputeDriveSteering(arg0, arg1, var_a2_2);
                 }
             }
             if (((*(u8 *)((u8 *)(arg0) + 0x34A)) != 0) && ((var_s2 == 0) || (unitSecondaryMatchesMode(arg0) == 0))) {
@@ -497,7 +497,7 @@ void targetSelectUnitWithPoint(TargetSelection *arg0, s16 arg1, s16 arg2) {
 
 #ifdef NON_MATCHING
 void func_800E3554(TargetSelection *selection, s16 id) {
-    ShotEffect *shot = func_800E1C00(unitGetRecord(id));
+    ShotEffect *shot = unitFindNearestShotKind1A(unitGetRecord(id));
 
     if (shot != NULL) {
         selection->unit = (CombatUnit *)shot;

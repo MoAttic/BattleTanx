@@ -54,13 +54,13 @@ void gameInitSubsystems(void) {
     gameAudioThreadStart();
     audioInitAfterSlotsEnable(5);
     func_8007D4E8();
-    func_800A8940();
+    controllerSystemInit();
     if (D_auto_80000300 == 2) {
         videoSchedulerStart(3, 0x1E, 0x1E, 1, 2);
     } else {
         videoSchedulerStart(3, 0x1E, 2, 1, 2);
     }
-    func_800865E0();
+    levelAssetRangesInit();
     controllerInitBindings();
     saveSettingsInitDefaults();
     randomSetSeed((s32) (u32) osGetTime());

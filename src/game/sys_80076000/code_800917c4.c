@@ -225,7 +225,7 @@ Unknown80091D6C *effectSpawnKind09(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 
         return e;
     }
 }
-Unknown80091E98Part3 *func_80091E98(s32 group, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 arg7,
+Unknown80091E98Part3 *effectSpawnKind05Sprite(s32 group, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 arg7,
                                  s32 flags, u8 arg9) {
     Unknown80091E98Part3 *effect;
     Unknown80091E98Part2 *tables;
@@ -371,7 +371,7 @@ void effectScaleExtents(Unknown8009249C *effect)
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_span_1000_code_80107168.h"
 /* Scale the query box, collect nearby results, and dispatch their callbacks. */
-void func_80092534(QueryObject *object) {
+void objectQueryRunCallbacks(QueryObject *object) {
     QueryWork work;
     int i;
     float f0, f1, f2, f3, f4;
@@ -396,7 +396,7 @@ void func_80092534(QueryObject *object) {
 
 #ifdef NON_MATCHING
 s32 func_80085470(Scene *, void *, s32);
-s32 func_800ECC1C(s16, s32, s32, s16, s32, s32, s32, s32, s32);
+s32 effectSpawnKind10(s16, s32, s32, s16, s32, s32, s32, s32, s32);
 s32 meshDisableKind(u8);
 #include "game/contact_data.h"
 
@@ -536,7 +536,7 @@ void func_80092734(QueryObject *arg0, s32 *arg1) {
         temp_s6 = (*(u8 *)((u8 *)(temp_fp) + 0));
         if ((s16) (*(u16 *)((u8 *)(arg0) + 0x10)) == 1) {
             if (temp_a2 == 0) {
-                func_80092534(arg0);
+                objectQueryRunCallbacks(arg0);
             }
             temp_v1 = (*(u32 *)((u8 *)(temp_s2) + 4));
             switch (temp_v1) {
@@ -650,7 +650,7 @@ block_21:
                 local.sp3C = temp_f0_2;
                 local.sp40 = temp_s0_2;
                 local.sp50 = 0x3C;
-                temp_v0_10 = func_8010BDA0((EffectKind2BParams *) &local.sp28);
+                temp_v0_10 = effectSpawnKind2B((EffectKind2BParams *) &local.sp28);
                 (*(Unknown8009F34C **)((u8 *)(arg0) + 0x1C)) = temp_v0_10;
                 if (temp_v0_10 != NULL) {
                     (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (*(s32 *)((u8 *)(temp_v0_10) + 4));
@@ -665,7 +665,7 @@ block_21:
                 meshDisableKind((u8) arg0->prefix[0xF]);
                 temp_a0_6 = (*(void **)((u8 *)(arg0) + 0x24));
                 if (temp_a0_6 != NULL) {
-                    func_8008B89C(temp_a0_6);
+                    effectMoveToFreeList(temp_a0_6);
                     (*(void **)((u8 *)(arg0) + 0x24)) = NULL;
                 }
                 temp_v1_4 = (u8) arg0->prefix[0xC];
@@ -686,7 +686,7 @@ block_21:
                 (*(s32 *)((u8 *)(temp_s2_3) + 4)) = 0x1D;
                 temp_s0_3 = temp_v0_13->modelRefs + ((*(u16 *)((u8 *)(temp_s2_3) + 0x54)) * 0xC);
                 func_80107170(arg0->index);
-                func_800ECC1C((*(s16 *)((u8 *)(arg0) + 0x14)), (s32) (*(f32 *)((u8 *)(temp_s2_3) + 0x4C)), (s32) (*(f32 *)((u8 *)(temp_s2_3) + 0x48)), (*(s16 *)((u8 *)(temp_s0_3) + 4)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 8)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 6)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 0xA)), (s32) (*(u16 *)((u8 *)(temp_s2_3) + 0x50)), (s32) (u8) arg0->prefix[0x16]);
+                effectSpawnKind10((*(s16 *)((u8 *)(arg0) + 0x14)), (s32) (*(f32 *)((u8 *)(temp_s2_3) + 0x4C)), (s32) (*(f32 *)((u8 *)(temp_s2_3) + 0x48)), (*(s16 *)((u8 *)(temp_s0_3) + 4)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 8)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 6)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 0xA)), (s32) (*(u16 *)((u8 *)(temp_s2_3) + 0x50)), (s32) (u8) arg0->prefix[0x16]);
                 var_v0_2 = 2;
                 goto block_72;
             }
@@ -762,7 +762,7 @@ void func_80093080(void *target, EffectContact *sender, void *data, s32 *result)
             *result = 2;
             return;
         }
-        func_8008B89C(effect);
+        effectMoveToFreeList(effect);
         effect->sequence.flags |= 0x80;
         *result = 0;
         func_80093F3C(effect);
@@ -801,7 +801,7 @@ void effectReportNodePosition(void *arg0, s32 unused1, s32 unused2, void *arg3) 
 void sequenceEffectAdvanceStepFlagged(SequenceEffect *effect)
 {
     if (effect->step < effect->stepCount - 1) {
-        func_8008B89C(effect);
+        effectMoveToFreeList(effect);
         func_80093F3C(effect);
         effect->flags |= 0x10;
     }
@@ -810,7 +810,7 @@ void sequenceEffectAdvanceStepFlagged(SequenceEffect *effect)
 void sequenceEffectAdvanceStep(SequenceEffect *effect)
 {
     if (effect->step < effect->stepCount - 1) {
-        func_8008B89C(effect);
+        effectMoveToFreeList(effect);
         func_80093F3C(effect);
     }
 }
@@ -833,7 +833,7 @@ void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *ar
         return;
     case 3:
         if (effect->step < effect->stepCount - 1) {
-            func_8008B89C(arg0);
+            effectMoveToFreeList(arg0);
             func_80093F3C(arg0);
             effect->flags |= 0x10;
             return;
@@ -841,7 +841,7 @@ void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *ar
         break;
     case 7:
         if (effect->step < effect->stepCount - 1) {
-            func_8008B89C(arg0);
+            effectMoveToFreeList(arg0);
             func_80093F3C(arg0);
         }
         break;
@@ -876,7 +876,7 @@ void func_80093590(SequenceContact *contact, EffectContact *sender, void *unused
             } else {
                 effect->flags |= 4;
             }
-            func_8008B89C(effect);
+            effectMoveToFreeList(effect);
             *result = 0;
             return;
         }
@@ -897,7 +897,7 @@ void func_80093590(SequenceContact *contact, EffectContact *sender, void *unused
             return;
         }
         if (effect->step == 0) {
-            func_8008B89C(effect);
+            effectMoveToFreeList(effect);
             effect->flags |= 4;
         }
         if (contact->tick + 10 < (s32)D_801B4AA0) {
@@ -970,7 +970,7 @@ void func_800937BC(void *arg0, s32 unused1, void *arg2) {
             }
             (*(s16 *)((u8 *)(arg0) + 0x1E)) = var_v0_2;
         }
-        func_8008B89C(arg0);
+        effectMoveToFreeList(arg0);
     }
 }
 
@@ -1020,7 +1020,7 @@ void func_8009390C(void *arg0, s32 unused1, void *arg2) {
             }
             (*(s16 *)((u8 *)(arg0) + 0x1E)) = var_v0_2;
         }
-        func_8008B89C(arg0);
+        effectMoveToFreeList(arg0);
     }
 }
 

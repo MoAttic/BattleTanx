@@ -11,7 +11,7 @@
 
 #include "game/offset_effect.h"
 
-s32 func_800EDB20(void *source, u32 indexX, u32 yz) {
+s32 effectSpawnProfile39(void *source, u32 indexX, u32 yz) {
     OffsetEffect *effect = effectAllocate(1, 39, 64);
     Vec3f *position = source;
     s16 y = yz >> 16;
@@ -42,7 +42,7 @@ s32 func_800EDB20(void *source, u32 indexX, u32 yz) {
     return 1;
 }
 
-void func_800EDC64(OffsetEffect *effect, s32 *result) {
+void effectUpdateProfile(OffsetEffect *effect, s32 *result) {
     Vec3f offset;
     u32 duration;
     EffectProfile *profile = D_auto_80137940[effect->index];

@@ -9,7 +9,7 @@
 void screenLoadImage4(void) {
     u32 temp_s0;
 
-    func_801053B0(1U);
+    fontInitTable(1U);
     temp_s0 = &D_auto_B04B39B0 - &D_auto_B04B3280;
     cartDmaRead(&D_auto_B04B3280, D_803DA800, temp_s0);
     func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
@@ -66,7 +66,7 @@ void func_800D0DAC(void) {
         func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4 + 0x200, 2, 1, 0xB4, 0x3E, 0x20, 0x20, 0x46, 0x59, 0xB4, 0x3E, 0, 0, D_80073C70, D_80073C70);
         return;
     }
-    func_8010698C(&D_803276D4);
+    gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     tableSelectIndex(1);
     textSetPosition(0x1E, 0x73);

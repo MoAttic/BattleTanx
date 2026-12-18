@@ -68,7 +68,7 @@ f32 pathStepCost(PathWork *work, PathSearchNode *next, u16 id) {
     return node->cost + pointDistanceApprox(node->position, next->position) + penalty;
 }
 
-void func_800DF3A0(PathWork *work, u16 id, u16 parent) {
+void pathNodeInit(PathWork *work, u16 id, u16 parent) {
     PathSearchNode *node = &work->nodes[id];
     PathSearchNode *prev;
     f32 remaining;

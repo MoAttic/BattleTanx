@@ -31,7 +31,7 @@ static inline s32 intersectSegments2d(struct PolygonPoint a, struct PolygonPoint
     out->y = c.y + ua * (d.y - c.y);
     return result;
 }
-s32 func_8010AA6C(struct PolygonPoint a, struct PolygonPoint b, struct PolygonPoint c, struct PolygonPoint d, struct PolygonPoint *delta, struct PolygonPoint *hit) {
+s32 segmentIntersectDelta(struct PolygonPoint a, struct PolygonPoint b, struct PolygonPoint c, struct PolygonPoint d, struct PolygonPoint *delta, struct PolygonPoint *hit) {
     struct PolygonPoint point;
     if (intersectSegments2d(a, b, c, d, &point) == 1) {
         delta->x = d.x - point.x;
@@ -132,7 +132,7 @@ block_7:
             local.sp28 = (f32) ((*(f64 *)((u8 *)(arg0) + 0x10)) - (f64) (*(f32 *)((u8 *)(arg2) + 0)));
             local.sp34 = (f32) (*(f64 *)((u8 *)(arg0) + 0));
             local.sp30 = (f32) (*(f64 *)((u8 *)(arg0) + 0x10));
-            if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+            if (segmentIntersectPoint(pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
                 (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
                 var_f4 = D_800754C0;
                 var_f2_2 = D_auto_800754C4;
@@ -142,7 +142,7 @@ block_7:
             local.sp28 = (f32) ((*(f64 *)((u8 *)(arg0) + 0x18)) - (f64) (*(f32 *)((u8 *)(arg2) + 0)));
             local.sp30 = (f32) (*(f64 *)((u8 *)(arg0) + 0x18));
             var_v0 = 0;
-            if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair((*(f32 *)((u8 *)(arg1) + 8)), (*(f32 *)((u8 *)(arg1) + 0xC))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+            if (segmentIntersectPoint(pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair((*(f32 *)((u8 *)(arg1) + 8)), (*(f32 *)((u8 *)(arg1) + 0xC))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
                 (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
                 (*(f32 *)((u8 *)(arg2) + 0)) = (f32) (local.sp30 - (*(f32 *)&local.sp38));
                 (*(f32 *)((u8 *)(arg3) + 4)) = local.sp38.x;
@@ -185,7 +185,7 @@ block_19:
             local.sp28 = (f32) ((*(f64 *)((u8 *)(arg0) + 0x10)) - (f64) (*(f32 *)((u8 *)(arg2) + 0)));
             local.sp34 = (f32) (*(f64 *)((u8 *)(arg0) + 8));
             local.sp30 = (f32) (*(f64 *)((u8 *)(arg0) + 0x10));
-            if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0)), (*(f32 *)((u8 *)(arg1) + 4))), pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) != 1) {
+            if (segmentIntersectPoint(pointPair((*(f32 *)((u8 *)(arg1) + 0)), (*(f32 *)((u8 *)(arg1) + 4))), pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) != 1) {
                 local.sp28 = (f32) ((*(f64 *)((u8 *)(arg0) + 0x18)) - (f64) (*(f32 *)((u8 *)(arg2) + 0)));
                 local.sp30 = (f32) (*(f64 *)((u8 *)(arg0) + 0x18));
                 goto block_57;
@@ -222,7 +222,7 @@ block_30:
             local.sp28 = (f32) ((*(f64 *)((u8 *)(arg0) + 0x10)) - (f64) (*(f32 *)((u8 *)(arg2) + 0)));
             local.sp34 = (f32) (*(f64 *)((u8 *)(arg0) + 0));
             local.sp30 = (f32) (*(f64 *)((u8 *)(arg0) + 0x10));
-            if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+            if (segmentIntersectPoint(pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
                 (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
                 var_f4 = D_auto_800754D4;
                 var_f2_2 = D_auto_800754D8;
@@ -231,7 +231,7 @@ block_30:
             }
             local.sp2C = (f32) ((*(f64 *)((u8 *)(arg0) + 8)) - (f64) (*(f32 *)((u8 *)(arg2) + 4)));
             local.sp34 = (f32) (*(f64 *)((u8 *)(arg0) + 8));
-            if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0)), (*(f32 *)((u8 *)(arg1) + 4))), pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) != 1) {
+            if (segmentIntersectPoint(pointPair((*(f32 *)((u8 *)(arg1) + 0)), (*(f32 *)((u8 *)(arg1) + 4))), pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) != 1) {
                 return 0;
             }
             goto block_54;
@@ -249,7 +249,7 @@ block_30:
         local.sp30 = temp_f0;
         local.sp2C = temp_f4_8 - (*(f32 *)((u8 *)(arg2) + 4));
         local.sp28 = temp_f0 - (*(f32 *)((u8 *)(arg2) + 0));
-        if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair((*(f32 *)((u8 *)(arg1) + 8)), (*(f32 *)((u8 *)(arg1) + 0xC))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+        if (segmentIntersectPoint(pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair((*(f32 *)((u8 *)(arg1) + 8)), (*(f32 *)((u8 *)(arg1) + 0xC))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
             (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
             (*(f32 *)((u8 *)(arg2) + 0)) = (f32) (local.sp30 - (*(f32 *)&local.sp38));
             (*(f32 *)((u8 *)(arg3) + 4)) = local.sp38.x;
@@ -259,7 +259,7 @@ block_30:
         temp_f0_2 = (f32) (*(f64 *)((u8 *)(arg0) + 0x10));
         local.sp30 = temp_f0_2;
         local.sp28 = temp_f0_2 - (*(f32 *)((u8 *)(arg2) + 0));
-        if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+        if (segmentIntersectPoint(pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
             (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
             var_f4 = D_auto_800754EC;
             var_f2_2 = D_auto_800754F0;
@@ -269,7 +269,7 @@ block_30:
         temp_f0_3 = (f32) (*(f64 *)((u8 *)(arg0) + 8));
         local.sp34 = temp_f0_3;
         local.sp2C = temp_f0_3 - (*(f32 *)((u8 *)(arg2) + 4));
-        if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0)), (*(f32 *)((u8 *)(arg1) + 4))), pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+        if (segmentIntersectPoint(pointPair((*(f32 *)((u8 *)(arg1) + 0)), (*(f32 *)((u8 *)(arg1) + 4))), pointPair((*(f32 *)((u8 *)(arg1) + 0x18)), (*(f32 *)((u8 *)(arg1) + 0x1C))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
 block_54:
             (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
             (*(f32 *)((u8 *)(arg2) + 0)) = (f32) (local.sp30 - (*(f32 *)&local.sp38));
@@ -309,7 +309,7 @@ block_44:
         local.sp28 = (f32) ((*(f64 *)((u8 *)(arg0) + 0x18)) - (f64) (*(f32 *)((u8 *)(arg2) + 0)));
         local.sp34 = (f32) (*(f64 *)((u8 *)(arg0) + 0));
         local.sp30 = (f32) (*(f64 *)((u8 *)(arg0) + 0x18));
-        if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair((*(f32 *)((u8 *)(arg1) + 8)), (*(f32 *)((u8 *)(arg1) + 0xC))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+        if (segmentIntersectPoint(pointPair((*(f32 *)((u8 *)(arg1) + 0x10)), (*(f32 *)((u8 *)(arg1) + 0x14))), pointPair((*(f32 *)((u8 *)(arg1) + 8)), (*(f32 *)((u8 *)(arg1) + 0xC))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
             (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
             (*(f32 *)((u8 *)(arg2) + 0)) = (f32) (local.sp30 - (*(f32 *)&local.sp38));
             (*(f32 *)((u8 *)(arg3) + 4)) = local.sp38.x;
@@ -324,7 +324,7 @@ block_55:
         local.sp34 = (f32) (*(f64 *)((u8 *)(arg0) + 8));
 block_57:
         var_v0 = 0;
-        if (func_8010BC10(pointPair((*(f32 *)((u8 *)(arg1) + 8)), (*(f32 *)((u8 *)(arg1) + 0xC))), pointPair((*(f32 *)((u8 *)(arg1) + 0)), (*(f32 *)((u8 *)(arg1) + 4))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
+        if (segmentIntersectPoint(pointPair((*(f32 *)((u8 *)(arg1) + 8)), (*(f32 *)((u8 *)(arg1) + 0xC))), pointPair((*(f32 *)((u8 *)(arg1) + 0)), (*(f32 *)((u8 *)(arg1) + 4))), pointPair(local.sp28, local.sp2C), pointPair(local.sp30, local.sp34), &local.sp38) == 1) {
             (*(f32 *)((u8 *)(arg2) + 4)) = (f32) (local.sp34 - local.sp38.x);
             var_f4 = D_auto_800754F8;
             var_f2_2 = D_auto_800754FC;
@@ -348,7 +348,7 @@ INCLUDE_ASM("span_1000", func_8010AC90);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_8010B740(Unknown8010B740Part1 *rect, Unknown8010B740 *out) {
+void rectGetSortedCorners(Unknown8010B740Part1 *rect, Unknown8010B740 *out) {
     Unknown8010B740 corners[4];
     f32 s;
     f32 c;
@@ -405,7 +405,7 @@ u8 func_8010B9C8(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4
     c = angleCos((u16)other->values[8]);
     local[1] = c * delta[1] - s * delta[0];
     local[0] = s * delta[1] + c * delta[0];
-    func_8010B740(&rect, corners);
+    rectGetSortedCorners(&rect, corners);
     if (!func_8010AC90(bounds, corners, local, (void *)arg3, normal)) {
         return 0;
     }

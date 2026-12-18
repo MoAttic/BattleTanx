@@ -10,7 +10,7 @@ s32 gameModeTableGet(void) {
 }
 
 #include "game/cart_boot.h"
-s32 func_800EC410(void) {
+s32 modeDataLoadFromRom(void) {
     u32 rom;
     s32 i;
 
@@ -141,7 +141,7 @@ u8 demoEventValueForKind(s32 kind)
 }
 
 #include "game/sys_80076000.h"
-void func_800EC7A8(f32 out[4][4], s32 offset) {
+void modeAnimFrameMatrix(f32 out[4][4], s32 offset) {
     s32 i;
     s32 j;
     s32 frame;
@@ -181,7 +181,7 @@ void func_800EC7A8(f32 out[4][4], s32 offset) {
 #include "game/mapped_data.h"
 #include "game/mapped_calls.h"
 
-s32 func_800EC8C4(void) {
+s32 demoPlaybackTick(void) {
     struct {
         f32 x;
         s32 y;

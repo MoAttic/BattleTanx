@@ -2,7 +2,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-void func_80105C68(void *context, u8 *text, s32 lineCount, s32 lineHeight, s32 maxChars)
+void textDrawLinesLeft(void *context, u8 *text, s32 lineCount, s32 lineHeight, s32 maxChars)
 {
     s32 startX = D_803AAD88;
     s32 line;

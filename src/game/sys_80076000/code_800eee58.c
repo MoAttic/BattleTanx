@@ -13,7 +13,7 @@
 
 #include "shared/bt_span_1000_code_8008011c.h"
 
-void func_800EEE58(OffsetEffect *effect) {
+void effectDrawProfile42Unit(OffsetEffect *effect) {
     OffsetEffect *item = effect;
     EffectProfile *profile = D_auto_80137940[effect->index];
     u32 duration = profile->timing.duration;
@@ -26,8 +26,8 @@ void func_800EEE58(OffsetEffect *effect) {
     u32 commands[4];
     s16 model;
 
-    func_800AB24C(env, colors[profile->envStart], colors[profile->envEnd], fraction);
-    func_800AB24C(prim, colors[profile->primStart], colors[profile->primEnd], fraction);
+    colorLerpRgba(env, colors[profile->envStart], colors[profile->envEnd], fraction);
+    colorLerpRgba(prim, colors[profile->primStart], colors[profile->primEnd], fraction);
     commands[0] = 0xFA000000;
     commands[1] = ((u32)prim[0] << 24) | ((u32)prim[1] << 16) | ((u32)prim[2] << 8) | prim[3];
     commands[2] = 0xFB000000;
@@ -39,11 +39,11 @@ void func_800EEE58(OffsetEffect *effect) {
     position.z = unit->position[2];
     playerRecordSyncValue450(unit);
     model = D_auto_802D5A30[unit->kind == 0 ? 69 : 70];
-    func_80084DF4((s32)scene, model, (s32)((u8 *)unit + 0x40C), 0, 4, 0,
+    sceneQueueDrawForVisibleViews((s32)scene, model, (s32)((u8 *)unit + 0x40C), 0, 4, 0,
                   (s32)commands, 2, &position, 150.0f);
 }
 
-s32 func_800EF020(Vec3f *position, Vec3f *velocity) {
+s32 effectSpawnProfile39Velocity(Vec3f *position, Vec3f *velocity) {
     OffsetEffect *effect = effectAllocate(1, 39, 64);
 
     if (!effect) {
@@ -74,16 +74,16 @@ s32 func_800EF020(Vec3f *position, Vec3f *velocity) {
 #include "game/sys_80076000.h"
 
 s32 effectStartKind23Return1(s32 arg0) {
-    func_800EF16C(arg0 + 0x18, 0x23, 2);
+    effectSpawnProfile39Scatter(arg0 + 0x18, 0x23, 2);
     return 1;
 }
 
 s32 effectStartKind20Return1(s32 arg0) {
-    func_800EF16C(arg0 + 0x18, 0x20, 0);
+    effectSpawnProfile39Scatter(arg0 + 0x18, 0x20, 0);
     return 1;
 }
 
-s32 func_800EF16C(s32 position, s32 index, s32 stage) {
+s32 effectSpawnProfile39Scatter(s32 position, s32 index, s32 stage) {
     OffsetEffect *effect = effectAllocate(1, 39, 64);
     f32 speed;
 

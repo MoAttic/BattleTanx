@@ -47,7 +47,7 @@ s32 effectSpawnKind2D(EffectKind2DParams *params)
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_8010CC44(EffectKind2D *effect) {
+void effectUpdateKind2DFrames(EffectKind2D *effect) {
     s32 timer;
     u16 phase;
 
@@ -166,9 +166,9 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
 
     temp_v1 = (*(u8 *)((u8 *)(line) + 0x34));
     temp_f20 = D_80075590;
-    func_800AB24C(sp40, &D_80142CD8, &D_auto_80142CDC, (f32) ((temp_v1 ^ ((s32) (temp_v1 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
+    colorLerpRgba(sp40, &D_80142CD8, &D_auto_80142CDC, (f32) ((temp_v1 ^ ((s32) (temp_v1 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
     temp_v1_2 = (*(u8 *)((u8 *)(line) + 0x35));
-    func_800AB24C(sp48, &D_auto_80142CE0, &D_auto_80142CE4, (f32) ((temp_v1_2 ^ ((s32) (temp_v1_2 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
+    colorLerpRgba(sp48, &D_auto_80142CE0, &D_auto_80142CE4, (f32) ((temp_v1_2 ^ ((s32) (temp_v1_2 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
     frameSetVertexColor(sp48);
     frameSetOverlayEnvColor(sp40);
     temp_v0 = (*(u8 *)((u8 *)(line) + 0x33));
@@ -177,7 +177,7 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
     D_80142CD4 = temp_v0;
     frameOverlaySetPrimColor(&D_80142CD4);
     func_800AA3D0(4);
-    func_800AA518(1, 0);
+    textureLoadBlockFromTable(1, 0);
     gfxAppendSlotMatrixList1(2);
     var_s7 = 0;
     temp_s5 = gameModeGet();
@@ -246,7 +246,7 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
     func_800AA3D0(3);
     temp_f24_2 = D_auto_8007559C;
     var_s3_2 = 0;
-    func_800AACCC(0U, (u16) (*(u8 *)((u8 *)(line) + 0x30)), 1);
+    textureLoadTileFromTable(0U, (u16) (*(u8 *)((u8 *)(line) + 0x30)), 1);
     do {
         temp_f2_3 = (f32) var_s3_2;
         sp50 = (*(f32 *)((u8 *)(pos) + 0)) + (temp_f26 * temp_f2_3);
@@ -344,7 +344,7 @@ typedef struct EffectKind1C {
     s8 mode;
 } EffectKind1C;
 
-s32 func_8010D480(void *owner, s32 packed, f32 x, f32 z, u16 angle, u8 value) {
+s32 effectSpawnKind1C(void *owner, s32 packed, f32 x, f32 z, u16 angle, u8 value) {
     s32 scale;
     u16 flags = packed;
     u32 bits;

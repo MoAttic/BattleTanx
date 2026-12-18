@@ -1,6 +1,6 @@
 #include "sdk/pak_directory.h"
 
-s32 func_80117758(OSPfs *pak, PakPage link, PakReferenceMap *refs) {
+s32 pakCountInodeReferences(OSPfs *pak, PakPage link, PakReferenceMap *refs) {
     s32 i, index, count = 0;
     u8 bank;
     s32 first, result = 0;

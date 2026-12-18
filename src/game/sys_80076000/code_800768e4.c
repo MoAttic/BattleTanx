@@ -25,7 +25,7 @@ void cartProbeMemorySize(void) {
     cartRestoreInterrupts(saved);
 }
 
-void func_800769B0(void) {
+void cartCommandServerLoop(void) {
     u32 command;
     s32 keep;
     do {

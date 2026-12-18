@@ -10,7 +10,7 @@ u16 meshCornerNeighbor(u16 index);
 struct CombatUnit;
 s32 unitLineOfFireBlocked(struct CombatUnit *unit, f32 *target);
 f32 floatGetConstant4E4(void);
-void func_800E1F14(s16 firstId, s16 secondId, f32 distance);
+void unitResolveEncounter(s16 firstId, s16 secondId, f32 distance);
 
 /* code_800e2acc */
 void func_800E30F8(void *arg0, void *arg1);

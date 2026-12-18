@@ -2,6 +2,6 @@
 #pragma once
 
 void func_800ECE4C();
-void func_800ED380();
-void func_800ED5C8();
+void effectKind10OnHitA();
+void effectKind10OnHitB();
 

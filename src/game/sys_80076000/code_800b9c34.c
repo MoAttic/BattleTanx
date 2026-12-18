@@ -43,7 +43,7 @@ void func_800B9C9C(void) {
     temp_s0 = (u32)&D_auto_B0554D00 - (u32)&D_auto_B0533870;
     cartDmaRead(&D_auto_B0533870, D_803DA800, temp_s0);
     func_800F4F60(temp_s0, D_803DA800, 0x3A980U, D_803275F4);
-    func_801053B0(1U);
+    fontInitTable(1U);
     D_80327C10 = 0;
     D_80327C0F = 0;
     switch (D_80327B50) {
@@ -143,10 +143,10 @@ void func_800BA764(void) {
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
     gDPLoadTLUT_pal256(D_803276D4++, palette);
     func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073410, D_80073410);
-    func_8010698C(&D_803276D4);
+    gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
     textSetPosition(0, 0x96);
-    func_80105D90(&D_803276D4, &D_80132FE0, 3, 0xC, 0, 0x140);
+    textDrawLinesCentered(&D_803276D4, &D_80132FE0, 3, 0xC, 0, 0x140);
 }
 
 void func_800BA960(void) {
@@ -158,10 +158,10 @@ void func_800BA960(void) {
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
     gDPLoadTLUT_pal256(D_803276D4++, palette);
     func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073414, D_80073414);
-    func_8010698C(&D_803276D4);
+    gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
     textSetPosition(0, 0x96);
-    func_80105D90(&D_803276D4, &D_80133030, 2, 0xC, 0, 0x140);
+    textDrawLinesCentered(&D_803276D4, &D_80133030, 2, 0xC, 0, 0x140);
 }
 
 void func_800BAB5C(void) {
@@ -173,10 +173,10 @@ void func_800BAB5C(void) {
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
     gDPLoadTLUT_pal256(D_803276D4++, palette);
     func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073418, D_80073418);
-    func_8010698C(&D_803276D4);
+    gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
     textSetPosition(0, 0x96);
-    func_80105D90(&D_803276D4, &D_80133070, 3, 0xC, 0, 0x140);
+    textDrawLinesCentered(&D_803276D4, &D_80133070, 3, 0xC, 0, 0x140);
 }
 
 void func_800BAD58(void) {
@@ -248,7 +248,7 @@ void func_800BAD58(void) {
     temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x18)) + D_803275F4);
     D_803276D4 = temp_v0_3 + 7;
     func_800F3D40(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x18)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
-    func_8010698C(&D_803276D4);
+    gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     textSetPosition(0, 0x96);
     switch (D_80327BB8) {
@@ -257,7 +257,7 @@ void func_800BAD58(void) {
 block_11:
         var_a2 = 3;
 block_12:
-        func_80105D90(&D_803276D4, var_a1, var_a2, 0xC, 0, 0x140);
+        textDrawLinesCentered(&D_803276D4, var_a1, var_a2, 0xC, 0, 0x140);
         return;
     case 1:
         var_a1 = &D_801331A8;
@@ -278,10 +278,10 @@ void func_800BB254(void) {
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
     gDPLoadTLUT_pal256(D_803276D4++, palette);
     func_800F3D40(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073420, D_80073420);
-    func_8010698C(&D_803276D4);
+    gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
     textSetPosition(0, 0x96);
-    func_80105D90(&D_803276D4, &D_80133298, 3, 0xC, 0, 0x140);
+    textDrawLinesCentered(&D_803276D4, &D_80133298, 3, 0xC, 0, 0x140);
 }
 
 void func_800BB450(void) {
@@ -321,7 +321,7 @@ void func_800BB450(void) {
     D_803276D4 = temp_v0 + 0x48;
     D_803276D4 = temp_v0 + 0x50;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x20))] + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073424, D_80073424);
-    func_8010698C(&D_803276D4);
+    gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     textSetPosition(0, 0x96);
     switch (D_auto_80327C08) {
@@ -329,7 +329,7 @@ void func_800BB450(void) {
         var_a1 = &D_80133394;
         var_a2 = 4;
 block_5:
-        func_80105D90(&D_803276D4, var_a1, var_a2, 0xC, 0, 0x140);
+        textDrawLinesCentered(&D_803276D4, var_a1, var_a2, 0xC, 0, 0x140);
         return;
     case 1:
         var_a1 = &D_80133418;
@@ -436,7 +436,7 @@ void func_800BB69C(f32 arg0) {
                 if ((u8) D_80327C10 != 0) {
                     goto block_37;
                 }
-                func_8010698C((Unknown800AB128 **) &D_803276D4);
+                gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
                 textSetColor(0xC8, 0xC8, 0xC8, (s32) D_80327B51);
                 textSetPosition(0, 0x46);
                 func_80105A50(&D_803276D4, &D_80073400, 0, 0x140);

@@ -7,7 +7,7 @@ static inline PlayerRecord *barragePlayer(u16 index) {
     PlayerRecord *player = playerGetRecord(index);
     return player;
 }
-void func_8010DF90(void *arg, s32 *state) {
+void effectUpdateBarrage(void *arg, s32 *state) {
     EffectKind1E *barrage;
     PointZX pos;
 
@@ -21,7 +21,7 @@ void func_8010DF90(void *arg, s32 *state) {
             func_800A1408(barragePlayer(barrage->target)->team, barrage->target, 1, barrage->value30,
                           &pos, &pos, 0, 0, 0);
         }
-    } else if (func_8010DAA0(&pos, barrage->target) >= 0) {
+    } else if (effectSpawnKind1DMarker(&pos, barrage->target) >= 0) {
         func_80085B4C(0x19, pos.x, pos.z);
     }
     if (++barrage->column == 5) {

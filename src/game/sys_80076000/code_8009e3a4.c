@@ -110,7 +110,7 @@ void func_8009E3A4(void *arg0, s32 *arg1) {
                     temp_v0_2 = playerGetRecord((u16) (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)));
                     temp_v0_2->value023 |= 4;
                     if (gameGetCurrentState()->unk0 == 9U) {
-                        func_800A5B6C((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)), -1);
+                        playerAdjustTeamCounter((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)), -1);
                     }
                 }
             } else {
@@ -561,7 +561,7 @@ void func_8009F18C(void *arg0, s32 unused1, s32 *arg2, f32 (*arg3)[4]) {
     case 0:
         var_a1 = temp_s0 + 0x30;
 block_20:
-        func_800A7964(arg3, var_a1);
+        matrixFromEulerRadians(arg3, var_a1);
         vec3CopyToUnk30(arg3, temp_s0 + 0x24);
         return;
     case 1:
@@ -748,7 +748,7 @@ void func_8009F5E0(void *arg0, QueryObject *arg1, u32 arg2, void *arg3, f32 (*ar
         case 0:
             var_a1 = (u8 *)temp_s0 + 0x30;
 block_23:
-            func_800A7964(arg4, var_a1);
+            matrixFromEulerRadians(arg4, var_a1);
             vec3CopyToUnk30(arg4, (u8 *)temp_s0 + 0x24);
             return;
         case 1:

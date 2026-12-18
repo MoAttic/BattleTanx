@@ -118,7 +118,7 @@ void unitPairingInit(UnitPairing *pair, u8 first, u8 second, u8 connected)
 }
 
 #ifdef NON_MATCHING
-void func_800E1F14(s16, s16, f32);
+void unitResolveEncounter(s16, s16, f32);
 #include "game/world_data.h"
 
 void func_800E56B0(void *pairing) {
@@ -173,8 +173,8 @@ void func_800E56B0(void *pairing) {
             reverse = !second->value98 && (first->value98 || toSecond < toFirst);
         }
     }
-    if (reverse) func_800E1F14(pair->second, pair->first, distance);
-    else func_800E1F14(pair->first, pair->second, distance);
+    if (reverse) unitResolveEncounter(pair->second, pair->first, distance);
+    else unitResolveEncounter(pair->first, pair->second, distance);
 }
 #else
 INCLUDE_ASM("span_1000", func_800E56B0);
@@ -280,7 +280,7 @@ static inline void restartPairedUnit(CombatUnit *unit) {
     aiSetParameter(unit, 0x1002, 1.0f);
     unit->startTick = gameGetTick();
 }
-void func_800E5BA0(s32 arg0, s32 arg1) {
+void aiResetUnitPairings(s32 arg0, s32 arg1) {
     s16 i;
     u16 j;
 
@@ -526,7 +526,7 @@ void aiUnitRunDualPathStep(CombatUnit *unit, s32 *flags)
         aiParameterAddress(unit, 0x1006), aiParameterAddress(unit, 0x1007));
 }
 
-void func_800E63F4(s32 unused0, s32 unused1, s32 *flags) {
+void aiUpdateUnitStates(s32 unused0, s32 unused1, s32 *flags) {
     struct {
         f32 z;
         f32 x;
@@ -649,12 +649,12 @@ void func_800E6754(void *arg0, s32 *arg1) {
     }
     switch (D_auto_8033B5E0) {
     case 0:
-        func_800E5BA0(1, 0);
+        aiResetUnitPairings(1, 0);
 block_29:
         D_auto_8033B5E0 = (u16) D_auto_8033B5E0 + 1;
         return;
     case 1:
-        func_800E5BA0(0, 1);
+        aiResetUnitPairings(0, 1);
         var_s1 = 0;
         var_a0 = 0 << 0x10;
         do {
@@ -689,7 +689,7 @@ block_29:
         } while (temp_v0 < 0x14);
         goto block_29;
     case 2:
-        func_800E4AA4();
+        aiTickAllPlayers();
         goto block_29;
     case 3:
         if (D_8033B44C > 0) {
@@ -700,7 +700,7 @@ block_29:
             local.sp10 = 1;
         }
         D_8033B44C = var_v0_2;
-        func_800E63F4(D_auto_80135894, D_8033A980, &local.sp10);
+        aiUpdateUnitStates(D_auto_80135894, D_8033A980, &local.sp10);
         D_auto_8033B5E0 = 0;
         return;
     }
@@ -745,7 +745,7 @@ typedef struct Record800E6A30A {
 
 s32 aiOpSelectTargetFromUnit(void *arg0) {
     Record800E6A30A *arg0Record = arg0;
-    targetSelectUnitMode10(arg0Record->value0C, arg0Record->value18, func_800E3F90(arg0));
+    targetSelectUnitMode10(arg0Record->value0C, arg0Record->value18, teamSelectLowestPairing(arg0));
     return -1;
 }
 

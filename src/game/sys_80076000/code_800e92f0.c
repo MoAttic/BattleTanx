@@ -19,7 +19,7 @@ INCLUDE_RODATA("span_1000", D_80074864);
 INCLUDE_RODATA("span_1000", D_8007486C);
 INCLUDE_RODATA("span_1000", D_80074870);
 INCLUDE_RODATA("span_1000", D_80074878);
-f32 func_800E9318(struct ResetState *context) {
+f32 aiScoreUnitPathDistance(struct ResetState *context) {
     struct {
         f32 start[2];
         s32 path[128];
@@ -80,7 +80,7 @@ checkPath:
 #include "game/sys_80076000.h"
 
 float aiScoreInvertContext9318(void *context) {
-    return D_8007486C - func_800E9318(context);
+    return D_8007486C - aiScoreUnitPathDistance(context);
 }
 
 f32 aiScorePairingWeight(void *arg0) {

@@ -10,9 +10,9 @@ static inline void effectBlendColors(EffectProfile *profile, f32 phase, s32 reve
     u8 prim[4], env[4];
     void **colors = D_80139048;
 
-    func_800AB24C(env, colors[reverse ? profile->envEnd : profile->envStart],
+    colorLerpRgba(env, colors[reverse ? profile->envEnd : profile->envStart],
                   colors[reverse ? profile->envStart : profile->envEnd], phase);
-    func_800AB24C(prim, colors[reverse ? profile->primEnd : profile->primStart],
+    colorLerpRgba(prim, colors[reverse ? profile->primEnd : profile->primStart],
                   colors[reverse ? profile->primStart : profile->primEnd], phase);
     if (countdown) {
         prim[3] = (30 - countdown * prim[3]) / 30;

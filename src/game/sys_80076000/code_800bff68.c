@@ -21,7 +21,7 @@ u8 inputReadHoldFlagsB(void) {
     return D_80327D2C;
 }
 
-void func_800BFFC8(Gfx **list) {
+void warningScreenOverlayDraw(Gfx **list) {
     Gfx *gfx = *list;
     u64 now;
     f32 f;
@@ -51,7 +51,7 @@ void func_800BFFC8(Gfx **list) {
         func_800F4DFC(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
         func_800F4DFC(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
-        func_8010698C(&gfx);
+        gfxSetTextRenderState(&gfx);
         textSetPosition(0, 150);
         textSetColor(200, 200, 200, D_80327C50);
         switch (D_80327C34) {
@@ -61,7 +61,7 @@ void func_800BFFC8(Gfx **list) {
                 D_80327C34 = 1;
                 D_80327C54 = 5000000;
             }
-            func_80105D90(&gfx, D_801334C0, 5, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_801334C0, 5, 12, 0, 320);
             break;
         case 1:
             if (now > D_80327C38) {
@@ -69,7 +69,7 @@ void func_800BFFC8(Gfx **list) {
                 D_80327C34 = 2;
                 D_80327C54 = 5000000;
             }
-            func_80105D90(&gfx, D_80133538, 3, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_80133538, 3, 12, 0, 320);
             break;
         case 2:
             if (now > D_80327C38) {
@@ -77,13 +77,13 @@ void func_800BFFC8(Gfx **list) {
                 D_80327C34 = 3;
                 D_80327C54 = 5000000;
             }
-            func_80105D90(&gfx, D_80133594, 3, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_80133594, 3, 12, 0, 320);
             break;
         case 3:
             if (now > D_80327C38) {
                 D_80327C34 = 4;
             }
-            func_80105D90(&gfx, D_801335E8, 2, 12, 0, 320);
+            textDrawLinesCentered(&gfx, D_801335E8, 2, 12, 0, 320);
             break;
         }
     }

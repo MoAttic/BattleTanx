@@ -15,12 +15,12 @@ s32 func_80116EE0(OSPfs *pak) {
 
     result = pakVerifyId(pak);
     if (result == 2) {
-        result = func_80115A24(pak);
+        result = pakCheckIdPageA(pak);
     }
     if (result) {
         return result;
     }
-    result = func_801175A4(pak, &refs);
+    result = pakMapInodeReferences(pak, &refs);
     if (result) {
         return result;
     }
@@ -45,7 +45,7 @@ s32 func_80116EE0(OSPfs *pak) {
                         return result;
                     }
                 }
-                invalid = func_80117758(pak, link, &refs) - expected;
+                invalid = pakCountInodeReferences(pak, link, &refs) - expected;
                 if (invalid) {
                     break;
                 }

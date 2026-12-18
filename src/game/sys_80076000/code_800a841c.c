@@ -18,7 +18,7 @@ static inline void setIdentity(f32 matrix[4][4]) {
         }
     }
 }
-void func_800A841C(f32 src[4][4], f32 dst[4][4], u16 angle) {
+void matrixRotateYByAngle(f32 src[4][4], f32 dst[4][4], u16 angle) {
     f32 rot[4][4];
     f32 c;
     f32 s;
@@ -45,7 +45,7 @@ void func_800A841C(f32 src[4][4], f32 dst[4][4], u16 angle) {
     dst[3][0] = src[3][0];
 }
 
-void func_800A8580(f32 source[4][4], f32 output[4][4], u16 angle) {
+void matrixRotateXByAngle(f32 source[4][4], f32 output[4][4], u16 angle) {
     f32 rotation[4][4];
     s32 row;
     s32 column;

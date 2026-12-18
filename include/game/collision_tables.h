@@ -104,7 +104,7 @@ s32 cameraSetEyeOffsetBlended(void *, s32 *);
 s32 effectSpawnKind02(f32 *, f32 *, f32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_8008E29C(f32 *, f32 *, f32, s32, s32, s32, s32, s32, s32, s32);
 s32 entityResetValueF0SetAnchor(void *, s32);
-void func_800EED5C(void *, s32);
+void effectSpawnProfile42Muzzle(void *, s32);
 s32 effectSpawnKind0E(f32 *origin, u16 heading, u8 player, s32 owner);
 s32 func_800F3344(f32 *, s32, u8, s32);
 s32 effectSpawnKind1E(f32 *, f32 *, f32 *, u8, s32, s32);

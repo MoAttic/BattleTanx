@@ -1,7 +1,7 @@
 #include "sdk/os_calls.h"
 #include "sdk/controller_io.h"
 
-s32 func_801137F0(OSPfs *pak) {
+s32 pakReadReplyStatusA(OSPfs *pak) {
     s32 i, result;
     u8 *packet = (u8 *)D_auto_803C6290;
     PakPacket reply;
@@ -27,7 +27,7 @@ s32 func_801137F0(OSPfs *pak) {
     return result;
 }
 
-s32 func_80113958(OSPfs *pak) {
+s32 pakReadReplyStatusB(OSPfs *pak) {
     s32 i, result;
     u8 *packet = (u8 *)D_auto_803C6290;
     PakPacket reply;
@@ -53,7 +53,7 @@ s32 func_80113958(OSPfs *pak) {
     return result;
 }
 
-void func_80113AC4(s32 channel, u16 page, const u8 *data, s32 *buffer) {
+void pakPackWriteRequest(s32 channel, u16 page, const u8 *data, s32 *buffer) {
     u8 *packet = (u8 *)buffer;
     PakPacket request;
     int i;
@@ -83,7 +83,7 @@ void func_80113AC4(s32 channel, u16 page, const u8 *data, s32 *buffer) {
     *packet = 0xFE;
 }
 
-s32 func_80113C40(OSMesgQueue *queue, OSPfs *pak, s32 channel) {
+s32 pakInitRumble(OSMesgQueue *queue, OSPfs *pak, s32 channel) {
     s32 i, result;
     u8 page[32];
 
@@ -115,7 +115,7 @@ s32 func_80113C40(OSMesgQueue *queue, OSPfs *pak, s32 channel) {
         D_auto_803C6270[i] = 1;
         D_auto_803C6250[i] = 0;
     }
-    func_80113AC4(channel, 0x600, D_auto_803C6270, D_auto_803C6150[channel]);
-    func_80113AC4(channel, 0x600, D_auto_803C6250, D_auto_803C6050[channel]);
+    pakPackWriteRequest(channel, 0x600, D_auto_803C6270, D_auto_803C6150[channel]);
+    pakPackWriteRequest(channel, 0x600, D_auto_803C6250, D_auto_803C6050[channel]);
     return 0;
 }

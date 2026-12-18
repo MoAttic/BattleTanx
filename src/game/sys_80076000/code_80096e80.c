@@ -246,7 +246,7 @@ block_23:
         (*(s8 *)((u8 *)(temp_s1) + 0x405)) = 0;
         (*(s32 *)((u8 *)(temp_s1) + 0x1C)) = (s32) (*(s32 *)((u8 *)(temp_s1) + 0x20));
         matrixIdentity(var_s0);
-        func_800A7964(var_s0, temp_s1 + 0x30);
+        matrixFromEulerRadians(var_s0, temp_s1 + 0x30);
         vec3CopyToUnk30(var_s0, temp_s1 + 0x24);
         var_a2 = temp_s1 + 0x40C;
         (*(s32 *)((u8 *)(temp_s1) + 0x94)) = 0;

@@ -23,7 +23,7 @@ void screenLoadImage7(void) {
     cartDmaRead(D_B03D6940, D_803DA800, temp_s0);
     func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
     menuLoadBundleForDigit();
-    func_801053B0(1U);
+    fontInitTable(1U);
 }
 #ifdef NON_MATCHING
 #include "game/menu_graphics.h"
@@ -539,11 +539,11 @@ loop_2:
     temp_v0_22->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x20))];
     D_803276D4 = temp_v0_22 + 6;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x20))] + 0x200, 2, 1, 0xBB, 7, 0x20, 0x20, 0x17, 0x93, 0xBB, 7, 0, 0, temp_f20_3, temp_f20_3);
-    func_8010698C((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
     tableSelectIndex(1);
     textSetColor(0xFF, 0xBF, 0x17, 0xFF);
     textSetPosition(0x23, 0xA0);
-    func_80105C68(&D_803276D4, *(s32 *)((u8 *)&D_auto_80134960 + (sp5C[D_80327EE8] * 4)), 5, 0xA, 0);
+    textDrawLinesLeft(&D_803276D4, *(s32 *)((u8 *)&D_auto_80134960 + (sp5C[D_80327EE8] * 4)), 5, 0xA, 0);
     temp_v0_23 = D_803276D4;
     temp_v0_23->words.w0 = 0xFCFFFFFF;
     temp_v0_23->words.w1 = 0xFFFCF279;
@@ -596,7 +596,7 @@ s32 func_800C7D74(void) {
     cartDmaRead(D_B03D6940, D_803DA800, temp_s0);
     func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
     menuLoadBundleForDigit();
-    func_801053B0(1U);
+    fontInitTable(1U);
     do {
         flag802E17D0Set();
         flag802E17D0WaitClear();
@@ -773,7 +773,7 @@ void func_800C8210(void) {
         var_s0_3 += 1;
         loadMenuAssetOnce(temp_a0);
     } while (var_s0_3 < 4);
-    func_801053B0(1U);
+    fontInitTable(1U);
     D_80327F3C = -2;
     D_auto_80327F0C = 0xFF;
     D_auto_80327F08 = 0xFF;
@@ -1131,7 +1131,7 @@ loop_2:
             if ((*(s32 *)((u8 *)(temp_s0) + 0)) < 0) {
                 (*(s32 *)((u8 *)(temp_s0) + 0)) = 0;
             }
-            func_8010698C((Unknown800AB128 **) &D_803276D4);
+            gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
             if (var_fp_2 == 0) {
                 if (D_80327F3C != -2) {
                     var_a0 = 0x64;
@@ -1204,7 +1204,7 @@ block_27:
     (*(u8 **)((u8 *)(temp_v0_14) + 0x1C)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x24))];
     D_803276D4 = temp_v0_14 + 9;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x24))] + 0x200, 2, 1, 0x8F, 0x18, 0x20, 0x20, 0x59, 0x12, 0x8F, 0x18, 0, 0, temp_f20_3, temp_f20_3);
-    func_8010698C((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     tableSelectIndex(3);
     textSetPosition(0x24, 0xD1);
@@ -1353,7 +1353,7 @@ block_27:
         temp_v0_23->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
         D_803276D4 = temp_v0_23 + 6;
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x5E, 0xA5, 9, 9, 0, 0, temp_f20_3, temp_f20_3);
-        func_8010698C((Unknown800AB128 **) &D_803276D4);
+        gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         tableSelectIndex(3);
         textSetPosition(0x73, 0x52);
@@ -1419,7 +1419,7 @@ static inline void drawFrame(f32 *value)
     audioSlotsEnableAll();
     func_8007D998();
 }
-s32 func_800CA398(void) {
+s32 menuRunSelectionScreen(void) {
     u8 result;
     s32 i;
 
@@ -1547,7 +1547,7 @@ void screenLoadImage2(void)
 
     if (size <= 0x3A980) {
         cartDmaRead((u32)D_B049C740, D_803275F4, size);
-        func_801053B0(1);
+        fontInitTable(1);
         D_80327F40 = 0;
         D_80327F44 = 1;
         audioForwardCall80079C20(6);
@@ -1680,7 +1680,7 @@ void func_800CAA04(s32 unused) {
     temp_v0_4->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 4))];
     D_803276D4 = temp_v0_4 + 6;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 4))] + 0x200, 2, 1, 0xA6, 0x1E, 0x20, 0x20, D_auto_803275F8 + 0x4D, 0x16, 0xA6, 0x1E, 0, 0, temp_f20, temp_f20);
-    func_8010698C((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
     tableSelectIndex(2);
     if (D_80134E54 != 0) {
         var_a0 = 0x96;
@@ -1816,7 +1816,7 @@ void func_800CAA04(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_2) + 0x6C)) = (s32) (((((D_auto_803275F8 + 0x1E) * 4) & 0xFFF) << 0xC) | 0xF0);
     }
     sp44 = tableSelectMode(0U);
-    func_8010698C((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
     textSetColor(0xC8, 0xC8, 0x14, 0xA0);
     tableSelectIndex(3);
     if (D_80327614 != 0) {
@@ -1918,7 +1918,7 @@ void func_800CAA04(s32 unused) {
         temp_v0_10->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
         D_803276D4 = temp_v0_10 + 6;
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x63, 0x92, 9, 9, 0, 0, temp_f20_2, temp_f20_2);
-        func_8010698C((Unknown800AB128 **) &D_803276D4);
+        gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         tableSelectIndex(3);
         textSetPosition(0x76, 0x56);
@@ -1968,7 +1968,7 @@ s32 func_800CBDBC(void) {
     do {
         flag802E17D0Set();
         flag802E17D0WaitClear();
-        done = func_800CC1A8();
+        done = menuHandleOptionsInput();
         frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
         func_800CAA04(D_803276D8);
@@ -2000,7 +2000,7 @@ s32 func_800CBDBC(void) {
         textEntryReset();
         return 9;
     case 5:
-        if (func_800D0994()) {
+        if (controllerPakFindSaveEntryAlt()) {
             D_80134E75 = 2;
             return 10;
         }
@@ -2045,7 +2045,7 @@ INCLUDE_ASM("span_1000", func_800CBDBC);
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "span_1000/code_800abfd0.h"
-s32 func_800CC1A8(void)
+s32 menuHandleOptionsInput(void)
 {
     s32 buttons;
     s32 delta;
@@ -2087,7 +2087,7 @@ s32 func_800CC1A8(void)
         if (delta != 0) {
             soundSlot26Volume6200();
             D_80134E58 += delta;
-            func_800A90E0();
+            controllerSystemRescan();
             if (D_80134E58 <= 0) {
                 D_80134E58 = D_80126714;
             }
@@ -2143,7 +2143,7 @@ void screenLoadImage3(void) {
     temp_s0 = &D_auto_B04B4B00 - &D_auto_B04B39B0;
     cartDmaRead(&D_auto_B04B39B0, D_803DA800, temp_s0);
     func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
-    func_801053B0(1U);
+    fontInitTable(1U);
 }
 #ifdef NON_MATCHING
 s32 func_80105F24(Gfx **, s32 *, s32, s32);
@@ -2305,7 +2305,7 @@ s32 func_800CC4E4(s32 unused) {
     temp_v0_5->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x14))];
     D_803276D4 = temp_v0_5 + 6;
     func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x14))] + 0x200, 2, 1, 0x6D, 9, 0x20, 0x20, D_auto_803275F8 + 0x33, 0x67, 0x6D, 9, 0, 0, temp_f20, temp_f20);
-    func_8010698C((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
     tableSelectIndex(2);
     var_a0 = 0x96;
     if (D_80134E60 == 0) {
@@ -2458,7 +2458,7 @@ s32 func_800CC4E4(s32 unused) {
     }
     D_803276D4 = var_v0 + 6;
     func_800F3D40(&D_803276D4, var_a1_10 + D_803275F4 + 0x200, 2, 1, 8, 0xD, 0x20, 0x20, (D_80125794 * 0xD) + (D_auto_803275F8 + 0x36), 0x66, 8, 0xD, 0, 0, var_f0_2, var_f0_2);
-    func_8010698C((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
     textSetColor(0xFF, 0xAA, 0, 0xFF);
     switch (D_80134E64) {
     case 0:
@@ -2616,7 +2616,7 @@ block_43:
         temp_v0_12->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
         D_803276D4 = temp_v0_12 + 6;
         func_800F3D40(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x54, 0xA1, 9, 9, 0, 0, temp_f20_2, temp_f20_2);
-        func_8010698C((Unknown800AB128 **) &D_803276D4);
+        gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         tableSelectIndex(3);
         textSetPosition(0x76, 0x56);
@@ -2668,11 +2668,11 @@ s32 func_800CDFFC(void) {
     temp_s0 = &D_auto_B04B4B00 - &D_auto_B04B39B0;
     cartDmaRead(&D_auto_B04B39B0, D_803DA800, temp_s0);
     func_800F4F60(temp_s0, D_803DA800, 0x25800U, D_803275F4);
-    func_801053B0(1U);
+    fontInitTable(1U);
     do {
         flag802E17D0Set();
         flag802E17D0WaitClear();
-        temp_s1 = func_800CE214();
+        temp_s1 = menuHandleSettingsInput();
         frameInitTarget();
         D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
         func_800CC4E4(D_803276D8);

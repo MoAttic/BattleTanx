@@ -4,6 +4,6 @@
 #include <ultra64.h>
 
 /* code_800f5128 */
-void func_800F5960(void);
+void gameLoadStageAssets(void);
 
 #endif

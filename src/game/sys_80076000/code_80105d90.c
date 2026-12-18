@@ -3,7 +3,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-void func_80105D90(void *context, u8 *text, s32 lineCount, s32 lineHeight, s32 left, s32 right)
+void textDrawLinesCentered(void *context, u8 *text, s32 lineCount, s32 lineHeight, s32 left, s32 right)
 {
     s32 line;
     s32 width;
@@ -177,7 +177,7 @@ INCLUDE_ASM("span_1000", func_8010647C);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void func_8010698C(Unknown800AB128 **gfxp)
+void gfxSetTextRenderState(Unknown800AB128 **gfxp)
 {
     Unknown800AB128 *gfx = *gfxp;
 

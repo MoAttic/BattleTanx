@@ -5,7 +5,7 @@
 void __osSiGetAccess(void);
 void __osSiRelAccess(void);
 
-s32 func_80116C70(void *queue, OSPfs *pak, s32 channel) {
+s32 pakInitSystem(void *queue, OSPfs *pak, s32 channel) {
     s32 i;
     s32 result = 0;
     u16 sum, inverse;
@@ -41,7 +41,7 @@ s32 func_80116C70(void *queue, OSPfs *pak, s32 channel) {
         }
     }
     if (!(id->unk_18 & 1)) {
-        result = func_80115474(pak, id, &repaired);
+        result = pakRepairId(pak, id, &repaired);
         if (result) {
             return result;
         }

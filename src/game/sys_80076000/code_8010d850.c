@@ -15,7 +15,7 @@ typedef struct Record8010D850A {
     f32 value314;
 } Record8010D850A;
 
-void func_8010D850(void) {
+void playerDecayVelocityScale(void) {
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f20;
@@ -104,7 +104,7 @@ void effectKind1DDraw(EffectKind1D *effect) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-s32 func_8010DAA0(Unknown80090A0CPart1 *pos, s32 tag) {
+s32 effectSpawnKind1DMarker(Unknown80090A0CPart1 *pos, s32 tag) {
     Unknown8010DAA0Part1 *results[16];
     Unknown8010DAA0 box;
     s32 count;
@@ -208,7 +208,7 @@ inline void effectKind1DHandler(EffectKind1D *arg0, HandlerSender *arg1, s32 arg
         switch (action) {
         case 0:
             if ((arg0->createTick + 0x3C) < D_801B4AA8) {
-                func_8008B89C(arg0);
+                effectMoveToFreeList(arg0);
                 arg3->code = 8;
                 arg3->kind = 0x1E;
                 arg3->owner = arg0->owner;
@@ -217,7 +217,7 @@ inline void effectKind1DHandler(EffectKind1D *arg0, HandlerSender *arg1, s32 arg
             result = 1;
             break;
         case 29:
-            func_8008B89C(arg0);
+            effectMoveToFreeList(arg0);
             return;
         default:
             result = 1;
@@ -240,15 +240,15 @@ inline void effectReportDeadline(Unknown8010DD78 *effect, void *unused1, void *u
 #include "span_1000/code_8008f4ec.h"
 
 void effectForwardCall8B89C(void *effect) {
-    func_8008B89C(effect);
+    effectMoveToFreeList(effect);
 }
 
 #include "span_1000/code_8008f4ec.h"
 void effectForwardTo8B89C(void *effect) {
-    func_8008B89C(effect);
+    effectMoveToFreeList(effect);
 }
 
-void func_8010DDD4(EffectKind1D *effect, HandlerSender *sender, u32 action,
+void effectKind1DHandleEvent(EffectKind1D *effect, HandlerSender *sender, u32 action,
                    void *unused, EffectMessage *result) {
     switch (action) {
     case 0:
@@ -259,7 +259,7 @@ void func_8010DDD4(EffectKind1D *effect, HandlerSender *sender, u32 action,
         break;
     case 3:
     case 7:
-        func_8008B89C(effect);
+        effectMoveToFreeList(effect);
         break;
     }
 }

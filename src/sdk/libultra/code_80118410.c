@@ -1,6 +1,6 @@
 #include "sdk/pak_directory.h"
 
-s32 func_80118410(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension, s32 *index) {
+s32 pakFindEntry(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension, s32 *index) {
     s32 i, j;
     PakEntry entry;
     s32 result = 0;

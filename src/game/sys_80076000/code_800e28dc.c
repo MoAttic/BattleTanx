@@ -10,7 +10,7 @@
 #include "span_1000/code_8008f4ec.h"
 #include "include_asm.h"
 
-void func_800E28DC(CombatUnit *unit, f32 *point, s32 *bodyDelta, s32 *headDelta, s32 arg4) {
+void unitComputeHeadingErrors(CombatUnit *unit, f32 *point, s32 *bodyDelta, s32 *headDelta, s32 arg4) {
     struct {
         f32 z;
         f32 x;

@@ -2,7 +2,7 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-const char *func_800863F4(u32 level) {
+const char *levelGetName(u32 level) {
     switch (level) {
         case 0:
             return "Cinematic";
@@ -67,7 +67,7 @@ const char *func_800863F4(u32 level) {
 INCLUDE_DATA("span_1000", D_800716D8);
 #include "shared/bt_rom_assets.h"
 
-void func_800865E0(void) {
+void levelAssetRangesInit(void) {
     D_80125A68[0].start = D_auto_B0738900;
     D_80125A68[1].start = D_auto_B073B2F0;
     D_80125A68[2].start = D_auto_B0742D50;

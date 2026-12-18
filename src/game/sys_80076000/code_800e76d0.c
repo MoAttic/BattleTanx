@@ -172,7 +172,7 @@ f32 aiScoreZero7928(void) {
     return 0.0f;
 }
 
-f32 func_800E7934(void) {
+f32 aiScoreLinksPlayer0(void) {
     PlayerRecord *player;
     PlayerLinks *links;
     ScoreLink *node;
@@ -216,7 +216,7 @@ f32 func_800E7934(void) {
     return total + bonus;
 }
 
-f32 func_800E7A50(void) {
+f32 aiScoreLinksPlayer1(void) {
     PlayerRecord *player;
     PlayerLinks *links;
     ScoreLink *node;
@@ -260,7 +260,7 @@ f32 func_800E7A50(void) {
     return total + bonus;
 }
 
-f32 func_800E7B7C(void) {
+f32 aiScoreLinksPlayer2(void) {
     PlayerRecord *player;
     PlayerLinks *links;
     ScoreLink *node;
@@ -304,7 +304,7 @@ f32 func_800E7B7C(void) {
     return total + bonus;
 }
 
-f32 func_800E7CA8(void) {
+f32 aiScoreLinksPlayer3(void) {
     PlayerRecord *player;
     PlayerLinks *links;
     ScoreLink *node;

@@ -93,7 +93,7 @@ void func_8007720C(void) {
         "nop\n"
         "lui $sp, %%hi(D_auto_801479D0)\n"
         "addiu $sp, $sp, %%lo(D_auto_801479D0)\n"
-        "jal func_800769B0\n"
+        "jal cartCommandServerLoop\n"
         "nop\n"
         "jal cartFlushDataCache\n"
         "nop\n"

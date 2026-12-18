@@ -14,7 +14,7 @@
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "game/effect_colors.h"
 
-s32 func_800EE000(void *source, u32 indexX, u32 yz) {
+s32 effectSpawnProfile40(void *source, u32 indexX, u32 yz) {
     OffsetEffect *effect = effectAllocate(1, 40, 64);
     Vec3f *position = source;
     s16 y = yz >> 16;
@@ -44,7 +44,7 @@ s32 func_800EE000(void *source, u32 indexX, u32 yz) {
     return 1;
 }
 
-void func_800EE164(OffsetEffect *effect, s32 *result) {
+void effectUpdateProfile40(OffsetEffect *effect, s32 *result) {
     u32 duration;
     EffectProfile *profile = D_auto_80137940[effect->index];
 

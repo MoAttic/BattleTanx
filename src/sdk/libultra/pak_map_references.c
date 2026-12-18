@@ -1,6 +1,6 @@
 #include "sdk/pak_directory.h"
 
-s32 func_801175A4(OSPfs *pak, PakReferenceMap *refs) {
+s32 pakMapInodeReferences(OSPfs *pak, PakReferenceMap *refs) {
     s32 i, index, first;
     u8 bank;
     PakPage link;

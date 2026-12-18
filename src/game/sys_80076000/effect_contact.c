@@ -18,19 +18,19 @@ void effectContactHandler(u8 *effect, EffectContact *sender, u8 *hit, s32 *resul
     case 2:
     case 12:
     case 22:
-        func_8008B89C(effect);
+        effectMoveToFreeList(effect);
         *result = 0;
         break;
     case 0:
         unitPlayHitSound(sender->unit, 0x23);
         effect[0x1C] = 1;
         *(u16 *)(effect + 0x1E) = *(u16 *)(hit + 0xC);
-        func_8008B89C(effect);
+        effectMoveToFreeList(effect);
         *result = 4;
         break;
     case 5:
     case 18:
-        func_8008B89C(effect);
+        effectMoveToFreeList(effect);
         break;
     }
 }

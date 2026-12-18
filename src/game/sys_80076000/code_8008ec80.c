@@ -22,7 +22,7 @@ typedef struct MovingEffect {
     u8 flags;
 } MovingEffect;
 
-void func_8008EC80(void *object, s32 *status) {
+void effectUpdateFallingDebris(void *object, s32 *status) {
     MovingEffect *effect = object;
     f32 height;
 
@@ -57,7 +57,7 @@ void effectDrawScaledModel(void *arg0) {
 
     matrix = D_80071C04;
     scene = (s32)sceneGet();
-    func_800A7800((f32 (*)[4])matrix.value00, (*(u16 *)((u8 *)(arg0) + 0x28)), (*(u16 *)((u8 *)(arg0) + 0x26)), (*(u16 *)((u8 *)(arg0) + 0x24)));
+    matrixFromEulerAngles16((f32 (*)[4])matrix.value00, (*(u16 *)((u8 *)(arg0) + 0x28)), (*(u16 *)((u8 *)(arg0) + 0x26)), (*(u16 *)((u8 *)(arg0) + 0x24)));
     vec3CopyToUnk30(matrix.value00, arg0 + 0xC);
     scale = (*(f32 *)((u8 *)(arg0) + 0x3C));
     if ((f64) scale != D_80071C48) {
