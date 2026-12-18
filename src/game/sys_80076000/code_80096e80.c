@@ -46,11 +46,11 @@ s32 viewObjectIsSelectable(void *arg0, s32 arg1) {
 #ifdef NON_MATCHING
 #include "game/vehicle_data.h"
 s32 sceneGet();
-s32 func_800E4104(s16, s32, u8);
+s32 unitInitAiState(s16, s32, u8);
 s32 angleFromRadiansLookup(f32);
 s32 spatialRecordInsert(void *, s32, s32, s32, s32, s32, s32, u16, u16);
 
-s32 func_80097038(s32 arg0, void *arg1) {
+s32 unitSpawnDeathEffectSlot(s32 arg0, void *arg1) {
     s32 var_a3;
     PlayerRecord *temp_v0;
     f32 (*var_s0)[4];
@@ -84,7 +84,7 @@ s32 func_80097038(s32 arg0, void *arg1) {
     temp_s1 = unitGetRecord(arg0);
     temp_v0 = playerGetRecord((*(u16 *)((u8 *)(arg1) + 2)));
     temp_s5 = tableEntry72Get(temp_v0->id);
-    temp_v0_2 = func_8008AE18(1, 0, 0x14);
+    temp_v0_2 = effectSlotFree(1, 0, 0x14);
     if (temp_v0_2 != NULL) {
         (*(void **)((u8 *)(temp_s1) + 0x504)) = temp_v0_2;
         (*(void **)((u8 *)(temp_v0_2) + 0xC)) = temp_s1;
@@ -322,7 +322,7 @@ block_60:
         (*(s32 *)((u8 *)(temp_s1) + 0x4FC)) = 0;
         if ((*(u8 *)((u8 *)(temp_v0_2) + 0x11)) == 0) {
             if (D_80135834 != 0) {
-                func_800E4104(arg0, (*(u8 *)((u8 *)(arg1) + 0x16)) == 0, (*(u8 *)((u8 *)(arg1) + 0x1E)));
+                unitInitAiState(arg0, (*(u8 *)((u8 *)(arg1) + 0x16)) == 0, (*(u8 *)((u8 *)(arg1) + 0x1E)));
             } else {
                 (*(s8 *)((u8 *)(temp_s1) + 0x350)) = 0;
                 (*(s8 *)((u8 *)(temp_s1) + 0x40A)) = 0x10;
@@ -347,8 +347,8 @@ block_60:
         case 6:
             if ((temp_v0->type == 0) && (temp_v0->id != 9)) {
 block_79:
-                func_8009A22C(temp_s1, (*(s32 *)((u8 *)(temp_s5) + 0x40)));
-                func_8009A22C(temp_s1, (*(s32 *)((u8 *)(temp_s5) + 0x44)));
+                unitDropRewardByKind(temp_s1, (*(s32 *)((u8 *)(temp_s5) + 0x40)));
+                unitDropRewardByKind(temp_s1, (*(s32 *)((u8 *)(temp_s5) + 0x44)));
             }
             break;
         case 0:
@@ -370,7 +370,7 @@ block_79:
     return -1;
 }
 #else
-INCLUDE_ASM("span_1000", func_80097038);
+INCLUDE_ASM("span_1000", unitSpawnDeathEffectSlot);
 #endif
 #include "shared/bt_menu_render.h"
 #include "shared/bt_records.h"

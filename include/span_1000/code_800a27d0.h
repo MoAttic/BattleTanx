@@ -3,7 +3,7 @@
 #pragma once
 #include "shared/bt_camera.h"
 
-void func_800A27D0();
+void effectKind1BReportByKind();
 void effectKind1BApplyPointDamage();
 void effectKind1BApplyImpact();
 

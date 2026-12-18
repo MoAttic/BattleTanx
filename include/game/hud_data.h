@@ -70,9 +70,9 @@ extern void *D_auto_8037A12C;
 
 s32 timeBonusCompute(s32 *);
 s32 textDrawNumber(Gfx **);
-void func_800D20E4(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void hudDrawLevelResults(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void menuDrawLevelCounter(s32, s32);
-void func_800D3E28(s32, s32, s32, s32, s32, s32, s32);
-void func_801009E8(s32);
+void hudDrawBonusTally(s32, s32, s32, s32, s32, s32, s32);
+void hudDrawPlayerStatsPanel(s32);
 
 #endif

@@ -26,7 +26,7 @@ s32 queryObjectInit(void *, Vec3f *, s32, s32);
 s32 cameraEffectCreate(s32, s32, s32, s32, s32);
 s32 sceneGet();
 s32 viewObjectIsSelectable(void *, s32);
-s32 func_80097038(s16, s32 *);
+s32 unitSpawnDeathEffectSlot(s16, s32 *);
 s32 slotClear(void *);
 
 #endif

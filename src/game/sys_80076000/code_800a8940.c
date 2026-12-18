@@ -328,7 +328,7 @@ void entryNameDecode(u8 *name, u8 *entry) {
     *name = 0;
 }
 #ifdef NON_MATCHING
-s32 func_800A95C0(s32 arg0, void *arg1, s32 *arg2) {
+s32 pakGetFileStateLocked(s32 arg0, void *arg1, s32 *arg2) {
     s32 var_s0;
     s32 var_s2;
     void *var_s1;
@@ -358,7 +358,7 @@ block_5:
     return var_s0;
 }
 #else
-INCLUDE_ASM("span_1000", func_800A95C0);
+INCLUDE_ASM("span_1000", pakGetFileStateLocked);
 #endif
 s32 controllerPakFindFile(s32 channel, s32 *fileNumber) {
     s32 status;

@@ -134,7 +134,7 @@ typedef struct SpatialRecord {
 
 void pointInitLoop(SpatialRecord record);
 
-u8 func_8010B9C8(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4);
+u8 spatialRayCastRectSweep(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4);
 
 
 #endif

@@ -152,7 +152,7 @@ void menuDrawTimeLineB(s32 ticks) {
 #ifdef NON_MATCHING
 #include "game/mapped_data.h"
 
-void func_800D1BA0(s32 arg0) {
+void hudSetupResultsRenderState(s32 arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a1;
@@ -226,5 +226,5 @@ void func_800D1BA0(s32 arg0) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800D1BA0);
+INCLUDE_ASM("span_1000", hudSetupResultsRenderState);
 #endif

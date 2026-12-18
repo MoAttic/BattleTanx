@@ -172,7 +172,7 @@ typedef struct Record800E0EFCA {
     f32 value04;
 } Record800E0EFCA;
 
-s32 func_800E0EFC(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
+s32 lineSegmentSideTest(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     Record800E0EFCA *arg0Record = arg0;
     Record800E0EFCA *arg1Record = arg1;
     Record800E0EFCA *arg2Record = arg2;
@@ -243,7 +243,7 @@ block_25:
     return 1;
 }
 #else
-INCLUDE_ASM("span_1000", func_800E0EFC);
+INCLUDE_ASM("span_1000", lineSegmentSideTest);
 #endif
 
 #include "shared/bt_span_1000_code_80091a60.h"
@@ -271,7 +271,7 @@ void rangeSeparate(f32 *source, f32 *target)
 #ifdef NON_MATCHING
 #include "game/navigation_data.h"
 
-s32 func_800E1118(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s16 *arg5) {
+s32 lineSegmentIntersectPoint(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s16 *arg5) {
     f32 sp0, sp4;
     f32 sp8;
     f32 spC;
@@ -489,7 +489,7 @@ block_62:
     return var_v0;
 }
 #else
-INCLUDE_ASM("span_1000", func_800E1118);
+INCLUDE_ASM("span_1000", lineSegmentIntersectPoint);
 #endif
 
 void meshCellCentroid(const MeshCorner *cell, struct PolygonPoint *out) {

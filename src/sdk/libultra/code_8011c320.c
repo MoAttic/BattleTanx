@@ -17,7 +17,7 @@ typedef struct SoundEvent {
 } SoundEvent;
 
 /* The caller passes the queue in s2 and the sound in s3. */
-void func_8011C320(ListNode *queue, void *sound) {
+void audioRemoveSoundEvents(ListNode *queue, void *sound) {
     OSIntMask mask = osSetIntMask(1);
     SoundEvent *event = (SoundEvent *)queue[1].prev;
     SoundEvent *next;
@@ -36,7 +36,7 @@ void func_8011C320(ListNode *queue, void *sound) {
     osSetIntMask(mask);
 }
 #else
-INCLUDE_ASM("span_1000", func_8011C320);
+INCLUDE_ASM("span_1000", audioRemoveSoundEvents);
 #endif
 #include "shared/bt_span_1000_code_8011c2b0.h"
 
@@ -166,7 +166,7 @@ void audioProcessSoundEvents(void *arg0) {
                         audioVoicePostType15(((ALSndPlayer *)arg0)->drvr, temp_s5);
                         audioVoiceRelease(((ALSndPlayer *)arg0)->drvr, temp_s5);
                         local.sp4C = var_s4;
-                        func_8011C320((ListNode *)temp_s7, temp_s5);
+                        audioRemoveSoundEvents((ListNode *)temp_s7, temp_s5);
 block_45:
                         (*(s32 *)((u8 *)(temp_s5) + 0x28)) = 0;
                     }
@@ -230,7 +230,7 @@ block_45:
                 audioVoicePostType15(((ALSndPlayer *)arg0)->drvr, temp_s5);
                 audioVoiceRelease(((ALSndPlayer *)arg0)->drvr, temp_s5);
                 local.sp4C = var_s4;
-                func_8011C320((ListNode *)temp_s7, temp_s5);
+                audioRemoveSoundEvents((ListNode *)temp_s7, temp_s5);
                 goto block_45;
             }
         }

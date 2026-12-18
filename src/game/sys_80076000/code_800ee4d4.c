@@ -91,7 +91,7 @@ void effectUpdateProfile41Pulse(PulseEffect *effect) {
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "game/effect_colors.h"
 
-void func_800EE8B4(PulseEffect *effect) {
+void effectDrawProfile41(PulseEffect *effect) {
     EffectProfile *profile = D_auto_80137940[effect->index];
     EffectMatrix16 matrix, rotated = D_80074B70;
     u32 period = profile->timing.period;
@@ -115,7 +115,7 @@ void func_800EE8B4(PulseEffect *effect) {
                   (s32)commands, 2, point, D_auto_80074BDC);
 }
 #else
-INCLUDE_ASM("span_1000", func_800EE8B4);
+INCLUDE_ASM("span_1000", effectDrawProfile41);
 #endif
 void effectCollisionHandlerA(void *arg0, void *arg1, s32 unused2, void *arg3) {
     if ((*(s32 *)((u8 *)(arg1) + 8)) == 0) {

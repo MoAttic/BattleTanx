@@ -9,7 +9,7 @@
 #include "sdk/format_data.h"
 
 /* The float formatter passes these five values in s0 through s4. */
-void func_80123410(FormatState *state, u8 *digits, s16 exponent, s16 count, u8 format) {
+void formatFloatDigitsEmit(FormatState *state, u8 *digits, s16 exponent, s16 count, u8 format) {
     s16 var_s2;
     s16 var_s2_2;
     s16 var_s3;
@@ -168,7 +168,7 @@ void func_80123410(FormatState *state, u8 *digits, s16 exponent, s16 count, u8 f
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80123410);
+INCLUDE_ASM("span_1000", formatFloatDigitsEmit);
 #endif
 #include "shared/audio_callbacks.h"
 #include "shared/bt_span_1000_code_80123410.h"
@@ -186,7 +186,7 @@ void noopStub80123978(void) {
 s32 divideWithRemainder32(s32 *, s32, s32);
 #include "sdk/format_data.h"
 
-void func_80123980(void *arg0, u8 arg1) {
+void formatFloatConversion(void *arg0, u8 arg1) {
     u8 digits[32];
     s16 sp9A;
     s32 division[2];
@@ -404,8 +404,8 @@ loop_51:
             }
         }
     }
-    func_80123410(arg0, var_s5_3, sp9A, var_s3, arg1);
+    formatFloatDigitsEmit(arg0, var_s5_3, sp9A, var_s3, arg1);
 }
 #else
-INCLUDE_ASM("span_1000", func_80123980);
+INCLUDE_ASM("span_1000", formatFloatConversion);
 #endif

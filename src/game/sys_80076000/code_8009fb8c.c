@@ -151,7 +151,7 @@ u16 unitHeadingFromMotionVector(void *arg0, void *arg1) {
 #include "game/vehicle_data.h"
 #include "shared/bt_span_1000_code_80107168.h"
 
-s32 func_8009FEE0(Unknown800A75EC *entity, s32 a, s32 b, u16 angle) {
+s32 unitUpdateSpatialBox(Unknown800A75EC *entity, s32 a, s32 b, u16 angle) {
     CombatUnit *unit = (CombatUnit *)entity;
     union { s32 bits; f32 value; } x, z;
     AreaBox box;
@@ -196,7 +196,7 @@ s32 func_8009FEE0(Unknown800A75EC *entity, s32 a, s32 b, u16 angle) {
 }
 #else
 INCLUDE_ASM("span_1000", unitHeadingFromMotionVector);
-INCLUDE_ASM("span_1000", func_8009FEE0);
+INCLUDE_ASM("span_1000", unitUpdateSpatialBox);
 #endif
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "shared/bt_span_1000_code_8008011c.h"
@@ -214,7 +214,7 @@ s32 entityFindReachablePoint(Unknown800A75EC *entity)
         offset = ((entity->value04 + i) % playerGetCount()) * 0x3C;
         do {
             point = (Unknown800A0134 *) ((u8 *) session + offset);
-            if (func_8009FEE0(entity, point->value280, point->value284, point->value288) >= 0) {
+            if (unitUpdateSpatialBox(entity, point->value280, point->value284, point->value288) >= 0) {
                 return 1;
             }
             j++;
@@ -226,7 +226,7 @@ s32 entityFindReachablePoint(Unknown800A75EC *entity)
 #ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_80107168.h"
 
-s32 func_800A0218(CombatUnit *unit) {
+s32 unitQueryNearbyByKind(CombatUnit *unit) {
     AreaBox box;
     struct QueryResult *hits[16];
     s32 count, x, z;
@@ -249,7 +249,7 @@ s32 func_800A0218(CombatUnit *unit) {
     return count == 0 || (count == 1 && hits[0] == unit->effect);
 }
 #else
-INCLUDE_ASM("span_1000", func_800A0218);
+INCLUDE_ASM("span_1000", unitQueryNearbyByKind);
 #endif
 INCLUDE_ASM("span_1000", func_800A037C);
 #include "game/sys_80076000.h"

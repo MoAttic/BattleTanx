@@ -55,7 +55,7 @@ void compressInitModel(void) {
 #include "span_1000/code_800f45c8.h"
 #include "game/frame_state.h"
 
-void func_800F5264(s32 arg0) {
+void arithRescaleFrequencies(s32 arg0) {
     s32 *temp_a0;
     s32 *temp_a3;
     s32 *temp_v0_2;
@@ -128,10 +128,10 @@ void func_800F5264(s32 arg0) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800F5264);
+INCLUDE_ASM("span_1000", arithRescaleFrequencies);
 #endif
 #include "game/mapped_data.h"
-void func_800F5264(s32 symbol);
+void arithRescaleFrequencies(s32 symbol);
 int tableSearch8035DC00(u32 value);
 int tableSearch8035E0F0(u32 value);
 
@@ -161,7 +161,7 @@ s32 arithDecodeSymbol(void) {
         D_8035CD24 = D_8035CD24 * 2 + bitstreamReadBit();
     }
     value = D_8035D220[symbol];
-    func_800F5264(symbol);
+    arithRescaleFrequencies(symbol);
     return value;
 }
 
@@ -311,8 +311,8 @@ loadLevel:
 #ifdef NON_MATCHING
 s32 frameCallList1(s32 *);
 s32 frameCallList2(s32 *);
-s32 func_800C4E44(Gfx **);
-s32 func_800F4794(s32);
+s32 loadingScreenDrawFrame(Gfx **);
+s32 hudDrawRotatingOverlay(s32);
 void hudDrawForPlayers1(s32);
 void hudDrawForPlayers2(s32);
 void hudDrawForPlayers3(s32);
@@ -431,7 +431,7 @@ s32 hudDrawAll(void) {
         }
         temp_v1_3 = D_80327B4C;
         if (temp_v1_3 == 0x13) {
-            func_800C4E44(&D_8037A174);
+            loadingScreenDrawFrame(&D_8037A174);
         }
         if (temp_v1_3 == 2) {
             creditsDrawScroll(&D_8037A174);
@@ -439,7 +439,7 @@ s32 hudDrawAll(void) {
         goto block_63;
     }
     if (D_8012578C == 2) {
-        func_800FFF78();
+        hudDrawPauseOverlay();
         goto block_63;
     }
     if ((D_8012578C == 3) && ((u32) D_auto_801B4AD0 < 0x11U)) {
@@ -529,7 +529,7 @@ s32 hudDrawAll(void) {
             if (D_auto_80362110 != temp_s1) {
                 soundPlayEffectSlot(1, 0);
             }
-            func_800F4794(temp_s1);
+            hudDrawRotatingOverlay(temp_s1);
             D_801428D8 += 1;
             if (gameStateModeIs3To6() != 0) {
                 gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
@@ -720,7 +720,7 @@ void hudDrawForPlayers1(s32 unused) {
             if (gameGetCurrentState()->unk4 != 0x10) {
                 var_t0 = *(s32 *)((u8 *)&D_auto_80142DEC + ((gameGetCurrentState()->unk8 + 1) * 0x220));
             }
-            func_800D20E4(temp_s7, temp_s1, temp_fp, local.sp5C, local.sp40, temp_s0_3, temp_s6, temp_s4, temp_s5, temp_s2, var_t0, temp_s3->id);
+            hudDrawLevelResults(temp_s7, temp_s1, temp_fp, local.sp5C, local.sp40, temp_s0_3, temp_s6, temp_s4, temp_s5, temp_s2, var_t0, temp_s3->id);
             return;
         }
         if (gameGetCurrentState()->unk0 == temp_s0_2) {
@@ -731,7 +731,7 @@ void hudDrawForPlayers1(s32 unused) {
                 temp_s0_4 = (((*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)) - 5) / 3) + 1;
                 temp_s4_2 = *(s32 *)((u8 *)&D_auto_80142DEC + ((gameGetCurrentState()->unk8 + 1) * 0x220));
                 temp_s3_2 = *(s32 *)((u8 *)&D_auto_80142DF4 + ((gameGetCurrentState()->unk8 + 1) * 0x220));
-                func_800D3E28(temp_s2_2, temp_s0_4, temp_s1_2, temp_s5_2, temp_s4_2, playerGetRecord(0U)->value210, temp_s3_2);
+                hudDrawBonusTally(temp_s2_2, temp_s0_4, temp_s1_2, temp_s5_2, temp_s4_2, playerGetRecord(0U)->value210, temp_s3_2);
             }
         } else {
             resultsDrawStats();
@@ -803,12 +803,12 @@ block_15:
         } else {
             temp_a0 = temp_v0->messageColor;
             if (temp_a0 != 0) {
-                func_80101E9C(temp_a0, 0U, 0, (s32) temp_v0);
+                hudDrawCornerMessage(temp_a0, 0U, 0, (s32) temp_v0);
                 if (temp_v0->messageExpireTick < D_801B4AA8) {
                     temp_v0->messageColor = 0;
                 }
             }
-            func_80100550(1);
+            hudDrawPlayerMarkers(1);
             if ((gameGetCurrentState()->unk0 != 0U) && (gameGetCurrentState()->unk0 != 9U) && (gameGetCurrentState()->unk0 != 7U)) {
                 temp_v0_4 = D_8037A174;
                 (*(s32 *)((u8 *)(temp_v0_4) + 8)) = 0xBA000E02;
@@ -1162,9 +1162,9 @@ block_42:
                 textSetPosition(0x11A, 0x14);
                 temp_v0_6 = (*(u16 *)((u8 *)((((*(s32 *)((u8 *)(local.sp54) + 0x468)) * 2) + local.sp54)) + 0x480));
                 textDrawNumberReversed(&D_8037A174, (s16) temp_v0_6);
-                func_800FF73C(0x7B, 0x10, (*(s32 *)((u8 *)(local.sp54) + 0x1C)), (*(s32 *)((u8 *)(local.sp54) + 0x20)));
+                hudDrawBarsPlayers12(0x7B, 0x10, (*(s32 *)((u8 *)(local.sp54) + 0x1C)), (*(s32 *)((u8 *)(local.sp54) + 0x20)));
             }
-            func_801009E8(0);
+            hudDrawPlayerStatsPanel(0);
         }
     }
 }
@@ -1338,7 +1338,7 @@ void hudDrawForPlayers2(s32 unused) {
             temp_v0_5 = playerGetRecord(temp_s1);
             temp_a0_2 = temp_v0_5->messageColor;
             if (temp_a0_2 != 0) {
-                func_80101E9C(temp_a0_2, (u32) temp_s1, 1, (s32) temp_v0_5);
+                hudDrawCornerMessage(temp_a0_2, (u32) temp_s1, 1, (s32) temp_v0_5);
                 if (temp_v0_5->messageExpireTick < D_801B4AA8) {
                     temp_v0_5->messageColor = 0;
                 }
@@ -1460,7 +1460,7 @@ void hudDrawForPlayers2(s32 unused) {
                 } while (var_s0_2 != NULL);
             }
         }
-        func_80100550(2, var_a1_2, var_a2, var_a3);
+        hudDrawPlayerMarkers(2, var_a1_2, var_a2, var_a3);
         if ((gameGetCurrentState()->unk0 != 0U) && (gameGetCurrentState()->unk0 != 9U) && (gameGetCurrentState()->unk0 != 7U)) {
             if (sp77 != 0) {
                 temp_t5 = D_8037A174;
@@ -1819,12 +1819,12 @@ void hudDrawForPlayers2(s32 unused) {
             textDrawNumberReversed(&D_8037A174, (s16) temp_v0_10);
         }
         if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
-            func_800FF73C(0x7B, 0x10, (*(s32 *)((u8 *)(D_auto_8037A120) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A120) + 0x20)));
+            hudDrawBarsPlayers12(0x7B, 0x10, (*(s32 *)((u8 *)(D_auto_8037A120) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A120) + 0x20)));
         }
         if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 4)) != 0) {
-            func_800FF73C(0x7B, 0x7E, (*(s32 *)((u8 *)(D_auto_8037A124) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A124) + 0x20)));
+            hudDrawBarsPlayers12(0x7B, 0x7E, (*(s32 *)((u8 *)(D_auto_8037A124) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A124) + 0x20)));
         }
-        func_801009E8(1);
+        hudDrawPlayerStatsPanel(1);
     }
 }
 
@@ -2023,7 +2023,7 @@ void hudDrawForPlayers3(s32 unused) {
             temp_v0_7 = playerGetRecord(temp_s1);
             temp_a0_2 = temp_v0_7->messageColor;
             if (temp_a0_2 != 0) {
-                func_80101E9C(temp_a0_2, (u32) temp_s1, 2, (s32) temp_v0_7);
+                hudDrawCornerMessage(temp_a0_2, (u32) temp_s1, 2, (s32) temp_v0_7);
                 if (temp_v0_7->messageExpireTick < D_801B4AA8) {
                     temp_v0_7->messageColor = 0;
                 }
@@ -2031,7 +2031,7 @@ void hudDrawForPlayers3(s32 unused) {
             var_s2 += 1;
         }
     } while ((u32) (var_s2 & 0xFFFF) < 3U);
-    func_80100550(3);
+    hudDrawPlayerMarkers(3);
     temp_v1_4 = D_8037A174;
     (*(s32 *)((u8 *)(temp_v1_4) + 8)) = 0xBA000E02;
     (*(void **)((u8 *)(temp_v1_4) + 0xC)) = (void *)0x8000;
@@ -2661,15 +2661,15 @@ void hudDrawForPlayers3(s32 unused) {
         textDrawNumberReversed(&D_8037A174, (s16) temp_v0_14);
     }
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
-        func_800FFB58(0x86, 0x10, (*(s32 *)((u8 *)(D_auto_8037A120) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A120) + 0x20)));
+        hudDrawBarsPlayers34(0x86, 0x10, (*(s32 *)((u8 *)(D_auto_8037A120) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A120) + 0x20)));
     }
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 4)) != 0) {
-        func_800FFB58(0x42, 0x7E, (*(s32 *)((u8 *)(D_auto_8037A124) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A124) + 0x20)));
+        hudDrawBarsPlayers34(0x42, 0x7E, (*(s32 *)((u8 *)(D_auto_8037A124) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A124) + 0x20)));
     }
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 8)) != 0) {
-        func_800FFB58(0xCB, 0x7D, (*(s32 *)((u8 *)(D_auto_8037A128) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A128) + 0x20)));
+        hudDrawBarsPlayers34(0xCB, 0x7D, (*(s32 *)((u8 *)(D_auto_8037A128) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A128) + 0x20)));
     }
-    func_801009E8(2);
+    hudDrawPlayerStatsPanel(2);
 }
 
 
@@ -2903,7 +2903,7 @@ void hudDrawForPlayers4(s32 unused) {
             temp_v0_9 = playerGetRecord(temp_s1);
             temp_a0_3 = temp_v0_9->messageColor;
             if (temp_a0_3 != 0) {
-                func_80101E9C(temp_a0_3, (u32) temp_s1, 3, (s32) temp_v0_9);
+                hudDrawCornerMessage(temp_a0_3, (u32) temp_s1, 3, (s32) temp_v0_9);
                 if (temp_v0_9->messageExpireTick < D_801B4AA8) {
                     temp_v0_9->messageColor = 0;
                 }
@@ -2911,7 +2911,7 @@ void hudDrawForPlayers4(s32 unused) {
             var_s2 += 1;
         }
     } while ((var_s2 & 0xFFFF) < 4);
-    func_80100550(4);
+    hudDrawPlayerMarkers(4);
     temp_v1_4 = D_8037A174;
     (*(s32 *)((u8 *)(temp_v1_4) + 8)) = 0xBA000E02;
     (*(void **)((u8 *)(temp_v1_4) + 0xC)) = (void *)0x8000;
@@ -3709,21 +3709,21 @@ void hudDrawForPlayers4(s32 unused) {
         textDrawNumberReversed(&D_8037A174, (s16) temp_v0_18);
     }
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
-        func_800FFB58(0x42, 0xE, (*(s32 *)((u8 *)(D_auto_8037A120) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A120) + 0x20)));
+        hudDrawBarsPlayers34(0x42, 0xE, (*(s32 *)((u8 *)(D_auto_8037A120) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A120) + 0x20)));
     }
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 4)) != 0) {
-        func_800FFB58(0xCB, 0xE, (*(s32 *)((u8 *)(D_auto_8037A124) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A124) + 0x20)));
+        hudDrawBarsPlayers34(0xCB, 0xE, (*(s32 *)((u8 *)(D_auto_8037A124) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A124) + 0x20)));
     }
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 8)) != 0) {
-        func_800FFB58(0x42, 0x7D, (*(s32 *)((u8 *)(D_auto_8037A128) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A128) + 0x20)));
+        hudDrawBarsPlayers34(0x42, 0x7D, (*(s32 *)((u8 *)(D_auto_8037A128) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A128) + 0x20)));
     }
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0xC)) != 0) {
-        func_800FFB58(0xCB, 0x7D, (*(s32 *)((u8 *)(D_auto_8037A12C) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A12C) + 0x20)));
+        hudDrawBarsPlayers34(0xCB, 0x7D, (*(s32 *)((u8 *)(D_auto_8037A12C) + 0x1C)), (*(s32 *)((u8 *)(D_auto_8037A12C) + 0x20)));
     }
-    func_801009E8(1 | 2);
+    hudDrawPlayerStatsPanel(1 | 2);
 }
 
-void func_800FF73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void hudDrawBarsPlayers12(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_a0_3;
     s32 temp_f0;
     s32 temp_v1;
@@ -3819,7 +3819,7 @@ void func_800FF73C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void func_800FFB58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void hudDrawBarsPlayers34(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_a0_3;
     s32 temp_f0;
     s32 temp_v1;
@@ -3917,7 +3917,7 @@ void func_800FFB58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #include "span_1000/code_800abfd0.h"
 
-void func_800FFF78(void) {
+void hudDrawPauseOverlay(void) {
     s32 sp44;
     s32 sp4C;
     s32 sp54;
@@ -4067,7 +4067,7 @@ loop_17:
 #include "shared/bt_player.h"
 #include "shared/bt_span_1000_code_8007a470.h"
 
-void func_80100550(s32 views) {
+void hudDrawPlayerMarkers(s32 views) {
     s32 i, j, k, players, x, y;
     PlayerRecord *player;
     CombatUnit *unit;
@@ -4124,7 +4124,7 @@ void func_80100550(s32 views) {
 
 s32 gfxDrawTextureTileScaledAlt(Gfx **, void *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32);
 
-void func_801009E8(s32 arg0) {
+void hudDrawPlayerStatsPanel(s32 arg0) {
     struct {
         f32 sp40[2];
         f32 sp48;
@@ -4523,7 +4523,7 @@ block_94:
     }
 }
 
-void func_80101E9C(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
+void hudDrawCornerMessage(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     s32 var_s3;
     s32 var_s4;
     s32 temp_s0;
@@ -4587,7 +4587,7 @@ block_22:
     textDrawStringCentered(&D_8037A174, var_a1, var_s3, var_s4);
 }
 
-void func_80102050(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void hudDrawStatusPanelTitled(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp44;
     s32 var_f20;
     s32 temp_s5;
@@ -4750,7 +4750,7 @@ void func_80102050(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     gfxDrawTextureTileScaled(&D_8037A174, D_auto_80382D98 + (u8 *)&D_auto_80382F80, 2, 1, 0x108, 4, 0x20, 0x20, arg0, var_v0_2, 0x108, 4, 0, 0, var_f20, var_f20);
 }
 
-void func_80102A30(s32 arg0, s32 arg1) {
+void hudDrawStatusPanelSmall(s32 arg0, s32 arg1) {
     f32 temp_f20;
     s32 temp_fp;
     Gfx *temp_v0;
@@ -4837,21 +4837,21 @@ INCLUDE_ASM("span_1000", hudDrawForPlayers1);
 INCLUDE_ASM("span_1000", hudDrawForPlayers2);
 INCLUDE_ASM("span_1000", hudDrawForPlayers3);
 INCLUDE_ASM("span_1000", hudDrawForPlayers4);
-INCLUDE_ASM("span_1000", func_800FF73C);
-INCLUDE_ASM("span_1000", func_800FFB58);
-INCLUDE_ASM("span_1000", func_800FFF78);
-INCLUDE_ASM("span_1000", func_80100550);
-INCLUDE_ASM("span_1000", func_801009E8);
-INCLUDE_ASM("span_1000", func_80101E9C);
-INCLUDE_ASM("span_1000", func_80102050);
-INCLUDE_ASM("span_1000", func_80102A30);
+INCLUDE_ASM("span_1000", hudDrawBarsPlayers12);
+INCLUDE_ASM("span_1000", hudDrawBarsPlayers34);
+INCLUDE_ASM("span_1000", hudDrawPauseOverlay);
+INCLUDE_ASM("span_1000", hudDrawPlayerMarkers);
+INCLUDE_ASM("span_1000", hudDrawPlayerStatsPanel);
+INCLUDE_ASM("span_1000", hudDrawCornerMessage);
+INCLUDE_ASM("span_1000", hudDrawStatusPanelTitled);
+INCLUDE_ASM("span_1000", hudDrawStatusPanelSmall);
 #endif
 
 void resultsDrawStats(void) {
     PlayerRecord *player;
 
     textSetColor(0xFF, 0, 0, 0xFF);
-    func_80102050(0x1C, 0x2D, 1, 0);
+    hudDrawStatusPanelTitled(0x1C, 0x2D, 1, 0);
     player = playerGetRecord(0);
     gfxSetTextRenderState((Unknown800AB128 **)&D_8037A174);
     textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
@@ -4876,13 +4876,13 @@ void resultsDrawStats(void) {
     textDrawString((s32 *)&D_8037A174, &D_80075104);
     textSetPosition(0xB4, 0x73);
     textDrawNumberReversed(&D_8037A174, player->value210);
-    func_8010316C();
+    hudDrawStatusPanelDetails();
 }
 
 #ifdef NON_MATCHING
 s32 callbackWordValueGet(s32);
 
-void func_8010316C(void) {
+void hudDrawStatusPanelDetails(void) {
     s32 *var_a1_2;
     s32 var_a0;
     s32 x;
@@ -5167,11 +5167,11 @@ void hudDrawStatusTwoPlayers(void) {
     var_s5 = 0;
     sp44 = 0xF5000100;
     textSetColor(temp_a0, temp_a1, temp_a2, 0xFF);
-    func_80102050(0x1C, 0x14, 1, 0);
+    hudDrawStatusPanelTitled(0x1C, 0x14, 1, 0);
     temp_v0_2 = playerGetRecord(1);
     temp_f20 = D_80075170;
     textSetColor((*(u8 *)((u8 *)(temp_v0_2) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BE)), 0xFF);
-    func_80102050(0x1C, 0x80, 1, 0);
+    hudDrawStatusPanelTitled(0x1C, 0x80, 1, 0);
     var_s0 = 0 & 0xFFFF;
     do {
         temp_s2 = playerGetRecord(var_s0);
@@ -5270,13 +5270,13 @@ void hudDrawStatusThreePlayers(void) {
 
     temp_v0 = playerGetRecord(0);
     textSetColor((*(u8 *)((u8 *)(temp_v0) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0) + 0x1BE)), 0xFF);
-    func_80102050(0x1C, 0x14, 1, 0);
+    hudDrawStatusPanelTitled(0x1C, 0x14, 1, 0);
     temp_v0_2 = playerGetRecord(1);
     textSetColor((*(u8 *)((u8 *)(temp_v0_2) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BE)), 0xFF);
-    func_80102A30(0x17, 0x7B);
+    hudDrawStatusPanelSmall(0x17, 0x7B);
     temp_v0_3 = playerGetRecord(2);
     textSetColor((*(u8 *)((u8 *)(temp_v0_3) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_3) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_3) + 0x1BE)), 0xFF);
-    func_80102A30(0xA3, 0x7B);
+    hudDrawStatusPanelSmall(0xA3, 0x7B);
     textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFF);
     tableSelectIndex(4);
     temp_s2 = playerGetRecord(0);
@@ -5432,16 +5432,16 @@ void hudDrawStatusFourPlayers(void) {
 
     temp_v0 = playerGetRecord(0);
     textSetColor((*(u8 *)((u8 *)(temp_v0) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0) + 0x1BE)), 0xFF);
-    func_80102A30(0x17, 0xF);
+    hudDrawStatusPanelSmall(0x17, 0xF);
     temp_v0_2 = playerGetRecord(1);
     textSetColor((*(u8 *)((u8 *)(temp_v0_2) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_2) + 0x1BE)), 0xFF);
-    func_80102A30(0xA3, 0xF);
+    hudDrawStatusPanelSmall(0xA3, 0xF);
     temp_v0_3 = playerGetRecord(2);
     textSetColor((*(u8 *)((u8 *)(temp_v0_3) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_3) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_3) + 0x1BE)), 0xFF);
-    func_80102A30(0x17, 0x7B);
+    hudDrawStatusPanelSmall(0x17, 0x7B);
     temp_v0_4 = playerGetRecord(3);
     textSetColor((*(u8 *)((u8 *)(temp_v0_4) + 0x1BC)), (*(u8 *)((u8 *)(temp_v0_4) + 0x1BD)), (*(u8 *)((u8 *)(temp_v0_4) + 0x1BE)), 0xFF);
-    func_80102A30(0xA3, 0x7B);
+    hudDrawStatusPanelSmall(0xA3, 0x7B);
     textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFF);
     tableSelectIndex(4);
     var_s5 = 0;
@@ -5515,7 +5515,7 @@ void hudDrawStatusFourPlayers(void) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8010316C);
+INCLUDE_ASM("span_1000", hudDrawStatusPanelDetails);
 INCLUDE_ASM("span_1000", hudDrawStatusTwoPlayers);
 INCLUDE_ASM("span_1000", hudDrawStatusThreePlayers);
 INCLUDE_ASM("span_1000", hudDrawStatusFourPlayers);

@@ -20,7 +20,7 @@ void *delayLinePull(DelayLine *line, s32 buffer, s32 count, s32 offset, Acmd *co
     *cmd++ = (u16)(count * 2);
     cmd = delayMix(cmd, -9597, 0x6C0, 0x6C0);
     cmd = delayMix(cmd, 0x5A82, 0x800, 0x6C0);
-    cmd = func_80120910(line, line->cursor, 0x6C0, count, cmd);
+    cmd = delayLineSaveRing(line, line->cursor, 0x6C0, count, cmd);
     *cmd++ = 0x02000800;
     *cmd++ = count * 2;
     for (i = 0; i < line->count; i++) {
@@ -32,21 +32,21 @@ void *delayLinePull(DelayLine *line, s32 buffer, s32 count, s32 offset, Acmd *co
             source = destination;
             destination = swap;
         } else {
-            cmd = func_80120A98(line, input, source, count, cmd);
+            cmd = delayLineLoadRing(line, input, source, count, cmd);
         }
-        cmd = func_80120C24(line, tap, destination, count, cmd);
+        cmd = delayLineReadTap(line, tap, destination, count, cmd);
         if (tap->feedForward) {
             cmd = delayMix(cmd, tap->feedForward, source, destination);
             if (!tap->resampler && !tap->filter) {
-                cmd = func_80120910(line, output, destination, count, cmd);
+                cmd = delayLineSaveRing(line, output, destination, count, cmd);
             }
         }
         if (tap->feedback) {
             cmd = delayMix(cmd, tap->feedback, destination, source);
-            cmd = func_80120910(line, input, source, count, cmd);
+            cmd = delayLineSaveRing(line, input, source, count, cmd);
         }
         if (tap->filter) cmd = audioLowPassBuildCommands(tap->filter, destination, count, cmd);
-        if (!tap->resampler) cmd = func_80120910(line, output, destination, count, cmd);
+        if (!tap->resampler) cmd = delayLineSaveRing(line, output, destination, count, cmd);
         if (tap->gain) cmd = delayMix(cmd, tap->gain, destination, 0x800);
         previous = line->cursor + tap->output * 2;
     }

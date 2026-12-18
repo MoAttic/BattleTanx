@@ -63,7 +63,7 @@ INCLUDE_DATA("span_1000", D_80071C70);
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_8008011c.h"
-void func_8008F248(void *arg0, s32 arg1, u16 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
+void effectKind10SpawnDebris(void *arg0, s32 arg1, u16 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
     f32 sp10;
     f32 sp14;
     f32 sp18;
@@ -135,7 +135,7 @@ void func_8008F248(void *arg0, s32 arg1, u16 arg2, f32 arg3, f32 arg4, f32 arg5,
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8008F248);
+INCLUDE_ASM("span_1000", effectKind10SpawnDebris);
 #endif
 #include "game/sys_80076000.h"
 void vertexBoundsExtend(f32 *max, f32 *min, FrameVertex *vertices, s32 count) {
@@ -164,7 +164,7 @@ void vertexBoundsExtend(f32 *max, f32 *min, FrameVertex *vertices, s32 count) {
 }
 
 #ifdef NON_MATCHING
-void func_8008F5D4(void *arg0, void *arg1, void *arg2) {
+void effectKind11ComputeBounds(void *arg0, void *arg1, void *arg2) {
     struct {
         f32 sp10;
         f32 sp14;
@@ -337,7 +337,7 @@ void effectSpawnKind11(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8008F5D4);
+INCLUDE_ASM("span_1000", effectKind11ComputeBounds);
 INCLUDE_ASM("span_1000", effectSpawnKind11);
 #endif
 #include <ultra64.h>
@@ -381,7 +381,7 @@ void objectDrawTransformed(Unknown8008FC9CPart1 *obj) {
 
     if (obj->value44 != 0) {
         session = sceneGet();
-        func_800A86E4(&xf, obj->value18, obj->value0C, obj->value34, obj->value32, obj->value30);
+        objectBuildTransformSinCos(&xf, obj->value18, obj->value0C, obj->value34, obj->value32, obj->value30);
         sceneQueuePointForVisibleViews(session, obj->value44, &xf, obj->value0C, obj->value3C);
     }
 }
@@ -390,7 +390,7 @@ void objectDrawTransformed(Unknown8008FC9CPart1 *obj) {
 
 #include "game/world_data.h"
 
-void func_8008FD6C(QueryObject *object, s32 *state) {
+void effectKind12Update(QueryObject *object, s32 *state) {
     f32 pos[3];
     PointZX center;
     QueryResult *hits[32];
@@ -465,7 +465,7 @@ void func_8008FD6C(QueryObject *object, s32 *state) {
     item->flags &= 15;
 }
 #else
-INCLUDE_ASM("span_1000", func_8008FD6C);
+INCLUDE_ASM("span_1000", effectKind12Update);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
@@ -488,7 +488,7 @@ void effectSpawnSpinBurst(f32 *arg0, s32 count) {
 }
 
 #ifdef NON_MATCHING
-void func_80090428(s32 arg0, f32 *arg1, u16 arg2, s32 arg3, u16 arg4, u16 arg5, s32 arg6) {
+void effectSpawnModelDebris(s32 arg0, f32 *arg1, u16 arg2, s32 arg3, u16 arg4, u16 arg5, s32 arg6) {
     f32 *sp3C;
     u16 sp46;
     s32 temp_s0;
@@ -512,7 +512,7 @@ void func_80090428(s32 arg0, f32 *arg1, u16 arg2, s32 arg3, u16 arg4, u16 arg5, 
     }
 }
 
-void func_800905D8(s32 sound, f32 *position, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+void effectSpawnModelDebrisAt(s32 sound, f32 *position, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     f32 *sp3C;
     u16 sp46;
     u16 sp4E;
@@ -554,8 +554,8 @@ void func_800905D8(s32 sound, f32 *position, s32 arg2, s32 arg3, s32 arg4, s32 a
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80090428);
-INCLUDE_ASM("span_1000", func_800905D8);
+INCLUDE_ASM("span_1000", effectSpawnModelDebris);
+INCLUDE_ASM("span_1000", effectSpawnModelDebrisAt);
 #endif
 #include "shared/bt_span_1000_code_8008f248.h"
 #include "shared/audio_callbacks.h"

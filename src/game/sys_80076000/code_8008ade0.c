@@ -31,7 +31,7 @@ s32 effectKindUsesDefault(s32 arg0) {
 
 INCLUDE_DATA("span_1000", D_800719E4);
 #ifdef NON_MATCHING
-void *func_8008AE18(s32 group, s32 kind, s32 size) {
+void *effectSlotFree(s32 group, s32 kind, s32 size) {
     s16 index = D_802C13E0;
     EffectSlot *slot;
 
@@ -60,7 +60,7 @@ void *func_8008AE18(s32 group, s32 kind, s32 size) {
     return slot;
 }
 #else
-INCLUDE_ASM("span_1000", func_8008AE18);
+INCLUDE_ASM("span_1000", effectSlotFree);
 #endif
 
 void *effectTakeFreeSlot(void) {
@@ -285,25 +285,25 @@ void effectTablesInit(void) {
 
     bzero(D_802C3800, 46 * sizeof(EffectKind));
     bzero(D_802C3A30, 1024 * sizeof(EffectSlot));
-    D_802C3800[1].update = (EffectUpdate)func_8008C9E4;
+    D_802C3800[1].update = (EffectUpdate)effectKind01Update;
     D_802C3800[1].draw = (EffectDraw)effectPlaceRotatedModel;
     D_802C3800[1].event = (EffectEvent)effectEventContactCancel;
-    D_802C3800[22].update = (EffectUpdate)func_8008D768;
+    D_802C3800[22].update = (EffectUpdate)effectKind16Update;
     D_802C3800[22].event = (EffectEvent)recordBuildRotationMatrixIfEnabled;
     D_802C3800[22].draw = (EffectDraw)effectDrawKind16Model;
-    D_802C3800[2].update = (EffectUpdate)func_8008CF40;
+    D_802C3800[2].update = (EffectUpdate)effectKind02Update;
     D_802C3800[2].draw = (EffectDraw)effectPlaceModelKindA;
-    D_802C3800[34].update = (EffectUpdate)func_8008E480;
+    D_802C3800[34].update = (EffectUpdate)effectKind22Update;
     D_802C3800[34].draw = (EffectDraw)effectPlaceModelKindB;
     D_802C3800[12].update = (EffectUpdate)effectTickSoundTimer;
-    D_802C3800[12].draw = (EffectDraw)func_800F0E4C;
+    D_802C3800[12].draw = (EffectDraw)effectKind0CDraw;
     D_802C3800[35].update = (EffectUpdate)effectKind23Update;
-    D_802C3800[35].draw = (EffectDraw)func_800F1708;
+    D_802C3800[35].draw = (EffectDraw)effectKind23Draw;
     D_802C3800[36].update = (EffectUpdate)effectUpdateSparkDrift;
     D_802C3800[13].update = (EffectUpdate)effectTickSpawnDelay;
     D_802C3800[24].update = (EffectUpdate)effectKind18Update;
-    D_802C3800[24].draw = (EffectDraw)func_800F26B4;
-    D_802C3800[14].update = (EffectUpdate)func_800F2AE4;
+    D_802C3800[24].draw = (EffectDraw)effectKind18Draw;
+    D_802C3800[14].update = (EffectUpdate)effectKind0EUpdate;
     D_802C3800[14].draw = (EffectDraw)effectDrawRotatedModel;
     D_802C3800[15].update = (EffectUpdate)effectUpdateGrenade;
     D_802C3800[15].draw = (EffectDraw)effectDrawGrenade;
@@ -312,56 +312,56 @@ void effectTablesInit(void) {
     D_802C3800[32].update = (EffectUpdate)effectUpdateColorFade;
     D_802C3800[32].draw = (EffectDraw)videoInterpolateFadeColor;
     D_802C3800[38].update = (EffectUpdate)effectRunScript;
-    D_802C3800[28].update = (EffectUpdate)func_8010D59C;
+    D_802C3800[28].update = (EffectUpdate)effectKind1CUpdate;
     D_802C3800[39].update = (EffectUpdate)effectUpdateProfile;
     D_802C3800[39].draw = (EffectDraw)effectDrawProfileSprite;
     D_802C3800[42].draw = (EffectDraw)effectDrawProfile42Unit;
     D_802C3800[40].update = (EffectUpdate)effectUpdateProfile40;
     D_802C3800[42].update = (EffectUpdate)effectUpdateProfile;
-    D_802C3800[40].draw = (EffectDraw)func_800EE28C;
+    D_802C3800[40].draw = (EffectDraw)effectDrawProfile40;
     D_802C3800[41].update = (EffectUpdate)effectUpdateProfile41Pulse;
-    D_802C3800[41].draw = (EffectDraw)func_800EE8B4;
+    D_802C3800[41].draw = (EffectDraw)effectDrawProfile41;
     D_802C3800[41].event = (EffectEvent)effectCollisionHandlerB;
     D_802C3800[8].update = (EffectUpdate)effectUpdateFallingDebris;
     D_802C3800[8].draw = (EffectDraw)effectDrawScaledModel;
     D_802C3800[17].update = (EffectUpdate)effectUpdateEmber;
     D_802C3800[17].draw = (EffectDraw)objectDrawTransformed;
-    D_802C3800[5].update = (EffectUpdate)func_80092734;
+    D_802C3800[5].update = (EffectUpdate)effectKind05Update;
     D_802C3800[5].event = (EffectEvent)effectSequenceReport;
     D_802C3800[23].update = (EffectUpdate)effectKind20Update;
     D_802C3800[23].event = (EffectEvent)effectWallHandleEvent;
-    D_802C3800[18].update = (EffectUpdate)func_8008FD6C;
+    D_802C3800[18].update = (EffectUpdate)effectKind12Update;
     D_802C3800[18].event = (EffectEvent)impactMarkerHandleEvent;
-    D_802C3800[0].update = (EffectUpdate)func_8009E3A4;
+    D_802C3800[0].update = (EffectUpdate)effectKind00Update;
     D_802C3800[0].draw = (EffectDraw)unitContextReleaseSub;
-    D_802C3800[0].event = (EffectEvent)func_8009F5E0;
+    D_802C3800[0].event = (EffectEvent)effectKind00Event;
     D_802C3800[26].update = (EffectUpdate)objectReleaseChild;
-    D_802C3800[26].draw = (EffectDraw)func_800A05A0;
+    D_802C3800[26].draw = (EffectDraw)effectKind1ADraw;
     D_802C3800[26].event = (EffectEvent)effectShotReport;
-    D_802C3800[27].update = (EffectUpdate)func_800A16C0;
+    D_802C3800[27].update = (EffectUpdate)effectKind1BUpdate;
     D_802C3800[27].draw = (EffectDraw)D_auto_800A0CE0;
     D_802C3800[27].event = (EffectEvent)effectKind1BReport;
-    D_802C3800[3].update = (EffectUpdate)func_800913AC;
+    D_802C3800[3].update = (EffectUpdate)effectKind03Update;
     if (gameGetCurrentState()->unk0 != 8) {
         D_802C3800[3].draw = (EffectDraw)effectDrawTargetModel;
     }
     D_802C3800[3].event = (EffectEvent)effectPickupHandlerB;
-    D_802C3800[6].update = (EffectUpdate)func_800EF440;
+    D_802C3800[6].update = (EffectUpdate)effectKind06Update;
     D_802C3800[6].draw = (EffectDraw)effectModelDrawTilted;
-    D_802C3800[6].event = (EffectEvent)func_800EFFC8;
+    D_802C3800[6].event = (EffectEvent)effectKind06Event;
     D_802C3800[4].update = (EffectUpdate)effectReleaseChild;
     D_802C3800[4].draw = (EffectDraw)noopStub80093F34;
     D_802C3800[19].update = (EffectUpdate)effectFinishReturn2;
     D_802C3800[19].draw = (EffectDraw)sceneStartEffectFromRecord;
-    D_802C3800[7].update = (EffectUpdate)func_800788EC;
+    D_802C3800[7].update = (EffectUpdate)queryObjectUpdateByKind;
     D_802C3800[7].event = (EffectEvent)cameraApplyAnchorTargetIfEnabled;
     D_802C3800[30].update = (EffectUpdate)effectUpdateBarrage;
     D_802C3800[29].update = (EffectUpdate)effectKind1DTick;
     D_802C3800[29].event = (EffectEvent)effectKind1DHandleEvent;
     D_802C3800[29].draw = (EffectDraw)effectKind1DDraw;
-    D_802C3800[9].update = (EffectUpdate)func_8009201C;
+    D_802C3800[9].update = (EffectUpdate)effectKind09Update;
     D_802C3800[9].event = (EffectEvent)sequenceContactDispatch;
-    D_802C3800[33].update = (EffectUpdate)func_800F03B4;
+    D_802C3800[33].update = (EffectUpdate)effectKind21Update;
     D_802C3800[33].event = (EffectEvent)effectKind21Report;
     D_802C3800[33].draw = (EffectDraw)effectDrawGateKind21;
     D_802C3800[10].update = (EffectUpdate)stateCompleteResult;
@@ -371,7 +371,7 @@ void effectTablesInit(void) {
     D_802C3800[16].event = (EffectEvent)effectKind10Report;
     D_802C3800[20].event = (EffectEvent)unitReleaseEffectsForAllyB;
     D_802C3800[21].event = (EffectEvent)effectCheckStateAndReportB;
-    D_802C3800[21].draw = (EffectDraw)func_800A6BE0;
+    D_802C3800[21].draw = (EffectDraw)effectKind15Draw;
     D_802C3800[21].update = (EffectUpdate)effectKind15Expire;
     D_802C3800[31].event = (EffectEvent)effectInhibitEventCheck;
     D_802C3800[31].update = (EffectUpdate)noopStub800A7548;
@@ -488,7 +488,7 @@ static void effectCollectList(s16 id) {
     }
 }
 
-void func_8008C2EC(void *position, s32 radius) {
+void effectProfile40BuildEntries(void *position, s32 radius) {
     Vec3f *origin = position;
     u8 *color;
 
@@ -530,7 +530,7 @@ static void effectNotifyRadius(EffectSortEntry *entry, EffectRadius *area) {
     }
 }
 
-void func_8008C6F0(s32 radius) {
+void effectProfile40NotifyEntries(s32 radius) {
     EffectRadius area;
     s32 i;
     s32 squared = radius * radius;
@@ -548,8 +548,8 @@ void func_8008C6F0(s32 radius) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8008C2EC);
-INCLUDE_ASM("span_1000", func_8008C6F0);
+INCLUDE_ASM("span_1000", effectProfile40BuildEntries);
+INCLUDE_ASM("span_1000", effectProfile40NotifyEntries);
 #endif
 
 #include "shared/bt_span_1000_code_800f29f0.h"
@@ -588,7 +588,7 @@ void effectSpawnKind01(f32 x, f32 z, s16 angle) {
 }
 
 #ifdef NON_MATCHING
-void func_8008C9E4(void *arg0, s32 *arg1) {
+void effectKind01Update(void *arg0, s32 *arg1) {
     f32 corners[8];
     f32 childCorners[8];
     f32 temp_f20;
@@ -686,7 +686,7 @@ block_17:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8008C9E4);
+INCLUDE_ASM("span_1000", effectKind01Update);
 #endif
 
 void effectPlaceRotatedModel(void *arg0) {
@@ -747,9 +747,9 @@ s32 sceneTableEntryResolve(void)
 #ifdef NON_MATCHING
 #include "game/effect_drawing.h"
 s32 pointInsideBounds(f32, f32);
-void func_80093D50(void *, f32, f32, s32, s32);
+void effectKind04Spawn(void *, f32, f32, s32, s32);
 
-void func_8008CF40(QueryObject *arg0, s32 *arg1) {
+void effectKind02Update(QueryObject *arg0, s32 *arg1) {
     struct {
         u32 sp18;
         f32 sp1C;
@@ -852,7 +852,7 @@ void func_8008CF40(QueryObject *arg0, s32 *arg1) {
                         var_s1 = 1;
                         if ((*(s16 *)((u8 *)(arg0) + 0x2E)) != 1) {
                             temp_v0_2 = sceneGet();
-                            func_80093D50(&local.sp1C, local.sp2C, local.sp28, local.sp18, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)((temp_v0_2->modelGroups + ((*(u16 *)((u8 *)((temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                            effectKind04Spawn(&local.sp1C, local.sp2C, local.sp28, local.sp18, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)((temp_v0_2->modelGroups + ((*(u16 *)((u8 *)((temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                         }
                         break;
                     case 7:
@@ -880,7 +880,7 @@ void func_8008CF40(QueryObject *arg0, s32 *arg1) {
                 var_s1 = 1;
                 if (((*(s16 *)((u8 *)(arg0) + 0x2E)) != 1) && (local.sp18 != 1)) {
                     temp_v0_3 = sceneGet();
-                    func_80093D50(&local.sp1C, local.sp2C, local.sp28, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)((temp_v0_3->modelGroups + ((*(u16 *)((u8 *)((temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                    effectKind04Spawn(&local.sp1C, local.sp2C, local.sp28, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)((temp_v0_3->modelGroups + ((*(u16 *)((u8 *)((temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                 }
                 if (local.sp18 == 2) {
                     playerShowTimedMessage(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x2D))), 0x25, 3.0f);
@@ -936,7 +936,7 @@ block_55:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8008CF40);
+INCLUDE_ASM("span_1000", effectKind02Update);
 #endif
 void effectPlaceModelKindA(void *arg0) {
     f32 point[2];
@@ -985,9 +985,9 @@ s32 effectSpawnKind02(f32 *pos, f32 *pairA, f32 *pairB, s16 value28, u8 value2D,
 #ifdef NON_MATCHING
 #include "game/impact_data.h"
 void *controllerReadMirrored(u8);
-s32 func_800A4F44(PlayerRecord *);
+s32 cameraAttachEffectOnce(PlayerRecord *);
 
-void func_8008D768(QueryObject *arg0, s32 *arg1) {
+void effectKind16Update(QueryObject *arg0, s32 *arg1) {
     struct {
         u32 sp20;
         f32 sp24;
@@ -1047,7 +1047,7 @@ void func_8008D768(QueryObject *arg0, s32 *arg1) {
                 if ((*(s32 *)((u8 *)(var_s3) + 0xC)) & temp_v0->controlFlags[1]) {
                     (*(u8 *)((u8 *)(arg0) + 0x27)) = 0U;
                     if ((temp_v0->isAi == 0) && (temp_v0->camera.anchor == arg0)) {
-                        func_800A4F44(temp_v0);
+                        cameraAttachEffectOnce(temp_v0);
                     }
                 } else {
                     temp_f2 = (f32) ((*(s8 *)((u8 *)(var_s3) + 0)) * 0xA) * D_801257B0;
@@ -1114,14 +1114,14 @@ void func_8008D768(QueryObject *arg0, s32 *arg1) {
                     case 2:
                         var_s2 = 1;
                         temp_v0_2 = sceneGet();
-                        func_80093D50(&local.sp24, local.sp34, local.sp30, local.sp20, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)((temp_v0_2->modelGroups + ((*(u16 *)((u8 *)((temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                        effectKind04Spawn(&local.sp24, local.sp34, local.sp30, local.sp20, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)((temp_v0_2->modelGroups + ((*(u16 *)((u8 *)((temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                         break;
                     }
                 } else {
                     var_s2 = 1;
                     if (local.sp20 != 1) {
                         temp_v0_3 = sceneGet();
-                        func_80093D50(&local.sp24, local.sp34, local.sp30, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)((temp_v0_3->modelGroups + ((*(u16 *)((u8 *)((temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                        effectKind04Spawn(&local.sp24, local.sp34, local.sp30, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)((temp_v0_3->modelGroups + ((*(u16 *)((u8 *)((temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                     }
                     if (local.sp20 == 2) {
                         playerShowTimedMessage(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x26))), 0x25, 3.0f);
@@ -1148,7 +1148,7 @@ void func_8008D768(QueryObject *arg0, s32 *arg1) {
                 (*(f32 *)((u8 *)(arg0) + 0x14)) = local.sp48;
             }
             if (((*(u8 *)((u8 *)(arg0) + 0x27)) != 0) && ((*(s16 *)((u8 *)(arg0) + 0x44)) > 0) && ((*(s32 *)((u8 *)(var_s3) + 8)) & temp_v0->controlFlags[0])) {
-                if (func_800F0FD8(&arg0->prefix[0xC], (*(u16 *)((u8 *)(arg0) + 0x1C)), (*(u8 *)((u8 *)(arg0) + 0x26)), 0x12, (s32) (*(u8 *)((u8 *)(arg0) + 0x25)), 5, (s32) arg0, 1) >= 0) {
+                if (effectKind0CSpawn(&arg0->prefix[0xC], (*(u16 *)((u8 *)(arg0) + 0x1C)), (*(u8 *)((u8 *)(arg0) + 0x26)), 0x12, (s32) (*(u8 *)((u8 *)(arg0) + 0x25)), 5, (s32) arg0, 1) >= 0) {
                     soundSetVolumeByNearestPlayer(9, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x14)));
                     (*(s16 *)((u8 *)(arg0) + 0x44)) = (s16) ((u16) (*(s16 *)((u8 *)(arg0) + 0x44)) - 1);
                 }
@@ -1158,11 +1158,11 @@ void func_8008D768(QueryObject *arg0, s32 *arg1) {
         *arg1 = 2;
     }
     if ((*arg1 == 2) && (temp_v0->isAi == 0) && (temp_v0->camera.anchor == arg0)) {
-        func_800A4F44(temp_v0);
+        cameraAttachEffectOnce(temp_v0);
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8008D768);
+INCLUDE_ASM("span_1000", effectKind16Update);
 #endif
 void effectDrawKind16Model(void *object) {
     f32 point[2];
@@ -1322,7 +1322,7 @@ s32 effectSpawnRay(f32 *origin, f32 *velocity, f32 speed, s16 angle, u8 value38,
 
 #include "game/contact_data.h"
 
-void func_8008E480(QueryObject *arg0, s32 *arg1) {
+void effectKind22Update(QueryObject *arg0, s32 *arg1) {
     struct {
         f32 sp30;
         f32 sp34;
@@ -1433,7 +1433,7 @@ void func_8008E480(QueryObject *arg0, s32 *arg1) {
                     var_s1 = 1;
                     if ((*(u8 *)((u8 *)(arg0) + 0x34)) != 1) {
                         temp_v0_2 = sceneGet();
-                        func_80093D50(&hit.x, hit.normalZ, hit.normalX, hit.object, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)((temp_v0_2->modelGroups + ((*(u16 *)((u8 *)((temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                        effectKind04Spawn(&hit.x, hit.normalZ, hit.normalX, hit.object, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)((temp_v0_2->modelGroups + ((*(u16 *)((u8 *)((temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                     }
                     goto block_35;
                 case 7:
@@ -1488,7 +1488,7 @@ void func_8008E480(QueryObject *arg0, s32 *arg1) {
                 var_s1 = 1;
                 if (((*(u8 *)((u8 *)(arg0) + 0x34)) != 1) && (hit.object != 1)) {
                     temp_v0_4 = sceneGet();
-                    func_80093D50(&hit.x, hit.normalZ, hit.normalX, 0U, temp_v0_4->parts + ((*(s32 *)((u8 *)((temp_v0_4->modelParts + ((*(u16 *)((u8 *)((temp_v0_4->modelGroups + ((*(u16 *)((u8 *)((temp_v0_4->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                    effectKind04Spawn(&hit.x, hit.normalZ, hit.normalX, 0U, temp_v0_4->parts + ((*(s32 *)((u8 *)((temp_v0_4->modelParts + ((*(u16 *)((u8 *)((temp_v0_4->modelGroups + ((*(u16 *)((u8 *)((temp_v0_4->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                 }
                 if (hit.object == 2) {
                     playerShowTimedMessage(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x38))), 0x25, 3.0f);
@@ -1542,7 +1542,7 @@ block_58:
 }
 #else
 INCLUDE_ASM("span_1000", effectSpawnRay);
-INCLUDE_ASM("span_1000", func_8008E480);
+INCLUDE_ASM("span_1000", effectKind22Update);
 #endif
 void effectPlaceModelKindB(void *arg0) {
     f32 point[2];

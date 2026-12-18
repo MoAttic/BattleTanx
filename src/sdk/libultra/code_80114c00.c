@@ -51,7 +51,7 @@ s32 pakCreateFile(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension, s3
         if (result) {
             return result;
         }
-        result = func_80115084(pak, inode, needed, &first, bank, &count, &tail);
+        result = pakFindFreePages(pak, inode, needed, &first, bank, &count, &tail);
         if (result) {
             return result;
         }
@@ -101,7 +101,7 @@ s32 pakCreateFile(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension, s3
 
 #include "sdk/pak_directory.h"
 
-s32 func_80115084(OSPfs *pak, u16 *inode, s32 wanted, s32 *first, u8 bank, s32 *count, s32 *tail) {
+s32 pakFindFreePages(OSPfs *pak, u16 *inode, s32 wanted, s32 *first, u8 bank, s32 *count, s32 *tail) {
     u8 zero[32];
     s32 i, last, result = 0;
 
@@ -139,5 +139,5 @@ s32 func_80115084(OSPfs *pak, u16 *inode, s32 wanted, s32 *first, u8 bank, s32 *
 }
 #else
 INCLUDE_ASM("span_1000", pakCreateFile);
-INCLUDE_ASM("span_1000", func_80115084);
+INCLUDE_ASM("span_1000", pakFindFreePages);
 #endif

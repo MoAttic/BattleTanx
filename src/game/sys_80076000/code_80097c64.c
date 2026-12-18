@@ -31,7 +31,7 @@ typedef struct Record80097C64A {
     f32 value2C;
 } Record80097C64A;
 
-void func_80097C64(void *arg0, f32 arg1) {
+void unitIntegrateMotion(void *arg0, f32 arg1) {
     Record80097C64A *arg0Record = arg0;
     f32 temp_f0;
     f32 temp_f0_2;
@@ -98,7 +98,7 @@ static void unitStopSound(s32 *handle) {
     }
 }
 
-s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
+s32 unitHandleKilled(CombatUnit *unit, u32 attacker, s32 spawn) {
     PlayerRecord *player = playerGetRecord(unit->player);
     EffectKind15 *node, *next;
     QueryResult *shield;
@@ -143,7 +143,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
     if (unit->flags & 0x10) {
         soundSetVolumeByNearestPlayer(31, unit->position[0], unit->position[2]);
     } else {
-        func_80085C68(13, unit->position[0], unit->position[2], 0.75f);
+        soundPlayEffectByNearestPlayerDistance(13, unit->position[0], unit->position[2], 0.75f);
     }
     effectSpawnKind26((Unknown800ED8C0 *)unit->position, unit->kind == 1 ? 5 : 14);
     if (!(unit->flags & 0x100) && !player->isAi) {
@@ -179,7 +179,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
     while (unit->value98) {
         node = unit->value98;
         next = node->next;
-        func_800A6FC0(node, unit->position[0], unit->position[2], i++);
+        effectNodeCancel(node, unit->position[0], unit->position[2], i++);
         unit->value98 = next;
     }
     unit->visible = 0;
@@ -194,7 +194,7 @@ s32 func_80097DD0(CombatUnit *unit, u32 attacker, s32 spawn) {
                 camera = cameraEffectCreate(unit->position[0], unit->position[2],
                                        (u16)(u32)(unit->value3FC * scale), mode, unit->player);
                 if (camera) {
-                    func_800A4E40(player, camera);
+                    cameraAttachEffect(player, camera);
                 }
             }
         }
@@ -224,7 +224,7 @@ static s32 unitImpactStrength(s32 damage) {
     return strength > 40 ? 40 : strength;
 }
 
-s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
+s32 unitTakeDamage(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
     PlayerRecord *player;
     DamageShield *shield;
     s32 damage;
@@ -235,8 +235,8 @@ s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
         return 0;
     }
     if (unit->flags & 2) {
-        func_8009EDD0(unit);
-        func_80097DD0(unit, entityId, 0);
+        unitSpawnDebrisByType(unit);
+        unitHandleKilled(unit, entityId, 0);
         return 1;
     }
     if (amount == 0) {
@@ -282,7 +282,7 @@ s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
             rumbleStart(unit->player, (u32)(unitImpactStrength(damage) * D_auto_80072230), 2, 1);
         }
         unit->health = 0;
-        func_80097DD0(unit, entityId, 1);
+        unitHandleKilled(unit, entityId, 1);
         return 1;
     }
     if (!unitIsState2(unit)) {
@@ -291,9 +291,9 @@ s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
     return 0;
 }
 #else
-INCLUDE_ASM("span_1000", func_80097C64);
-INCLUDE_ASM("span_1000", func_80097DD0);
-INCLUDE_ASM("span_1000", func_800983E0);
+INCLUDE_ASM("span_1000", unitIntegrateMotion);
+INCLUDE_ASM("span_1000", unitHandleKilled);
+INCLUDE_ASM("span_1000", unitTakeDamage);
 #endif
 
 void playerAdvanceSlot474(void *arg0) {
@@ -312,7 +312,7 @@ void playerAdvanceSlot474(void *arg0) {
 #ifdef NON_MATCHING
 #include "game/collision_tables.h"
 
-void func_800987D8(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+void unitFireWeapon(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     struct {
         f32 sp30;
         f32 sp34;
@@ -591,7 +591,7 @@ block_163:
                         if ((*(u32 *)((u8 *)(arg1) + 0)) == 1) {
                             var_a0_3 = 1;
                         }
-                        func_80085C68(var_a0_3, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)), 0x3F99999A);
+                        soundPlayEffectByNearestPlayerDistance(var_a0_3, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)), 0x3F99999A);
                     }
                     effectSpawnProfile42Muzzle(arg0, 0x1D);
                     if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
@@ -794,7 +794,7 @@ loop_73:
                 if (!((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000)) {
                     var_v0_3 = 4;
                 }
-                if (func_800F0FD8(&local.sp120, var_s0_4 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), var_a3, 0x26, var_v0_3, (*(s32 *)((u8 *)(arg0) + 0x504)), temp_t0_2) == 0) {
+                if (effectKind0CSpawn(&local.sp120, var_s0_4 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), var_a3, 0x26, var_v0_3, (*(s32 *)((u8 *)(arg0) + 0x504)), temp_t0_2) == 0) {
                     soundSetVolumeByNearestPlayer(9, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                     if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
                         (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
@@ -935,7 +935,7 @@ block_127:
     }
 }
 
-void func_80099A08(void *arg0) {
+void unitUpdateShake(void *arg0) {
     f32 temp_f0;
     f32 temp_f10;
     f32 temp_f20;
@@ -1010,8 +1010,8 @@ void func_80099A08(void *arg0) {
     (*(f32 *)((u8 *)(arg0) + 0x3E4)) = (f32) (temp_f2 - (temp_f2 / temp_f22_2));
 }
 #else
-INCLUDE_ASM("span_1000", func_800987D8);
-INCLUDE_ASM("span_1000", func_80099A08);
+INCLUDE_ASM("span_1000", unitFireWeapon);
+INCLUDE_ASM("span_1000", unitUpdateShake);
 #endif
 
 
@@ -1029,7 +1029,7 @@ void unitPlayHitSound(CombatUnit *unit, s32 sound) {
 #ifdef NON_MATCHING
 s32 playerAddKill(s32, s32);
 
-void func_80099D90(void *arg0, s32 arg1, s32 arg2) {
+void unitAwardKillPoints(void *arg0, s32 arg1, s32 arg2) {
     s32 var_a3;
     s32 temp_a0;
     s32 temp_a1;
@@ -1258,7 +1258,7 @@ block_56:
 #include "shared/bt_span_1000_code_8010bfdc.h"
 #include <ultra64.h>
 #include "shared/bt_span_1000_code_80094704.h"
-void func_8009A22C(ButtonBinding *arg0, u32 arg1) {
+void unitDropRewardByKind(ButtonBinding *arg0, u32 arg1) {
     u32 temp_v1;
     u32 var_a1;
 
@@ -1273,7 +1273,7 @@ void func_8009A22C(ButtonBinding *arg0, u32 arg1) {
             var_a1 = 1;
         default:                                    /* switch 1 */
 block_21:
-            func_80099D90(arg0, (s32) var_a1, 0);
+            unitAwardKillPoints(arg0, (s32) var_a1, 0);
             break;
         case 1:                                     /* switch 2 */
         case 2:                                     /* switch 2 */
@@ -1335,11 +1335,11 @@ block_21:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80099D90);
-INCLUDE_ASM("span_1000", func_8009A22C);
+INCLUDE_ASM("span_1000", unitAwardKillPoints);
+INCLUDE_ASM("span_1000", unitDropRewardByKind);
 #endif
 #ifndef NON_MATCHING
-INCLUDE_ASM("span_1000", func_8009A354);
+INCLUDE_ASM("span_1000", unitUpdateDriveControl);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
@@ -1391,7 +1391,7 @@ typedef struct DriveInput {
 
 #define ANGLE_UNITS(degrees) ((u16)(u32)((degrees) * 182.04445f))
 
-s32 func_8009BBC0(void *self, f32 *rawInput) {
+s32 unitUpdateDriveAuto(void *self, f32 *rawInput) {
     CombatUnit *unit = self;
     DriveInput *input = (DriveInput *)rawInput;
     ContactHit hits[35];
@@ -1524,9 +1524,9 @@ s32 func_8009BBC0(void *self, f32 *rawInput) {
     unit->position[0] = unit->railZ + unit->railDirZ * unit->railPos;
     unit->position[1] = 0.0f;
     unit->position[2] = unit->railX + unit->railDirX * unit->railPos;
-    func_801074AC(unit->value4A4, (s32)unit->position[0], (s32)unit->position[2], ANGLE_UNITS(unit->value400));
+    spatialSampleMotionAt(unit->value4A4, (s32)unit->position[0], (s32)unit->position[2], ANGLE_UNITS(unit->value400));
 
-    if (func_80107B44(unit->value4A4, (struct ContactResult *)hits, &hitCount) != 0) {
+    if (spatialBodyCollidesAny(unit->value4A4, (struct ContactResult *)hits, &hitCount) != 0) {
         defaults = &D_80072498;
         reply[0] = defaults[0];
         reply[1] = defaults[1];
@@ -1568,7 +1568,7 @@ s32 func_8009BBC0(void *self, f32 *rawInput) {
                         event = 1;
                         break;
                     case 3:
-                        func_80099D90(unit, reply[1], 1);
+                        unitAwardKillPoints(unit, reply[1], 1);
                         break;
                     case 4: {
                         f32 a = *(f32 *)&unit->reserved38C[0];
@@ -1602,12 +1602,12 @@ s32 func_8009BBC0(void *self, f32 *rawInput) {
         unit->position[0] = savedX;
         unit->railPos = prevPos;
         unit->position[2] = savedZ;
-        func_801074AC(unit->value4A4, (s32)unit->position[0], (s32)unit->position[2], ANGLE_UNITS(unit->value400));
+        spatialSampleMotionAt(unit->value4A4, (s32)unit->position[0], (s32)unit->position[2], ANGLE_UNITS(unit->value400));
         ((void (*)(CombatUnit *, s32))unitHandlerEmptyA)(unit, event);
         *(f32 *)&unit->value4E8 = 0.0f;
     }
 
-    func_80099A08(unit);
+    unitUpdateShake(unit);
     matrixIdentity(m1);
     matrixIdentity(m2);
     matrixRotateZByAngle((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1]));
@@ -1627,10 +1627,10 @@ s32 func_8009BBC0(void *self, f32 *rawInput) {
     matrixMultiply4x4(m1, m3, (f32 (*)[4])&unit->savedMatrix);
 
     if (input->flagC) {
-        func_800987D8(unit, &unit->value468, input->valueD, 0);
+        unitFireWeapon(unit, &unit->value468, input->valueD, 0);
     }
     if (input->flagE) {
-        func_800987D8(unit, &unit->value474, input->valueF, 0);
+        unitFireWeapon(unit, &unit->value474, input->valueF, 0);
     }
 
     if (unit->primary != 0 && (D_80135834 == 0 || unitIsState1(unit))) {
@@ -1696,7 +1696,7 @@ typedef struct Kinematics {
 #define UNIT_F32(unit, offset) (*(f32 *)((u8 *)(unit) + (offset)))
 #define UNIT_S32(unit, offset) (*(s32 *)((u8 *)(unit) + (offset)))
 
-s32 func_8009A354(void *self, f32 *rawInput, u8 mode) {
+s32 unitUpdateDriveControl(void *self, f32 *rawInput, u8 mode) {
     CombatUnit *unit = self;
     DriveInput *input = (DriveInput *)rawInput;
     ContactHit hits[32];
@@ -1756,7 +1756,7 @@ s32 func_8009A354(void *self, f32 *rawInput, u8 mode) {
             for (i = 0; i < 5 && !found; i++) {
                 s32 *entry = (s32 *)(UNIT_S32(unit, 0x4F8) + i * 12);
 
-                if (func_8009FEE0(unit, entry[0], entry[1], ((u16 *)entry)[4]) >= 0) {
+                if (unitUpdateSpatialBox(unit, entry[0], entry[1], ((u16 *)entry)[4]) >= 0) {
                     found = 1;
                     if (!unitIsState2(unit)) {
                         effectSpawnKind19(0xFF, 0xFF, 0xFF, 0xC, unit->player);
@@ -1884,7 +1884,7 @@ s32 func_8009A354(void *self, f32 *rawInput, u8 mode) {
     k = *(Kinematics *)&unit->value378;
     correction = unit->value400;
     k.heading = correction;
-    func_80097C64(&k, maxSpeed);
+    unitIntegrateMotion(&k, maxSpeed);
     base = k.value20;
     if (512.0f < k.velX) {
         k.velX = 512.0f;
@@ -1983,10 +1983,10 @@ s32 func_8009A354(void *self, f32 *rawInput, u8 mode) {
                 }
                 if (unitIsState2(unit)) {
                     if (((s32 *)objectOut)[2] == 0x1B) {
-                        func_800E4660(unit, (struct QueryResult *)objectOut, 8, pos);
+                        unitHandleContactWithEffect(unit, (struct QueryResult *)objectOut, 8, pos);
                     }
                     if (((s32 *)objectOut)[2] == 0) {
-                        func_800E4660(unit, (struct QueryResult *)objectOut, 8, pos);
+                        unitHandleContactWithEffect(unit, (struct QueryResult *)objectOut, 8, pos);
                     }
                 }
             }
@@ -2030,7 +2030,7 @@ s32 func_8009A354(void *self, f32 *rawInput, u8 mode) {
         unit->position[0] = UNIT_F32(unit, 0x384);
         unit->position[2] = UNIT_F32(unit, 0x388);
         unit->heading = unit->value394;
-        func_801074AC(unit->value4A4, (s32)unit->position[0], (s32)unit->position[2], ANGLE_UNITS(unit->value400));
+        spatialSampleMotionAt(unit->value4A4, (s32)unit->position[0], (s32)unit->position[2], ANGLE_UNITS(unit->value400));
         correction -= k.heading;
 
 settle:
@@ -2038,7 +2038,7 @@ settle:
         if (unit->kind == 1) {
             unit->value3FC = unit->value400;
         }
-        if (func_80107B44(unit->value4A4, (struct ContactResult *)hits, &hitCount) & 0xFF) {
+        if (spatialBodyCollidesAny(unit->value4A4, (struct ContactResult *)hits, &hitCount) & 0xFF) {
             defaults = &D_80072498;
             contactReply[0] = defaults[0];
             contactReply[1] = defaults[1];
@@ -2057,11 +2057,11 @@ settle:
                 }
                 point[1] = contactProbe.x;
                 point[0] = contactProbe.z;
-                func_800E4660(unit, hit->object, 0, point);
+                unitHandleContactWithEffect(unit, hit->object, 0, point);
                 switch (contactReply[0]) {
                 case 3:
                     if (!unitIsState2(unit)) {
-                        func_80099D90(unit, contactReply[1], 1);
+                        unitAwardKillPoints(unit, contactReply[1], 1);
                     }
                     break;
                 case 4: {
@@ -2087,7 +2087,7 @@ settle:
                     unit->value3D0 -= 6.0f;
                     break;
                 case 8:
-                    func_800983E0(unit, contactReply[1], contactReply[2], 0);
+                    unitTakeDamage(unit, contactReply[1], contactReply[2], 0);
                     unit->value3D0 -= (f32)contactReply[1] * 0.2f;
                     break;
                 case 9:
@@ -2129,7 +2129,7 @@ settle:
         UNIT_F32(unit, 0x4C0) = unit->value3B4;
     }
 
-    func_80099A08(unit);
+    unitUpdateShake(unit);
     matrixIdentity(m1);
     matrixIdentity(m2);
     matrixRotateZByAngle((void *)m2, (void *)m1, ANGLE_UNITS(*(f32 *)&unit->value3C8[1] + UNIT_F32(unit, 0x3DC)));
@@ -2158,17 +2158,17 @@ settle:
     if (D_80134E68 != 0) {
         if (input->flagC != 0) {
             if (unit->value474 != 0) {
-                func_800987D8(unit, &unit->value474, input->valueD, 0);
+                unitFireWeapon(unit, &unit->value474, input->valueD, 0);
             } else {
-                func_800987D8(unit, &unit->value468, input->valueD, 0);
+                unitFireWeapon(unit, &unit->value468, input->valueD, 0);
             }
         }
     } else {
         if (input->flagC != 0) {
-            func_800987D8(unit, &unit->value468, input->valueD, 0);
+            unitFireWeapon(unit, &unit->value468, input->valueD, 0);
         }
         if ((unit->flags & 0x2000) && (D_801B4AA0 & 3) == 0) {
-            func_800987D8(unit, &unit->value474, 1, 1);
+            unitFireWeapon(unit, &unit->value474, 1, 1);
         }
         if (input->flagE != 0 && !(unit->flags & 0x2000)) {
             if (input->valueF != 0) {
@@ -2192,7 +2192,7 @@ settle:
                     }
                 }
             }
-            func_800987D8(unit, &unit->value474, input->valueF, 0);
+            unitFireWeapon(unit, &unit->value474, input->valueF, 0);
         }
     }
 
@@ -2228,7 +2228,7 @@ settle:
     return 0;
 }
 #else
-INCLUDE_ASM("span_1000", func_8009BBC0);
+INCLUDE_ASM("span_1000", unitUpdateDriveAuto);
 #endif
 
 #ifdef NON_MATCHING
@@ -2244,7 +2244,7 @@ typedef struct Record8009C8C8A {
     s8 value405;
 } Record8009C8C8A;
 
-void func_8009C8C8(void *arg0, f32 arg1, f32 arg2, s32 arg3) {
+void unitHeadingDeltaWrapped(void *arg0, f32 arg1, f32 arg2, s32 arg3) {
     Record8009C8C8A *arg0Record = arg0;
     f32 temp_f0;
     f32 temp_f22;
@@ -2286,7 +2286,7 @@ void func_8009C8C8(void *arg0, f32 arg1, f32 arg2, s32 arg3) {
 s32 soundSetPitch(s32, f32);
 s32 demoEventValueForKind(u16);
 
-void func_8009CA6C(CombatUnit *arg0, void *arg1) {
+void unitUpdateDriveDemo(CombatUnit *arg0, void *arg1) {
     f32 sp18[16], sp58[16], sp98[16];
     struct {
         u8 spD8;
@@ -2394,9 +2394,9 @@ void func_8009CA6C(CombatUnit *arg0, void *arg1) {
         } else {
             var_a3 = (s32) temp_f8;
         }
-        func_801074AC(arg0->value4A4, (s32) arg0->position[0], (s32) arg0->position[2], var_a3 & 0xFFFF);
+        spatialSampleMotionAt(arg0->value4A4, (s32) arg0->position[0], (s32) arg0->position[2], var_a3 & 0xFFFF);
         var_s0 = &local.spD8;
-        if (func_80107B44(arg0->value4A4, var_s0, &local.sp258) & 0xFF) {
+        if (spatialBodyCollidesAny(arg0->value4A4, var_s0, &local.sp258) & 0xFF) {
             local.sp260 = (*(u32 *)((u8 *)(&D_80072498) + 0));
             local.sp264 = (*(s32 *)((u8 *)(&D_80072498) + 4));
             local.sp268 = (*(s32 *)((u8 *)(&D_80072498) + 8));
@@ -2442,7 +2442,7 @@ block_43:
                             arg0->value3D0 = (f32) ((f64) arg0->value3D0 - D_80072780);
                             break;
                         case 3:
-                            func_80099D90(arg0, local.sp264, 1);
+                            unitAwardKillPoints(arg0, local.sp264, 1);
                             if (arg0->ammo[6] != 0) {
                                 arg0->value474 = 0xA;
                                 arg0->ammo[0xA] = 1;
@@ -2462,7 +2462,7 @@ block_43:
                 } while (var_s2 < local.sp258);
             }
         }
-        func_80099A08(arg0);
+        unitUpdateShake(arg0);
         matrixIdentity((f32 (*)[4]) &sp18[0]);
         matrixIdentity((f32 (*)[4]) &sp58[0]);
         temp_f2_6 = (*(f32 *)&arg0->value3C8[1]) * D_auto_80072798;
@@ -2517,7 +2517,7 @@ block_43:
         matrixMultiply4x4((f32 (*)[4]) &sp18[0], (f32 (*)[4]) &sp98[0], (f32 (*)[4]) &arg0->savedMatrix);
         temp_v0 = demoEventValueForKind((*(u16 *)((u8 *)(arg0->effect) + 0x12)));
         if (temp_v0 & 0x80) {
-            func_80099D90(arg0, temp_v0 & ~0x80, 0);
+            unitAwardKillPoints(arg0, temp_v0 & ~0x80, 0);
             if (arg0->ammo[6] != 0) {
                 arg0->value474 = 0xA;
                 arg0->ammo[0xA] = 1;
@@ -2529,7 +2529,7 @@ block_43:
                 case 1:
                     var_a1 = &arg0->value468;
 block_79:
-                    func_800987D8(arg0, var_a1, 1, 1);
+                    unitFireWeapon(arg0, var_a1, 1, 1);
                     break;
                 case 2:
                     var_a1 = &arg0->value474;
@@ -2543,8 +2543,8 @@ block_87:
                     var_v0_2 = arg0->flags | 2;
                     goto block_87;
                 case 6:
-                    func_8009EDD0(arg0);
-                    func_80097DD0(arg0, -1, 0);
+                    unitSpawnDebrisByType(arg0);
+                    unitHandleKilled(arg0, -1, 0);
                     break;
                 case 5:
                     arg0->kind = 2;
@@ -2566,7 +2566,7 @@ block_87:
             }
         }
         if (arg0->flags & 0x4000) {
-            func_800987D8(arg0, &arg0->value468, 0, 0);
+            unitFireWeapon(arg0, &arg0->value468, 0, 0);
         }
         if ((*(u16 *)((u8 *)(arg0->effect) + 0x12)) == 0) {
             if (arg0->value458 == -1) {
@@ -2590,8 +2590,8 @@ block_87:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8009C8C8);
-INCLUDE_ASM("span_1000", func_8009CA6C);
+INCLUDE_ASM("span_1000", unitHeadingDeltaWrapped);
+INCLUDE_ASM("span_1000", unitUpdateDriveDemo);
 #endif
 
 typedef struct Record8009D4B4A {
@@ -2616,7 +2616,7 @@ Scene *sceneGet(u32);
 s32 sceneQueueBillboardParts(Scene *, s16, s32 *, f32, f32, s32, s32, s32, s32, s32);
 #include "game/scene_resources.h"
 
-void func_8009D4DC(void *member) {
+void unitQueueDrawParts(void *member) {
     struct {
         f32 sp28;
         f32 sp2C;
@@ -2954,5 +2954,5 @@ block_80:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8009D4DC);
+INCLUDE_ASM("span_1000", unitQueueDrawParts);
 #endif

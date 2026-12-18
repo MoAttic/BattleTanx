@@ -497,17 +497,17 @@ s32 timeBonusCompute(s32 *);
 s32 effectUpdateAllLists(s32);
 s32 menuRepeatUpdate(s32, s32);
 s32 unitsStopAllSounds();
-s32 func_800A3DE0(PlayerRecord *);
+s32 playerUpdateCameraControl(PlayerRecord *);
 s32 callbackWordValueGet(PlayerRecord *);
 s32 callbackWordFlagGet(PlayerRecord *);
-s32 func_800A5050(PlayerRecord *);
+s32 cameraUpdateEffectMode(PlayerRecord *);
 s32 noopStub800A66C0();
 s32 teamFindWinner();
 s32 forwardCallEC644();
 s32 timerReset8033B628();
 #include "game/scene_resources.h"
 
-s32 func_8007F2A0(void) {
+s32 gameUpdateByScreenState(void) {
     struct {
         u8 sp10;
         u8 reserved11[7];
@@ -580,7 +580,7 @@ s32 func_8007F2A0(void) {
         noopStub800A66C0();
         if (temp_s2 > 0) {
             do {
-                func_800A3DE0(playerGetRecord(var_s1 & 0xFFFF));
+                playerUpdateCameraControl(playerGetRecord(var_s1 & 0xFFFF));
                 var_s1 += 1;
             } while ((var_s1 & 0xFFFF) < temp_s2);
         }
@@ -621,7 +621,7 @@ block_163:
         noopStub800A66C0();
         if (temp_s2 > 0) {
             do {
-                func_800A3DE0(playerGetRecord(var_s1_3 & 0xFFFF));
+                playerUpdateCameraControl(playerGetRecord(var_s1_3 & 0xFFFF));
                 var_s1_3 += 1;
             } while ((var_s1_3 & 0xFFFF) < temp_s2);
         }
@@ -656,7 +656,7 @@ loop_20:
         noopStub800A66C0();
         if (temp_s2 > 0) {
             do {
-                func_800A3DE0(playerGetRecord(var_s1_5 & 0xFFFF));
+                playerUpdateCameraControl(playerGetRecord(var_s1_5 & 0xFFFF));
                 var_s1_5 += 1;
             } while ((var_s1_5 & 0xFFFF) < temp_s2);
         }
@@ -676,7 +676,7 @@ loop_20:
         noopStub800A66C0();
         if (temp_s2 > 0) {
             do {
-                func_800A3DE0(playerGetRecord(var_s1_6 & 0xFFFF));
+                playerUpdateCameraControl(playerGetRecord(var_s1_6 & 0xFFFF));
                 var_s1_6 += 1;
             } while ((var_s1_6 & 0xFFFF) < temp_s2);
         }
@@ -708,7 +708,7 @@ loop_20:
                 D_80327B44 = 1;
             }
         } while ((u32) (var_s0 & 0xFFFF) < 4U);
-        func_80077E94(playerGetRecord(0U) + 0x48);
+        cameraRebuildViewMatrix(playerGetRecord(0U) + 0x48);
         if (demoPlaybackTick() < 0) {
 block_134:
             D_8012578C = 0;
@@ -731,7 +731,7 @@ block_134:
         if (temp_s2 > 0) {
             do {
                 temp_v0_3 = playerGetRecord(var_s1_8 & 0xFFFF);
-                if (func_800A3DE0(temp_v0_3) != 0) {
+                if (playerUpdateCameraControl(temp_v0_3) != 0) {
                     temp_a0 = &(&local.sp10)[temp_v0_3->team];
                     var_s4 += temp_v0_3->isAi == 0;
                     if (*temp_a0 == 0) {
@@ -763,7 +763,7 @@ loop_60:
                     temp_a0_2 = playerGetRecord(var_s1_10 & 0xFFFF);
                     var_s1_10 += 1;
                     if (temp_a0_2->isAi == 0) {
-                        func_800A5050(temp_a0_2);
+                        cameraUpdateEffectMode(temp_a0_2);
                     }
                     if ((var_s1_10 & 0xFFFF) < temp_s2) {
                         goto loop_60;
@@ -830,7 +830,7 @@ loop_80:
                         valueSetter800A42BC(temp_s0, var_a1);
                     }
                     if (temp_s0->isAi == 0) {
-                        func_800A5050(temp_s0);
+                        cameraUpdateEffectMode(temp_s0);
                     }
                     var_s1_12 += 1;
                     if ((var_s1_12 & 0xFFFF) < temp_s2) {
@@ -850,7 +850,7 @@ loop_80:
         effectUpdateAllLists(1);
         if (temp_s2 > 0) {
             do {
-                func_800A3DE0(playerGetRecord(var_s1_13 & 0xFFFF));
+                playerUpdateCameraControl(playerGetRecord(var_s1_13 & 0xFFFF));
                 var_s1_13 += 1;
             } while ((var_s1_13 & 0xFFFF) < temp_s2);
         }
@@ -872,7 +872,7 @@ loop_80:
         effectUpdateAllLists(0);
         if (temp_s2 > 0) {
             do {
-                func_800A3DE0(playerGetRecord(var_s1_15 & 0xFFFF));
+                playerUpdateCameraControl(playerGetRecord(var_s1_15 & 0xFFFF));
                 var_s1_15 += 1;
             } while ((var_s1_15 & 0xFFFF) < temp_s2);
         }
@@ -895,7 +895,7 @@ block_107:
                     }
                     var_v0_3 = var_s1_16 & 0xFFFF;
                     if (temp_s0_2->isAi == 0) {
-                        func_800A5050(temp_s0_2);
+                        cameraUpdateEffectMode(temp_s0_2);
                         var_v0_3 = var_s1_16 & 0xFFFF;
                     }
                     if ((var_v0_3 == 0) && (gameGetCurrentState()->unk0 == 7U)) {
@@ -924,7 +924,7 @@ block_107:
         effectUpdateAllLists(2);
         if (temp_s2 > 0) {
             do {
-                func_800A3DE0(playerGetRecord(var_s1_17 & 0xFFFF));
+                playerUpdateCameraControl(playerGetRecord(var_s1_17 & 0xFFFF));
                 var_s1_17 += 1;
             } while ((var_s1_17 & 0xFFFF) < temp_s2);
         }
@@ -955,7 +955,7 @@ block_107:
         effectUpdateAllLists(2);
         if (temp_s2 > 0) {
             do {
-                func_800A3DE0(playerGetRecord(var_s1_18 & 0xFFFF));
+                playerUpdateCameraControl(playerGetRecord(var_s1_18 & 0xFFFF));
                 var_s1_18 += 1;
             } while ((var_s1_18 & 0xFFFF) < temp_s2);
         }
@@ -1034,7 +1034,7 @@ block_162:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8007F2A0);
+INCLUDE_ASM("span_1000", gameUpdateByScreenState);
 #endif
 #include "shared/bt_span_1000_code_8007eba0.h"
 
@@ -2004,14 +2004,14 @@ s32 value80125850Get(void) {
 }
 
 #ifdef NON_MATCHING
-s32 func_80088CF0(s32, u8 *, s32, u8 *, s32, u8 *, s32, s32 *);
+s32 levelLoadAndInit(s32, u8 *, s32, u8 *, s32, u8 *, s32, s32 *);
 s32 effectWalkLists();
 s32 effectSpawnKind01(s32, s32, u8, s32);
 s32 gameModeIsActive();
 s32 noopStub8010BC08();
 #include "game/scene_resources.h"
 
-void func_80081AD0(s32 arg0, s32 *arg1) {
+void levelSetupForMode(s32 arg0, s32 *arg1) {
     s32 *sp24;
     f32 var_f0;
     s16 *var_v0;
@@ -2189,7 +2189,7 @@ loop_24:
         }
         D_801C9170 = (Scene *) D_801C918C;
         temp_s0 = bufferD801B6C20Get();
-        temp_v0_5 = func_80088CF0(arg0, D_801C918C, D_801C9188, D_803DA800, 0x25800, temp_s0, returnConst12320(), sp24);
+        temp_v0_5 = levelLoadAndInit(arg0, D_801C918C, D_801C9188, D_803DA800, 0x25800, temp_s0, returnConst12320(), sp24);
         if (temp_v0_5 >= 0) {
             noopStub8010BC08();
             if (D_80125854 != 0) {
@@ -2211,7 +2211,7 @@ loop_24:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80081AD0);
+INCLUDE_ASM("span_1000", levelSetupForMode);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/audio_callbacks.h"
@@ -2298,7 +2298,7 @@ s32 sceneModelPartFrameIndex(SceneModelPart *owner, s32 index) {
 }
 
 #ifdef NON_MATCHING
-void func_800824E4(Scene *level, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 index) {
+void sceneAddModelPartDrawItem(Scene *level, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 index) {
     f32 sp20;
     f32 sp24;
     Gfx *commands;
@@ -2379,7 +2379,7 @@ block_11:
     }
 }
 
-void func_800827AC(Scene *arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+void sceneAddBillboardPartDrawItem(Scene *arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     f32 sp20;
     f32 sp24;
     Gfx *commands;
@@ -2489,7 +2489,7 @@ void sceneQueueModelPartsMasked(Scene *scene, s32 model, void *view, s32 layer, 
     if (!source) {
         for (player = 0; player < players; player++) {
             if (mask & (1 << player)) {
-                func_800824E4(scene, model, view, NULL, layer, frame, player);
+                sceneAddModelPartDrawItem(scene, model, view, NULL, layer, frame, player);
             }
         }
         return;
@@ -2597,8 +2597,8 @@ loop_4:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800824E4);
-INCLUDE_ASM("span_1000", func_800827AC);
+INCLUDE_ASM("span_1000", sceneAddModelPartDrawItem);
+INCLUDE_ASM("span_1000", sceneAddBillboardPartDrawItem);
 INCLUDE_ASM("span_1000", sceneQueueModelPartsMasked);
 INCLUDE_ASM("span_1000", sceneQueueModelPartsForViews);
 INCLUDE_ASM("span_1000", sceneQueueBillboardParts);

@@ -61,7 +61,7 @@ s32 aiOpSetTimerRange(struct ResetState *context) {
     return -1;
 }
 #ifdef NON_MATCHING
-s32 func_800E7168(struct ResetState *context, s32 action) {
+s32 aiOpSpawnModeEffect(struct ResetState *context, s32 action) {
     f32 var_f20;
     s32 temp_v1;
     s32 var_v0;
@@ -131,13 +131,13 @@ s32 func_800E7168(struct ResetState *context, s32 action) {
     return var_v0;
 }
 #else
-INCLUDE_ASM("span_1000", func_800E7168);
+INCLUDE_ASM("span_1000", aiOpSpawnModeEffect);
 #endif
 #include "game/sys_80076000.h"
 #include "span_1000/code_800e9538.h"
 
 s32 aiOpUnitCall99D90(struct ResetState *arg0) {
-    func_80099D90(arg0->unit, 0);
+    unitAwardKillPoints(arg0->unit, 0);
     return -1;
 }
 
@@ -145,17 +145,17 @@ s32 aiOpUnitCall99D90(struct ResetState *arg0) {
 #include "span_1000/code_800e9538.h"
 
 s32 aiOpSetMode8(struct ResetState *arg0) {
-    func_800E7168(arg0, 8);
+    aiOpSpawnModeEffect(arg0, 8);
     return -1;
 }
 
 s32 aiOpSetMode3(struct ResetState *arg0) {
-    func_800E7168(arg0, 3);
+    aiOpSpawnModeEffect(arg0, 3);
     return -1;
 }
 
 s32 aiOpSetMode2(struct ResetState *arg0) {
-    func_800E7168(arg0, 2);
+    aiOpSpawnModeEffect(arg0, 2);
     return -1;
 }
 

@@ -36,7 +36,7 @@ typedef struct Record8011A0BCD {
     f32 value14;
 } Record8011A0BCD;
 
-void func_8011A0BC(void *arg0, void *arg1) {
+void sequenceHandleTempoEvent(void *arg0, void *arg1) {
     Record8011A0BCA *arg0Record = arg0;
     Record8011A0BCB *arg1Record = arg1;
     Record8011A0BCD *temp_a2;
@@ -52,5 +52,5 @@ void func_8011A0BC(void *arg0, void *arg1) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8011A0BC);
+INCLUDE_ASM("span_1000", sequenceHandleTempoEvent);
 #endif

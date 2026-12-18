@@ -3,7 +3,7 @@
 #ifdef NON_MATCHING
 #include "sdk/trig.h"
 
-f32 func_801113A0(f32 angle) {
+f32 cosf(f32 angle) {
     union { f32 value; u32 bits; } input;
     f64 *coeff = D_auto_80075950;
     f64 x, turns, reduced, square, series;
@@ -26,5 +26,5 @@ f32 func_801113A0(f32 angle) {
     return (quadrant & 1) ? -(f32)x : (f32)x;
 }
 #else
-INCLUDE_ASM("span_1000", func_801113A0);
+INCLUDE_ASM("span_1000", cosf);
 #endif

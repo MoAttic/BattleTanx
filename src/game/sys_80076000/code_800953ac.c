@@ -70,7 +70,7 @@ void sceneDrawRectEdgesForView(s32 x0, s32 z0, s32 x1, s32 z1, s32 arg4, s32 arg
 #ifdef NON_MATCHING
 #include "ultra64.h"
 
-void func_80095768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
+void depthSamplesClipRectWrite(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     s32 sp28;
     s32 sp2C;
     s32 sp30;
@@ -251,7 +251,7 @@ s32 depthSamplesTestSpan(s32 x0, s32 y0, s32 x1, s32 y1, s32 group, s32 view) {
     return 0;
 }
 #else
-INCLUDE_ASM("span_1000", func_80095768);
+INCLUDE_ASM("span_1000", depthSamplesClipRectWrite);
 INCLUDE_ASM("span_1000", sceneCollectUniqueIds);
 INCLUDE_ASM("span_1000", depthSamplesTestSpan);
 #endif

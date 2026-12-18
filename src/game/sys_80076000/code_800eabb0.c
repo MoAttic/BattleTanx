@@ -34,7 +34,7 @@ s32 aiOpSetRailSpeed02(Unknown800E26DCPart2 *context)
 #include "game/sys_80076000.h"
 
 void aiOpSelectRule135DB4(s32 arg0) {
-    func_800E6D58();
+    aiScoreRuleAgainstPairing();
     aiSelectRuleAction(arg0, &D_80135DB4);
 }
 
@@ -49,7 +49,7 @@ s32 aiOpSetRailSpeedDefault(s32 arg0) {
 }
 
 void aiOpSelectRule135DDC(s32 arg0) {
-    func_800E6D58();
+    aiScoreRuleAgainstPairing();
     aiSelectRuleAction(arg0, &D_80135DDC);
 }
 

@@ -121,7 +121,7 @@ void unitPairingInit(UnitPairing *pair, u8 first, u8 second, u8 connected)
 void unitResolveEncounter(s16, s16, f32);
 #include "game/world_data.h"
 
-void func_800E56B0(void *pairing) {
+void aiPairingEvaluate(void *pairing) {
     UnitPairing *pair = pairing;
     CombatUnit *first = unitGetRecord(pair->first);
     CombatUnit *second = unitGetRecord(pair->second);
@@ -146,7 +146,7 @@ void func_800E56B0(void *pairing) {
     if (!pair->flags[2]) return;
     if (!pair->connected) {
         historyInitBuffer((struct InlineBuffer *)path);
-        pair->flags[1] = (u16)func_800DE664(path, a, b, 1, 0) != 0;
+        pair->flags[1] = (u16)meshPathStepCell(path, a, b, 1, 0) != 0;
         return;
     }
 
@@ -177,7 +177,7 @@ void func_800E56B0(void *pairing) {
     else unitResolveEncounter(pair->first, pair->second, distance);
 }
 #else
-INCLUDE_ASM("span_1000", func_800E56B0);
+INCLUDE_ASM("span_1000", aiPairingEvaluate);
 #endif
 
 typedef struct Record800E5A70A {
@@ -215,7 +215,7 @@ typedef struct Record800E5AB0C {
     u16 value2E;
 } Record800E5AB0C;
 
-void func_800E5AB0(void) {
+void aiSetParametersForActiveUnits(void) {
     s16 temp_v0;
     s16 var_s1;
     s32 var_a0;
@@ -258,7 +258,7 @@ void func_800E5AB0(void) {
     } while (temp_v0 < 0x14);
 }
 #else
-INCLUDE_ASM("span_1000", func_800E5AB0);
+INCLUDE_ASM("span_1000", aiSetParametersForActiveUnits);
 #endif
 
 #include "game/sys_80076000.h"
@@ -307,7 +307,7 @@ void aiResetUnitPairings(s32 arg0, s32 arg1) {
             UnitPairing *p = &D_8033AAE8[j];
             if (p->connected != 0) {
                 if (arg0 != 0) {
-                    func_800E56B0(p);
+                    aiPairingEvaluate(p);
                 }
             } else if (arg1 != 0) {
                 CombatUnit *a = unitGetRecord(p->first);
@@ -320,7 +320,7 @@ void aiResetUnitPairings(s32 arg0, s32 arg1) {
                     p->flags[0] = 1;
                     p->flags[3] = 1;
                 } else {
-                    func_800E56B0(p);
+                    aiPairingEvaluate(p);
                     if (p->flags[1] != 0) {
                         restartPairedUnit(a);
                         restartPairedUnit(b);
@@ -333,7 +333,7 @@ void aiResetUnitPairings(s32 arg0, s32 arg1) {
 }
 
 #ifdef NON_MATCHING
-void func_800E5DE4(s32 id) {
+void aiFindClosestPairedUnit(s32 id) {
     CombatUnit *unit = unitGetRecord((s16)id);
     AiGroup *group = &D_8033A980[playerGetRecord(unit->player)->team].own;
     f32 best = D_80074658;
@@ -355,7 +355,7 @@ void func_800E5DE4(s32 id) {
     unit->nearestMember = nearest;
 }
 #else
-INCLUDE_ASM("span_1000", func_800E5DE4);
+INCLUDE_ASM("span_1000", aiFindClosestPairedUnit);
 #endif
 #include "shared/bt_unit.h"
 #include "game/sys_80076000.h"
@@ -366,7 +366,7 @@ void aiUnitRunPathStep(CombatUnit *unit)
     point[1] = unit->position[0];
     flag = 1;
     point[0] = unit->position[2];
-    func_800E5FA8(unit, &unit->state, point, &flag,
+    aiUnitSelectGoal(unit, &unit->state, point, &flag,
         aiParameterAddress(unit, 0x1004), aiParameterAddress(unit, 0x1005));
 }
 
@@ -375,7 +375,7 @@ s8 meshPathSearchRun(u8 *, f32 *, f32 *, CombatUnit *);
 f32 floatGetConstant4E4();
 #include "game/navigation_data.h"
 
-void func_800E5FA8(CombatUnit *unit, void *command, f32 *point, s32 *flags, f32 *a, f32 *b) {
+void aiUnitSelectGoal(CombatUnit *unit, void *command, f32 *point, s32 *flags, f32 *a, f32 *b) {
     struct {
         f32 sp10;
         f32 sp14;
@@ -496,7 +496,7 @@ block_40:
             if (var_s3 != 0) {
                 local.sp1C = (*(f32 *)((u8 *)(temp_s2_2) + 0x24));
                 local.sp18 = (*(f32 *)((u8 *)(temp_s2_2) + 0x2C));
-                func_800E031C(unit->reserved134, point, &local.sp18);
+                meshPathBuildStraightRoute(unit->reserved134, point, &local.sp18);
                 goto block_39;
             }
             goto block_40;
@@ -511,7 +511,7 @@ block_40:
     *b = var_f20 / D_auto_800746AC;
 }
 #else
-INCLUDE_ASM("span_1000", func_800E5FA8);
+INCLUDE_ASM("span_1000", aiUnitSelectGoal);
 #endif
 #include "shared/bt_unit.h"
 #include "game/sys_80076000.h"
@@ -520,9 +520,9 @@ void aiUnitRunDualPathStep(CombatUnit *unit, s32 *flags)
     f32 point[2];
     point[1] = unit->position[0];
     point[0] = unit->position[2];
-    func_800E5FA8(unit, &unit->state, point, flags,
+    aiUnitSelectGoal(unit, &unit->state, point, flags,
         aiParameterAddress(unit, 0x1004), aiParameterAddress(unit, 0x1005));
-    func_800E5FA8(unit, &unit->secondaryState, point, 0,
+    aiUnitSelectGoal(unit, &unit->secondaryState, point, 0,
         aiParameterAddress(unit, 0x1006), aiParameterAddress(unit, 0x1007));
 }
 
@@ -554,9 +554,9 @@ void aiUpdateUnitStates(s32 unused0, s32 unused1, s32 *flags) {
                 local.x = unit->position[0];
                 local.z = unit->position[2];
                 primary = aiParameterAddress(unit, 0x1004);
-                func_800E5FA8(unit, &unit->state, &local.z, flags, primary, aiParameterAddress(unit, 0x1005));
+                aiUnitSelectGoal(unit, &unit->state, &local.z, flags, primary, aiParameterAddress(unit, 0x1005));
                 secondary = aiParameterAddress(unit, 0x1006);
-                func_800E5FA8(unit, &unit->secondaryState, &local.z, NULL, secondary, aiParameterAddress(unit, 0x1007));
+                aiUnitSelectGoal(unit, &unit->secondaryState, &local.z, NULL, secondary, aiParameterAddress(unit, 0x1007));
                 next = (D_801358B0 + 1) % 20;
                 D_801358B0 = next;
                 state = unit->state;
@@ -589,12 +589,12 @@ update:
                 local.x = unit->position[0];
                 local.z = unit->position[2];
                 otherPrimary = aiParameterAddress(unit, 0x1004);
-                func_800E5FA8(unit, &unit->state, &local.z, NULL, otherPrimary, aiParameterAddress(unit, 0x1005));
+                aiUnitSelectGoal(unit, &unit->state, &local.z, NULL, otherPrimary, aiParameterAddress(unit, 0x1005));
                 otherSecondary = aiParameterAddress(unit, 0x1006);
-                func_800E5FA8(unit, &unit->secondaryState, &local.z, NULL, otherSecondary, aiParameterAddress(unit, 0x1007));
+                aiUnitSelectGoal(unit, &unit->secondaryState, &local.z, NULL, otherSecondary, aiParameterAddress(unit, 0x1007));
             }
 finish:
-            func_800E5DE4(i);
+            aiFindClosestPairedUnit(i);
         }
     }
 }
@@ -729,7 +729,7 @@ s32 aiOpSelectObjectiveFromContext(struct ResetState *arg0) {
 s32 aiOpApplyLookup(s32 arg0) {
     s16 temp_v0;
 
-    temp_v0 = func_800E3CF0(arg0, &D_auto_80135860, 0);
+    temp_v0 = aiResolveUnitTracking(arg0, &D_auto_80135860, 0);
     if (temp_v0 != 0xFF) {
         targetSelectUnitMode5((*(s32 *)((u8 *)(arg0) + 0xC)), (*(s16 *)((u8 *)(arg0) + 0x18)), temp_v0);
     }
@@ -787,7 +787,7 @@ s32 aiOpApplyLookupAlt(s32 arg0) {
     } local;
     s16 temp_v0;
 
-    temp_v0 = func_800E3CF0(arg0, &D_80135878, &local.sp10);
+    temp_v0 = aiResolveUnitTracking(arg0, &D_80135878, &local.sp10);
     if (temp_v0 == 0xFF) {
         if (local.sp10 != 0) {
             targetFillFromObject((*(s32 *)((u8 *)(arg0) + 0xC)) + 0x18, (*(s32 *)((u8 *)(arg0) + 8)));

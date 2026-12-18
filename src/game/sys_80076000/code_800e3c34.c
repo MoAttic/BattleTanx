@@ -37,12 +37,12 @@ s32 unitCanReachTargetEffect(CombatUnit *unit, void *object, u32 serial) {
     origin.z = unit->position[2];
     historyInitBuffer((struct InlineBuffer *)storage);
     historyQueuePush((U16HistoryQueue *)storage, unit->slot * 3);
-    return (u16)func_800DE664(storage, &origin, &target->point, 1, 0) != 0;
+    return (u16)meshPathStepCell(storage, &origin, &target->point, 1, 0) != 0;
 }
 #ifdef NON_MATCHING
 #include "game/world_data.h"
 
-s16 func_800E3CF0(AiUnitContext *context, f32 *weights, s32 *tracking) {
+s16 aiResolveUnitTracking(AiUnitContext *context, f32 *weights, s32 *tracking) {
     CombatUnit *unit = context->unit;
     AiGroup *group;
     CombatUnit *candidate;
@@ -86,7 +86,7 @@ s16 func_800E3CF0(AiUnitContext *context, f32 *weights, s32 *tracking) {
     return selected;
 }
 #else
-INCLUDE_ASM("span_1000", func_800E3CF0);
+INCLUDE_ASM("span_1000", aiResolveUnitTracking);
 #endif
 
 s16 teamSelectLowestPairing(void *context) {
@@ -134,7 +134,7 @@ void unitClearPairingsFor(s16 unitId) {
     }
 }
 #ifdef NON_MATCHING
-void func_800E4104(s16 arg0, s32 arg1, s8 arg2) {
+void unitInitAiState(s16 arg0, s32 arg1, s8 arg2) {
     struct {
         f32 sp18;
         f32 sp1C;
@@ -188,7 +188,7 @@ void func_800E4104(s16 arg0, s32 arg1, s8 arg2) {
     searchResultReset(temp_s1 + 0x298);
     local.sp1C = temp_v0->position[0];
     local.sp18 = temp_v0->position[0];
-    (*(s16 *)((u8 *)(temp_s1) + 0x2AA)) = func_800DE3EC(temp_s0_2, &local.sp18);
+    (*(s16 *)((u8 *)(temp_s1) + 0x2AA)) = meshPathHistoryRebuild(temp_s0_2, &local.sp18);
     historyTruncate(temp_s0_2, 0U);
     (*(s32 *)((u8 *)(temp_s1) + 0x2B0)) = 0;
     (*(s8 *)((u8 *)(temp_s1) + 0x2B5)) = 0;
@@ -218,7 +218,7 @@ void func_800E4104(s16 arg0, s32 arg1, s8 arg2) {
     aiFlagAllPlayers();
 }
 #else
-INCLUDE_ASM("span_1000", func_800E4104);
+INCLUDE_ASM("span_1000", unitInitAiState);
 #endif
 #include "span_1000/code_80097038.h"
 #include "shared/bt_unit.h"
@@ -277,7 +277,7 @@ void unitAwardKill(CombatUnit *unit)
     PlayerRecord *entity;
     u16 count;
 
-    func_800983E0(unit, 10000, unit->player, 0);
+    unitTakeDamage(unit, 10000, unit->player, 0);
     entity = playerGetRecord(unit->player);
     count = entity->killCount;
     if (count < 10000) {
@@ -291,12 +291,12 @@ void unitAwardKillEither(Unknown800E44ECRaw0 *arg0, Unknown800E44ECRaw1 *arg1) {
     Unknown800E44ECRaw2 *temp_v0;
 
     if ((arg0->value98) != 0) {
-        func_800983E0(arg1, 0x2710, (arg1->value04), 0);
+        unitTakeDamage(arg1, 0x2710, (arg1->value04), 0);
         var_a0 = (arg1->value04);
         goto block_4;
     }
     if ((arg1->value98) != 0) {
-        func_800983E0(arg0, 0x2710, (arg0->value04), 0);
+        unitTakeDamage(arg0, 0x2710, (arg0->value04), 0);
         var_a0 = (arg0->value04);
 block_4:
         temp_v0 = playerGetRecord(var_a0);
@@ -319,10 +319,10 @@ void unitAwardKillPair(Unknown800E4584Part1 *first, Unknown800E4584Part1 *second
     }
 
     if (first->value98 != 0) {
-        func_800983E0(second, 10000, second->value04, 0);
+        unitTakeDamage(second, 10000, second->value04, 0);
         entityId = second->value04;
     } else if (second->value98 != 0) {
-        func_800983E0(first, 10000, first->value04, 0);
+        unitTakeDamage(first, 10000, first->value04, 0);
         entityId = first->value04;
     } else {
         return;
@@ -335,7 +335,7 @@ void unitAwardKillPair(Unknown800E4584Part1 *first, Unknown800E4584Part1 *second
 }
 #ifdef NON_MATCHING
 
-void func_800E4660(CombatUnit *unit, void *effect, s32 unused, f32 *point) {
+void unitHandleContactWithEffect(CombatUnit *unit, void *effect, s32 unused, f32 *point) {
     struct Contact {
         u8 reserved[8];
         s32 kind;
@@ -366,7 +366,7 @@ void func_800E4660(CombatUnit *unit, void *effect, s32 unused, f32 *point) {
                 }
                 victim = unit->value98 ? other : (other->value98 ? unit : NULL);
                 if (victim) {
-                    func_800983E0(victim, 10000, victim->player, 0);
+                    unitTakeDamage(victim, 10000, victim->player, 0);
                     player = playerGetRecord(victim->player);
                     if (player->killCount < 10000) {
                         player->killCount++;
@@ -382,7 +382,7 @@ void func_800E4660(CombatUnit *unit, void *effect, s32 unused, f32 *point) {
     unitComputeHeadingErrors(unit, point, NULL, &delta, 0);
 }
 #else
-INCLUDE_ASM("span_1000", func_800E4660);
+INCLUDE_ASM("span_1000", unitHandleContactWithEffect);
 #endif
 #include "shared/bt_span_1000_code_800e3bc0.h"
 

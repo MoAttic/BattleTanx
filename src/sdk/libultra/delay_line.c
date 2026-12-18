@@ -8,7 +8,7 @@
 #include "sdk/delay_line.h"
 
 #ifdef NON_MATCHING
-void *func_80120910(void *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4) {
+void *delayLineSaveRing(void *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 sp24;
     u32 sp28;
     s32 sp2C;
@@ -74,7 +74,7 @@ void *func_80120910(void *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return var_s0;
 }
 
-void *func_80120A98(void *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4) {
+void *delayLineLoadRing(void *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 sp24;
     u32 sp28;
     s32 sp2C;
@@ -146,7 +146,7 @@ void *func_80120A98(void *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4) {
 
 #include "sdk/delay_line.h"
 
-void *func_80120C24(void *delay, DelayTap *tap, s32 destination, s32 count, void *commands) {
+void *delayLineReadTap(void *delay, DelayTap *tap, s32 destination, s32 count, void *commands) {
     u32 base = ((u32 *)delay)[6];
     f32 ratio, samples;
     s32 length, consumed, skip;
@@ -154,7 +154,7 @@ void *func_80120C24(void *delay, DelayTap *tap, s32 destination, s32 count, void
     u32 *cmd;
 
     if (!tap->resampler) {
-        return func_80120A98(delay, base - tap->output * 2, destination, count, commands);
+        return delayLineLoadRing(delay, base - tap->output * 2, destination, count, commands);
     }
     length = tap->output - tap->input;
     ratio = 1.0 - (s32)(audioLfoStep(tap, count) / length * 32768.0f) / 32768.0f;
@@ -163,7 +163,7 @@ void *func_80120C24(void *delay, DelayTap *tap, s32 destination, s32 count, void
     tap->resampler->fraction = samples - consumed;
     address = base - (tap->output - tap->offset) * 2;
     skip = (address & 7) >> 1;
-    cmd = func_80120A98(delay, address - skip * 2, 0x280, consumed + skip, commands);
+    cmd = delayLineLoadRing(delay, address - skip * 2, 0x280, consumed + skip, commands);
     *cmd++ = 0x08000000 | (0x280 + skip * 2);
     *cmd++ = ((u32)destination << 16) | ((count * 2) & 0xFFFF);
     *cmd++ = 0x05000000 | ((u32)(tap->resampler->flags & 255) << 16) |
@@ -204,8 +204,8 @@ s32 delayLineSetParameter(DelayLine *line, s32 parameter, s32 *value) {
     return 0;
 }
 #else
-INCLUDE_ASM("span_1000", func_80120910);
-INCLUDE_ASM("span_1000", func_80120A98);
-INCLUDE_ASM("span_1000", func_80120C24);
+INCLUDE_ASM("span_1000", delayLineSaveRing);
+INCLUDE_ASM("span_1000", delayLineLoadRing);
+INCLUDE_ASM("span_1000", delayLineReadTap);
 INCLUDE_ASM("span_1000", delayLineSetParameter);
 #endif

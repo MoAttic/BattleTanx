@@ -7227,3 +7227,848 @@ to = "unitHeadingFromMotionVector"
 op = "name"
 from = "func_800E0790"
 to = "meshCellFirstBlockedEdge"
+
+[[step]]
+op = "name"
+from = "func_80077E94"
+to = "cameraRebuildViewMatrix"
+
+[[step]]
+op = "name"
+from = "func_800788EC"
+to = "queryObjectUpdateByKind"
+
+[[step]]
+op = "name"
+from = "func_8007B280"
+to = "gameRunStageRequest"
+
+[[step]]
+op = "name"
+from = "func_8007B590"
+to = "gameStartStageFromMode"
+
+[[step]]
+op = "name"
+from = "func_8007B9E4"
+to = "gameRunScoreRampStage"
+
+[[step]]
+op = "name"
+from = "func_8007CCD0"
+to = "gameStageUpdatePlayerResults"
+
+[[step]]
+op = "name"
+from = "func_8007F2A0"
+to = "gameUpdateByScreenState"
+
+[[step]]
+op = "name"
+from = "func_80081AD0"
+to = "levelSetupForMode"
+
+[[step]]
+op = "name"
+from = "func_800824E4"
+to = "sceneAddModelPartDrawItem"
+
+[[step]]
+op = "name"
+from = "func_800827AC"
+to = "sceneAddBillboardPartDrawItem"
+
+[[step]]
+op = "name"
+from = "func_80085470"
+to = "objectComputeBoundingCorners"
+
+[[step]]
+op = "name"
+from = "func_80085C68"
+to = "soundPlayEffectByNearestPlayerDistance"
+
+[[step]]
+op = "name"
+from = "func_80088CF0"
+to = "levelLoadAndInit"
+
+[[step]]
+op = "name"
+from = "func_8008AE18"
+to = "effectSlotFree"
+
+[[step]]
+op = "name"
+from = "func_8008C2EC"
+to = "effectProfile40BuildEntries"
+
+[[step]]
+op = "name"
+from = "func_8008C6F0"
+to = "effectProfile40NotifyEntries"
+
+[[step]]
+op = "name"
+from = "func_8008C9E4"
+to = "effectKind01Update"
+
+[[step]]
+op = "name"
+from = "func_8008CF40"
+to = "effectKind02Update"
+
+[[step]]
+op = "name"
+from = "func_8008D768"
+to = "effectKind16Update"
+
+[[step]]
+op = "name"
+from = "func_8008E480"
+to = "effectKind22Update"
+
+[[step]]
+op = "name"
+from = "func_8008F248"
+to = "effectKind10SpawnDebris"
+
+[[step]]
+op = "name"
+from = "func_8008F5D4"
+to = "effectKind11ComputeBounds"
+
+[[step]]
+op = "name"
+from = "func_8008FD6C"
+to = "effectKind12Update"
+
+[[step]]
+op = "name"
+from = "func_80090428"
+to = "effectSpawnModelDebris"
+
+[[step]]
+op = "name"
+from = "func_800905D8"
+to = "effectSpawnModelDebrisAt"
+
+[[step]]
+op = "name"
+from = "func_800913AC"
+to = "effectKind03Update"
+
+[[step]]
+op = "name"
+from = "func_8009201C"
+to = "effectKind09Update"
+
+[[step]]
+op = "name"
+from = "func_80092734"
+to = "effectKind05Update"
+
+[[step]]
+op = "name"
+from = "func_800937BC"
+to = "sequenceContactMarkNearA"
+
+[[step]]
+op = "name"
+from = "func_8009390C"
+to = "sequenceContactMarkNearB"
+
+[[step]]
+op = "name"
+from = "func_80093D50"
+to = "effectKind04Spawn"
+
+[[step]]
+op = "name"
+from = "func_80093F3C"
+to = "effectKind04ReleaseByOwner"
+
+[[step]]
+op = "name"
+from = "func_80095768"
+to = "depthSamplesClipRectWrite"
+
+[[step]]
+op = "name"
+from = "func_80095F30"
+to = "depthSamplesClipRectTest"
+
+[[step]]
+op = "name"
+from = "func_800962B4"
+to = "depthSamplesClipRectTestFlipped"
+
+[[step]]
+op = "name"
+from = "func_80096D04"
+to = "valueTableEntryDecode"
+
+[[step]]
+op = "name"
+from = "func_80097038"
+to = "unitSpawnDeathEffectSlot"
+
+[[step]]
+op = "name"
+from = "func_80097C64"
+to = "unitIntegrateMotion"
+
+[[step]]
+op = "name"
+from = "func_80097DD0"
+to = "unitHandleKilled"
+
+[[step]]
+op = "name"
+from = "func_800983E0"
+to = "unitTakeDamage"
+
+[[step]]
+op = "name"
+from = "func_800987D8"
+to = "unitFireWeapon"
+
+[[step]]
+op = "name"
+from = "func_80099A08"
+to = "unitUpdateShake"
+
+[[step]]
+op = "name"
+from = "func_80099D90"
+to = "unitAwardKillPoints"
+
+[[step]]
+op = "name"
+from = "func_8009A22C"
+to = "unitDropRewardByKind"
+
+[[step]]
+op = "name"
+from = "func_8009A354"
+to = "unitUpdateDriveControl"
+
+[[step]]
+op = "name"
+from = "func_8009BBC0"
+to = "unitUpdateDriveAuto"
+
+[[step]]
+op = "name"
+from = "func_8009C8C8"
+to = "unitHeadingDeltaWrapped"
+
+[[step]]
+op = "name"
+from = "func_8009CA6C"
+to = "unitUpdateDriveDemo"
+
+[[step]]
+op = "name"
+from = "func_8009D4DC"
+to = "unitQueueDrawParts"
+
+[[step]]
+op = "name"
+from = "func_8009E3A4"
+to = "effectKind00Update"
+
+[[step]]
+op = "name"
+from = "func_8009EDD0"
+to = "unitSpawnDebrisByType"
+
+[[step]]
+op = "name"
+from = "func_8009EEC0"
+to = "effectKind00EventDamage"
+
+[[step]]
+op = "name"
+from = "func_8009F18C"
+to = "unitBuildAttachMatrix"
+
+[[step]]
+op = "name"
+from = "func_8009F36C"
+to = "effectKind00EventBlast"
+
+[[step]]
+op = "name"
+from = "func_8009F5E0"
+to = "effectKind00Event"
+
+[[step]]
+op = "name"
+from = "func_8009FA70"
+to = "unitSpawnDeathEffect"
+
+[[step]]
+op = "name"
+from = "func_8009FEE0"
+to = "unitUpdateSpatialBox"
+
+[[step]]
+op = "name"
+from = "func_800A0218"
+to = "unitQueryNearbyByKind"
+
+[[step]]
+op = "name"
+from = "func_800A05A0"
+to = "effectKind1ADraw"
+
+[[step]]
+op = "name"
+from = "func_800A06F8"
+to = "effectDetonateByKind"
+
+[[step]]
+op = "name"
+from = "func_800A0930"
+to = "effectDetonateSpawnDebris"
+
+[[step]]
+op = "name"
+from = "func_800A1170"
+to = "effectKind1BFindIdleTarget"
+
+[[step]]
+op = "name"
+from = "func_800A16C0"
+to = "effectKind1BUpdate"
+
+[[step]]
+op = "name"
+from = "func_800A27D0"
+to = "effectKind1BReportByKind"
+
+[[step]]
+op = "name"
+from = "func_800A31C0"
+to = "playerInitCameraView"
+
+[[step]]
+op = "name"
+from = "func_800A3DE0"
+to = "playerUpdateCameraControl"
+
+[[step]]
+op = "name"
+from = "func_800A4374"
+to = "squadSetModesFromVisibility"
+
+[[step]]
+op = "name"
+from = "func_800A4610"
+to = "unitRouteSelectNextA"
+
+[[step]]
+op = "name"
+from = "func_800A47AC"
+to = "unitRouteSelectNextB"
+
+[[step]]
+op = "name"
+from = "func_800A4D58"
+to = "cameraApplyModeFromRecord"
+
+[[step]]
+op = "name"
+from = "func_800A4E40"
+to = "cameraAttachEffect"
+
+[[step]]
+op = "name"
+from = "func_800A4F44"
+to = "cameraAttachEffectOnce"
+
+[[step]]
+op = "name"
+from = "func_800A5050"
+to = "cameraUpdateEffectMode"
+
+[[step]]
+op = "name"
+from = "func_800A5348"
+to = "playerCameraCycleTarget"
+
+[[step]]
+op = "name"
+from = "func_800A5784"
+to = "playerCameraFindTarget"
+
+[[step]]
+op = "name"
+from = "func_800A5EB0"
+to = "playerBuildPerspectiveMatrices"
+
+[[step]]
+op = "name"
+from = "func_800A5FF0"
+to = "gameInitPlayersFromState"
+
+[[step]]
+op = "name"
+from = "func_800A6BE0"
+to = "effectKind15Draw"
+
+[[step]]
+op = "name"
+from = "func_800A6E30"
+to = "effectNodeRelease"
+
+[[step]]
+op = "name"
+from = "func_800A6FC0"
+to = "effectNodeCancel"
+
+[[step]]
+op = "name"
+from = "func_800A70E0"
+to = "effectNodeAwardAndRelease"
+
+[[step]]
+op = "name"
+from = "func_800A86E4"
+to = "objectBuildTransformSinCos"
+
+[[step]]
+op = "name"
+from = "func_800A95C0"
+to = "pakGetFileStateLocked"
+
+[[step]]
+op = "name"
+from = "func_800ABAB8"
+to = "screenTransitionRunFrame"
+
+[[step]]
+op = "name"
+from = "func_800C4090"
+to = "creditsImageDrawPaletted"
+
+[[step]]
+op = "name"
+from = "func_800C4E44"
+to = "loadingScreenDrawFrame"
+
+[[step]]
+op = "name"
+from = "func_800C8210"
+to = "screenLoad03Assets"
+
+[[step]]
+op = "name"
+from = "func_800C83D4"
+to = "screenDraw03Menu"
+
+[[step]]
+op = "name"
+from = "func_800D0828"
+to = "gameStageRequestInit"
+
+[[step]]
+op = "name"
+from = "func_800D1BA0"
+to = "hudSetupResultsRenderState"
+
+[[step]]
+op = "name"
+from = "func_800D20E4"
+to = "hudDrawLevelResults"
+
+[[step]]
+op = "name"
+from = "func_800D3E28"
+to = "hudDrawBonusTally"
+
+[[step]]
+op = "name"
+from = "func_800D6BC0"
+to = "menuDrawPlayerSelectFrame"
+
+[[step]]
+op = "name"
+from = "func_800DAE30"
+to = "screenDraw09Menu"
+
+[[step]]
+op = "name"
+from = "func_800DE3EC"
+to = "meshPathHistoryRebuild"
+
+[[step]]
+op = "name"
+from = "func_800DE664"
+to = "meshPathStepCell"
+
+[[step]]
+op = "name"
+from = "func_800DED28"
+to = "meshPathScoreUnitsNearCell"
+
+[[step]]
+op = "name"
+from = "func_800DEE8C"
+to = "meshPathSearchExpand"
+
+[[step]]
+op = "name"
+from = "func_800E004C"
+to = "meshPathFindCrossingEdge"
+
+[[step]]
+op = "name"
+from = "func_800E031C"
+to = "meshPathBuildStraightRoute"
+
+[[step]]
+op = "name"
+from = "func_800E0870"
+to = "meshCountOpenTrianglesNearPoint"
+
+[[step]]
+op = "name"
+from = "func_800E0EFC"
+to = "lineSegmentSideTest"
+
+[[step]]
+op = "name"
+from = "func_800E1118"
+to = "lineSegmentIntersectPoint"
+
+[[step]]
+op = "name"
+from = "func_800E1D40"
+to = "aiPathHistoryTrimByDistance"
+
+[[step]]
+op = "name"
+from = "func_800E21E4"
+to = "aiProbeObstacleRays"
+
+[[step]]
+op = "name"
+from = "func_800E2DE8"
+to = "aiComputeDriveParams"
+
+[[step]]
+op = "name"
+from = "func_800E30F8"
+to = "aiComputeUnitInput"
+
+[[step]]
+op = "name"
+from = "func_800E377C"
+to = "aiFindNearestPlayerUnit"
+
+[[step]]
+op = "name"
+from = "func_800E3CF0"
+to = "aiResolveUnitTracking"
+
+[[step]]
+op = "name"
+from = "func_800E4104"
+to = "unitInitAiState"
+
+[[step]]
+op = "name"
+from = "func_800E4660"
+to = "unitHandleContactWithEffect"
+
+[[step]]
+op = "name"
+from = "func_800E4DF8"
+to = "aiResetTeamTables"
+
+[[step]]
+op = "name"
+from = "func_800E56B0"
+to = "aiPairingEvaluate"
+
+[[step]]
+op = "name"
+from = "func_800E5AB0"
+to = "aiSetParametersForActiveUnits"
+
+[[step]]
+op = "name"
+from = "func_800E5DE4"
+to = "aiFindClosestPairedUnit"
+
+[[step]]
+op = "name"
+from = "func_800E5FA8"
+to = "aiUnitSelectGoal"
+
+[[step]]
+op = "name"
+from = "func_800E6D58"
+to = "aiScoreRuleAgainstPairing"
+
+[[step]]
+op = "name"
+from = "func_800E7168"
+to = "aiOpSpawnModeEffect"
+
+[[step]]
+op = "name"
+from = "func_800E9E5C"
+to = "aiScorePlayerOptions"
+
+[[step]]
+op = "name"
+from = "func_800EA478"
+to = "aiRunQueuedActions"
+
+[[step]]
+op = "name"
+from = "func_800EE28C"
+to = "effectDrawProfile40"
+
+[[step]]
+op = "name"
+from = "func_800EE8B4"
+to = "effectDrawProfile41"
+
+[[step]]
+op = "name"
+from = "func_800EF440"
+to = "effectKind06Update"
+
+[[step]]
+op = "name"
+from = "func_800EFAD8"
+to = "effectKind06EventHit"
+
+[[step]]
+op = "name"
+from = "func_800EFFC8"
+to = "effectKind06Event"
+
+[[step]]
+op = "name"
+from = "func_800F03B4"
+to = "effectKind21Update"
+
+[[step]]
+op = "name"
+from = "func_800F0E4C"
+to = "effectKind0CDraw"
+
+[[step]]
+op = "name"
+from = "func_800F0FD8"
+to = "effectKind0CSpawn"
+
+[[step]]
+op = "name"
+from = "func_800F1708"
+to = "effectKind23Draw"
+
+[[step]]
+op = "name"
+from = "func_800F195C"
+to = "effectKind23Spawn"
+
+[[step]]
+op = "name"
+from = "func_800F26B4"
+to = "effectKind18Draw"
+
+[[step]]
+op = "name"
+from = "func_800F2AE4"
+to = "effectKind0EUpdate"
+
+[[step]]
+op = "name"
+from = "func_800F4794"
+to = "hudDrawRotatingOverlay"
+
+[[step]]
+op = "name"
+from = "func_800F5264"
+to = "arithRescaleFrequencies"
+
+[[step]]
+op = "name"
+from = "func_800FF73C"
+to = "hudDrawBarsPlayers12"
+
+[[step]]
+op = "name"
+from = "func_800FFB58"
+to = "hudDrawBarsPlayers34"
+
+[[step]]
+op = "name"
+from = "func_800FFF78"
+to = "hudDrawPauseOverlay"
+
+[[step]]
+op = "name"
+from = "func_80100550"
+to = "hudDrawPlayerMarkers"
+
+[[step]]
+op = "name"
+from = "func_801009E8"
+to = "hudDrawPlayerStatsPanel"
+
+[[step]]
+op = "name"
+from = "func_80101E9C"
+to = "hudDrawCornerMessage"
+
+[[step]]
+op = "name"
+from = "func_80102050"
+to = "hudDrawStatusPanelTitled"
+
+[[step]]
+op = "name"
+from = "func_80102A30"
+to = "hudDrawStatusPanelSmall"
+
+[[step]]
+op = "name"
+from = "func_8010316C"
+to = "hudDrawStatusPanelDetails"
+
+[[step]]
+op = "name"
+from = "func_80106F94"
+to = "spatialCellIndexForPoint"
+
+[[step]]
+op = "name"
+from = "func_801074AC"
+to = "spatialSampleMotionAt"
+
+[[step]]
+op = "name"
+from = "func_80107B44"
+to = "spatialBodyCollidesAny"
+
+[[step]]
+op = "name"
+from = "func_80109498"
+to = "spatialBoxToLocal"
+
+[[step]]
+op = "name"
+from = "func_801095D0"
+to = "spatialRayCastBoxSweep"
+
+[[step]]
+op = "name"
+from = "func_8010AC90"
+to = "spatialSegmentRectIntersect"
+
+[[step]]
+op = "name"
+from = "func_8010B9C8"
+to = "spatialRayCastRectSweep"
+
+[[step]]
+op = "name"
+from = "func_8010BFDC"
+to = "effectDrawOverlayDisc"
+
+[[step]]
+op = "name"
+from = "func_8010C450"
+to = "effectDrawOverlayQuad"
+
+[[step]]
+op = "name"
+from = "func_8010CE24"
+to = "effectKind2DDrawLineTextured"
+
+[[step]]
+op = "name"
+from = "func_8010D59C"
+to = "effectKind1CUpdate"
+
+[[step]]
+op = "name"
+from = "func_801113A0"
+to = "cosf"
+
+[[step]]
+op = "name"
+from = "func_80115084"
+to = "pakFindFreePages"
+
+[[step]]
+op = "name"
+from = "func_8011A0BC"
+to = "sequenceHandleTempoEvent"
+
+[[step]]
+op = "name"
+from = "func_8011BE10"
+to = "sinf"
+
+[[step]]
+op = "name"
+from = "func_8011C320"
+to = "audioRemoveSoundEvents"
+
+[[step]]
+op = "name"
+from = "func_8011ED84"
+to = "audioVolumeRampRate"
+
+[[step]]
+op = "name"
+from = "func_8011EF54"
+to = "audioVolumeRampApply"
+
+[[step]]
+op = "name"
+from = "func_8011F29C"
+to = "audioVoiceUpdateEnvelope"
+
+[[step]]
+op = "name"
+from = "func_8011F9E4"
+to = "adpcmDecodeBlockRun"
+
+[[step]]
+op = "name"
+from = "func_80120910"
+to = "delayLineSaveRing"
+
+[[step]]
+op = "name"
+from = "func_80120A98"
+to = "delayLineLoadRing"
+
+[[step]]
+op = "name"
+from = "func_80120C24"
+to = "delayLineReadTap"
+
+[[step]]
+op = "name"
+from = "func_80122750"
+to = "formatRunConversion"
+
+[[step]]
+op = "name"
+from = "func_80123410"
+to = "formatFloatDigitsEmit"
+
+[[step]]
+op = "name"
+from = "func_80123980"
+to = "formatFloatConversion"

@@ -50,7 +50,7 @@ f32 aiScoreUnitPathDistance(struct ResetState *context) {
             end = target;
             start = local.start;
 checkPath:
-            status = func_800DE664(path, end, start, 1, 0);
+            status = meshPathStepCell(path, end, start, 1, 0);
             result = D_80074864;
             if (status & 0xFFFF) {
                 return result;

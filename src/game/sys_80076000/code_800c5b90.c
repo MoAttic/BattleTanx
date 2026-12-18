@@ -724,7 +724,7 @@ void menuLoadBundleForDigit(void) {
 
 INCLUDE_ASM("span_1000", func_800C8204);
 #ifdef NON_MATCHING
-void func_800C8210(void) {
+void screenLoad03Assets(void) {
     s32 *var_s1;
     s32 *var_s1_2;
     s32 temp_a0;
@@ -790,7 +790,7 @@ void func_800C8210(void) {
 }
 
 
-void func_800C83D4(f32 arg0) {
+void screenDraw03Menu(f32 arg0) {
     s32 sp44;
     s32 sp4C;
     s32 sp54;
@@ -1393,8 +1393,8 @@ block_27:
     tableSelectMode((u32) sp44);
 }
 #else
-INCLUDE_ASM("span_1000", func_800C8210);
-INCLUDE_ASM("span_1000", func_800C83D4);
+INCLUDE_ASM("span_1000", screenLoad03Assets);
+INCLUDE_ASM("span_1000", screenDraw03Menu);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
@@ -1407,7 +1407,7 @@ static inline void drawFrame(f32 *value)
 
     frameInitTarget();
     D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
-    func_800C83D4(*value);
+    screenDraw03Menu(*value);
     cmd = D_803276D4;
     dl = D_803276D0 + D_803276D8 * 0x2200;
     D_803276D4 = cmd + 1;
@@ -1423,7 +1423,7 @@ s32 menuRunSelectionScreen(void) {
     u8 result;
     s32 i;
 
-    func_800C8210();
+    screenLoad03Assets();
     do {
         flag802E17D0Set();
         flag802E17D0WaitClear();

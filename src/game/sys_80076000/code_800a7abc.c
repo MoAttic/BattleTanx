@@ -11,8 +11,8 @@
 #include "game/sys_80076000.h"
 void matrixSetAxisAngle(f32 m[4][4], f32 x, f32 y, f32 z, f32 degrees) {
     f32 angle = degrees * D_80126704;
-    f32 s = func_8011BE10(angle);
-    f32 c = func_801113A0(angle);
+    f32 s = sinf(angle);
+    f32 c = cosf(angle);
     f32 one = D_800730BC;
     f32 tmp = one - c;
     f32 xy = x * y * tmp;

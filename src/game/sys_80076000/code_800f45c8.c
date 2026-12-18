@@ -39,7 +39,7 @@ void quadCornersFromExtents(Unknown800F46C8 *extents, Vec3f *center, Vec3f *corn
 #ifdef NON_MATCHING
 #include "game/overlay_drawing.h"
 
-void func_800F4794(s32 arg0) {
+void hudDrawRotatingOverlay(s32 arg0) {
     struct {
         f32 sp28;
         f32 sp2C;
@@ -346,7 +346,7 @@ s32 arithDecompressBlock(u32 sourceSize, u8 *source, u32 destinationSize, u8 *de
     return 0;
 }
 #else
-INCLUDE_ASM("span_1000", func_800F4794);
+INCLUDE_ASM("span_1000", hudDrawRotatingOverlay);
 INCLUDE_ASM("span_1000", gfxAppendFilledRect);
 INCLUDE_ASM("span_1000", arithDecompressBlock);
 #endif

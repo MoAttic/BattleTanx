@@ -60,7 +60,7 @@ INCLUDE_RODATA("span_1000", D_800746E0);
 INCLUDE_RODATA("span_1000", D_800746E8);
 INCLUDE_DATA("span_1000", D_800746EC);
 #ifdef NON_MATCHING
-s32 func_800E6D58(void *arg0) {
+s32 aiScoreRuleAgainstPairing(void *arg0) {
     struct {
         f32 sp10;
         f32 sp14;
@@ -154,7 +154,7 @@ s32 func_800E6D58(void *arg0) {
     return -1;
 }
 #else
-INCLUDE_ASM("span_1000", func_800E6D58);
+INCLUDE_ASM("span_1000", aiScoreRuleAgainstPairing);
 #endif
 #include "shared/bt_span_1000_code_800e5328.h"
 #include "game/sys_80076000.h"
@@ -176,6 +176,6 @@ s32 aiOpClearParameter1003(struct ResetState *arg0) {
 #include "game/sys_80076000.h"
 
 s32 aiOpRunContextRoutine(struct ResetState *context) {
-    func_800E9E5C(context);
+    aiScorePlayerOptions(context);
     return -1;
 }

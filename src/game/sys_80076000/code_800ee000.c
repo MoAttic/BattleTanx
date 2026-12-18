@@ -39,7 +39,7 @@ s32 effectSpawnProfile40(void *source, u32 indexX, u32 yz) {
     effect->angle = randomNext();
     effect->spin = 0;
     if (D_auto_80137940[effect->index]->flags & 0x10) {
-        func_8008C2EC(&effect->position, D_auto_80137940[effect->index]->finalSize);
+        effectProfile40BuildEntries(&effect->position, D_auto_80137940[effect->index]->finalSize);
     }
     return 1;
 }
@@ -58,7 +58,7 @@ void effectUpdateProfile40(OffsetEffect *effect, s32 *result) {
         effect->size = profile->initialSize + delta;
         effect->angle += effect->spin;
         if (D_auto_80137940[effect->index]->flags & 0x10) {
-            func_8008C6F0(effect->size);
+            effectProfile40NotifyEntries(effect->size);
         }
     } else {
         *result = 2;
@@ -66,7 +66,7 @@ void effectUpdateProfile40(OffsetEffect *effect, s32 *result) {
 }
 
 #ifdef NON_MATCHING
-void func_800EE28C(OffsetEffect *effect) {
+void effectDrawProfile40(OffsetEffect *effect) {
     EffectProfile *profile = D_auto_80137940[effect->index];
     EffectMatrix16 matrix = D_80074B70;
     u32 commands[4];
@@ -82,7 +82,7 @@ void func_800EE28C(OffsetEffect *effect) {
     tableInsertDefaultLimit(sceneGet(), D_auto_802D5ABE, (s32)&matrix, 0, 3, 0, (s32)commands, 2);
 }
 #else
-INCLUDE_ASM("span_1000", func_800EE28C);
+INCLUDE_ASM("span_1000", effectDrawProfile40);
 #endif
 
 #include <ultra64.h>

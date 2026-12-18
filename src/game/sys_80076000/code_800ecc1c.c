@@ -118,7 +118,7 @@ void effectKind10HandleContact(void *arg0, void *arg1, f32 *arg2, s32 *arg3) {
             temp_a1_2 = (*(u32 *)((u8 *)(arg1) + 8));
             if ((((temp_a1_2 == 2) | (temp_a1_2 == 0x16)) != 0) || (temp_a1_2 == 0x22)) {
                 spatialIndexGetCorners((*(s32 *)((u8 *)(arg0) + 0x20)), &sp28);
-                func_8008F248(&sp28, 6, (*(u16 *)((u8 *)(arg2) + 0xC)), 15.0f, D_auto_80074ABC, D_auto_80074AC0, 0xF);
+                effectKind10SpawnDebris(&sp28, 6, (*(u16 *)((u8 *)(arg2) + 0xC)), 15.0f, D_auto_80074ABC, D_auto_80074AC0, 0xF);
             }
             temp_f20 = D_auto_80074AC4;
             (*(s32 *)((u8 *)(arg2) + 4)) = temp_f20;
@@ -196,7 +196,7 @@ block_12:
                 temp_f24 = D_auto_80074AF0;
                 temp_f20_3 = D_auto_80074AF4;
                 temp_f22 = D_auto_80074AF8;
-                func_8008F248(&sp48, 6, (*(u16 *)((u8 *)(arg2) + 0xC)), 15.0f, temp_f24, temp_f20_3, 0xF);
+                effectKind10SpawnDebris(&sp48, 6, (*(u16 *)((u8 *)(arg2) + 0xC)), 15.0f, temp_f24, temp_f20_3, 0xF);
                 (*(s32 *)((u8 *)(arg2) + 4)) = temp_f22;
                 spatialIndexGetCorners((*(s32 *)((u8 *)(arg0) + 0x20)), &otherBounds[0]);
                 sp8C = temp_f22;
@@ -293,7 +293,7 @@ void effectKind10OnHitA(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Par
             return;
         }
         spatialIndexGetCorners(effect->value20, corners);
-        func_8008F248(corners, 6, angle & 0xFFFF, 15.0f, D_auto_80074B0C, D_auto_80074B10, 0xF);
+        effectKind10SpawnDebris(corners, 6, angle & 0xFFFF, 15.0f, D_auto_80074B0C, D_auto_80074B10, 0xF);
     }
 }
 
@@ -345,7 +345,7 @@ void effectKind10OnHitB(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Par
             return;
         }
         spatialIndexGetCorners(effect->value20, corners);
-        func_8008F248(corners, 6, angle & 0xFFFF, 15.0f, D_auto_80074B1C, D_auto_80074B20, 0xF);
+        effectKind10SpawnDebris(corners, 6, angle & 0xFFFF, 15.0f, D_auto_80074B1C, D_auto_80074B20, 0xF);
     }
 }
 #include "shared/bt_span_1000_code_800a27d0.h"

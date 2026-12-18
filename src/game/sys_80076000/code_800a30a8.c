@@ -28,7 +28,7 @@ void playerOrderShuffle(void)
 #include "game/viewport_data.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 
-void func_800A31C0(void *arg0, void *arg1) {
+void playerInitCameraView(void *arg0, void *arg1) {
     S *sp24;
     GameSettings *temp_s0;
     S *temp_v0;
@@ -224,7 +224,7 @@ void func_800A31C0(void *arg0, void *arg1) {
                 (*(u8 *)((u8 *)(&D_801260F8) + 0x16)) = 0U;
                 (*(s32 *)((u8 *)(&D_801260F8) + 0x18)) = 0;
                 (*(s8 *)((u8 *)(&D_801260F8) + 0x1E)) = 0;
-                func_80097038(((s16 *)arg0)[temp_s0_2], &D_801260F8);
+                unitSpawnDeathEffectSlot(((s16 *)arg0)[temp_s0_2], &D_801260F8);
                 var_s2_4 += 1;
             } while ((var_s2_4 & 0xFFFF) < (*(s32 *)((u8 *)(arg1) + 0x18)));
         }
@@ -304,7 +304,7 @@ void func_800A31C0(void *arg0, void *arg1) {
                         var_v0_5 = var_s2_6 & 0xFFFF;
                     }
                     var_s2_6 += 1;
-                    func_80097038(((s16 *)arg0)[var_v0_5], &D_801260F8);
+                    unitSpawnDeathEffectSlot(((s16 *)arg0)[var_v0_5], &D_801260F8);
                     var_a1 = var_s2_6 & 0xFFFF;
                 } while ((var_s2_6 & 0xFFFF) < (*(s32 *)((u8 *)((((*(u16 *)((u8 *)(arg1) + 0)) * 4) + temp_s3)) + 0x370)));
             }
@@ -356,7 +356,7 @@ void func_800A31C0(void *arg0, void *arg1) {
                             var_v0_7 = var_s2_7 & 0xFFFF;
                         }
                         (*(s8 *)((u8 *)(&D_801260F8) + 0x1E)) = 0;
-                        func_80097038(((s16 *)arg0)[var_v0_7], &D_801260F8);
+                        unitSpawnDeathEffectSlot(((s16 *)arg0)[var_v0_7], &D_801260F8);
                     } else if ((*(u8 *)((u8 *)(arg1) + 0x11)) == 0) {
                         (*(u16 *)((u8 *)(arg0) + 0x3A)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x3A)) + 1);
                     }
@@ -423,7 +423,7 @@ void func_800A31C0(void *arg0, void *arg1) {
     (*(u8 *)((u8 *)(arg0) + 0x204)) = (u8) D_803283B8[(*(u8 *)((u8 *)(arg0) + 0x15))];
 }
 #else
-INCLUDE_ASM("span_1000", func_800A31C0);
+INCLUDE_ASM("span_1000", playerInitCameraView);
 #endif
 #include "shared/bt_span_1000_code_800a27d0.h"
 
@@ -486,10 +486,10 @@ void playerCameraAttachToUnit(PlayerRecord *player) {
 void *controllerReadMirrored(u16);
 s32 playerAdvanceSlot474(void *);
 s32 unitResolveTargetRoute(s16 *);
-s32 func_800A5348(s16 *);
-s32 func_800A5784(s16 *);
+s32 playerCameraCycleTarget(s16 *);
+s32 playerCameraFindTarget(s16 *);
 
-s32 func_800A3DE0(s16 *arg0) {
+s32 playerUpdateCameraControl(s16 *arg0) {
     PlayerRecord *player = (PlayerRecord *)arg0;
     Vec3f *(*var_v1)[3];
     Vec3f *(*var_v1_2)[3];
@@ -523,7 +523,7 @@ s32 func_800A3DE0(s16 *arg0) {
     if (player->active != 0) {
         var_s3 = 0;
         if ((gameStateModeIs3To6() != 0) && ((player->value03E != 0) || (player->value040 != 0)) && ((player->count - player->value024) < (player->maxUnits - 1))) {
-            func_800A5784(arg0);
+            playerCameraFindTarget(arg0);
         }
         var_s0 = 0;
         if (((player->roundKills != 0) || (player->value308 != 0)) && ((u8) player->count < (u8) player->maxUnits)) {
@@ -535,7 +535,7 @@ s32 func_800A3DE0(s16 *arg0) {
         temp_v1 = player->respawnTick;
         if (temp_v1 != 0) {
             if ((temp_v1 < D_801B4AA8) && (var_s0 != 0)) {
-                if (func_800A5348(arg0) >= 0) {
+                if (playerCameraCycleTarget(arg0) >= 0) {
                     player->respawnTick = 0;
                 }
             }
@@ -623,12 +623,12 @@ loop_63:
         }
     }
     if (player->isAi == 0) {
-        func_80077E94((s16 *)&player->camera);
+        cameraRebuildViewMatrix((s16 *)&player->camera);
     }
     return player->active;
 }
 #else
-INCLUDE_ASM("span_1000", func_800A3DE0);
+INCLUDE_ASM("span_1000", playerUpdateCameraControl);
 #endif
 #include "shared/bt_span_1000_code_800a27d0.h"
 #include "span_1000/code_800a27d0.h"

@@ -5,7 +5,7 @@
 #include <ultra64.h>
 #include "sdk/format_data.h"
 
-void func_80123980(void *, u8);
+void formatFloatConversion(void *, u8);
 void formatIntegerDigits(void *, s32);
 int audioStringLength(u8 *);
 
@@ -22,7 +22,7 @@ static u64 nextWide(u8 **args) {
 }
 
 /* The conversion state arrives in s0. */
-void func_80122750(FormatState *state, u8 code, u8 **args, u8 *text) {
+void formatRunConversion(FormatState *state, u8 code, u8 **args, u8 *text) {
     void *dest;
     u32 address;
     s32 floating = 0;
@@ -118,7 +118,7 @@ void func_80122750(FormatState *state, u8 code, u8 **args, u8 *text) {
     }
     state->buffer = text + state->prefix;
     if (floating) {
-        func_80123980(state, code);
+        formatFloatConversion(state, code);
     } else {
         formatIntegerDigits(state, code);
     }
@@ -190,7 +190,7 @@ s32 formatRun(u8 *(*append)(u8 *, const u8 *, u32), u8 *out, const char *format,
             cursor++;
         }
         state.buffer = text;
-        func_80122750(&state, *cursor++, &values, text);
+        formatRunConversion(&state, *cursor++, &values, text);
         state.width -= state.prefix + state.leadingZeros + state.length + state.zeros +
                        state.suffix + state.trailingZeros;
         pieces[0] = pieces[7] = D_80146FC0;
@@ -223,6 +223,6 @@ s32 formatRun(u8 *(*append)(u8 *, const u8 *, u32), u8 *out, const char *format,
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80122750);
+INCLUDE_ASM("span_1000", formatRunConversion);
 INCLUDE_ASM("span_1000", formatRun);
 #endif

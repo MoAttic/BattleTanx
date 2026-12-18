@@ -5,7 +5,7 @@
 
 void audioCopyBytes(void *, void *, s32);
 Acmd *adpcmDecoderPull(AudioSource *, s32, s32, s32, Acmd *);
-Acmd *func_8011F9E4(AudioSource *, s32, s32, s32, Acmd *);
+Acmd *adpcmDecodeBlockRun(AudioSource *, s32, s32, s32, Acmd *);
 
 void adpcmDecoderSetParameter(Decoder *decoder, s32 parameter, ALWaveTable *wave) {
     ALADPCMBook *book;
@@ -21,7 +21,7 @@ void adpcmDecoderSetParameter(Decoder *decoder, s32 parameter, ALWaveTable *wave
             book = wave->waveInfo.adpcmWave.book;
             decoder->bookSize = book->order * 16 * book->npredictors;
         } else if (wave->type == 1) {
-            decoder->source.pull = func_8011F9E4;
+            decoder->source.pull = adpcmDecodeBlockRun;
         } else {
             return;
         }
@@ -51,7 +51,7 @@ void adpcmDecoderSetParameter(Decoder *decoder, s32 parameter, ALWaveTable *wave
 
 #include "ultra64.h"
 
-Acmd *func_8011F9E4(AudioSource *source, s32 offset, s32 arg2, s32 arg3, Acmd *commands) {
+Acmd *adpcmDecodeBlockRun(AudioSource *source, s32 offset, s32 arg2, s32 arg3, Acmd *commands) {
     void *arg0 = source;
     s16 *arg1 = (s16 *)offset;
     void *arg4 = commands;
@@ -206,5 +206,5 @@ Acmd *func_8011F9E4(AudioSource *source, s32 offset, s32 arg2, s32 arg3, Acmd *c
 }
 #else
 INCLUDE_ASM("span_1000", adpcmDecoderSetParameter);
-INCLUDE_ASM("span_1000", func_8011F9E4);
+INCLUDE_ASM("span_1000", adpcmDecodeBlockRun);
 #endif

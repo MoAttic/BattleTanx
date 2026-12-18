@@ -40,7 +40,7 @@ void menuDrawKindText(s32 kind) {
 }
 
 #ifdef NON_MATCHING
-void func_800D3E28(s32 tick, s32 kind, s32 points, s32 bonus, s32 level, s32 time, s32 mode) {
+void hudDrawBonusTally(s32 tick, s32 kind, s32 points, s32 bonus, s32 level, s32 time, s32 mode) {
     s32 exact, offset, phase, count;
     s32 *message;
 
@@ -76,7 +76,7 @@ void func_800D3E28(s32 tick, s32 kind, s32 points, s32 bonus, s32 level, s32 tim
         } else if (offset && offset == count * 6) {
             soundPlayEffectSlot(1, 0);
         }
-        func_800D1BA0(count);
+        hudSetupResultsRenderState(count);
     } else if (phase >= 7) {
         message = phase == 8 ? &D_80073CBC : (bonus ? &D_80073CC8 : &D_80073CDC);
         textSetColor(255, 255, 255, 255);
@@ -91,11 +91,11 @@ void func_800D3E28(s32 tick, s32 kind, s32 points, s32 bonus, s32 level, s32 tim
                 soundPlayEffectSlot(3, 0);
             }
         }
-        func_800D1BA0(points + count);
+        hudSetupResultsRenderState(points + count);
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800D3E28);
+INCLUDE_ASM("span_1000", hudDrawBonusTally);
 #endif
 INCLUDE_ASM("span_1000", func_800D4408);
 
@@ -890,7 +890,7 @@ void menuSetupPlayerSlotsB(void) {
 }
 #ifdef NON_MATCHING
 
-s32 func_800D6BC0(s32 unused) {
+s32 menuDrawPlayerSelectFrame(s32 unused) {
     struct {
         s32 sp44;
         u8 reserved48[7];
@@ -1495,7 +1495,7 @@ block_14:
     return tableSelectMode((u32) local.sp44);
 }
 #else
-INCLUDE_ASM("span_1000", func_800D6BC0);
+INCLUDE_ASM("span_1000", menuDrawPlayerSelectFrame);
 #endif
 #include "shared/bt_span_1000_code_8007a470.h"
 static inline void drawMenuFrame(s32 (*draw)(s32))
@@ -1533,10 +1533,10 @@ s32 menuRunPlayerSelect(void) {
         flag802E17D0Set();
         flag802E17D0WaitClear();
         result = playerSelectHandleInput();
-        drawMenuFrame(func_800D6BC0);
+        drawMenuFrame(menuDrawPlayerSelectFrame);
     }
     for (i = 0; i < 3; i++) {
-        drawMenuFrame(func_800D6BC0);
+        drawMenuFrame(menuDrawPlayerSelectFrame);
     }
     if (result == 1) {
         if (D_80134E5C == 4) {

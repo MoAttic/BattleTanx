@@ -326,7 +326,7 @@ void audioHandlerEmptyA(void) {
 }
 
 #ifdef NON_MATCHING
-s32 func_8011A0BC(s16 *, void *);
+s32 sequenceHandleTempoEvent(s16 *, void *);
 s32 eventListRemoveMatching(s32, s32);
 s32 audioPostEvent(s32, s16 *, s32);
 s32 audioVoiceRelease(s32, s32 *);
@@ -396,7 +396,7 @@ ALMicroTime sequencePlayerUpdate(void *arg0) {
                     sequencePostNextEvent(arg0);
                     break;
                 case 3:
-                    func_8011A0BC(&local.sp88, arg0);
+                    sequenceHandleTempoEvent(&local.sp88, arg0);
                     sequencePostNextEvent(arg0);
                     break;
                 case 4:
@@ -468,7 +468,7 @@ ALMicroTime sequencePlayerUpdate(void *arg0) {
             sequenceNoteOn(local.sp50, arg0);
             break;
         case 7:
-            func_8011A0BC(local.sp50, arg0);
+            sequenceHandleTempoEvent(local.sp50, arg0);
             break;
         case 15:
             if ((*(s32 *)((u8 *)(arg0) + 0x2C)) != 1) {

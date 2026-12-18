@@ -108,7 +108,7 @@ s32 menuRepeatUpdate(s32 player, s32 ignoreCButtons) {
     return result;
 }
 
-f32 func_80096D04(void *arg0, s32 arg1, s32 arg2) {
+f32 valueTableEntryDecode(void *arg0, s32 arg1, s32 arg2) {
     f32 var_f0;
     f32 var_f2;
     s32 temp_a0;
@@ -161,6 +161,6 @@ block_21:
 }
 #else
 INCLUDE_ASM("span_1000", menuRepeatUpdate);
-INCLUDE_ASM("span_1000", func_80096D04);
+INCLUDE_ASM("span_1000", valueTableEntryDecode);
 #endif
 INCLUDE_DATA("span_1000", D_80096E74);

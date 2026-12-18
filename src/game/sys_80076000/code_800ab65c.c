@@ -44,10 +44,10 @@ s32 screenCallbackTablesInit(void) {
     D_auto_80327620[5] = (MenuCallback)settingsScreenDraw;
     D_auto_80327678[3] = screenLoadImage7;
     D_auto_80327620[3] = (MenuCallback)digitScreenDraw;
-    D_auto_80327678[3] = func_800C8210;
-    D_auto_80327620[3] = (MenuCallback)func_800C83D4;
+    D_auto_80327678[3] = screenLoad03Assets;
+    D_auto_80327620[3] = (MenuCallback)screenDraw03Menu;
     D_auto_80327678[9] = screenLoadImage6;
-    D_auto_80327620[9] = func_800DAE30;
+    D_auto_80327620[9] = screenDraw09Menu;
     D_auto_80327678[10] = screenLoadImage8;
     D_auto_80327620[10] = saveScreenDraw;
     D_auto_80327678[6] = screenLoadImage5;

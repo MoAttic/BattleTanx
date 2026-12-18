@@ -44,7 +44,7 @@ f32 aiScoreObjectiveProximity(AiScoreContext *context) {
     if (context->memberPlay == context->slotPlay) {
         return D_80074928;
     }
-    if (func_800E377C(context->player->objectiveId, point, 1) != NULL) {
+    if (aiFindNearestPlayerUnit(context->player->objectiveId, point, 1) != NULL) {
         distance = unitDistanceToPoint(context->unit, point);
         if (distance < D_auto_8007492C) {
             return (distance / D_auto_80074930) + D_auto_80074934;

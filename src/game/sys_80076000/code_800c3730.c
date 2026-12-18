@@ -107,7 +107,7 @@ void creditsScreenLoadImage(void) {
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 
-void func_800C4090(void) {
+void creditsImageDrawPaletted(void) {
     u32 *offsets = (u32 *)D_803275F4;
     u8 *palette = D_803275F4 + offsets[1];
 
@@ -243,7 +243,7 @@ block_8:
                     audioForwardCall80079C20(6);
                     musicSetVolume((s32) (s16) (D_80125794 << 0xC));
                 }
-                func_800C4090();
+                creditsImageDrawPaletted();
                 return;
             }
             goto block_18;
@@ -299,7 +299,7 @@ s32 creditsImageScreenRun(void) {
     return 15;
 }
 #else
-INCLUDE_ASM("span_1000", func_800C4090);
+INCLUDE_ASM("span_1000", creditsImageDrawPaletted);
 INCLUDE_ASM("span_1000", creditsImageScreenDraw);
 INCLUDE_ASM("span_1000", creditsImageScreenRun);
 #endif
@@ -318,7 +318,7 @@ s32 menuReadConfirmButtonsB(void) {
 
 #ifdef NON_MATCHING
 #include "game/menu_timing.h"
-void func_800C4E44(Gfx **arg0) {
+void loadingScreenDrawFrame(Gfx **arg0) {
     Gfx *sp28;
     f32 temp_f2;
     f32 temp_f2_2;
@@ -413,5 +413,5 @@ void func_800C4E44(Gfx **arg0) {
     *arg0 = sp28;
 }
 #else
-INCLUDE_ASM("span_1000", func_800C4E44);
+INCLUDE_ASM("span_1000", loadingScreenDrawFrame);
 #endif

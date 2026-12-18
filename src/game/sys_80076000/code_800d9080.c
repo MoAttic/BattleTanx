@@ -662,7 +662,7 @@ void screenLoadImage6(void)
 
 #ifdef NON_MATCHING
 
-void func_800DAE30(s32 index) {
+void screenDraw09Menu(s32 index) {
     s32 sp44;
     u32 sp4C;
     s32 sp54;
@@ -1169,7 +1169,7 @@ block_20:
     tableSelectMode((u32) sp44);
 }
 #else
-INCLUDE_ASM("span_1000", func_800DAE30);
+INCLUDE_ASM("span_1000", screenDraw09Menu);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
@@ -1194,7 +1194,7 @@ s32 screenRunLoop(void) {
         done = menuHandleCodeEntryInput();
         frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
-        func_800DAE30(D_803276D8);
+        screenDraw09Menu(D_803276D8);
         cmd = D_803276D4++;
         gSPEndDisplayList(cmd);
         frameCallList0(D_803276D0 + D_803276D8 * 0x2200);

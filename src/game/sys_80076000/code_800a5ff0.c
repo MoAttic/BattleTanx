@@ -9,14 +9,14 @@
 #include "span_1000/code_800e9538.h"
 u8 settingsGetSelectionValue(void *, u16, void *);
 void *sceneGet();
-s32 func_800A31C0(PlayerRecord *, s16 *);
-s32 func_800E4DF8();
+s32 playerInitCameraView(PlayerRecord *, s16 *);
+s32 aiResetTeamTables();
 s32 gameModeIsActive();
 s32 scoreSplitGet(s32);
 s32 playerDecayVelocityScale();
 #include "game/display_state.h"
 
-void func_800A5FF0(void *arg0) {
+void gameInitPlayersFromState(void *arg0) {
     struct {
         s16 sp10;
         s16 sp12;
@@ -109,7 +109,7 @@ void func_800A5FF0(void *arg0) {
                 local.sp2D = *(&D_auto_80126290 + temp_v1_2);
                 local.sp2E = *(&D_auto_80126291 + temp_v1_2);
                 local.sp2F = *(&D_auto_80126292 + temp_v1_2);
-                func_800A31C0(playerGetRecord(var_s1 & 0xFFFF), &local.sp10);
+                playerInitCameraView(playerGetRecord(var_s1 & 0xFFFF), &local.sp10);
                 var_s1 += 1;
                 var_s0 = var_s1 & 0xFFFF;
             } while ((var_s1 & 0xFFFF) < (*(s32 *)((u8 *)(arg0) + 0x1D0)));
@@ -291,7 +291,7 @@ block_56:
                     }
                     break;
                 }
-                func_800A31C0(playerGetRecord(var_s0_2 & 0xFFFF), &local.sp10);
+                playerInitCameraView(playerGetRecord(var_s0_2 & 0xFFFF), &local.sp10);
                 var_s4 += 4;
                 var_s0_2 += 1;
                 var_s6 += 4;
@@ -299,7 +299,7 @@ block_56:
         }
         playerDecayVelocityScale();
         if (D_80135834 != 0) {
-            func_800E4DF8();
+            aiResetTeamTables();
         }
     }
     if (D_auto_801262D4 == 0) {
@@ -307,7 +307,7 @@ block_56:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800A5FF0);
+INCLUDE_ASM("span_1000", gameInitPlayersFromState);
 #endif
 #include "game/ai_commands.h"
 

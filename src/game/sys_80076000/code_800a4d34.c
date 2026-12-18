@@ -39,7 +39,7 @@ typedef struct Record800A4D58C {
     s32 value18;
 } Record800A4D58C;
 
-void func_800A4D58(void *arg0) {
+void cameraApplyModeFromRecord(void *arg0) {
     Record800A4D58A *arg0Record = arg0;
     s32 *var_v1;
     s32 temp_v1;
@@ -74,7 +74,7 @@ void func_800A4D58(void *arg0) {
     }
 }
 
-void func_800A4E40(void *arg0, EffectHeader *arg1) {
+void cameraAttachEffect(void *arg0, EffectHeader *arg1) {
     AttachedCamera *temp_s0;
     EffectHeader *temp_v0;
     Vec3f *(*var_v1)[3];
@@ -131,7 +131,7 @@ typedef struct Record800A4F44C {
     s32 value18;
 } Record800A4F44C;
 
-void func_800A4F44(void *arg0) {
+void cameraAttachEffectOnce(void *arg0) {
     Record800A4F44A *arg0Record = arg0;
     s32 *var_v1;
     s32 temp_v1;
@@ -170,7 +170,7 @@ void func_800A4F44(void *arg0) {
     }
 }
 
-void func_800A5050(void *arg0) {
+void cameraUpdateEffectMode(void *arg0) {
     s32 *var_v1;
     f32 temp_f2;
     s32 temp_a0;
@@ -232,10 +232,10 @@ void func_800A5050(void *arg0) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800A4D58);
-INCLUDE_ASM("span_1000", func_800A4E40);
-INCLUDE_ASM("span_1000", func_800A4F44);
-INCLUDE_ASM("span_1000", func_800A5050);
+INCLUDE_ASM("span_1000", cameraApplyModeFromRecord);
+INCLUDE_ASM("span_1000", cameraAttachEffect);
+INCLUDE_ASM("span_1000", cameraAttachEffectOnce);
+INCLUDE_ASM("span_1000", cameraUpdateEffectMode);
 #endif
 
 
@@ -279,7 +279,7 @@ typedef struct SpawnPoint {
     u16 reserved;
 } SpawnPoint;
 
-s32 func_800A5348(s16 *units) {
+s32 playerCameraCycleTarget(s16 *units) {
     u8 *player = (u8 *)units;
     u8 *scene = (u8 *)sceneGet();
     u8 *choices = tableEntry72Get(*(s32 *)(player + 12));
@@ -333,7 +333,7 @@ s32 func_800A5348(s16 *units) {
     }
     for (i = 0; i < 5; i++) {
         if (!((CombatUnit *)unitGetRecord(units[i]))->visible) {
-            func_8009FA70(units[i], id, point, shape, variant, 0, 0);
+            unitSpawnDeathEffect(units[i], id, point, shape, variant, 0, 0);
             if (*lives > 0 && (!D_auto_80135772 || id != 0)) {
                 (*lives)--;
             }
@@ -346,7 +346,7 @@ s32 func_800A5348(s16 *units) {
     return -1;
 }
 
-s32 func_800A5784(s16 *arg0) {
+s32 playerCameraFindTarget(s16 *arg0) {
     struct {
         AreaBox sp20;
         u8 reserved24[0x14];
@@ -423,7 +423,7 @@ loop_19:
                     }
                     goto loop_19;
                 }
-                func_8009FA70(*var_s0_2, (*(u16 *)((u8 *)(arg0) + 0x16)), &local.sp78, local.sp94, (s32) local.spA7, 1, 1);
+                unitSpawnDeathEffect(*var_s0_2, (*(u16 *)((u8 *)(arg0) + 0x16)), &local.sp78, local.sp94, (s32) local.spA7, 1, 1);
                 (*(s32 *)((u8 *)(temp_s2) + 0x14)) = (s32) D_801B4AA8;
                 temp_v0 = (*(s16 *)((u8 *)(temp_s3) + 0x3E));
                 if (temp_v0 > 0) {
@@ -445,8 +445,8 @@ block_26:
     return -1;
 }
 #else
-INCLUDE_ASM("span_1000", func_800A5348);
-INCLUDE_ASM("span_1000", func_800A5784);
+INCLUDE_ASM("span_1000", playerCameraCycleTarget);
+INCLUDE_ASM("span_1000", playerCameraFindTarget);
 #endif
 #include "shared/bt_span_1000_code_800a5050.h"
 
@@ -630,7 +630,7 @@ typedef struct Record800A5EB0B {
     s32 value1CC;
 } Record800A5EB0B;
 
-s32 func_800A5EB0(s32 arg0) {
+s32 playerBuildPerspectiveMatrices(s32 arg0) {
     f32 temp_f20;
     f32 temp_f22;
     f32 var_f2;
@@ -671,7 +671,7 @@ loop_1:
     return temp_v0;
 }
 #else
-INCLUDE_ASM("span_1000", func_800A5EB0);
+INCLUDE_ASM("span_1000", playerBuildPerspectiveMatrices);
 #endif
 
 INCLUDE_DATA("span_1000", D_800A5FE4);

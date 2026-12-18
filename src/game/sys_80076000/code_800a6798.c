@@ -170,7 +170,7 @@ s32 effectSpawnKind14Station(u8 player, PointZX *point, void *unused, u8 *source
 #include "shared/bt_span_1000_code_8008011c.h"
 
 
-void func_800A6BE0(EffectKind15 *node) {
+void effectKind15Draw(EffectKind15 *node) {
     s32 transform[17];
     union {
         f32 coords[3];
@@ -213,7 +213,7 @@ void func_800A6BE0(EffectKind15 *node) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800A6BE0);
+INCLUDE_ASM("span_1000", effectKind15Draw);
 #endif
 
 #include "shared/bt_span_1000_code_800a6864.h"
@@ -250,7 +250,7 @@ static void effectPlaceNode(EffectKind15 *node, f32 x, f32 z, s32 index) {
     node->point.z = z + offset->z;
 }
 
-void func_800A6E30(EffectKind15 *node, u8 player) {
+void effectNodeRelease(EffectKind15 *node, u8 player) {
     PlayerRecord *record;
     L *station;
 
@@ -277,7 +277,7 @@ void func_800A6E30(EffectKind15 *node, u8 player) {
     node->value28 = (s32)station;
 }
 
-void func_800A6FC0(EffectKind15 *node, f32 x, f32 z, s32 index) {
+void effectNodeCancel(EffectKind15 *node, f32 x, f32 z, s32 index) {
     node->state = 2;
     node->next = NULL;
     if (node->value18 == -1) {
@@ -288,18 +288,18 @@ void func_800A6FC0(EffectKind15 *node, f32 x, f32 z, s32 index) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800A6E30);
-INCLUDE_ASM("span_1000", func_800A6FC0);
+INCLUDE_ASM("span_1000", effectNodeRelease);
+INCLUDE_ASM("span_1000", effectNodeCancel);
 #endif
 
 #include "game/sys_80076000.h"
 #include "span_1000/code_800a6864.h"
 int effectKind15Update(EffectKind15 *arg0) {
-    func_800A6E30(arg0, arg0->player);
+    effectNodeRelease(arg0, arg0->player);
 }
 
 #ifdef NON_MATCHING
-void func_800A70E0(void *arg0, void *arg1) {
+void effectNodeAwardAndRelease(void *arg0, void *arg1) {
     PlayerRecord *temp_s1;
     PlayerRecord *temp_s2;
     PlayerRecord *temp_v0_2;
@@ -375,7 +375,7 @@ block_15:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800A70E0);
+INCLUDE_ASM("span_1000", effectNodeAwardAndRelease);
 #endif
 #include "shared/bt_span_1000_code_800a6864.h"
 #include "shared/bt_span_1000_code_80091a60.h"
@@ -399,7 +399,7 @@ struct L;
 
 
 
-/* unitReleaseEffectChain -- hands every node of the list at 0x98 to func_800A6E30 with the byte at 0xC of the second argument, then empties the list. */
+/* unitReleaseEffectChain -- hands every node of the list at 0x98 to effectNodeRelease with the byte at 0xC of the second argument, then empties the list. */
 
 
 
@@ -409,7 +409,7 @@ void unitReleaseEffectChain(CombatUnit *unit, EffectKind14 *owner) {
     EffectKind15 *next;
     while (n != 0) {
         next = n->next;
-        func_800A6E30(n, owner->player);
+        effectNodeRelease(n, owner->player);
         n = next;
     }
     unit->value98 = 0;
@@ -417,7 +417,7 @@ void unitReleaseEffectChain(CombatUnit *unit, EffectKind14 *owner) {
 
 void effectCheckStateAndReport(s32 arg0, void *arg1, s32 unused2, s32 *arg3) {
     if ((*(s32 *)((u8 *)(arg1) + 8)) == 0) {
-        func_800A70E0((*(void **)((u8 *)(arg1) + 0xC)), arg0);
+        effectNodeAwardAndRelease((*(void **)((u8 *)(arg1) + 0xC)), arg0);
         if ((gameGetCurrentState()->unk0 == 4U) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg1) + 0xC))) + 4)) == 0)) {
             *arg3 = 9;
         }
@@ -425,7 +425,7 @@ void effectCheckStateAndReport(s32 arg0, void *arg1, s32 unused2, s32 *arg3) {
 }
 void effectCheckStateAndReportB(s32 arg0, void *arg1, s32 arg2, s32 unused3, s32 *arg4) {
     if ((arg2 == 0) && ((*(s32 *)((u8 *)(arg1) + 8)) == 0)) {
-        func_800A70E0((*(void **)((u8 *)(arg1) + 0xC)), arg0);
+        effectNodeAwardAndRelease((*(void **)((u8 *)(arg1) + 0xC)), arg0);
         if ((gameGetCurrentState()->unk0 == 4U) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg1) + 0xC))) + 4)) == 0)) {
             *arg4 = 9;
         }
@@ -445,7 +445,7 @@ void unitReleaseEffectsForAllyA(void *arg0, void *arg1) {
             if (var_a0 != NULL) {
                 do {
                     temp_s0_2 = var_a0->next;
-                    func_800A6E30(var_a0, (*(u8 *)((u8 *)(arg0) + 0xC)));
+                    effectNodeRelease(var_a0, (*(u8 *)((u8 *)(arg0) + 0xC)));
                     var_a0 = temp_s0_2;
                 } while (var_a0 != NULL);
             }
@@ -491,7 +491,7 @@ void unitReleaseEffectsForAllyB(EffectKind14 *arg0, HandlerSender *arg1, s32 arg
             if (var_a0 != ((void *)0)) {
                 do {
                     temp_s0_2 = var_a0->next;
-                    func_800A6E30(var_a0, arg0->player);
+                    effectNodeRelease(var_a0, arg0->player);
                     var_a0 = temp_s0_2;
                 } while (var_a0 != ((void *)0));
             }

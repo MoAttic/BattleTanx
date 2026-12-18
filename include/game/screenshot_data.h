@@ -16,6 +16,6 @@ extern u32 D_auto_801B4ACC;
 extern u8 D_auto_8012579B;
 extern u8 D_auto_80142DE8[];
 
-s32 func_800D0828(s32, s32, s32, s16, s32, u32 (*)[0x11]);
+s32 gameStageRequestInit(s32, s32, s32, s16, s32, u32 (*)[0x11]);
 
 #endif

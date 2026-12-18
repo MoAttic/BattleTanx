@@ -72,7 +72,7 @@ u16 angleFromRadiansShifted(f32);
 s32 spatialQueryBox(AreaBox *, s32, s32 *, s32 *);
 #include "game/contact_data.h"
 
-void func_800EF440(QueryObject *arg0, s32 *arg1) {
+void effectKind06Update(QueryObject *arg0, s32 *arg1) {
     struct {
         f32 sp38;
         f32 sp3C;
@@ -281,7 +281,7 @@ s32 effectSpawnKind06(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, s32 arg5
     return 0;
 }
 
-void func_800EFAD8(void *arg0, void *arg1, void *arg2, s32 *arg3) {
+void effectKind06EventHit(void *arg0, void *arg1, void *arg2, s32 *arg3) {
     struct {
         f32 sp20;
         s32 sp24;
@@ -321,8 +321,8 @@ void func_800EFAD8(void *arg0, void *arg1, void *arg2, s32 *arg3) {
             local.sp24 = 0;
             local.sp20 = (*(f32 *)((u8 *)(arg0) + 0x10));
             local.sp28 = (*(f32 *)((u8 *)(arg0) + 0xC));
-            func_800905D8((s32) (*(s16 *)((u8 *)(arg0) + 0x26)), &local.sp20, 0, (s32) (*(u16 *)((u8 *)(arg0) + 0x14)), 0, 0, 8);
-            func_800905D8((s32) (*(s16 *)((u8 *)(arg0) + 0x26)), &local.sp20, 0, ((*(u16 *)((u8 *)(arg0) + 0x14)) + 0x2000) & 0xFFFF, 0, 0, 8);
+            effectSpawnModelDebrisAt((s32) (*(s16 *)((u8 *)(arg0) + 0x26)), &local.sp20, 0, (s32) (*(u16 *)((u8 *)(arg0) + 0x14)), 0, 0, 8);
+            effectSpawnModelDebrisAt((s32) (*(s16 *)((u8 *)(arg0) + 0x26)), &local.sp20, 0, ((*(u16 *)((u8 *)(arg0) + 0x14)) + 0x2000) & 0xFFFF, 0, 0, 8);
         }
         (*(s16 *)((u8 *)(arg0) + 0x18)) = 1;
         (*(u16 *)((u8 *)(arg0) + 0x16)) = (u16) (*(u16 *)((u8 *)(arg2) + 0xC));
@@ -343,9 +343,9 @@ block_15:
     *arg3 = var_v0;
 }
 #else
-INCLUDE_ASM("span_1000", func_800EF440);
+INCLUDE_ASM("span_1000", effectKind06Update);
 INCLUDE_ASM("span_1000", effectSpawnKind06);
-INCLUDE_ASM("span_1000", func_800EFAD8);
+INCLUDE_ASM("span_1000", effectKind06EventHit);
 #endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
@@ -431,14 +431,14 @@ typedef struct SceneMarker {
     s32 handle, object;
 } SceneMarker;
 
-void func_800EFFC8(SceneMarker *marker, s32 sender, u32 event, f32 *point, s32 *reply) {
+void effectKind06Event(SceneMarker *marker, s32 sender, u32 event, f32 *point, s32 *reply) {
     Scene *scene;
     f32 dx, dz;
     s16 angle;
 
     switch (event) {
     case 0:
-        func_800EFAD8(marker, (void *)sender, point, reply);
+        effectKind06EventHit(marker, (void *)sender, point, reply);
         break;
     case 2:
         if (!marker->active) {
@@ -473,5 +473,5 @@ void func_800EFFC8(SceneMarker *marker, s32 sender, u32 event, f32 *point, s32 *
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800EFFC8);
+INCLUDE_ASM("span_1000", effectKind06Event);
 #endif

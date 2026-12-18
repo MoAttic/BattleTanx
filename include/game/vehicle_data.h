@@ -76,9 +76,9 @@ extern f32 D_80125F94[];
 extern f32 D_802D8150;
 extern f32 D_802D8154;
 
-s32 func_8009A354(void *unit, f32 *input, u8 mode);
-s32 func_8009BBC0(void *unit, f32 *input);
+s32 unitUpdateDriveControl(void *unit, f32 *input, u8 mode);
+s32 unitUpdateDriveAuto(void *unit, f32 *input);
 u16 unitHeadingFromMotionVector(void *unit, void *kinematics);
-void func_800E4660(struct CombatUnit *unit, void *object, s32 kind, f32 *point);
+void unitHandleContactWithEffect(struct CombatUnit *unit, void *object, s32 kind, f32 *point);
 
 #endif

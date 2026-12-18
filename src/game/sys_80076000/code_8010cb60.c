@@ -99,7 +99,7 @@ void quadCornersKind2D(EffectKind2D *quad, f32 *center, f32 corners[4][3]) {
 #ifdef NON_MATCHING
 #include "game/overlay_drawing.h"
 
-void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
+void effectKind2DDrawLineTextured(Unknown8010D388 *line, f32 *pos) {
     f32 sp10;
     f32 sp14;
     f32 sp18;
@@ -303,7 +303,7 @@ void func_8010CE24(Unknown8010D388 *line, f32 *pos) {
     } while (var_s3_2 < 2);
 }
 #else
-INCLUDE_ASM("span_1000", func_8010CE24);
+INCLUDE_ASM("span_1000", effectKind2DDrawLineTextured);
 #endif
 void effectKind2DDrawLine(Unknown8010D388 *line) {
     f32 pos[3];
@@ -324,7 +324,7 @@ void effectKind2DDrawLine(Unknown8010D388 *line) {
     pos[0] = line->value0C - dx * line->value20 / D_800755A0;
     pos[1] = line->value10;
     for (; i < line->value20; i++) {
-        func_8010CE24(line, pos);
+        effectKind2DDrawLineTextured(line, pos);
         pos[2] += dz;
         pos[0] += dx;
     }
@@ -383,7 +383,7 @@ s32 effectSpawnKind1C(void *owner, s32 packed, f32 x, f32 z, u16 angle, u8 value
 #include "game/vehicle_data.h"
 s32 spatialQueryBox(AreaBox *, s32, u32 *, s32 *);
 
-void func_8010D59C(void *arg0, s32 *arg1) {
+void effectKind1CUpdate(void *arg0, s32 *arg1) {
     u32 hits[16];
     AreaBox sp60;
     s32 sp78;
@@ -469,7 +469,7 @@ loop_33:
                     goto loop_33;
                 }
             } else {
-                func_8009FA70(*unitId, (u16) (*(u8 *)((u8 *)(arg0) + 0xD)), arg0 + 0x1C, (s32) var_s3, (u8) (s32) (*(u8 *)((u8 *)(arg0) + 0x30)), 0U, 1U);
+                unitSpawnDeathEffect(*unitId, (u16) (*(u8 *)((u8 *)(arg0) + 0xD)), arg0 + 0x1C, (s32) var_s3, (u8) (s32) (*(u8 *)((u8 *)(arg0) + 0x30)), 0U, 1U);
                 (*(s32 *)((u8 *)(arg0) + 0x18)) = (s32) D_801B4AA8;
                 countdownTick(temp_s4);
             }
@@ -477,6 +477,6 @@ loop_33:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8010D59C);
+INCLUDE_ASM("span_1000", effectKind1CUpdate);
 #endif
 INCLUDE_DATA("span_1000", D_8010D844);

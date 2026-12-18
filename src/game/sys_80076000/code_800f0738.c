@@ -184,7 +184,7 @@ typedef struct BeamSegment {
 
 void sceneQueueQuadForVisibleViews(s32, s32, s32, s32, s32, void *, s32);
 
-void func_800F0E4C(BeamSegment *effect) {
+void effectKind0CDraw(BeamSegment *effect) {
     EffectMatrix16 matrix = D_80074D28;
     EffectMatrix16 rotated = D_auto_80074D68;
     f32 corners[4][2];
@@ -203,10 +203,10 @@ void func_800F0E4C(BeamSegment *effect) {
     sceneQueueQuadForVisibleViews((s32)scene, D_auto_802D5A44, (s32)&rotated, 3, 0, corners, 4);
 }
 
-void func_80093D50(void *, f32, f32, s32, s32);
+void effectKind04Spawn(void *, f32, f32, s32, s32);
 #include "game/contact_data.h"
 
-s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+s32 effectKind0CSpawn(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     struct {
         f32 sp20;
         f32 sp24;
@@ -276,7 +276,7 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
                 var_s3 = 1;
                 hit.y = (*(f32 *)((u8 *)(spawnArgs) + 4));
                 if (hit.object != 1) {
-                    func_80093D50(&hit.x, hit.normalZ, hit.normalX, hit.object, sceneTableEntryResolve());
+                    effectKind04Spawn(&hit.x, hit.normalZ, hit.normalX, hit.object, sceneTableEntryResolve());
                 }
                 if (hit.object == 2) {
                     playerShowTimedMessage(playerGetRecord((u16) (*(u8 *)((u8 *)(temp_v0) + 0x28))), 0x25, 3.0f);
@@ -315,13 +315,13 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
                 case 2:
                     hit.y = (*(f32 *)((u8 *)(spawnArgs) + 4));
                     var_s3 = 1;
-                    func_80093D50(&hit.x, hit.normalZ, hit.normalX, hit.object, sceneTableEntryResolve());
+                    effectKind04Spawn(&hit.x, hit.normalZ, hit.normalX, hit.object, sceneTableEntryResolve());
                     break;
                 case 7:
                     local.sp7C = (*(f32 *)((u8 *)(spawnArgs) + 4));
                     local.sp78 = hit.x + angleSin((u32) (u16) local.sp74);
                     local.sp80 = hit.z + angleCos((u32) (u16) local.sp74);
-                    func_800F0FD8(&local.sp78, (u16) local.sp74, 0xFFU, arg3, arg4, arg5 - 1, -1, (s32) (u8) arg7);
+                    effectKind0CSpawn(&local.sp78, (u16) local.sp74, 0xFFU, arg3, arg4, arg5 - 1, -1, (s32) (u8) arg7);
                     var_s5 = 0;
                     var_s3 = 1;
                     local.sp2C = hit.x;
@@ -372,8 +372,8 @@ s32 func_800F0FD8(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 ar
     return 0;
 }
 #else
-INCLUDE_ASM("span_1000", func_800F0E4C);
-INCLUDE_ASM("span_1000", func_800F0FD8);
+INCLUDE_ASM("span_1000", effectKind0CDraw);
+INCLUDE_ASM("span_1000", effectKind0CSpawn);
 #endif
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
@@ -411,7 +411,7 @@ s32 effectSpawnKind0D(f32 *pos, s16 value18, s8 value1A, s16 value1C, s32 value2
 void effectTickSpawnDelay(Unknown800F1670 *spawn, s32 *state)
 {
     if (spawn->value2C == 0) {
-        func_800F0FD8(spawn->value0C, spawn->value18, spawn->value1A, spawn->value1C, spawn->value20,
+        effectKind0CSpawn(spawn->value0C, spawn->value18, spawn->value1A, spawn->value1C, spawn->value20,
                       spawn->value24, spawn->value28, 1);
         *state = 2;
         return;
@@ -429,7 +429,7 @@ void effectKind23Update(EffectKind23 *effect, s32 *state)
 
 #ifdef NON_MATCHING
 
-void func_800F1708(EffectKind23 *effect) {
+void effectKind23Draw(EffectKind23 *effect) {
     EffectMatrix16 matrix = D_auto_80074D68;
     f32 width = D_80074DC4;
     f32 length = width;
@@ -467,7 +467,7 @@ void func_800F1708(EffectKind23 *effect) {
     sceneQueueModelPartsMasked(scene, D_auto_802D5A44, &matrix, 3, 0, region, color, 1, &D_80125808);
 }
 
-void func_800F195C(f32 *origin, f32 *position, s32 arg2, s32 arg3, u8 byte0, u8 byte1, u8 byte2) {
+void effectKind23Spawn(f32 *origin, f32 *position, s32 arg2, s32 arg3, u8 byte0, u8 byte1, u8 byte2) {
     f32 sp10;
     f32 sp14;
     f32 sp18;
@@ -528,8 +528,8 @@ void func_800F195C(f32 *origin, f32 *position, s32 arg2, s32 arg3, u8 byte0, u8 
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800F1708);
-INCLUDE_ASM("span_1000", func_800F195C);
+INCLUDE_ASM("span_1000", effectKind23Draw);
+INCLUDE_ASM("span_1000", effectKind23Spawn);
 #endif
 #include "game/sys_80076000.h"
 void effectSpawnSparkBurst(f32 *origin, u8 byte0, u8 byte1, u8 byte2) {
@@ -541,7 +541,7 @@ void effectSpawnSparkBurst(f32 *origin, u8 byte0, u8 byte1, u8 byte2) {
         position[0] = origin[0] + randomFloatScaled(range) - offset;
         position[1] = origin[1] + randomFloatScaled(range) - offset;
         position[2] = origin[2] + randomFloatScaled(range) - offset;
-        func_800F195C(origin, position, 12, 0, byte0, byte1, byte2);
+        effectKind23Spawn(origin, position, 12, 0, byte0, byte1, byte2);
     }
 }
 
@@ -555,7 +555,7 @@ void effectUpdateSparkDrift(void *arg0, s32 *result) {
     position.value00 = effect->value0C.value00 + effect->value18.value00 + randomFloatScaled(range) - (offset = D_auto_80074DF0);
     position.value04 = effect->value0C.value04 + effect->value18.value04 + randomFloatScaled(range) - offset;
     position.value08 = effect->value0C.value08 + effect->value18.value08 + randomFloatScaled(range) - offset;
-    func_800F195C(&effect->value0C.value00, &position.value00, sizeof(position), 1,
+    effectKind23Spawn(&effect->value0C.value00, &position.value00, sizeof(position), 1,
                   effect->value24, effect->value25, effect->value26);
     effect->value0C = position;
     if (effect->value0C.value04 < 0.0f) {

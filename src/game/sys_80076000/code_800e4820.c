@@ -166,7 +166,7 @@ void aiListsAppendPlayerUnits(Unknown800E4D44 *lists, s16 id)
 
 s32 value802DF34AGet(s32, s32, s32, s32 *);
 
-void func_800E4DF8(void) {
+void aiResetTeamTables(void) {
     s32 active[4];
     AiTeam *team, *other;
     PlayerRecord *player;
@@ -224,7 +224,7 @@ void func_800E4DF8(void) {
     D_80135890 = aiSpawnEffectKind0B(D_auto_80135894, D_8033A980);
 }
 #else
-INCLUDE_ASM("span_1000", func_800E4DF8);
+INCLUDE_ASM("span_1000", aiResetTeamTables);
 #endif
 #include "shared/bt_span_1000_code_800e3bc0.h"
 #include "shared/bt_rom_assets.h"

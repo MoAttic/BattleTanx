@@ -34,7 +34,7 @@ s32 gameRunStateUntilResolved(s32 state) {
     do {
         result = gameRunScreenStateMachine(0);
         if (result == 2) {
-            func_8007B590(2);
+            gameStartStageFromMode(2);
             D_801B4AE0 = D_80327B4C;
         }
     } while (result >= 2);
@@ -228,7 +228,7 @@ loop_12:
 #include "game/world_data.h"
 #include "game/screenshot_data.h"
 
-void func_8007CCD0(void) {
+void gameStageUpdatePlayerResults(void) {
     PlayerRecord *temp_v0_2;
     S *temp_s3;
     f32 temp_f20;
@@ -440,6 +440,6 @@ s32 settingsGetSelectionValue(S *settings, s32 index) {
 }
 #else
 INCLUDE_ASM("span_1000", debugDumpTeamSettings);
-INCLUDE_ASM("span_1000", func_8007CCD0);
+INCLUDE_ASM("span_1000", gameStageUpdatePlayerResults);
 INCLUDE_ASM("span_1000", settingsGetSelectionValue);
 #endif

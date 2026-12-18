@@ -57,7 +57,7 @@ typedef struct AiCandidate {
 void aiQueueRunUntil(AiUnitContext *, u32);
 void callbackStackPush(Unknown800E26DCPart1 *, s32);
 
-void func_800E9E5C(struct ResetState *context) {
+void aiScorePlayerOptions(struct ResetState *context) {
     PlayerRecord *player = context->owner;
     AiCandidate candidates[5], *best;
     AiScoreContext score;
@@ -127,7 +127,7 @@ void func_800E9E5C(struct ResetState *context) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800E9E5C);
+INCLUDE_ASM("span_1000", aiScorePlayerOptions);
 #endif
 INCLUDE_ASM("span_1000", func_800EA1AC);
 #include "shared/bt_span_1000_code_800e9b9c.h"
@@ -254,7 +254,7 @@ void aiPushAction(AiUnitContext *context) {
     }
 }
 #ifdef NON_MATCHING
-void func_800EA478(void *data) {
+void aiRunQueuedActions(void *data) {
     AiUnitContext *context = data;
     struct CallbackQueueSlot *slots = (struct CallbackQueueSlot *)context->queue;
     struct CallbackQueueSlot *slot;
@@ -319,7 +319,7 @@ void func_800EA478(void *data) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800EA478);
+INCLUDE_ASM("span_1000", aiRunQueuedActions);
 #endif
 void aiRunOpWithTargetMode2(s32 arg0, void *arg1, u16 arg2, s32 arg3) {
     struct {
@@ -350,7 +350,7 @@ void aiRunOpWithTargetMode2(s32 arg0, void *arg1, u16 arg2, s32 arg3) {
     local.sp20 = arg1 + 0xCC;
     local.sp50 = 0;
     local.sp54 = 0;
-    func_800EA478(&local.sp10);
+    aiRunQueuedActions(&local.sp10);
 }
 void aiRunOpForPlayer(u16 arg0) {
     struct {
@@ -382,7 +382,7 @@ void aiRunOpForPlayer(u16 arg0) {
         local.sp1C = 0;
         local.sp50 = 0;
         local.sp54 = 0;
-        func_800EA478(&local.sp10);
+        aiRunQueuedActions(&local.sp10);
     }
 }
 #ifdef NON_MATCHING

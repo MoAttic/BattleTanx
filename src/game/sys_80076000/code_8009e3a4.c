@@ -12,10 +12,10 @@
 #include "game/vehicle_data.h"
 s32 *controllerReadMirrored(u8);
 s32 controllerButtonsAllHeld(u8);
-s32 func_800E30F8(void *, f32 *);
+s32 aiComputeUnitInput(void *, f32 *);
 s32 unitIsState2(void *);
 
-void func_8009E3A4(void *arg0, s32 *arg1) {
+void effectKind00Update(void *arg0, s32 *arg1) {
     struct {
         s32 sp10;
         u8 reserved14[12];
@@ -79,9 +79,9 @@ void func_8009E3A4(void *arg0, s32 *arg1) {
     var_s0 = &local.sp10;
     if ((*(u8 *)((u8 *)(temp_a0) + 1)) != 0) {
         if ((*(u8 *)((u8 *)(arg0) + 0x11)) != 0) {
-            func_8009CA6C((*(void **)((u8 *)(arg0) + 0xC)), tableEntryOrNull8033B61C((s32) (*(u16 *)((u8 *)(arg0) + 0x12))));
+            unitUpdateDriveDemo((*(void **)((u8 *)(arg0) + 0xC)), tableEntryOrNull8033B61C((s32) (*(u16 *)((u8 *)(arg0) + 0x12))));
         } else if (unitIsState2(temp_a0) != 0) {
-            func_800E30F8((*(void **)((u8 *)(arg0) + 0xC)), &local.sp20);
+            aiComputeUnitInput((*(void **)((u8 *)(arg0) + 0xC)), &local.sp20);
             temp_a0_2 = (*(void **)((u8 *)(arg0) + 0xC));
             if ((*(s32 *)((u8 *)(temp_a0_2) + 0x18)) == 1) {
                 var_a2 = 1;
@@ -89,7 +89,7 @@ void func_8009E3A4(void *arg0, s32 *arg1) {
             }
             var_a2 = 0;
             if ((*(u16 *)((u8 *)(temp_a0_2) + 0x14)) & 4) {
-                func_8009BBC0(temp_a0_2, &local.sp20);
+                unitUpdateDriveAuto(temp_a0_2, &local.sp20);
             } else {
                 goto block_173;
             }
@@ -105,8 +105,8 @@ void func_8009E3A4(void *arg0, s32 *arg1) {
                 var_s0 = temp_v0;
                 temp_a0_4 = (*(s32 *)((u8 *)(temp_v0) + 4));
                 if (((temp_a0_4 & 0x300) == 0x300) && ((*(s32 *)((u8 *)(var_s0) + 8)) & 0x800) && (temp_a0_4 & 0x400) && (controllerButtonsAllHeld((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4))) & 0xFFFF)) {
-                    func_8009EDD0((*(void **)((u8 *)(arg0) + 0xC)));
-                    func_80097DD0((*(void **)((u8 *)(arg0) + 0xC)), -1, 0);
+                    unitSpawnDebrisByType((*(void **)((u8 *)(arg0) + 0xC)));
+                    unitHandleKilled((*(void **)((u8 *)(arg0) + 0xC)), -1, 0);
                     temp_v0_2 = playerGetRecord((u16) (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)));
                     temp_v0_2->value023 |= 4;
                     if (gameGetCurrentState()->unk0 == 9U) {
@@ -237,7 +237,7 @@ block_81:
                 }
                 local.sp28 = -var_f0_2 / D_auto_80072900;
                 local.sp30 = ((*(s32 *)((u8 *)(var_s0) + 4)) & (*(s32 *)((u8 *)(temp_s1) + 0x14))) != 0;
-                func_8009BBC0((*(void **)((u8 *)(arg0) + 0xC)), &local.sp20);
+                unitUpdateDriveAuto((*(void **)((u8 *)(arg0) + 0xC)), &local.sp20);
             } else {
                 temp_v1_5 = (*(u32 *)((u8 *)(temp_s1) + 0x20));
                 switch (temp_v1_5) {
@@ -384,7 +384,7 @@ block_165:
                 local.sp31 = ((*(s32 *)((u8 *)(var_s0) + 4)) & (*(s32 *)((u8 *)(temp_s1) + 0x40))) != 0;
                 var_a2 = temp_s3;
 block_173:
-                func_8009A354((*(void **)((u8 *)(arg0) + 0xC)), &local.sp20, var_a2);
+                unitUpdateDriveControl((*(void **)((u8 *)(arg0) + 0xC)), &local.sp20, var_a2);
             }
         }
         if ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 1)) == 0) {
@@ -396,16 +396,16 @@ block_175:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8009E3A4);
+INCLUDE_ASM("span_1000", effectKind00Update);
 #endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void unitContextReleaseSub(Unknown8009EDAC *context) { func_8009D4DC(context->value0C); }
+void unitContextReleaseSub(Unknown8009EDAC *context) { unitQueueDrawParts(context->value0C); }
 #ifdef NON_MATCHING
-void func_8009EDD0(void *arg0) {
+void unitSpawnDebrisByType(void *arg0) {
     f32 temp_f2;
     s16 var_s0;
     s32 temp_v1;
@@ -431,13 +431,13 @@ void func_8009EDD0(void *arg0) {
     } else {
         var_a3 = (s32) (temp_f2 - D_auto_80072984) | 0x80000000;
     }
-    func_800905D8((s32) var_s0, arg0 + 0x24, 0, var_a3 & 0xFFFF, 0, (s32) temp_v1_2, 0);
+    effectSpawnModelDebrisAt((s32) var_s0, arg0 + 0x24, 0, var_a3 & 0xFFFF, 0, (s32) temp_v1_2, 0);
     (*(s32 *)((u8 *)(arg0) + 0x1C)) = -1;
 }
 
 #include "game/contact_data.h"
 
-void func_8009EEC0(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg2, u32 *arg3) {
+void effectKind00EventDamage(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg2, u32 *arg3) {
     CombatUnit *temp_s0;
     s32 temp_v0;
     s32 temp_v1_2;
@@ -454,7 +454,7 @@ void func_8009EEC0(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg2, u32 *ar
     switch (temp_v1) {
     case 12:
         *arg3 = 0;
-        func_800983E0(temp_s0, (*(s32 *)((u8 *)(arg2) + 0x10)), (s32) (*(u8 *)((u8 *)(arg1) + 0x28)), (s32) (*(u8 *)((u8 *)(arg2) + 0x18)));
+        unitTakeDamage(temp_s0, (*(s32 *)((u8 *)(arg2) + 0x10)), (s32) (*(u8 *)((u8 *)(arg1) + 0x28)), (s32) (*(u8 *)((u8 *)(arg2) + 0x18)));
         if (temp_s0->health == 0) {
             effectSpawnKind26(arg2, 0x13);
             return;
@@ -475,7 +475,7 @@ void func_8009EEC0(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg2, u32 *ar
             }
         } else {
             *arg3 = 0;
-            func_800983E0(temp_s0, (*(s32 *)((u8 *)(arg2) + 0x10)), (*(s32 *)((u8 *)(arg2) + 0x14)), (s32) (*(u8 *)((u8 *)(arg2) + 0x18)));
+            unitTakeDamage(temp_s0, (*(s32 *)((u8 *)(arg2) + 0x10)), (*(s32 *)((u8 *)(arg2) + 0x14)), (s32) (*(u8 *)((u8 *)(arg2) + 0x18)));
             var_v0 = (*(s32 *)((u8 *)(arg2) + 0x10));
             if (var_v0 < 0) {
                 var_v0 += 3;
@@ -507,7 +507,7 @@ void func_8009EEC0(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg2, u32 *ar
         if ((temp_s1 == 1) && ((*(s32 *)((u8 *)(temp_a1) + 0x18)) == 2)) {
             temp_s0->flags = temp_a0_2 | 0x10;
             temp_s0->health = 0;
-            func_80097DD0(temp_s0, (*(u8 *)((u8 *)(temp_a1) + 4)), 1);
+            unitHandleKilled(temp_s0, (*(u8 *)((u8 *)(temp_a1) + 4)), 1);
             *arg3 = temp_s1;
             return;
         }
@@ -515,7 +515,7 @@ void func_8009EEC0(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg2, u32 *ar
         *arg3 = 0;
         break;
     case 15:
-        func_800983E0(temp_s0, (*(s32 *)((u8 *)(arg2) + 0x10)), (s32) (*(u8 *)((u8 *)(arg1) + 0x28)), (s32) (*(u8 *)((u8 *)(arg2) + 0x18)));
+        unitTakeDamage(temp_s0, (*(s32 *)((u8 *)(arg2) + 0x10)), (s32) (*(u8 *)((u8 *)(arg1) + 0x28)), (s32) (*(u8 *)((u8 *)(arg2) + 0x18)));
         *(f32 *)&temp_s0->value3D8[2] += D_auto_80072A3C;
         *(f32 *)&temp_s0->value3D8[3] += D_auto_80072A3C;
         *arg3 = 1;
@@ -523,19 +523,19 @@ void func_8009EEC0(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg2, u32 *ar
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8009EDD0);
-INCLUDE_ASM("span_1000", func_8009EEC0);
+INCLUDE_ASM("span_1000", unitSpawnDebrisByType);
+INCLUDE_ASM("span_1000", effectKind00EventDamage);
 #endif
 
 void unitApplyDamageEvent(Unknown8009F100Part1 *context, void *unused, Unknown8009F100Part2 *event) {
     Unknown8009F100 *unit = context->value0C;
 
-    func_800983E0((CombatUnit *)unit, event->value08, event->value0C, 0);
+    unitTakeDamage((CombatUnit *)unit, event->value08, event->value0C, 0);
     unit->value3E0 += event->value08 / 4;
     unit->value3E4 += event->value08 / 4;
 }
 #ifdef NON_MATCHING
-void func_8009F18C(void *arg0, s32 unused1, s32 *arg2, f32 (*arg3)[4]) {
+void unitBuildAttachMatrix(void *arg0, s32 unused1, s32 *arg2, f32 (*arg3)[4]) {
     struct {
         f32 sp10;
         f32 sp14;
@@ -613,7 +613,7 @@ block_18:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8009F18C);
+INCLUDE_ASM("span_1000", unitBuildAttachMatrix);
 #endif
 void unitCheckValue1CPositive(Unknown8009F34CPart1 *object, s32 arg1, s32 arg2, s8 *result)
 {
@@ -623,7 +623,7 @@ void unitCheckValue1CPositive(Unknown8009F34CPart1 *object, s32 arg1, s32 arg2, 
     }
 }
 #ifdef NON_MATCHING
-void func_8009F36C(void *arg0, s32 unused1, void *arg2) {
+void effectKind00EventBlast(void *arg0, s32 unused1, void *arg2) {
     CombatUnit *temp_s0;
     f32 temp_f0;
     f32 temp_f0_2;
@@ -648,7 +648,7 @@ void func_8009F36C(void *arg0, s32 unused1, void *arg2) {
             if (!(D_80072A68 < temp_f0_2)) {
                 var_a1 = (s32) ((D_auto_80072A6C - (temp_f0_2 / D_80072A68)) * D_auto_80072A70) + 0x32;
             }
-            func_800983E0(temp_s0, var_a1, (u8) (*(s32 *)((u8 *)(arg2) + 0xC)), 0);
+            unitTakeDamage(temp_s0, var_a1, (u8) (*(s32 *)((u8 *)(arg2) + 0xC)), 0);
             if (temp_s0->health == 0) {
                 temp_v1 = temp_s0->kind;
                 switch (temp_v1) {
@@ -669,16 +669,16 @@ void func_8009F36C(void *arg0, s32 unused1, void *arg2) {
                 } else {
                     var_a3 = (s32) (temp_f2_2 - D_auto_80072A78) | 0x80000000;
                 }
-                func_800905D8((s32) var_s1, temp_s0->position, 0, var_a3 & 0xFFFF, 0, (s32) temp_v1_2, 0);
+                effectSpawnModelDebrisAt((s32) var_s1, temp_s0->position, 0, var_a3 & 0xFFFF, 0, (s32) temp_v1_2, 0);
                 temp_s0->health = -1;
-                func_80097DD0(temp_s0, -1, 0);
+                unitHandleKilled(temp_s0, -1, 0);
             }
             temp_s0->value3D0 = (f32) ((f64) temp_s0->value3D0 - D_80072A80);
         }
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8009F36C);
+INCLUDE_ASM("span_1000", effectKind00EventBlast);
 #endif
 #include "shared/bt_menu_render.h"
 #include "shared/bt_unit.h"
@@ -711,7 +711,7 @@ void unitReferenceGetPosition(UnitReference *reference, f32 position[3]) {
 #ifdef NON_MATCHING
 #include "game/contact_data.h"
 
-void func_8009F5E0(void *arg0, QueryObject *arg1, u32 arg2, void *arg3, f32 (*arg4)[4]) {
+void effectKind00Event(void *arg0, QueryObject *arg1, u32 arg2, void *arg3, f32 (*arg4)[4]) {
     f32 sp10;
     f32 sp14;
     s32 sp18;
@@ -738,7 +738,7 @@ void func_8009F5E0(void *arg0, QueryObject *arg1, u32 arg2, void *arg3, f32 (*ar
 
     switch (arg2) {
     case 0:
-        func_8009EEC0(arg0, arg1, arg3, (u32 *)arg4);
+        effectKind00EventDamage(arg0, arg1, arg3, (u32 *)arg4);
         return;
     case 1:
         temp_a2 = (*(s32 *)((u8 *)(arg3) + 0));
@@ -807,7 +807,7 @@ block_21:
     default:
         return;
     case 3:
-        func_8009F36C(arg0, 0, arg3);
+        effectKind00EventBlast(arg0, 0, arg3);
         return;
     case 4:
         temp_s0_2 = (*(CombatUnit **)((u8 *)(arg0) + 0xC));
@@ -836,7 +836,7 @@ block_21:
         return;
     case 7:
         temp_s1 = (*(CombatUnit **)((u8 *)(arg0) + 0xC));
-        func_800983E0(temp_s1, (*(s32 *)((u8 *)(arg3) + 8)), (*(s32 *)((u8 *)(arg3) + 0xC)), 0);
+        unitTakeDamage(temp_s1, (*(s32 *)((u8 *)(arg3) + 8)), (*(s32 *)((u8 *)(arg3) + 0xC)), 0);
         var_v0 = (*(s32 *)((u8 *)(arg3) + 8));
         if (var_v0 < 0) {
             var_v0 += 3;
@@ -851,7 +851,7 @@ block_21:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8009F5E0);
+INCLUDE_ASM("span_1000", effectKind00Event);
 #endif
 
 void unitClampValues3E0And3E4(Unknown8009F100 *t, f32 x, f32 y)
@@ -910,7 +910,7 @@ void effectBroadcastRadius(void *sender, PointZX *center, f32 radius, f32 damage
     }
 }
 #ifdef NON_MATCHING
-void func_8009FA70(s16 arg0, u16 arg1, void *arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6) {
+void unitSpawnDeathEffect(s16 arg0, u16 arg1, void *arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6) {
     struct {
         s8 sp10;
         u8 reserved11[0x1];
@@ -952,8 +952,8 @@ void func_8009FA70(s16 arg0, u16 arg1, void *arg2, s32 arg3, u8 arg4, u8 arg5, u
         local.sp2C |= 0x8000;
     }
     local.sp2E = arg4;
-    func_80097038(arg0, &local.sp10);
+    unitSpawnDeathEffectSlot(arg0, &local.sp10);
 }
 #else
-INCLUDE_ASM("span_1000", func_8009FA70);
+INCLUDE_ASM("span_1000", unitSpawnDeathEffect);
 #endif

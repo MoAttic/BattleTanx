@@ -9,7 +9,7 @@
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
-void func_800ABAB8(s32 previous, s32 next);
+void screenTransitionRunFrame(s32 previous, s32 next);
 
 void screenTransitionSetup(s32 previous, s32 next) {
     cartWaitReady();
@@ -37,12 +37,12 @@ void screenTransitionSetup(s32 previous, s32 next) {
         if (previous == 3) {
             break;
         }
-        func_800ABAB8(previous, next);
+        screenTransitionRunFrame(previous, next);
         break;
     case 5:
     case 6:
     case 9:
-        func_800ABAB8(previous, next);
+        screenTransitionRunFrame(previous, next);
         break;
     case 10:
         break;
@@ -52,7 +52,7 @@ void screenTransitionSetup(s32 previous, s32 next) {
 #ifdef NON_MATCHING
 #include "game/screen_data.h"
 
-void func_800ABAB8(s32 previous, s32 next) {
+void screenTransitionRunFrame(s32 previous, s32 next) {
     s32 sp14;
     void *sp1C;
     ScreenCallback *sp24;
@@ -230,7 +230,7 @@ block_17:
     D_auto_80327674 = 1;
 }
 #else
-INCLUDE_ASM("span_1000", func_800ABAB8);
+INCLUDE_ASM("span_1000", screenTransitionRunFrame);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800a9fc4.h"

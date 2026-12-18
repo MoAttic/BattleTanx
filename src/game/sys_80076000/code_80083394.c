@@ -24,19 +24,19 @@ static inline void drawSceneObject(Scene *scene, SceneObject *object, s32 view)
 {
     switch (object->kind) {
     case 0:
-        func_800824E4(scene, object->model, 0, object->transform, 0,
+        sceneAddModelPartDrawItem(scene, object->model, 0, object->transform, 0,
             ((object->flags & 15) < 14) ? (object->flags & 15) : (object->flags & 15) - 16, view);
         break;
     case 28:
-        func_800824E4(scene, object->model, 0, object->transform, 6,
+        sceneAddModelPartDrawItem(scene, object->model, 0, object->transform, 6,
             ((object->flags & 15) < 14) ? (object->flags & 15) : (object->flags & 15) - 16, view);
         break;
     case 29:
-        func_800827AC(scene, object->model, 0, object->transform, 2, 6,
+        sceneAddBillboardPartDrawItem(scene, object->model, 0, object->transform, 2, 6,
             ((object->flags & 15) < 14) ? (object->flags & 15) : (object->flags & 15) - 16, view);
         break;
     default:
-        func_800824E4(scene, object->model, 0, object->transform, 2,
+        sceneAddModelPartDrawItem(scene, object->model, 0, object->transform, 2,
             ((object->flags & 15) < 14) ? (object->flags & 15) : (object->flags & 15) - 16, view);
         break;
     }
@@ -62,7 +62,7 @@ void sceneSweepVisibleBounds(Scene *scene)
     if (D_801C9178 != viewDistance) {
         D_801C9178 = viewDistance;
         D_801C9174 = viewDistance * viewDistance;
-        func_800A5EB0(viewDistance);
+        playerBuildPerspectiveMatrices(viewDistance);
     }
     view = 0;
     playerDepthTablesReset();
@@ -96,7 +96,7 @@ void sceneSweepVisibleBounds(Scene *scene)
                 }
                 if (!(object->mode & 128)) continue;
                 if (!((object->flags >> (view + 4)) & 1)) continue;
-            func_80095768(bound->rectangle[0], bound->rectangle[1], bound->rectangle[2], bound->rectangle[3],
+            depthSamplesClipRectWrite(bound->rectangle[0], bound->rectangle[1], bound->rectangle[2], bound->rectangle[3],
                 object->mode & ~128, bound->object, view, viewDistance, D_801C9174);
                 break;
             case 2:
@@ -108,7 +108,7 @@ void sceneSweepVisibleBounds(Scene *scene)
                 if (!(object->mode & 128)) continue;
                 if ((object->mode & ~128) < 2) continue;
                 if (!((object->flags >> (view + 4)) & 1)) continue;
-            func_80095768(bound->rectangle[0], bound->rectangle[1], bound->rectangle[2], bound->rectangle[3],
+            depthSamplesClipRectWrite(bound->rectangle[0], bound->rectangle[1], bound->rectangle[2], bound->rectangle[3],
                 object->mode & ~128, bound->object, view, viewDistance, D_801C9174);
                 break;
             default:
@@ -121,7 +121,7 @@ collected:
         found = sceneCollectUniqueIds(ids, view);
         for (index = 0; index < found; index++) {
             object = &objects[ids[index]];
-            func_800824E4(scene, object->model, 0, object->transform, 2,
+            sceneAddModelPartDrawItem(scene, object->model, 0, object->transform, 2,
                 ((object->flags & 15) < 14) ? (object->flags & 15) : (object->flags & 15) - 16, view);
         }
     }
@@ -148,7 +148,7 @@ collected:
                 }
                 if (object->mode & 128) continue;
                 if (!((object->flags >> (view + 4)) & 1)) continue;
-                if (func_800962B4(rectangle[0], rectangle[1], rectangle[2], rectangle[3],
+                if (depthSamplesClipRectTestFlipped(rectangle[0], rectangle[1], rectangle[2], rectangle[3],
                     object->mode & ~128, view, viewDistance, D_801C9174))
                     drawSceneObject(scene, object, view);
                 break;
@@ -160,7 +160,7 @@ collected:
                 }
                 if ((object->mode & 128) && (object->mode & ~128) != 1) continue;
                 if (!((object->flags >> (view + 4)) & 1)) continue;
-                if (func_800962B4(rectangle[0], rectangle[1], rectangle[2], rectangle[3],
+                if (depthSamplesClipRectTestFlipped(rectangle[0], rectangle[1], rectangle[2], rectangle[3],
                     object->mode & ~128, view, viewDistance, D_801C9174))
                     drawSceneObject(scene, object, view);
                 break;
@@ -192,7 +192,7 @@ unsorted:
                     continue;
                 }
                 if (!((object->flags >> (view + 4)) & 1)) continue;
-                if (func_800962B4(rectangle[0], rectangle[1], rectangle[2], rectangle[3],
+                if (depthSamplesClipRectTestFlipped(rectangle[0], rectangle[1], rectangle[2], rectangle[3],
                     object->mode & 127, view, viewDistance, D_801C9174))
                     drawSceneObject(scene, object, view);
                 break;
@@ -216,16 +216,16 @@ static inline void submitLevelObject(Scene *level, SceneObject *obj, s32 view)
 {
     switch (obj->kind) {
     case 0:
-        func_800824E4(level, obj->model, 0, obj->transform, 0, ((((obj)->flags & 0xF) < 14) ? ((obj)->flags & 0xF) : ((obj)->flags & 0xF) - 16), view);
+        sceneAddModelPartDrawItem(level, obj->model, 0, obj->transform, 0, ((((obj)->flags & 0xF) < 14) ? ((obj)->flags & 0xF) : ((obj)->flags & 0xF) - 16), view);
         break;
     case 0x1C:
-        func_800824E4(level, obj->model, 0, obj->transform, 6, ((((obj)->flags & 0xF) < 14) ? ((obj)->flags & 0xF) : ((obj)->flags & 0xF) - 16), view);
+        sceneAddModelPartDrawItem(level, obj->model, 0, obj->transform, 6, ((((obj)->flags & 0xF) < 14) ? ((obj)->flags & 0xF) : ((obj)->flags & 0xF) - 16), view);
         break;
     case 0x1D:
-        func_800827AC(level, obj->model, 0, obj->transform, 2, 6, ((((obj)->flags & 0xF) < 14) ? ((obj)->flags & 0xF) : ((obj)->flags & 0xF) - 16), view);
+        sceneAddBillboardPartDrawItem(level, obj->model, 0, obj->transform, 2, 6, ((((obj)->flags & 0xF) < 14) ? ((obj)->flags & 0xF) : ((obj)->flags & 0xF) - 16), view);
         break;
     default:
-        func_800824E4(level, obj->model, 0, obj->transform, 2, ((((obj)->flags & 0xF) < 14) ? ((obj)->flags & 0xF) : ((obj)->flags & 0xF) - 16), view);
+        sceneAddModelPartDrawItem(level, obj->model, 0, obj->transform, 2, ((((obj)->flags & 0xF) < 14) ? ((obj)->flags & 0xF) : ((obj)->flags & 0xF) - 16), view);
         break;
     }
 }
@@ -287,7 +287,7 @@ void sceneDispatchViewZones(Scene *level)
         count = sceneCollectUniqueIds(slots, i);
         for (k = 0; k < count; k++) {
             obj = &objects[slots[k]];
-            func_800824E4(level, obj->model, 0, obj->transform, 2, ((((obj)->flags & 0xF) < 14) ? ((obj)->flags & 0xF) : ((obj)->flags & 0xF) - 16), i);
+            sceneAddModelPartDrawItem(level, obj->model, 0, obj->transform, 2, ((((obj)->flags & 0xF) < 14) ? ((obj)->flags & 0xF) : ((obj)->flags & 0xF) - 16), i);
         }
     }
     for (g = 0; g < groupCount; g++) {
@@ -298,14 +298,14 @@ void sceneDispatchViewZones(Scene *level)
             if (modes[i] == 0) {
                 flags = obj->mode;
                 if (!(flags & 0x80) && ((obj->flags >> (i + 4)) & 1)) {
-                    if (func_80095F30(rect[0], rect[1], rect[2], rect[3], flags & ~0x80, i)) {
+                    if (depthSamplesClipRectTest(rect[0], rect[1], rect[2], rect[3], flags & ~0x80, i)) {
                         submitLevelObject(level, obj, i);
                     }
                 }
             } else {
                 flags = obj->mode;
                 if ((!(flags & 0x80) || (flags & ~0x80) == 1) && ((obj->flags >> (i + 4)) & 1)) {
-                    if (func_80095F30(rect[0], rect[1], rect[2], rect[3], flags & ~0x80, i)) {
+                    if (depthSamplesClipRectTest(rect[0], rect[1], rect[2], rect[3], flags & ~0x80, i)) {
                         submitLevelObject(level, obj, i);
                     }
                 }
@@ -323,7 +323,7 @@ void sceneDispatchViewZones(Scene *level)
             if (!((obj->flags >> (i + 4)) & 1)) {
                 continue;
             }
-            if (func_80095F30(rect[0], rect[1], rect[2], rect[3], obj->mode & 0x7F, i)) {
+            if (depthSamplesClipRectTest(rect[0], rect[1], rect[2], rect[3], obj->mode & 0x7F, i)) {
                 submitLevelObject(level, obj, i);
             }
         }
@@ -371,7 +371,7 @@ loop_3:
             var_a0 += 1;
             if (var_v0 != 0) {
                 if (sceneViewQuadIsCulled(arg5, arg6, temp_a2) == 0) {
-                    func_800824E4(arg0, arg1, arg2, 0, arg3, arg4, var_s0);
+                    sceneAddModelPartDrawItem(arg0, arg1, arg2, 0, arg3, arg4, var_s0);
                     var_s0 += 1;
                 } else {
                     goto block_9;
@@ -461,7 +461,7 @@ void sceneSpawnForMaskedPlayers(Scene *level, s32 arg1, void *arg2, s32 arg3, s3
     s32 count = gameModeGet();
     for (; i < count; i++) {
         if ((mask >> i) & 1) {
-            func_800824E4(level, arg1, arg2, 0, arg3, arg4, i);
+            sceneAddModelPartDrawItem(level, arg1, arg2, 0, arg3, arg4, i);
         }
     }
 }
@@ -484,7 +484,7 @@ void sceneDrawModelIfVisible(s32 scene, s32 model, s32 matrix, s32 layer, s32 ph
         x = ((f32 *)point)[0];
         view = &((Scene *)scene)->views[i];
         if (levelPointInRadius(y, x, view) && viewConeIsCulled(y, x, view) == 0) {
-            func_800824E4((Scene *)scene, model, (void *)matrix, 0, layer, phase, i);
+            sceneAddModelPartDrawItem((Scene *)scene, model, (void *)matrix, 0, layer, phase, i);
         }
     }
 }
@@ -503,7 +503,7 @@ void sceneDrawModelIfVisibleMasked(s32 scene, s32 model, s32 matrix, s32 layer, 
         x = ((f32 *)point)[0];
         view = &((Scene *)scene)->views[i];
         if (levelPointInRadius(y, x, view) && viewConeIsCulled(y, x, view) == 0) {
-            func_800824E4((Scene *)scene, model, (void *)matrix, 0, layer, phase, i);
+            sceneAddModelPartDrawItem((Scene *)scene, model, (void *)matrix, 0, layer, phase, i);
         }
     }
 }
@@ -519,7 +519,7 @@ void sceneDrawModelIfSphereVisible(Scene *scene, s32 model, void *matrix, void *
         y = pos[1];
         view = &scene->views[i];
         if (levelPointInRadius(y, pos[0], view) && sceneViewSphereIsCulled(pos[1], pos[0], radius, view) == 0) {
-            func_800824E4(scene, model, matrix, anchor, layer, phase, i);
+            sceneAddModelPartDrawItem(scene, model, matrix, anchor, layer, phase, i);
         }
     }
 }
@@ -793,7 +793,7 @@ s32 noopStub80106D08(s32, s32, s32, s32, s32, s32 *);
 s32 matrixUnpackFixed(f32 (*)[4], void *, s32 *, f32 *);
 #include "game/scene_resources.h"
 
-void func_80085470(void *arg0, void *arg1, s32 arg2) {
+void objectComputeBoundingCorners(void *arg0, void *arg1, s32 arg2) {
     f32 corners[12];
     f32 matrix[4][4];
     Vec3f sp48[4];
@@ -968,7 +968,7 @@ typedef struct Record80085C68A {
     f32 value5A8;
 } Record80085C68A;
 
-void func_80085C68(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+void soundPlayEffectByNearestPlayerDistance(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f2;
@@ -998,10 +998,10 @@ void func_80085C68(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80085470);
+INCLUDE_ASM("span_1000", objectComputeBoundingCorners);
 INCLUDE_ASM("span_1000", sceneQueuePointForVisibleViews);
 INCLUDE_ASM("span_1000", soundSetVolumeByNearestPlayer);
-INCLUDE_ASM("span_1000", func_80085C68);
+INCLUDE_ASM("span_1000", soundPlayEffectByNearestPlayerDistance);
 #endif
 
 typedef struct Record80085D84A {

@@ -320,7 +320,7 @@ typedef struct EffectKind14 {
     EffectHeader header;
     u8 player;
 } EffectKind14;
-/* Kind 0x15: a node a combat unit keeps in its list at 0x98 (func_800A70E0), released back to its player. */
+/* Kind 0x15: a node a combat unit keeps in its list at 0x98 (effectNodeAwardAndRelease), released back to its player. */
 typedef struct EffectKind15 {
     EffectHeader header;
     u8 player;

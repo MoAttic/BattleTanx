@@ -31,8 +31,8 @@ void perspectiveBuildMatrix(void *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 n
     matrixSetIdentityFloat(m);
     temp_f12 = (f32) ((f64) fovy * D_80075A00) / 2.0f;
     sp1C = temp_f12;
-    sp20 = func_801113A0(temp_f12);
-    temp_f2 = sp20 / func_8011BE10(temp_f12);
+    sp20 = cosf(temp_f12);
+    temp_f2 = sp20 / sinf(temp_f12);
     temp_f18 = near + far;
     var_v0 = m;
     temp_f12_2 = near - far;

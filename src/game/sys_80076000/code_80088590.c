@@ -256,7 +256,7 @@ s32 meshDisableKind(s32);
 s32 videoGetFadeColor(u8 *, u8 *, u8 *);
 s32 videoSetFadeColor(u8, u8, u8);
 
-s32 func_80088CF0(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, u32 arg4, void *arg5, u32 arg6, s32 arg7) {
+s32 levelLoadAndInit(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, u32 arg4, void *arg5, u32 arg6, s32 arg7) {
     f32 sp28[16];
     struct {
         f32 sp68;
@@ -1035,5 +1035,5 @@ block_10:
 }
 #else
 INCLUDE_ASM("span_1000", sceneSpawnStageEffects);
-INCLUDE_ASM("span_1000", func_80088CF0);
+INCLUDE_ASM("span_1000", levelLoadAndInit);
 #endif

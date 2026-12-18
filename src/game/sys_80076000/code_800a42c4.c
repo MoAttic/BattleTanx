@@ -35,7 +35,7 @@ void callbackControlSetFF(s32 arg0) {
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_navigation_mesh.h"
 #include "shared/bt_span_1000_code_8008011c.h"
-void *func_800A4374(s16 *arg0, s32 arg1) {
+void *squadSetModesFromVisibility(s16 *arg0, s32 arg1) {
     s16 *var_s1;
     s32 temp_s2;
     s32 var_s2;
@@ -114,7 +114,7 @@ block_30:
     return var_s0;
 }
 #else
-INCLUDE_ASM("span_1000", func_800A4374);
+INCLUDE_ASM("span_1000", squadSetModesFromVisibility);
 #endif
 
 #include "shared/bt_navigation_mesh.h"
@@ -138,7 +138,7 @@ CombatUnit *squadFindActiveUnit(Unknown800A4500 *squad) {
 
     for (i = 0; i < 5; i++) {
         unit = unitGetRecord(squad->value00[i]);
-        if (unit->visible & func_800A0218(unit)) {
+        if (unit->visible & unitQueryNearbyByKind(unit)) {
             return makeUnitActive(squad, unit, &squad->value00[i]);
         }
     }
@@ -184,7 +184,7 @@ typedef struct Record800A4610C {
     u16 value14;
 } Record800A4610C;
 
-s32 func_800A4610(s16 *arg0) {
+s32 unitRouteSelectNextA(s16 *arg0) {
     s16 *temp_s3;
     s16 *var_v1;
     s32 var_s1;
@@ -228,7 +228,7 @@ loop_6:
                     if ((((Record800A4610A *)arg0)->value204 == 0) && !((u16) temp_s0->value14 & 4)) {
                         temp_s0->value3FC = (f32) temp_s0->value400;
                     }
-                    func_800A4E40(arg0, temp_s0->value504);
+                    cameraAttachEffect(arg0, temp_s0->value504);
                 }
                 return 0;
             }
@@ -245,7 +245,7 @@ block_17:
     return -1;
 }
 
-s32 func_800A47AC(s16 *arg0) {
+s32 unitRouteSelectNextB(s16 *arg0) {
     s16 *temp_s3;
     s16 *temp_s3_2;
     s16 *var_v1;
@@ -324,7 +324,7 @@ block_19:
                                 (*(f32 *)((u8 *)(var_s0) + 0x3FC)) = (f32) (*(f32 *)((u8 *)(var_s0) + 0x400));
                             }
                         }
-                        func_800A4E40(arg0, (*(s32 *)((u8 *)(var_s0) + 0x504)));
+                        cameraAttachEffect(arg0, (*(s32 *)((u8 *)(var_s0) + 0x504)));
                     }
 block_23:
                     return 0;
@@ -343,8 +343,8 @@ block_25:
     return -1;
 }
 #else
-INCLUDE_ASM("span_1000", func_800A4610);
-INCLUDE_ASM("span_1000", func_800A47AC);
+INCLUDE_ASM("span_1000", unitRouteSelectNextA);
+INCLUDE_ASM("span_1000", unitRouteSelectNextB);
 #endif
 
 s32 unitResolveTargetRoute(void *arg0) {
@@ -355,9 +355,9 @@ s32 unitResolveTargetRoute(void *arg0) {
     var_v0 = -1;
     if (temp_a0 != 0xFF) {
         if ((*(s32 *)((u8 *)(unitGetRecord(temp_a0)) + 0x18)) != 2) {
-            return func_800A4610(arg0);
+            return unitRouteSelectNextA(arg0);
         }
-        var_v0 = func_800A47AC(arg0);
+        var_v0 = unitRouteSelectNextB(arg0);
 
         return var_v0;
     }

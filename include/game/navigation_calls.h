@@ -13,13 +13,13 @@ f32 floatGetConstant4E4(void);
 void unitResolveEncounter(s16 firstId, s16 secondId, f32 distance);
 
 /* code_800e2acc */
-void func_800E30F8(void *arg0, void *arg1);
+void aiComputeUnitInput(void *arg0, void *arg1);
 
 /* code_800e3c34 */
-void func_800E4104(s16 arg0, s32 arg1, s8 arg2);
+void unitInitAiState(s16 arg0, s32 arg1, s8 arg2);
 
 /* code_800e4820 */
-void func_800E4DF8(void);
+void aiResetTeamTables(void);
 s32 levelHasAlternateStart(s32 index);
 
 /* code_800e9da4 */

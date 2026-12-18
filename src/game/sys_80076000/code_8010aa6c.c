@@ -53,7 +53,7 @@ static struct PolygonPoint pointPair(f32 y, f32 x) {
     return point;
 }
 
-s32 func_8010AC90(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
+s32 spatialSegmentRectIntersect(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     struct {
         f32 sp28;
         f32 sp2C;
@@ -342,7 +342,7 @@ block_59:
     return var_v0;
 }
 #else
-INCLUDE_ASM("span_1000", func_8010AC90);
+INCLUDE_ASM("span_1000", spatialSegmentRectIntersect);
 #endif
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "shared/bt_records.h"
@@ -378,7 +378,7 @@ void rectGetSortedCorners(Unknown8010B740Part1 *rect, Unknown8010B740 *out) {
 }
 #ifdef NON_MATCHING
 
-u8 func_8010B9C8(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4) {
+u8 spatialRayCastRectSweep(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4) {
     Unknown8010B740Part1 rect;
     Unknown8010B740 corners[4];
     f64 bounds[4];
@@ -406,7 +406,7 @@ u8 func_8010B9C8(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4
     local[1] = c * delta[1] - s * delta[0];
     local[0] = s * delta[1] + c * delta[0];
     rectGetSortedCorners(&rect, corners);
-    if (!func_8010AC90(bounds, corners, local, (void *)arg3, normal)) {
+    if (!spatialSegmentRectIntersect(bounds, corners, local, (void *)arg3, normal)) {
         return 0;
     }
     delta[1] = c * local[1] + s * local[0];
@@ -416,5 +416,5 @@ u8 func_8010B9C8(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4
     return 1;
 }
 #else
-INCLUDE_ASM("span_1000", func_8010B9C8);
+INCLUDE_ASM("span_1000", spatialRayCastRectSweep);
 #endif

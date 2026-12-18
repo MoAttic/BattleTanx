@@ -60,7 +60,7 @@ void unitComputeDriveSteering(CombatUnit *unit, DriveCommand *out, void *target)
 
     if (hasTarget) {
         if (magnitude < 400) {
-            func_800E21E4(unit, out, target);
+            aiProbeObstacleRays(unit, out, target);
         }
     }
 
@@ -138,7 +138,7 @@ s32 unitIsWithinStatusRange(void *arg)
 }
 
 #ifdef NON_MATCHING
-void func_800E2DE8(void *arg0, void *arg1) {
+void aiComputeDriveParams(void *arg0, void *arg1) {
     f32 point[2];
     s32 sp20;
     f32 temp_f0;
@@ -248,7 +248,7 @@ block_9:
 }
 
 
-void func_800E30F8(void *arg0, void *arg1) {
+void aiComputeUnitInput(void *arg0, void *arg1) {
     f32 point[2];
     s32 sp20;
     f32 var_f0;
@@ -280,7 +280,7 @@ void func_800E30F8(void *arg0, void *arg1) {
     if ((*(u8 *)((u8 *)(arg0) + 1)) != 0) {
         point[1] = (*(f32 *)((u8 *)(arg0) + 0x24));
         point[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
-        func_800E1D40(arg0, arg0 + 0x9C, point);
+        aiPathHistoryTrimByDistance(arg0, arg0 + 0x9C, point);
         if ((*(u16 *)((u8 *)(arg0) + 0x14)) & 4) {
             aiScoreElapsedSince((*(s32 *)((u8 *)(arg0) + 0x368)));
             temp_v0 = (*(u32 *)((u8 *)(arg0) + 0xB4));
@@ -349,7 +349,7 @@ block_32:
                 }
             } else {
 block_36:
-                func_800E2DE8(arg0, arg1);
+                aiComputeDriveParams(arg0, arg1);
                 if (temp_s2 != 0) {
                     unitComputeHeadingErrors(arg0, temp_s2, &sp20, 0, 0);
                     var_v0_2 = sp20;
@@ -357,7 +357,7 @@ block_36:
                         var_v0_2 = -var_v0_2;
                     }
                     if (var_v0_2 < 0x190) {
-                        func_800E21E4(arg0, arg1, temp_s2);
+                        aiProbeObstacleRays(arg0, arg1, temp_s2);
                     }
                 }
             }
@@ -394,14 +394,14 @@ block_52:
                 }
             }
             if (((*(u8 *)((u8 *)(arg0) + 0x34A)) != 0) && ((var_s2 == 0) || (unitSecondaryMatchesMode(arg0) == 0))) {
-                func_800E2DE8(arg0, arg1);
+                aiComputeDriveParams(arg0, arg1);
             }
         }
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800E2DE8);
-INCLUDE_ASM("span_1000", func_800E30F8);
+INCLUDE_ASM("span_1000", aiComputeDriveParams);
+INCLUDE_ASM("span_1000", aiComputeUnitInput);
 #endif
 
 #include "shared/bt_span_1000_code_800e21e4.h"
@@ -591,7 +591,7 @@ void followSelectionInit(void *data, s16 index, s16 sourceId) {
     aiUnitRunPathStep(unit);
 }
 
-void *func_800E377C(s32 arg0, void *arg1, s32 arg2) {
+void *aiFindNearestPlayerUnit(s32 arg0, void *arg1, s32 arg2) {
     struct {
         f32 sp18;
         f32 sp1C;
@@ -684,7 +684,7 @@ block_7:
 #else
 INCLUDE_ASM("span_1000", followSelectionUpdate);
 INCLUDE_ASM("span_1000", followSelectionInit);
-INCLUDE_ASM("span_1000", func_800E377C);
+INCLUDE_ASM("span_1000", aiFindNearestPlayerUnit);
 #endif
 
 typedef struct Record800E3980A {
@@ -732,7 +732,7 @@ s32 unitSelectionInit(void *arg0, s16 arg1, u16 arg2, s32 arg3) {
         arg0Record->value00 = 2;
         arg0Record->value04 = temp_s1;
     }
-    var_v0 = func_800E377C(arg2 & 0xFFFF, temp_s1, arg3);
+    var_v0 = aiFindNearestPlayerUnit(arg2 & 0xFFFF, temp_s1, arg3);
     if (var_v0 != NULL) {
         arg0Record->value10 = var_v0;
         var_v0 = var_v0->value04;

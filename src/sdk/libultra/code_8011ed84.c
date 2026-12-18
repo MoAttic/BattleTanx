@@ -5,7 +5,7 @@
 #include <ultra64.h>
 
 /* The mixer supplies the target in f14, current level in f16 and output in s1. */
-s16 func_8011ED84(s32 samples, f64 target, f64 current, u16 *fraction) {
+s16 audioVolumeRampRate(s32 samples, f64 target, f64 current, u16 *fraction) {
     s32 exponent;
     s32 count;
     s32 index;
@@ -65,7 +65,7 @@ typedef struct {
 } MixerVoice;
 
 /* The pull callback takes the command cursor as its fifth argument. */
-s32 func_8011EF54(MixerVoice *voice, s16 *offset, s16 *input, s32 samples,
+s32 audioVolumeRampApply(MixerVoice *voice, s16 *offset, s16 *input, s32 samples,
                   s32 time, s32 cursor) {
     u32 *(*pull)(void *, s16 *, s32, s32, s32);
     s16 *audioPan = (s16 *)&D_auto_80145FB0;
@@ -85,10 +85,10 @@ s32 func_8011EF54(MixerVoice *voice, s16 *offset, s16 *input, s32 samples,
     if (voice->dirty) {
         voice->dirty = 0;
         voice->leftTarget = (audioPan[voice->pan] * voice->volume) >> 15;
-        voice->leftRate = func_8011ED84(voice->duration, voice->leftTarget, voice->left,
+        voice->leftRate = audioVolumeRampRate(voice->duration, voice->leftTarget, voice->left,
                                        &voice->leftFraction);
         voice->rightTarget = (audioPan[127 - voice->pan] * voice->volume) >> 15;
-        voice->rightRate = func_8011ED84(voice->duration, voice->rightTarget, voice->right,
+        voice->rightRate = audioVolumeRampRate(voice->duration, voice->rightTarget, voice->right,
                                         &voice->rightFraction);
         *cmd++ = 0x09060000 | (u16)voice->left;
         *cmd++ = 0;
@@ -138,7 +138,7 @@ f32 audioAdvanceVolume(f32 volume, s32 samples, s16 integer, u16 fraction) {
 #include "sdk/voice_lists.h"
 #include "sdk/audio_data.h"
 
-s32 func_8011F29C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 audioVoiceUpdateEnvelope(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 spA4;
     void *spA0;
     s16 sp9E;
@@ -212,7 +212,7 @@ loop_1:
             case 11:
             case 12:
             case 16:
-                spA4 = func_8011EF54(arg0, &sp8E, &sp9E, sp60, arg3, spA4);
+                spA4 = audioVolumeRampApply(arg0, &sp8E, &sp9E, sp60, arg3, spA4);
                 temp_a0_2 = (*(s32 *)((u8 *)(arg0) + 0x34));
                 temp_a3 = (*(s32 *)((u8 *)(arg0) + 0x30));
                 if (temp_a3 >= temp_a0_2) {
@@ -257,7 +257,7 @@ loop_1:
                 (*(s32 (**)())((u8 *)arg0 + 8))(arg0, 9, 0);
                 break;
             case 15:
-                spA4 = func_8011EF54(arg0, &sp8E, &sp9E, sp60, arg3, spA4);
+                spA4 = audioVolumeRampApply(arg0, &sp8E, &sp9E, sp60, arg3, spA4);
                 (*(s32 (**)())((u8 *)arg0 + 8))(arg0, 4, 0);
                 break;
             case 0:
@@ -265,7 +265,7 @@ loop_1:
                 audioVoiceMoveToLameList(audioSynthDriver, *(struct ListNode **)((u8 *)temp_v1 + 0xC));
                 break;
             default:
-                spA4 = func_8011EF54(arg0, &sp8E, &sp9E, sp60, arg3, spA4);
+                spA4 = audioVolumeRampApply(arg0, &sp8E, &sp9E, sp60, arg3, spA4);
                 temp_v1_6 = (*(void **)((u8 *)(arg0) + 0x3C));
                 (*(s32 (**)())((u8 *)arg0 + 8))(arg0, (s16) (*(u16 *)((u8 *)(temp_v1_6) + 8)), (*(s32 *)((u8 *)(temp_v1_6) + 0xC)));
                 break;
@@ -284,7 +284,7 @@ loop_1:
             }
         }
     }
-    spA4 = func_8011EF54(arg0, &sp8E, &sp9E, arg2, arg3, spA4);
+    spA4 = audioVolumeRampApply(arg0, &sp8E, &sp9E, arg2, arg3, spA4);
     temp_a0_4 = (*(s32 *)((u8 *)(arg0) + 0x34));
     if (temp_a0_4 < (*(s32 *)((u8 *)(arg0) + 0x30))) {
         (*(s32 *)((u8 *)(arg0) + 0x30)) = temp_a0_4;
@@ -292,8 +292,8 @@ loop_1:
     return spA4;
 }
 #else
-INCLUDE_ASM("span_1000", func_8011ED84);
-INCLUDE_ASM("span_1000", func_8011EF54);
+INCLUDE_ASM("span_1000", audioVolumeRampRate);
+INCLUDE_ASM("span_1000", audioVolumeRampApply);
 INCLUDE_ASM("span_1000", audioAdvanceVolume);
-INCLUDE_ASM("span_1000", func_8011F29C);
+INCLUDE_ASM("span_1000", audioVoiceUpdateEnvelope);
 #endif

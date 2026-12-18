@@ -40,7 +40,7 @@ s32 pointInsideRadius(s32, s32, f32, f32);
 s32 matrixSetYRotationTranslation(s32 *, f32, s32, s32, f32, f32);
 #include "game/display_state.h"
 
-void func_8010BFDC(Unknown8010CAE8 *obj) {
+void effectDrawOverlayDisc(Unknown8010CAE8 *obj) {
     struct {
         u8 sp18;
         u8 reserved19[2];
@@ -208,7 +208,7 @@ block_25:
 
 #include "game/overlay_drawing.h"
 
-void func_8010C450(void *obj) {
+void effectDrawOverlayQuad(void *obj) {
     struct {
         f32 sp18[3];
         f32 sp24[3];
@@ -349,8 +349,8 @@ void func_8010C450(void *obj) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8010BFDC);
-INCLUDE_ASM("span_1000", func_8010C450);
+INCLUDE_ASM("span_1000", effectDrawOverlayDisc);
+INCLUDE_ASM("span_1000", effectDrawOverlayQuad);
 #endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
@@ -384,9 +384,9 @@ void effectDispatchIfListNotFull(Unknown8010CAE8 *obj) {
 
     if (frameListsIsFull() == 0) {
         if (obj->value0C < 2) {
-            func_8010BFDC(obj);
+            effectDrawOverlayDisc(obj);
         } else {
-            func_8010C450(other);
+            effectDrawOverlayQuad(other);
         }
     }
 }

@@ -7,7 +7,7 @@
 s32 formatRun(u8 *(*append)(u8 *, const u8 *, u32), u8 *out, const char *format, void *args);
 
 /* code_80123410 */
-void func_80123980(void *arg0, u8 arg1);
+void formatFloatConversion(void *arg0, u8 arg1);
 
 /* code_80124060 */
 void formatIntegerDigits(void *state, s32 conversion);

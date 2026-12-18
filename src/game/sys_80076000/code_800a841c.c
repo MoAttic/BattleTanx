@@ -89,7 +89,7 @@ void matrixRotateXByAngle(f32 source[4][4], f32 output[4][4], u16 angle) {
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
-void func_800A86E4(void *arg0, void *arg1, void *arg2, s32 arg3, u16 arg4, u16 arg5) {
+void objectBuildTransformSinCos(void *arg0, void *arg1, void *arg2, s32 arg3, u16 arg4, u16 arg5) {
     f32 sp14;
     f32 sp18;
     f32 temp_f0;
@@ -141,5 +141,5 @@ void func_800A86E4(void *arg0, void *arg1, void *arg2, s32 arg3, u16 arg4, u16 a
     (*(f32 *)((u8 *)(arg0) + 0x38)) = temp_f0_3;
 }
 #else
-INCLUDE_ASM("span_1000", func_800A86E4);
+INCLUDE_ASM("span_1000", objectBuildTransformSinCos);
 #endif

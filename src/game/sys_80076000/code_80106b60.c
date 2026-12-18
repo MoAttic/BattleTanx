@@ -163,7 +163,7 @@ block_5:
     return -1;
 }
 
-s32 func_80106F94(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
+s32 spatialCellIndexForPoint(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
     SpatialRecord *var_t0;
     s16 (*var_t5)[0x14][0x14];
     s16 temp_v1;
@@ -240,7 +240,7 @@ block_5:
 }
 #else
 INCLUDE_ASM("span_1000", spatialRecordInsert);
-INCLUDE_ASM("span_1000", func_80106F94);
+INCLUDE_ASM("span_1000", spatialCellIndexForPoint);
 #endif
 #include "shared/bt_span_1000_code_80107168.h"
 
@@ -302,7 +302,7 @@ void spatialRecordRemove(s32 index) {
     }
 }
 
-void func_801074AC(s32 motion, s32 x, s32 z, u16 value) {
+void spatialSampleMotionAt(s32 motion, s32 x, s32 z, u16 value) {
     u16 sp16;
     s32 sp1C;
     s32 sp34;
@@ -399,7 +399,7 @@ block_17:
 }
 #else
 INCLUDE_ASM("span_1000", spatialRecordRemove);
-INCLUDE_ASM("span_1000", func_801074AC);
+INCLUDE_ASM("span_1000", spatialSampleMotionAt);
 #endif
 #include "shared/bt_span_1000_code_80107168.h"
 
@@ -491,7 +491,7 @@ typedef struct ContactResult {
     s32 reserved10[2];
 } ContactResult;
 
-u8 func_80107B44(s32 id, ContactResult *results, s32 *count) {
+u8 spatialBodyCollidesAny(s32 id, ContactResult *results, s32 *count) {
     SpatialRecord *self, *other;
     s32 layer, slot, x, z, i, found = 0;
     s16 index;
@@ -525,7 +525,7 @@ u8 func_80107B44(s32 id, ContactResult *results, s32 *count) {
                 continue;
             }
             if (other->body.values[0] & 16) {
-                if (!(u8)func_80109498(other->body.values[1], other->body.values[2], &self->body)) {
+                if (!(u8)spatialBoxToLocal(other->body.values[1], other->body.values[2], &self->body)) {
                     continue;
                 }
             } else if (!(u8)spatialBoxesCollide(&self->body, &other->body, normal)) {
@@ -551,7 +551,7 @@ u8 func_80107B44(s32 id, ContactResult *results, s32 *count) {
 }
 #else
 INCLUDE_ASM("span_1000", spatialQueryBox);
-INCLUDE_ASM("span_1000", func_80107B44);
+INCLUDE_ASM("span_1000", spatialBodyCollidesAny);
 #endif
 s32 spatialQueryBodyHit(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *owner)
 {
@@ -615,7 +615,7 @@ s32 spatialQueryBodyHit(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch,
                 dist = sqrtf(dx * dx + dz * dz);
                 if (dist < (f32)(body->value0E + other->value0C.value0E)) {
                     if (other->value0C.value00 & 0x10) {
-                        hit = func_80109498(other->value0C.value02, other->value0C.value04, body);
+                        hit = spatialBoxToLocal(other->value0C.value02, other->value0C.value04, body);
                     } else {
                         hit = spatialBoxesCollide(body, &other->value0C, scratch);
                     }
@@ -697,7 +697,7 @@ s32 spatialRayCastInt(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignor
     for (id = D_803B8240; id != -1; id = record->next) {
         record = &D_803B8248[id];
         if ((record->mode & mask) && record->owner != ignore &&
-            (u8)func_801095D0(start, end, &record->body, point, normal)) {
+            (u8)spatialRayCastBoxSweep(start, end, &record->body, point, normal)) {
             dx = start[1] - point[1];
             dz = start[0] - point[0];
             distance = dx * dx + dz * dz;
@@ -754,7 +754,7 @@ s32 spatialRayCast(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) 
             for (; id != -1; id = other->cellLinks[layer & 3]) {
                 other = &D_803B8248[id];
                 if ((other->mode & mask) && other->owner != ignore &&
-                    (u8)func_801095D0(start, end, &other->body, point, normal)) {
+                    (u8)spatialRayCastBoxSweep(start, end, &other->body, point, normal)) {
                     sx = start[1] - point[1];
                     sz = start[0] - point[0];
                     distance = sx * sx + sz * sz;
@@ -836,7 +836,7 @@ u8 spatialQuerySweep(QueryBox *body, s32 self, u16 mask, f32 *delta, f32 *out, s
         while (id != -1) {
             other = &D_803B8248[id];
             if ((other->mode & mask) && id != self) {
-                if (func_8010B9C8(body, delta, &other->body, arg5, arg6)) {
+                if (spatialRayCastRectSweep(body, delta, &other->body, arg5, arg6)) {
                     *owner = other->owner;
                     hit = 1;
                 }
@@ -1005,7 +1005,7 @@ void spatialRecordSetBounds(QueryRecord *record, s32 minZ, s32 maxZ, s32 minX, s
 }
 
 #ifdef NON_MATCHING
-s32 func_80109498(s16 x, s16 z, QueryBox *box) {
+s32 spatialBoxToLocal(s16 x, s16 z, QueryBox *box) {
     f32 dx = x - box->values[1];
     f32 dz = z - box->values[2];
     f32 localX, localZ, sine, cosine;
@@ -1025,7 +1025,7 @@ s32 func_80109498(s16 x, s16 z, QueryBox *box) {
 
 #include "game/navigation_data.h"
 
-s32 func_801095D0(f32 *arg0, f32 *arg1, struct QueryBox *arg2, f32 *arg3, f32 *arg4) {
+s32 spatialRayCastBoxSweep(f32 *arg0, f32 *arg1, struct QueryBox *arg2, f32 *arg3, f32 *arg4) {
     f32 sp10;
     f32 sp14;
     f32 sp18;
@@ -1412,8 +1412,8 @@ block_99:
     return var_v0;
 }
 #else
-INCLUDE_ASM("span_1000", func_80109498);
-INCLUDE_ASM("span_1000", func_801095D0);
+INCLUDE_ASM("span_1000", spatialBoxToLocal);
+INCLUDE_ASM("span_1000", spatialRayCastBoxSweep);
 #endif
 void spatialBoxGetCorners(void *source, void *output) {
     Unknown80108E74 *area = source;

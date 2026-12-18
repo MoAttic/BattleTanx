@@ -113,7 +113,7 @@ s32 pickupEffectSpawn(struct PolygonPoint *position, s32 kind, s32 duration, s32
     return 0;
 }
 
-void func_800913AC(void *arg0, s32 *arg1) {
+void effectKind03Update(void *arg0, s32 *arg1) {
     struct {
         s32 sp28;
         u8 reserved2C[0x1C];
@@ -193,7 +193,7 @@ block_6:
 }
 #else
 INCLUDE_ASM("span_1000", pickupEffectSpawn);
-INCLUDE_ASM("span_1000", func_800913AC);
+INCLUDE_ASM("span_1000", effectKind03Update);
 #endif
 #include "shared/bt_span_1000_code_8008f248.h"
 #include "span_1000/code_8008f4ec.h"

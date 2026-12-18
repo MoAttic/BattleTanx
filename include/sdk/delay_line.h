@@ -36,9 +36,9 @@ typedef struct DelayLine {
 } DelayLine;
 
 void *audioLowPassBuildCommands(void *filter, s32 destination, s32 count, void *commands);
-void *func_80120910(void *line, u32 address, s32 source, s32 count, void *commands);
-void *func_80120A98(void *line, u32 address, s32 destination, s32 count, void *commands);
-void *func_80120C24(void *line, DelayTap *tap, s32 destination, s32 count, void *commands);
+void *delayLineSaveRing(void *line, u32 address, s32 source, s32 count, void *commands);
+void *delayLineLoadRing(void *line, u32 address, s32 destination, s32 count, void *commands);
+void *delayLineReadTap(void *line, DelayTap *tap, s32 destination, s32 count, void *commands);
 s32 delayLineSetParameter(DelayLine *line, s32 parameter, s32 *value);
 void *delayLinePull(DelayLine *line, s32 buffer, s32 count, s32 offset, Acmd *commands);
 

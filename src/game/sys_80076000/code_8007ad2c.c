@@ -76,10 +76,10 @@ u64 value801257A0Get(void) {
 #include "game/screenshot_data.h"
 struct ScreenshotState;
 struct ScreenshotRequest;
-void func_8007B9E4(struct ScreenshotState *, struct ScreenshotRequest *);
+void gameRunScoreRampStage(struct ScreenshotState *, struct ScreenshotRequest *);
 #include "game/mapped_data.h"
 
-void func_8007B280(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
+void gameRunStageRequest(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
     u32 state[0x220 / 4];
     s32 request[12];
     s32 index;
@@ -128,13 +128,13 @@ void func_8007B280(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
         }
         D_8012578C = 9;
         D_auto_801B4AD4 = 1;
-        func_8007B9E4((struct ScreenshotState *)state, (struct ScreenshotRequest *)request);
+        gameRunScoreRampStage((struct ScreenshotState *)state, (struct ScreenshotRequest *)request);
         if (D_auto_80125798 || (!request[1] && state[0] != 7)) {
             return;
         }
         D_auto_801B4AD0++;
         if (D_auto_8012579B) {
-            func_800D0828(*(s32 *)(D_auto_80142DE8 + D_auto_801B4AD0 * 0x220 + 4),
+            gameStageRequestInit(*(s32 *)(D_auto_80142DE8 + D_auto_801B4AD0 * 0x220 + 4),
                           playerGetRecord(0)->value210, ((s32 *)D_80134E78)[4],
                           *(s16 *)&request[2], *D_803283B8, D_803282A8);
         }
@@ -145,10 +145,10 @@ void func_8007B280(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
 #include "game/mapped_data.h"
 #include "game/mapped_calls.h"
 
-void func_8007B280(s32, s32, s32, u16);
+void gameRunStageRequest(s32, s32, s32, u16);
 #include "game/world_data.h"
 
-s32 func_8007B590(s32 mode) {
+s32 gameStartStageFromMode(s32 mode) {
     struct StageRequest {
         u8 reserved00[8];
         u8 stage;
@@ -178,7 +178,7 @@ s32 func_8007B590(s32 mode) {
         D_80135674 = stage->stage;
         menuSelectionReset(1);
         stage = D_80134E78;
-        func_8007B280(0, D_80135674, stage->value, stage->flags);
+        gameRunStageRequest(0, D_80135674, stage->value, stage->flags);
         return 0;
     }
 
@@ -233,7 +233,7 @@ s32 func_8007B590(s32 mode) {
         for (i = 0; i < 4; i++) state.selections[i] = 0;
     }
     *(void **)((u8 *)&D_auto_801B4AB0 + 12) = &state;
-    func_8007B9E4((struct ScreenshotState *)&state, (struct ScreenshotRequest *)request);
+    gameRunScoreRampStage((struct ScreenshotState *)&state, (struct ScreenshotRequest *)request);
     if ((u8)D_auto_80125798 == 0) D_801B4AE0 = 2;
     return 0;
 }
@@ -268,7 +268,7 @@ typedef struct ScreenshotRequest {
 
 void debugHandleScreenshot(ScreenshotState *, ScreenshotRequest *);
 
-void func_8007B9E4(ScreenshotState *state, ScreenshotRequest *request) {
+void gameRunScoreRampStage(ScreenshotState *state, ScreenshotRequest *request) {
     ScreenshotLayer *layers;
     f32 width[3], height[3], x[3], y[3], scale;
     f64 delta, divisor;
@@ -319,18 +319,18 @@ void func_8007B9E4(ScreenshotState *state, ScreenshotRequest *request) {
 s32 cartCommandString202(s32 *, s32);
 s32 cartCommand404(s32);
 void cameraResetForPlayer0();
-s32 func_8007F2A0();
+s32 gameUpdateByScreenState();
 s32 sceneRenderFrame();
 s32 frameDrawSceneLayers();
 s32 frameResetScratchBuffers();
 s32 scratchPoolReset(void);
-s32 func_80081AD0(s32, void *);
+s32 levelSetupForMode(s32, void *);
 s32 effectNotifyAllLists();
 s32 effectTablesInit();
 s32 markerSlotsClear();
 s32 playerIndexTablesInit();
 s32 callbackWordValueGet(void *);
-s32 func_800A5FF0(void *);
+s32 gameInitPlayersFromState(void *);
 s32 noopStub800B87F4();
 s32 levelHasAlternateStart(s32, s32, s32, s32);
 s32 gameModeTableGet(u32);
@@ -425,9 +425,9 @@ block_12:
         } else {
             var_a0 = (*(s32 *)((u8 *)(arg0) + 4));
         }
-        func_80081AD0(var_a0, arg0 + 0xC);
+        levelSetupForMode(var_a0, arg0 + 0xC);
         markerSlotsClear();
-        func_800A5FF0(arg0);
+        gameInitPlayersFromState(arg0);
         if (value80137900Get() != 0) {
             cameraResetForPlayer0();
         } else {
@@ -463,7 +463,7 @@ loop_23:
             flag802E17D0WaitClear();
             frameResetScratchBuffers();
             audioSlotsEnableAll();
-            func_8007F2A0();
+            gameUpdateByScreenState();
             flag802E17D0Set();
             frameInitTarget();
             sceneRenderFrame();
@@ -512,9 +512,9 @@ loop_23:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8007B280);
-INCLUDE_ASM("span_1000", func_8007B590);
-INCLUDE_ASM("span_1000", func_8007B9E4);
+INCLUDE_ASM("span_1000", gameRunStageRequest);
+INCLUDE_ASM("span_1000", gameStartStageFromMode);
+INCLUDE_ASM("span_1000", gameRunScoreRampStage);
 INCLUDE_ASM("span_1000", debugHandleScreenshot);
 #endif
 #include "shared/bt_span_1000_code_8007a470.h"

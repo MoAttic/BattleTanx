@@ -340,7 +340,7 @@ s32 savePakProbe(void) {
         temp_v0_2 = controllerPakProbe(temp_v0);
         D_80328160 = temp_v0_2;
         if (((temp_v0_2 == 2) | (temp_v0_2 == 0)) != 0) {
-            temp_v0_3 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
+            temp_v0_3 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
             D_80328160 = temp_v0_3;
             if (temp_v0_3 == 0) {
                 D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
@@ -441,7 +441,7 @@ s32 saveScreenHandleInput(void) {
                 temp_v0_3 = controllerPakProbe(temp_v0_2);
                 D_80328160 = temp_v0_3;
                 if (((temp_v0_3 == 2) | (temp_v0_3 == 0)) != 0) {
-                    temp_v0_4 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
+                    temp_v0_4 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
                     D_80328160 = temp_v0_4;
                     var_s1 = 5;
                     if (temp_v0_4 == 0) {
@@ -477,7 +477,7 @@ block_120:
                     temp_v0_6 = controllerPakProbe(temp_v0_5);
                     D_80328160 = temp_v0_6;
                     if (((temp_v0_6 == 2) | (temp_v0_6 == 0)) != 0) {
-                        temp_v0_7 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
+                        temp_v0_7 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
                         D_80328160 = temp_v0_7;
                         var_s1 = 5;
                         if (temp_v0_7 == 0) {
@@ -515,7 +515,7 @@ block_99:
                     temp_v0_9 = controllerPakProbe(temp_v0_8);
                     D_80328160 = temp_v0_9;
                     if (((temp_v0_9 == 2) | (temp_v0_9 == 0)) != 0) {
-                        temp_v0_10 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
+                        temp_v0_10 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
                         D_80328160 = temp_v0_10;
                         if (temp_v0_10 == 0) {
                             D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
@@ -556,7 +556,7 @@ block_119:
                 temp_v0_12 = controllerPakProbe(temp_v0_11);
                 D_80328160 = temp_v0_12;
                 if (((temp_v0_12 == 2) | (temp_v0_12 == 0)) != 0) {
-                    temp_v0_13 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
+                    temp_v0_13 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
                     D_80328160 = temp_v0_13;
                     var_s1 = 5;
                     if (temp_v0_13 == 0) {
@@ -618,7 +618,7 @@ block_43:
                 temp_v0_16 = controllerPakProbe(temp_v0_15);
                 D_80328160 = temp_v0_16;
                 if (((temp_v0_16 == 2) | (temp_v0_16 == 0)) != 0) {
-                    temp_v0_17 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
+                    temp_v0_17 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
                     D_80328160 = temp_v0_17;
                     var_v0 = 0;
                     if (temp_v0_17 == 0) {
@@ -680,7 +680,7 @@ block_63:
                 temp_v0_20 = controllerPakProbe(temp_v0_19);
                 D_80328160 = temp_v0_20;
                 if (((temp_v0_20 == 2) | (temp_v0_20 == 0)) != 0) {
-                    temp_v0_21 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
+                    temp_v0_21 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
                     D_80328160 = temp_v0_21;
                     var_s1 = 5;
                     if (temp_v0_21 == 0) {
@@ -716,7 +716,7 @@ block_81:
                         temp_v0_25 = controllerPakProbe(temp_v0_24);
                         D_80328160 = temp_v0_25;
                         if (((temp_v0_25 == 2) | (temp_v0_25 == 0)) != 0) {
-                            temp_v0_26 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
+                            temp_v0_26 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
                             D_80328160 = temp_v0_26;
                             if (temp_v0_26 == 0) {
                                 D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
@@ -753,7 +753,7 @@ block_110:
                 temp_v0_27 = controllerPakProbe(var_v0_2);
                 D_80328160 = temp_v0_27;
                 if (((temp_v0_27 == 2) | (temp_v0_27 == 0)) != 0) {
-                    temp_v0_28 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
+                    temp_v0_28 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
                     D_80328160 = temp_v0_28;
                     if (temp_v0_28 == 0) {
                         D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
@@ -913,7 +913,7 @@ s32 controllerPakFindSaveEntry(void) {
         temp_v0_2 = controllerPakProbe(temp_v0);
         D_80328160 = temp_v0_2;
         if (((temp_v0_2 == 2) | (temp_v0_2 == 0)) != 0) {
-            temp_v0_3 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
+            temp_v0_3 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
             D_80328160 = temp_v0_3;
             if (temp_v0_3 == 0) {
                 D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
@@ -984,7 +984,7 @@ typedef struct Record800D0828B {
     s32 value0C;
 } Record800D0828B;
 
-s32 func_800D0828(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 *arg5) {
+s32 gameStageRequestInit(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 *arg5) {
     s32 *var_a2;
     s32 *var_t3;
     s32 temp_a0;
@@ -1023,7 +1023,7 @@ s32 func_800D0828(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 *arg5) {
     return 0;
 }
 #else
-INCLUDE_ASM("span_1000", func_800D0828);
+INCLUDE_ASM("span_1000", gameStageRequestInit);
 #endif
 
 #include "game/sys_80076000.h"
@@ -1051,7 +1051,7 @@ s32 controllerPakFindSaveEntryAlt(void) {
         temp_v0_2 = controllerPakProbe(temp_v0);
         D_80328160 = temp_v0_2;
         if (((temp_v0_2 == 2) | (temp_v0_2 == 0)) != 0) {
-            temp_v0_3 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
+            temp_v0_3 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
             D_80328160 = temp_v0_3;
             if (temp_v0_3 == 0) {
                 D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
@@ -1130,7 +1130,7 @@ s32 savePakProbeHasController(void) {
         temp_v0_2 = controllerPakProbe(temp_v0);
         D_80328160 = temp_v0_2;
         if (((temp_v0_2 == 2) | (temp_v0_2 == 0)) != 0) {
-            temp_v0_3 = func_800A95C0(D_8032815C, &D_80327F50, &D_80328168);
+            temp_v0_3 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
             D_80328160 = temp_v0_3;
             if (temp_v0_3 == 0) {
                 D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);

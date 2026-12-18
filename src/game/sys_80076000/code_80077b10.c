@@ -88,7 +88,7 @@ void queryRayBlocked(void *sender, Vec3f *target, Vec3f *result, f32 *start, f32
 #include "game/camera_tables.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 
-s32 func_80077E94(void *camera) {
+s32 cameraRebuildViewMatrix(void *camera) {
     f32 sp30[16], sp120[16];
     struct {
         s32 sp28;
@@ -314,13 +314,13 @@ block_22:
 #else
 INCLUDE_ASM("span_1000", queryObjectInit);
 INCLUDE_ASM("span_1000", queryRayBlocked);
-INCLUDE_ASM("span_1000", func_80077E94);
+INCLUDE_ASM("span_1000", cameraRebuildViewMatrix);
 #endif
 #include "game/sys_80076000.h"
 
 s32 cameraSetAnchor(AttachedCamera *camera, EffectHeader *anchor) {
     camera->anchor = anchor;
-    return func_80077E94(camera);
+    return cameraRebuildViewMatrix(camera);
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_camera.h"
@@ -328,24 +328,24 @@ void cameraSetEyeOffset(AttachedCamera *camera, Vec3f *offset) {
     camera->previousOffset = camera->eyeOffset;
     camera->eyeOffset = offset;
     camera->blend = 0;
-    func_80077E94(camera);
+    cameraRebuildViewMatrix(camera);
 }
 
 void cameraSetEyeOffsetBlended(AttachedCamera *camera, Vec3f *offset) {
     camera->previousOffset = camera->eyeOffset;
     camera->eyeOffset = offset;
     camera->blend = 64;
-    func_80077E94(camera);
+    cameraRebuildViewMatrix(camera);
 }
 
 #include <ultra64.h>
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void cameraSetTargetOffset(Unknown800786B0 *record, s32 value) { record->value10 = value; record->value14 = 0; func_80077E94(record); }
+void cameraSetTargetOffset(Unknown800786B0 *record, s32 value) { record->value10 = value; record->value14 = 0; cameraRebuildViewMatrix(record); }
 void cameraSetAnchorMode(AttachedCamera *camera, s32 mode) {
     camera->anchorArg = mode;
-    func_80077E94(camera);
+    cameraRebuildViewMatrix(camera);
 }
 void planePointFromBasis(Unknown800786F4Raw2 *arg0, Unknown800786F4Raw1 *arg1, f32 arg2, f32 arg3, Unknown800786F4Raw0 *arg4) {
     (arg4->value00) = (f32) ((arg1->value00) + (arg2 * (arg0->value48)) + (arg3 * (arg0->value4C)));
@@ -391,7 +391,7 @@ typedef struct CameraEffect {
 void *cameraEffectCreate(f32 x, f32 z, s16 angle, s8 mode, u8 index) {
     CameraEffect *effect;
 
-    effect = func_8008AE18(1, 7, 0x24);
+    effect = effectSlotFree(1, 7, 0x24);
     if (effect == NULL) {
         return NULL;
     }
@@ -414,11 +414,11 @@ void *cameraEffectCreate(f32 x, f32 z, s16 angle, s8 mode, u8 index) {
 #include "game/effect_drawing.h"
 void *controllerReadMirrored(u8);
 s32 pointInsideBounds(f32, f32);
-void *func_800A4374(PlayerRecord *, s32);
+void *squadSetModesFromVisibility(PlayerRecord *, s32);
 f32 angleSin(u32);
 f32 angleCos(u32);
 
-void func_800788EC(QueryObject *arg0, s32 *arg1) {
+void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
     struct {
         f32 sp18;
         f32 sp1C;
@@ -472,7 +472,7 @@ void func_800788EC(QueryObject *arg0, s32 *arg1) {
             if (gameGetCurrentState()->unk0 == 2U) {
                 var_s0 = squadFindActiveUnit(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))));
             } else {
-                var_s0 = func_800A4374(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))), 2);
+                var_s0 = squadSetModesFromVisibility(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))), 2);
             }
             if (var_s0 == NULL) {
                 goto block_15;
@@ -484,14 +484,14 @@ block_15:
             if (gameGetCurrentState()->unk0 == 2U) {
                 var_s0 = squadFindActiveUnit(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))));
             } else {
-                var_s0 = func_800A4374(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))), 0);
+                var_s0 = squadSetModesFromVisibility(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))), 0);
             }
             if (var_s0 != NULL) {
 block_20:
                 if ((temp_v0->locked == 0) && !((*(u16 *)((u8 *)(var_s0) + 0x14)) & 4)) {
                     (*(f32 *)((u8 *)(var_s0) + 0x3FC)) = (f32) (*(f32 *)((u8 *)(var_s0) + 0x400));
                 }
-                func_800A4E40(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))), (*(s32 *)((u8 *)(var_s0) + 0x504)));
+                cameraAttachEffect(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))), (*(s32 *)((u8 *)(var_s0) + 0x504)));
                 *arg1 = 2;
                 return;
             }
@@ -559,7 +559,7 @@ block_35:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800788EC);
+INCLUDE_ASM("span_1000", queryObjectUpdateByKind);
 #endif
 void cameraApplyAnchorTarget(Unknown80078CF8 *record, s32 unused, Unknown80078CF8Part1 *source, void *target)
 {

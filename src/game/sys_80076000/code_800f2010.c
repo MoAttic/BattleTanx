@@ -71,7 +71,7 @@ void effectWallSyncBox(EffectKind17 *effect, void *sender, s32 *index)
     box = D_803B8254[*index].box;
     effect->x = box.values[1];
     effect->z = box.values[2];
-    func_801074AC(effect->motion, box.values[1], box.values[2], box.values[8]);
+    spatialSampleMotionAt(effect->motion, box.values[1], box.values[2], box.values[8]);
     spatialRecordSetBounds(&D_803B8254[effect->motion], box.values[3] * D_80074E00, box.values[4] * D_80074E00,
         box.values[5] * D_80074E00, box.values[6] * D_80074E00);
 }
@@ -146,7 +146,7 @@ void effectWallHandleEvent(EffectKind17 *effect, void *sender, u32 event, s32 *i
     box = D_803B8254[*index].box;
     effect->x = box.values[1];
     effect->z = box.values[2];
-    func_801074AC(effect->motion, box.values[1], box.values[2], box.values[8]);
+    spatialSampleMotionAt(effect->motion, box.values[1], box.values[2], box.values[8]);
     spatialRecordSetBounds(&D_803B8254[effect->motion], box.values[3] * D_80074E04, box.values[4] * D_80074E04,
         box.values[5] * D_80074E04, box.values[6] * D_80074E04);
         break;
@@ -180,7 +180,7 @@ void effectSpawnKind18(EffectHeader *owner, Vec3f *position, u16 angle)
 #ifdef NON_MATCHING
 #include "game/effect_drawing.h"
 
-void func_800F26B4(QueryObject *arg0) {
+void effectKind18Draw(QueryObject *arg0) {
     struct {
         f32 sp28;
         f32 sp2C;
@@ -292,7 +292,7 @@ void func_800F26B4(QueryObject *arg0) {
     (*(s32 *)((u8 *)(arg0) + 0x24)) = var_v0;
 }
 #else
-INCLUDE_ASM("span_1000", func_800F26B4);
+INCLUDE_ASM("span_1000", effectKind18Draw);
 #endif
 INCLUDE_ASM("span_1000", func_800F29EC);
 
@@ -354,7 +354,7 @@ typedef struct BouncingEffect {
 s32 soundStopSlot(s32);
 #include "game/world_data.h"
 
-void func_800F2AE4(BouncingEffect *effect, s32 *state) {
+void effectKind0EUpdate(BouncingEffect *effect, s32 *state) {
     struct {
         s32 owner;
         f32 position[3], normal[2];
@@ -406,7 +406,7 @@ void func_800F2AE4(BouncingEffect *effect, s32 *state) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800F2AE4);
+INCLUDE_ASM("span_1000", effectKind0EUpdate);
 #endif
 void effectDrawRotatedModel(void *arg0) {
     f32 point[2];

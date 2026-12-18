@@ -7,7 +7,7 @@
 void playerIndexTablesInit(void);
 
 /* code_800a30a8 */
-void func_800A31C0(void *arg0, void *arg1);
-s32 func_800A3DE0(s16 *arg0);
+void playerInitCameraView(void *arg0, void *arg1);
+s32 playerUpdateCameraControl(s16 *arg0);
 
 #endif

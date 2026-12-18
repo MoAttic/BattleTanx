@@ -329,7 +329,7 @@ u16 meshPathSearchRun(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
     void *temp_v0_8;
     void *var_s2;
 
-    func_800DEE8C(D_80135830, 0, arg2, 0, arg3, &D_auto_80328458);
+    meshPathSearchExpand(D_80135830, 0, arg2, 0, arg3, &D_auto_80328458);
     temp_s2 = D_80135830;
     temp_a0 = (*(u16 *)((u8 *)(temp_s2) + 0x11954));
     temp_s0 = &temp_s2->value00[temp_a0];
@@ -492,7 +492,7 @@ typedef struct PathEdge {
 } PathEdge;
 
 
-s32 func_800E004C(u16 id, f32 *point, s32 checkFirst, s32 checkSecond, u16 *first, u16 *second) {
+s32 meshPathFindCrossingEdge(u16 id, f32 *point, s32 checkFirst, s32 checkSecond, u16 *first, u16 *second) {
     PathEdge edges[3];
     MeshCorner *cell = (MeshCorner *)meshTrianglesForCell(id);
     f32 a = D_80074414;
@@ -543,13 +543,13 @@ s32 func_800E004C(u16 id, f32 *point, s32 checkFirst, s32 checkSecond, u16 *firs
     return found;
 }
 
-s32 func_800E031C(U16HistoryQueue *queue, f32 *start, f32 *target) {
-    u16 cell = func_800DE3EC(queue, start);
+s32 meshPathBuildStraightRoute(U16HistoryQueue *queue, f32 *start, f32 *target) {
+    u16 cell = meshPathHistoryRebuild(queue, start);
     u16 first, second, i;
 
     historyTruncate(queue, 0);
     for (i = 0; i < 3; i++) {
-        if (!func_800E004C(cell, target, 0, 1, &first, &second)) {
+        if (!meshPathFindCrossingEdge(cell, target, 0, 1, &first, &second)) {
             return 0;
         }
         historyQueuePush(queue, second);
@@ -560,8 +560,8 @@ s32 func_800E031C(U16HistoryQueue *queue, f32 *start, f32 *target) {
 #else
 INCLUDE_ASM("span_1000", meshPathBuildFromParents);
 INCLUDE_ASM("span_1000", meshPathSearchRun);
-INCLUDE_ASM("span_1000", func_800E004C);
-INCLUDE_ASM("span_1000", func_800E031C);
+INCLUDE_ASM("span_1000", meshPathFindCrossingEdge);
+INCLUDE_ASM("span_1000", meshPathBuildStraightRoute);
 #endif
 
 #include "game/sys_80076000.h"
@@ -650,7 +650,7 @@ typedef struct Record800E0870A {
     u16 value02;
 } Record800E0870A;
 
-s32 func_800E0870(void *point) {
+s32 meshCountOpenTrianglesNearPoint(void *point) {
     s32 temp_s0;
     s32 temp_s3;
     s32 temp_v0;
@@ -686,7 +686,7 @@ loop_1:
 #else
 INCLUDE_ASM("span_1000", meshFindNearestCell);
 INCLUDE_ASM("span_1000", meshCellFirstBlockedEdge);
-INCLUDE_ASM("span_1000", func_800E0870);
+INCLUDE_ASM("span_1000", meshCountOpenTrianglesNearPoint);
 #endif
 
 #include "game/ai_commands.h"

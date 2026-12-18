@@ -82,14 +82,14 @@ extern u64 D_801B4AC8;
 
 extern u8 D_802DF344[];
 
-extern void func_800A6E30(EffectKind15 *node, u8 player);
+extern void effectNodeRelease(EffectKind15 *node, u8 player);
 
 #include "shared/bt_gfx.h"
 #include "span_1000/code_800e9538.h"
 extern s32 screenCallbackTablesInit(void);
 extern s32 controllerFirstConnectedIndex(void);
 extern s32 controllerPakProbe(s32);
-extern s32 func_800A95C0(s32, void *, s32 *);
+extern s32 pakGetFileStateLocked(s32, void *, s32 *);
 
 extern volatile s32 D_802E17D0;
 
@@ -141,7 +141,7 @@ extern s32 aiOpClearSelectionFlag(struct ResetState *context);
 
 extern s8 D_8032900F;
 
-s32 func_800E7168(struct ResetState *context, s32 action);
+s32 aiOpSpawnModeEffect(struct ResetState *context, s32 action);
 
 extern s32 aiOpClearSelection(struct ResetState *);
 
@@ -470,7 +470,7 @@ extern s8 D_80327D2D;
 
 extern s8 D_80327C10;
 
-void func_800E9E5C(struct ResetState *context);
+void aiScorePlayerOptions(struct ResetState *context);
 
 extern s32 D_801C9188;
 extern u8 *D_801C918C;
@@ -480,7 +480,7 @@ struct Rule;
 s32 aiSelectRuleAction(void *, struct Rule *);
 extern s32 D_80136774;
 
-s32 func_800E6D58();
+s32 aiScoreRuleAgainstPairing();
 extern s32 D_80135DDC;
 
 extern s32 D_80135DB4;
@@ -532,7 +532,7 @@ typedef struct Obj80137A3C {
 
 void unitAwardKill(struct CombatUnit *unit);
 
-void func_80099D90();
+void unitAwardKillPoints();
 
 void aiUnitRunPathStep(struct CombatUnit *unit);
 
@@ -706,8 +706,8 @@ extern u8 D_B0596EA0[];
 extern u8 D_B05A1110[];
 void creditsScreenLoadImage(void);
 
-extern f32 func_8011BE10(f32);
-extern f32 func_801113A0(f32);
+extern f32 sinf(f32);
+extern f32 cosf(f32);
 extern f32 D_80126700;
 void matrixFromEulerRadians(f32 m[4][4], f32 *angles);
 
@@ -745,7 +745,7 @@ extern void *D_801322D0[];
 extern u16 D_801322F0;
 extern void *D_801322F4[];
 
-extern void func_800F195C(f32 *origin, f32 *position, s32 arg2, s32 arg3, u8 byte0, u8 byte1, u8 byte2);
+extern void effectKind23Spawn(f32 *origin, f32 *position, s32 arg2, s32 arg3, u8 byte0, u8 byte1, u8 byte2);
 extern f32 D_80074DE0;
 extern f32 D_80074DE4;
 void effectSpawnSparkBurst(f32 *origin, u8 byte0, u8 byte1, u8 byte2);
@@ -772,7 +772,7 @@ void cartProbeMemorySize(void);
 
 s32 cartWriteViaCommand(s32 port, u32 source, u32 length);
 
-extern void func_800824E4(Scene *level, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 index);
+extern void sceneAddModelPartDrawItem(Scene *level, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 index);
 void sceneSpawnForMaskedPlayers(Scene *level, s32 arg1, void *arg2, s32 arg3, s32 arg4, u8 mask);
 
 extern s32 D_802DF580[];
@@ -870,7 +870,7 @@ extern void menuValuesReset800B9C80(void);
 extern void menuValuesReset800BD1F0(void);
 extern void menuValuesReset800C0880(void);
 extern void value80327E50Clear(void);
-extern s32 func_8007B590(s32 mode);
+extern s32 gameStartStageFromMode(s32 mode);
 extern s8 D_801B4AE0;
 extern s32 D_80327B4C;
 s32 gameRunStateUntilResolved(s32 state);
@@ -1032,7 +1032,7 @@ void frameSetOverlayEnvColor(u8 color[4]);
 extern void textDrawNumberDigits(void **displayList, s64 value);
 void menuDrawValueWhite46(s32 value);
 
-s32 func_80093F3C(void *);
+s32 effectKind04ReleaseByOwner(void *);
 void sequenceEffectAdvanceStepFlagged(SequenceEffect *effect);
 
 extern f32 D_800730B0;
@@ -1047,12 +1047,12 @@ extern f32 D_800730CC;
 void matrixRotateYByAngle(f32 src[4][4], f32 dst[4][4], u16 angle);
 
 extern s32 D_801C9178;
-extern int func_800A5EB0(s32);
+extern int playerBuildPerspectiveMatrices(s32);
 extern void playerDepthTablesReset(void);
 extern s32 sceneCollectUniqueIds(s32 *, s32);
-extern void func_80095768(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 func_800962B4(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_800827AC(Scene *, s32, void *, void *, s32, s32, s32, s32);
+extern void depthSamplesClipRectWrite(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 depthSamplesClipRectTestFlipped(s32, s32, s32, s32, s32, s32, s32, s32);
+extern void sceneAddBillboardPartDrawItem(Scene *, s32, void *, void *, s32, s32, s32, s32);
 
 extern f32 D_800730D0;
 
@@ -1093,7 +1093,7 @@ extern f32 D_80074434;
 extern f32 D_80074438;
 
 extern void sceneDrawRectEdgesForView(s32 x0, s32 z0, s32 x1, s32 z1, s32 arg4, s32 arg5, s32 key);
-extern s32 func_80095F30(s32 x0, s32 z0, s32 x1, s32 z1, s32 mode, s32 view);
+extern s32 depthSamplesClipRectTest(s32 x0, s32 z0, s32 x1, s32 z1, s32 mode, s32 view);
 
 extern s32 D_80125710;
 
@@ -1213,7 +1213,7 @@ void screenLoadImage6(void);
 extern void effectSpawnKind26(Unknown800ED8C0 *position, s32 variant);
 extern void effectSpawnSpinBurst(f32 *position, s32 arg1);
 extern void effectBroadcastRadius(void *sender, PointZX *center, f32 radius, f32 damage, u8 owner);
-void func_80085C68(s32, f32, f32, f32);
+void soundPlayEffectByNearestPlayerDistance(s32, f32, f32, f32);
 s32 pickupEffectSpawn(struct PolygonPoint *, s32, s32, s32);
 s32 effectSpawnShot(u32, f32 *, u16, s8, s32, u8);
 struct PlayerRecord;
@@ -1221,7 +1221,7 @@ void playerSetTwoLineMessage(struct PlayerRecord *, char *, char *, f32);
 void playerAddScoreById(u16, s32);
 void playerAdjustTeamCounter(u16, s32);
 s32 playerSumValues22And208(void);
-void func_800A6FC0(EffectKind15 *, f32, f32, s32);
+void effectNodeCancel(EffectKind15 *, f32, f32, s32);
 struct CombatUnit;
 void unitStopAndIdle(struct CombatUnit *);
 extern s32 soundSetVolumeByNearestPlayer(s32 soundId, f32 x, f32 z);
@@ -1351,8 +1351,8 @@ extern s32 D_803276D8;
 extern s32 D_80327C20;
 s32 legalScreenRun(void);
 
-extern void func_800C8210(void);
-extern void func_800C83D4(f32);
+extern void screenLoad03Assets(void);
+extern void screenDraw03Menu(f32);
 extern u8 menuSelectionHandleInput(void);
 extern f32 D_80073700;
 extern f32 D_80073704;
@@ -1366,7 +1366,7 @@ extern f32 D_80073570;
 extern s32 D_80327E40;
 s32 creditsScreenRun(void);
 
-extern void func_800DAE30(s32 index);
+extern void screenDraw09Menu(s32 index);
 s32 screenRunLoop(void);
 
 extern u8 D_801529D8;
@@ -1465,10 +1465,10 @@ struct PolygonPoint *meshVertexById(u32 id);
 
 void meshLoadQuadVertices(u16 *indices, struct PolygonPoint *out);
 
-extern void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target);
+extern void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target);
 void unitComputeDriveSteering(CombatUnit *unit, DriveCommand *out, void *target);
 
-extern void func_800E56B0(void *pairing);
+extern void aiPairingEvaluate(void *pairing);
 extern UnitPairing D_8033AAE8[];
 extern u16 D_8033B448;
 void aiResetUnitPairings(s32 arg0, s32 arg1);
@@ -1479,20 +1479,20 @@ extern const char D_80072DE8[];
 extern const char D_80072E08[];
 extern const char D_80072E14[];
 
-void func_8009EDD0(void *unit);
+void unitSpawnDebrisByType(void *unit);
 void viewConeSet(ViewCone *, f32, f32, f32, f32, f32, s32);
-extern s32 func_800983E0(CombatUnit *unit, s32 amount, s32 entityId, s32 arg3);
+extern s32 unitTakeDamage(CombatUnit *unit, s32 amount, s32 entityId, s32 arg3);
 
-extern int func_80077E94(void *camera);
+extern int cameraRebuildViewMatrix(void *camera);
 
 extern s16 D_802D5A5A;
 extern s16 D_802D5A76;
 extern s16 D_802D5A8E;
 extern s16 D_802D5AC0;
 
-extern void func_800905D8(s32 sound, f32 *position, s32, s32, s32, s32, s32);
-extern void func_800A06F8(ShotEffect *, s32, s32, PositionReport *);
-extern void func_800A0930(ShotEffect *, s32, s32, s32);
+extern void effectSpawnModelDebrisAt(s32 sound, f32 *position, s32, s32, s32, s32, s32);
+extern void effectDetonateByKind(ShotEffect *, s32, s32, PositionReport *);
+extern void effectDetonateSpawnDebris(ShotEffect *, s32, s32, s32);
 
 extern char D_80072DFC[];
 
@@ -1506,14 +1506,14 @@ extern void effectGateHandleHitB(EffectKind21 *effect, void *sender, void *input
 
 extern void modeFlagsClear(s32 index, s32 flags);
 
-extern void func_800E5FA8(CombatUnit *unit, void *command, f32 *point, s32 *flags, f32 *a, f32 *b);
+extern void aiUnitSelectGoal(CombatUnit *unit, void *command, f32 *point, s32 *flags, f32 *a, f32 *b);
 
 extern f32 D_80074848;
 extern f32 D_8007484C;
 
 extern s32 integerSqrt(u32 value);
 
-extern void func_801074AC(s32 motion, s32 x, s32 z, u16 value);
+extern void spatialSampleMotionAt(s32 motion, s32 x, s32 z, u16 value);
 extern void spatialRecordSetBounds(QueryRecord *record, s32 minZ, s32 maxZ, s32 minX, s32 maxX);
 extern f32 D_80074E00;
 

@@ -14,7 +14,7 @@ void timerReset8033B628(void);
 s32 angleFromRadiansShifted(f32 radians);
 
 /* code_800f45c8 */
-void func_800F4794(s32 arg0);
+void hudDrawRotatingOverlay(s32 arg0);
 
 /* code_8010527c */
 void creditsDrawScroll(void **gfxp);

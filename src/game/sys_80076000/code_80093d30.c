@@ -17,7 +17,7 @@ void values80125D40Clear(void) {
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 #include "span_1000/code_8008f4ec.h"
-void func_80093D50(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
+void effectKind04Spawn(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
     struct {
         s32 sp10;
         s32 sp14;
@@ -81,7 +81,7 @@ void func_80093D50(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_80093D50);
+INCLUDE_ASM("span_1000", effectKind04Spawn);
 #endif
 #include "span_1000/code_800a6864.h"
 #include "game/sys_80076000.h"
@@ -107,7 +107,7 @@ void noopStub80093F34(void) {
 }
 
 #ifdef NON_MATCHING
-s32 func_80093F3C(void *arg0) {
+s32 effectKind04ReleaseByOwner(void *arg0) {
     s16 var_v0;
     s32 temp_v0;
     s32 var_s0;
@@ -154,6 +154,6 @@ loop_7:
     return (s32) var_v0;
 }
 #else
-INCLUDE_ASM("span_1000", func_80093F3C);
+INCLUDE_ASM("span_1000", effectKind04ReleaseByOwner);
 #endif
 INCLUDE_DATA("span_1000", D_8009405C);

@@ -267,7 +267,7 @@ typedef struct SceneModelRef {
     u8 reserved04[8];
 } SceneModelRef;
 
-void func_8009201C(Unknown80091D6C *effect, s32 *result) {
+void effectKind09Update(Unknown80091D6C *effect, s32 *result) {
     Scene *scene;
     SceneObject *object;
     SceneModelRef *refs;
@@ -288,9 +288,9 @@ void func_8009201C(Unknown80091D6C *effect, s32 *result) {
         position[2] = object->z;
         model = models->first + (models->count >= 3 ? 2 : 0);
         if (effect->value0C & 8) {
-            func_80090428(model, position, 0, object->heading, 0, effect->value1E, object->flags & 15);
+            effectSpawnModelDebris(model, position, 0, object->heading, 0, effect->value1E, object->flags & 15);
         } else {
-            func_800905D8(model, position, 0, object->heading, 0, object->flags & 15, 0);
+            effectSpawnModelDebrisAt(model, position, 0, object->heading, 0, object->flags & 15, 0);
         }
         object->flags &= 15;
         spatialRecordRemove(effect->value14);
@@ -339,7 +339,7 @@ void func_8009201C(Unknown80091D6C *effect, s32 *result) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_8009201C);
+INCLUDE_ASM("span_1000", effectKind09Update);
 #endif
 
 #include <ultra64.h>
@@ -395,12 +395,12 @@ void objectQueryRunCallbacks(QueryObject *object) {
 }
 
 #ifdef NON_MATCHING
-s32 func_80085470(Scene *, void *, s32);
+s32 objectComputeBoundingCorners(Scene *, void *, s32);
 s32 effectSpawnKind10(s16, s32, s32, s16, s32, s32, s32, s32, s32);
 s32 meshDisableKind(u8);
 #include "game/contact_data.h"
 
-void func_80092734(QueryObject *arg0, s32 *arg1) {
+void effectKind05Update(QueryObject *arg0, s32 *arg1) {
     struct {
         s32 sp28;
         f32 sp2C;
@@ -704,7 +704,7 @@ block_66:
             temp_s2_4 = temp_v0_14->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
             (*(s16 *)((u8 *)(temp_s2_4) + 0x54)) = (s16) ((*(u16 *)((u8 *)((temp_v0_14->reserved56C + ((*(s16 *)((u8 *)(temp_s2_4) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE]);
             if ((u8) arg0->prefix[0xC] & 2) {
-                func_80085470(temp_v0_14, temp_s2_4, arg0->index);
+                objectComputeBoundingCorners(temp_v0_14, temp_s2_4, arg0->index);
             }
         }
 block_71:
@@ -765,7 +765,7 @@ void sequenceDamageHandleEvent(void *target, EffectContact *sender, void *data, 
         effectMoveToFreeList(effect);
         effect->sequence.flags |= 0x80;
         *result = 0;
-        func_80093F3C(effect);
+        effectKind04ReleaseByOwner(effect);
         effect->remaining = (effect->sequence.flags & 0x20) ? 1 : 17;
         if (effect->sequence.step == effect->sequence.stepCount - 2 &&
             object->kind >= 11 && object->kind <= 14) {
@@ -783,7 +783,7 @@ void sequenceDamageHandleEvent(void *target, EffectContact *sender, void *data, 
     *result = 0;
 }
 #else
-INCLUDE_ASM("span_1000", func_80092734);
+INCLUDE_ASM("span_1000", effectKind05Update);
 INCLUDE_ASM("span_1000", sequenceDamageHandleEvent);
 #endif
 void effectReportNodePosition(void *arg0, s32 unused1, s32 unused2, void *arg3) {
@@ -802,7 +802,7 @@ void sequenceEffectAdvanceStepFlagged(SequenceEffect *effect)
 {
     if (effect->step < effect->stepCount - 1) {
         effectMoveToFreeList(effect);
-        func_80093F3C(effect);
+        effectKind04ReleaseByOwner(effect);
         effect->flags |= 0x10;
     }
 }
@@ -811,7 +811,7 @@ void sequenceEffectAdvanceStep(SequenceEffect *effect)
 {
     if (effect->step < effect->stepCount - 1) {
         effectMoveToFreeList(effect);
-        func_80093F3C(effect);
+        effectKind04ReleaseByOwner(effect);
     }
 }
 void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *arg3, void *arg4) {
@@ -834,7 +834,7 @@ void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *ar
     case 3:
         if (effect->step < effect->stepCount - 1) {
             effectMoveToFreeList(arg0);
-            func_80093F3C(arg0);
+            effectKind04ReleaseByOwner(arg0);
             effect->flags |= 0x10;
             return;
         }
@@ -842,7 +842,7 @@ void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *ar
     case 7:
         if (effect->step < effect->stepCount - 1) {
             effectMoveToFreeList(arg0);
-            func_80093F3C(arg0);
+            effectKind04ReleaseByOwner(arg0);
         }
         break;
     }
@@ -924,7 +924,7 @@ void effectReportNodePositionUnlessFlag(void *arg0, s32 unused1, s32 unused2, vo
     }
 }
 #ifdef NON_MATCHING
-void func_800937BC(void *arg0, s32 unused1, void *arg2) {
+void sequenceContactMarkNearA(void *arg0, s32 unused1, void *arg2) {
     f32 temp_f12;
     f32 temp_f2;
     f32 temp_f2_2;
@@ -974,7 +974,7 @@ void func_800937BC(void *arg0, s32 unused1, void *arg2) {
     }
 }
 
-void func_8009390C(void *arg0, s32 unused1, void *arg2) {
+void sequenceContactMarkNearB(void *arg0, s32 unused1, void *arg2) {
     f32 temp_f12;
     f32 temp_f2;
     f32 temp_f2_2;
@@ -1033,16 +1033,16 @@ void sequenceContactDispatch(SequenceContact *contact, EffectContact *sender, u3
         effectReportNodePositionUnlessFlag(contact, 0, 0, result);
         break;
     case 3:
-        func_800937BC(contact, 0, data);
+        sequenceContactMarkNearA(contact, 0, data);
         break;
     case 7:
-        func_8009390C(contact, 0, data);
+        sequenceContactMarkNearB(contact, 0, data);
         break;
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800937BC);
-INCLUDE_ASM("span_1000", func_8009390C);
+INCLUDE_ASM("span_1000", sequenceContactMarkNearA);
+INCLUDE_ASM("span_1000", sequenceContactMarkNearB);
 INCLUDE_ASM("span_1000", sequenceContactDispatch);
 #endif
 INCLUDE_DATA("span_1000", D_80093D2C);

@@ -114,16 +114,16 @@ s32 meshPointInCell(struct PolygonPoint *point, u16 id) {
 }
 
 #ifdef NON_MATCHING
-s16 func_800DE3EC(U16HistoryQueue *queue, struct PolygonPoint *point) {
+s16 meshPathHistoryRebuild(U16HistoryQueue *queue, struct PolygonPoint *point) {
     historyTruncate(queue, 0);
     historyQueuePush(queue, (u16)D_80135838 * 3);
-    func_800DE664(queue, &D_80328450, point, 0, 1);
+    meshPathStepCell(queue, &D_80328450, point, 0, 1);
     return historyPeekLast(queue) / 3;
 }
 
 s32 meshCornerNeighbor(u16);
 
-s32 func_800DE664(void *arg0, struct PolygonPoint *arg1, struct PolygonPoint *arg2, s32 arg3, s32 arg4) {
+s32 meshPathStepCell(void *arg0, struct PolygonPoint *arg1, struct PolygonPoint *arg2, s32 arg3, s32 arg4) {
     s32 sp10[3];
     struct {
         struct PolygonPoint * sp20;
@@ -202,7 +202,7 @@ s32 func_800DE664(void *arg0, struct PolygonPoint *arg1, struct PolygonPoint *ar
             var_s1 = var_s3 == 0;
         }
         if (var_s1 == 0) {
-            var_s5 = func_800DE3EC(arg0, arg1);
+            var_s5 = meshPathHistoryRebuild(arg0, arg1);
             if (var_s1 < (u16) (*(u16 *)((u8 *)(arg0) + 8))) {
                 (*(u16 *)((u8 *)(arg0) + 8)) = 0U;
                 (*(s8 *)((u8 *)(arg0) + 0xE)) = 1;
@@ -294,8 +294,8 @@ loop_34:
     return (s32) local.sp36;
 }
 #else
-INCLUDE_ASM("span_1000", func_800DE3EC);
-INCLUDE_ASM("span_1000", func_800DE664);
+INCLUDE_ASM("span_1000", meshPathHistoryRebuild);
+INCLUDE_ASM("span_1000", meshPathStepCell);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_ai_team.h"
@@ -347,7 +347,7 @@ void aiClearVisibleSlots(u8 *slots, CombatUnit *skip, AiGroup *group) {
 }
 
 #ifdef NON_MATCHING
-void func_800DED28(s32 arg0, s32 arg1, void *arg2) {
+void meshPathScoreUnitsNearCell(s32 arg0, s32 arg1, void *arg2) {
     CombatUnit *temp_v0;
     f32 temp_f0;
     f32 temp_f20;
@@ -390,7 +390,7 @@ void func_800DED28(s32 arg0, s32 arg1, void *arg2) {
 
 #include "game/navigation_data.h"
 
-void func_800DEE8C(void *arg0, s32 unused1, void *arg2, s32 unused3, void *arg4, s32 arg5) {
+void meshPathSearchExpand(void *arg0, s32 unused1, void *arg2, s32 unused3, void *arg4, s32 arg5) {
     U16HistoryQueue queue;
     u16 entries[248];
     AiTeam *temp_v0;
@@ -421,9 +421,9 @@ void func_800DEE8C(void *arg0, s32 unused1, void *arg2, s32 unused3, void *arg4,
     (*(f32 *)((u8 *)(arg0) + 0x11944)) = (f32) (*(f32 *)((u8 *)(arg4) + 0x24));
     (*(void **)((u8 *)(arg0) + 0x11948)) = (void *) (arg4 + 0x134);
     (*(f32 *)((u8 *)(arg0) + 0x11940)) = (f32) (*(f32 *)((u8 *)(arg4) + 0x2C));
-    (*(s16 *)((u8 *)(arg0) + 0x11954)) = func_800DE3EC(&queue, arg2);
+    (*(s16 *)((u8 *)(arg0) + 0x11954)) = meshPathHistoryRebuild(&queue, arg2);
     if ((*(u8 *)((u8 *)(arg4) + 0x35A)) != 0) {
-        (*(s16 *)((u8 *)(arg4) + 0x346)) = func_800DE3EC(&queue, arg0 + 0x11940);
+        (*(s16 *)((u8 *)(arg4) + 0x346)) = meshPathHistoryRebuild(&queue, arg0 + 0x11940);
     }
     (*(s16 *)((u8 *)(arg0) + 0x11958)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x1194C)) = arg5;
@@ -478,6 +478,6 @@ void func_800DEE8C(void *arg0, s32 unused1, void *arg2, s32 unused3, void *arg4,
     (*(void **)((u8 *)(arg0) + 0x1195C)) = arg4;
 }
 #else
-INCLUDE_ASM("span_1000", func_800DED28);
-INCLUDE_ASM("span_1000", func_800DEE8C);
+INCLUDE_ASM("span_1000", meshPathScoreUnitsNearCell);
+INCLUDE_ASM("span_1000", meshPathSearchExpand);
 #endif

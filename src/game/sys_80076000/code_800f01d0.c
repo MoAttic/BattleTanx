@@ -57,7 +57,7 @@ void effectDrawGateKind21(EffectKind21 *effect) {
 }
 
 #ifdef NON_MATCHING
-void func_800F03B4(void *arg0, s32 *arg1) {
+void effectKind21Update(void *arg0, s32 *arg1) {
     struct {
         f32 sp20;
         s32 sp24;
@@ -84,9 +84,9 @@ void func_800F03B4(void *arg0, s32 *arg1) {
         local.sp20 = temp_f0;
         local.sp28 = (*(f32 *)((u8 *)(temp_s1) + 0x48));
         if ((*(u8 *)((u8 *)(arg0) + 0xC)) & 8) {
-            func_80090428((*(s16 *)((u8 *)(arg0) + 0x2E)), &local.sp20, 0, (*(u16 *)((u8 *)(arg0) + 0x18)), 0, (s32) (*(u16 *)((u8 *)(arg0) + 0x34)), (*(u8 *)((u8 *)(temp_s1) + 0)) & 0xF);
+            effectSpawnModelDebris((*(s16 *)((u8 *)(arg0) + 0x2E)), &local.sp20, 0, (*(u16 *)((u8 *)(arg0) + 0x18)), 0, (s32) (*(u16 *)((u8 *)(arg0) + 0x34)), (*(u8 *)((u8 *)(temp_s1) + 0)) & 0xF);
         } else {
-            func_800905D8((s32) (*(s16 *)((u8 *)(arg0) + 0x2E)), &local.sp20, 0, (s32) (*(u16 *)((u8 *)(arg0) + 0x18)), 0, (*(u8 *)((u8 *)(temp_s1) + 0)) & 0xF, 0);
+            effectSpawnModelDebrisAt((s32) (*(s16 *)((u8 *)(arg0) + 0x2E)), &local.sp20, 0, (s32) (*(u16 *)((u8 *)(arg0) + 0x18)), 0, (*(u8 *)((u8 *)(temp_s1) + 0)) & 0xF, 0);
         }
         (*(u8 *)((u8 *)(temp_s1) + 0)) = (u8) ((*(u8 *)((u8 *)(temp_s1) + 0)) & 0xF);
         spatialRecordRemove((*(s32 *)((u8 *)(arg0) + 0x1C)));
@@ -124,7 +124,7 @@ block_13:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800F03B4);
+INCLUDE_ASM("span_1000", effectKind21Update);
 #endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"

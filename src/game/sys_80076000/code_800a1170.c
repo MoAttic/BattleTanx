@@ -37,7 +37,7 @@ typedef struct Record800A1170C {
     f32 value2C;
 } Record800A1170C;
 
-void func_800A1170(void *arg0) {
+void effectKind1BFindIdleTarget(void *arg0) {
     Record800A1170B *arg0Record = arg0;
     f32 temp_f0;
     f32 temp_f2;
@@ -90,7 +90,7 @@ void func_800A1170(void *arg0) {
     arg0Record->value2E = var_s6;
 }
 #else
-INCLUDE_ASM("span_1000", func_800A1170);
+INCLUDE_ASM("span_1000", effectKind1BFindIdleTarget);
 #endif
 
 #include "shared/bt_common_types_d507c48987bb.h"
@@ -171,7 +171,7 @@ s32 effectSpawnKind1B(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from
     effect->value33 = variant;
     effect->value30 = -1;
     base->remaining = D_auto_80126010[sizeIndex];
-    func_800A1170(base);
+    effectKind1BFindIdleTarget(base);
     size = D_80126038[sizeIndex];
     low = size * D_auto_80072C8C;
     high = size * D_auto_80072C90;
@@ -186,7 +186,7 @@ s32 effectSpawnKind1B(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from
 #include "game/effect_tables.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 
-void func_800A16C0(void *arg0, s32 *arg1) {
+void effectKind1BUpdate(void *arg0, s32 *arg1) {
     struct {
         QueryResult * sp28;
         u8 reserved2C[60];
@@ -333,7 +333,7 @@ void func_800A16C0(void *arg0, s32 *arg1) {
                 (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) & 0xF6);
                 (*(u8 *)((u8 *)(arg0) + 0x30)) = 0xFFU;
                 (*(u16 *)((u8 *)(arg0) + 0x2C)) = (u16) D_auto_80126010[(*(s32 *)((u8 *)(arg0) + 0x14))];
-                func_800A1170(arg0);
+                effectKind1BFindIdleTarget(arg0);
                 temp_f2_3 = (s32) (temp_f26 * D_auto_80072C98);
                 (*(s32 *)((u8 *)(arg0) + 0x24)) = spatialRecordInsert(arg0, (s32) (*(f32 *)((u8 *)(arg0) + 0x20)), (s32) (*(f32 *)((u8 *)(arg0) + 0x1C)), temp_f2_3, temp_f2, temp_f2_3, temp_f2, 0xD6, 0);
             }
@@ -361,7 +361,7 @@ void func_800A16C0(void *arg0, s32 *arg1) {
             return;
         }
         if (!(randomNext() & 0xF)) {
-            func_800A1170(arg0);
+            effectKind1BFindIdleTarget(arg0);
         }
         temp_v0_2 = (*(u8 *)((u8 *)(arg0) + 0x31));
         if (temp_v0_2 != 0) {
@@ -566,7 +566,7 @@ block_98:
                                 local.sp68.values[8] = angleCos(var_s3) * (f32) *temp_s1;
                                 switch ((*(s32 *)((u8 *)(temp_a0_4) + 0))) {
                                 case 3:
-                                    func_800F0FD8(&local.sp68, var_s3, (*(u8 *)((u8 *)(arg0) + 0x13)), 0x12, (s32) (*(s16 *)((u8 *)(&temp_s7->unitIds[temp_s4]) + 0x338)), 5, (s32) arg0, 0);
+                                    effectKind0CSpawn(&local.sp68, var_s3, (*(u8 *)((u8 *)(arg0) + 0x13)), 0x12, (s32) (*(s16 *)((u8 *)(&temp_s7->unitIds[temp_s4]) + 0x338)), 5, (s32) arg0, 0);
                                     var_a0_3 = 9;
 block_111:
                                     soundSetVolumeByNearestPlayer(var_a0_3, (*(f32 *)&local.sp68), (*(f32 *)&local.sp68.values[4]));
@@ -715,7 +715,7 @@ block_151:
                         local.spD0 = angleCos(temp_s2_2) * (f32) *temp_s1_3;
                         switch ((*(s32 *)((u8 *)(temp_a0_6) + 0))) {
                         case 3:
-                            func_800F0FD8(&local.spC0, temp_s2_2, (*(u8 *)((u8 *)(arg0) + 0x13)), 0x12, (s32) (*(s16 *)((u8 *)(&temp_s7->unitIds[temp_s4]) + 0x338)), 5, (s32) arg0, 0);
+                            effectKind0CSpawn(&local.spC0, temp_s2_2, (*(u8 *)((u8 *)(arg0) + 0x13)), 0x12, (s32) (*(s16 *)((u8 *)(&temp_s7->unitIds[temp_s4]) + 0x338)), 5, (s32) arg0, 0);
                             soundSetVolumeByNearestPlayer(9, (*(f32 *)&local.spC0), local.spC0.z);
                             var_v0_12 = randomNext();
                             var_v1_9 = *(s32 *)((u8 *)&D_auto_80126048 + temp_s6);
@@ -760,7 +760,7 @@ block_172:
 
 #include "game/contact_data.h"
 
-void func_800A27D0(void *arg0, void *arg1, void *arg2, s32 *arg3) {
+void effectKind1BReportByKind(void *arg0, void *arg1, void *arg2, s32 *arg3) {
     s32 velocity[3];
     f32 point[3];
     PlayerRecord *temp_v0_3;
@@ -841,8 +841,8 @@ block_21:
 }
 #else
 INCLUDE_ASM("span_1000", effectSpawnKind1B);
-INCLUDE_ASM("span_1000", func_800A16C0);
-INCLUDE_ASM("span_1000", func_800A27D0);
+INCLUDE_ASM("span_1000", effectKind1BUpdate);
+INCLUDE_ASM("span_1000", effectKind1BReportByKind);
 #endif
 void objectReportValues(Unknown800A2A28 *object, s32 arg1, s32 arg2, Unknown800A2A28Part1 *report)
 {
@@ -872,7 +872,7 @@ static void effectPlayImpact(EffectKind1B *effect, f32 dx, f32 dz) {
     position[0] = effect->point.x;
     position[1] = 0.0f;
     position[2] = effect->point.z;
-    func_80090428(D_auto_802D5A30[D_80125FB0[effect->value14]], position, 0,
+    effectSpawnModelDebris(D_auto_802D5A30[D_80125FB0[effect->value14]], position, 0,
                   effect->value18, 0, angle, playerGetRecord(effect->value12)->soundClass);
 }
 
@@ -952,7 +952,7 @@ void effectKind1BExplode(EffectKind1B *effect) {
 void effectKind1BReport(EffectKind1B *arg0, s32 arg1, u32 arg2, s32 arg3, PositionReport *arg4) {
     switch (arg2) {                                 /* irregular */
     case 0:
-        func_800A27D0(arg0, arg1, arg3, arg4);
+        effectKind1BReportByKind(arg0, arg1, arg3, arg4);
         return;
     case 2:
         arg4->valid = 1;

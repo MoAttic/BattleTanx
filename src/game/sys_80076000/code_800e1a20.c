@@ -57,7 +57,7 @@ NavigationItem *unitFindNearestItemKind3(CombatUnit *unit) {
         if (item && item->header.kind == 3 && !item->state && !item->disabled) {
             current = pointDistanceApprox(point, &item->point.z);
             if (!(distance <= current)) {
-                cell = func_800DE3EC(&buffer.header, &item->point);
+                cell = meshPathHistoryRebuild(&buffer.header, &item->point);
                 if (cell && !(u8)byteAnd(meshCellEnabled(cell), 3)) {
                     best = item;
                     distance = current;
@@ -125,7 +125,7 @@ typedef struct Record800E1D40C {
     u8 value16;
 } Record800E1D40C;
 
-f32 func_800E1D40(void *arg0, void *arg1, f32 *arg2) {
+f32 aiPathHistoryTrimByDistance(void *arg0, void *arg1, f32 *arg2) {
     Record800E1D40A *arg0Record = arg0;
     Record800E1D40B *arg1Record = arg1;
     f32 *temp_s1;
@@ -189,7 +189,7 @@ block_16:
     return 0.0f;
 }
 #else
-INCLUDE_ASM("span_1000", func_800E1D40);
+INCLUDE_ASM("span_1000", aiPathHistoryTrimByDistance);
 #endif
 
 #include <ultra64.h>
@@ -316,7 +316,7 @@ f32 gameGetTickSeconds(void) {
 #ifdef NON_MATCHING
 #include "game/navigation_data.h"
 
-void func_800E21E4(CombatUnit *unit, DriveCommand *out, void *target) {
+void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target) {
     struct {
         f32 start[2];
         u32 object;
@@ -491,7 +491,7 @@ block_50:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800E21E4);
+INCLUDE_ASM("span_1000", aiProbeObstacleRays);
 #endif
 #include "shared/audio_callbacks.h"
 #include "shared/bt_span_1000_code_800e21e4.h"

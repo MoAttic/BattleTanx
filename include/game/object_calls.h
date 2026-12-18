@@ -7,7 +7,7 @@
 void stringBuffer802D5BA0Clear(void);
 
 /* code_80093d30 */
-void func_80093D50(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4);
+void effectKind04Spawn(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4);
 
 /* code_80096834 */
 int controllerButtonsAllHeld(s32 arg0);
@@ -19,17 +19,17 @@ void playerAdvanceSlot474(void *arg0);
 void markerSlotsClear(void);
 
 /* code_800a42c4 */
-void *func_800A4374(s16 *arg0, s32 arg1);
+void *squadSetModesFromVisibility(s16 *arg0, s32 arg1);
 s32 unitResolveTargetRoute(void *arg0);
 
 /* code_800a4d34 */
-void func_800A4F44(void *arg0);
-void func_800A5050(void *arg0);
-s32 func_800A5348(s16 *units);
-s32 func_800A5784(s16 *arg0);
+void cameraAttachEffectOnce(void *arg0);
+void cameraUpdateEffectMode(void *arg0);
+s32 playerCameraCycleTarget(s16 *units);
+s32 playerCameraFindTarget(s16 *arg0);
 
 /* code_800a5ff0 */
-void func_800A5FF0(void *arg0);
+void gameInitPlayersFromState(void *arg0);
 
 /* code_800a6798 */
 s32 teamFindWinner(void);

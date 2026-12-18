@@ -90,7 +90,7 @@ s32 rowSectionForIndex(s32 row, s32 count1, s32 count2, s32 count3, s32 count4, 
 #ifdef NON_MATCHING
 #include "game/score_display.h"
 
-void func_800D20E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11) {
+void hudDrawLevelResults(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11) {
     struct {
         s32 sp20;
         s32 sp24;
@@ -129,8 +129,8 @@ void func_800D20E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 
     temp_fp = rowSectionForIndex(arg0, arg6, arg7, arg5, arg8, &local.sp20, &local.sp24);
     textSetColor(0xFA, 0x1E, 0x1E, 0xFF);
-    func_80102050(0x1C, 0x17, 1, 1);
-    func_8010316C();
+    hudDrawStatusPanelTitled(0x1C, 0x17, 1, 1);
+    hudDrawStatusPanelDetails();
     value803B75ACSet(8);
     textSetColor(0xFF, 0, 0, 0xFF);
     gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
@@ -340,7 +340,7 @@ block_53:
             var_a0 = var_s0;
         }
 block_54:
-        func_800D1BA0(var_a0);
+        hudSetupResultsRenderState(var_a0);
         break;
     case 7:
         temp_s0_2 = arg1 + arg5;
@@ -483,7 +483,7 @@ block_54:
     }
 }
 #else
-INCLUDE_ASM("span_1000", func_800D20E4);
+INCLUDE_ASM("span_1000", hudDrawLevelResults);
 #endif
 #include "shared/bt_menu_render.h"
 #include "shared/bt_records.h"
@@ -535,8 +535,8 @@ void menuDrawTitledValue(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     char line[32];
 
     textSetColor(0xFA, 0x1E, 0x1E, 0xFF);
-    func_80102050(0x1C, 0x17, 0, 1);
-    func_8010316C();
+    hudDrawStatusPanelTitled(0x1C, 0x17, 0, 1);
+    hudDrawStatusPanelDetails();
     textSetColor(0xFF, 0, 0, 0xFF);
     gfxSetTextRenderState(&D_8037A174);
     tableSelectIndex(2);

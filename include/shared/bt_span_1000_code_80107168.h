@@ -38,7 +38,7 @@ extern s32 spatialQueryBodyHit(s32 self, Unknown80107F14 *body, u16 mask, s32 *s
 
 
 
-extern int func_80109498(short arg0, short arg1, struct QueryBox * arg2);
+extern int spatialBoxToLocal(short arg0, short arg1, struct QueryBox * arg2);
 
 
 
