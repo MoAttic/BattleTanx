@@ -116,7 +116,7 @@ extern f32 D_800748F0;
 extern f32 D_80074904;
 extern f32 D_auto_80074908, D_auto_8007490C, D_auto_80074910;
 extern f32 D_80074E70, D_auto_80074E74;
-extern f32 D_80074ED4;
+extern const f32 D_80074ED4;
 extern f32 D_80074F3C;
 extern f32 D_auto_80074730;
 extern f32 D_auto_80074738;

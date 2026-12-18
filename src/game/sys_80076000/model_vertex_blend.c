@@ -923,14 +923,9 @@ void effectReportNodePositionUnlessFlag(void *arg0, s32 unused1, s32 unused2, vo
         (*(f32 *)((u8 *)(arg3) + 4)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x48));
     }
 }
-#ifdef NON_MATCHING
 void sequenceContactMarkNearA(void *arg0, s32 unused1, void *arg2) {
     f32 temp_f12;
-    f32 temp_f2;
-    f32 temp_f2_2;
     f32 temp_f4;
-    f32 var_f0;
-    f32 var_f0_2;
     s16 var_v0_2;
     s32 var_v0;
     s32 var_v1;
@@ -954,19 +949,9 @@ void sequenceContactMarkNearA(void *arg0, s32 unused1, void *arg2) {
         if ((var_v0 | var_v1) != 0) {
             (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) | 8);
             if (-temp_f4 < 0.0f) {
-                temp_f2 = (temp_f4 * temp_f4) + (temp_f12 * temp_f12);
-                var_f0 = sqrtf(temp_f2);
-                if (var_f0 != var_f0) {
-                    var_f0 = sqrtf(temp_f2);
-                }
-                var_v0_2 = -angleFromRadiansLookup(-temp_f12 / var_f0);
+                var_v0_2 = -angleFromRadiansLookup(-temp_f12 / sqrtf((temp_f4 * temp_f4) + (temp_f12 * temp_f12)));
             } else {
-                temp_f2_2 = (temp_f4 * temp_f4) + (temp_f12 * temp_f12);
-                var_f0_2 = sqrtf(temp_f2_2);
-                if (var_f0_2 != var_f0_2) {
-                    var_f0_2 = sqrtf(temp_f2_2);
-                }
-                var_v0_2 = angleFromRadiansLookup(-temp_f12 / var_f0_2);
+                var_v0_2 = angleFromRadiansLookup(-temp_f12 / sqrtf((temp_f4 * temp_f4) + (temp_f12 * temp_f12)));
             }
             (*(s16 *)((u8 *)(arg0) + 0x1E)) = var_v0_2;
         }
@@ -976,11 +961,7 @@ void sequenceContactMarkNearA(void *arg0, s32 unused1, void *arg2) {
 
 void sequenceContactMarkNearB(void *arg0, s32 unused1, void *arg2) {
     f32 temp_f12;
-    f32 temp_f2;
-    f32 temp_f2_2;
     f32 temp_f4;
-    f32 var_f0;
-    f32 var_f0_2;
     s16 var_v0_2;
     s32 var_v0;
     s32 var_v1;
@@ -1004,25 +985,16 @@ void sequenceContactMarkNearB(void *arg0, s32 unused1, void *arg2) {
         if ((var_v0 | var_v1) != 0) {
             (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) | 8);
             if (-temp_f4 < 0.0f) {
-                temp_f2 = (temp_f4 * temp_f4) + (temp_f12 * temp_f12);
-                var_f0 = sqrtf(temp_f2);
-                if (var_f0 != var_f0) {
-                    var_f0 = sqrtf(temp_f2);
-                }
-                var_v0_2 = -angleFromRadiansLookup(-temp_f12 / var_f0);
+                var_v0_2 = -angleFromRadiansLookup(-temp_f12 / sqrtf((temp_f4 * temp_f4) + (temp_f12 * temp_f12)));
             } else {
-                temp_f2_2 = (temp_f4 * temp_f4) + (temp_f12 * temp_f12);
-                var_f0_2 = sqrtf(temp_f2_2);
-                if (var_f0_2 != var_f0_2) {
-                    var_f0_2 = sqrtf(temp_f2_2);
-                }
-                var_v0_2 = angleFromRadiansLookup(-temp_f12 / var_f0_2);
+                var_v0_2 = angleFromRadiansLookup(-temp_f12 / sqrtf((temp_f4 * temp_f4) + (temp_f12 * temp_f12)));
             }
             (*(s16 *)((u8 *)(arg0) + 0x1E)) = var_v0_2;
         }
         effectMoveToFreeList(arg0);
     }
 }
+#ifdef NON_MATCHING
 
 void sequenceContactDispatch(SequenceContact *contact, EffectContact *sender, u32 event, void *data, void *result) {
     switch (event) {
@@ -1041,8 +1013,6 @@ void sequenceContactDispatch(SequenceContact *contact, EffectContact *sender, u3
     }
 }
 #else
-INCLUDE_ASM("span_1000", sequenceContactMarkNearA);
-INCLUDE_ASM("span_1000", sequenceContactMarkNearB);
 INCLUDE_ASM("span_1000", sequenceContactDispatch);
 #endif
 INCLUDE_DATA("span_1000", D_80093D2C);

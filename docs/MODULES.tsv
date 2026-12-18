@@ -85,7 +85,7 @@ rom	vram	bytes	symbol	module	body
 0x009BB4	0x80079BB4	32	audioForwardCall80079C20	src/game/sys_80076000/game_music_stop.c	C
 0x009BD4	0x80079BD4	32	gameMusicStop	src/game/sys_80076000/game_music_stop.c	C
 0x009BF4	0x80079BF4	44	musicSetVolume	src/game/sys_80076000/music_start.c	C
-0x009C20	0x80079C20	312	musicStartTrack	src/game/sys_80076000/music_start.c	draft
+0x009C20	0x80079C20	312	musicStartTrack	src/game/sys_80076000/music_start.c	C
 0x009D58	0x80079D58	68	musicStop	src/game/sys_80076000/music_stop.c	C
 0x009D9C	0x80079D9C	44	musicGetDivision	src/game/sys_80076000/audio_driver_init.c	C
 0x009DC8	0x80079DC8	308	audioInitDriver	src/game/sys_80076000/audio_driver_init.c	C
@@ -100,7 +100,7 @@ rom	vram	bytes	symbol	module	body
 0x00A5A4	0x8007A5A4	436	audioBuildFrameTask	src/game/sys_80076000/audio_frame_task.c	C
 0x00A758	0x8007A758	68	audioCheckFrameLength	src/game/sys_80076000/audio_frame_length.c	C
 0x00A79C	0x8007A79C	68	audioDriverStateInit	src/game/sys_80076000/audio_dma_state.c	C
-0x00A7E0	0x8007A7E0	392	audioDmaGetBuffer	src/game/sys_80076000/audio_dma_state.c	draft
+0x00A7E0	0x8007A7E0	392	audioDmaGetBuffer	src/game/sys_80076000/audio_dma_state.c	C
 0x00A968	0x8007A968	264	audioDmaBuffersReclaim	src/game/sys_80076000/audio_dma_reclaim.c	C
 0x00AA70	0x8007AA70	48	gameFrameRunSteps	src/game/sys_80076000/game_frame_steps.c	C
 0x00AAA0	0x8007AAA0	16	gameModeGet	src/game/sys_80076000/game_frame_steps.c	C
@@ -349,8 +349,8 @@ rom	vram	bytes	symbol	module	body
 0x02345C	0x8009345C	308	effectSequenceReport	src/game/sys_80076000/model_vertex_blend.c	C
 0x023590	0x80093590	436	sequenceContactHandleEvent	src/game/sys_80076000/model_vertex_blend.c	draft
 0x023744	0x80093744	120	effectReportNodePositionUnlessFlag	src/game/sys_80076000/model_vertex_blend.c	C
-0x0237BC	0x800937BC	336	sequenceContactMarkNearA	src/game/sys_80076000/model_vertex_blend.c	draft
-0x02390C	0x8009390C	336	sequenceContactMarkNearB	src/game/sys_80076000/model_vertex_blend.c	draft
+0x0237BC	0x800937BC	336	sequenceContactMarkNearA	src/game/sys_80076000/model_vertex_blend.c	C
+0x02390C	0x8009390C	336	sequenceContactMarkNearB	src/game/sys_80076000/model_vertex_blend.c	C
 0x023A5C	0x80093A5C	720	sequenceContactDispatch	src/game/sys_80076000/model_vertex_blend.c	draft
 0x023D30	0x80093D30	32	values80125D40Clear	src/game/sys_80076000/effect_child_release.c	C
 0x023D50	0x80093D50	424	effectKind04Spawn	src/game/sys_80076000/effect_child_release.c	draft
@@ -1309,7 +1309,7 @@ rom	vram	bytes	symbol	module	body
 0x083014	0x800F3014	180	effectSpawnKind20	src/game/sys_80076000/effect_wall.c	C
 0x0830C8	0x800F30C8	364	effectUpdateColorFade	src/game/sys_80076000/effect_wall.c	C
 0x083234	0x800F3234	272	videoInterpolateFadeColor	src/game/sys_80076000/effect_wall.c	C
-0x083344	0x800F3344	332	effectSpawnKind0F	src/game/sys_80076000/effect_wall.c	draft
+0x083344	0x800F3344	332	effectSpawnKind0F	src/game/sys_80076000/effect_wall.c	C
 0x083490	0x800F3490	736	effectUpdateGrenade	src/game/sys_80076000/effect_grenade.c	C
 0x083770	0x800F3770	272	effectDrawGrenade	src/game/sys_80076000/effect_grenade.c	C
 0x083880	0x800F3880	116	randomFloatScaled	src/game/sys_80076000/random_float.c	C
@@ -1331,7 +1331,7 @@ rom	vram	bytes	symbol	module	body
 0x084F60	0x800F4F60	456	arithDecompressBlock	src/game/sys_80076000/demo_camera_arith.c	draft
 0x085128	0x800F5128	80	randomFillState	src/game/sys_80076000/arith_decode.c	C
 0x085178	0x800F5178	236	compressInitModel	src/game/sys_80076000/arith_decode.c	C
-0x085264	0x800F5264	340	arithRescaleFrequencies	src/game/sys_80076000/arith_decode.c	draft
+0x085264	0x800F5264	340	arithRescaleFrequencies	src/game/sys_80076000/arith_decode.c	C
 0x0853B8	0x800F53B8	600	arithDecodeSymbol	src/game/sys_80076000/arith_decode.c	C
 0x085610	0x800F5610	576	arithDecodePosition	src/game/sys_80076000/arith_decode.c	C
 0x085850	0x800F5850	80	tableSearch8035DC00	src/game/sys_80076000/arith_decode.c	C
@@ -1396,7 +1396,7 @@ rom	vram	bytes	symbol	module	body
 0x097704	0x80107704	8	noopStub80107704	src/game/sys_80076000/spatial_grid.c	C
 0x09770C	0x8010770C	72	recordCallIfValid	src/game/sys_80076000/spatial_grid.c	C
 0x097754	0x80107754	704	spatialRecordGetCorners	src/game/sys_80076000/spatial_grid.c	C
-0x097A14	0x80107A14	304	spatialQueryBox	src/game/sys_80076000/spatial_grid.c	draft
+0x097A14	0x80107A14	304	spatialQueryBox	src/game/sys_80076000/spatial_grid.c	C
 0x097B44	0x80107B44	976	spatialBodyCollidesAny	src/game/sys_80076000/spatial_grid.c	draft
 0x097F14	0x80107F14	808	spatialQueryBodyHit	src/game/sys_80076000/spatial_grid.c	C
 0x09823C	0x8010823C	764	spatialCollectInRadius	src/game/sys_80076000/spatial_grid.c	draft

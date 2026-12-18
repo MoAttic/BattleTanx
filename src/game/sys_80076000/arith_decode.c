@@ -50,86 +50,37 @@ void compressInitModel(void) {
         D_8035E0F0[i - 1] = D_8035E0F0[i] + 10000 / (i + 200);
 }
 
-#ifdef NON_MATCHING
 #include <ultra64.h>
 #include "span_1000/code_800f45c8.h"
 #include "game/frame_state.h"
 
 void arithRescaleFrequencies(s32 arg0) {
-    s32 *temp_a0;
-    s32 *temp_a3;
-    s32 *temp_v0_2;
-    s32 *temp_v1;
-    s32 *temp_v1_2;
-    s32 *var_a0_2;
-    s32 *var_a1;
-    s32 *var_a1_2;
-    s32 *var_v1_2;
-    s32 temp_a0_2;
-    s32 temp_a1;
-    s32 var_a0;
-    s32 var_a2;
-    s32 var_a2_2;
-    s32 var_a2_3;
-    s32 var_v0;
-    u32 *var_v1;
-    u32 temp_v0;
+    int i, c, ch_i, ch_sym;
+    int sym = arg0;
 
-    if ((u32) *D_8035DC00 >= 0x7FFFU) {
-        var_a0 = 0;
-        var_a2 = 0x13A;
-        var_v1 = &D_8035DBF8;
-        var_a1 = &D_8035DC00[0x13A];
-        do {
-            *var_a1 = var_a0;
-            var_a1 -= 4;
-            var_a2 -= 1;
-            temp_v0 = (u32) (*var_v1 + 1) >> 1;
-            var_a0 += temp_v0;
-            *var_v1 = temp_v0;
-            var_v1 -= 4;
-        } while (var_a2 > 0);
-        *D_8035DC00 = var_a0;
+    if ((unsigned)D_8035DC00[0] >= 0x7FFF) {
+        c = 0;
+        for (i = 314; i > 0; i--) {
+            D_8035DC00[i] = c;
+            c += (D_8035D710[i] = ((unsigned)D_8035D710[i] + 1) >> 1);
+        }
+        D_8035DC00[0] = c;
     }
-    var_a2_2 = arg0;
-    temp_a3 = &D_8035D710[var_a2_2];
-    temp_a0 = &(D_8035D710 - 4)[var_a2_2];
-    var_v0 = var_a2_2 < arg0;
-    if (*temp_a3 == *temp_a0) {
-        var_a1_2 = temp_a0;
-        var_a0_2 = temp_a3;
-        do {
-            var_a1_2 -= 4;
-            var_a0_2 -= 4;
-            var_a2_2 -= 1;
-        } while (*var_a0_2 == *var_a1_2);
-        var_v0 = var_a2_2 < arg0;
+    for (i = sym; D_8035D710[i] == D_8035D710[i - 1]; i--) {
     }
-    if (var_v0 != 0) {
-        temp_v1 = &D_8035D220[var_a2_2];
-        temp_a1 = *temp_v1;
-        temp_v0_2 = &D_8035D220[arg0];
-        temp_a0_2 = *temp_v0_2;
-        *temp_v1 = temp_a0_2;
-        *temp_v0_2 = temp_a1;
-        D_8035CD30[temp_a1] = arg0;
-        D_8035CD30[temp_a0_2] = var_a2_2;
+    if (i < sym) {
+        ch_i = D_8035D220[i];
+        ch_sym = D_8035D220[sym];
+        D_8035D220[i] = ch_sym;
+        D_8035D220[sym] = ch_i;
+        D_8035CD30[ch_i] = sym;
+        D_8035CD30[ch_sym] = i;
     }
-    temp_v1_2 = &D_8035D710[var_a2_2];
-    var_a2_3 = var_a2_2 - 1;
-    *temp_v1_2 += 1;
-    if (var_a2_3 >= 0) {
-        var_v1_2 = &D_8035DC00[var_a2_3];
-        do {
-            var_a2_3 -= 1;
-            *var_v1_2 += 1;
-            var_v1_2 -= 4;
-        } while (var_a2_3 >= 0);
+    D_8035D710[i]++;
+    while (--i >= 0) {
+        D_8035DC00[i]++;
     }
 }
-#else
-INCLUDE_ASM("span_1000", arithRescaleFrequencies);
-#endif
 #include "game/mapped_data.h"
 void arithRescaleFrequencies(s32 symbol);
 int tableSearch8035DC00(u32 value);

@@ -582,7 +582,6 @@ void videoInterpolateFadeColor(Unknown800F3234 *fade) {
                   (u8)(fade->value0E + ((fade->value11 - fade->value0E) * elapsed) / duration));
 }
 
-#ifdef NON_MATCHING
 typedef struct Record800F3344A {
     u8 reserved00[0xC];
     f32 value0C;
@@ -604,38 +603,33 @@ typedef struct Record800F3344B {
     f32 value08;
 } Record800F3344B;
 
-s32 effectSpawnKind0F(void *arg0, s32 arg1, s8 arg2, s32 arg3) {
+s32 effectSpawnKind0F(void *arg0, u16 arg1, s8 arg2, s32 arg3) {
     Record800F3344B *arg0Record = arg0;
     f32 temp_f20;
     f32 temp_f20_2;
-    f32 temp_f22;
     f32 temp_f24;
     f32 temp_f26;
     u32 temp_s0;
     Record800F3344A *temp_v0;
 
     temp_v0 = effectAllocate(1U, 0xF, 0x30);
-    temp_s0 = arg1 & 0xFFFF;
-    if (temp_v0 != NULL) {
-        temp_f26 = D_80074ED4;
-        temp_v0->value28 = arg2;
-        temp_f20 = angleSin(temp_s0);
-        temp_f24 = 3e+01f;
-        temp_f22 = 0.8f;
-        temp_v0->value18 = (f32) (temp_f20 * temp_f24 * (randomFloatScaled(temp_f26) + temp_f22));
-        temp_v0->value1C = (f32) ((randomFloatScaled(0.2f) + 0.9f) * 1e+01f);
-        temp_f20_2 = angleCos(temp_s0);
-        temp_v0->value20 = (f32) (temp_f20_2 * temp_f24 * (randomFloatScaled(temp_f26) + temp_f22));
-        temp_v0->value0C = (f32) arg0Record->value00;
-        temp_v0->value10 = (f32) arg0Record->value04;
-        temp_v0->value26 = 0;
-        temp_v0->value24 = 0x50;
-        temp_v0->value2C = arg3;
-        temp_v0->value14 = (f32) arg0Record->value08;
-        return 0;
+    if (temp_v0 == NULL) {
+        return -1;
     }
-    return -1;
+    temp_s0 = arg1;
+    temp_f26 = D_80074ED4;
+    temp_v0->value28 = arg2;
+    temp_f20 = angleSin(temp_s0);
+    temp_f24 = ((const f32 *)&D_80074ED4)[1];
+    temp_v0->value18 = temp_f20 * temp_f24 * (randomFloatScaled(temp_f26) + ((const f32 *)&D_80074ED4)[2]);
+    temp_v0->value1C = (randomFloatScaled(((const f32 *)&D_80074ED4)[3]) + ((const f32 *)&D_80074ED4)[4]) * ((const f32 *)&D_80074ED4)[5];
+    temp_f20_2 = angleCos(temp_s0);
+    temp_v0->value20 = temp_f20_2 * temp_f24 * (randomFloatScaled(temp_f26) + ((const f32 *)&D_80074ED4)[2]);
+    temp_v0->value0C = arg0Record->value00;
+    temp_v0->value10 = arg0Record->value04;
+    temp_v0->value14 = arg0Record->value08;
+    temp_v0->value26 = 0;
+    temp_v0->value24 = 0x50;
+    temp_v0->value2C = arg3;
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", effectSpawnKind0F);
-#endif

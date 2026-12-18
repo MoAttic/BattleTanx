@@ -463,18 +463,17 @@ void spatialRecordGetCorners(s32 arg0, void *arg1) {
         (*(f32 *)((u8 *)(arg1) + 0x18)) = (f32) ((temp_f20 * (f32) temp_s0->body.values[4]) + (temp_f0 * (f32) temp_s0->body.values[5]) + temp_f24);
     }
 }
-#ifdef NON_MATCHING
 u8 spatialQueryBox(QueryBox *box, s32 mask, struct QueryResult **results, s32 *count) {
     f32 normal[2];
     s16 id;
-    SpatialRecord *record;
     s32 found = 0;
+    s32 m = mask;
 
-    for (id = D_803B8240; id != -1; id = record->next) {
-        record = &D_803B8248[id];
-        if ((record->mode & mask) && (u8)spatialBoxesCollide(box, &record->body, normal)) {
-            results[found++] = (struct QueryResult *)record->owner;
-            if (found == 32) {
+    for (id = D_803B8240; id != -1; id = D_803B8248[id].next) {
+        if ((D_803B8248[id].mode & m) && (u8)spatialBoxesCollide(box, &D_803B8248[id].body, normal)) {
+            *results++ = (struct QueryResult *)D_803B8248[id].owner;
+            found++;
+            if (found >= 32) {
                 break;
             }
         }
@@ -482,6 +481,7 @@ u8 spatialQueryBox(QueryBox *box, s32 mask, struct QueryResult **results, s32 *c
     *count = found;
     return found;
 }
+#ifdef NON_MATCHING
 
 typedef struct ContactResult {
     s32 owner;
@@ -550,7 +550,6 @@ u8 spatialBodyCollidesAny(s32 id, ContactResult *results, s32 *count) {
     return overlap;
 }
 #else
-INCLUDE_ASM("span_1000", spatialQueryBox);
 INCLUDE_ASM("span_1000", spatialBodyCollidesAny);
 #endif
 s32 spatialQueryBodyHit(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *owner)

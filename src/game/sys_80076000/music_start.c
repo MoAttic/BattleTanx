@@ -9,7 +9,6 @@ void musicSetVolume(s16 arg0) {
     sequenceSetVolume(D_80150350, (s32) arg0);
 }
 
-#ifdef NON_MATCHING
 #include "game/cart_boot.h"
 #include "game/mapped_data.h"
 #include "sdk/audio_filters.h"
@@ -21,17 +20,16 @@ void audioPostEventType0E(s32, s32);
 void audioPostEventType0F(u8 *);
 
 void musicStartTrack(s32 track) {
-    s32 start, length;
+    s32 length;
 
-    if (track == D_80125710) {
+    if (D_80125710 == track) {
         return;
     }
     if (D_80125710 != -1) {
         musicStop();
     }
-    start = D_80125714[track];
-    length = D_80125714[track + 1] - start;
-    cartDmaRead(start, (s32)D_auto_80150384, length);
+    length = D_80125714[track + 1] - D_80125714[track];
+    cartDmaRead(D_80125714[track], (s32)D_auto_80150384, length);
     sequenceInitMidi((SequenceCursor *)D_80150354, D_auto_80150384, length);
     sequenceMarkAtTick((SequenceCursor *)D_80150354, &D_auto_80150360, 0);
     sequenceMarkAtTick((SequenceCursor *)D_80150354, &D_auto_80150370, -1);
@@ -41,6 +39,3 @@ void musicStartTrack(s32 track) {
     audioPostEventType0F((u8 *)D_80150350);
     D_80125710 = track;
 }
-#else
-INCLUDE_ASM("span_1000", musicStartTrack);
-#endif
