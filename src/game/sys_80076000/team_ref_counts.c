@@ -231,7 +231,7 @@ struct L;
 
 
 
-int effectListCount(L *arg0) {
+inline int effectListCount(L *arg0) {
     EffectKind15 *n = arg0->head;
     int count = 0;
     while (n != 0) {
@@ -241,18 +241,10 @@ int effectListCount(L *arg0) {
     return count;
 }
 
-#ifdef NON_MATCHING
-static inline void effectPlaceNode(EffectKind15 *node, f32 x, f32 z, s32 index) {
-    PointZX *offset = &D_auto_801266D0[index];
-
-    node->value18 = spatialRecordInsert((s32)node, x + offset->x, z + offset->z, -20, 20, -20, 20, 2, 0);
-    node->point.x = x + offset->x;
-    node->point.z = z + offset->z;
-}
-
-void effectNodeRelease(EffectKind15 *node, u8 player) {
+void effectNodeRelease(EffectKind15 *node, u16 player) {
     PlayerRecord *record;
     L *station;
+    s32 n;
 
     node->state = 0;
     node->value14 = player;
@@ -263,7 +255,10 @@ void effectNodeRelease(EffectKind15 *node, u8 player) {
     }
     record = playerGetRecord(player);
     station = (L *)record->pointId;
-    effectPlaceNode(node, record->points[0].x, record->points[0].z, effectListCount(station));
+    n = effectListCount(station);
+    node->value18 = spatialRecordInsert((s32)node, record->points[0].x + D_auto_801266D0[n].x, record->points[0].z + D_auto_801266D0[n].z, -20, 20, -20, 20, 2, 0);
+    node->point.x = record->points[0].x + D_auto_801266D0[n].x;
+    node->point.z = record->points[0].z + D_auto_801266D0[n].z;
     node->next = station->head;
     station->head = node;
     refCountIncrement(record->team);
@@ -276,9 +271,6 @@ void effectNodeRelease(EffectKind15 *node, u8 player) {
     }
     node->value28 = (s32)station;
 }
-#else
-INCLUDE_ASM("span_1000", effectNodeRelease);
-#endif
 
 void effectNodeCancel(EffectKind15 *node, f32 x, f32 z, s32 index) {
     node->state = 2;

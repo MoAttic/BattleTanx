@@ -151,7 +151,6 @@ CombatUnit *squadFindActiveUnit(Unknown800A4500 *squad) {
     return 0;
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 
 typedef struct Record800A4610A {
@@ -185,65 +184,48 @@ typedef struct Record800A4610C {
 } Record800A4610C;
 
 s32 unitRouteSelectNextA(s16 *arg0) {
-    s16 *temp_s3;
-    s16 *var_v1;
-    s32 var_s1;
-    s32 var_s1_2;
-    s32 var_s4;
-    s32 var_v0;
-    Record800A4610B *temp_s0;
-    Record800A4610C *temp_v0;
+    s16 *p;
+    s16 *slot;
+    s32 i;
+    s32 cur;
+    Record800A4610B *next;
+    Record800A4610C *prev;
 
-    var_s4 = -1;
-    var_s1 = 0;
-    var_v1 = arg0;
-    do {
-        if (*var_v1 == ((Record800A4610A *)arg0)->value20) {
-            var_s4 = var_s1;
+    cur = -1;
+    for (i = 0; i < 5; i++) {
+        if (arg0[i] == ((Record800A4610A *)arg0)->value20) {
+            cur = i;
         }
-        var_s1 += 1;
-        var_v1 += 1;
-    } while (var_s1 < 5);
-    var_s1_2 = 1;
-    if (var_s4 != -1) {
-loop_6:
-        temp_s3 = (((var_s4 + var_s1_2) % 5) * 2) + arg0;
-        temp_s0 = unitGetRecord(*temp_s3);
-        var_s1_2 += 1;
-        if (temp_s0->value01 != 0) {
-            var_v0 = var_s1_2 < 5;
-            if ((temp_s0->value14 & 0x09000000) == 0x08000000) {
-                temp_v0 = unitGetRecord(((Record800A4610A *)arg0)->value20);
-                temp_v0->value03 = 0;
-                temp_v0->value14 = (u16) (temp_v0->value14 | 8);
-                unitStopSounds(temp_v0);
-                temp_s0->value03 = 1;
-                temp_s0->value14 = (s16) ((u16) temp_s0->value14 & 0x7FFF);
-                ((Record800A4610A *)arg0)->value20 = (s16) (u16) *temp_s3;
+    }
+    if (cur != -1) {
+        for (i = 1; i < 5; i++) {
+            slot = (s16 *)(((cur + i) % 5) * 2 + (s32)arg0);
+            next = unitGetRecord(*slot);
+            if (next->value01 != 0 && (next->value14 & 0x09000000) == 0x08000000) {
+                prev = unitGetRecord(((Record800A4610A *)arg0)->value20);
+                prev->value03 = 0;
+                prev->value14 = (u16)(prev->value14 | 8);
+                unitStopSounds(prev);
+                next->value03 = 1;
+                ((Record800A4610C *)next)->value14 = ((Record800A4610C *)next)->value14 & 0x7FFF;
+                ((Record800A4610A *)arg0)->value20 = (s16)(u16)*slot;
                 if (((Record800A4610A *)arg0)->value1A6 == 0) {
                     if (D_80135834 != 0) {
-                        unitSetModeFromVisibility(temp_v0, 1);
-                        unitSetModeFromVisibility(temp_s0, 0);
+                        unitSetModeFromVisibility(prev, 1);
+                        unitSetModeFromVisibility(next, 0);
                     }
-                    if ((((Record800A4610A *)arg0)->value204 == 0) && !((u16) temp_s0->value14 & 4)) {
-                        temp_s0->value3FC = (f32) temp_s0->value400;
+                    if ((((Record800A4610A *)arg0)->value204 == 0) && !(((Record800A4610C *)next)->value14 & 4)) {
+                        next->value3FC = (f32)next->value400;
                     }
-                    cameraAttachEffect(arg0, temp_s0->value504);
+                    cameraAttachEffect(arg0, next->value504);
                 }
                 return 0;
             }
-            goto block_17;
         }
-        var_v0 = var_s1_2 < 5;
-block_17:
-        if (var_v0 == 0) {
-
-            return -1;
-        }
-        goto loop_6;
     }
     return -1;
 }
+#ifdef NON_MATCHING
 
 s32 unitRouteSelectNextB(s16 *arg0) {
     s16 *temp_s3;
@@ -343,7 +325,6 @@ block_25:
     return -1;
 }
 #else
-INCLUDE_ASM("span_1000", unitRouteSelectNextA);
 INCLUDE_ASM("span_1000", unitRouteSelectNextB);
 #endif
 

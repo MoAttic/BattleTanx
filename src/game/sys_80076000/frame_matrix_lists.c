@@ -458,28 +458,36 @@ void *frameGetState(void) {
     return activeFrameLists + 0xD8;
 }
 
-#ifdef NON_MATCHING
-void frameSetBuffer(s32 slot, void *pixels) {
-    volatile FrameLists *frame = activeFrameLists;
+static __inline__ s16 frameFindPixelBufferInline(u16 *pixels) {
+    FrameLists *frame;
+    u16 *current;
+    s16 i;
 
-    switch (slot) {
-    case 0:
-        frame->displayed = frameFindPixelBuffer(pixels);
-        break;
-    case 1:
-        frame->queued = frameFindPixelBuffer(pixels);
-        break;
-    case 2:
-        frame->rendering = frameFindPixelBuffer(pixels);
-        break;
-    case 3:
-        frame->available = frameFindPixelBuffer(pixels);
-        break;
+    if (pixels == NULL) {
+        return -1;
+    }
+    frame = activeFrameLists;
+    current = frame->pixels;
+    for (i = 0; i < 3; i++) {
+        if (current == pixels) {
+            break;
+        }
+        current += ((FrameLists *)activeFrameLists)->stride;
+    }
+    return i;
+}
+
+void frameSetBuffer(s32 slot, void *pixels) {
+    if (slot == 0) {
+        ((FrameLists *)activeFrameLists)->displayed = frameFindPixelBufferInline(pixels);
+    } else if (slot == 1) {
+        ((FrameLists *)activeFrameLists)->queued = frameFindPixelBufferInline(pixels);
+    } else if (slot == 2) {
+        ((FrameLists *)activeFrameLists)->rendering = frameFindPixelBufferInline(pixels);
+    } else if (slot == 3) {
+        ((FrameLists *)activeFrameLists)->available = frameFindPixelBufferInline(pixels);
     }
 }
-#else
-INCLUDE_ASM("span_1000", frameSetBuffer);
-#endif
 
 void *frameGetBuffer(s32 slot) {
     FrameLists *frame;
@@ -1194,60 +1202,45 @@ void viewportFillColor(u8 red, u8 green, u8 blue, u8 alpha, s32 viewport)
     D_801257F5 = (D_801257F5 + 1) & 7;
 }
 
-#ifdef NON_MATCHING
 void frameDrawSceneLayers(void) {
-    s32 var_a1;
-    s32 var_a2;
-    s32 var_a3;
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_v0;
-    u8 temp_a3;
-    void *temp_v1;
+    s32 i;
+    s32 off;
+    u32 next;
+    s32 r, g, b, a;
+    u8 mode;
 
     effectDrawAllLists();
     frameBuildViewMatrices();
     frameStoreCameraMatrices();
     frameDrawLayer4();
     hudDrawAll();
-    var_s1 = 0;
     if (D_801257F3 != 0) {
-        D_801B6C00 = (D_801257F5 << 0xA) + D_801B4C00;
-        var_a1 = 0x22;
-        if (D_801257F4 != 0) {
-            var_a2 = 0x13;
-            var_a3 = 0xFC;
-            var_v0 = 0x72;
+        r = D_801257F0;
+        g = D_801257F1;
+        b = D_801257F2;
+        a = D_801257F3;
+        mode = D_801257F4;
+        D_801B6C00 = (void *)(D_801B4C00 + (D_801257F5 << 10));
+        if (mode) {
+            gfxAppendFilledRect(&D_801B6C00, 0x22, 0x13, 0xFC, 0x72, r, g, b, a);
         } else {
-            var_a1 = 0;
-            var_a2 = 0;
-            var_a3 = 0x140;
-            var_v0 = 0xF0;
+            gfxAppendFilledRect(&D_801B6C00, 0, 0, 0x140, 0xF0, r, g, b, a);
         }
-        gfxAppendFilledRect(&D_801B6C00, var_a1, var_a2, var_a3, var_v0, (s32) D_801257F0, (s32) D_801257F1, (s32) D_801257F2, (s32) D_801257F3);
-        temp_v1 = D_801B6C00;
-        D_801B6C00 = temp_v1 + 8;
-        (*(s32 *)((u8 *)(temp_v1) + 0)) = 0xB8000000;
-        (*(s32 *)((u8 *)(temp_v1) + 4)) = 0;
-        frameCallList2((D_801257F5 << 0xA) + D_801B4C00);
-        D_801257F5 = (D_801257F5 + 1) & 7;
-        var_s1 = 0;
+        gSPEndDisplayList(D_801B6C00++);
+        frameCallList2((s32)(D_801B4C00 + (D_801257F5 << 10)));
+        next = (D_801257F5 + 1) & 7;
+        D_801257F5 = next;
     }
-    var_s0 = 0;
-loop_6:
-    if (var_s1 < gameModeGet()) {
-        temp_a3 = D_801257E3[var_s0];
-        if (temp_a3 != 0) {
-            viewportFillColor(D_801257E0[var_s0], D_801257E1[var_s0], D_801257E2[var_s0], temp_a3, var_s1);
+    i = 0;
+    off = 0;
+    while (i < gameModeGet()) {
+        if (D_801257E3[off] != 0) {
+            viewportFillColor(D_801257E0[off], D_801257E1[off], D_801257E2[off], D_801257E3[off], i);
         }
-        var_s0 += 4;
-        var_s1 += 1;
-        goto loop_6;
+        off += 4;
+        i++;
     }
 }
-#else
-INCLUDE_ASM("span_1000", frameDrawSceneLayers);
-#endif
 #include "game/sys_80076000.h"
 #include "shared/audio_callbacks.h"
 #include "shared/bt_span_1000_code_8008011c.h"
@@ -1410,7 +1403,7 @@ INCLUDE_ASM("span_1000", billboardGroupAddItem);
 #include "game/sys_80076000.h"
 #include "span_1000/code_8007eba0.h"
 #include "span_1000/code_800a27d0.h"
-void drawLayerRenderGroups(s32 layer, ViewMatrix *views, u16 *perspNorms)
+inline void drawLayerRenderGroups(s32 layer, ViewMatrix *views, u16 *perspNorms)
 {
     s32 lastPlayer;
     u32 lastMatrix;
@@ -1951,15 +1944,13 @@ s32 frameBuildViewMatrices(void) {
     return temp_v0;
 }
 
-s32 frameDrawLayer4(void) {
-    drawLayerRenderGroups(4, D_auto_801C8F40, D_801C9050);
-    return 0;
-}
 #else
 INCLUDE_ASM("span_1000", billboardGroupsRender);
 INCLUDE_ASM("span_1000", frameBuildViewMatrices);
-INCLUDE_ASM("span_1000", frameDrawLayer4);
 #endif
+s32 frameDrawLayer4(void) {
+    drawLayerRenderGroups(4, D_auto_801C8F40, D_801C9050);
+}
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
 #include "span_1000/code_8007eba0.h"

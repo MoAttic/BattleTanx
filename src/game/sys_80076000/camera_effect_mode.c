@@ -9,7 +9,6 @@
 
 void entityResetValueF0SetAnchor(Unknown800A4D34 *entity, s32 value) { entity->valueF0 = 0; cameraSetAnchor(entity->value48, value); }
 
-#ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
@@ -20,6 +19,27 @@ void entityResetValueF0SetAnchor(Unknown800A4D34 *entity, s32 value) { entity->v
 #include "shared/bt_camera.h"
 #include "shared/bt_player.h"
 #include "shared/bt_span_1000_code_8007a470.h"
+
+typedef struct Record800A4F44A {
+    u8 reserved00[0x44];
+    u16 value44;
+    u8 reserved46[0xA6];
+    void *valueEC;
+    u8 valueF0;
+} Record800A4F44A;
+
+typedef struct Record800A4F44B {
+    u8 reserved00[0x8];
+    s32 value08;
+    void *value0C;
+} Record800A4F44B;
+
+typedef struct Record800A4F44C {
+    u8 reserved00[0x18];
+    s32 value18;
+} Record800A4F44C;
+
+#ifdef NON_MATCHING
 
 typedef struct Record800A4D58A {
     u8 reserved00[0x44];
@@ -113,24 +133,10 @@ void cameraAttachEffect(void *arg0, EffectHeader *arg1) {
     }
 }
 
-typedef struct Record800A4F44A {
-    u8 reserved00[0x44];
-    u16 value44;
-    u8 reserved46[0xA6];
-    void *valueEC;
-    u8 valueF0;
-} Record800A4F44A;
-
-typedef struct Record800A4F44B {
-    u8 reserved00[0x8];
-    s32 value08;
-    void *value0C;
-} Record800A4F44B;
-
-typedef struct Record800A4F44C {
-    u8 reserved00[0x18];
-    s32 value18;
-} Record800A4F44C;
+#else
+INCLUDE_ASM("span_1000", cameraApplyModeFromRecord);
+INCLUDE_ASM("span_1000", cameraAttachEffect);
+#endif
 
 void cameraAttachEffectOnce(void *arg0) {
     Record800A4F44A *arg0Record = arg0;
@@ -151,13 +157,13 @@ void cameraAttachEffectOnce(void *arg0) {
         case 0:
             temp_s2 = temp_v0->value0C;
             if (arg0Record->value44 == 1) {
+                var_v0 = gameModeGet();
                 var_v1 = &D_80126140;
-                var_v0 = gameModeGet() < 3;
             } else {
+                var_v0 = gameModeGet();
                 var_v1 = &D_80126128;
-                var_v0 = gameModeGet() < 3;
             }
-            if (var_v0 == 0) {
+            if (!(var_v0 < 3)) {
                 var_v1 += 3;
             }
             cameraSetEyeOffset(temp_s1, *(s32 *)((u8 *)var_v1 + temp_s2->value18 * 4));
@@ -171,6 +177,7 @@ void cameraAttachEffectOnce(void *arg0) {
     }
 }
 
+#ifdef NON_MATCHING
 void cameraUpdateEffectMode(void *arg0) {
     s32 *var_v1;
     f32 temp_f2;
@@ -233,9 +240,6 @@ void cameraUpdateEffectMode(void *arg0) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", cameraApplyModeFromRecord);
-INCLUDE_ASM("span_1000", cameraAttachEffect);
-INCLUDE_ASM("span_1000", cameraAttachEffectOnce);
 INCLUDE_ASM("span_1000", cameraUpdateEffectMode);
 #endif
 

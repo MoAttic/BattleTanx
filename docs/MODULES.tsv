@@ -175,14 +175,14 @@ rom	vram	bytes	symbol	module	body
 0x00F030	0x8007F030	16	frameListsOffsetD8Get	src/game/sys_80076000/frame_matrix_lists.c	C
 0x00F040	0x8007F040	32	frameFlipLists	src/game/sys_80076000/frame_matrix_lists.c	C
 0x00F060	0x8007F060	16	frameGetState	src/game/sys_80076000/frame_matrix_lists.c	C
-0x00F070	0x8007F070	404	frameSetBuffer	src/game/sys_80076000/frame_matrix_lists.c	draft
+0x00F070	0x8007F070	404	frameSetBuffer	src/game/sys_80076000/frame_matrix_lists.c	C
 0x00F204	0x8007F204	152	frameGetBuffer	src/game/sys_80076000/frame_matrix_lists.c	C
 0x00F29C	0x8007F29C	4	func_8007F29C	src/game/sys_80076000/frame_matrix_lists.c	fragment
 0x00F2A0	0x8007F2A0	3272	gameUpdateByScreenState	src/game/sys_80076000/frame_matrix_lists.c	draft
 0x00FF68	0x8007FF68	180	sceneRenderFrame	src/game/sys_80076000/frame_matrix_lists.c	C
 0x01001C	0x8008001C	256	frameFillScreen	src/game/sys_80076000/frame_matrix_lists.c	C
 0x01011C	0x8008011C	648	viewportFillColor	src/game/sys_80076000/frame_matrix_lists.c	C
-0x0103A4	0x800803A4	424	frameDrawSceneLayers	src/game/sys_80076000/frame_matrix_lists.c	draft
+0x0103A4	0x800803A4	424	frameDrawSceneLayers	src/game/sys_80076000/frame_matrix_lists.c	C
 0x01054C	0x8008054C	52	colorSet801257F0	src/game/sys_80076000/frame_matrix_lists.c	C
 0x010580	0x80080580	64	colorTableSetRgba	src/game/sys_80076000/frame_matrix_lists.c	C
 0x0105C0	0x800805C0	16	bufferD801B6C20Get	src/game/sys_80076000/frame_matrix_lists.c	C
@@ -194,7 +194,7 @@ rom	vram	bytes	symbol	module	body
 0x010AA8	0x80080AA8	440	drawLayerRenderGroups	src/game/sys_80076000/frame_matrix_lists.c	C
 0x010C60	0x80080C60	652	billboardGroupsRender	src/game/sys_80076000/frame_matrix_lists.c	draft
 0x010EEC	0x80080EEC	2204	frameBuildViewMatrices	src/game/sys_80076000/frame_matrix_lists.c	draft
-0x011788	0x80081788	428	frameDrawLayer4	src/game/sys_80076000/frame_matrix_lists.c	draft
+0x011788	0x80081788	428	frameDrawLayer4	src/game/sys_80076000/frame_matrix_lists.c	C
 0x011934	0x80081934	252	frameStoreCameraMatrices	src/game/sys_80076000/frame_matrix_lists.c	C
 0x011A30	0x80081A30	16	value80125854Get	src/game/sys_80076000/frame_matrix_lists.c	C
 0x011A40	0x80081A40	16	value80125854Set	src/game/sys_80076000/frame_matrix_lists.c	C
@@ -353,7 +353,7 @@ rom	vram	bytes	symbol	module	body
 0x02390C	0x8009390C	336	sequenceContactMarkNearB	src/game/sys_80076000/model_vertex_blend.c	C
 0x023A5C	0x80093A5C	720	sequenceContactDispatch	src/game/sys_80076000/model_vertex_blend.c	draft
 0x023D30	0x80093D30	32	values80125D40Clear	src/game/sys_80076000/effect_child_release.c	C
-0x023D50	0x80093D50	424	effectKind04Spawn	src/game/sys_80076000/effect_child_release.c	draft
+0x023D50	0x80093D50	424	effectKind04Spawn	src/game/sys_80076000/effect_child_release.c	C
 0x023EF8	0x80093EF8	60	effectReleaseChild	src/game/sys_80076000/effect_child_release.c	C
 0x023F34	0x80093F34	8	noopStub80093F34	src/game/sys_80076000/effect_child_release.c	C
 0x023F3C	0x80093F3C	288	effectKind04ReleaseByOwner	src/game/sys_80076000/effect_child_release.c	C
@@ -468,7 +468,7 @@ rom	vram	bytes	symbol	module	body
 0x034368	0x800A4368	12	callbackControlSetFF	src/game/sys_80076000/squad_routes.c	C
 0x034374	0x800A4374	396	squadSetModesFromVisibility	src/game/sys_80076000/squad_routes.c	draft
 0x034500	0x800A4500	272	squadFindActiveUnit	src/game/sys_80076000/squad_routes.c	C
-0x034610	0x800A4610	412	unitRouteSelectNextA	src/game/sys_80076000/squad_routes.c	draft
+0x034610	0x800A4610	412	unitRouteSelectNextA	src/game/sys_80076000/squad_routes.c	C
 0x0347AC	0x800A47AC	596	unitRouteSelectNextB	src/game/sys_80076000/squad_routes.c	draft
 0x034A00	0x800A4A00	100	unitResolveTargetRoute	src/game/sys_80076000/squad_routes.c	C
 0x034A64	0x800A4A64	200	playerAddPoint	src/game/sys_80076000/squad_routes.c	C
@@ -478,7 +478,7 @@ rom	vram	bytes	symbol	module	body
 0x034D34	0x800A4D34	36	entityResetValueF0SetAnchor	src/game/sys_80076000/camera_effect_mode.c	C
 0x034D58	0x800A4D58	232	cameraApplyModeFromRecord	src/game/sys_80076000/camera_effect_mode.c	draft
 0x034E40	0x800A4E40	260	cameraAttachEffect	src/game/sys_80076000/camera_effect_mode.c	draft
-0x034F44	0x800A4F44	268	cameraAttachEffectOnce	src/game/sys_80076000/camera_effect_mode.c	draft
+0x034F44	0x800A4F44	268	cameraAttachEffectOnce	src/game/sys_80076000/camera_effect_mode.c	C
 0x035050	0x800A5050	408	cameraUpdateEffectMode	src/game/sys_80076000/camera_effect_mode.c	draft
 0x0351E8	0x800A51E8	196	playerShowTimedMessage	src/game/sys_80076000/camera_effect_mode.c	C
 0x0352AC	0x800A52AC	156	playerSetTwoLineMessage	src/game/sys_80076000/camera_effect_mode.c	C
@@ -509,7 +509,7 @@ rom	vram	bytes	symbol	module	body
 0x036AB4	0x800A6AB4	300	effectSpawnKind14Station	src/game/sys_80076000/team_ref_counts.c	C
 0x036BE0	0x800A6BE0	560	effectKind15Draw	src/game/sys_80076000/team_ref_counts.c	draft
 0x036E10	0x800A6E10	32	effectListCount	src/game/sys_80076000/team_ref_counts.c	C
-0x036E30	0x800A6E30	400	effectNodeRelease	src/game/sys_80076000/team_ref_counts.c	draft
+0x036E30	0x800A6E30	400	effectNodeRelease	src/game/sys_80076000/team_ref_counts.c	C
 0x036FC0	0x800A6FC0	252	effectNodeCancel	src/game/sys_80076000/team_ref_counts.c	C
 0x0370BC	0x800A70BC	36	effectKind15Update	src/game/sys_80076000/team_ref_counts.c	C
 0x0370E0	0x800A70E0	488	effectNodeAwardAndRelease	src/game/sys_80076000/team_ref_counts.c	draft

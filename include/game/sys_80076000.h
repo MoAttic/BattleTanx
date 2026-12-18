@@ -82,7 +82,7 @@ extern u64 D_801B4AC8;
 
 extern u8 D_802DF344[];
 
-extern void effectNodeRelease(EffectKind15 *node, u8 player);
+extern void effectNodeRelease(EffectKind15 *node, u16 player);
 
 #include "shared/bt_gfx.h"
 #include "span_1000/code_800e9538.h"
